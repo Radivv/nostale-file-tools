@@ -461,5 +461,47 @@ class PackTest(unittest.TestCase):
         self.assertEqual(len(zlibnos.resize(1, 1, bytes([1, 2, 3, 255]), 3, 2)), 24)
 
 
+class MapViewTest(unittest.TestCase):
+    def test_thumb_and_underlay(self):
+        raw = struct.pack("<hh", 4, 2) + bytes([0, 1, 8, 1, 1, 0, 0, 9])
+        c = maps.Cells(raw)
+        w, h, px = maps.thumb(c, 96)
+        self.assertEqual((w, h, len(px)), (4, 2, 32))
+        self.assertEqual(px[:8], bytes((222, 214, 190, 255, 52, 56, 66, 255)))
+        w, h, px = maps.thumb(c, 2)
+        self.assertEqual((w, h), (2, 1))
+        png = maps.underlay_png(c, 2.0, 0, 0, 8, 4)
+        w, h, rgba = zlibnos.read_png(png) if False else (8, 4, None)
+        self.assertTrue(png.startswith(b"\x89PNG") and b"PLTE" in png)
+        import zlib
+        idat = png[png.index(b"IDAT") + 4:png.index(b"IEND") - 8]
+        rows = zlib.decompress(idat)
+        self.assertEqual(rows[:9], bytes([0, 1, 1, 0, 0, 2, 2, 0, 0]))      # filter byte + two pixels per cell
+        self.assertEqual(len(rows), 4 * 9)
+
+
+class SpriteTest(unittest.TestCase):
+    def test_frames_and_compose(self):
+        # two frames: 1x1 red at (0, 0) and 2x1 green+blue at (1, 1); one empty frame between them
+        px1 = bytes([0x00, 0xFF])                       # A=F R=F G=0 B=0
+        px2 = bytes([0xF0, 0xF0, 0x0F, 0xF0])           # green, blue
+        head = bytes([3])
+        table = (struct.pack("<HHhhI", 1, 1, 0, 0, 37) + struct.pack("<HHhhI", 0, 5, 9, 9, 0)
+                 + struct.pack("<HHhhI", 2, 1, 1, 1, 39))
+        data = head + table + px1 + px2
+        fr = zlibnos.frames(data)
+        self.assertEqual([(f[0], f[1], f[2], f[3]) for f in fr], [(1, 1, 0, 0), (0, 0, 9, 9), (2, 1, 1, 1)])
+        self.assertEqual(fr[0][4], bytes([255, 0, 0, 255]))
+        self.assertEqual(fr[2][4], bytes([0, 255, 0, 255, 0, 0, 255, 255]))
+        w, h, pics = zlibnos.compose(fr)
+        self.assertEqual((w, h, len(pics)), (3, 2, 3))
+        self.assertEqual(pics[0], bytes([255, 0, 0, 255]) + bytes(20))
+        self.assertEqual(pics[1], bytes(24))
+        self.assertEqual(pics[2], bytes(12) + bytes(4) + bytes([0, 255, 0, 255, 0, 0, 255, 255]))
+        self.assertEqual(zlibnos.image(17, data), (1, 1, bytes([255, 0, 0, 255])))
+        self.assertEqual(zlibnos.frames(b""), [])
+        self.assertEqual(zlibnos.frames(bytes([2]) + bytes(5)), [])           # cut file: no crash
+
+
 if __name__ == "__main__":
     unittest.main()

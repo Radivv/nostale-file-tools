@@ -45,7 +45,9 @@ PL = {
     "Objects, light, fog, walkable cells": "Obiekty, światło, mgła, pola",
     "Sprites & animation": "Postacie i animacje", "Monster, NPC and player sprites": "Grafiki potworów, NPC i graczy",
     "Effects": "Efekty", "Skill and spell effects": "Efekty umiejętności i czarów",
-    "Sounds & music": "Dźwięki i muzyka", "The wave folder": "Folder wave", "Plain files": "Zwykłe pliki",
+    "Map overview": "Przegląd map", "View & play": "Podgląd i animacja", "Show the walk grid under objects": "Pokaż pola chodzenia pod obiektami", "Filter": "Filtr", "Overview": "Przegląd", "Play": "Odtwórz", "Stop": "Stop", "Next": "Następny",
+    "Double-click a file to play it.": "Kliknij dwa razy plik, żeby go odtworzyć.", "File": "Plik",
+    "Sounds & music": "Dźwięki i muzyka", "Listen to the game sounds": "Posłuchaj dźwięków gry", "Plain files": "Zwykłe pliki",
     "View & edit": "Podgląd i edycja", "View & replace": "Podgląd i podmiana", "Map editor": "Edytor map",
     "List & extract": "Lista i wypakowanie", "MIT · no game files included": "MIT · bez plików gry",
     # common buttons
@@ -60,7 +62,7 @@ PL = {
     "Open file…": "Otwórz plik…", "Save page as PNG…": "Zapisz stronę jako PNG…", "Archive": "Archiwum",
     "id or item name": "numer lub nazwa przedmiotu", "Click a picture": "Kliknij obrazek",
     # maps
-    "Load maps": "Wczytaj mapy", "Objects": "Obiekty", "Walkable cells": "Pola do chodzenia", "Fit": "Dopasuj",
+    "Load maps": "Wczytaj mapy", "Objects": "Obiekty", "Walkable cells": "Pola do chodzenia", "Fit": "Cały",
     "map": "mapa", "No map": "Brak mapy", "Load the maps, then pick one on the left.":
         "Wczytaj mapy, a potem wybierz jedną z listy po lewej.",
     "Apply scene": "Zastosuj scenę", "click an object on the map": "kliknij obiekt na mapie",

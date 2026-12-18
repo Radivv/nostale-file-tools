@@ -80,6 +80,9 @@ the terms of service.
 - **Search inside game files**: find any text in all data and language files and jump to the line.
 - **Tables for Client Studio**: one click writes the name tables into `RGData` for
   [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
+- **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites, with
+  **Play** to see them one after another, and PNG export.
+- **Sounds & music**: a list of the game's sound files with Play / Stop / Next.
 - **Polish interface**: menus, buttons and labels in English or Polish (About → Language; status messages
   are in English for now).
 
@@ -87,6 +90,12 @@ New items and monsters must also exist on your server. A mod pack holds the part
 changed - share it only where that is allowed.
 
 ## Map editor
+
+![All maps at a glance](docs/overview.png)
+
+**Overview** shows every map as a small picture of its walk grid - click one to open it. In the object view
+the walk grid is drawn under the objects (one unit of an object position is two cells), so you see at once
+whether a tree or a house stands where players walk.
 
 ![Maps: objects](docs/maps_edit.png)
 

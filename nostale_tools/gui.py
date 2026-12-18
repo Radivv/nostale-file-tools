@@ -45,10 +45,10 @@ GROUPS = [
     ("Item icons", "items", "Every item, skill and buff icon", r"^NSipData", "image"),
     ("Textures & UI", "image", "Interface, textures, big pictures", r"^NS(tp|tpe|tpu|4Bb)Data", "image"),
     ("Maps", "maps", "Objects, light, fog, walkable cells", r"^NS(tc|tg|tge|grd|tk|ts|tu)Data", "map"),
-    ("Sprites & animation", "monsters", "Monster, NPC and player sprites", r"^NS(mp|pp|mc|pc|pm|mn|pn)Data", "list"),
+    ("Sprites & animation", "monsters", "Monster, NPC and player sprites", r"^NS(mp|pp|mc|pc|pm|mn|pn)Data", "sprite"),
     ("Effects", "skills", "Skill and spell effects", r"^NS(eff|ed|em|es)Data", "list"),
 ]
-SUPPORT = {"text": ("View & edit", GREEN), "image": ("View & replace", GREEN),
+SUPPORT = {"text": ("View & edit", GREEN), "image": ("View & replace", GREEN), "sprite": ("View & play", BLUE),
            "map": ("Map editor", GREEN), "list": ("List & extract", BLUE)}
 
 ITEM_FIELDS = [
@@ -493,6 +493,9 @@ class App(tk.Tk):
                 target = "gallery" if support == "image" else "explorer"
                 if title == "Maps":
                     target = "maps"
+                if support == "sprite":
+                    first = next((f for f in match if re.match(r"^NS(mp|pp)Data", f)), first)
+                    target = "gallery" if re.match(r"^NS(mp|pp)Data", first) else "explorer"
 
                 def go(e=None, f=first, t=target):
                     self.show(t)
@@ -504,8 +507,7 @@ class App(tk.Tk):
                         self.open_archive(self.gpath(f))
                 for w in [c] + list(c.winfo_children()) + list(top.winfo_children()):
                     w.bind("<Button-1>", go)
-        wave = os.path.join(d, "wave") if d else ""
-        n_wave = len(os.listdir(wave)) if wave and os.path.isdir(wave) else 0
+        n_wave = len(self.sound_files()) if d else 0
         c = self.card(self.grid_box)
         c.grid(row=1, column=3, padx=6, pady=6, sticky="nsew")
         top = tk.Frame(c, bg=PANEL)
@@ -513,7 +515,7 @@ class App(tk.Tk):
         tk.Label(top, image=self.ic("sound", 44), bg=PANEL).pack(side="left")
         self.chip(top, "Plain files", DIM).pack(side="right", anchor="n")
         tk.Label(c, text=T("Sounds & music"), bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
-        tk.Label(c, text=T("The wave folder"), bg=PANEL, fg=DIM, font=(UI, 9)).pack(
+        tk.Label(c, text=T("Listen to the game sounds"), bg=PANEL, fg=DIM, font=(UI, 9)).pack(
             anchor="w", padx=14)
         tk.Label(c, text=f"{n_wave} files" if n_wave else "not found", bg=PANEL, fg=ACCENT if n_wave else FAINT,
                  font=(UI, 10, "bold")).pack(anchor="w", padx=14, pady=(6, 14))
@@ -750,7 +752,7 @@ class App(tk.Tk):
         if self.ex_kind:
             kname = zlibnos.KINDS.get(self.ex_kind, f"type {self.ex_kind}")
             size = sum(e.size for e in self.ex_entries)
-            kind_txt = "images" if self.ex_kind in zlibnos.IMAGE_KINDS else "compressed data"
+            kind_txt = "images" if self.ex_kind in zlibnos.IMAGE_KINDS | zlibnos.SPRITE_KINDS else "compressed data"
             self.chip(self.ex_chips, kname, BLUE).pack(side="left", padx=3)
             self.chip(self.ex_chips, kind_txt, GREEN if kind_txt == "images" else DIM).pack(side="left", padx=3)
         else:
@@ -820,7 +822,7 @@ class App(tk.Tk):
             self.pv_text.edit_modified(False)
             return
         data = e.data()
-        img = zlibnos.image(self.ex_kind, data) if self.ex_kind in zlibnos.IMAGE_KINDS else None
+        img = zlibnos.image(self.ex_kind, data) if self.ex_kind in zlibnos.IMAGE_KINDS | zlibnos.SPRITE_KINDS else None
         if img and img[0] and img[1]:
             w, h, rgba = img
             self.pv_rgba = (w, h, rgba, f"{os.path.basename(self.ex_path)[:-4]}_{e.id}.png")
@@ -928,7 +930,7 @@ class App(tk.Tk):
             for e in items:
                 if kind:
                     data = e.data()
-                    img = zlibnos.image(kind, data) if kind in zlibnos.IMAGE_KINDS else None
+                    img = zlibnos.image(kind, data) if kind in zlibnos.IMAGE_KINDS | zlibnos.SPRITE_KINDS else None
                     if img and img[0]:
                         open(os.path.join(out, f"{e.id}.png"), "wb").write(zlibnos.png(*img))
                     else:
@@ -1004,6 +1006,14 @@ class App(tk.Tk):
         self.ga_sub = tk.Label(side, text="", bg=PANEL, fg=DIM, font=(UI, 9), anchor="w", justify="left",
                                wraplength=290)
         self.ga_sub.pack(fill="x", padx=14, pady=(2, 10))
+        self.ga_frames_box = tk.Frame(side, bg=PANEL)
+        self.button(self.ga_frames_box, "◀", lambda: self.gallery_frame(-1), None, "Small.TButton").pack(side="left")
+        self.ga_play_btn = self.button(self.ga_frames_box, "Play", self.gallery_play, None, "Small.TButton")
+        self.ga_play_btn.pack(side="left", padx=4)
+        self.button(self.ga_frames_box, "▶", lambda: self.gallery_frame(1), None, "Small.TButton").pack(side="left")
+        self.ga_frame_lbl = tk.Label(self.ga_frames_box, text="", bg=PANEL, fg=DIM, font=(UI, 9))
+        self.ga_frame_lbl.pack(side="left", padx=8)
+        self.ga_frames, self.ga_frame_no, self._ga_playing = None, 0, False
         btns = tk.Frame(side, bg=PANEL)
         btns.pack(side="bottom", fill="x", padx=12, pady=12)
         self.button(btns, "Save PNG…", self.gallery_save_one, "export", "Ghost.TButton").pack(
@@ -1026,7 +1036,7 @@ class App(tk.Tk):
             self.gallery_layout()
 
     def refresh_gallery_list(self) -> None:
-        files = [f for f in self.archives() if re.match(r"^NS(ip|tp|tpe|tpu|4Bb|tc)Data", f)]
+        files = [f for f in self.archives() if re.match(r"^NS(ip|tp|tpe|tpu|4Bb|tc|mp|pp)Data", f)]
         self.ga_pick.configure(values=files)
 
     def gallery_open(self, name: str) -> None:
@@ -1048,7 +1058,7 @@ class App(tk.Tk):
             messagebox.showerror("Cannot open", f"Not an image archive.\n\n{err}")
             return
         kind, entries = result
-        if kind not in zlibnos.IMAGE_KINDS:
+        if kind not in zlibnos.IMAGE_KINDS | zlibnos.SPRITE_KINDS:
             messagebox.showinfo("No pictures", "This archive has no pictures - open it in the Explorer.")
             return
         self.ga_kind, self.ga_all = kind, entries
@@ -1157,6 +1167,25 @@ class App(tk.Tk):
         for item in c.find_withtag(f"bg{k}"):
             c.itemconfigure(item, outline=ACCENT)
             c.addtag_withtag("selbox", item)
+        self._ga_playing = False
+        self.ga_frames = None
+        self.ga_frames_box.pack_forget()
+        if self.ga_kind in zlibnos.SPRITE_KINDS:
+            bw, bh, pics = zlibnos.compose(zlibnos.frames(e.data()))
+            if not pics:
+                return
+            self.ga_frames, self.ga_frame_no = (bw, bh, pics, e.id), 0
+            self.ga_frames_box.pack(fill="x", padx=14, pady=(0, 8), after=self.ga_sub)
+            self.ga_play_btn.configure(text=T("Play"))
+            self.ga_sel_entry = (e, k)
+            self.gallery_frame(0)
+            self.ga_info.configure(text=f"Sprite #{e.id}")
+            self.ga_sub.configure(text=f"#{e.id}   ·   {len(pics)} frames   ·   {bw} × {bh} px   ·   "
+                                       f"{zlibnos.KINDS.get(self.ga_kind, '')}   ·   {human(e.size)}")
+            self.ga_used.delete("1.0", "end")
+            self.ga_used.insert("end", "One entry holds the frames of one body part or of a whole monster. "
+                                       "Play shows them one after another.")
+            return
         img = zlibnos.image(self.ga_kind, e.data())
         if not img or not img[0]:
             return
@@ -1177,10 +1206,42 @@ class App(tk.Tk):
         elif self.ga_kind == 24 and not self.db:
             self.ga_used.insert("end", "Build the database to see which items use this icon.")
 
+    def gallery_frame(self, step: int) -> None:
+        if not self.ga_frames:
+            return
+        bw, bh, pics, eid = self.ga_frames
+        self.ga_frame_no = (self.ga_frame_no + step) % len(pics)
+        px = pics[self.ga_frame_no]
+        self.ga_sel = (bw, bh, px, f"{self.ga_name[:-4]}_{eid}_{self.ga_frame_no}.png")
+        self.ga_big.update_idletasks()
+        self._draw_image(self.ga_big, bw, bh, px)
+        self.ga_frame_lbl.configure(text=f"{self.ga_frame_no + 1} / {len(pics)}")
+
+    def gallery_play(self) -> None:
+        if not self.ga_frames:
+            return
+        self._ga_playing = not self._ga_playing
+        self.ga_play_btn.configure(text=T("Stop") if self._ga_playing else T("Play"))
+        frames = self.ga_frames
+
+        def tick():
+            if self._ga_playing and self.ga_frames is frames and self.current == "gallery":
+                self.gallery_frame(1)
+                self.after(110, tick)
+            elif self.ga_frames is frames:
+                self._ga_playing = False
+                self.ga_play_btn.configure(text=T("Play"))
+        if self._ga_playing:
+            tick()
+
     def gallery_replace(self) -> None:
         sel = getattr(self, "ga_sel_entry", None)
         if not sel:
             messagebox.showinfo("Replace", "Click a picture first.")
+            return
+        if self.ga_kind in zlibnos.SPRITE_KINDS:
+            messagebox.showinfo("Replace", "Sprites with many frames can be viewed and saved as PNG, "
+                                           "but not replaced yet.")
             return
         e, k = sel
         if self.replace_picture(self.ga_path, self.ga_kind, e):
@@ -1219,6 +1280,7 @@ class App(tk.Tk):
                             "Map objects, light, fog, camera and walkable cells - view and edit.")
         self.button(right, "Undo", self.map_undo, None, "Ghost.TButton").pack(side="right", padx=(8, 0))
         self.button(right, "Load maps", self.maps_load, "open", "Accent.TButton").pack(side="right")
+        self.button(right, "Overview", self.maps_overview, None, "Ghost.TButton").pack(side="right", padx=(0, 8))
         body = tk.Frame(page, bg=BG)
         body.pack(fill="both", expand=True, padx=26, pady=(0, 14))
 
@@ -1364,6 +1426,11 @@ class App(tk.Tk):
         self.button(r3, "Paste (any map)", self.map_paste, None, "Small.TButton").pack(
             side="left", padx=6)
         self.mp_clip = None
+        self.mp_grid_on = tk.BooleanVar(value=True)
+        tk.Checkbutton(side, text=T("Show the walk grid under objects"), variable=self.mp_grid_on,
+                       command=lambda: self.map_draw(), bg=PANEL, fg=TEXT, selectcolor=FIELD, activebackground=PANEL,
+                       activeforeground=TEXT, highlightthickness=0, bd=0, font=(UI, 10)).pack(
+            anchor="w", padx=14, pady=(0, 10))
 
         self.mp_entries_stu: dict = {}
         self.mp_entries_tc: dict = {}
@@ -1462,7 +1529,7 @@ class App(tk.Tk):
             self.mp_hint.configure(text=T("Left drag: paint · right drag: pan · wheel: zoom · Ctrl+Z: undo"))
         else:
             self.mp_brushbox.pack_forget()
-            items = (("static", "#6b7fa8"), ("animated", "#5fa86b"), ("effect", "#b07fd0"))
+            items = (("static", "#6b7fa8"), ("animated", "#5fa86b"), ("effect", "#b07fd0"), ("walkable", "#6a6454"))
             self.mp_hint.configure(text=T("Click: select · drag: move · right drag: pan · wheel: zoom · Ctrl+Z: undo"))
         for t, col in items:
             tk.Label(self.mp_legend, text=T("■"), fg=col, bg=BG, font=(UI, 12)).pack(side="left")
@@ -1484,7 +1551,7 @@ class App(tk.Tk):
                 x0, x1 = xs[int(k * 0.01)], xs[int(k * 0.99) - 1 if k > 1 else 0]
                 z0, z1 = zs[int(k * 0.01)], zs[int(k * 0.99) - 1 if k > 1 else 0]
                 s = min((cw - 40) / max(x1 - x0, 1), (ch - 40) / max(z1 - z0, 1))
-                self.mp_view = [cw / 2 - (x0 + x1) / 2 * s, ch / 2 + (z0 + z1) / 2 * s, s]
+                self.mp_view = [cw / 2 - (x0 + x1) / 2 * s, ch / 2 - (z0 + z1) / 2 * s, s]
         if self.mp_cells:
             z = max(1, min(12, min((cw - 20) // self.mp_cells.w, (ch - 20) // self.mp_cells.h)))
             self.mp_cell_zoom = z
@@ -1493,11 +1560,11 @@ class App(tk.Tk):
 
     def _w2s(self, x: float, z: float) -> tuple[float, float]:
         ox, oy, s = self.mp_view
-        return ox + x * s, oy - z * s
+        return ox + x * s, oy + z * s      # z grows downwards, like the walk grid and the minimap
 
     def _s2w(self, sx: float, sy: float) -> tuple[float, float]:
         ox, oy, s = self.mp_view
-        return (sx - ox) / s, (oy - sy) / s
+        return (sx - ox) / s, (sy - oy) / s
 
     def map_draw(self) -> None:
         c = self.mp_canvas
@@ -1513,15 +1580,16 @@ class App(tk.Tk):
         cols = {1: ("#4f5f80", "#6b7fa8"), 2: ("#3f7a4b", "#5fa86b"), 3: ("#7a4f96", "#b07fd0")}
         objs = self.mp_scene.objects()
         b = self.mp_scene.scene_bounds
-        x0, y0 = self._w2s(b[0], b[5])
-        x1, y1 = self._w2s(b[3], b[2])
+        self._map_underlay()
+        x0, y0 = self._w2s(b[0], b[2])
+        x1, y1 = self._w2s(b[3], b[5])
         c.create_rectangle(x0, y0, x1, y1, outline="#2a2f38", dash=(4, 4))
         area_all = max((b[3] - b[0]) * (b[5] - b[2]), 1)
         objs.sort(key=lambda t: -(t[0].bounds[3] - t[0].bounds[0]) * (t[0].bounds[5] - t[0].bounds[2]))
         for n, sib, chain in objs:
             mn = n.bounds
-            ax, ay = self._w2s(mn[0], mn[5])
-            bx, by = self._w2s(mn[3], mn[2])
+            ax, ay = self._w2s(mn[0], mn[2])
+            bx, by = self._w2s(mn[3], mn[5])
             fill, line = cols.get(n.kind, ("#555", "#777"))
             if (bx - ax) * (by - ay) > 1600 or (mn[3] - mn[0]) * (mn[5] - mn[2]) > area_all * 0.02:
                 it = c.create_rectangle(ax, ay, bx, by, outline="#2a303b", fill="")
@@ -1533,6 +1601,42 @@ class App(tk.Tk):
             self.mp_items[it] = (n, sib, chain)
         self._map_mark_sel()
 
+    def _map_underlay(self) -> None:
+        """Walk grid under the objects: shows where players can walk while you place things."""
+        self._mp_under = None
+        if not (self.mp_cells and self.mp_grid_on.get()):
+            return
+        c = self.mp_canvas
+        cw, ch = max(c.winfo_width(), 300), max(c.winfo_height(), 300)
+        ox, oy, s = self.mp_view
+        ppc = s / maps.CELLS_PER_UNIT
+        gw, gh = self.mp_cells.w * ppc, self.mp_cells.h * ppc
+        # the part of the grid in view plus half a screen around it, so panning rarely needs a redraw
+        ax, ay = max(ox, -cw // 2), max(oy, -ch // 2)
+        bx, by = min(ox + gw, cw + cw // 2), min(oy + gh, ch + ch // 2)
+        w, h = int(bx - ax), int(by - ay)
+        if w < 2 or h < 2:
+            return
+        data = maps.underlay_png(self.mp_cells, ppc, int(ax - ox), int(ay - oy), w, h)
+        self._mp_under_img = tk.PhotoImage(data=base64.b64encode(data).decode())
+        c.create_image(int(ax), int(ay), anchor="nw", image=self._mp_under_img, tags="under")
+        c.tag_lower("under")
+        self._mp_under = [ax, ay, bx, by, ox + gw, oy + gh]
+
+    def _map_under_check(self) -> None:
+        """After panning: redraw when the view has left the part of the grid that was painted."""
+        u = getattr(self, "_mp_under", None)
+        if not u or self.mp_mode.get() != "objects":
+            return
+        c = self.mp_canvas
+        cw, ch = c.winfo_width(), c.winfo_height()
+        ox, oy = self.mp_view[0], self.mp_view[1]
+        gx1, gy1 = u[4], u[5]
+        need = (max(ox, 0), max(oy, 0), min(gx1, cw), min(gy1, ch))
+        if need[0] < need[2] and need[1] < need[3] and (
+                need[0] < u[0] - 1 or need[1] < u[1] - 1 or need[2] > u[2] + 1 or need[3] > u[3] + 1):
+            self.map_draw()
+
     def _map_mark_sel(self) -> None:
         c = self.mp_canvas
         c.delete("sel")
@@ -1540,8 +1644,8 @@ class App(tk.Tk):
             return
         n = self.mp_sel[0]
         mn = n.bounds
-        ax, ay = self._w2s(mn[0], mn[5])
-        bx, by = self._w2s(mn[3], mn[2])
+        ax, ay = self._w2s(mn[0], mn[2])
+        bx, by = self._w2s(mn[3], mn[5])
         c.create_rectangle(ax - 2, ay - 2, bx + 2, by + 2, outline=ACCENT, width=2, tags="sel")
         px, py = self._w2s(n.pos[0], n.pos[2])
         c.create_oval(px - 4, py - 4, px + 4, py + 4, fill=ACCENT, outline="", tags="sel")
@@ -1573,7 +1677,7 @@ class App(tk.Tk):
             k = 1.25 if step > 0 else 0.8
             wx, wz = self._s2w(e.x, e.y)
             s = max(0.3, min(200, self.mp_view[2] * k))
-            self.mp_view = [e.x - wx * s, e.y + wz * s, s]
+            self.mp_view = [e.x - wx * s, e.y - wz * s, s]
         self.map_draw()
 
     def _map_pan(self, e) -> None:
@@ -1585,7 +1689,13 @@ class App(tk.Tk):
         else:
             self.mp_view[0] += dx
             self.mp_view[1] += dy
+            u = getattr(self, "_mp_under", None)
+            if u:
+                for i in (0, 2, 4):
+                    u[i] += dx
+                    u[i + 1] += dy
         self.mp_canvas.move("all", dx, dy)
+        self._map_under_check()
 
     # ---- mouse: select, drag, paint
     def _map_cell_at(self, e) -> tuple[int, int]:
@@ -1682,7 +1792,7 @@ class App(tk.Tk):
         s = self.mp_view[2]
         n, sib, chain = self.mp_sel
         self._map_push_undo()
-        self.mp_scene.move(n, chain, (e.x - sx) / s, 0, -(e.y - sy) / s)
+        self.mp_scene.move(n, chain, (e.x - sx) / s, 0, (e.y - sy) / s)
         self._map_commit(f"moved an object")
         self._map_obj_to_panel()
 
@@ -2709,19 +2819,200 @@ class App(tk.Tk):
             return
         self.status.set(f"{n} tables for NosTale Client Studio written to {out}")
 
-    def open_sounds(self) -> None:
-        folder = os.path.join(self.game_dir.get(), "wave")
-        if not os.path.isdir(folder):
+    def maps_overview(self) -> None:
+        """All maps as small pictures of their walk grid; click one to open it."""
+        if not getattr(self, "mp_entries_tc", None):
+            self.status.set("Load the maps first (Load maps).")
             return
+        win = tk.Toplevel(self, bg=BG)
+        win.title(T("Map overview"))
+        win.geometry("1000x680")
+        top = tk.Frame(win, bg=BG)
+        top.pack(fill="x", padx=14, pady=10)
+        tk.Label(top, text=T("Map overview"), bg=BG, fg=TEXT, font=(UI, 14, "bold")).pack(side="left")
+        info = tk.Label(top, text="", bg=BG, fg=DIM, font=(UI, 10))
+        info.pack(side="left", padx=12)
+        flt = tk.StringVar()
+        e = ttk.Entry(top, textvariable=flt, width=24)
+        e.pack(side="right")
+        tk.Label(top, text=T("Filter"), bg=BG, fg=DIM, font=(UI, 10)).pack(side="right", padx=6)
+        box = tk.Frame(win, bg=BG)
+        box.pack(fill="both", expand=True, padx=14, pady=(0, 12))
+        cv = tk.Canvas(box, bg=PANEL, highlightthickness=0)
+        sb = ttk.Scrollbar(box, orient="vertical", command=cv.yview)
+        cv.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        cv.pack(side="left", fill="both", expand=True)
+        cv.bind("<MouseWheel>", lambda ev: cv.yview_scroll(-1 if ev.delta > 0 else 1, "units"))
+        cv.bind("<Button-4>", lambda ev: cv.yview_scroll(-1, "units"))
+        cv.bind("<Button-5>", lambda ev: cv.yview_scroll(1, "units"))
+        win.thumbs, win.canvas, state = {}, cv, {"job": 0}
+        cell_w, cell_h, pic = 122, 132, 96
+
+        def pick(mid):
+            self.show("maps")
+            if self.mp_list.exists(str(mid)):
+                self.mp_list.selection_set(str(mid))
+                self.mp_list.see(str(mid))
+            self.map_open(mid)
+            self.map_mode("cells")
+            self.lift()
+
+        def fill():
+            state["job"] += 1
+            job = state["job"]
+            cv.delete("all")
+            q = flt.get().strip().lower()
+            ids = []
+            for mid in sorted(self.mp_entries_tc):
+                name = self._map_name(mid)
+                if not q or q in name.lower() or q == str(mid):
+                    ids.append((mid, name))
+            cols = max(1, (cv.winfo_width() or 960) // cell_w)
+            rows = -(-len(ids) // cols)
+            cv.configure(scrollregion=(0, 0, cols * cell_w, rows * cell_h + 10))
+            cv.yview_moveto(0)
+            info.configure(text=f"{len(ids)} maps")
+
+            def batch(start):
+                if job != state["job"] or not win.winfo_exists():
+                    return
+                for k in range(start, min(start + 24, len(ids))):
+                    mid, name = ids[k]
+                    x, y = (k % cols) * cell_w + 8, (k // cols) * cell_h + 8
+                    ph = win.thumbs.get(mid)
+                    if ph is None:
+                        try:
+                            w, h, px = maps.thumb(maps.Cells(self.mp_entries_tc[mid].data()), pic)
+                            ph = tk.PhotoImage(data=base64.b64encode(zlibnos.png(w, h, px)).decode())
+                        except Exception:  # noqa: BLE001
+                            ph = False
+                        win.thumbs[mid] = ph
+                    tag = f"m{mid}"
+                    cv.create_rectangle(x, y, x + cell_w - 12, y + cell_h - 10, fill=FIELD, outline=LINE, tags=tag)
+                    if ph:
+                        cv.create_image(x + (cell_w - 12) // 2, y + 6 + pic // 2, image=ph, tags=tag)
+                    label = f"{mid}  {name}" if name else str(mid)
+                    cv.create_text(x + (cell_w - 12) // 2, y + pic + 15, text=label[:19], fill=TEXT, font=(UI, 8),
+                                   tags=tag)
+                    cv.tag_bind(tag, "<Button-1>", lambda ev, m=mid: pick(m))
+                if start + 24 < len(ids):
+                    win.after(15, lambda: batch(start + 24))
+
+            batch(0)
+
+        win.refill = fill
+        win.pick = pick
+        flt.trace_add("write", lambda *a: fill())
+        win.after(120, fill)
+        self.overview_win = win
+
+    def sound_files(self) -> list[tuple[str, str]]:
+        root = self.game_dir.get()
+        out = []
+        for base in {root, os.path.dirname(root.rstrip("/\\"))}:
+            for sub in ("wave", "music", "sound", "bgm"):
+                folder = os.path.join(base, sub)
+                if os.path.isdir(folder):
+                    for f in sorted(os.listdir(folder)):
+                        if f.lower().endswith((".wav", ".mp3", ".ogg", ".mid")):
+                            out.append((f"{sub}/{f}", os.path.join(folder, f)))
+        return out
+
+    def play_sound(self, path: str) -> str:
+        """Plays a file: .wav inside the program on Windows, anything else in the system player."""
         try:
+            if sys.platform == "win32" and path.lower().endswith(".wav"):
+                import winsound
+                winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+                return "playing"
             if sys.platform == "win32":
-                os.startfile(folder)  # noqa: S606
+                os.startfile(path)  # noqa: S606
             else:
                 import subprocess
-                subprocess.Popen(["xdg-open", folder])
-        except OSError:
-            pass
-        self.status.set(f"Sounds are plain files in {folder} - any player opens them.")
+                subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return "opened"
+        except Exception as e:  # noqa: BLE001
+            return f"error: {e}"
+
+    def stop_sound(self) -> None:
+        if sys.platform == "win32":
+            try:
+                import winsound
+                winsound.PlaySound(None, winsound.SND_PURGE)
+            except Exception:  # noqa: BLE001
+                pass
+
+    def open_sounds(self) -> None:
+        files = self.sound_files()
+        if not files:
+            self.status.set("No sound files found next to the game data.")
+            return
+        win = tk.Toplevel(self, bg=BG)
+        win.title(T("Sounds & music"))
+        win.geometry("560x560")
+        top = tk.Frame(win, bg=BG)
+        top.pack(fill="x", padx=14, pady=10)
+        tk.Label(top, text=T("Sounds & music"), bg=BG, fg=TEXT, font=(UI, 14, "bold")).pack(side="left")
+        flt = tk.StringVar()
+        ttk.Entry(top, textvariable=flt, width=20).pack(side="right")
+        tk.Label(top, text=T("Filter"), bg=BG, fg=DIM, font=(UI, 10)).pack(side="right", padx=6)
+        bar = tk.Frame(win, bg=BG)
+        bar.pack(side="bottom", fill="x", padx=14, pady=10)
+        now = tk.Label(bar, text=T("Double-click a file to play it."), bg=BG, fg=DIM, font=(UI, 10))
+        box = tk.Frame(win, bg=BG)
+        box.pack(fill="both", expand=True, padx=14)
+        tree = ttk.Treeview(box, columns=("file", "size"), show="headings", selectmode="browse")
+        tree.heading("file", text=T("File"))
+        tree.heading("size", text=T("Size"))
+        tree.column("file", width=380)
+        tree.column("size", width=90, anchor="e")
+        sb = ttk.Scrollbar(box, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
+        paths = dict(files)
+
+        def fill(*_):
+            tree.delete(*tree.get_children())
+            q = flt.get().strip().lower()
+            for n, (name, path) in enumerate(files):
+                if q and q not in name.lower():
+                    continue
+                try:
+                    size = f"{os.path.getsize(path) / 1024:,.0f} kB"
+                except OSError:
+                    size = ""
+                tree.insert("", "end", iid=name, values=(name, size), tags=("odd",) if n % 2 else ())
+
+        def play(*_):
+            sel = tree.selection()
+            if sel:
+                res = self.play_sound(paths[sel[0]])
+                now.configure(text=f"▶ {sel[0]}" if not res.startswith("error") else res)
+                win.last = (sel[0], res)
+
+        def step(d):
+            kids = tree.get_children()
+            if not kids:
+                return
+            sel = tree.selection()
+            i = (kids.index(sel[0]) + d) % len(kids) if sel else 0
+            tree.selection_set(kids[i])
+            tree.see(kids[i])
+            play()
+
+        self.button(bar, "Play", play, None, "Accent.TButton").pack(side="left")
+        self.button(bar, "Stop", self.stop_sound, None, "Ghost.TButton").pack(side="left", padx=6)
+        self.button(bar, "Next", lambda: step(1), None, "Small.TButton").pack(side="left")
+        now.pack(side="left", padx=12)
+        tree.bind("<Double-1>", play)
+        tree.bind("<Return>", play)
+        flt.trace_add("write", fill)
+        win.protocol("WM_DELETE_WINDOW", lambda: (self.stop_sound(), win.destroy()))
+        win.tree, win.play, win.last = tree, play, None
+        fill()
+        self.sounds_win = win
 
     def search_files(self) -> None:
         q = self.sq.get().strip()

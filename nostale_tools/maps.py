@@ -357,6 +357,50 @@ class Cells:
         return b"".join(lut[v] for v in self.cells)
 
 
+def thumb(cells: "Cells", box: int = 96) -> tuple[int, int, bytes]:
+    """Small picture of the walk grid (every n-th cell), at most box x box pixels."""
+    step = max(1, -(-max(cells.w, cells.h) // box))
+    lut = {}
+    for v in range(256):
+        lut[v] = bytes((52, 56, 66, 255) if v & BLOCKED else
+                       ((150, 214, 160, 255) if v & NO_AGGRO else (222, 214, 190, 255)))
+    w, h = (cells.w + step - 1) // step, (cells.h + step - 1) // step
+    out = bytearray()
+    g = cells.cells
+    for y in range(0, cells.h, step):
+        row = g[y * cells.w:(y + 1) * cells.w:step]
+        out += b"".join(lut[v] for v in row)
+    return w, h, bytes(out)
+
+
+CELLS_PER_UNIT = 2      # one unit of an object position = two cells of the walk grid (same origin, same axes)
+
+
+def underlay_png(cells: "Cells", ppc: float, x0: int, y0: int, w: int, h: int) -> bytes:
+    """Dim picture of the walk grid for drawing under the objects.
+
+    Pixel (i, j) shows cell ((x0 + i) / ppc, (y0 + j) / ppc); ppc = pixels per cell. Paletted PNG.
+    """
+    import zlib
+    table = bytes(0 if v & BLOCKED else (2 if v & NO_AGGRO else 1) for v in range(256))
+    cols = [min(cells.w - 1, max(0, int((x0 + i) / ppc))) for i in range(w)]
+    cache: dict[int, bytes] = {}
+    rows = bytearray()
+    for j in range(h):
+        cy = min(cells.h - 1, max(0, int((y0 + j) / ppc)))
+        row = cache.get(cy)
+        if row is None:
+            line = cells.cells[cy * cells.w:(cy + 1) * cells.w].translate(table)
+            row = cache[cy] = b"\0" + bytes(line[c] for c in cols)
+        rows += row
+
+    def chunk(t: bytes, d: bytes) -> bytes:
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    palette = bytes((20, 22, 27, 84, 78, 62, 52, 92, 64))       # blocked, walkable, safe zone
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 3, 0, 0, 0))
+            + chunk(b"PLTE", palette) + chunk(b"IDAT", zlib.compress(bytes(rows), 1)) + chunk(b"IEND", b""))
+
+
 def find_path(cells: Cells, start: tuple[int, int], end: tuple[int, int]) -> list[tuple[int, int]]:
     """Shortest walk between two cells (8 directions, no cutting corners), [] if there is none."""
     import heapq

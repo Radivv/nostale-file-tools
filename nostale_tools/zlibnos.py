@@ -34,6 +34,7 @@ KINDS = {2: "NStuData", 3: "NStkData", 5: "NStcData", 6: "NStgData", 7: "NStpDat
          15: "NSpmData", 16: "NSmcData", 17: "NSmpData", 20: "NSedData", 21: "NSemData",
          22: "NSesData", 23: "NSeffData", 24: "NSipData", 26: "NSgrdData", 101: "NS4BbData"}
 IMAGE_KINDS = {5, 7, 11, 12, 24, 101}
+SPRITE_KINDS = {14, 17}         # NSppData (players), NSmpData (monsters, NPCs): many frames per entry
 
 # NStcData cell colours (map cell flags)
 NSTC_COLORS = {0x00: (255, 255, 255), 0x01: (100, 100, 100), 0x02: (100, 150, 100), 0x03: (0, 0, 0),
@@ -162,8 +163,57 @@ def _rgba_nstc(data: bytes, w: int, h: int, start: int) -> bytes:
     return b"".join(_NSTC[v] for v in data[start:start + w * h]).ljust(w * h * 4, b"\0")
 
 
+def frames(data: bytes) -> list[tuple[int, int, int, int, bytes]]:
+    """Frames of a sprite entry (NSmpData, NSppData, NSipData): (width, height, x, y, RGBA) each.
+
+    Layout: one byte with the number of frames, then 12 bytes per frame (u16 width, u16 height, i16 x, i16 y,
+    u32 offset of the pixels), pixels are 16-bit A4R4G4B4. x, y place the frame against the sprite origin.
+    Empty frames (width or height 0) are kept with no pixels so the frame numbers stay the same.
+    """
+    out = []
+    if not data:
+        return out
+    for i in range(data[0]):
+        at = 1 + i * 12
+        if at + 12 > len(data):
+            break
+        w, h, x, y, off = struct.unpack_from("<HHhhI", data, at)
+        if not w or not h or off + w * h * 2 > len(data):
+            out.append((0, 0, x, y, b""))
+        else:
+            out.append((w, h, x, y, _rgba_4444(data, w, h, off, "GBAR")))
+    return out
+
+
+def compose(fr: list[tuple[int, int, int, int, bytes]]) -> tuple[int, int, list[bytes]]:
+    """All frames drawn into one common box (so an animation does not jump): (width, height, [RGBA per frame])."""
+    real = [f for f in fr if f[0] and f[1]]
+    if not real:
+        return 0, 0, []
+    x0, y0 = min(f[2] for f in real), min(f[3] for f in real)
+    x1, y1 = max(f[2] + f[0] for f in real), max(f[3] + f[1] for f in real)
+    bw, bh = x1 - x0, y1 - y0
+    blank = bytes(bw * 4)
+    out = []
+    for w, h, x, y, px in fr:
+        if not w or not h:
+            out.append(blank * bh)
+            continue
+        left, right = bytes((x - x0) * 4), bytes((x1 - x - w) * 4)
+        rows = [blank] * (y - y0)
+        rows += [left + px[r * w * 4:(r + 1) * w * 4] + right for r in range(h)]
+        rows += [blank] * (y1 - y - h)
+        out.append(b"".join(rows))
+    return bw, bh, out
+
+
 def image(kind: int, data: bytes) -> tuple[int, int, bytes] | None:
     """(width, height, RGBA bytes) of an image entry, or None if this kind has no image."""
+    if kind in SPRITE_KINDS:                         # first frame that has pixels
+        for w, h, _, _, px in frames(data):
+            if w and h:
+                return w, h, px
+        return None
     if kind == 24:                                   # NSipData
         w, h = struct.unpack_from("<HH", data, 1)
         return w, h, _rgba_4444(data, w, h, 13, "GBAR")
@@ -205,7 +255,7 @@ def unpack(path: str, out_dir: str, images_as_png: bool = True) -> list[str]:
     names = []
     for e in entries:
         data = e.data()
-        img = image(kind, data) if images_as_png and kind in IMAGE_KINDS | {103} else None
+        img = image(kind, data) if images_as_png and kind in IMAGE_KINDS | SPRITE_KINDS | {103} else None
         name = f"{e.id}.png" if img else f"{e.id}.bin"
         with open(os.path.join(out_dir, name), "wb") as f:
             f.write(png(*img) if img else data)
