@@ -1,0 +1,914 @@
+"""More windows of the GUI: favourites, undo of record edits, templates, calculator, charts, drop table,
+website export, patch notes, player kit, tutorial and acts, missing translations, plugins.
+
+Kept apart from gui.py only to keep that file readable; App inherits MoreMixin.
+"""
+from __future__ import annotations
+
+import os
+import sys
+import tkinter as tk
+from tkinter import filedialog, messagebox, simpledialog, ttk
+
+from . import (calc, datedit, extras, gameedit, history, i18n, modpack, names, nos, plugins, scripts, site, translate,
+               zlibnos)
+from .i18n import T
+
+messagebox = i18n.Boxes(messagebox)
+
+
+class _Theme:
+    def __getattr__(self, name):
+        return getattr(sys.modules[__package__ + ".gui"], name)
+
+
+G = _Theme()
+
+
+class MoreMixin:
+    MORE_TOOLS = [("Favourites and recent…", "open_marks"), ("Drop table of the whole game…", "open_drop_table"),
+                  ("Charts…", "open_charts"), ("Damage calculator…", "open_calc"), None,
+                  ("Website with your database…", "export_site"), ("Patch notes from the history…", "open_patch_notes"),
+                  ("Missing translations…", "open_missing"), ("Tutorial script and acts…", "open_scripts")]
+
+    # ------------------------------------------------------------------ menu, plugins
+    def tools_menu(self, widget) -> None:
+        items = [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS]
+        items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.MORE_TOOLS]
+        extra = getattr(self, "plugin_tools", [])
+        if extra:
+            items += [None] + list(extra)
+        self._menu(widget, items)
+
+    def add_tool(self, label: str, command) -> None:
+        """For plugins: put an entry into the Tools menu."""
+        if not hasattr(self, "plugin_tools"):
+            self.plugin_tools = []
+        self.plugin_tools.append((label, command))
+
+    def load_plugins(self) -> list:
+        self.plugin_result = plugins.load_all(self, G.CACHE)
+        bad = [f"{n}: {r}" for n, r in self.plugin_result if r != "ok"]
+        if bad:
+            self.status.set("Plugin problem - " + "; ".join(bad)[:200])
+        return self.plugin_result
+
+    def plugin_folder(self) -> str:
+        return plugins.folders(G.CACHE)[0]
+
+    # ------------------------------------------------------------------ 3: several forms next to each other
+    def place_editor(self, win) -> None:
+        self._editors = [w for w in getattr(self, "_editors", []) if w.winfo_exists()]
+        n = len(self._editors)
+        self._editors.append(win)
+        win.geometry(f"+{self.winfo_rootx() + 60 + (n % 6) * 46}+{self.winfo_rooty() + 40 + (n % 6) * 34}")
+
+    # ------------------------------------------------------------------ 1: favourites and recent
+    def marks(self) -> extras.Marks:
+        key = self.game_dir.get()
+        if getattr(self, "_marks_key", None) != key:
+            self._marks_key = key
+            self._marks = extras.Marks(history.path_for(G.CACHE, key).replace("history_", "marks_"))
+        return self._marks
+
+    def touch_record(self, kind: str, vnum) -> None:
+        if gameedit.KINDS[kind]["cat"]:
+            self.marks().touch(kind, vnum)
+
+    def fav_toggle_selected(self) -> None:
+        got = self._selected_game_object()
+        if got:
+            on = self.marks().toggle(*got)
+            self.fav_btn.configure(text="★" if on else "☆")
+            self.status.set(f"{got[0]} {got[1]} " + ("added to the favourites." if on else "taken off the favourites."))
+
+    def fav_refresh(self) -> None:
+        """Called when another row is picked in the database."""
+        if not hasattr(self, "fav_btn"):
+            return
+        sel = self.db_tree.selection()
+        on = False
+        if sel and self.db_cat in gameedit.CAT_KIND:
+            r = self.db[self.db_cat][1][int(sel[0])]
+            on = (gameedit.CAT_KIND[self.db_cat], str(r[1] if self.db_cat == "looks" else r[0])) in self.marks().fav
+        self.fav_btn.configure(text="★" if on else "☆")
+
+    def open_marks(self) -> None:
+        if not self._need_db():
+            return
+        win = self.tool_window("Favourites and recent", "640x520")
+        tk.Label(win, text=T("Favourites and recent"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("★ in the database adds a record here. Double-click a row to open it."), bg=G.BG,
+                 fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16, pady=12)
+        tree = self.tree(box, ("list", "kind", "number", "name"), (90, 90, 80, 320), icon_col=False)
+        fns: dict = {}
+        m = self.marks()
+        rows = [("★", k, v) for k, v in m.fav] + [(T("recent"), k, v) for k, v in m.recent if (k, v) not in m.fav]
+        for n, (where, kind, vnum) in enumerate(rows):
+            if kind not in fns:
+                fns[kind] = self.name_fn(kind)
+            tree.insert("", "end", iid=f"{kind}:{vnum}:{n}", values=(where, T(gameedit.KINDS[kind]["title"]), vnum,
+                                                                     fns[kind](int(vnum))),
+                        tags=("odd",) if n % 2 else ())
+
+        def go(e=None):
+            sel = tree.selection()
+            if sel:
+                kind, vnum, _ = sel[0].split(":")
+                self.open_editor(kind, vnum)
+        tree.bind("<Double-1>", go)
+        win.tree, win.go = tree, go
+
+    # ------------------------------------------------------------------ 2: undo / redo of record edits
+    def snap_record(self, kind: str, vnum) -> dict:
+        """What a record and its texts look like now (taken before a change)."""
+        path, dat = self.dat_file(self.kind_file(kind))
+        vnum = str(vnum)
+        block = dat.block(vnum) if vnum in dat.index else None
+        texts = []
+        table = gameedit.KINDS[kind]["table"]
+        if block is not None and table:
+            lpath, lf = self.lang_file(self.db_lang or "uk", table)
+            if lf is not None:
+                for key in gameedit.text_keys(kind, dat.record(vnum)):
+                    if key and key.startswith("zts"):
+                        texts.append((key, lf.raw(key)))
+        return {"kind": kind, "vnum": vnum, "block": block, "texts": texts, "lang": self.db_lang or "uk"}
+
+    def push_undo(self, before: dict) -> None:
+        after = self.snap_record(before["kind"], before["vnum"])
+        # texts: compare the same keys as before (plus any new ones)
+        keys = {k for k, _ in before["texts"]} | {k for k, _ in after["texts"]}
+        table = gameedit.KINDS[before["kind"]]["table"]
+        lf = self.lang_file(before["lang"], table)[1] if table else None
+        b = dict(before["texts"])
+        pairs = [(k, b.get(k), lf.raw(k) if lf else None) for k in sorted(keys)]
+        if before["block"] == after["block"] and all(x == y for _, x, y in pairs):
+            return
+        if not hasattr(self, "undo_stack"):
+            self.undo_stack, self.redo_stack = [], []
+        self.undo_stack.append({"kind": before["kind"], "vnum": before["vnum"], "lang": before["lang"],
+                                "before": before["block"], "after": after["block"], "texts": pairs})
+        del self.undo_stack[:-100]
+        self.redo_stack.clear()
+
+    def _put_state(self, entry: dict, which: str) -> None:
+        kind, vnum = entry["kind"], entry["vnum"]
+        path, dat = self.dat_file(self.kind_file(kind))
+        block = entry[which]
+        if block is None:
+            if vnum in dat.index:
+                dat.remove(vnum)
+        else:
+            dat.put_block(vnum, block)
+        self.mark_dirty(path, f"{'undo' if which == 'before' else 'redo'}: {kind} {vnum}")
+        table = gameedit.KINDS[kind]["table"]
+        if table and entry["texts"]:
+            lpath, lf = self.lang_file(entry["lang"], table)
+            for key, old, new in entry["texts"]:
+                want = old if which == "before" else new
+                if lf is None or lf.raw(key) == want:
+                    continue
+                if want is None:
+                    lf.remove(key)
+                else:
+                    lf._put(key, want)
+                self.mark_dirty(lpath, f"text {key}")
+        if block is None:
+            self._forget_record(kind, vnum)
+        elif gameedit.KINDS[kind]["cat"]:
+            self._after_game_edit(kind, vnum)
+        else:
+            hook = getattr(self, "_list_refresh", {}).get(kind)
+            if hook:
+                hook(vnum)
+
+    def undo_record(self) -> bool:
+        st = getattr(self, "undo_stack", [])
+        if not st:
+            self.status.set("Nothing to undo.")
+            return False
+        e = st.pop()
+        self._put_state(e, "before")
+        self.redo_stack.append(e)
+        self.status.set(f"Undone: {e['kind']} {e['vnum']}  (Ctrl+Y puts it back)")
+        return True
+
+    def redo_record(self) -> bool:
+        st = getattr(self, "redo_stack", [])
+        if not st:
+            return False
+        e = st.pop()
+        self._put_state(e, "after")
+        self.undo_stack.append(e)
+        self.status.set(f"Redone: {e['kind']} {e['vnum']}")
+        return True
+
+    def _forget_record(self, kind: str, vnum: str) -> None:
+        info = gameedit.KINDS[kind]
+        if info["gd"]:
+            self.gd.get(info["gd"], {}).pop(vnum, None)
+        cats = {"item": ("items", "item_icons", "looks"), "monster": ("monsters", "drops")}.get(kind, (info["cat"],))
+        for cat in cats:
+            if cat and cat in self.db:
+                col = 1 if cat == "looks" else 0
+                self.db[cat][1][:] = [r for r in self.db[cat][1] if r[col] != vnum]
+        if kind == "item":
+            self.items_by.pop(vnum, None)
+        elif kind == "monster":
+            self.mon_by.pop(vnum, None)
+        if info["cat"]:
+            self.db_fill()
+
+    # ------------------------------------------------------------------ 4: templates
+    def templates(self) -> extras.Templates:
+        if not hasattr(self, "_templates"):
+            self._templates = extras.Templates(os.path.join(G.CACHE, "templates.json"))
+        return self._templates
+
+    def template_menu(self, widget, kind: str, fields, widgets: dict) -> None:
+        tp = self.templates()
+
+        def save():
+            name = simpledialog.askstring(T("Template"), T("Name of the template"), parent=widget.winfo_toplevel())
+            if name:
+                self.template_save(kind, name.strip(), widgets)
+
+        items = [("Save these values as a template…", save)]
+        if tp.names(kind):
+            items.append(None)
+        for name in tp.names(kind):
+            items.append((f"{T('Use')}: {name}", lambda n=name: self.template_apply(kind, n, widgets)))
+        if tp.names(kind):
+            items.append(None)
+            for name in tp.names(kind):
+                items.append((f"{T('Delete')}: {name}", lambda n=name: tp.remove(kind, n)))
+        self._menu(widget, items)
+
+    def template_save(self, kind: str, name: str, widgets: dict) -> dict:
+        vals = {}
+        for fid, w in widgets.items():
+            v = w.get()
+            vals[fid] = bool(v) if isinstance(w, tk.BooleanVar) else str(v)
+        self.templates().put(kind, name, vals)
+        self.status.set(f"Template “{name}” saved.")
+        return vals
+
+    def template_apply(self, kind: str, name: str, widgets: dict) -> int:
+        """Fill the open form with the values of a template (nothing is written until Apply)."""
+        n = 0
+        for fid, v in self.templates().get(kind, name).items():
+            if fid in widgets:
+                widgets[fid].set(v)
+                n += 1
+        self.status.set(f"Template “{name}” put into the form - press Apply to keep it.")
+        return n
+
+    # ------------------------------------------------------------------ 5: damage calculator
+    def open_calc(self) -> None:
+        if not self._need_db():
+            return
+        win = self.tool_window("Damage calculator", "660x470")
+        tk.Label(win, text=T("Damage calculator"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=620,
+                 text=T("A rough estimate: base attack of the class at that level plus the weapon, minus the "
+                        "monster's defence. No upgrades, skills, buffs, elements or critical hits - use it to compare "
+                        "monsters, not as an exact number.")).pack(anchor="w", padx=16)
+        form = self.card(win)
+        form.pack(fill="x", padx=16, pady=10)
+        classes = [T(x) for x in calc.CLASSES.values()]
+        v = {k: tk.StringVar() for k in ("cls", "level", "weapon", "monster")}
+        v["cls"].set(classes[1])
+        v["level"].set("30")
+        got = self._selected_game_object() if self.db_cat in gameedit.CAT_KIND and self.db_tree.selection() else None
+        v["monster"].set(got[1] if got and got[0] == "monster" else "1")
+        v["weapon"].set(got[1] if got and got[0] == "item" else "1")
+        for r, (key, label) in enumerate((("cls", "Class"), ("level", "Level"), ("weapon", "Weapon (item number)"),
+                                          ("monster", "Monster number"))):
+            tk.Label(form, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w",
+                                                                                  padx=12, pady=5)
+            if key == "cls":
+                ttk.Combobox(form, textvariable=v[key], values=classes, state="readonly", width=18).grid(
+                    row=r, column=1, sticky="w")
+            else:
+                ttk.Entry(form, textvariable=v[key], width=10).grid(row=r, column=1, sticky="w")
+        out = tk.Label(win, text="", bg=G.BG, fg=G.TEXT, font=(G.UI, 11), justify="left", anchor="w")
+        out.pack(fill="x", padx=18, pady=6)
+        item_name, mon_name = self.name_fn("item"), self.name_fn("monster")
+
+        def run(*_):
+            try:
+                cls = classes.index(v["cls"].get())
+                level, wv, mv = int(v["level"].get()), v["weapon"].get().strip(), v["monster"].get().strip()
+            except ValueError:
+                out.configure(text=T("Use whole numbers."))
+                return None
+            item = self.gd.get("items", {}).get(wv, {})
+            mon = self.gd.get("monsters", {}).get(mv)
+            if not mon:
+                out.configure(text=T("There is no monster with that number."))
+                return None
+            res = calc.estimate(cls, level, item.get("damage_min", 0) or 0, item.get("damage_max", 0) or 0, mon)
+            kind = T({"melee": "Melee", "ranged": "Ranged", "magic": "Magic"}[res["kind"]])
+            out.configure(text=(
+                f"{item_name(int(wv)) if wv.isdigit() else ''}  →  {mon_name(int(mv))} (lv {mon.get('level', '?')})\n\n"
+                f"{T('Attack')}: {res['attack_min']:,} - {res['attack_max']:,}   ({kind})\n"
+                f"{T('Defence')}: {res['defence']:,}\n"
+                f"{T('One hit')}: {res['hit_min']:,} - {res['hit_max']:,}\n"
+                f"HP: {res['hp']:,}   →   {T('about')} {res['hits']:,} {T('hits')}"))
+            return res
+        self.button(form, "Calculate", run, "ok", "Accent.TButton").grid(row=4, column=1, sticky="w", pady=8)
+        for var in v.values():
+            var.trace_add("write", run)
+        run()
+        win.v, win.run, win.out = v, run, out
+
+    # ------------------------------------------------------------------ 6: charts
+    def open_charts(self) -> None:
+        if not self._need_db():
+            return
+        win = self.tool_window("Charts", "980x640")
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=(12, 4))
+        tk.Label(top, text=T("Charts"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(side="left")
+        labels = [T(c[1]) for c in extras.CHARTS.values()]
+        v_what = tk.StringVar(value=labels[0])
+        cb = ttk.Combobox(top, textvariable=v_what, values=labels, state="readonly", width=26)
+        cb.pack(side="left", padx=14)
+        v_log = tk.BooleanVar(value=True)
+        tk.Checkbutton(top, text=T("Logarithmic scale"), variable=v_log, bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD,
+                       activebackground=G.BG, activeforeground=G.TEXT, highlightthickness=0,
+                       command=lambda: draw()).pack(side="left")
+        info = tk.Label(win, text="", bg=G.BG, fg=G.DIM, font=(G.UI, 9), anchor="w")
+        info.pack(fill="x", padx=16)
+        cv = tk.Canvas(win, bg="#14161b", highlightthickness=1, highlightbackground=G.LINE)
+        cv.pack(fill="both", expand=True, padx=16, pady=10)
+        st = {"pts": [], "odd": set(), "kind": "monster", "name": None, "screen": []}
+
+        def load(*_):
+            kind, _, field = list(extras.CHARTS.values())[labels.index(v_what.get())]
+            dat = self.dat_file(self.kind_file(kind))[1]
+            st["kind"], st["name"] = kind, self.name_fn(kind)
+            st["pts"] = extras.chart_points(kind, dat, field)
+            st["odd"] = extras.outliers(st["pts"])
+            draw()
+
+        def draw(*_):
+            import math
+            cv.delete("all")
+            pts = st["pts"]
+            w, h = max(cv.winfo_width(), 400), max(cv.winfo_height(), 300)
+            L, R, Tp, B = 70, 20, 16, 34
+            if not pts:
+                return
+            xs = [p[1] for p in pts]
+            ys = [p[2] for p in pts]
+            x0, x1 = min(xs), max(xs) or 1
+            f = (lambda y: math.log10(max(y, 1))) if v_log.get() else (lambda y: y)
+            y0, y1 = (f(min(ys)) if v_log.get() else 0), f(max(ys)) or 1
+            sx = lambda x: L + (x - x0) / max(1, x1 - x0) * (w - L - R)
+            sy = lambda y: h - B - (f(y) - y0) / max(1e-9, y1 - y0) * (h - Tp - B)
+            for k in range(6):
+                yy = Tp + k * (h - Tp - B) / 5
+                val = y1 - k * (y1 - y0) / 5
+                val = 10 ** val if v_log.get() else val
+                cv.create_line(L, yy, w - R, yy, fill="#242833")
+                cv.create_text(L - 8, yy, text=f"{val:,.0f}", anchor="e", fill=G.DIM, font=(G.UI, 8))
+            for lv in range(x0 - x0 % 10, x1 + 1, 10):
+                if lv >= x0:
+                    cv.create_text(sx(lv), h - B + 12, text=str(lv), fill=G.DIM, font=(G.UI, 8))
+            cv.create_text((L + w - R) / 2, h - 8, text=T("level"), fill=G.DIM, font=(G.UI, 8))
+            st["screen"] = []
+            for vnum, lv, val in sorted(pts, key=lambda p: p[0] in st["odd"]):
+                x, y = sx(lv), sy(val)
+                odd = vnum in st["odd"]
+                cv.create_oval(x - 3, y - 3, x + 3, y + 3, fill=G.RED if odd else G.BLUE, outline="")
+                st["screen"].append((x, y, vnum, lv, val))
+            info.configure(text=f"{len(pts):,} " + T("records") + f"  ·  {len(st['odd'])} " +
+                           T("far from the others of their level (red)") + "  ·  " +
+                           T("move the mouse over a dot, click to open it"))
+
+        def near(e):
+            best, bd = None, 64
+            for x, y, vnum, lv, val in st["screen"]:
+                d = (x - e.x) ** 2 + (y - e.y) ** 2
+                if d < bd:
+                    best, bd = (vnum, lv, val), d
+            return best
+
+        def move(e):
+            cv.delete("tip")
+            p = near(e)
+            if p:
+                text = f"#{p[0]} {st['name'](p[0])}  ·  lv {p[1]}  ·  {p[2]:,.0f}"
+                cv.create_text(min(e.x + 12, cv.winfo_width() - 240), max(e.y - 12, 12), text=text, anchor="w",
+                               fill=G.TEXT, font=(G.UI, 9, "bold"), tags="tip")
+
+        def click(e):
+            p = near(e)
+            if p:
+                self.open_editor(st["kind"], str(p[0]))
+        cb.bind("<<ComboboxSelected>>", load)
+        cv.bind("<Motion>", move)
+        cv.bind("<Button-1>", click)
+        cv.bind("<Configure>", draw)
+        win.after(150, load)
+        win.st, win.load, win.v_what, win.cv = st, load, v_what, cv
+
+    # ------------------------------------------------------------------ 7: drop table of the whole game
+    def open_drop_table(self) -> None:
+        if not self._need_db():
+            return
+        rows = extras.drop_table(self.dat_file("monster.dat")[1], self.name_fn("item"), self.name_fn("monster"))
+        win = self.tool_window("Drop table", "960x620")
+        tk.Label(win, text=T("Drop table of the whole game"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=8)
+        flt = tk.StringVar()
+        tk.Label(top, text=T("Filter"), bg=G.BG, fg=G.DIM).pack(side="left")
+        ttk.Entry(top, textvariable=flt, width=28).pack(side="left", padx=6)
+        info = tk.Label(top, text="", bg=G.BG, fg=G.DIM)
+        info.pack(side="left", padx=10)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16)
+        tree = self.tree(box, ("item", "name", "monster", "level", "chance", "amount"), (70, 300, 280, 60, 80, 70),
+                         icon_col=False)
+        shown: list = []
+
+        def fill(*_):
+            tree.delete(*tree.get_children())
+            q = flt.get().strip().lower()
+            shown[:] = [r for r in rows if not q or q in r["item_name"].lower() or q in r["monster_name"].lower()
+                        or q in (str(r["item"]), str(r["monster"]))]
+            for n, r in enumerate(shown[:3000]):
+                tree.insert("", "end", iid=str(n), tags=("odd",) if n % 2 else (),
+                            values=(r["item"], r["item_name"], f"{r['monster']} {r['monster_name']}", r["level"],
+                                    f"{r['chance']:g}%", r["amount"]))
+            info.configure(text=f"{len(shown):,} " + T("drops") + (f"  ({T('first')} 3,000)" if len(shown) > 3000 else ""))
+
+        def save(path=None):
+            path = path or filedialog.asksaveasfilename(defaultextension=".csv", initialfile="drops.csv", parent=win,
+                                                        filetypes=[("Table for Excel", "*.csv")])
+            if path:
+                with open(path, "w", encoding="utf-8-sig", newline="") as f:
+                    f.write(extras.drops_csv(shown))
+                self.status.set(f"Saved {len(shown):,} drops to {path}")
+            return path
+
+        def open_mon(e=None):
+            sel = tree.selection()
+            if sel:
+                self.open_editor("monster", str(shown[int(sel[0])]["monster"]))
+        self.button(bar, "Export a table for Excel (CSV)…", save, "export").pack(side="right")
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        tree.bind("<Double-1>", open_mon)
+        flt.trace_add("write", fill)
+        fill()
+        win.rows, win.shown, win.save, win.flt = rows, shown, save, flt
+
+    # ------------------------------------------------------------------ 8: website
+    def export_site(self, out: str | None = None, title: str | None = None, icons: bool = True) -> dict | None:
+        if not self._need_db():
+            return None
+        if out is None:
+            title = simpledialog.askstring(T("Website"), T("Name of your server (shown at the top of the page)"),
+                                           initialvalue="My server", parent=self)
+            if not title:
+                return None
+            out = filedialog.askdirectory(title=T("Empty folder for the website"))
+            if not out:
+                return None
+        data = site.collect(self.gd)
+        icon_png = None
+        if icons:
+            try:
+                kind, entries = zlibnos.read_archive(self.gpath("NSipData.NOS"))
+                by = {e.id: e for e in entries}
+
+                def icon_png(ident):
+                    e = by.get(ident)
+                    img = zlibnos.image(kind, e.data()) if e else None
+                    return zlibnos.png(*img) if img and img[0] else None
+            except Exception:  # noqa: BLE001
+                icon_png = None
+        self.busy(True, "Writing the website…")
+        self.update()
+        try:
+            res = site.build(out, title or "My server", data, icon_png)
+        finally:
+            self.busy(False)
+        self.status.set(f"Website written to {out}: {res['items']:,} items, {res['monsters']:,} monsters, "
+                        f"{res['icons']:,} icons. Open index.html to see it.")
+        return res
+
+    # ------------------------------------------------------------------ 9: patch notes
+    def open_patch_notes(self) -> None:
+        data = history.load(self.history_path())
+        win = self.tool_window("Patch notes", "820x620")
+        tk.Label(win, text=T("Patch notes"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16,
+                                                                                               pady=(12, 0))
+        tk.Label(win, text=T("What changed since the day you pick, written out for your players. Made from the "
+                             "history of saved changes."), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=8)
+        days = sorted({b["time"][:10] for b in data})
+        v_from = tk.StringVar(value=days[-1] if days else "")
+        tk.Label(top, text=T("Since"), bg=G.BG, fg=G.DIM).pack(side="left")
+        ttk.Combobox(top, textvariable=v_from, values=days, state="readonly", width=14).pack(side="left", padx=6)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        text = tk.Text(win, bg=G.FIELD, fg=G.TEXT, insertbackground=G.TEXT, relief="flat", font=(G.MONO, 10),
+                       highlightthickness=0, wrap="word")
+        text.pack(fill="both", expand=True, padx=16)
+        fns: dict = {}
+
+        def name_of(kind, vnum):
+            try:
+                if kind not in fns:
+                    fns[kind] = self.name_fn(kind)
+                return fns[kind](int(vnum))
+            except Exception:  # noqa: BLE001
+                return ""
+
+        def make(*_):
+            picked = [b for b in data if b["time"][:10] >= v_from.get()]
+            notes = extras.patch_notes(picked, name_of, T("Patch notes"))
+            text.delete("1.0", "end")
+            text.insert("1.0", notes)
+            return notes
+
+        def copy():
+            self.clipboard_clear()
+            self.clipboard_append(text.get("1.0", "end").strip())
+            self.status.set("Copied.")
+
+        def save(path=None):
+            path = path or filedialog.asksaveasfilename(defaultextension=".md", initialfile="patch-notes.md",
+                                                        parent=win, filetypes=[("Text", "*.md *.txt")])
+            if path:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(text.get("1.0", "end").strip() + "\n")
+            return path
+        self.button(bar, "Copy", copy, None, "Accent.TButton").pack(side="right")
+        self.button(bar, "Save…", save, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        v_from.trace_add("write", make)
+        make()
+        win.text, win.make, win.v_from, win.save = text, make, v_from, save
+
+    # ------------------------------------------------------------------ 10: mod pack with a description, player kit
+    def modpack_dialog(self, pairs) -> None:
+        win = tk.Toplevel(self, bg=G.BG)
+        win.title(T("Mod pack"))
+        self._pack_win = win
+        tk.Label(win, text=T("Create mod pack"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).grid(
+            row=0, column=0, columnspan=3, sticky="w", padx=18, pady=(14, 8))
+        v = {k: tk.StringVar() for k in ("name", "author", "picture")}
+        v["name"].set("My mod")
+        for r, (key, label) in enumerate((("name", "Name"), ("author", "Author")), start=1):
+            tk.Label(win, text=T(label), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w", padx=18,
+                                                                              pady=4)
+            ttk.Entry(win, textvariable=v[key], width=44).grid(row=r, column=1, columnspan=2, sticky="w", padx=(0, 18))
+        tk.Label(win, text=T("Description"), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).grid(row=3, column=0, sticky="nw",
+                                                                                  padx=18, pady=4)
+        t_desc = tk.Text(win, width=44, height=5, bg=G.FIELD, fg=G.TEXT, insertbackground=G.TEXT, relief="flat",
+                         font=(G.UI, 10), highlightthickness=0, wrap="word")
+        t_desc.grid(row=3, column=1, columnspan=2, sticky="w", padx=(0, 18), pady=4)
+        tk.Label(win, text=T("Picture"), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).grid(row=4, column=0, sticky="w", padx=18)
+        ttk.Entry(win, textvariable=v["picture"], width=32).grid(row=4, column=1, sticky="w")
+        self.button(win, "Browse…", lambda: v["picture"].set(filedialog.askopenfilename(
+            parent=win, filetypes=[("Picture", "*.png *.jpg *.jpeg")]) or v["picture"].get()), None,
+            "Small.TButton").grid(row=4, column=2, sticky="w", padx=(6, 18))
+        v_kit = tk.BooleanVar(value=True)
+        tk.Checkbutton(win, text=T("Also make a folder for players (pack + file to double-click + readme)"),
+                       variable=v_kit, bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD, activebackground=G.BG,
+                       activeforeground=G.TEXT, highlightthickness=0).grid(row=5, column=0, columnspan=3, sticky="w",
+                                                                           padx=18, pady=8)
+
+        def create(out=None):
+            name = v["name"].get().strip() or "My mod"
+            out = out or filedialog.asksaveasfilename(
+                title="Save the mod pack", defaultextension=modpack.EXT, parent=win,
+                initialfile="".join(c if c.isalnum() or c in " ._-" else "_" for c in name) + modpack.EXT,
+                filetypes=[("NosTale mod pack", "*" + modpack.EXT)])
+            if not out:
+                return None
+            desc, author, pic, kit = t_desc.get("1.0", "end").strip(), v["author"].get().strip(), v["picture"].get(), \
+                v_kit.get()
+            win.destroy()
+            self.busy(True, "Building the mod pack…")
+
+            def work():
+                res = modpack.create(pairs, out, name, author, desc, pic or None)
+                kit_dir = None
+                if kit and res:
+                    kit_dir = os.path.splitext(out)[0] + " - for players"
+                    modpack.make_kit(out, kit_dir, sys.executable if getattr(sys, "frozen", False) else None)
+                return res, out, kit_dir
+            self.run_bg("pack_kit", work)
+            return out
+        bar = tk.Frame(win, bg=G.BG)
+        bar.grid(row=6, column=0, columnspan=3, sticky="e", padx=18, pady=(4, 14))
+        self.button(bar, "Create", create, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
+        win.v, win.t_desc, win.create, win.v_kit = v, t_desc, create, v_kit
+
+    # ------------------------------------------------------------------ 11: tutorial script and acts
+    def _special(self, name: str, cls):
+        path, e = self._entry(self.gpath("NSgtdData.NOS"), name)
+        if e is None:
+            raise FileNotFoundError(f"{name} not found in NSgtdData.NOS")
+        key = (path, e.name)
+        cur = self.pending.get(key)
+        if cur is None or not isinstance(cur[1], cls):
+            if cur is not None:
+                self.flush_pending(path)
+            self.pending[key] = (e, cls(nos.decode(e)))
+        return path, self.pending[key][1]
+
+    def open_scripts(self) -> None:
+        if not self._need_db():
+            return
+        try:
+            path, tut = self._special("tutorial.dat", scripts.Tutorial)
+            _, acts = self._special("act_desc.dat", scripts.Acts)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Tutorial", str(e))
+            return
+        lc = self.db_lang or "uk"
+        win = self.tool_window("Tutorial script and acts", "960x640")
+        tk.Label(win, text=T("Tutorial script and acts"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=920,
+                 text=T("The beginner's tutorial is a list of steps: talk to an NPC, give a quest, wait until it is "
+                        "done, pay the prize. On the right: the acts and how many parts each one has.")).pack(
+            anchor="w", padx=16)
+        body = tk.Frame(win, bg=G.BG)
+        body.pack(fill="both", expand=True, padx=16, pady=10)
+        right = tk.Frame(body, bg=G.BG, width=330)
+        right.pack(side="right", fill="y")
+        right.pack_propagate(False)
+        left = tk.Frame(body, bg=G.BG)
+        left.pack(side="left", fill="both", expand=True, padx=(0, 12))
+        form = self.card(left)
+        form.pack(side="bottom", fill="x", pady=(8, 0))
+        steps = self.tree(left, ("script", "step", "does", "with", "meaning"), (60, 60, 110, 110, 280), icon_col=False)
+        quest_name = self.name_fn("quest")
+        _, talk_lf = self.lang_file(lc, "npctalk")
+        try:
+            talk = self.talk_file()[1]
+        except Exception:  # noqa: BLE001
+            talk = None
+        v = {k: tk.StringVar() for k in ("number", "command", "args")}
+        for c, (key, label, w) in enumerate((("number", "Step", 6), ("command", "Does", 14), ("args", "With", 16))):
+            tk.Label(form, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=0, column=c * 2, padx=(12, 4),
+                                                                                  pady=8)
+            if key == "command":
+                ttk.Combobox(form, textvariable=v[key], values=list(scripts.COMMANDS), width=w).grid(row=0,
+                                                                                                    column=c * 2 + 1)
+            else:
+                ttk.Entry(form, textvariable=v[key], width=w).grid(row=0, column=c * 2 + 1)
+        st = {"rows": {}}
+
+        def meaning(s):
+            first = s["args"].split()[0] if s["args"].split() else ""
+            base = T(scripts.COMMANDS.get(s["command"], ""))
+            try:
+                if s["command"] in ("quest", "q_complete", "q_pay") and first.isdigit():
+                    return f"{base}: {quest_name(int(first))}"
+                if s["command"] == "talk" and first.isdigit() and talk is not None and talk_lf is not None:
+                    return f"{base}: {talk_lf.get(talk.title_key(int(first)))}"
+            except Exception:  # noqa: BLE001
+                pass
+            return base
+
+        def fill(keep=None):
+            steps.delete(*steps.get_children())
+            st["rows"] = {}
+            for n, s in enumerate(tut.steps()):
+                st["rows"][s["line"]] = s
+                steps.insert("", "end", iid=str(s["line"]), tags=("odd",) if n % 2 else (),
+                             values=(s["script"], s["number"], s["command"], s["args"], meaning(s)))
+            if keep is not None and steps.exists(str(keep)):
+                steps.selection_set(str(keep))
+                steps.see(str(keep))
+
+        def pick(e=None):
+            sel = steps.selection()
+            if sel:
+                s = st["rows"][int(sel[0])]
+                v["number"].set(str(s["number"]))
+                v["command"].set(s["command"])
+                v["args"].set(s["args"])
+
+        def apply():
+            sel = steps.selection()
+            if not sel:
+                return
+            try:
+                tut.set_step(int(sel[0]), int(v["number"].get()), v["command"].get(), v["args"].get())
+            except ValueError:
+                messagebox.showerror("Check the numbers", "Use whole numbers.", parent=win)
+                return
+            if tut.changed:
+                self.mark_dirty(path, "tutorial step")
+            fill(int(sel[0]))
+
+        def add():
+            sel = steps.selection()
+            if not sel:
+                return
+            s = st["rows"][int(sel[0])]
+            line = tut.insert_after(int(sel[0]), s["number"] + 1, "time", "1")
+            self.mark_dirty(path, "new tutorial step")
+            fill(line)
+            pick()
+
+        def delete():
+            sel = steps.selection()
+            if sel:
+                tut.delete(int(sel[0]))
+                self.mark_dirty(path, "tutorial step removed")
+                fill()
+        b = tk.Frame(form, bg=G.PANEL)
+        b.grid(row=1, column=0, columnspan=6, sticky="w", padx=12, pady=(0, 8))
+        self.button(b, "Apply", apply, "ok", "Accent.TButton").pack(side="left")
+        self.button(b, "+ Step after this", add, None, "Small.TButton").pack(side="left", padx=8)
+        self.button(b, "Delete line", delete, "warn", "Ghost.TButton").pack(side="left")
+        # acts
+        apath, alf = self.lang_file(lc, "act_desc")
+        tk.Label(right, text=T("Acts"), bg=G.BG, fg=G.DIM, font=(G.UI, 9, "bold")).pack(anchor="w")
+        abox = tk.Frame(right, bg=G.BG, height=330)
+        abox.pack(fill="x")
+        abox.pack_propagate(False)
+        atree = self.tree(abox, ("act", "part", "amount"), (150, 60, 70), icon_col=False)
+        aform = self.card(right)
+        aform.pack(fill="x", pady=8)
+        av = {k: tk.StringVar() for k in ("title", "amount")}
+        tk.Label(aform, text=T("Title") + f" ({lc})", bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=0, column=0,
+                                                                                              padx=10, pady=4, sticky="w")
+        ttk.Entry(aform, textvariable=av["title"], width=26).grid(row=0, column=1, padx=(0, 10))
+        tk.Label(aform, text=T("Amount"), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=1, column=0, padx=10, pady=4,
+                                                                                  sticky="w")
+        ttk.Entry(aform, textvariable=av["amount"], width=8).grid(row=1, column=1, sticky="w")
+        ast = {"parts": {}}
+        gpath = path
+
+        def afill(keep=None):
+            atree.delete(*atree.get_children())
+            titles = acts.titles()
+            ast["parts"] = {}
+            for n, p in enumerate(acts.parts()):
+                ast["parts"][p["line"]] = p
+                name = alf.get(titles.get(p["act"], "")) if alf else ""
+                atree.insert("", "end", iid=str(p["line"]), tags=("odd",) if n % 2 else (),
+                             values=(f"{p['act']} {name}", p["part"], p["amount"]))
+            if keep is not None and atree.exists(str(keep)):
+                atree.selection_set(str(keep))
+
+        def apick(e=None):
+            sel = atree.selection()
+            if sel:
+                p = ast["parts"][int(sel[0])]
+                av["amount"].set(str(p["amount"]))
+                av["title"].set(alf.get(acts.titles().get(p["act"], "")) if alf else "")
+
+        def aapply():
+            sel = atree.selection()
+            if not sel:
+                return
+            p = ast["parts"][int(sel[0])]
+            try:
+                acts.set_part(p["line"], p["act"], p["part"], int(av["amount"].get()))
+                key = acts.titles().get(p["act"])
+                if alf and key and av["title"].get() != alf.get(key):
+                    alf.set(key, av["title"].get())
+                    self.mark_dirty(apath, f"title of act {p['act']}")
+            except ValueError:
+                messagebox.showerror("Check the numbers", "Use whole numbers.", parent=win)
+                return
+            except UnicodeEncodeError:
+                messagebox.showerror("Character not allowed", f"The {lc} game files cannot store “{av['title'].get()}”.",
+                                     parent=win)
+                return
+            if acts.changed:
+                self.mark_dirty(gpath, f"act {p['act']} part {p['part']}")
+            afill(p["line"])
+        self.button(aform, "Apply", aapply, "ok", "Accent.TButton").grid(row=2, column=1, sticky="w", pady=8)
+        steps.bind("<<TreeviewSelect>>", pick)
+        atree.bind("<<TreeviewSelect>>", apick)
+        fill()
+        afill()
+        win.steps, win.v, win.apply, win.add, win.delete, win.tut = steps, v, apply, add, delete, tut
+        win.atree, win.av, win.aapply, win.acts = atree, av, aapply, acts
+
+    # ------------------------------------------------------------------ 12: missing translations
+    def _lang_tables(self, code: str) -> dict:
+        """Every text table of one language as editable LangFile objects: {table: LangFile}."""
+        arc = self.gpath(f"NSlangData_{code.upper()}.NOS")
+        if not os.path.isfile(arc):
+            return {}
+        out = {}
+        kind, entries = self._read_any(arc)[1:]
+        for e in entries:
+            parts = e.name[:-4].split("_", 3)
+            if len(parts) == 4 and parts[0] == "" and parts[1] == "code":
+                lf = self.lang_file(code, parts[3])[1]
+                if lf is not None:
+                    out[parts[3]] = lf
+        return out
+
+    def open_missing(self) -> None:
+        if not self._need_db():
+            return
+        main_code = self.db_lang or "uk"
+        others = [(c, n) for c, n in G.LANGS if c != main_code and os.path.isfile(self.gpath(f"NSlangData_{c.upper()}.NOS"))]
+        if not others:
+            messagebox.showinfo("Translations", "No NSlangData_*.NOS files in the game folder.")
+            return
+        win = self.tool_window("Missing translations", "900x600")
+        tk.Label(win, text=T("Missing translations"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=860,
+                 text=T("Texts the database language has and another language lacks. Fill them with the original "
+                        "text so nothing shows up empty, or save them as a table, have it translated, and read it "
+                        "back. Nothing is sent anywhere by this program.")).pack(anchor="w", padx=16)
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=8)
+        labels = [f"{n} ({c})" for c, n in others]
+        v_lang = tk.StringVar(value=labels[0])
+        cb = ttk.Combobox(top, textvariable=v_lang, values=labels, state="readonly", width=20)
+        cb.pack(side="left")
+        info = tk.Label(top, text="", bg=G.BG, fg=G.TEXT, font=(G.UI, 10, "bold"))
+        info.pack(side="left", padx=12)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16)
+        tree = self.tree(box, ("table", "key", "text"), (130, 110, 580), icon_col=False)
+        st = {"rows": [], "code": None, "other": {}}
+        main = self._lang_tables(main_code)
+
+        def load(*_):
+            code = others[labels.index(v_lang.get())][0]
+            st["code"], st["other"] = code, self._lang_tables(code)
+            st["rows"] = translate.missing(main, st["other"])
+            tree.delete(*tree.get_children())
+            for n, (table, key, text) in enumerate(st["rows"][:3000]):
+                tree.insert("", "end", values=(table, key, text.replace("[n]", " ")), tags=("odd",) if n % 2 else ())
+            info.configure(text=f"{len(st['rows']):,} " + T("texts are missing"))
+            return st["rows"]
+
+        def mark():
+            for table, lf in st["other"].items():
+                if lf.changed:
+                    self.mark_dirty(self.gpath(f"NSlangData_{st['code'].upper()}.NOS"), f"translations ({table})")
+
+        def fill():
+            done, bad = translate.fill_from_main(st["rows"], st["other"])
+            mark()
+            self.status.set(f"Filled {done:,} texts with the original" + (f"; {bad} could not be stored" if bad else ""))
+            load()
+            return done
+
+        def save(path=None):
+            path = path or filedialog.asksaveasfilename(defaultextension=".csv", parent=win,
+                                                        initialfile=f"missing_{st['code']}.csv",
+                                                        filetypes=[("Table for Excel", "*.csv")])
+            if path:
+                with open(path, "w", encoding="utf-8-sig", newline="") as f:
+                    f.write(translate.to_csv(st["rows"]))
+                self.status.set(f"Saved {len(st['rows']):,} texts to {path}")
+            return path
+
+        def read(path=None):
+            path = path or filedialog.askopenfilename(parent=win, filetypes=[("Table", "*.csv *.txt"),
+                                                                             ("All files", "*.*")])
+            if not path:
+                return None
+            raw = open(path, "rb").read()
+            try:
+                text = raw.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                text = raw.decode("cp1250", "replace")
+            res = translate.from_csv(text, st["other"])
+            mark()
+            messagebox.showinfo("Import", f"{res['done']} texts written, {res['empty']} rows had no translation." +
+                                ("\n\n" + "\n".join(f"{k}: {why}" for k, why in res["bad"][:10]) if res["bad"] else ""),
+                                parent=win)
+            load()
+            return res
+        self.button(bar, "Fill with the original text", fill, None, "Small.TButton").pack(side="right")
+        self.button(bar, "Import a table (CSV)…", read, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Export a table for Excel (CSV)…", save, "export").pack(side="right")
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        cb.bind("<<ComboboxSelected>>", load)
+        load()
+        win.st, win.load, win.fill, win.save, win.read, win.v_lang = st, load, fill, save, read, v_lang

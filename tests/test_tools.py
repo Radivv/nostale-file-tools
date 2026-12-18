@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import (backup, bulk, checks, effects, mappoints, refs, transfer, client, compare, datedit, history, i18n, npctalk, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
+from nostale_tools import (backup, bulk, calc, checks, effects, extras, modpack, plugins, scripts, site, translate, mappoints, refs, transfer, client, compare, datedit, history, i18n, npctalk, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
                            zlibnos)
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
@@ -919,6 +919,151 @@ class TransferPointsBackupTest(unittest.TestCase):
                 self.assertEqual(f.read(), b"one")
             backup.remove(dest)
             self.assertEqual(backup.list_all(data), [])
+
+
+class ExtrasTest(unittest.TestCase):
+    def test_marks_and_templates(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = extras.Marks(os.path.join(d, "marks.json"))
+            self.assertTrue(m.toggle("item", 5))
+            for v in range(50):
+                m.touch("monster", v)
+            m.touch("monster", 3)
+            again = extras.Marks(os.path.join(d, "marks.json"))
+            self.assertEqual((again.fav, again.recent[0], len(again.recent)), ([("item", "5")], ("monster", "3"), 40))
+            self.assertFalse(again.toggle("item", 5))
+            t = extras.Templates(os.path.join(d, "t.json"))
+            t.put("monster", "boss", {"hp": "9000", "aggressive": True})
+            t2 = extras.Templates(os.path.join(d, "t.json"))
+            self.assertEqual((t2.names("monster"), t2.get("monster", "boss")["hp"], t2.names("item")), (["boss"], "9000", []))
+            t2.remove("monster", "boss")
+            self.assertEqual(extras.Templates(os.path.join(d, "t.json")).names("monster"), [])
+
+    def test_patch_notes(self):
+        old = [nos.Entry(0, "monster.dat", True, nos.encode_dat(MON_DAT)),
+               nos.Entry(1, "Item.dat", True, nos.encode_dat(ITEM_DAT)),
+               nos.Entry(2, "_code_uk_Item.txt", True, nos.encode_dat(b"zts3e\tStick\r"))]
+        m = datedit.DatFile(MON_DAT)
+        f, o = gameedit.values("monster", m, 1)
+        gameedit.apply(m, 1, f, o, dict(o, hp=5000), gamedata.monster)
+        gameedit.set_drops(m, 1, [(2000, 9.0, 1), (7, 1.5, 2)])
+        it = datedit.DatFile(ITEM_DAT)
+        it.duplicate(1, 50)
+        it.remove(2)
+        new = [nos.Entry(0, "monster.dat", True, nos.encode_dat(m.to_bytes())),
+               nos.Entry(1, "Item.dat", True, nos.encode_dat(it.to_bytes())),
+               nos.Entry(2, "_code_uk_Item.txt", True, nos.encode_dat(b"zts3e\tBig stick\r"))]
+        notes = extras.patch_notes([{"time": "2026-01-01", "changes": history.diff_entries(old, new)}],
+                                   lambda k, v: {"1": "Rat", "50": "New sword"}.get(str(v), ""))
+        self.assertIn("- **Rat** (#1): HP 765 → 5000; Drops 2000 (9% ×1) → 2000 (9% ×1), 7 (1.5% ×2)", notes)
+        self.assertIn("- New: **New sword** (#50)", notes)
+        self.assertIn("- Removed: #2", notes)
+        self.assertIn("_1 texts were changed or added._", notes)
+        self.assertIn("Nothing changed.", extras.patch_notes([]))
+
+    def test_drop_table_and_charts(self):
+        m = datedit.DatFile(MON_DAT)
+        rows = extras.drop_table(m, {2000: "Seed"}.get, {1: "Rat"}.get)
+        self.assertEqual(rows, [{"item": 2000, "item_name": "Seed", "monster": 1, "monster_name": "Rat", "level": 22,
+                                 "chance": 9.0, "amount": 1}])
+        self.assertEqual(extras.drops_csv(rows).splitlines()[1], "2000;Seed;1;Rat;22;9;1")
+        self.assertEqual(extras.chart_points("monster", m, "hp"), [(1, 22, 765.0)])
+        pts = [(i, 10, 100.0) for i in range(8)] + [(99, 10, 5000.0), (98, 11, 2.0)]
+        self.assertEqual(extras.outliers(pts), {99, 98})
+
+    def test_calc(self):
+        self.assertEqual([calc.base_attack(c, 1) for c in range(5)], [10, 10, 60, 10, 10])
+        self.assertEqual((calc.base_attack(0, 30), calc.base_attack(1, 99) > calc.base_attack(1, 50)), (39, True))
+        r = calc.estimate(1, 1, 20, 30, {"hp": 100, "close_defence": 5})
+        self.assertEqual((r["attack_min"], r["attack_max"], r["hit_min"], r["hit_max"], r["hits"]), (30, 40, 25, 35, 4))
+        self.assertEqual(calc.estimate(3, 1, 0, 0, {"hp": 50, "magic_defence": 999})["hit_min"], 1)
+
+    def test_translate(self):
+        main = {"Item": datedit.LangFile(b"zts1e\tStick\rzts2e\tClub\rzts3e\t\r")}
+        other = {"Item": datedit.LangFile(b"zts1e\tKij\r", "cp1250")}
+        rows = translate.missing(main, other)
+        self.assertEqual(rows, [("Item", "zts2e", "Club")])
+        table = translate.to_csv(rows)
+        res = translate.from_csv(table, other)
+        self.assertEqual((res["done"], res["empty"]), (0, 1))
+        res = translate.from_csv(table.replace("Club;", "Club;Pa\u0142ka"), other)
+        self.assertEqual((res["done"], other["Item"].get("zts2e")), (1, "Pa\u0142ka"))
+        self.assertEqual(translate.missing(main, other), [])
+        other2 = {"Item": datedit.LangFile(b"zts1e\tKij\r", "cp1250")}
+        self.assertEqual(translate.fill_from_main(rows, other2), (1, 0))
+        self.assertTrue(translate.from_csv("a;b\n1;2", other)["bad"])
+
+    def test_scripts(self):
+        raw = b"# note\r\rscript 1 \t\r\t\r#first\r10\ttalk 9000\r20\tweb t01\r#30\tquest 5\r40\tquest 1500\r\rscript 2\r10\ttime 3\r~\r"
+        t = scripts.Tutorial(raw)
+        self.assertEqual(t.to_bytes(), raw)
+        self.assertEqual([(s["script"], s["number"], s["command"], s["args"]) for s in t.steps()],
+                         [(1, 10, "talk", "9000"), (1, 20, "web", "t01"), (1, 40, "quest", "1500"), (2, 10, "time", "3")])
+        first = t.steps()[0]["line"]
+        t.set_step(first, 10, "talk", "9001")
+        t.insert_after(first, 11, "time", "2")
+        self.assertIn(b"10\ttalk 9001\r11\ttime 2\r20\tweb t01", t.to_bytes())
+        t.delete(first + 1)
+        self.assertEqual(len(t.steps()), 4)
+        araw = b"# Act Data\rData 1 1 1 10\rData 2 1 2 6\rend\r# Title\rA\t1\tzts1e\r~\r"
+        a = scripts.Acts(araw)
+        self.assertEqual((a.to_bytes(), a.titles(), a.parts()[1]["amount"]), (araw, {1: "zts1e"}, 6))
+        a.set_part(a.parts()[0]["line"], 1, 1, 12)
+        self.assertIn(b"Data 1 1 1 12\r", a.to_bytes())
+
+    def test_site_and_kit(self):
+        gd = {"items": {"1": {"name": "Stick", "price": 70, "icon": 3, "damage_min": 20, "description": "A stick"},
+                        "2": {"name": "", "price": 1}},
+              "monsters": {"5": {"name": "Rat", "level": 3, "hp": 100, "close_defence": 4,
+                                 "drops": [{"item": 1, "chance_percent": 9.0, "amount": 2},
+                                           {"item": 9, "chance_percent": 0.0, "amount": 0}]}}}
+        data = site.collect(gd)
+        self.assertEqual((len(data["items"]), data["items"][0]["stats"], data["monsters"][0]["drops"]),
+                         (1, {"Price": 70, "Damage min": 20}, [[1, 9.0, 2]]))
+        with tempfile.TemporaryDirectory() as d:
+            res = site.build(os.path.join(d, "www"), "My <server>", data, {3: b"png"}.get)
+            self.assertEqual(res, {"items": 1, "monsters": 1, "icons": 1})
+            page = open(os.path.join(d, "www", "index.html"), encoding="utf-8").read()
+            self.assertIn("My &lt;server&gt;", page)
+            self.assertNotIn("__TITLE__", page)
+            self.assertTrue(open(os.path.join(d, "www", "data.js"), encoding="utf-8").read().startswith("const DATA = {"))
+            self.assertTrue(os.path.isfile(os.path.join(d, "www", "icons", "3.png")))
+            # player kit
+            root = os.path.join(d, "game")
+            os.makedirs(os.path.join(root, "NostaleData"))
+            cur = os.path.join(root, "EWSF.EWS")
+            with open(cur, "wb") as f:
+                f.write(b"A" * 10 + b"ZZ" + b"A" * 52)
+            with open(cur + ".bak", "wb") as f:
+                f.write(b"A" * 64)
+            pack = os.path.join(d, "m.ntmod")
+            modpack.create(modpack.find_pairs(root), pack, "RG Mod", "RG", "Makes it better.")
+            info = modpack.describe(pack)
+            self.assertEqual((info["name"], info["description"]), ("RG Mod", "Makes it better."))
+            files = modpack.make_kit(pack, os.path.join(d, "kit"))
+            self.assertEqual(files, ["m.ntmod", "Install mod.bat", "README.txt"])
+            self.assertIn('--apply "m.ntmod"', open(os.path.join(d, "kit", "Install mod.bat")).read())
+            self.assertIn("Makes it better.", open(os.path.join(d, "kit", "README.txt"), encoding="utf-8").read())
+
+    def test_plugins(self):
+        class App:
+            tools = []
+
+            def add_tool(self, label, fn):
+                self.tools.append(label)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "plugins"))
+            with open(os.path.join(d, "plugins", "good.py"), "w") as f:
+                f.write("def register(app):\n    app.add_tool('Hello', lambda: None)\n")
+            with open(os.path.join(d, "plugins", "bad.py"), "w") as f:
+                f.write("x = 1\n")
+            import contextlib
+            import io
+            app = App()
+            with contextlib.redirect_stderr(io.StringIO()):
+                res = dict(plugins.load_all(app, d))
+            self.assertEqual((res["good.py"], app.tools), ("ok", ["Hello"]))
+            self.assertTrue(res["bad.py"].startswith("AttributeError"))
 
 
 if __name__ == "__main__":

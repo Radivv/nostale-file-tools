@@ -1,0 +1,226 @@
+"""Small helpers around the database: favourites, templates, patch notes, the drop table, chart data.
+
+Written from scratch for this project.
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import os
+import statistics
+
+from . import gameedit
+from .datedit import DatFile
+
+FILE_KIND = {"Item.dat": "item", "monster.dat": "monster", "Skill.dat": "skill", "Card.dat": "buff",
+             "quest.dat": "quest", "qstprize.dat": "prize", "team.dat": "team", "fish.dat": "fish"}
+
+
+# ---------------------------------------------------------------- small json stores
+def _load(path: str, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def _save(path: str, data) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+class Marks:
+    """Favourites and recently opened records of one client: lists of [kind, vnum]."""
+    def __init__(self, path: str) -> None:
+        self.path = path
+        d = _load(path, {})
+        self.fav = [tuple(x) for x in d.get("fav", [])]
+        self.recent = [tuple(x) for x in d.get("recent", [])]
+
+    def save(self) -> None:
+        _save(self.path, {"fav": self.fav, "recent": self.recent})
+
+    def toggle(self, kind: str, vnum) -> bool:
+        key = (kind, str(vnum))
+        if key in self.fav:
+            self.fav.remove(key)
+            on = False
+        else:
+            self.fav.insert(0, key)
+            on = True
+        self.save()
+        return on
+
+    def touch(self, kind: str, vnum, keep: int = 40) -> None:
+        key = (kind, str(vnum))
+        if key in self.recent:
+            self.recent.remove(key)
+        self.recent.insert(0, key)
+        del self.recent[keep:]
+        self.save()
+
+
+class Templates:
+    """Named sets of field values per kind: {kind: {name: {field id: value}}}."""
+    def __init__(self, path: str) -> None:
+        self.path = path
+        self.data = _load(path, {})
+
+    def names(self, kind: str) -> list[str]:
+        return sorted(self.data.get(kind, {}))
+
+    def get(self, kind: str, name: str) -> dict:
+        return dict(self.data.get(kind, {}).get(name, {}))
+
+    def put(self, kind: str, name: str, values: dict) -> None:
+        self.data.setdefault(kind, {})[name] = values
+        _save(self.path, self.data)
+
+    def remove(self, kind: str, name: str) -> None:
+        self.data.get(kind, {}).pop(name, None)
+        _save(self.path, self.data)
+
+
+# ---------------------------------------------------------------- patch notes
+def _values(kind: str, block: str) -> dict:
+    """{label: value} of a record given as text."""
+    d = DatFile(block.encode("latin-1"))
+    if not d.index:
+        return {}
+    v = next(iter(d.index))
+    fields, vals = gameedit.values(kind, d, v)
+    out = {}
+    for f in fields:
+        if f[0] not in vals:
+            continue
+        x = vals[f[0]]
+        if f[2] == "choice" and isinstance(f[5], dict):
+            x = f[5].get(x, x)
+        elif f[2] == "flag":
+            x = "yes" if x else "no"
+        out[f[1]] = x
+    if kind == "monster":
+        try:
+            out["Drops"] = ", ".join(f"{i} ({c:g}% ×{a})" for i, c, a in gameedit.get_drops(d, v)) or "none"
+        except KeyError:
+            pass
+    return out
+
+
+def patch_notes(batches: list[dict], name_of=None, title: str = "Patch notes") -> str:
+    """Readable list of what changed, from history batches (oldest first). name_of(kind, vnum) -> name."""
+    first: dict = {}          # (file, type, key) -> oldest "old", newest "new"
+    for b in batches:
+        for ch in b["changes"]:
+            k = (ch["file"], ch["type"], ch["key"])
+            if k in first:
+                first[k]["new"] = ch["new"]
+            else:
+                first[k] = {"old": ch["old"], "new": ch["new"]}
+    sections: dict[str, list[str]] = {}
+    texts = 0
+    for (file, typ, key), ch in first.items():
+        if ch["old"] == ch["new"]:
+            continue
+        if typ == "line":
+            texts += 1
+            continue
+        kind = FILE_KIND.get(file)
+        if not kind:
+            sections.setdefault("Other data", []).append(f"- {file}: record {key} changed")
+            continue
+        nm = (name_of(kind, key) if name_of else "") or ""
+        label = f"**{nm}** (#{key})" if nm else f"#{key}"
+        head = gameedit.KINDS[kind]["title"] + "s"
+        if ch["old"] is None:
+            sections.setdefault(head, []).append(f"- New: {label}")
+            continue
+        if ch["new"] is None:
+            sections.setdefault(head, []).append(f"- Removed: {label}")
+            continue
+        try:
+            a, b = _values(kind, ch["old"]), _values(kind, ch["new"])
+        except Exception:  # noqa: BLE001
+            a, b = {}, {}
+        diff = [f"{k} {a[k]} → {b[k]}" for k in b if k in a and a[k] != b[k]]
+        sections.setdefault(head, []).append(f"- {label}: " + ("; ".join(diff) if diff else "changed"))
+    out = [f"# {title}", ""]
+    for head in sorted(sections):
+        out += [f"## {head}", *sections[head], ""]
+    if texts:
+        out += [f"_{texts} texts were changed or added._", ""]
+    if len(out) == 2:
+        out.append("Nothing changed.")
+    return "\n".join(out).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------- drop table
+def drop_table(monsters: DatFile, item_name=None, monster_name=None) -> list[dict]:
+    """Every drop of every monster: {item, item_name, monster, monster_name, level, chance, amount}."""
+    rows = []
+    for v in sorted(monsters.vnums()):
+        try:
+            drops = gameedit.get_drops(monsters, v)
+        except KeyError:
+            continue
+        if not drops:
+            continue
+        try:
+            level = int(monsters.get(v, "LEVEL", 2))
+        except (KeyError, ValueError):
+            level = 0
+        for item, chance, amount in drops:
+            rows.append({"item": item, "item_name": (item_name(item) if item_name else "") or "",
+                         "monster": v, "monster_name": (monster_name(v) if monster_name else "") or "",
+                         "level": level, "chance": chance, "amount": amount})
+    rows.sort(key=lambda r: (r["item"], -r["chance"]))
+    return rows
+
+
+def drops_csv(rows: list[dict]) -> str:
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    w.writerow(["item", "item name", "monster", "monster name", "monster level", "chance %", "amount"])
+    for r in rows:
+        w.writerow([r["item"], r["item_name"], r["monster"], r["monster_name"], r["level"], f"{r['chance']:g}",
+                    r["amount"]])
+    return buf.getvalue()
+
+
+# ---------------------------------------------------------------- charts
+CHARTS = {"hp": ("monster", "Monster HP by level", "hp"), "xp": ("monster", "Monster XP by level", "xp"),
+          "price": ("item", "Item price by level", "price")}
+
+
+def chart_points(kind: str, dat: DatFile, field: str) -> list[tuple[int, int, float]]:
+    """(vnum, level, value) of every record that has both."""
+    fn = gameedit.KINDS[kind]["fn"]
+    out = []
+    for v in dat.vnums():
+        d = fn(dat.record(v))
+        lv, val = d.get("level"), d.get(field)
+        if lv is None or val is None or lv <= 0 or val <= 0:
+            continue
+        out.append((v, int(lv), float(val)))
+    return out
+
+
+def outliers(points: list[tuple[int, int, float]], factor: float = 10.0) -> set[int]:
+    """vnums whose value is far from the middle value of their level (and its neighbours)."""
+    by: dict[int, list[float]] = {}
+    for _, lv, val in points:
+        by.setdefault(lv, []).append(val)
+    out = set()
+    for v, lv, val in points:
+        near = [x for d in (-2, -1, 0, 1, 2) for x in by.get(lv + d, [])]
+        if len(near) < 4:
+            continue
+        mid = statistics.median(near)
+        if mid > 0 and (val > mid * factor or val < mid / factor):
+            out.add(v)
+    return out

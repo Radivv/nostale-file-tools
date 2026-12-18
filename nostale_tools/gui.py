@@ -25,6 +25,7 @@ from . import (__version__, client, compare, datedit, gamedata, gameedit, icons,
                zlibnos)
 
 from . import backup, bulk, checks, effects, history, i18n, mappoints, refs, transfer, world
+from .gui_more import MoreMixin
 from .gui_tools import ToolsMixin
 from .i18n import M, T
 
@@ -118,7 +119,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(ToolsMixin, tk.Tk):
+class App(MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -175,6 +176,7 @@ class App(ToolsMixin, tk.Tk):
         self.show("home")
         self.after(150, self._startup)
         self.after(100, self._poll)
+        self.after(300, self.load_plugins)
 
     # ======================================================== look
     def _icons(self) -> None:
@@ -1456,7 +1458,10 @@ class App(ToolsMixin, tk.Tk):
         c.bind("<Button-4>", lambda e: self._map_zoom(e, 1))
         c.bind("<Button-5>", lambda e: self._map_zoom(e, -1))
         c.bind("<Configure>", lambda e: self.map_draw())
-        self.bind_all("<Control-z>", lambda e: self.map_undo() if self.current == "maps" else None)
+        self.bind_all("<Control-z>", lambda e: self.map_undo() if self.current == "maps" else (
+            self.undo_record() if self.current == "database" and not isinstance(e.widget, (tk.Text, tk.Entry)) else None))
+        self.bind_all("<Control-y>", lambda e: self.redo_record() if self.current == "database" and not isinstance(
+            e.widget, (tk.Text, tk.Entry)) else None)
         self.mp_hint = tk.Label(mid, text="", bg=BG, fg=FAINT, font=(UI, 9), anchor="w")
         self.mp_hint.pack(fill="x", pady=(6, 0))
 
@@ -2167,6 +2172,9 @@ class App(ToolsMixin, tk.Tk):
         self.button(eb, "New from this…", self.duplicate_selected, None, "Small.TButton").pack(side="left", padx=6)
         eb2 = tk.Frame(det, bg=PANEL)
         eb2.pack(fill="x", padx=14, pady=(0, 6))
+        self.fav_btn = self.button(eb2, "☆", self.fav_toggle_selected, None, "Ghost.TButton")
+        self.fav_btn.configure(width=3)
+        self.fav_btn.pack(side="left", padx=(0, 6))
         self.button(eb2, "Where used…", self.where_used_selected, None, "Ghost.TButton").pack(side="left")
         self.button(eb2, "Delete…", self.delete_selected, "warn", "Ghost.TButton").pack(side="left", padx=6)
         self.dt_fields = tk.Text(det, bg=PANEL, fg=TEXT, relief="flat", height=8, font=(UI, 9), wrap="word",
@@ -2287,7 +2295,7 @@ class App(ToolsMixin, tk.Tk):
         if key == "drops":
             head, widths = ["vnum", "level", "monster", "drops"], [70, 60, 220, 120]
         self.db_tree = self.tree(self.db_box, tuple(head), tuple(widths))
-        self.db_tree.bind("<<TreeviewSelect>>", lambda e: self.db_details())
+        self.db_tree.bind("<<TreeviewSelect>>", lambda e: (self.db_details(), self.fav_refresh()))
         self.db_fill()
 
     def db_fill(self) -> None:
@@ -2585,8 +2593,9 @@ class App(ToolsMixin, tk.Tk):
         win = tk.Toplevel(self)
         win.title(f"Edit {kind} #{vnum}")
         win.configure(bg=BG)
-        win.transient(self)
         self._editor = win
+        self.place_editor(win)
+        self.touch_record(kind, vnum)
         tk.Label(win, text=f"{T(info['title'])} #{vnum}", bg=BG, fg=ACCENT,
                  font=(UI, 13, "bold")).pack(anchor="w", padx=18, pady=(14, 6))
         top = tk.Frame(win, bg=BG)
@@ -2680,6 +2689,7 @@ class App(ToolsMixin, tk.Tk):
 
         def save() -> None:
             new = {}
+            snap = self.snap_record(kind, vnum)
             try:
                 for fid, label, fkind, _, _, extra in fields:
                     if fid not in widgets:
@@ -2723,6 +2733,7 @@ class App(ToolsMixin, tk.Tk):
                 self.mark_dirty(path, f"{kind} {vnum}")
             if lf and lf.changed:
                 self.mark_dirty(lpath, f"name of {kind} {vnum}")
+            self.push_undo(snap)
             win.destroy()
             self._after_game_edit(kind, vnum)
 
@@ -2730,6 +2741,9 @@ class App(ToolsMixin, tk.Tk):
         bar.pack(fill="x", padx=18, pady=(6, 14))
         self.button(bar, "Apply", save, "ok", "Accent.TButton").pack(side="right")
         self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
+        tb = self.button(bar, "Template ▾", None, None, "Small.TButton")
+        tb.configure(command=lambda: self.template_menu(tb, kind, fields, widgets))
+        tb.pack(side="left")
         win.do_save = save
         win.t_fish = t_fish
         win.widgets = widgets
@@ -3259,14 +3273,20 @@ class App(ToolsMixin, tk.Tk):
             messagebox.showinfo("Mod pack", "Nothing to pack yet.\n\nA pack holds the difference between your files "
                                 "and their .bak originals - change something and save it first.")
             return
-        out = filedialog.asksaveasfilename(title="Save the mod pack", defaultextension=modpack.EXT,
-                                           initialfile="my-mod" + modpack.EXT,
-                                           filetypes=[("NosTale mod pack", "*" + modpack.EXT)])
-        if not out:
+        self.modpack_dialog(pairs)
+
+    def _done_pack_kit(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Mod pack failed", str(err))
             return
-        name = os.path.splitext(os.path.basename(out))[0]
-        self.busy(True, "Building the mod pack…")
-        self.run_bg("pack", lambda: (modpack.create(pairs, out, name), out))
+        res, out, kit = result
+        if not res:
+            self.status.set("Mod pack: no differences found.")
+            return
+        self.status.set(f"Mod pack saved ({human(os.path.getsize(out))}): " +
+                        ", ".join(f"{k.split('/')[-1]} {v}" for k, v in res.items()) +
+                        (f"   ·   player kit: {kit}" if kit else ""))
 
     def _done_pack(self, result, err) -> None:
         self.busy(False)
@@ -3559,6 +3579,8 @@ class App(ToolsMixin, tk.Tk):
         self.header(page, "info", "About", f"NosTale File Tools {__version__} by RG.LAB - free and open source.")
         wrap = tk.Frame(page, bg=BG)
         wrap.pack(fill="both", expand=True, padx=26)
+        tk.Label(wrap, text=T("Plugins folder") + ":  " + self.plugin_folder(), bg=BG, fg=FAINT, font=(UI, 8)).pack(
+            side="bottom", anchor="w", pady=(0, 6))
         c = self.card(wrap)
         c.pack(fill="x")
         tk.Label(c, image=self.ic("app", 64), bg=PANEL).pack(side="left", padx=20, pady=14)
@@ -3621,7 +3643,48 @@ class App(ToolsMixin, tk.Tk):
                 w.bind("<Button-1>", lambda e, u=url: webbrowser.open(u))
 
 
+def apply_pack_only(pack: str, game_root: str | None = None) -> int:
+    """`NosTaleFileTools.exe --apply pack.ntmod [game folder]`: put a mod pack on the game, with message boxes."""
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        man = modpack.describe(pack)
+    except Exception as e:  # noqa: BLE001
+        messagebox.showerror("Mod pack", f"This is not a mod pack.\n\n{e}")
+        return 1
+    if not game_root:
+        found = next((d for d in DEFAULT_DIRS if os.path.isdir(d)), None)
+        game_root = os.path.dirname(found) if found else None
+    if not game_root or not os.path.isdir(os.path.join(game_root, "NostaleData")):
+        game_root = filedialog.askdirectory(title=M("Choose your game folder (the one with NostaleData inside)"))
+        if game_root and os.path.basename(game_root.rstrip("/\\")).lower() == "nostaledata":
+            game_root = os.path.dirname(game_root.rstrip("/\\"))
+    if not game_root or not os.path.isdir(os.path.join(game_root, "NostaleData")):
+        messagebox.showerror("Not found", "The NostaleData folder was not found there.")
+        return 1
+    text = f"{man.get('name', 'Mod pack')}" + (f"  ({man['author']})" if man.get("author") else "")
+    if man.get("description"):
+        text += "\n\n" + man["description"]
+    if not messagebox.askyesno("Apply mod pack", f"{text}\n\nGame folder: {game_root}\n\nOriginals are kept as .bak. "
+                               "Close the game first. Apply it?"):
+        return 0
+    try:
+        res = modpack.apply(pack, game_root)
+    except PermissionError as e:
+        messagebox.showerror("Mod pack failed", f"{e}\n\nIf the game is running, close it and try again.")
+        return 1
+    except Exception as e:  # noqa: BLE001
+        messagebox.showerror("Mod pack failed", str(e))
+        return 1
+    messagebox.showinfo("Mod pack", "Done.\n\n" + "\n".join(f"{k.split('/')[-1]}: {v}" for k, v in res.items()))
+    return 0
+
+
 def main() -> int:
+    if "--apply" in sys.argv:
+        rest = sys.argv[sys.argv.index("--apply") + 1:]
+        if rest:
+            return apply_pack_only(rest[0], rest[1] if len(rest) > 1 else None)
     app = App()
     arg = sys.argv[-1] if len(sys.argv) > 1 else ""
     if arg.lower().endswith(".nos") and os.path.isfile(arg):

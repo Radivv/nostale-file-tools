@@ -51,11 +51,16 @@ def _is_archive(path: str) -> str:
         return "raw"
 
 
-def create(pairs: list[tuple[str, str, str]], out_path: str, name: str = "", author: str = "") -> dict:
+def create(pairs: list[tuple[str, str, str]], out_path: str, name: str = "", author: str = "",
+           description: str = "", picture: str | None = None) -> dict:
     manifest = {"format": 1, "name": name or "Mod pack", "author": author, "tool": f"nostale-file-tools {__version__}",
-                "created": datetime.datetime.now().isoformat(timespec="seconds"), "files": {}}
+                "created": datetime.datetime.now().isoformat(timespec="seconds"), "description": description,
+                "files": {}}
     summary = {}
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
+        if picture and os.path.isfile(picture):
+            manifest["picture"] = "preview" + os.path.splitext(picture)[1].lower()
+            z.write(picture, manifest["picture"])
         for rel, cur, orig in pairs:
             kind = _is_archive(cur)
             entry: dict = {"kind": kind}
@@ -235,3 +240,49 @@ def server_export(game_data_dir: str, out_dir: str, lang: str = "uk") -> dict:
     gamedata.save(gamedata.build(out_dir, out_dir, lang), os.path.join(out_dir, "gamedata.json"))
     res["gamedata.json"] = 1
     return res
+
+
+KIT_BAT = """@echo off
+rem Puts the mod on your game. Close the game first.
+cd /d "%~dp0"
+if not exist NosTaleFileTools.exe (
+  echo NosTaleFileTools.exe is missing. Download it from
+  echo https://github.com/Radivv/nostale-file-tools/releases/latest
+  echo and put it into this folder, then start this file again.
+  pause
+  exit /b 1
+)
+start "" NosTaleFileTools.exe --apply "{pack}"
+"""
+
+
+def make_kit(pack_path: str, out_dir: str, exe_path: str | None = None) -> list[str]:
+    """A folder to give to players: the pack, a file to double-click and a short readme.
+
+    NosTaleFileTools.exe is copied in when its path is given (it is, when the program itself runs as .exe).
+    """
+    info = describe(pack_path)
+    os.makedirs(out_dir, exist_ok=True)
+    name = os.path.basename(pack_path)
+    files = [name, "Install mod.bat", "README.txt"]
+    shutil.copy2(pack_path, os.path.join(out_dir, name))
+    with open(os.path.join(out_dir, "Install mod.bat"), "w", encoding="ascii", errors="replace", newline="\r\n") as f:
+        f.write(KIT_BAT.format(pack=name))
+    lines = [info.get("name", "Mod pack"), "=" * len(info.get("name", "Mod pack")), ""]
+    if info.get("author"):
+        lines += [f"By {info['author']}", ""]
+    if info.get("description"):
+        lines += [info["description"], ""]
+    lines += ["How to install", "--------------", "1. Close the game.", "2. Double-click  Install mod.bat",
+              "3. Choose your game folder if you are asked, and confirm.", "",
+              "The files that change are first kept as .bak copies next to the originals.",
+              "To remove the mod, rename those .bak files back.", ""]
+    if not exe_path:
+        lines += ["NosTaleFileTools.exe must be in this folder. Get it from",
+                  "https://github.com/Radivv/nostale-file-tools/releases/latest", ""]
+    with open(os.path.join(out_dir, "README.txt"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write("\n".join(lines))
+    if exe_path and os.path.isfile(exe_path):
+        shutil.copy2(exe_path, os.path.join(out_dir, "NosTaleFileTools.exe"))
+        files.append("NosTaleFileTools.exe")
+    return files

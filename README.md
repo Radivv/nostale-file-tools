@@ -117,6 +117,18 @@ the terms of service.
 - **New icons**: Gallery → `NSipData` → *Add a new icon…* puts a PNG under a free number.
 - **Backups of the client**: one click copies every file the tool can change into a dated folder; *Restore*
   puts them all back.
+- **Website with your database**: one click writes a small site (items, monsters, drops, search, icons) made
+  from your server's client - plain files for any web host.
+- **Patch notes**: "Rat: HP 765 → 5000, new drop…" written out from the history of saved changes.
+- **Drop table of the whole game** (with CSV export), **charts** of HP / XP / price by level with the odd ones
+  marked, and a rough **damage calculator**.
+- **Mod packs with a description and a picture**, and a **folder for players**: pack + `Install mod.bat`;
+  `NosTaleFileTools.exe --apply pack.ntmod` puts a pack on a game without opening the program.
+- **Favourites and recent**, **templates** (save a set of stats, put it on another record), **Ctrl+Z / Ctrl+Y**
+  for record edits, several forms open side by side.
+- **Tutorial script and acts** editor; **missing translations**: fill with the original, or export a table for
+  a translator and import it back (nothing is sent anywhere).
+- **Plugins**: add your own tools with a small Python file - see [docs/PLUGINS.md](docs/PLUGINS.md).
 - **Four languages**: the interface, its messages and the demo in English, Polish, German and French
   (About → Language).
 

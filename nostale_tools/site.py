@@ -1,0 +1,199 @@
+"""A small website with the items, monsters and drops of YOUR server, made from your client files.
+
+It writes plain files (index.html, data.js, icons/) you can upload to any web host. The page has no server
+part and loads nothing from other sites. The data and icons on it come from the game client - whether you
+may publish them is for you to decide; this project ships none of them. Written from scratch.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+
+PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --bg:#0e1014; --panel:#181b22; --panel2:#20242d; --line:#2e3440; --text:#e8eaee; --dim:#9aa1ad;
+          --gold:#d6aa4c; --blue:#7cc4ff; --red:#ff8b7b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+  header { padding:18px 20px 12px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { margin:0; font-size:22px; text-wrap:balance; } h1 span { color:var(--gold); }
+  .tabs { display:flex; gap:6px; }
+  .tabs button, .more { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px;
+                 padding:9px 16px; font:inherit; cursor:pointer; min-height:40px; }
+  .tabs button[aria-pressed=true] { background:var(--gold); color:#1a1406; border-color:var(--gold); font-weight:600; }
+  input[type=search] { flex:1; min-width:200px; background:var(--panel); color:var(--text); border:1px solid var(--line);
+          border-radius:8px; padding:10px 12px; font:inherit; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:16px; padding:16px 20px 40px; max-width:1300px; margin:0 auto; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } #detail { order:-1; } }
+  .list { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .row { display:flex; gap:10px; align-items:center; width:100%; text-align:left; background:none; border:0;
+         border-bottom:1px solid var(--line); color:var(--text); padding:8px 12px; font:inherit; cursor:pointer; min-height:44px; }
+  .row:hover, .row[aria-current=true] { background:var(--panel2); }
+  .row img, .row .noicon { width:32px; height:32px; flex:none; image-rendering:pixelated; }
+  .row .name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .meta { color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .count { color:var(--dim); padding:8px 12px; font-size:13px; }
+  #detail { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; align-self:start; position:sticky; top:12px; }
+  #detail h2 { margin:0 0 2px; font-size:20px; color:var(--gold); text-wrap:balance; }
+  #detail .sub { color:var(--dim); margin-bottom:10px; }
+  #detail p { color:var(--dim); white-space:pre-line; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  td { padding:5px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  h3 { font-size:14px; color:var(--dim); margin:16px 0 4px; text-transform:uppercase; letter-spacing:.04em; }
+  a.ref { color:var(--blue); text-decoration:none; } a.ref:hover { text-decoration:underline; }
+  footer { color:#5f6672; font-size:12px; padding:0 20px 30px; max-width:1300px; margin:0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>__TITLE__</span> - database</h1>
+  <div class="tabs" role="group" aria-label="What to show">
+    <button id="t-items" aria-pressed="true">Items</button><button id="t-monsters" aria-pressed="false">Monsters</button>
+  </div>
+  <input type="search" id="q" placeholder="Search by name or number" aria-label="Search">
+</header>
+<main>
+  <div><div class="list" id="list"></div><div class="count" id="count"></div><button class="more" id="more" hidden>Show more</button></div>
+  <aside id="detail" aria-live="polite"><div class="sub">Pick a row to see its details.</div></aside>
+</main>
+<footer>__FOOT__</footer>
+<script src="data.js"></script>
+<script>
+const items = DATA.items, monsters = DATA.monsters, hasIcons = DATA.icons;
+const itemBy = new Map(items.map(i => [i.id, i])), monBy = new Map(monsters.map(m => [m.id, m]));
+const droppedBy = new Map();
+for (const m of monsters) for (const d of (m.drops || [])) {
+  if (!droppedBy.has(d[0])) droppedBy.set(d[0], []);
+  droppedBy.get(d[0]).push([m.id, d[1], d[2]]);
+}
+let tab = "items", shown = 200;
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function icon(i) {
+  if (!hasIcons || i.icon == null || i.icon < 0) return el("span", "noicon");
+  const im = new Image(); im.src = "icons/" + i.icon + ".png"; im.alt = ""; im.loading = "lazy"; im.width = 32; im.height = 32; return im;
+}
+function fmt(n) { return typeof n === "number" ? n.toLocaleString("en") : n; }
+function render() {
+  const q = $("q").value.trim().toLowerCase(), src = tab === "items" ? items : monsters;
+  const rows = q ? src.filter(r => r.name.toLowerCase().includes(q) || String(r.id) === q) : src;
+  const list = $("list"); list.textContent = "";
+  for (const r of rows.slice(0, shown)) {
+    const b = el("button", "row");
+    if (tab === "items") b.appendChild(icon(r));
+    b.appendChild(el("span", "name", r.name || "#" + r.id));
+    b.appendChild(el("span", "meta", tab === "items" ? (r.price ? fmt(r.price) + " g" : "") : "lv " + r.level));
+    b.onclick = () => { location.hash = (tab === "items" ? "item/" : "monster/") + r.id; };
+    list.appendChild(b);
+  }
+  $("count").textContent = rows.length.toLocaleString("en") + (tab === "items" ? " items" : " monsters");
+  $("more").hidden = rows.length <= shown;
+}
+function ref(kind, id, label) { const a = el("a", "ref", label); a.href = "#" + kind + "/" + id; return a; }
+function table(obj) {
+  const t = el("table");
+  for (const [k, v] of Object.entries(obj || {})) { const tr = el("tr"); tr.appendChild(el("td", null, k)); tr.appendChild(el("td", null, fmt(v))); t.appendChild(tr); }
+  return t;
+}
+function detail() {
+  const m = location.hash.match(/^#(item|monster)\\/(-?\\d+)$/), d = $("detail");
+  if (!m) return;
+  const kind = m[1], r = (kind === "item" ? itemBy : monBy).get(+m[2]);
+  if (!r) return;
+  d.textContent = "";
+  if (kind === "item") d.appendChild(icon(r));
+  d.appendChild(el("h2", null, r.name || "#" + r.id));
+  d.appendChild(el("div", "sub", (kind === "item" ? "Item" : "Monster") + " #" + r.id + (kind === "monster" ? " · level " + r.level : "")));
+  if (r.desc) d.appendChild(el("p", null, r.desc));
+  d.appendChild(table(r.stats));
+  const list = kind === "item" ? (droppedBy.get(r.id) || []) : (r.drops || []);
+  if (list.length) {
+    d.appendChild(el("h3", null, kind === "item" ? "Dropped by" : "Drops"));
+    const t = el("table");
+    for (const [id, chance, amount] of [...list].sort((a, b) => b[1] - a[1])) {
+      const other = (kind === "item" ? monBy : itemBy).get(id), tr = el("tr"), td = el("td");
+      td.appendChild(ref(kind === "item" ? "monster" : "item", id, other ? (other.name || "#" + id) : "#" + id));
+      tr.appendChild(td); tr.appendChild(el("td", null, chance + "%" + (amount > 1 ? " ×" + amount : ""))); t.appendChild(tr);
+    }
+    d.appendChild(t);
+  }
+}
+function setTab(t) { tab = t; shown = 200; $("t-items").setAttribute("aria-pressed", t === "items"); $("t-monsters").setAttribute("aria-pressed", t === "monsters"); render(); }
+$("t-items").onclick = () => setTab("items"); $("t-monsters").onclick = () => setTab("monsters");
+$("q").oninput = () => { shown = 200; render(); };
+$("more").onclick = () => { shown += 400; render(); };
+addEventListener("hashchange", () => { const m = location.hash.match(/^#(item|monster)/); if (m && m[1] + "s" !== tab) setTab(m[1] + "s"); detail(); });
+render(); detail();
+</script>
+</body>
+</html>
+"""
+
+ITEM_STATS = [("level", "Level"), ("price", "Price"), ("damage_min", "Damage min"), ("damage_max", "Damage max"),
+              ("hit_rate", "Hit rate"), ("critical_luck", "Critical chance %"), ("critical_rate", "Critical %"),
+              ("close_defence", "Melee defence"), ("distance_defence", "Ranged defence"),
+              ("magic_defence", "Magic defence"), ("dodge", "Dodge"), ("fire_resistance", "Fire resistance"),
+              ("water_resistance", "Water resistance"), ("light_resistance", "Light resistance"),
+              ("dark_resistance", "Dark resistance")]
+MON_STATS = [("hp", "HP"), ("mp", "MP"), ("xp", "XP"), ("job_xp", "Job XP"), ("damage_min", "Damage min"),
+             ("damage_max", "Damage max"), ("close_defence", "Melee defence"), ("distance_defence", "Ranged defence"),
+             ("magic_defence", "Magic defence"), ("respawn_seconds", "Respawn (s)")]
+
+
+def _stats(d: dict, spec) -> dict:
+    out = {}
+    for key, label in spec:
+        v = d.get(key)
+        if isinstance(v, (int, float)) and v and v > 0:
+            out[label] = int(v) if float(v).is_integer() else v
+    return out
+
+
+def collect(gd: dict) -> dict:
+    """Page data from the program's database (gd = {"items": {vnum: {...}}, "monsters": {...}})."""
+    items, monsters = [], []
+    for v, d in gd.get("items", {}).items():
+        if not (d.get("name") or "").strip():
+            continue
+        items.append({"id": int(v), "name": d["name"], "desc": d.get("description", ""), "price": d.get("price", 0),
+                      "icon": d.get("icon", -1), "stats": _stats(d, ITEM_STATS)})
+    for v, d in gd.get("monsters", {}).items():
+        if not (d.get("name") or "").strip():
+            continue
+        drops = [[int(x["item"]), x.get("chance_percent", x.get("chance", 0)), x.get("amount", 1)]
+                 for x in d.get("drops", []) if "item" in x and x.get("amount", 1) > 0]
+        monsters.append({"id": int(v), "name": d["name"], "level": d.get("level", 0), "stats": _stats(d, MON_STATS),
+                         "drops": drops})
+    items.sort(key=lambda r: r["id"])
+    monsters.sort(key=lambda r: (r["level"], r["id"]))
+    return {"items": items, "monsters": monsters}
+
+
+def build(out_dir: str, title: str, data: dict, icon_png=None, footer: str = "") -> dict:
+    """Write the site. icon_png(icon id) -> PNG bytes or None (icons are skipped when it is None)."""
+    os.makedirs(out_dir, exist_ok=True)
+    n_icons = 0
+    if icon_png:
+        os.makedirs(os.path.join(out_dir, "icons"), exist_ok=True)
+        for ident in sorted({i["icon"] for i in data["items"] if i.get("icon", -1) >= 0}):
+            png = icon_png(ident)
+            if png:
+                with open(os.path.join(out_dir, "icons", f"{ident}.png"), "wb") as f:
+                    f.write(png)
+                n_icons += 1
+    payload = dict(data, icons=bool(n_icons))
+    with open(os.path.join(out_dir, "data.js"), "w", encoding="utf-8") as f:
+        f.write("const DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    page = PAGE.replace("__TITLE__", html.escape(title)).replace(
+        "__FOOT__", html.escape(footer or "Made with NosTale File Tools from this server's client files."))
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    return {"items": len(data["items"]), "monsters": len(data["monsters"]), "icons": n_icons}

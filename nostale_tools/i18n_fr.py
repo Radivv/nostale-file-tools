@@ -874,7 +874,223 @@ UI = {'Home': 'Accueil',
  'Fish - one per line: item number, chance in %': "Poissons - un par ligne : numéro d'objet, chance en %",
  'Other catches - one per line: item number, chance in %': "Autres prises - une par ligne : numéro d'objet, chance "
                                                            'en %',
- 'Where used': "Où c'est utilisé"}
+ 'Where used': "Où c'est utilisé",
+ '+ Step after this': '+ Étape après celle-ci',
+ "A rough estimate: base attack of the class at that level plus the weapon, minus the monster's defence. No upgrades, skills, buffs, elements or critical hits - use it to compare monsters, not as an exact number.": 'Une '
+                                                                                                                                                                                                                       'estimation '
+                                                                                                                                                                                                                       'grossière '
+                                                                                                                                                                                                                       ': '
+                                                                                                                                                                                                                       'attaque '
+                                                                                                                                                                                                                       'de '
+                                                                                                                                                                                                                       'base '
+                                                                                                                                                                                                                       'de '
+                                                                                                                                                                                                                       'la '
+                                                                                                                                                                                                                       'classe '
+                                                                                                                                                                                                                       'à '
+                                                                                                                                                                                                                       'ce '
+                                                                                                                                                                                                                       'niveau '
+                                                                                                                                                                                                                       'plus '
+                                                                                                                                                                                                                       "l'arme, "
+                                                                                                                                                                                                                       'moins '
+                                                                                                                                                                                                                       'la '
+                                                                                                                                                                                                                       'défense '
+                                                                                                                                                                                                                       'du '
+                                                                                                                                                                                                                       'monstre. '
+                                                                                                                                                                                                                       'Sans '
+                                                                                                                                                                                                                       'améliorations, '
+                                                                                                                                                                                                                       'compétences, '
+                                                                                                                                                                                                                       'buffs, '
+                                                                                                                                                                                                                       'éléments '
+                                                                                                                                                                                                                       'ni '
+                                                                                                                                                                                                                       'coups '
+                                                                                                                                                                                                                       'critiques '
+                                                                                                                                                                                                                       '- '
+                                                                                                                                                                                                                       'pour '
+                                                                                                                                                                                                                       'comparer '
+                                                                                                                                                                                                                       'des '
+                                                                                                                                                                                                                       'monstres, '
+                                                                                                                                                                                                                       'pas '
+                                                                                                                                                                                                                       'comme '
+                                                                                                                                                                                                                       'nombre '
+                                                                                                                                                                                                                       'exact.',
+ 'Acts': 'Actes',
+ 'Adventurer': 'Aventurier',
+ 'Also make a folder for players (pack + file to double-click + readme)': 'Créer aussi un dossier pour les joueurs '
+                                                                          '(pack + fichier à double-cliquer + '
+                                                                          'lisez-moi)',
+ 'Amount': 'Quantité',
+ 'Archer': 'Archer',
+ 'Calculate': 'Calculer',
+ 'Charts': 'Graphiques',
+ 'Charts…': 'Graphiques…',
+ 'Create mod pack': 'Créer un pack de mods',
+ 'Damage calculator': 'Calculateur de dégâts',
+ 'Damage calculator…': 'Calculateur de dégâts…',
+ 'Drop table': 'Table des butins',
+ 'Drop table of the whole game': 'Table des butins de tout le jeu',
+ 'Drop table of the whole game…': 'Table des butins de tout le jeu…',
+ 'Empty folder for the website': 'Dossier vide pour le site',
+ 'Favourites and recent': 'Favoris et récents',
+ 'Favourites and recent…': 'Favoris et récents…',
+ 'Fill with the original text': "Remplir avec le texte d'origine",
+ 'Item price by level': 'Prix des objets par niveau',
+ 'Logarithmic scale': 'Échelle logarithmique',
+ 'Mage': 'Mage',
+ 'Martial artist': 'Artiste martial',
+ 'Missing translations': 'Traductions manquantes',
+ 'Missing translations…': 'Traductions manquantes…',
+ 'Mod pack': 'Pack de mods',
+ 'Monster HP by level': 'HP des monstres par niveau',
+ 'Monster XP by level': 'XP des monstres par niveau',
+ 'NPC dialog': 'dialogue de PNJ',
+ 'Name of the template': 'Nom du modèle',
+ 'Name of your server (shown at the top of the page)': 'Nom de votre serveur (affiché en haut de la page)',
+ 'One hit': 'Un coup',
+ 'Patch notes': 'Notes de mise à jour',
+ 'Patch notes from the history…': "Notes de mise à jour depuis l'historique…",
+ 'Picture': 'Image',
+ 'Plugins folder': 'Dossier des extensions',
+ 'Save these values as a template…': 'Enregistrer ces valeurs comme modèle…',
+ 'Save…': 'Enregistrer…',
+ 'Since': 'Depuis',
+ 'Swordsman': 'Escrimeur',
+ 'Template': 'Modèle',
+ 'Template ▾': 'Modèle ▾',
+ 'Texts the database language has and another language lacks. Fill them with the original text so nothing shows up empty, or save them as a table, have it translated, and read it back. Nothing is sent anywhere by this program.': 'Textes '
+                                                                                                                                                                                                                                     'que '
+                                                                                                                                                                                                                                     'la '
+                                                                                                                                                                                                                                     'langue '
+                                                                                                                                                                                                                                     'de '
+                                                                                                                                                                                                                                     'la '
+                                                                                                                                                                                                                                     'base '
+                                                                                                                                                                                                                                     'de '
+                                                                                                                                                                                                                                     'données '
+                                                                                                                                                                                                                                     'possède '
+                                                                                                                                                                                                                                     'et '
+                                                                                                                                                                                                                                     'qui '
+                                                                                                                                                                                                                                     'manquent '
+                                                                                                                                                                                                                                     'à '
+                                                                                                                                                                                                                                     'une '
+                                                                                                                                                                                                                                     'autre '
+                                                                                                                                                                                                                                     'langue. '
+                                                                                                                                                                                                                                     'Remplissez-les '
+                                                                                                                                                                                                                                     'avec '
+                                                                                                                                                                                                                                     'le '
+                                                                                                                                                                                                                                     'texte '
+                                                                                                                                                                                                                                     "d'origine "
+                                                                                                                                                                                                                                     'pour '
+                                                                                                                                                                                                                                     'que '
+                                                                                                                                                                                                                                     'rien '
+                                                                                                                                                                                                                                     'ne '
+                                                                                                                                                                                                                                     'reste '
+                                                                                                                                                                                                                                     'vide, '
+                                                                                                                                                                                                                                     'ou '
+                                                                                                                                                                                                                                     'enregistrez-les '
+                                                                                                                                                                                                                                     'en '
+                                                                                                                                                                                                                                     'table, '
+                                                                                                                                                                                                                                     'faites-la '
+                                                                                                                                                                                                                                     'traduire '
+                                                                                                                                                                                                                                     'et '
+                                                                                                                                                                                                                                     'relisez-la. '
+                                                                                                                                                                                                                                     'Ce '
+                                                                                                                                                                                                                                     'programme '
+                                                                                                                                                                                                                                     "n'envoie "
+                                                                                                                                                                                                                                     'rien '
+                                                                                                                                                                                                                                     'nulle '
+                                                                                                                                                                                                                                     'part.',
+ "The beginner's tutorial is a list of steps: talk to an NPC, give a quest, wait until it is done, pay the prize. On the right: the acts and how many parts each one has.": 'Le '
+                                                                                                                                                                            'tutoriel '
+                                                                                                                                                                            'du '
+                                                                                                                                                                            'débutant '
+                                                                                                                                                                            'est '
+                                                                                                                                                                            'une '
+                                                                                                                                                                            'liste '
+                                                                                                                                                                            "d'étapes "
+                                                                                                                                                                            ': '
+                                                                                                                                                                            'parler '
+                                                                                                                                                                            'à '
+                                                                                                                                                                            'un '
+                                                                                                                                                                            'PNJ, '
+                                                                                                                                                                            'donner '
+                                                                                                                                                                            'une '
+                                                                                                                                                                            'quête, '
+                                                                                                                                                                            'attendre '
+                                                                                                                                                                            "qu'elle "
+                                                                                                                                                                            'soit '
+                                                                                                                                                                            'finie, '
+                                                                                                                                                                            'verser '
+                                                                                                                                                                            'la '
+                                                                                                                                                                            'récompense. '
+                                                                                                                                                                            'À '
+                                                                                                                                                                            'droite '
+                                                                                                                                                                            ': '
+                                                                                                                                                                            'les '
+                                                                                                                                                                            'actes '
+                                                                                                                                                                            'et '
+                                                                                                                                                                            'le '
+                                                                                                                                                                            'nombre '
+                                                                                                                                                                            'de '
+                                                                                                                                                                            'parties '
+                                                                                                                                                                            'de '
+                                                                                                                                                                            'chacun.',
+ 'There is no monster with that number.': "Il n'y a pas de monstre avec ce numéro.",
+ 'Tutorial script and acts': 'Script du tutoriel et actes',
+ 'Tutorial script and acts…': 'Script du tutoriel et actes…',
+ 'Use': 'Utiliser',
+ 'Use whole numbers.': 'Utilisez des nombres entiers.',
+ 'Website': 'Site web',
+ 'Website with your database…': 'Site web avec votre base de données…',
+ 'What changed since the day you pick, written out for your players. Made from the history of saved changes.': 'Ce '
+                                                                                                               'qui '
+                                                                                                               'a '
+                                                                                                               'changé '
+                                                                                                               'depuis '
+                                                                                                               'le '
+                                                                                                               'jour '
+                                                                                                               'choisi, '
+                                                                                                               'rédigé '
+                                                                                                               'pour '
+                                                                                                               'vos '
+                                                                                                               'joueurs. '
+                                                                                                               'Fait '
+                                                                                                               'à '
+                                                                                                               'partir '
+                                                                                                               'de '
+                                                                                                               "l'historique "
+                                                                                                               'des '
+                                                                                                               'changements '
+                                                                                                               'enregistrés.',
+ 'about': 'environ',
+ 'act': 'acte',
+ 'amount': 'quantité',
+ 'far from the others of their level (red)': 'loin des autres de leur niveau (rouge)',
+ 'first': 'premiers',
+ 'give quest': 'donner une quête',
+ 'hide the target arrow': 'cacher la flèche de cible',
+ 'hits': 'coups',
+ 'item': 'objet',
+ 'key': 'clé',
+ 'list': 'liste',
+ 'meaning': 'signification',
+ 'move the mouse over a dot, click to open it': "passez la souris sur un point, cliquez pour l'ouvrir",
+ 'open a window': 'ouvrir une fenêtre',
+ 'part': 'partie',
+ 'pay out quest prize': 'verser la récompense de quête',
+ 'recent': 'récent',
+ 'records': 'enregistrements',
+ 'run action': 'lancer une action',
+ 'show help page': "afficher la page d'aide",
+ 'show the target arrow': 'afficher la flèche de cible',
+ 'step': 'étape',
+ 'table': 'table',
+ 'texts are missing': 'textes manquent',
+ 'wait (seconds)': 'attendre (secondes)',
+ 'wait until quest is done': 'attendre la fin de la quête',
+ 'with': 'avec',
+ '★ in the database adds a record here. Double-click a row to open it.': '★ dans la base de données ajoute un '
+                                                                         'enregistrement ici. Double-cliquez pour '
+                                                                         "l'ouvrir.",
+ 'Weapon (item number)': "Arme (numéro d'objet)"}
 
 MSG = {'Reading {}…': 'Lecture de {}…',
  'Changed {} in {} - press Save to write it to the file.': '{} modifié dans {} - appuyez sur Enregistrer pour '
@@ -1145,4 +1361,31 @@ MSG = {'Reading {}…': 'Lecture de {}…',
                                                                                        '\n'
                                                                                        'Fermez le jeu (et le '
                                                                                        'lanceur) et réessayez.',
- 'Delete {} {} {}?': 'Supprimer {} {} {} ?'}
+ 'Delete {} {} {}?': 'Supprimer {} {} {} ?',
+ 'Copied.': 'Copié.',
+ 'Redone: {} {}': 'Refait : {} {}',
+ 'Saved {} drops to {}': '{} butins enregistrés dans {}',
+ 'Saved {} texts to {}': '{} textes enregistrés dans {}',
+ 'Template “{}” put into the form - press Apply to keep it.': 'Modèle « {} » placé dans le formulaire - appuyez sur '
+                                                              'Appliquer pour le garder.',
+ 'Template “{}” saved.': 'Modèle « {} » enregistré.',
+ 'Tutorial': 'Tutoriel',
+ 'Undone: {} {}  (Ctrl+Y puts it back)': 'Défait : {} {}  (Ctrl+Y le remet)',
+ 'Website written to {}: {} items, {} monsters, {} icons. Open index.html to see it.': 'Site écrit dans {} : {} '
+                                                                                       'objets, {} monstres, {} '
+                                                                                       'icônes. Ouvrez index.html '
+                                                                                       'pour le voir.',
+ 'Writing the website…': 'Écriture du site…',
+ 'Choose your game folder (the one with NostaleData inside)': 'Choisissez le dossier du jeu (celui qui contient '
+                                                              'NostaleData)',
+ 'The NostaleData folder was not found there.': "Le dossier NostaleData n'a pas été trouvé là.",
+ '{}\n\nGame folder: {}\n\nOriginals are kept as .bak. Close the game first. Apply it?': '{}\n'
+                                                                                         '\n'
+                                                                                         'Dossier du jeu : {}\n'
+                                                                                         '\n'
+                                                                                         'Les originaux sont gardés '
+                                                                                         "en .bak. Fermez d'abord le "
+                                                                                         "jeu. L'appliquer ?",
+ 'Done.\n\n{}': 'Terminé.\n\n{}',
+ 'Filled {} texts with the original': "{} textes remplis avec l'original",
+ 'Plugin problem - {}': "Problème d'extension - {}"}

@@ -1128,12 +1128,14 @@ class ToolsMixin:
                 messagebox.showerror("Check the numbers", "Use whole numbers.", parent=win)
                 return 0
             n = 0
+            snap = self.snap_record(kind, vnum)
             for row, vals, lab in zip(rows, new, labels):
                 if effects.write(dat, row, vals):
                     row["values"] = vals
                     n += 1
                 lab.configure(text=label_of(vals, row))
             if n:
+                self.push_undo(snap)
                 self.mark_dirty(path, f"effects of {kind} {vnum}")
                 if gameedit.KINDS[kind]["cat"]:
                     self._after_game_edit(kind, str(vnum))
@@ -1200,7 +1202,9 @@ class ToolsMixin:
                     + ("\n…" if len(rows) > 8 else "") + "\n\nThose places will point at nothing.")
         if not messagebox.askyesno("Delete", msg):
             return False
+        snap = self.snap_record(kind, vnum)
         dat.remove(vnum)
+        self.push_undo(snap)
         self.mark_dirty(path, f"deleted {kind} {vnum}")
         info = gameedit.KINDS[kind]
         if info["gd"]:

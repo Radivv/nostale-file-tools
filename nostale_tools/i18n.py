@@ -551,6 +551,221 @@ MSG_PL.update({'New icon #{} - type this number as Icon number in an item.': 'No
                                                                                        'Zamknij grę (i launcher) i '
                                                                                        'spróbuj ponownie.',
  'Delete {} {} {}?': 'Usunąć {} {} {}?'})
+PL.update({'+ Step after this': '+ Krok po tym',
+ "A rough estimate: base attack of the class at that level plus the weapon, minus the monster's defence. No upgrades, skills, buffs, elements or critical hits - use it to compare monsters, not as an exact number.": 'Zgrubny '
+                                                                                                                                                                                                                       'szacunek: '
+                                                                                                                                                                                                                       'bazowy '
+                                                                                                                                                                                                                       'atak '
+                                                                                                                                                                                                                       'klasy '
+                                                                                                                                                                                                                       'na '
+                                                                                                                                                                                                                       'danym '
+                                                                                                                                                                                                                       'poziomie '
+                                                                                                                                                                                                                       'plus '
+                                                                                                                                                                                                                       'broń, '
+                                                                                                                                                                                                                       'minus '
+                                                                                                                                                                                                                       'obrona '
+                                                                                                                                                                                                                       'potwora. '
+                                                                                                                                                                                                                       'Bez '
+                                                                                                                                                                                                                       'ulepszeń, '
+                                                                                                                                                                                                                       'umiejętności, '
+                                                                                                                                                                                                                       'buffów, '
+                                                                                                                                                                                                                       'żywiołów '
+                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                       'trafień '
+                                                                                                                                                                                                                       'krytycznych '
+                                                                                                                                                                                                                       '- '
+                                                                                                                                                                                                                       'służy '
+                                                                                                                                                                                                                       'do '
+                                                                                                                                                                                                                       'porównywania '
+                                                                                                                                                                                                                       'potworów, '
+                                                                                                                                                                                                                       'nie '
+                                                                                                                                                                                                                       'jako '
+                                                                                                                                                                                                                       'dokładna '
+                                                                                                                                                                                                                       'liczba.',
+ 'Acts': 'Akty',
+ 'Adventurer': 'Poszukiwacz przygód',
+ 'Also make a folder for players (pack + file to double-click + readme)': 'Zrób też folder dla graczy (paczka + plik '
+                                                                          'do dwukliku + readme)',
+ 'Amount': 'Ilość',
+ 'Archer': 'Łucznik',
+ 'Calculate': 'Oblicz',
+ 'Charts': 'Wykresy',
+ 'Charts…': 'Wykresy…',
+ 'Create mod pack': 'Utwórz paczkę modów',
+ 'Damage calculator': 'Kalkulator obrażeń',
+ 'Damage calculator…': 'Kalkulator obrażeń…',
+ 'Drop table': 'Tabela dropów',
+ 'Drop table of the whole game': 'Tabela dropów całej gry',
+ 'Drop table of the whole game…': 'Tabela dropów całej gry…',
+ 'Empty folder for the website': 'Pusty folder na stronę',
+ 'Favourites and recent': 'Ulubione i ostatnie',
+ 'Favourites and recent…': 'Ulubione i ostatnie…',
+ 'Fill with the original text': 'Wypełnij oryginalnym tekstem',
+ 'Item price by level': 'Cena przedmiotów wg poziomu',
+ 'Logarithmic scale': 'Skala logarytmiczna',
+ 'Mage': 'Mag',
+ 'Martial artist': 'Mistrz sztuk walki',
+ 'Missing translations': 'Brakujące tłumaczenia',
+ 'Missing translations…': 'Brakujące tłumaczenia…',
+ 'Mod pack': 'Paczka modów',
+ 'Monster HP by level': 'HP potworów wg poziomu',
+ 'Monster XP by level': 'XP potworów wg poziomu',
+ 'NPC dialog': 'dialog NPC',
+ 'Name of the template': 'Nazwa szablonu',
+ 'Name of your server (shown at the top of the page)': 'Nazwa Twojego serwera (widoczna na górze strony)',
+ 'One hit': 'Jeden cios',
+ 'Patch notes': 'Lista zmian',
+ 'Patch notes from the history…': 'Lista zmian z historii…',
+ 'Picture': 'Obrazek',
+ 'Plugins folder': 'Folder wtyczek',
+ 'Save these values as a template…': 'Zapisz te wartości jako szablon…',
+ 'Save…': 'Zapisz…',
+ 'Since': 'Od',
+ 'Swordsman': 'Szermierz',
+ 'Template': 'Szablon',
+ 'Template ▾': 'Szablon ▾',
+ 'Texts the database language has and another language lacks. Fill them with the original text so nothing shows up empty, or save them as a table, have it translated, and read it back. Nothing is sent anywhere by this program.': 'Teksty, '
+                                                                                                                                                                                                                                     'które '
+                                                                                                                                                                                                                                     'ma '
+                                                                                                                                                                                                                                     'język '
+                                                                                                                                                                                                                                     'bazy '
+                                                                                                                                                                                                                                     'danych, '
+                                                                                                                                                                                                                                     'a '
+                                                                                                                                                                                                                                     'których '
+                                                                                                                                                                                                                                     'brakuje '
+                                                                                                                                                                                                                                     'w '
+                                                                                                                                                                                                                                     'innym '
+                                                                                                                                                                                                                                     'języku. '
+                                                                                                                                                                                                                                     'Wypełnij '
+                                                                                                                                                                                                                                     'je '
+                                                                                                                                                                                                                                     'oryginalnym '
+                                                                                                                                                                                                                                     'tekstem, '
+                                                                                                                                                                                                                                     'żeby '
+                                                                                                                                                                                                                                     'nic '
+                                                                                                                                                                                                                                     'nie '
+                                                                                                                                                                                                                                     'było '
+                                                                                                                                                                                                                                     'puste, '
+                                                                                                                                                                                                                                     'albo '
+                                                                                                                                                                                                                                     'zapisz '
+                                                                                                                                                                                                                                     'je '
+                                                                                                                                                                                                                                     'jako '
+                                                                                                                                                                                                                                     'tabelę, '
+                                                                                                                                                                                                                                     'daj '
+                                                                                                                                                                                                                                     'do '
+                                                                                                                                                                                                                                     'przetłumaczenia '
+                                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                                     'wczytaj '
+                                                                                                                                                                                                                                     'z '
+                                                                                                                                                                                                                                     'powrotem. '
+                                                                                                                                                                                                                                     'Program '
+                                                                                                                                                                                                                                     'nigdzie '
+                                                                                                                                                                                                                                     'niczego '
+                                                                                                                                                                                                                                     'nie '
+                                                                                                                                                                                                                                     'wysyła.',
+ "The beginner's tutorial is a list of steps: talk to an NPC, give a quest, wait until it is done, pay the prize. On the right: the acts and how many parts each one has.": 'Samouczek '
+                                                                                                                                                                            'dla '
+                                                                                                                                                                            'początkujących '
+                                                                                                                                                                            'to '
+                                                                                                                                                                            'lista '
+                                                                                                                                                                            'kroków: '
+                                                                                                                                                                            'rozmowa '
+                                                                                                                                                                            'z '
+                                                                                                                                                                            'NPC, '
+                                                                                                                                                                            'danie '
+                                                                                                                                                                            'questa, '
+                                                                                                                                                                            'czekanie '
+                                                                                                                                                                            'na '
+                                                                                                                                                                            'jego '
+                                                                                                                                                                            'ukończenie, '
+                                                                                                                                                                            'wypłata '
+                                                                                                                                                                            'nagrody. '
+                                                                                                                                                                            'Po '
+                                                                                                                                                                            'prawej: '
+                                                                                                                                                                            'akty '
+                                                                                                                                                                            'i '
+                                                                                                                                                                            'ile '
+                                                                                                                                                                            'części '
+                                                                                                                                                                            'ma '
+                                                                                                                                                                            'każdy '
+                                                                                                                                                                            'z '
+                                                                                                                                                                            'nich.',
+ 'There is no monster with that number.': 'Nie ma potwora o tym numerze.',
+ 'Tutorial script and acts': 'Skrypt samouczka i akty',
+ 'Tutorial script and acts…': 'Skrypt samouczka i akty…',
+ 'Use': 'Użyj',
+ 'Use whole numbers.': 'Używaj liczb całkowitych.',
+ 'Website': 'Strona WWW',
+ 'Website with your database…': 'Strona WWW z Twoją bazą…',
+ 'What changed since the day you pick, written out for your players. Made from the history of saved changes.': 'Co '
+                                                                                                               'zmieniło '
+                                                                                                               'się '
+                                                                                                               'od '
+                                                                                                               'wybranego '
+                                                                                                               'dnia, '
+                                                                                                               'spisane '
+                                                                                                               'dla '
+                                                                                                               'graczy. '
+                                                                                                               'Tworzone '
+                                                                                                               'z '
+                                                                                                               'historii '
+                                                                                                               'zapisanych '
+                                                                                                               'zmian.',
+ 'about': 'około',
+ 'act': 'akt',
+ 'amount': 'ilość',
+ 'far from the others of their level (red)': 'daleko od reszty na swoim poziomie (czerwone)',
+ 'first': 'pierwsze',
+ 'give quest': 'daj quest',
+ 'hide the target arrow': 'ukryj strzałkę celu',
+ 'hits': 'ciosów',
+ 'item': 'przedmiot',
+ 'key': 'klucz',
+ 'list': 'lista',
+ 'meaning': 'znaczenie',
+ 'move the mouse over a dot, click to open it': 'najedź myszką na kropkę, kliknij, żeby otworzyć',
+ 'open a window': 'otwórz okno',
+ 'part': 'część',
+ 'pay out quest prize': 'wypłać nagrodę za quest',
+ 'recent': 'ostatnie',
+ 'records': 'rekordów',
+ 'run action': 'uruchom akcję',
+ 'show help page': 'pokaż stronę pomocy',
+ 'show the target arrow': 'pokaż strzałkę celu',
+ 'step': 'krok',
+ 'table': 'tabela',
+ 'texts are missing': 'tekstów brakuje',
+ 'wait (seconds)': 'czekaj (sekundy)',
+ 'wait until quest is done': 'czekaj na ukończenie questa',
+ 'with': 'z',
+ '★ in the database adds a record here. Double-click a row to open it.': '★ w bazie danych dodaje tu rekord. Dwuklik '
+                                                                         'na wierszu otwiera go.'})
+MSG_PL.update({'Copied.': 'Skopiowano.',
+ 'Redone: {} {}': 'Ponowiono: {} {}',
+ 'Saved {} drops to {}': 'Zapisano {} dropów do {}',
+ 'Saved {} texts to {}': 'Zapisano {} tekstów do {}',
+ 'Template “{}” put into the form - press Apply to keep it.': 'Szablon „{}” wstawiony do formularza - naciśnij '
+                                                              'Zastosuj, żeby go zachować.',
+ 'Template “{}” saved.': 'Szablon „{}” zapisany.',
+ 'Tutorial': 'Samouczek',
+ 'Undone: {} {}  (Ctrl+Y puts it back)': 'Cofnięto: {} {}  (Ctrl+Y przywraca)',
+ 'Website written to {}: {} items, {} monsters, {} icons. Open index.html to see it.': 'Strona zapisana w {}: {} '
+                                                                                       'przedmiotów, {} potworów, {} '
+                                                                                       'ikon. Otwórz index.html, '
+                                                                                       'żeby ją zobaczyć.',
+ 'Writing the website…': 'Zapisuję stronę…',
+ 'Choose your game folder (the one with NostaleData inside)': 'Wybierz folder gry (ten, w którym jest NostaleData)',
+ 'The NostaleData folder was not found there.': 'Nie znaleziono tam folderu NostaleData.',
+ '{}\n\nGame folder: {}\n\nOriginals are kept as .bak. Close the game first. Apply it?': '{}\n'
+                                                                                         '\n'
+                                                                                         'Folder gry: {}\n'
+                                                                                         '\n'
+                                                                                         'Oryginały zostają jako '
+                                                                                         '.bak. Najpierw zamknij '
+                                                                                         'grę. Nałożyć?',
+ 'Done.\n\n{}': 'Gotowe.\n\n{}',
+ 'Filled {} texts with the original': 'Wypełniono {} tekstów oryginałem',
+ 'Plugin problem - {}': 'Problem z wtyczką - {}'})
+PL["Weapon (item number)"] = "Broń (numer przedmiotu)"
 from . import i18n_de, i18n_fr  # noqa: E402
 
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
