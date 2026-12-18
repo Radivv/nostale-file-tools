@@ -1,0 +1,45 @@
+"""Command line: python -m nostale_tools <command> ...
+
+  list   <archive.NOS>                          list the files in an archive
+  unpack <archive.NOS> <out_dir>                decode every file into a folder
+  names  <gtd_dir> <lang_dir> <out_dir> [lang]  build name tables (lang: uk, de, fr, es, it, pl, cz, tr, ...)
+"""
+import argparse
+import sys
+
+from . import __version__, nos, names
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="nostale_tools", description="Tools for NosTale client data files.")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    a = sub.add_parser("list", help="list the files in a .NOS archive")
+    a.add_argument("archive")
+
+    a = sub.add_parser("unpack", help="decode every file of a .NOS archive into a folder")
+    a.add_argument("archive")
+    a.add_argument("out_dir")
+
+    a = sub.add_parser("names", help="build name tables from unpacked NSgtdData and NSlangData folders")
+    a.add_argument("gtd_dir")
+    a.add_argument("lang_dir")
+    a.add_argument("out_dir")
+    a.add_argument("lang", nargs="?", default="uk", help="language code in the file names (default: uk = English)")
+
+    args = p.parse_args(argv)
+    if args.cmd == "list":
+        for e in nos.read_archive(args.archive):
+            print(f"{e.number:5}  {'dat' if e.is_dat else 'lst':3}  {len(e.data):9}  {e.name}")
+    elif args.cmd == "unpack":
+        files = nos.unpack(args.archive, args.out_dir)
+        print(f"{len(files)} files -> {args.out_dir}")
+    elif args.cmd == "names":
+        for name, rows in names.build(args.gtd_dir, args.lang_dir, args.out_dir, args.lang).items():
+            print(f"{name:18} {rows:6} rows")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

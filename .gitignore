@@ -1,0 +1,12 @@
+# game files and anything extracted from them - never commit these
+*.NOS
+*.nos
+*.dat
+out/
+data/
+unpacked/
+tables/
+# python
+__pycache__/
+*.pyc
+.venv/

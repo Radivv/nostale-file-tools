@@ -1,0 +1,109 @@
+"""Reading NosTale .NOS archives (e.g. NSgtdData.NOS, NSlangData_UK.NOS).
+
+Archive layout (little endian):
+    int32  file count
+    per file:
+        int32  file number
+        int32  name length, then the name (latin-1)
+        int32  1 = .dat (packed text), 0 = .lst / other
+        int32  data size, then the data
+
+.dat text is packed in chunks. A chunk header byte with the top bit clear holds
+the number of following bytes, each XOR 0x33. With the top bit set, the low 7
+bits count characters packed two per byte as 4-bit codes from a small table
+(digits, space, minus, dot, newline). 0xFF stands for a line break.
+.lst files hold an int32 line count, then per line an int32 length and the
+line bytes XOR 0x01.
+
+Independent Python implementation of the publicly documented format; no code
+from other projects is included.
+"""
+from __future__ import annotations
+
+import os
+import struct
+from dataclasses import dataclass
+from typing import Iterator
+
+NIBBLE_TABLE = [0x00, 0x20, 0x2D, 0x2E, 0x30, 0x31, 0x32, 0x33,
+                0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x0A, 0x00]
+
+
+@dataclass
+class Entry:
+    number: int
+    name: str
+    is_dat: bool
+    data: bytes          # raw (still encoded) bytes
+
+
+def decode_dat(raw: bytes) -> bytes:
+    """Decode packed .dat text."""
+    out = bytearray()
+    i, n = 0, len(raw)
+    while i < n:
+        c = raw[i]; i += 1
+        if c == 0xFF:
+            out.append(0x0D)
+            continue
+        count = c & 0x7F
+        if c & 0x80:                       # packed 4-bit characters
+            while count > 0 and i < n:
+                c = raw[i]; i += 1
+                out.append(NIBBLE_TABLE[c >> 4])
+                if count <= 1:
+                    break
+                low = NIBBLE_TABLE[c & 0x0F]
+                if not low:
+                    break
+                out.append(low)
+                count -= 2
+        else:                              # plain bytes XOR 0x33
+            end = min(i + count, n)
+            out.extend(b ^ 0x33 for b in raw[i:end])
+            i = end
+    return bytes(out)
+
+
+def decode_lst(raw: bytes) -> bytes:
+    """Decode a .lst file into newline separated lines."""
+    if len(raw) < 4:
+        return b""
+    count = struct.unpack_from("<i", raw, 0)[0]
+    pos, lines = 4, []
+    for _ in range(count):
+        length = struct.unpack_from("<i", raw, pos)[0]; pos += 4
+        lines.append(bytes(b ^ 0x01 for b in raw[pos:pos + length])); pos += length
+    return b"\n".join(lines)
+
+
+def decode(entry: Entry) -> bytes:
+    if entry.is_dat:
+        return decode_dat(entry.data)
+    return decode_lst(entry.data) if entry.data else b""
+
+
+def read_archive(path: str) -> Iterator[Entry]:
+    """Yield every file of a .NOS archive (still encoded)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    count = struct.unpack_from("<i", data, 0)[0]
+    pos = 4
+    for _ in range(count):
+        number, name_len = struct.unpack_from("<ii", data, pos); pos += 8
+        name = data[pos:pos + name_len].decode("latin-1"); pos += name_len
+        is_dat, size = struct.unpack_from("<ii", data, pos); pos += 8
+        yield Entry(number, name, bool(is_dat), data[pos:pos + size])
+        pos += size
+
+
+def unpack(path: str, out_dir: str) -> list[str]:
+    """Decode every file of the archive into out_dir. Returns the file names."""
+    os.makedirs(out_dir, exist_ok=True)
+    names = []
+    for entry in read_archive(path):
+        safe = os.path.basename(entry.name)          # never write outside out_dir
+        with open(os.path.join(out_dir, safe), "wb") as f:
+            f.write(decode(entry))
+        names.append(safe)
+    return names
