@@ -660,7 +660,176 @@ UI = {'Home': 'Start',
  'page': 'Seite',
  'tag': 'Tag',
  'text': 'Text',
- 'title': 'Titel'}
+ 'title': 'Titel',
+ 'A backup is a copy of every file this tool can change (game data, languages, icons, maps, start-up pictures), kept in the RGBackup folder next to the game. Restore puts all of them back at once. Close the game first.': 'Eine '
+                                                                                                                                                                                                                             'Sicherung '
+                                                                                                                                                                                                                             'ist '
+                                                                                                                                                                                                                             'eine '
+                                                                                                                                                                                                                             'Kopie '
+                                                                                                                                                                                                                             'aller '
+                                                                                                                                                                                                                             'Dateien, '
+                                                                                                                                                                                                                             'die '
+                                                                                                                                                                                                                             'dieses '
+                                                                                                                                                                                                                             'Programm '
+                                                                                                                                                                                                                             'ändern '
+                                                                                                                                                                                                                             'kann '
+                                                                                                                                                                                                                             '(Spieldaten, '
+                                                                                                                                                                                                                             'Sprachen, '
+                                                                                                                                                                                                                             'Icons, '
+                                                                                                                                                                                                                             'Karten, '
+                                                                                                                                                                                                                             'Startbilder), '
+                                                                                                                                                                                                                             'im '
+                                                                                                                                                                                                                             'Ordner '
+                                                                                                                                                                                                                             'RGBackup '
+                                                                                                                                                                                                                             'neben '
+                                                                                                                                                                                                                             'dem '
+                                                                                                                                                                                                                             'Spiel. '
+                                                                                                                                                                                                                             'Wiederherstellen '
+                                                                                                                                                                                                                             'spielt '
+                                                                                                                                                                                                                             'alle '
+                                                                                                                                                                                                                             'auf '
+                                                                                                                                                                                                                             'einmal '
+                                                                                                                                                                                                                             'zurück. '
+                                                                                                                                                                                                                             'Schließe '
+                                                                                                                                                                                                                             'zuerst '
+                                                                                                                                                                                                                             'das '
+                                                                                                                                                                                                                             'Spiel.',
+ 'Add a new icon…': 'Neues Icon hinzufügen…',
+ 'Backups of the client': 'Sicherungen des Clients',
+ 'Backups of the client…': 'Sicherungen des Clients…',
+ 'Buff number': 'Buff-Nummer',
+ 'Buttons that open another page of this dialog work here.': 'Buttons, die eine andere Seite dieses Dialogs öffnen, '
+                                                             'funktionieren hier.',
+ 'Category': 'Kategorie',
+ 'Delete…': 'Löschen…',
+ 'Each row is one effect: its type, a variant (0-4) and up to three numbers. Type 0 = empty. The name on the right is what the game calls that type and variant.': 'Jede '
+                                                                                                                                                                   'Zeile '
+                                                                                                                                                                   'ist '
+                                                                                                                                                                   'ein '
+                                                                                                                                                                   'Effekt: '
+                                                                                                                                                                   'sein '
+                                                                                                                                                                   'Typ, '
+                                                                                                                                                                   'eine '
+                                                                                                                                                                   'Variante '
+                                                                                                                                                                   '(0-4) '
+                                                                                                                                                                   'und '
+                                                                                                                                                                   'bis '
+                                                                                                                                                                   'zu '
+                                                                                                                                                                   'drei '
+                                                                                                                                                                   'Zahlen. '
+                                                                                                                                                                   'Typ '
+                                                                                                                                                                   '0 '
+                                                                                                                                                                   '= '
+                                                                                                                                                                   'leer. '
+                                                                                                                                                                   'Der '
+                                                                                                                                                                   'Name '
+                                                                                                                                                                   'rechts '
+                                                                                                                                                                   'ist, '
+                                                                                                                                                                   'wie '
+                                                                                                                                                                   'das '
+                                                                                                                                                                   'Spiel '
+                                                                                                                                                                   'diesen '
+                                                                                                                                                                   'Typ '
+                                                                                                                                                                   'und '
+                                                                                                                                                                   'diese '
+                                                                                                                                                                   'Variante '
+                                                                                                                                                                   'nennt.',
+ 'Effect types': 'Effekt-Typen',
+ 'Effects…': 'Effekte…',
+ 'Everyone': 'Alle',
+ 'Everywhere': 'Überall',
+ 'Fishing spot': 'Angelplatz',
+ 'Fishing spots': 'Angelplätze',
+ 'For': 'Für',
+ 'Item number': 'Item-Nummer',
+ 'List of effect types…': 'Liste der Effekt-Typen…',
+ 'Make a backup now': 'Jetzt sichern',
+ 'Map number': 'Karten-Nummer',
+ 'Member 1 (monster number)': 'Mitglied 1 (Monster-Nummer)',
+ 'Member 2 (monster number)': 'Mitglied 2 (Monster-Nummer)',
+ 'Member 3 (monster number)': 'Mitglied 3 (Monster-Nummer)',
+ 'Member 4 (monster number)': 'Mitglied 4 (Monster-Nummer)',
+ 'More lists': 'Weitere Listen',
+ 'New place': 'Neuer Ort',
+ 'NosMall offer': 'NosMall-Angebot',
+ 'NosMall offers': 'NosMall-Angebote',
+ 'Nothing else in the game data uses it.': 'Nichts anderes in den Spieldaten benutzt es.',
+ 'Only in the Celestial Spire': 'Nur im Himmelsturm',
+ 'Pet and partner': 'Haustier und Partner',
+ 'Price (first COST number)': 'Preis (erste COST-Zahl)',
+ 'Put this map here': 'Diese Karte hierher setzen',
+ 'Restore…': 'Wiederherstellen…',
+ 'Second item number': 'Zweite Item-Nummer',
+ 'Sets of four pets or partners that give a buff when they are all owned.': 'Sets aus vier Haustieren oder Partnern, '
+                                                                            'die einen Buff geben, wenn man alle '
+                                                                            'besitzt.',
+ 'Sub-category': 'Unterkategorie',
+ 'Take records from another client': 'Datensätze aus einem anderen Client holen',
+ 'Take records from another client…': 'Datensätze aus einem anderen Client holen…',
+ 'Take the picked records': 'Gewählte Datensätze holen',
+ 'Team': 'Team',
+ 'Teams': 'Teams',
+ 'Teams, fishing, NosMall…': 'Teams, Angeln, NosMall…',
+ 'The character': 'Der Charakter',
+ 'The dots of the big world map. A map points at one of them (world map number and place number). Click on the picture to move the picked place, or add a new one.': 'Die '
+                                                                                                                                                                     'Punkte '
+                                                                                                                                                                     'der '
+                                                                                                                                                                     'großen '
+                                                                                                                                                                     'Weltkarte. '
+                                                                                                                                                                     'Eine '
+                                                                                                                                                                     'Karte '
+                                                                                                                                                                     'zeigt '
+                                                                                                                                                                     'auf '
+                                                                                                                                                                     'einen '
+                                                                                                                                                                     'davon '
+                                                                                                                                                                     '(Weltkarten-Nummer '
+                                                                                                                                                                     'und '
+                                                                                                                                                                     'Ort-Nummer). '
+                                                                                                                                                                     'Klicke '
+                                                                                                                                                                     'ins '
+                                                                                                                                                                     'Bild, '
+                                                                                                                                                                     'um '
+                                                                                                                                                                     'den '
+                                                                                                                                                                     'gewählten '
+                                                                                                                                                                     'Ort '
+                                                                                                                                                                     'zu '
+                                                                                                                                                                     'verschieben, '
+                                                                                                                                                                     'oder '
+                                                                                                                                                                     'füge '
+                                                                                                                                                                     'einen '
+                                                                                                                                                                     'neuen '
+                                                                                                                                                                     'hinzu.',
+ 'The offers of the item shop, for the language of the database.': 'Die Angebote des Item-Shops, für die Sprache der '
+                                                                   'Datenbank.',
+ 'The partner': 'Der Partner',
+ 'The pet': 'Das Haustier',
+ 'This record has no effect slots.': 'Dieser Datensatz hat keine Effekt-Plätze.',
+ 'Where fish can be caught, from which level, and what comes out.': 'Wo Fische gefangen werden können, ab welchem '
+                                                                    'Level und was herauskommt.',
+ 'Where used…': 'Wo benutzt…',
+ 'Works': 'Wirkt',
+ 'World map': 'Weltkarte',
+ 'World map places': 'Orte der Weltkarte',
+ 'World map places…': 'Orte der Weltkarte…',
+ 'always': 'immer',
+ 'chance': 'Chance',
+ 'different': 'anders',
+ 'effect': 'Effekt',
+ 'extra': 'extra',
+ 'first value': 'erster Wert',
+ 'in mode': 'im Modus',
+ 'main': 'Haupt',
+ 'new': 'neu',
+ 'not in the other client': 'nicht im anderen Client',
+ 'places use it': 'Stellen benutzen es',
+ 'records the other client has new or different': 'Datensätze, die der andere Client neu oder anders hat',
+ 'second value': 'zweiter Wert',
+ 'third value': 'dritter Wert',
+ 'triggered': 'ausgelöst',
+ 'variant': 'Variante',
+ 'Fish - one per line: item number, chance in %': 'Fische - einer pro Zeile: Item-Nummer, Chance in %',
+ 'Other catches - one per line: item number, chance in %': 'Andere Fänge - einer pro Zeile: Item-Nummer, Chance in %',
+ 'Where used': 'Wo benutzt'}
 
 MSG = {'Reading {}…': 'Lese {}…',
  'Changed {} in {} - press Save to write it to the file.': '{} in {} geändert - drücke Speichern, um es in die Datei '
@@ -900,4 +1069,38 @@ MSG = {'Reading {}…': 'Lese {}…',
                                                                                                'gegen dein PNG.',
  'Added {} things from the file.{}': '{} Dinge aus der Datei hinzugefügt.{}',
  'The {} language file has no NPC texts.': 'Die Sprachdatei {} hat keine NPC-Texte.',
- 'Pick a prize to copy first.': 'Wähle zuerst eine Belohnung zum Kopieren.'}
+ 'Pick a prize to copy first.': 'Wähle zuerst eine Belohnung zum Kopieren.',
+ 'New icon #{} - type this number as Icon number in an item.': 'Neues Icon #{} - trage diese Nummer als Icon-Nummer '
+                                                               'in ein Item ein.',
+ 'New icon': 'Neues Icon',
+ 'Open NSipData.NOS in the Gallery first - new icons go there.': 'Öffne zuerst NSipData.NOS in der Galerie - dort '
+                                                                 'kommen neue Icons hinein.',
+ 'Copying the client files…': 'Kopiere die Client-Dateien…',
+ 'Backup made in {}': 'Sicherung erstellt in {}',
+ 'Restored {} files from the backup. Build the database again.': '{} Dateien aus der Sicherung wiederhergestellt. '
+                                                                 'Erstelle die Datenbank neu.',
+ 'Pick a row to copy first.': 'Wähle zuerst eine Zeile zum Kopieren.',
+ 'Take records': 'Datensätze holen',
+ 'World map': 'Weltkarte',
+ 'Backup': 'Sicherung',
+ 'Pick a backup first.': 'Wähle zuerst eine Sicherung.',
+ 'Restore': 'Wiederherstellen',
+ 'Put every file of this backup back?\n\nWhat you changed after it is lost. Close the game first.': 'Alle Dateien '
+                                                                                                    'dieser '
+                                                                                                    'Sicherung '
+                                                                                                    'zurückspielen?\n'
+                                                                                                    '\n'
+                                                                                                    'Was du danach '
+                                                                                                    'geändert hast, '
+                                                                                                    'geht verloren. '
+                                                                                                    'Schließe zuerst '
+                                                                                                    'das Spiel.',
+ 'Delete this backup?': 'Diese Sicherung löschen?',
+ 'Backup failed': 'Sicherung fehlgeschlagen',
+ 'A file is in use or read-only.\n\nClose the game (and the launcher) and try again.': 'Eine Datei wird benutzt oder '
+                                                                                       'ist schreibgeschützt.\n'
+                                                                                       '\n'
+                                                                                       'Schließe das Spiel (und den '
+                                                                                       'Launcher) und versuche es '
+                                                                                       'erneut.',
+ 'Delete {} {} {}?': '{} {} {} löschen?'}

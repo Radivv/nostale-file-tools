@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import (bulk, checks, client, compare, datedit, history, i18n, npctalk, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
+from nostale_tools import (backup, bulk, checks, effects, mappoints, refs, transfer, client, compare, datedit, history, i18n, npctalk, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
                            zlibnos)
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
@@ -781,6 +781,144 @@ class TalkPrizeSqlTest(unittest.TestCase):
         self.assertEqual(notes, ["Recipe: an INSERT without a column list was skipped"])
         self.assertEqual((world.merge(w, got), world.merge(w, got)), (3, 0))
         self.assertTrue(world.from_sql("select 1")[1])
+
+
+FISH_DAT = ("#=======\rVNUM\t0\rLEVEL\t1\t50\rMAPT\t1\rMAP\t0\t1\rPOST\t0\t1\rPOS\t0\t0\t10\t146\t3\rITEMT\t2\r"
+            "ITEM\t0\t10433\t1200\rITEM\t1\t10401\t8800\rBASICT\t1\rBASIC\t0\t9196\t1000\r#=======\r"
+            "VNUM\t1\rLEVEL\t5\t50\rITEMT\t1\rITEM\t0\t7\t10000\rBASICT\t0\r~\r").encode()
+TEAM_DAT = ("#=======\t \rVNUM\t1\t1\rTITLE\tzts1e\rDESC\tzts2e\rTARGET\t1\t769\t1384\t844\t//note\r"
+            "BUFF\t0\t1\t4\t50\t/// note\r\r~\r").encode()
+BCARD_DAT = ("#====\r\tVNUM\t3\r\tICON\t-1\r\tNAME\tzts23e\r\tSUBJ1\tzts24e\r\tSUBJ2\tzts25e\r\tEND\r#====\r~\r").encode()
+
+
+class EffectsRefsTest(unittest.TestCase):
+    def test_effects(self):
+        item = ITEM_DAT.replace(b"\tLINEDESC\t1", b"\tBUFF\t25\t128\t4\t1\t0" + b"\t0" * 20 + b"\r\tLINEDESC\t1")
+        d = datedit.DatFile(item)
+        rows = effects.read(d, "item", 1)
+        self.assertEqual((len(rows), rows[0]["values"], rows[1]["values"]), (5, [25, 128, 4, 1, 0], [0] * 5))
+        self.assertTrue(effects.is_empty(rows[1]["values"]))
+        self.assertTrue(effects.write(d, rows[1], [3, 50, 0, 1, 0]))
+        self.assertFalse(effects.write(d, rows[1], [3, 50, 0, 1, 0]))
+        self.assertEqual(effects.read(d, "item", 1)[1]["values"], [3, 50, 0, 1, 0])
+        effects.write(d, rows[1], [0] * 5)
+        self.assertEqual(d.to_bytes(), item)
+        self.assertEqual(effects.read(d, "item", 2), [])                      # record without a BUFF line
+        c = datedit.DatFile(CARD_DAT)
+        self.assertEqual([r["values"][:2] for r in effects.read(c, "buff", 50)][:1], [[36, 2]])
+        skill = SKILL_DAT.replace(b"\tZ_DESC", b"\tBASIC\t0\t3\t2\t80\t0\t0\r\tBASIC\t1\t0\t0\t0\t0\t0\r\tZ_DESC")
+        sk = datedit.DatFile(skill)
+        rows = effects.read(sk, "skill", 240)
+        self.assertEqual([r["values"] for r in rows], [[3, 2, 80, 0, 0], [0] * 5])
+        effects.write(sk, rows[1], [5, 1, 10, 0, 0])
+        self.assertIn(b"\tBASIC\t1\t5\t1\t10\t0\t0", sk.to_bytes())
+        names = effects.Names(datedit.DatFile(BCARD_DAT),
+                              datedit.LangFile(b"zts23e\tChanges attack power.\rzts24e\tAll attacks\rzts25e\tMelee\r"))
+        self.assertEqual(names.of(3, 1), "Changes attack power.: Melee")
+        self.assertEqual((names.of(3), names.of(99), names.all_types()), ("Changes attack power.", "", [(3, "Changes attack power.")]))
+
+    def test_usage(self):
+        prize = datedit.DatFile(PRIZE_DAT)                                   # prize 2 gives items 1 and 2
+        quest = datedit.DatFile(QUEST_DAT)                                   # quest 2 has prize 2, quest 1 -> quest 2
+        mon = datedit.DatFile(MON_DAT.replace(b"\tITEM\t2000\t9000\t1", b"\tITEM\t1\t9000\t1"))
+        w = {"npcs": [{"vnum": 1, "map": 3, "shop": {"items": [1]}}], "monsters": [{"vnum": 1}],
+             "recipes": [{"item": 9, "ingredients": [{"item": 1, "amount": 2}]}]}
+        dats = {"monster.dat": mon, "quest.dat": quest, "qstprize.dat": prize, "team.dat": datedit.DatFile(TEAM_DAT)}
+        got = refs.usage("item", 1, dats, w, lambda k, v: "X")
+        self.assertEqual(got, ["dropped by monster 1 X (9%)", "given by quest prize 2", "prize of quest 2 X",
+                               "sold by NPC 1 (1 X) on map 3", "ingredient of recipe 1 (makes 9 X)"])
+        self.assertEqual(refs.usage("item", 555, dats, w), [])
+        self.assertEqual(refs.usage("monster", 1, dats, w),
+                         ["member of team 1", "stands on the maps 1 times as a monster (server world)",
+                          "stands on the maps 1 times as an NPC (server world)"])
+        self.assertEqual(refs.usage("quest", 2, dats), ["comes after quest 1"])
+        self.assertEqual(refs.usage("prize", 2, dats), ["prize of quest 2"])
+        self.assertEqual(refs.usage("buff", 50, dats), ["given by team 1"])
+
+    def test_team_fish(self):
+        t = datedit.DatFile(TEAM_DAT)
+        f, old = gameedit.values("team", t, 1)
+        self.assertEqual((old["member_2"], old["where"], old["who"], old["buff"]), (769, 1, 4, 50))
+        gameedit.apply(t, 1, f, old, dict(old, buff=51, who=0))
+        self.assertIn(b"BUFF\t0\t1\t0\t51\t/// note", t.to_bytes())
+        d = datedit.DatFile(FISH_DAT)
+        self.assertEqual(gameedit.get_catch(d, 0, "ITEM"), [(10433, 12.0), (10401, 88.0)])
+        self.assertEqual(gameedit.get_catch(d, 0, "BASIC"), [(9196, 1.0)])
+        gameedit.set_catch(d, 0, "ITEM", gameedit.get_catch(d, 0, "ITEM"))
+        self.assertEqual(d.to_bytes(), FISH_DAT)
+        gameedit.set_catch(d, 0, "ITEM", gameedit.parse_catch("5 50\n6 25 # x\n7; 25"))
+        self.assertEqual(gameedit.get_catch(d, 0, "ITEM"), [(5, 50.0), (6, 25.0), (7, 25.0)])
+        self.assertEqual(d.get(0, "ITEMT", 2), "3")
+        gameedit.set_catch(d, 1, "BASIC", [(9, 2.5)])                         # a list that was empty
+        self.assertEqual((gameedit.get_catch(d, 1, "BASIC"), d.get(1, "BASICT", 2)), ([(9, 2.5)], "1"))
+        self.assertEqual(gameedit.get_catch(d, 1, "ITEM"), [(7, 100.0)])
+        self.assertEqual(gameedit.get_catch(d, 0, "BASIC"), [(9196, 1.0)])
+
+
+class TransferPointsBackupTest(unittest.TestCase):
+    def test_transfer(self):
+        src = datedit.DatFile(ITEM_DAT)
+        src.set(2, "VNUM", 3, 777)
+        src.duplicate(1, 50, {"zts3e": "zts9e"})
+        sl = {"uk": datedit.LangFile(b"zts3e\tStick\rzts4e\tDesc\rzts5e\tClub\rzts9e\tNew sword\r")}
+        dst = datedit.DatFile(ITEM_DAT)
+        dl = {"uk": datedit.LangFile(b"zts3e\tStick\rzts4e\tDesc\rzts5e\tClub\rzts9e\tTaken already\r")}
+        self.assertEqual(transfer.candidates("item", src, dst), [(2, "different"), (50, "new")])
+        self.assertEqual(transfer.copy_record("item", 2, src, dst, sl, dl), {"keys": {}, "replaced": True})
+        got = transfer.copy_record("item", 50, src, dst, sl, dl)
+        self.assertEqual(got, {"keys": {"zts9e": "zts10e"}, "replaced": False})
+        self.assertEqual(dl["uk"].get("zts10e"), "New sword")
+        self.assertEqual(dl["uk"].get("zts9e"), "Taken already")
+        again = datedit.DatFile(dst.to_bytes())
+        self.assertEqual(sorted(again.vnums()), [1, 2, 50])
+        self.assertEqual(gamedata.item(again.record(2))["price"], 777)
+        self.assertEqual(gameedit.text_keys("item", again.record(50))[0], "zts10e")
+        self.assertEqual(again.block(1), datedit.DatFile(ITEM_DAT).block(1))
+        self.assertTrue(again.to_bytes().endswith(b"~\r"))
+        q_src = datedit.DatFile(QUEST_DAT)
+        q_src.duplicate(2, 8)
+        q_dst = datedit.DatFile(QUEST_DAT)
+        ql = {"uk": datedit.LangFile(b"zts1e\tT\rzts3e\tB\r")}
+        transfer.copy_record("quest", 8, q_src, q_dst, ql, {"uk": datedit.LangFile(b"zts1e\tT\rzts3e\tB\r")})
+        self.assertEqual(sorted(datedit.DatFile(q_dst.to_bytes()).vnums()), [1, 2, 8])
+
+    def test_map_points(self):
+        raw = b"# note\r\rS 1\rD 1 516 349 zts46e\rD 4 530 284 zts1e\rS 2\rD 1 5 6 zts2e\rE\r"
+        p = mappoints.PointFile(raw)
+        self.assertEqual(p.to_bytes(), raw)
+        self.assertEqual([(q["world"], q["number"], q["x"]) for q in p.points()], [(1, 1, 516), (1, 4, 530), (2, 1, 5)])
+        self.assertEqual(p.worlds(), [1, 2])
+        self.assertEqual(p.add_point(1, 100, 200, "zts9e"), 5)
+        p.set_point(p.points()[1]["line"], 531, 285)
+        self.assertEqual(p.to_bytes(), b"# note\r\rS 1\rD 1 516 349 zts46e\rD 4 531 285 zts1e\rD 5 100 200 zts9e\rS 2\r"
+                                        b"D 1 5 6 zts2e\rE\r")
+        with self.assertRaises(ValueError):
+            p.add_point(7, 1, 1, "k")
+        text = "1 1 1 4 zts1e\rDATA 0\r\r20 29 1 7 zts2e\rDATA 0\r"
+        self.assertEqual(mappoints.set_map_point(text, 1, 2, 9).split("\r")[0], "1 1 2 9 zts1e")
+        with self.assertRaises(KeyError):
+            mappoints.set_map_point(text, 25, 1, 1)                           # part of a range, no line of its own
+
+    def test_backup(self):
+        with tempfile.TemporaryDirectory() as root:
+            data = os.path.join(root, "NostaleData")
+            os.makedirs(data)
+            for name, body in (("NSgtdData.NOS", b"one"), ("NStpData00.NOS", b"big"), ("NSmpData00.NOS", b"sprites")):
+                with open(os.path.join(data, name), "wb") as f:
+                    f.write(body)
+            with open(os.path.join(root, "EWSF.EWS"), "wb") as f:
+                f.write(b"splash")
+            dest = backup.make(data, "first")
+            got = backup.list_all(data)
+            self.assertEqual((len(got), got[0]["note"], sorted(got[0]["files"])),
+                             (1, "first", ["EWSF.EWS", "NostaleData/NSgtdData.NOS"]))
+            with open(os.path.join(data, "NSgtdData.NOS"), "wb") as f:
+                f.write(b"broken")
+            self.assertEqual(len(backup.restore(dest, data)), 2)
+            with open(os.path.join(data, "NSgtdData.NOS"), "rb") as f:
+                self.assertEqual(f.read(), b"one")
+            backup.remove(dest)
+            self.assertEqual(backup.list_all(data), [])
 
 
 if __name__ == "__main__":

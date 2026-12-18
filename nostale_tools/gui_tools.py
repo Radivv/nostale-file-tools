@@ -11,7 +11,8 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import bulk, checks, datedit, gameedit, history, maps, names, nos, npctalk, world, zlibnos
+from . import (backup, bulk, checks, datedit, effects, gameedit, history, mappoints, maps, names, nos, npctalk, refs,
+               transfer, world, zlibnos)
 from . import i18n
 from .i18n import T
 
@@ -47,8 +48,8 @@ class ToolsMixin:
     def name_fn(self, kind: str):
         """vnum -> name in the database language."""
         info = gameedit.KINDS[kind]
-        _, dat = self.dat_file(info["file"])
-        _, lf = self.lang_file(self.db_lang or "uk", info["table"])
+        _, dat = self.dat_file(self.kind_file(kind))
+        _, lf = self.lang_file(self.db_lang or "uk", info["table"]) if info["table"] else (None, None)
         cache: dict = {}
 
         def name(v):
@@ -104,7 +105,9 @@ class ToolsMixin:
 
     TOOLS = [("Check for problems…", "check_problems"), ("Change many at once…", "bulk_change"), None,
              ("Export a table for Excel (CSV)…", "csv_export"), ("Import a table (CSV)…", "csv_import"), None,
-             ("Quest prizes…", "open_prizes"), ("NPC dialogs…", "open_dialogs"), None,
+             ("Quest prizes…", "open_prizes"), ("NPC dialogs…", "open_dialogs"),
+             ("Teams, fishing, NosMall…", "open_more_lists"), ("World map places…", "open_map_points"), None,
+             ("Take records from another client…", "take_records"), ("Backups of the client…", "open_backups"),
              ("History of changes…", "open_history"), ("Server world: portals, monsters, shops…", "open_world")]
 
     def tools_menu(self, widget) -> None:
@@ -265,7 +268,7 @@ class ToolsMixin:
 
         def load_fields(*_):
             kind = kind_now()
-            _, dat = self.dat_file(gameedit.KINDS[kind]["file"])
+            _, dat = self.dat_file(self.kind_file(kind))
             state["fields"] = bulk.field_list(kind, dat)
             field_box.configure(values=[T(lbl) for _, lbl in state["fields"]])
             want = {"monster": "hp", "item": "price"}.get(kind)
@@ -287,7 +290,7 @@ class ToolsMixin:
 
         def run(dry: bool):
             kind = kind_now()
-            path, dat = self.dat_file(gameedit.KINDS[kind]["file"])
+            path, dat = self.dat_file(self.kind_file(kind))
             try:
                 labels_f = [T(lbl) for _, lbl in state["fields"]]
                 field = state["fields"][labels_f.index(v["field"].get())][0]
@@ -330,7 +333,7 @@ class ToolsMixin:
         kind = self._ask_kind()
         if not kind:
             return None
-        _, dat = self.dat_file(gameedit.KINDS[kind]["file"])
+        _, dat = self.dat_file(self.kind_file(kind))
         shown = None
         if self.db_filter.get().strip() and self.db_cat in self.db:
             col = 1 if self.db_cat == "looks" else 0
@@ -364,7 +367,7 @@ class ToolsMixin:
         except UnicodeDecodeError:
             text = raw.decode("cp1250", "replace")
         info = gameedit.KINDS[kind]
-        dpath, dat = self.dat_file(info["file"])
+        dpath, dat = self.dat_file(self.kind_file(kind))
         res = bulk.from_csv(kind, dat, text, dry=True)
         lc = self.db_lang or "uk"
         lpath, lf = self.lang_file(lc, info["table"])
@@ -931,20 +934,52 @@ class ToolsMixin:
         win.save, win.check, win.recipes, win.delete_sel, win.export = save, check, recipes, delete_sel, export
         self.world_win = win
 
-    # ------------------------------------------------------------------ quest prizes
+    # ------------------------------------------------------------------ lists of things without a database page
+    LISTS = {"prize": ("Quest prizes", "A quest names up to four of these by number. Double-click one to change it."),
+             "team": ("Teams", "Sets of four pets or partners that give a buff when they are all owned."),
+             "fish": ("Fishing spots", "Where fish can be caught, from which level, and what comes out."),
+             "mall": ("NosMall offers", "The offers of the item shop, for the language of the database.")}
+
     def open_prizes(self) -> None:
+        self.open_record_list("prize")
+
+    def open_more_lists(self) -> None:
+        win = tk.Toplevel(self, bg=G.BG)
+        win.title(T("More lists"))
+        win.transient(self)
+        for kind in ("team", "fish", "mall"):
+            self.button(win, self.LISTS[kind][0], lambda k=kind: (win.destroy(), self.open_record_list(k)), None,
+                        "TButton").pack(fill="x", padx=18, pady=6, ipadx=30)
+        self._more_win = win
+
+    def _describe(self, kind: str, dat, v, item_name, mon_name) -> str:
+        rec = dat.record(v)
+        if kind == "prize":
+            return gameedit.prize_text(gameedit.prize(rec), item_name)
+        if kind == "team":
+            t = gameedit.team(rec)
+            return f"{self.name_fn('team')(v)}:  " + ", ".join(mon_name(m) or str(m) for m in t["members"] if m > 0)
+        if kind == "fish":
+            f = gameedit.fish(rec)
+            maps_ = [dat.get_at(i, 3) for i in dat.lines_of(v, "MAP")]
+            return (f"level {f['level_min']}-{f['level_max']} · maps {', '.join(maps_)} · "
+                    f"{len(dat.lines_of(v, 'ITEM'))} fish, {len(dat.lines_of(v, 'BASIC'))} other")
+        m = gameedit.mall(rec)
+        return f"{self.name_fn('mall')(v)}  ·  item {m['item']} {item_name(m['item'])}"
+
+    def open_record_list(self, kind: str) -> None:
         if not self._need_db():
             return
+        title, sub = self.LISTS[kind]
         try:
-            path, dat = self.dat_file("qstprize.dat")
+            path, dat = self.dat_file(self.kind_file(kind))
         except Exception as e:  # noqa: BLE001
-            messagebox.showerror("Quest prizes", str(e))
+            messagebox.showerror(title, str(e))
             return
-        win = self.tool_window("Quest prizes", "760x560")
-        tk.Label(win, text=T("Quest prizes"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16,
-                                                                                                pady=(12, 0))
-        tk.Label(win, text=T("A quest names up to four of these by number. Double-click one to change it."),
-                 bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        win = self.tool_window(title, "820x560")
+        tk.Label(win, text=T(title), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16,
+                                                                                      pady=(12, 0))
+        tk.Label(win, text=T(sub), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
         top = tk.Frame(win, bg=G.BG)
         top.pack(fill="x", padx=16, pady=8)
         flt = tk.StringVar()
@@ -954,45 +989,577 @@ class ToolsMixin:
         bar.pack(side="bottom", fill="x", padx=16, pady=12)
         box = tk.Frame(win, bg=G.BG)
         box.pack(fill="both", expand=True, padx=16)
-        tree = self.tree(box, ("number", "what"), (90, 600), icon_col=False)
-        item_name = self.name_fn("item")
+        tree = self.tree(box, ("number", "what"), (90, 660), icon_col=False)
+        item_name, mon_name = self.name_fn("item"), self.name_fn("monster")
+        texts: dict = {}
 
-        def fill(keep=None):
+        def fill(keep=None, redo=None):
+            if redo is not None:
+                texts.pop(int(redo), None)
             tree.delete(*tree.get_children())
             q = flt.get().strip().lower()
             for n, v in enumerate(sorted(dat.vnums())):
-                text = gameedit.prize_text(gameedit.prize(dat.record(v)), item_name)
-                if q and q not in text.lower() and q != str(v):
+                if v not in texts:
+                    try:
+                        texts[v] = self._describe(kind, dat, v, item_name, mon_name)
+                    except Exception:  # noqa: BLE001
+                        texts[v] = "?"
+                if q and q not in texts[v].lower() and q != str(v):
                     continue
-                tree.insert("", "end", iid=str(v), values=(v, text), tags=("odd",) if n % 2 else ())
-            if keep and tree.exists(str(keep)):
+                tree.insert("", "end", iid=str(v), values=(v, texts[v]), tags=("odd",) if n % 2 else ())
+            if keep is not None and tree.exists(str(keep)):
                 tree.selection_set(str(keep))
                 tree.see(str(keep))
 
         def edit(e=None):
             sel = tree.selection()
             if sel:
-                self.open_editor("prize", sel[0])
+                self.open_editor(kind, sel[0])
 
         def new():
             sel = tree.selection()
             if not sel:
-                messagebox.showinfo("Quest prizes", "Pick a prize to copy first.", parent=win)
+                messagebox.showinfo(title, "Pick a row to copy first.", parent=win)
                 return None
             num = max(dat.vnums()) + 1
             dat.duplicate(sel[0], num)
-            self.mark_dirty(path, f"new prize {num}")
+            self.mark_dirty(path, f"new {kind} {num}")
             fill(num)
-            self.open_editor("prize", str(num))
+            self.open_editor(kind, str(num))
             return num
-        self._prize_refresh = lambda v: win.winfo_exists() and fill(v)
+
+        def used():
+            sel = tree.selection()
+            if sel:
+                self.where_used(kind, sel[0])
+        if not hasattr(self, "_list_refresh"):
+            self._list_refresh = {}
+        self._list_refresh[kind] = lambda v: win.winfo_exists() and fill(v, v)
         self.button(bar, "Edit…", edit, None, "Accent.TButton").pack(side="right")
-        self.button(bar, "New from this…", new, None, "Small.TButton").pack(side="right", padx=8)
+        if kind != "mall":
+            self.button(bar, "New from this…", new, None, "Small.TButton").pack(side="right", padx=8)
+        if kind == "prize":
+            self.button(bar, "Where used…", used, None, "Small.TButton").pack(side="right")
         self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
         tree.bind("<Double-1>", edit)
         flt.trace_add("write", lambda *a: fill())
         fill()
         win.tree, win.new, win.edit = tree, new, edit
+
+    def mall_copy_numbers(self, vnum, fields, new: dict, changed: list) -> None:
+        """The NosMall has one file per language: write the same numbers into the others."""
+        lc = self.db_lang or "uk"
+        for code, _ in G.LANGS:
+            if code == lc:
+                continue
+            try:
+                path, other = self.dat_file(f"{code}_nosmall.dat")
+            except FileNotFoundError:
+                continue
+            if str(vnum) not in other.index:
+                continue
+            old = gameedit.read(other, vnum, fields)
+            if gameedit.apply(other, vnum, fields, old, {k: new[k] for k in changed if k in new}):
+                self.mark_dirty(path, f"mall {vnum} ({code})")
+
+    # ------------------------------------------------------------------ 1: effects (BCards)
+    def effect_names(self) -> effects.Names:
+        try:
+            return effects.Names(self.dat_file("BCard.dat")[1], self.lang_file(self.db_lang or "uk", "BCard")[1])
+        except Exception:  # noqa: BLE001
+            return effects.Names(None, None)
+
+    def open_effects(self, kind: str, vnum) -> None:
+        path, dat = self.dat_file(self.kind_file(kind))
+        rows = effects.read(dat, kind, vnum)
+        nm = self.effect_names()
+        win = tk.Toplevel(self, bg=G.BG)
+        win.title(T("Effects"))
+        self._effects_win = win
+        tk.Label(win, text=T("Effects") + f" - {T(gameedit.KINDS[kind]['title'])} #{vnum} {self.name_fn(kind)(int(vnum))}",
+                 bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=880,
+                 text=T("Each row is one effect: its type, a variant (0-4) and up to three numbers. Type 0 = empty. "
+                        "The name on the right is what the game calls that type and variant.")).pack(anchor="w", padx=16)
+        grid = self.card(win)
+        grid.pack(fill="both", expand=True, padx=16, pady=10)
+        if not rows:
+            tk.Label(grid, text=T("This record has no effect slots."), bg=G.PANEL, fg=G.DIM).grid(padx=12, pady=12)
+        names = rows[0]["names"] if rows else ()
+        tk.Label(grid, text="", bg=G.PANEL).grid(row=0, column=0)
+        for c, n in enumerate(names):
+            tk.Label(grid, text=T(n), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=0, column=c + 1, padx=4, pady=(8, 2))
+        cells, labels = [], []
+
+        def label_of(vals, row):
+            t = vals[row["names"].index("type")]
+            v = vals[row["names"].index("variant")]
+            return "" if effects.is_empty(vals, row["names"]) else (nm.of(t, v) or f"{T('type')} {t}")
+        for r, row in enumerate(rows):
+            if row["names"] != names:
+                names = row["names"]
+            tk.Label(grid, text=T(row["slot"].rsplit(" ", 1)[0]) + " " + row["slot"].rsplit(" ", 1)[1], bg=G.PANEL,
+                     fg=G.TEXT, font=(G.UI, 9)).grid(row=r + 1, column=0, sticky="w", padx=(12, 8), pady=2)
+            vs = []
+            for c, v in enumerate(row["values"]):
+                var = tk.StringVar(value=str(v))
+                ttk.Entry(grid, textvariable=var, width=8).grid(row=r + 1, column=c + 1, padx=3)
+                vs.append(var)
+            lab = tk.Label(grid, text=label_of(row["values"], row), bg=G.PANEL, fg=G.ACCENT, font=(G.UI, 9), anchor="w",
+                           width=46)
+            lab.grid(row=r + 1, column=len(row["values"]) + 1, sticky="w", padx=(10, 12))
+            cells.append(vs)
+            labels.append(lab)
+
+        def types():
+            tw = tk.Toplevel(win, bg=G.BG)
+            tw.title(T("Effect types"))
+            tw.geometry("520x520")
+            box = tk.Frame(tw, bg=G.BG)
+            box.pack(fill="both", expand=True, padx=12, pady=12)
+            t = self.tree(box, ("number", "name"), (70, 400), icon_col=False)
+            for n, (num, name) in enumerate(nm.all_types()):
+                t.insert("", "end", values=(num, name), tags=("odd",) if n % 2 else ())
+
+        def apply(close=True):
+            try:
+                new = [[int(v.get()) for v in vs] for vs in cells]
+            except ValueError:
+                messagebox.showerror("Check the numbers", "Use whole numbers.", parent=win)
+                return 0
+            n = 0
+            for row, vals, lab in zip(rows, new, labels):
+                if effects.write(dat, row, vals):
+                    row["values"] = vals
+                    n += 1
+                lab.configure(text=label_of(vals, row))
+            if n:
+                self.mark_dirty(path, f"effects of {kind} {vnum}")
+                if gameedit.KINDS[kind]["cat"]:
+                    self._after_game_edit(kind, str(vnum))
+            if close:
+                win.destroy()
+            return n
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(fill="x", padx=16, pady=(0, 14))
+        self.button(bar, "Apply", apply, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "List of effect types…", types, None, "Small.TButton").pack(side="left")
+        win.cells, win.apply, win.labels = cells, apply, labels
+
+    # ------------------------------------------------------------------ 7 + 6: where used, delete
+    def _all_dats(self) -> dict:
+        out = {}
+        for f in ("Item.dat", "monster.dat", "quest.dat", "qstprize.dat", "Skill.dat", "Card.dat", "team.dat"):
+            try:
+                out[f] = self.dat_file(f)[1]
+            except Exception:  # noqa: BLE001
+                pass
+        return out
+
+    def usage_of(self, kind: str, vnum) -> list[str]:
+        fns = {k: self.name_fn(k) for k in ("item", "monster", "skill", "buff", "quest")}
+        w = world.load(self.world_path()) if os.path.isfile(self.world_path()) else None
+        return refs.usage(kind, int(vnum), self._all_dats(), w, lambda k, v: fns[k](int(v)) if k in fns else "")
+
+    def where_used_selected(self) -> None:
+        got = self._selected_game_object()
+        if got:
+            self.where_used(*got)
+
+    def where_used(self, kind: str, vnum) -> list[str]:
+        rows = self.usage_of(kind, vnum)
+        win = self.tool_window("Where used", "640x460")
+        name = self.name_fn(kind)(int(vnum)) if gameedit.KINDS[kind]["table"] or kind == "prize" else ""
+        tk.Label(win, text=f"{T(gameedit.KINDS[kind]['title'])} #{vnum} {name}", bg=G.BG, fg=G.ACCENT,
+                 font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=(f"{len(rows)} " + T("places use it")) if rows else T("Nothing else in the game data uses it."),
+                 bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16, pady=12)
+        t = self.tree(box, ("where",), (580,), icon_col=False)
+        for n, r in enumerate(rows):
+            t.insert("", "end", values=(r,), tags=("odd",) if n % 2 else ())
+        win.rows = rows
+        return rows
+
+    def delete_selected(self) -> bool:
+        got = self._selected_game_object()
+        return bool(got) and self.delete_record(*got)
+
+    def delete_record(self, kind: str, vnum) -> bool:
+        vnum = str(vnum)
+        path, dat = self.dat_file(self.kind_file(kind))
+        if vnum not in dat.index:
+            return False
+        rows = self.usage_of(kind, vnum)
+        name = self.name_fn(kind)(int(vnum))
+        msg = f"Delete {kind} {vnum} {name}?"
+        if rows:
+            msg += (f"\n\nIt is still used in {len(rows)} places:\n" + "\n".join("• " + r for r in rows[:8])
+                    + ("\n…" if len(rows) > 8 else "") + "\n\nThose places will point at nothing.")
+        if not messagebox.askyesno("Delete", msg):
+            return False
+        dat.remove(vnum)
+        self.mark_dirty(path, f"deleted {kind} {vnum}")
+        info = gameedit.KINDS[kind]
+        if info["gd"]:
+            self.gd.get(info["gd"], {}).pop(vnum, None)
+        cats = {"item": ("items", "item_icons", "looks"), "monster": ("monsters", "drops")}.get(kind, (info["cat"],))
+        for cat in cats:
+            if cat and cat in self.db:
+                col = 1 if cat == "looks" else 0
+                self.db[cat][1][:] = [r for r in self.db[cat][1] if r[col] != vnum]
+        if kind == "item":
+            self.items_by.pop(vnum, None)
+        elif kind == "monster":
+            self.mon_by.pop(vnum, None)
+        for key, (_, _, cnt) in self.cat_rows.items():
+            cnt.configure(text=f"{len(self.db.get(key, ([], []))[1]):,}")
+        self.db_fill()
+        return True
+
+    # ------------------------------------------------------------------ 8: take records from another client
+    def take_records(self, other: str | None = None) -> None:
+        if not self._need_db():
+            return
+        other = other or filedialog.askdirectory(title="NostaleData folder of the client to take records from")
+        if not other:
+            return
+        if os.path.isdir(os.path.join(other, "NostaleData")):
+            other = os.path.join(other, "NostaleData")
+        gtd = os.path.join(other, "NSgtdData.NOS")
+        if not os.path.isfile(gtd):
+            messagebox.showerror("Not found", f"{gtd} not found.\n\nChoose the NostaleData folder on the Home page.")
+            return
+        win = self.tool_window("Take records from another client", "900x600")
+        tk.Label(win, text=T("Take records from another client"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=other, bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=8)
+        labels = [T(lbl) for _, lbl in KIND_LABELS]
+        v_kind = tk.StringVar(value=labels[0])
+        kb = ttk.Combobox(top, textvariable=v_kind, values=labels, state="readonly", width=16)
+        kb.pack(side="left")
+        info = tk.Label(top, text="", bg=G.BG, fg=G.TEXT, font=(G.UI, 10, "bold"))
+        info.pack(side="left", padx=12)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16)
+        tree = self.tree(box, ("number", "name", "state"), (90, 520, 120), icon_col=False)
+        src_entries = {e.name: e for e in nos.read_archive(gtd)}
+        st = {"src": None, "langs": {}, "kind": None}
+
+        def src_lang(code, table):
+            key = (code, table)
+            if key not in st["langs"]:
+                arc = os.path.join(other, f"NSlangData_{code.upper()}.NOS")
+                lf = None
+                if os.path.isfile(arc):
+                    e = next((x for x in nos.read_archive(arc) if x.name.lower() == f"_code_{code}_{table}.txt".lower()),
+                             None)
+                    if e is not None:
+                        lf = datedit.LangFile(nos.decode(e), names.ENCODINGS.get(code, "cp1252"))
+                st["langs"][key] = lf
+            return st["langs"][key]
+
+        def load(*_):
+            kind = KIND_LABELS[labels.index(v_kind.get())][0]
+            st["kind"] = kind
+            file = self.kind_file(kind)
+            tree.delete(*tree.get_children())
+            if file not in src_entries:
+                info.configure(text=T("not in the other client"))
+                return
+            st["src"] = datedit.DatFile(nos.decode(src_entries[file]))
+            _, dst = self.dat_file(file)
+            table = gameedit.KINDS[kind]["table"]
+            lf = src_lang(self.db_lang or "uk", table)
+            cands = transfer.candidates(kind, st["src"], dst)
+            for n, (v, state) in enumerate(cands[:5000]):
+                nk, dk = gameedit.text_keys(kind, st["src"].record(v))
+                nm = (lf.get(dk if kind == "quest" and dk else nk) if lf else "").replace("[n]", " ")
+                tree.insert("", "end", iid=str(v), values=(v, nm, T(state)), tags=("odd",) if n % 2 else ())
+            info.configure(text=f"{len(cands)} " + T("records the other client has new or different"))
+
+        def take():
+            sel = tree.selection()
+            if not sel or st["src"] is None:
+                messagebox.showinfo("Take records", "Pick one or more rows first.", parent=win)
+                return 0
+            kind = st["kind"]
+            table = gameedit.KINDS[kind]["table"]
+            path, dst = self.dat_file(self.kind_file(kind))
+            dls, sls, paths = {}, {}, {}
+            for code, _ in G.LANGS:
+                lp, lf = self.lang_file(code, table)
+                s_lf = src_lang(code, table)
+                if lf is not None and s_lf is not None:
+                    dls[code], sls[code], paths[code] = lf, s_lf, lp
+            for v in sel:
+                transfer.copy_record(kind, v, st["src"], dst, sls, dls)
+            self.mark_dirty(path, f"{len(sel)} × {kind} taken from another client")
+            for code, lf in dls.items():
+                if lf.changed:
+                    self.mark_dirty(paths[code], f"texts of {len(sel)} × {kind}")
+            self.refresh_records(kind, sel)
+            load()
+            return len(sel)
+        self.button(bar, "Take the picked records", take, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        kb.bind("<<ComboboxSelected>>", load)
+        load()
+        win.tree, win.take, win.v_kind, win.load = tree, take, v_kind, load
+
+    # ------------------------------------------------------------------ 4: places on the world map
+    def point_file(self):
+        path, e = self._entry(self.gpath("NSgtdData.NOS"), "MapPointData.dat")
+        if e is None:
+            raise FileNotFoundError("MapPointData.dat not found in NSgtdData.NOS")
+        key = (path, e.name)
+        cur = self.pending.get(key)
+        if cur is None or not isinstance(cur[1], mappoints.PointFile):
+            if cur is not None:
+                self.flush_pending(path)
+            self.pending[key] = (e, mappoints.PointFile(nos.decode(e)))
+        return path, self.pending[key][1]
+
+    def open_map_points(self) -> None:
+        if not self._need_db():
+            return
+        lc = self.db_lang or "uk"
+        try:
+            path, pf = self.point_file()
+            lpath, lf = self.lang_file(lc, "MapPointData")
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("World map", str(e))
+            return
+        win = self.tool_window("World map places", "880x600")
+        tk.Label(win, text=T("World map places"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=840,
+                 text=T("The dots of the big world map. A map points at one of them (world map number and place "
+                        "number). Click on the picture to move the picked place, or add a new one.")).pack(anchor="w",
+                                                                                                        padx=16)
+        body = tk.Frame(win, bg=G.BG)
+        body.pack(fill="both", expand=True, padx=16, pady=10)
+        side = tk.Frame(body, bg=G.BG, width=330)
+        side.pack(side="right", fill="y")
+        side.pack_propagate(False)
+        cv = tk.Canvas(body, bg="#14161b", highlightthickness=1, highlightbackground=G.LINE)
+        cv.pack(side="left", fill="both", expand=True, padx=(0, 10))
+        v_world = tk.StringVar(value=str(pf.worlds()[0] if pf.worlds() else 1))
+        wr = tk.Frame(side, bg=G.BG)
+        wr.pack(fill="x")
+        tk.Label(wr, text=T("World map"), bg=G.BG, fg=G.DIM).pack(side="left")
+        wb = ttk.Combobox(wr, textvariable=v_world, values=[str(w) for w in pf.worlds()], state="readonly", width=5)
+        wb.pack(side="left", padx=6)
+        lbox = tk.Frame(side, bg=G.BG, height=300)
+        lbox.pack(fill="x", pady=6)
+        lbox.pack_propagate(False)
+        tree = self.tree(lbox, ("number", "name", "where"), (60, 170, 80), icon_col=False)
+        form = self.card(side)
+        form.pack(fill="x")
+        v = {k: tk.StringVar() for k in ("x", "y", "name", "map")}
+        for r, (key, label, w) in enumerate((("name", "Name", 26), ("x", "x", 8), ("y", "y", 8))):
+            tk.Label(form, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w",
+                                                                                  padx=10, pady=3)
+            ttk.Entry(form, textvariable=v[key], width=w).grid(row=r, column=1, sticky="w", padx=(0, 10))
+        st = {"sel": None, "scale": 1.0}
+
+        def pts():
+            return [p for p in pf.points() if str(p["world"]) == v_world.get()]
+
+        def redraw(keep=None):
+            cv.delete("all")
+            tree.delete(*tree.get_children())
+            ps = pts()
+            cw, ch = max(cv.winfo_width(), 300), max(cv.winfo_height(), 300)
+            mx = max([p["x"] for p in ps] + [800]) + 40
+            my = max([p["y"] for p in ps] + [600]) + 40
+            st["scale"] = min(cw / mx, ch / my)
+            k = st["scale"]
+            for n, p in enumerate(ps):
+                name = lf.get(p["key"]) if lf else p["key"]
+                tree.insert("", "end", iid=str(p["line"]), values=(p["number"], name, f"{p['x']}, {p['y']}"),
+                            tags=("odd",) if n % 2 else ())
+                sel = st["sel"] == p["line"]
+                x, y = p["x"] * k, p["y"] * k
+                cv.create_oval(x - 5, y - 5, x + 5, y + 5, fill=G.ACCENT if sel else G.BLUE,
+                               outline="#ffffff" if sel else "#101216", width=2)
+                cv.create_text(x + 8, y, text=f"{p['number']} {name}"[:26], anchor="w", fill=G.TEXT if sel else G.DIM,
+                               font=(G.UI, 8))
+            if st["sel"] is not None and tree.exists(str(st["sel"])):
+                tree.selection_set(str(st["sel"]))
+                tree.see(str(st["sel"]))
+
+        def pick(e=None):
+            sel = tree.selection()
+            if sel and st["sel"] != int(sel[0]):
+                st["sel"] = int(sel[0])
+                p = next(x for x in pf.points() if x["line"] == st["sel"])
+                v["x"].set(str(p["x"]))
+                v["y"].set(str(p["y"]))
+                v["name"].set(lf.get(p["key"]) if lf else "")
+                redraw()
+
+        def apply():
+            if st["sel"] is None:
+                return
+            p = next(x for x in pf.points() if x["line"] == st["sel"])
+            try:
+                pf.set_point(p["line"], int(v["x"].get()), int(v["y"].get()))
+                if lf and v["name"].get() != lf.get(p["key"]):
+                    lf.set(p["key"], v["name"].get())
+                    self.mark_dirty(lpath, f"name of world map place {p['number']}")
+            except ValueError:
+                messagebox.showerror("Check the numbers", "Use whole numbers.", parent=win)
+                return
+            except UnicodeEncodeError:
+                messagebox.showerror("Character not allowed", f"The {lc} game files cannot store “{v['name'].get()}”.",
+                                     parent=win)
+                return
+            if pf.changed:
+                self.mark_dirty(path, f"world map place {p['number']}")
+            redraw()
+
+        def click(e):
+            if st["sel"] is None:
+                return
+            v["x"].set(str(round(e.x / st["scale"])))
+            v["y"].set(str(round(e.y / st["scale"])))
+            apply()
+
+        def add():
+            lfs = [(c, *self.lang_file(c, "MapPointData")) for c, _ in G.LANGS]
+            lfs = [x for x in lfs if x[2] is not None]
+            key = f"zts{max((x[2].next_key() for x in lfs), default=1)}e"
+            for c, lp, f in lfs:
+                f.set(key, "New place")
+                self.mark_dirty(lp, "new world map place")
+            num = pf.add_point(int(v_world.get()), 400, 300, key)
+            self.mark_dirty(path, f"new world map place {num}")
+            st["sel"] = next(p["line"] for p in pts() if p["number"] == num)
+            p = next(x for x in pts() if x["number"] == num)
+            v["x"].set("400")
+            v["y"].set("300")
+            v["name"].set("New place")
+            redraw()
+            return num
+
+        def to_map():
+            if st["sel"] is None:
+                return False
+            try:
+                mid = int(v["map"].get())
+            except ValueError:
+                messagebox.showerror("Check the numbers", "Use whole numbers.", parent=win)
+                return False
+            p = next(x for x in pf.points() if x["line"] == st["sel"])
+            gpath, e = self._entry(self.gpath("NSgtdData.NOS"), "MapIDData.dat")
+            self.flush_pending(gpath)
+            self.pending.pop((gpath, e.name), None)
+            try:
+                text = mappoints.set_map_point(nos.decode(e).decode("latin-1"), mid, p["world"], p["number"])
+            except KeyError as ex:
+                messagebox.showerror("Map", str(ex).strip("'\""), parent=win)
+                return False
+            e.data = nos.encode(e.is_dat, text.encode("latin-1"))
+            self.mark_dirty(gpath, f"map {mid} → world map place {p['number']}")
+            return True
+        b = tk.Frame(form, bg=G.PANEL)
+        b.grid(row=3, column=0, columnspan=2, sticky="w", padx=10, pady=8)
+        self.button(b, "Apply", apply, "ok", "Accent.TButton").pack(side="left")
+        self.button(b, "New place", add, None, "Small.TButton").pack(side="left", padx=8)
+        mrow = tk.Frame(form, bg=G.PANEL)
+        mrow.grid(row=4, column=0, columnspan=2, sticky="w", padx=10, pady=(0, 10))
+        tk.Label(mrow, text=T("Map number"), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).pack(side="left")
+        ttk.Entry(mrow, textvariable=v["map"], width=7).pack(side="left", padx=6)
+        self.button(mrow, "Put this map here", to_map, None, "Small.TButton").pack(side="left")
+        tree.bind("<<TreeviewSelect>>", pick)
+        cv.bind("<Button-1>", click)
+        wb.bind("<<ComboboxSelected>>", lambda e: (st.update(sel=None), redraw()))
+        win.after(150, redraw)
+        win.tree, win.v, win.apply, win.add, win.to_map, win.pf, win.st, win.redraw = tree, v, apply, add, to_map, pf, st, redraw
+
+    # ------------------------------------------------------------------ 10: backups of the whole client
+    def open_backups(self) -> None:
+        data_dir = self.game_dir.get()
+        if not os.path.isdir(data_dir):
+            messagebox.showerror("Not found", f"{data_dir} not found.\n\nChoose the NostaleData folder on the Home page.")
+            return
+        win = self.tool_window("Backups of the client", "760x460")
+        tk.Label(win, text=T("Backups of the client"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=720,
+                 text=T("A backup is a copy of every file this tool can change (game data, languages, icons, maps, "
+                        "start-up pictures), kept in the RGBackup folder next to the game. Restore puts all of them "
+                        "back at once. Close the game first.")).pack(anchor="w", padx=16)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16, pady=10)
+        tree = self.tree(box, ("when", "files", "size", "note"), (170, 70, 100, 330), icon_col=False)
+
+        def fill():
+            tree.delete(*tree.get_children())
+            for n, b in enumerate(backup.list_all(data_dir)):
+                tree.insert("", "end", iid=b["folder"], values=(b["time"], len(b["files"]), G.human(b["bytes"]),
+                                                                b.get("note", "")), tags=("odd",) if n % 2 else ())
+
+        def make(note="made by hand"):
+            if self.dirty:
+                messagebox.showinfo("Save first", "You have unsaved changes - press Save (or Discard) first.",
+                                    parent=win)
+                return None
+            self.busy(True, "Copying the client files…")
+            win.update()
+            try:
+                dest = backup.make(data_dir, note)
+            except OSError as e:
+                self.busy(False)
+                messagebox.showerror("Backup failed", str(e), parent=win)
+                return None
+            self.busy(False)
+            self.status.set(f"Backup made in {dest}")
+            fill()
+            return dest
+
+        def restore():
+            sel = tree.selection()
+            if not sel:
+                messagebox.showinfo("Backup", "Pick a backup first.", parent=win)
+                return None
+            if not messagebox.askyesno("Restore", "Put every file of this backup back?\n\nWhat you changed after it "
+                                       "is lost. Close the game first.", parent=win):
+                return None
+            try:
+                done = backup.restore(sel[0], data_dir)
+            except PermissionError:
+                messagebox.showerror("Cannot save", "A file is in use or read-only.\n\nClose the game (and the "
+                                     "launcher) and try again.", parent=win)
+                return None
+            self.cache.clear()
+            self.pending.clear()
+            self.dirty.clear()
+            self.raw_files.clear()
+            self.update_dirty_bar()
+            self.status.set(f"Restored {len(done)} files from the backup. Build the database again.")
+            return done
+
+        def delete():
+            sel = tree.selection()
+            if sel and messagebox.askyesno("Delete", "Delete this backup?", parent=win):
+                backup.remove(sel[0])
+                fill()
+        self.button(bar, "Make a backup now", make, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Restore…", restore, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Delete", delete, "warn", "Ghost.TButton").pack(side="right")
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        fill()
+        win.tree, win.make, win.restore, win.fill = tree, make, restore, fill
 
     # ------------------------------------------------------------------ NPC dialogs
     def talk_file(self):
@@ -1186,11 +1753,57 @@ class ToolsMixin:
             fill_dialogs(num)
             show()
             return num
+        def preview(page=None):
+            """The dialog roughly as the game shows it: text of one page and its buttons; buttons that open
+            another page work."""
+            if st["dialog"] is None:
+                return None
+            pw = getattr(win, "preview_win", None)
+            if pw is None or not pw.winfo_exists():
+                pw = tk.Toplevel(win, bg="#0b0c10")
+                pw.geometry("560x420")
+                win.preview_win = pw
+            for w in pw.winfo_children():
+                w.destroy()
+            a, b = talk.span(st["dialog"])
+            pages, cur = {}, None
+            for i in range(a + 1, b):
+                p = npctalk.parse(talk.lines[i])
+                if p["kind"] == "page":
+                    cur = p["rest"].split()[0] if p["rest"] else "0"
+                    pages[cur] = {"text": [], "buttons": []}
+                elif cur is not None and p["kind"] == "text":
+                    pages[cur]["text"].append(lf.get(p["key"]).replace("[n]", "\n"))
+                elif cur is not None and p["kind"] == "button":
+                    pages[cur]["buttons"].append((lf.get(p["key"]), p["rest"]))
+            if not pages:
+                return None
+            page = str(page) if page is not None and str(page) in pages else next(iter(pages))
+            pw.title(f"{lf.get(talk.title_key(st['dialog']))} - {T('page')} {page}")
+            frame = tk.Frame(pw, bg="#1d1a14", highlightthickness=2, highlightbackground="#8a6d2f")
+            frame.pack(fill="both", expand=True, padx=14, pady=14)
+            tk.Label(frame, text=lf.get(talk.title_key(st["dialog"])), bg="#1d1a14", fg=G.ACCENT,
+                     font=(G.UI, 12, "bold")).pack(anchor="w", padx=14, pady=(10, 4))
+            tk.Label(frame, text="\n".join(pages[page]["text"]) or " ", bg="#1d1a14", fg="#efe6cf", font=(G.UI, 10),
+                     justify="left", wraplength=480, anchor="nw").pack(fill="both", expand=True, padx=14)
+            for text, action in pages[page]["buttons"]:
+                q = action.split()
+                target = q[2] if len(q) > 2 and q[1] == "n_talk" and q[2] in pages else None
+                tk.Button(frame, text=text or "…", bg="#3a321f", fg="#f3e6b8", activebackground="#55492b",
+                          activeforeground="#ffffff", relief="flat", font=(G.UI, 10), anchor="w", padx=10,
+                          command=(lambda t=target: preview(t)) if target else (lambda: None)).pack(fill="x", padx=14,
+                                                                                                     pady=2)
+            tk.Label(frame, text=T("Buttons that open another page of this dialog work here."), bg="#1d1a14",
+                     fg="#7d735c", font=(G.UI, 8)).pack(anchor="w", padx=14, pady=(6, 8))
+            pw.pages, pw.page = pages, page
+            return page
+        win.preview = preview
         self.button(btns, "Apply", apply, "ok", "Accent.TButton").pack(side="left")
         self.button(btns, "+ Text line", lambda: add("text"), None, "Small.TButton").pack(side="left", padx=(10, 2))
         self.button(btns, "+ Button", lambda: add("button"), None, "Small.TButton").pack(side="left", padx=2)
         self.button(btns, "Delete line", delete, "warn", "Ghost.TButton").pack(side="left", padx=8)
         self.button(btns, "Copy dialog", copy_dialog, None, "Small.TButton").pack(side="left", padx=8)
+        self.button(btns, "Preview", lambda: preview(), None, "Small.TButton").pack(side="left")
         edit.columnconfigure(1, weight=1)
         dlist.bind("<<TreeviewSelect>>", pick_dialog)
         lines.bind("<<TreeviewSelect>>", pick_line)

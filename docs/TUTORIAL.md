@@ -4,7 +4,7 @@ A walk through one whole job: a new sword with its own name, icon, price and sta
 sold by an NPC, checked and packed. Every step is one or two clicks. Nothing is written to the game files
 until you press **Save**, and the first save keeps the original as a `.bak` file.
 
-Close the game before you save. Work on a copy of your client if you can.
+Close the game before you save. Make a backup first if you can (Tools → *Backups of the client…*).
 
 ## 1. Point the tool at your client
 
@@ -23,13 +23,13 @@ The form for the new item opens right away.
 ## 3. Set the numbers
 
 Change what you need: price, level, damage, hit rate, class mask, whether it can be traded. Press **Apply**.
+**Effects…** opens the extra effects of the item.
 
 ## 4. Give it its own icon
 
-1. In the item form, note the **Icon number**. The copy shares its icon with the item it was made from, so
-   to give only the new item a new look, type the number of an icon you do not use elsewhere.
-2. Gallery → `NSipData.NOS`, type the icon number in the filter, select the icon and press **Replace…**.
-3. Choose your PNG. A picture of another size is resized for you; transparency is kept.
+1. Gallery → `NSipData.NOS` → **Add a new icon…** and choose your PNG. The program tells you the number of
+   the new icon.
+2. In the item form, type that number as the **Icon number**.
 
 ## 5. Let a monster drop it
 
@@ -68,6 +68,7 @@ Home → **Apply mod pack…**. Share packs only where that is allowed.
 ## If something went wrong
 
 - Database → **Tools ▾ → History of changes…** lists every saved change; select rows and take them back.
+- **Tools ▾ → Backups of the client…** puts all files back at once.
 - Or close the program and rename the `.bak` file back to `.NOS`.
 
 ## The same job from the command line

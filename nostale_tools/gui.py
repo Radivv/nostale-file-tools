@@ -24,7 +24,7 @@ from tkinter import filedialog, messagebox, ttk
 from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
 
-from . import bulk, checks, history, i18n, world
+from . import backup, bulk, checks, effects, history, i18n, mappoints, refs, transfer, world
 from .gui_tools import ToolsMixin
 from .i18n import M, T
 
@@ -1067,6 +1067,8 @@ class App(ToolsMixin, tk.Tk):
             side="left", fill="x", expand=True, padx=(0, 4))
         self.button(btns, "Replace…", self.gallery_replace, "image", "Accent.TButton").pack(
             side="left", fill="x", expand=True, padx=(4, 0))
+        self.ga_add_btn = self.button(side, "Add a new icon…", self.gallery_add_icon, None, "Small.TButton")
+        self.ga_add_btn.pack(side="bottom", fill="x", padx=12)
         self.ga_used = tk.Text(side, bg=PANEL, fg=TEXT, relief="flat", height=10, font=(UI, 9),
                                highlightthickness=0, borderwidth=0, wrap="word", padx=4)
         self.ga_used.pack(fill="both", expand=True, padx=12)
@@ -1264,6 +1266,35 @@ class App(ToolsMixin, tk.Tk):
                 self.ga_used.insert("end", f"•  {n}\n")
         elif self.ga_kind == 24 and not self.db:
             self.ga_used.insert("end", "Build the database to see which items use this icon.")
+
+    def gallery_add_icon(self, picture=None, number=None):
+        """New entry in NSipData under a free number, from a PNG/BMP."""
+        if self.ga_kind != 24:
+            messagebox.showinfo("New icon", "Open NSipData.NOS in the Gallery first - new icons go there.")
+            return None
+        ids = {e.id for e in self.ga_all}
+        dec = picture or self.read_picture_file("Picture for the new icon (icons in the game are 32 x 32 px)")
+        if not dec:
+            return None
+        w, h, rgba = dec
+        if number is None:
+            number = max(ids) + 1
+        if number in ids:
+            messagebox.showerror("Number", "Use a whole number that is not taken yet.")
+            return None
+        like = self.ga_all[0]
+        raw = zlibnos.encode_frames([(w, h, 0, 0, rgba)])
+        e = zlibnos.ZEntry(id=number, date=like.date, size=0, packed=0, compressed=like.compressed, raw=b"")
+        zlibnos.set_data(e, raw)
+        self.ga_all.append(e)
+        self.ga_all.sort(key=lambda x: x.id)
+        if self.icon_archive:
+            self.icon_archive[1][number] = e
+        self.mark_dirty(self.ga_path, f"new icon #{number}")
+        self.ga_filter.set(str(number))
+        self.gallery_filter()
+        self.status.set(f"New icon #{number} - type this number as Icon number in an item.")
+        return number
 
     def gallery_frame(self, step: int) -> None:
         if not self.ga_frames:
@@ -2134,6 +2165,10 @@ class App(ToolsMixin, tk.Tk):
         eb.pack(fill="x", padx=14, pady=(0, 6))
         self.button(eb, "Edit…", self.edit_selected, None, "Accent.TButton").pack(side="left")
         self.button(eb, "New from this…", self.duplicate_selected, None, "Small.TButton").pack(side="left", padx=6)
+        eb2 = tk.Frame(det, bg=PANEL)
+        eb2.pack(fill="x", padx=14, pady=(0, 6))
+        self.button(eb2, "Where used…", self.where_used_selected, None, "Ghost.TButton").pack(side="left")
+        self.button(eb2, "Delete…", self.delete_selected, "warn", "Ghost.TButton").pack(side="left", padx=6)
         self.dt_fields = tk.Text(det, bg=PANEL, fg=TEXT, relief="flat", height=8, font=(UI, 9), wrap="word",
                                  highlightthickness=0, borderwidth=0, padx=2, tabs=("120",), cursor="arrow")
         self.dt_fields.tag_configure("k", foreground=DIM)
@@ -2406,6 +2441,9 @@ class App(ToolsMixin, tk.Tk):
         path, _, entries = self._read_any(arc_path)
         return path, next((x for x in entries if getattr(x, "name", "").lower() == name.lower()), None)
 
+    def kind_file(self, kind: str) -> str:
+        return gameedit.KINDS[kind]["file"].replace("{lang}", self.db_lang or "uk")
+
     def dat_file(self, name: str):
         path, e = self._entry(self.gpath("NSgtdData.NOS"), name)
         if e is None:
@@ -2460,8 +2498,8 @@ class App(ToolsMixin, tk.Tk):
         """Refresh the in-memory database for one changed or new record."""
         vnum = str(vnum)
         info = gameedit.KINDS[kind]
-        if info["cat"] is None:                       # quest prizes: no database page, only their own list
-            hook = getattr(self, "_prize_refresh", None)
+        if info["cat"] is None:                       # prizes, teams ...: no database page, only their own list
+            hook = getattr(self, "_list_refresh", {}).get(kind)
             if hook:
                 hook(vnum)
             return
@@ -2526,7 +2564,7 @@ class App(ToolsMixin, tk.Tk):
     def open_editor(self, kind: str, vnum: str) -> None:
         vnum = str(vnum)
         info = gameedit.KINDS[kind]
-        file, table, shown_fn = info["file"], info["table"], info["fn"]
+        file, table, shown_fn = self.kind_file(kind), info["table"], info["fn"]
         try:
             path, dat = self.dat_file(file)
             if vnum not in dat.index:
@@ -2624,6 +2662,22 @@ class App(ToolsMixin, tk.Tk):
                      text="HP, XP, damage and defence: type the final number you want - the tool works out the rest."
                      ).pack(anchor="w", padx=18)
 
+        t_fish = {}
+        if kind == "fish":
+            for key, label in (("ITEM", "Fish - one per line: item number, chance in %"),
+                               ("BASIC", "Other catches - one per line: item number, chance in %")):
+                tk.Label(win, text=T(label), bg=BG, fg=DIM, font=(UI, 9)).pack(anchor="w", padx=18)
+                t = tk.Text(win, width=60, height=6, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat",
+                            font=(MONO, 10), highlightthickness=0)
+                for item, chance in gameedit.get_catch(dat, vnum, key):
+                    nm = self.items_by.get(str(item), ["", "", ""])[2]
+                    t.insert("end", f"{item}  {chance:g}    # {nm}\n")
+                t.pack(fill="x", padx=18, pady=(2, 6))
+                t_fish[key] = t
+        if kind in effects.LAYOUT:
+            self.button(win, "Effects…", lambda: self.open_effects(kind, vnum), None, "Small.TButton").pack(
+                anchor="w", padx=18, pady=(0, 4))
+
         def save() -> None:
             new = {}
             try:
@@ -2640,6 +2694,7 @@ class App(ToolsMixin, tk.Tk):
                     else:
                         new[fid] = int(str(raw).strip())
                 drops = gameedit.parse_drops(t_drops.get("1.0", "end")) if t_drops else []
+                catch = {k: gameedit.parse_catch(t.get("1.0", "end")) for k, t in t_fish.items()}
             except ValueError as ex:
                 messagebox.showerror("Check the numbers", f"Use whole numbers.\n\n{ex}", parent=win)
                 return
@@ -2658,6 +2713,12 @@ class App(ToolsMixin, tk.Tk):
             if t_drops is not None and drops != old_drops:
                 gameedit.set_drops(dat, vnum, drops)
                 changed.append("drops")
+            for k, rows in catch.items():
+                if rows != gameedit.get_catch(dat, vnum, k):
+                    gameedit.set_catch(dat, vnum, k, rows)
+                    changed.append(k)
+            if kind == "mall" and changed:
+                self.mall_copy_numbers(vnum, fields, new, changed)
             if changed:
                 self.mark_dirty(path, f"{kind} {vnum}")
             if lf and lf.changed:
@@ -2670,6 +2731,7 @@ class App(ToolsMixin, tk.Tk):
         self.button(bar, "Apply", save, "ok", "Accent.TButton").pack(side="right")
         self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
         win.do_save = save
+        win.t_fish = t_fish
         win.widgets = widgets
         win.t_drops = t_drops
         win.v_name = v_name
@@ -2679,7 +2741,7 @@ class App(ToolsMixin, tk.Tk):
         if not got:
             return
         kind, vnum = got
-        file, table = gameedit.KINDS[kind]["file"], gameedit.KINDS[kind]["table"]
+        file, table = self.kind_file(kind), gameedit.KINDS[kind]["table"]
         try:
             path, dat = self.dat_file(file)
         except Exception as e:  # noqa: BLE001

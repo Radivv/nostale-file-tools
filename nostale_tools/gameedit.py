@@ -252,6 +252,57 @@ def prize_text(p: dict, item_name=None) -> str:
     return PRIZE_TYPES.get(t, f"type {t}") + " → " + " ".join(str(x) for x in v if x != -1)
 
 
+TEAM_FIELDS = [(f"member_{n}", f"Member {n} (monster number)", "int", "TARGET", n + 1, None) for n in range(1, 5)] + [
+    ("where", "Works", "choice", "BUFF", 3, {0: "Everywhere", 1: "Only in the Celestial Spire"}),
+    ("who", "For", "choice", "BUFF", 4, {0: "Everyone", 1: "The character", 2: "The pet", 3: "The partner",
+                                         4: "Pet and partner"}),
+    ("buff", "Buff number", "int", "BUFF", 5, None)]
+FISH_FIELDS = [("level_min", "Level from", "int", "LEVEL", 2, None), ("level_max", "Level to", "int", "LEVEL", 3, None)]
+MALL_FIELDS = [("category", "Category", "int", "ITEM", 2, None), ("subcategory", "Sub-category", "int", "ITEM", 3, None),
+               ("item", "Item number", "int", "ITEM", 4, None), ("item_2", "Second item number", "int", "ITEM", 5, None),
+               ("cost", "Price (first COST number)", "int", "COST", 2, None)]
+
+
+def team(rec: dict) -> dict:
+    n = lambda k, c: gamedata.num(rec, k, c)
+    return {"vnum": n("VNUM", 2), "members": [n("TARGET", c) for c in range(2, 6)], "buff": n("BUFF", 5)}
+
+
+def fish(rec: dict) -> dict:
+    return {"vnum": gamedata.num(rec, "VNUM", 2), "level_min": gamedata.num(rec, "LEVEL", 2),
+            "level_max": gamedata.num(rec, "LEVEL", 3)}
+
+
+def mall(rec: dict) -> dict:
+    return {"vnum": gamedata.num(rec, "VNUM", 2), "item": gamedata.num(rec, "ITEM", 4),
+            "cost": gamedata.num(rec, "COST", 2)}
+
+
+def get_catch(dat: DatFile, vnum, key: str) -> list[tuple[int, float]]:
+    """Fishing spot lists. key "ITEM" = fish (stored: 10000 = 100%), "BASIC" = other items (1000 = 1%)."""
+    div = 100 if key == "ITEM" else 1000
+    return [(_int(dat.get_at(i, 3)), _int(dat.get_at(i, 4)) / div) for i in dat.lines_of(vnum, key)]
+
+
+def set_catch(dat: DatFile, vnum, key: str, rows: list[tuple[int, float]]) -> None:
+    mul = 100 if key == "ITEM" else 1000
+    dat.set_lines(vnum, key, [[int(v), round(float(ch) * mul)] for v, ch in rows], key + "T")
+
+
+def parse_catch(text: str) -> list[tuple[int, float]]:
+    out = []
+    for line in text.replace(";", " ").replace(",", ".").splitlines():
+        q = line.split("#")[0].split()
+        if not q:
+            continue
+        if len(q) < 2:
+            raise ValueError(f"'{line.strip()}': write the item number and the chance in %")
+        out.append((int(q[0]), float(q[1].rstrip("%"))))
+    if len(out) > 30:
+        raise ValueError("at most 30 lines")
+    return out
+
+
 def _skill_shown(rec: dict) -> dict:
     return gamedata.skill(rec)
 
@@ -267,6 +318,10 @@ KINDS = {
              "gd": "buffs"},
     "quest": {"file": "quest.dat", "table": "quest", "fn": quest, "cat": "quests", "title": "Quest", "gd": None},
     "prize": {"file": "qstprize.dat", "table": "", "fn": prize, "cat": None, "title": "Quest prize", "gd": None},
+    "team": {"file": "team.dat", "table": "team", "fn": team, "cat": None, "title": "Team", "gd": None},
+    "fish": {"file": "fish.dat", "table": "", "fn": fish, "cat": None, "title": "Fishing spot", "gd": None},
+    "mall": {"file": "{lang}_nosmall.dat", "table": "nosmall", "fn": mall, "cat": None, "title": "NosMall offer",
+             "gd": None},
 }
 CAT_KIND = {"items": "item", "looks": "item", "monsters": "monster", "drops": "monster", "skills": "skill",
             "cards": "buff", "quests": "quest"}
@@ -276,15 +331,19 @@ def fields_for(kind: str, dat: DatFile, vnum) -> list[tuple]:
     if kind == "item":
         return item_fields(dat, vnum)
     return {"monster": MONSTER_FIELDS, "skill": SKILL_FIELDS, "buff": CARD_FIELDS, "quest": QUEST_FIELDS,
-            "prize": PRIZE_FIELDS}[kind]
+            "prize": PRIZE_FIELDS, "team": TEAM_FIELDS, "fish": FISH_FIELDS, "mall": MALL_FIELDS}[kind]
 
 
 def text_keys(kind: str, rec: dict) -> tuple[str, str]:
     """(key of the name, key of the description) in the language file; "" when the record has none."""
     if kind == "quest":
         return (rec.get("TITLE") or [""])[0], (rec.get("DESC") or [""])[0]
-    if kind == "prize":
+    if kind in ("prize", "fish"):
         return "", ""
+    if kind == "team":
+        return (rec.get("TITLE") or [""])[0], (rec.get("DESC") or [""])[0]
+    if kind == "mall":
+        return (rec.get("TITLE1") or [""])[0], rec.get("_desc", "")
     name = (rec.get("NAME") or [""])[0]
     if kind == "buff":
         return name, (rec.get("DESC") or [""])[0].strip()

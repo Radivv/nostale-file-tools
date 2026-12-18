@@ -64,6 +64,47 @@ class DatFile:
             self.lines[i] = "\t".join(parts)
             self.changed = True
 
+    def lines_of(self, vnum, key: str) -> list[int]:
+        """Line numbers of every line of the record that starts with this key (some keys repeat)."""
+        a, b = self.index[str(vnum)]
+        return [i for i in range(a, b) if self.lines[i].strip().split("\t")[0] == key]
+
+    def get_at(self, line: int, col: int) -> str:
+        f = self.lines[line].strip().split("\t")
+        return f[col - 1] if col - 1 < len(f) else "0"
+
+    def set_at(self, line: int, col: int, value) -> None:
+        parts = self.lines[line].split("\t")
+        k = next(n for n, q in enumerate(parts) if q.strip())
+        j = k + col - 1
+        while len(parts) <= j:
+            parts.append("0")
+        if parts[j] != str(value):
+            parts[j] = str(value)
+            self.lines[line] = "\t".join(parts)
+            self.changed = True
+
+    def set_lines(self, vnum, key: str, rows: list[list], count_key: str | None = None) -> None:
+        """Replace all lines of a repeated key by new ones ("KEY<TAB>index<TAB>values..."); count_key = the line
+        that holds how many there are (fish.dat: ITEMT before ITEM)."""
+        old = self.lines_of(vnum, key)
+        new = ["\t".join([key, str(n)] + [str(x) for x in row]) for n, row in enumerate(rows)]
+        if old:
+            at = old[0]
+            if [self.lines[i] for i in old] == new:
+                return
+            for i in reversed(old):
+                del self.lines[i]
+        elif count_key and self.lines_of(vnum, count_key):
+            at = self.lines_of(vnum, count_key)[0] + 1
+        else:
+            at = self.index[str(vnum)][1]
+        self.lines[at:at] = new
+        self.changed = True
+        self._index()
+        if count_key and self.lines_of(vnum, count_key):
+            self.set_at(self.lines_of(vnum, count_key)[0], 2, len(rows))
+
     def record(self, vnum) -> dict[str, list[str]]:
         a, b = self.index[str(vnum)]
         rec: dict = {}

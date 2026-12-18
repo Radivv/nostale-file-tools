@@ -105,11 +105,23 @@ the terms of service.
 - **Quest prizes** (Tools → *Quest prizes…*): what a quest gives - gold, XP, items, reputation - in the same
   kind of form; new prizes from a copy.
 - **NPC dialogs** (Tools → *NPC dialogs…*): what an NPC says and what its buttons do; change texts, add lines
-  and buttons, copy a whole dialog.
+  and buttons, copy a whole dialog, and **Preview** it as a window you can click through.
+- **Effects (BCards)** of items, monsters, skills and buffs (in the form: **Effects…**): every effect slot
+  with its type, variant and numbers, and next to it the name the game itself uses for that type.
+- **Where used / Delete** (Database): which monsters drop an item, which quests and prizes give it, who sells
+  it, which recipes need it - shown on demand and before a record is deleted.
+- **Teams, fishing spots, NosMall offers** (Tools → *Teams, fishing, NosMall…*) and **world map places**
+  (Tools → *World map places…*): the remaining small data files, in the same kind of form.
+- **Take records from another client**: lists what another client has new or different and copies the picked
+  items, monsters, skills, buffs or quests over - with their texts in every language.
+- **New icons**: Gallery → `NSipData` → *Add a new icon…* puts a PNG under a free number.
+- **Backups of the client**: one click copies every file the tool can change into a dated folder; *Restore*
+  puts them all back.
 - **Four languages**: the interface, its messages and the demo in English, Polish, German and French
   (About → Language).
 
-**New here? Follow [Your own item, from nothing to the server](docs/TUTORIAL.md).**
+**New here? Follow [Your own item, from nothing to the server](docs/TUTORIAL.md)**
+([Polski](docs/TUTORIAL.pl.md) · [Deutsch](docs/TUTORIAL.de.md) · [Français](docs/TUTORIAL.fr.md)).
 
 New items and monsters must also exist on your server. A mod pack holds the parts of the game data you
 changed - share it only where that is allowed.
