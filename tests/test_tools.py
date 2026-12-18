@@ -1,4 +1,5 @@
 import os
+import random
 import struct
 import tempfile
 import unittest
@@ -157,6 +158,93 @@ class SplashTest(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertEqual(found[0][1], ".bmp")
         self.assertEqual(splash.bmp_rgba(found[0][2]), (1, 1, bytes([0, 0, 255, 255])))
+
+
+class EditTest(unittest.TestCase):
+    def test_dat_encode_round_trip(self):
+        random.seed(3)
+        alphabet = b"VNUM 0123456789-.\t\r\nabcXYZ\xe9\xb9"
+        for _ in range(300):
+            text = bytes(random.choice(alphabet) for _ in range(random.randrange(0, 400)))
+            self.assertEqual(nos.decode_dat(nos.encode_dat(text)), text)
+
+    def test_lst_encode_round_trip(self):
+        self.assertEqual(nos.decode_lst(nos.encode_lst(b"one\ntwo 2\n")), b"one\ntwo 2\n")
+
+    def test_text_archive_rewrite_is_identical(self):
+        with tempfile.TemporaryDirectory() as d:
+            arc = os.path.join(d, "x.NOS")
+            make_archive(arc, [("a.dat", True, encode_dat(b"VNUM\t1\r\n")), ("b.lst", False, encode_lst([b"x"]))])
+            with open(arc, "ab") as f:
+                f.write(b"FOOTER123456")
+            entries = list(nos.read_archive(arc))
+            self.assertEqual(nos.trailer(arc), b"FOOTER123456")
+            out = os.path.join(d, "y.NOS")
+            nos.write_archive(out, entries, nos.trailer(arc))
+            self.assertEqual(open(out, "rb").read(), open(arc, "rb").read())
+            entries[0].data = nos.encode_dat(b"VNUM\t2\r\n")
+            nos.write_archive(out, entries, nos.trailer(arc))
+            self.assertEqual(nos.decode(list(nos.read_archive(out))[0]), b"VNUM\t2\r\n")
+
+    def test_zlib_rewrite_and_image_replace(self):
+        icon = b"\0" + struct.pack("<HH", 2, 1) + b"\0" * 8 + bytes([0x00, 0xFF, 0x00, 0x00])
+        with tempfile.TemporaryDirectory() as d:
+            arc = os.path.join(d, "NSipData.NOS")
+            make_zlib_archive(arc, b"NT Data 24", [(7, icon, True), (8, b"raw", False)])
+            kind, entries = zlibnos.read_archive(arc)
+            out = os.path.join(d, "out.NOS")
+            zlibnos.write_archive(out, zlibnos.header_of(arc), entries)
+            self.assertEqual(open(out, "rb").read(), open(arc, "rb").read())
+            new = bytes([0, 255, 0, 255, 0, 0, 255, 255])            # green, blue
+            zlibnos.set_data(entries[0], zlibnos.encode_image(kind, entries[0].data(), 2, 1, new))
+            zlibnos.write_archive(out, zlibnos.header_of(arc), entries)
+            kind2, again = zlibnos.read_archive(out)
+            self.assertEqual(zlibnos.image(kind2, again[0].data()), (2, 1, new))
+            self.assertEqual(again[1].data(), b"raw")
+
+    def test_png_reader_all_filters(self):
+        w, h = 3, 5
+        rgba = bytes(random.Random(1).randrange(256) for _ in range(w * h * 4))
+        stride, rows, prev = w * 4, [], bytes(w * 4)
+        for y in range(h):
+            line, ft = rgba[y * stride:(y + 1) * stride], y % 5
+            enc = bytearray()
+            for i, v in enumerate(line):
+                a = line[i - 4] if i >= 4 else 0
+                b = prev[i]
+                c = prev[i - 4] if i >= 4 else 0
+                if ft == 0:
+                    p = 0
+                elif ft == 1:
+                    p = a
+                elif ft == 2:
+                    p = b
+                elif ft == 3:
+                    p = (a + b) >> 1
+                else:
+                    pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                    p = a if pa <= pb and pa <= pc else b if pb <= pc else c
+                enc.append((v - p) & 255)
+            rows.append(bytes([ft]) + bytes(enc))
+            prev = line
+        def chunk(t, dd):
+            return struct.pack(">I", len(dd)) + t + dd + struct.pack(">I", zlib.crc32(t + dd))
+        png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) +
+               chunk(b"IDAT", zlib.compress(b"".join(rows))) + chunk(b"IEND", b""))
+        self.assertEqual(zlibnos.read_png(png), (w, h, rgba))
+        self.assertEqual(zlibnos.read_png(zlibnos.png(w, h, rgba)), (w, h, rgba))
+
+    def test_splash_replace_same_size(self):
+        px = bytes([255, 0, 0, 0])
+        bmp = (b"BM" + struct.pack("<IHHI", 54 + len(px), 0, 0, 54) +
+               struct.pack("<IiiHHIIiiII", 40, 1, 1, 1, 24, 0, len(px), 0, 0, 0, 0) + px)
+        blob = b"junk" + b"Picture.Data" + b"\x0a" + b"\0\0\0\0" + bytes([7]) + b"TBitmap" + \
+            struct.pack("<I", len(bmp)) + bmp + b"tail"
+        new = splash.replace(blob, 0, zlibnos.png(1, 1, bytes([10, 20, 30, 255])))
+        self.assertEqual(len(new), len(blob))
+        self.assertEqual(splash.bmp_rgba(splash.find(new)[0][2]), (1, 1, bytes([10, 20, 30, 255])))
+        with self.assertRaises(ValueError):
+            splash.replace(blob, 0, zlibnos.png(2, 1, bytes(8)))
 
 
 if __name__ == "__main__":

@@ -2,9 +2,10 @@
 
 Start:  python -m nostale_tools      (or double-click NosTaleFileTools.pyw / the .exe on Windows)
 
-Pages: Home (your client at a glance), Explorer (any .NOS archive), Gallery (icons and
-textures), Database (items, monsters, drops, quests, skills, buffs, maps), Search (everything
-at once), Splash (start-up pictures in EWSF.EWS) and About.
+Pages: Home (your client at a glance), Explorer (any .NOS archive - view, edit texts, replace
+pictures), Gallery (icons and textures), Database (items, monsters, drops, quests, skills, buffs,
+maps), Search (everything at once), Splash (start-up pictures in EWSF.EWS) and About.
+Changes are kept in memory until you press Save; the original file is copied to *.bak first.
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import glob
 import os
 import queue
 import re
+import shutil
 import sys
 import threading
 import tkinter as tk
@@ -30,7 +32,7 @@ LANGS = [("uk", "English"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Espa
 DEFAULT_DIRS = [r"C:\Nostale\NostaleData", r"C:\Program Files (x86)\Gameforge4d\NosTale\NostaleData",
                 r"C:\Program Files\Gameforge4d\NosTale\NostaleData", r"C:\GameforgeLive\Nostale\NostaleData"]
 CACHE = os.path.join(os.path.expanduser("~"), ".nostale_file_tools")
-PREVIEW_LIMIT = 400_000
+PREVIEW_LIMIT = 8_000_000      # characters shown (and editable) in the text box
 
 # what is inside each archive, for the Home page
 GROUPS = [
@@ -92,18 +94,30 @@ class App(tk.Tk):
         self.status = tk.StringVar(value="Ready.")
         bar = tk.Frame(self.main, bg=PANEL)
         bar.pack(side="bottom", fill="x")
-        tk.Label(bar, textvariable=self.status, bg=PANEL, fg=DIM, anchor="w", font=(UI, 9),
-                 padx=14, pady=5).pack(side="left", fill="x", expand=True)
+        self.status_lbl = tk.Label(bar, textvariable=self.status, bg=PANEL, fg=DIM, anchor="w", font=(UI, 9),
+                                   padx=14, pady=5)
+        self.status_lbl.pack(side="left", fill="x", expand=True)
         self.prog = ttk.Progressbar(bar, mode="indeterminate", length=140)
+        self.dirty_bar = tk.Frame(bar, bg="#2a2618")
+        self.dirty_lbl = tk.Label(self.dirty_bar, bg="#2a2618", fg=ACCENT, font=(UI, 9, "bold"), padx=10)
+        self.dirty_lbl.pack(side="left")
+        self.button(self.dirty_bar, "Discard", self.discard_all, None, "Ghost.TButton").pack(side="right", padx=4, pady=3)
+        self.btn_save_as = self.button(self.dirty_bar, "Save as…", self.save_as, None, "Ghost.TButton")
+        self.btn_save_as.pack(side="right", padx=4, pady=3)
+        self.button(self.dirty_bar, "Save", self.save_all, "export", "Accent.TButton").pack(side="right", padx=4, pady=3)
+        self.dirty: dict[str, dict] = {}
+        self.cache: dict[str, tuple] = {}
 
         self.pages: dict[str, tk.Frame] = {}
+        self.pages_box = tk.Frame(self.main, bg=BG)
+        self.pages_box.pack(fill="both", expand=True)
         self.nav: dict[str, tuple[tk.Frame, tk.Label, tk.Frame]] = {}
         self._sidebar()
         for key, build in (("home", self._home), ("explorer", self._explorer), ("gallery", self._gallery),
                            ("database", self._database), ("search", self._search), ("splash", self._splash),
                            ("about", self._about)):
-            page = tk.Frame(self.main, bg=BG)
-            page.place(relx=0, rely=0, relwidth=1, relheight=1, height=-28)
+            page = tk.Frame(self.pages_box, bg=BG)
+            page.place(relx=0, rely=0, relwidth=1, relheight=1)
             self.pages[key] = page
             build(page)
         self.show("home")
@@ -376,7 +390,7 @@ class App(tk.Tk):
         c.create_image(48, 75, image=self.ic("app", 64))
         c.create_text(98, 50, anchor="w", text="NosTale File Tools", fill=TEXT, font=(UI, 22, "bold"))
         c.create_text(100, 84, anchor="w", fill=DIM, font=(UI, 11),
-                      text="Open, view and export the data, icons and textures of your NosTale client.")
+                      text="Open, edit and export the data, icons and textures of your NosTale client.")
         c.create_text(100, 112, anchor="w", fill=ACCENT, font=(UI, 10, "bold"),
                       text=f"v{__version__}   ·   Python, no install   ·   open source (MIT)")
 
@@ -439,7 +453,8 @@ class App(tk.Tk):
 
     # ======================================================== EXPLORER
     def _explorer(self, page: tk.Frame) -> None:
-        right = self.header(page, "archive", "Explorer", "Open any .NOS archive - text, images or raw data.")
+        right = self.header(page, "archive", "Explorer",
+                            "Any .NOS archive - edit texts, replace pictures.")
         self.button(right, "Extract all…", self.extract_all, "export").pack(side="right", padx=(8, 0))
         self.button(right, "Extract selected…", self.extract_selected, "export").pack(side="right", padx=8)
         self.button(right, "Open .NOS…", self.open_archive, "open", "Accent.TButton").pack(side="right")
@@ -463,17 +478,23 @@ class App(tk.Tk):
         panes.add(right, weight=3)
         self.ex_tree = self.tree(left, ("#", "type", "size", "name"), (60, 60, 90, 240))
         self.ex_tree.bind("<<TreeviewSelect>>", lambda e: self.preview())
+        self.pv_title = tk.Label(right, text="Preview", bg=PANEL, fg=DIM, font=(UI, 10, "bold"), anchor="w")
+        self.pv_title.pack(fill="x", padx=12, pady=(8, 0))
         head = tk.Frame(right, bg=PANEL)
-        head.pack(fill="x", padx=12, pady=8)
-        self.pv_title = tk.Label(head, text="Preview", bg=PANEL, fg=DIM, font=(UI, 10, "bold"))
-        self.pv_title.pack(side="left")
+        head.pack(fill="x", padx=12, pady=6)
         self.pv_save = self.button(head, "Save PNG…", self.save_preview_png, "export", "Ghost.TButton")
+        self.pv_replace = self.button(head, "Replace…", self.replace_selected, "image", "Accent.TButton")
+        self.pv_apply = self.button(head, "Apply changes", self.apply_text, "ok", "Accent.TButton")
+        self.pv_import = self.button(head, "Import file…", self.import_file, "open", "Ghost.TButton")
+        self.pv_buttons = (self.pv_save, self.pv_replace, self.pv_apply, self.pv_import)
         self.pv_body = tk.Frame(right, bg=PANEL)
         self.pv_body.pack(fill="both", expand=True)
         self.pv_text = tk.Text(self.pv_body, bg=PANEL, fg=TEXT, insertbackground=TEXT, relief="flat",
                                wrap="none", font=(MONO, 10), padx=12, pady=6, borderwidth=0,
                                highlightthickness=0, selectbackground="#3a3220")
         self.pv_text.tag_configure("dim", foreground=DIM)
+        self.pv_text.bind("<<Modified>>", self._text_modified)
+        self.pv_idx = -1
         self.pv_canvas = tk.Canvas(self.pv_body, bg="#16181d", highlightthickness=0)
         self.ex_entries: list = []
         self.ex_kind = 0
@@ -489,12 +510,144 @@ class App(tk.Tk):
         self.busy(True, f"Reading {os.path.basename(path)}…")
         self.run_bg("open", self._read_any, path)
 
-    @staticmethod
-    def _read_any(path: str):
-        if zlibnos.is_zlib_archive(path):
-            kind, entries = zlibnos.read_archive(path)
-            return path, kind, entries
-        return path, 0, list(nos.read_archive(path))
+    def _read_any(self, path: str):
+        path = os.path.abspath(path)
+        if path not in self.cache:
+            if zlibnos.is_zlib_archive(path):
+                kind, entries = zlibnos.read_archive(path)
+            else:
+                kind, entries = 0, list(nos.read_archive(path))
+            self.cache[path] = (kind, entries)
+        kind, entries = self.cache[path]
+        return path, kind, entries
+
+    # ======================================================== editing & saving
+    def mark_dirty(self, path: str, what: str) -> None:
+        d = self.dirty.setdefault(path, {"n": 0, "what": []})
+        d["n"] += 1
+        d["what"].append(what)
+        self.update_dirty_bar()
+        self.status.set(f"Changed {what} in {os.path.basename(path)} - press Save to write it to the file.")
+
+    def update_dirty_bar(self) -> None:
+        if not self.dirty:
+            self.dirty_bar.pack_forget()
+            return
+        n = sum(d["n"] for d in self.dirty.values())
+        files = ", ".join(os.path.basename(p) for p in self.dirty)
+        if len(files) > 34:
+            files = f"{len(self.dirty)} files"
+        self.dirty_lbl.configure(text=f"✎  {n} unsaved change{'s' if n > 1 else ''} · {files}")
+        if len(self.dirty) == 1:
+            self.btn_save_as.pack(side="right", padx=4, pady=3)
+        else:
+            self.btn_save_as.pack_forget()
+        self.dirty_bar.pack(side="right", fill="y", before=self.status_lbl)
+
+    def _write(self, path: str, target: str) -> None:
+        tmp = target + ".tmp"
+        if path.lower().endswith(".ews"):
+            with open(tmp, "wb") as f:
+                f.write(self.sp_data)
+        else:
+            kind, entries = self.cache[path]
+            if kind:
+                zlibnos.write_archive(tmp, zlibnos.header_of(path), entries)
+            else:
+                nos.write_archive(tmp, entries, nos.trailer(path))
+        os.replace(tmp, target)
+
+    def save_all(self) -> None:
+        done, rebuild = [], False
+        for path in list(self.dirty):
+            try:
+                backup = path + ".bak"
+                if not os.path.exists(backup):
+                    shutil.copy2(path, backup)
+                self._write(path, path)
+            except PermissionError:
+                messagebox.showerror("Cannot save", f"{os.path.basename(path)} is in use or read-only.\n\n"
+                                     "Close the game (and the launcher) and press Save again.")
+                break
+            except Exception as e:  # noqa: BLE001
+                messagebox.showerror("Cannot save", f"{os.path.basename(path)}:\n\n{e}")
+                break
+            done.append(os.path.basename(path))
+            rebuild |= bool(re.match(r"NS(gtd|lang)Data", os.path.basename(path)))
+            del self.dirty[path]
+        self.update_dirty_bar()
+        if done:
+            self.status.set(f"Saved {', '.join(done)} (the original is kept as .bak)" +
+                            ("  ·  rebuild the database to see the new names" if rebuild else ""))
+
+    def save_as(self) -> None:
+        if len(self.dirty) != 1:
+            return
+        path = next(iter(self.dirty))
+        target = filedialog.asksaveasfilename(initialfile=os.path.basename(path),
+                                              initialdir=os.path.dirname(path),
+                                              defaultextension=os.path.splitext(path)[1])
+        if not target:
+            return
+        try:
+            self._write(path, target)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Cannot save", str(e))
+            return
+        self.status.set(f"Saved a copy as {target} - the original file is unchanged")
+
+    def discard_all(self) -> None:
+        if not messagebox.askyesno("Discard changes", "Forget all unsaved changes?"):
+            return
+        for path in list(self.dirty):
+            self.cache.pop(path, None)
+            del self.dirty[path]
+        self.update_dirty_bar()
+        if self.ex_path:
+            self.open_archive(self.ex_path)
+        if getattr(self, "ga_path", ""):
+            self.gallery_open(self.ga_path)
+        if getattr(self, "sp_path", ""):
+            self.splash_load(self.sp_path)
+        self.status.set("Changes discarded.")
+
+    def read_picture_file(self, title: str):
+        path = filedialog.askopenfilename(title=title, filetypes=[("Pictures", "*.png *.bmp"), ("All files", "*.*")])
+        if not path:
+            return None
+        data = open(path, "rb").read()
+        try:
+            if data[:2] == b"BM":
+                dec = splash.bmp_rgba(data)
+                if not dec:
+                    raise ValueError("unsupported BMP - save it as PNG")
+                return dec
+            return zlibnos.read_png(data)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Cannot read the picture", str(e))
+            return None
+
+    def replace_picture(self, path: str, kind: int, e) -> bool:
+        """Ask for a PNG/BMP and put it into entry e of a picture archive. True if changed."""
+        old = e.data()
+        cur = zlibnos.image(kind, old)
+        if not cur or not cur[0]:
+            return False
+        dec = self.read_picture_file(f"New picture for #{e.id} - {cur[0]} x {cur[1]} px")
+        if not dec:
+            return False
+        w, h, rgba = dec
+        if (w, h) != (cur[0], cur[1]):
+            messagebox.showerror("Wrong size", f"The new picture must be exactly {cur[0]} x {cur[1]} px.\n"
+                                 f"Yours is {w} x {h} px.")
+            return False
+        try:
+            zlibnos.set_data(e, zlibnos.encode_image(kind, old, w, h, rgba))
+        except ValueError as ex:
+            messagebox.showerror("Cannot replace", str(ex))
+            return False
+        self.mark_dirty(path, f"picture #{e.id}")
+        return True
 
     def _done_open(self, result, err) -> None:
         self.busy(False)
@@ -546,15 +699,23 @@ class App(tk.Tk):
         sel = self.ex_tree.selection()
         if not sel:
             return
-        e = self.ex_entries[int(sel[0])]
+        self.pv_idx = int(sel[0])
+        e = self.ex_entries[self.pv_idx]
         self.pv_text.pack_forget()
         self.pv_canvas.pack_forget()
-        self.pv_save.pack_forget()
+        for b in self.pv_buttons:
+            b.pack_forget()
         self.pv_rgba = None
         if not self.ex_kind:
-            text = nos.decode(e).decode(text_encoding(e.name), "replace").replace("\r\n", "\n").replace("\r", "\n")
-            self.pv_title.configure(text=f"{e.name}   ·   {text.count(chr(10)) + 1:,} lines")
+            raw = nos.decode(e)
+            self.pv_nl = "\r\n" if b"\r\n" in raw else "\r" if b"\r" in raw else "\n"
+            text = raw.decode(text_encoding(e.name), "replace").replace("\r\n", "\n").replace("\r", "\n")
+            self.pv_title.configure(text=f"{e.name}   ·   {text.count(chr(10)) + 1:,} lines   ·   editable")
+            self.pv_apply.pack(side="left")
+            self.pv_import.pack(side="left", padx=6)
+            self.pv_apply.state(["disabled"])
             self._show_text(text)
+            self.pv_text.edit_modified(False)
             return
         data = e.data()
         img = zlibnos.image(self.ex_kind, data) if self.ex_kind in zlibnos.IMAGE_KINDS else None
@@ -562,17 +723,66 @@ class App(tk.Tk):
             w, h, rgba = img
             self.pv_rgba = (w, h, rgba, f"{os.path.basename(self.ex_path)[:-4]}_{e.id}.png")
             self.pv_title.configure(text=f"#{e.id}   ·   {w} × {h} px")
-            self.pv_save.pack(side="right")
+            self.pv_replace.pack(side="left")
+            self.pv_save.pack(side="left", padx=6)
             self.pv_canvas.pack(fill="both", expand=True)
             self.after(10, lambda: self._draw_image(self.pv_canvas, w, h, rgba))
         else:
             self.pv_title.configure(text=f"#{e.id}   ·   {human(len(data))}   ·   first bytes (hex)")
+            self.pv_import.pack(side="left")
             lines = []
             for o in range(0, min(len(data), 4096), 16):
                 chunk = data[o:o + 16]
                 lines.append(f"{o:06x}  {chunk.hex(' '):<48}  " +
                              "".join(chr(b) if 32 <= b < 127 else "." for b in chunk))
             self._show_text("\n".join(lines))
+
+    def _text_modified(self, ev=None) -> None:
+        if self.pv_text.edit_modified() and not self.ex_kind and self.pv_idx >= 0:
+            self.pv_apply.state(["!disabled"])
+
+    def apply_text(self) -> None:
+        if self.ex_kind or self.pv_idx < 0:
+            return
+        e = self.ex_entries[self.pv_idx]
+        text = self.pv_text.get("1.0", "end-1c")
+        enc = text_encoding(e.name)
+        try:
+            plain = text.replace("\n", self.pv_nl).encode(enc)
+        except UnicodeEncodeError as ex:
+            bad = text[ex.start:ex.end]
+            messagebox.showerror("Character not allowed", f"The game file uses the {enc} code page and "
+                                 f"cannot store “{bad}”. Use another character.")
+            return
+        e.data = nos.encode(e.is_dat, plain)
+        self.pv_text.edit_modified(False)
+        self.pv_apply.state(["disabled"])
+        self.ex_tree.set(str(self.pv_idx), "size", human(len(e.data)))
+        self.mark_dirty(self.ex_path, e.name)
+
+    def import_file(self) -> None:
+        if self.pv_idx < 0:
+            return
+        e = self.ex_entries[self.pv_idx]
+        name = e.name if not self.ex_kind else f"#{e.id}"
+        path = filedialog.askopenfilename(title=f"File to put in place of {name}")
+        if not path:
+            return
+        data = open(path, "rb").read()
+        if self.ex_kind:
+            zlibnos.set_data(e, data)
+        else:
+            e.data = nos.encode(e.is_dat, data)
+        self.mark_dirty(self.ex_path, name)
+        self.fill_explorer()
+        self.ex_tree.selection_set(str(self.pv_idx))
+
+    def replace_selected(self) -> None:
+        if self.pv_idx < 0 or not self.ex_kind:
+            return
+        e = self.ex_entries[self.pv_idx]
+        if self.replace_picture(self.ex_path, self.ex_kind, e):
+            self.preview()
 
     def _show_text(self, text: str) -> None:
         self.pv_text.pack(fill="both", expand=True)
@@ -647,7 +857,7 @@ class App(tk.Tk):
 
     # ======================================================== GALLERY
     def _gallery(self, page: tk.Frame) -> None:
-        right = self.header(page, "image", "Gallery", "Item icons, textures and pictures from your client.")
+        right = self.header(page, "image", "Gallery", "Item icons, textures and pictures - view, export, replace.")
         self.button(right, "Save page as PNG…", self.gallery_save_page, "export").pack(side="right", padx=(8, 0))
         self.button(right, "Open file…", lambda: self.gallery_open(""), "open").pack(side="right", padx=8)
         bar = tk.Frame(page, bg=BG)
@@ -692,8 +902,12 @@ class App(tk.Tk):
         self.ga_sub = tk.Label(side, text="", bg=PANEL, fg=DIM, font=(UI, 9), anchor="w", justify="left",
                                wraplength=290)
         self.ga_sub.pack(fill="x", padx=14, pady=(2, 10))
-        self.button(side, "Save PNG…", self.gallery_save_one, "export", "Accent.TButton").pack(
-            side="bottom", fill="x", padx=12, pady=12)
+        btns = tk.Frame(side, bg=PANEL)
+        btns.pack(side="bottom", fill="x", padx=12, pady=12)
+        self.button(btns, "Save PNG…", self.gallery_save_one, "export", "Ghost.TButton").pack(
+            side="left", fill="x", expand=True, padx=(0, 4))
+        self.button(btns, "Replace…", self.gallery_replace, "image", "Accent.TButton").pack(
+            side="left", fill="x", expand=True, padx=(4, 0))
         self.ga_used = tk.Text(side, bg=PANEL, fg=TEXT, relief="flat", height=10, font=(UI, 9),
                                highlightthickness=0, borderwidth=0, wrap="word", padx=4)
         self.ga_used.pack(fill="both", expand=True, padx=12)
@@ -721,9 +935,10 @@ class App(tk.Tk):
         if not path:
             return
         self.ga_name = os.path.basename(path)
+        self.ga_path = os.path.abspath(path)
         self.ga_pick.set(self.ga_name)
         self.busy(True, f"Reading {self.ga_name}…")
-        self.run_bg("gallery", zlibnos.read_archive, path)
+        self.run_bg("gallery", lambda p: self._read_any(p)[1:], path)
 
     def _done_gallery(self, result, err) -> None:
         self.busy(False)
@@ -845,6 +1060,7 @@ class App(tk.Tk):
             return
         w, h, rgba = img
         self.ga_sel = (w, h, rgba, f"{self.ga_name[:-4]}_{e.id}.png")
+        self.ga_sel_entry = (e, k)
         self.ga_big.update_idletasks()
         self._draw_image(self.ga_big, w, h, rgba)
         used = self._icon_names().get(str(e.id), []) if self.ga_kind == 24 else []
@@ -858,6 +1074,17 @@ class App(tk.Tk):
                 self.ga_used.insert("end", f"•  {n}\n")
         elif self.ga_kind == 24 and not self.db:
             self.ga_used.insert("end", "Build the database to see which items use this icon.")
+
+    def gallery_replace(self) -> None:
+        sel = getattr(self, "ga_sel_entry", None)
+        if not sel:
+            messagebox.showinfo("Replace", "Click a picture first.")
+            return
+        e, k = sel
+        if self.replace_picture(self.ga_path, self.ga_kind, e):
+            pos = self.ga_canvas.yview()[0]
+            self.gallery_layout()
+            self.after(300, lambda: (self.ga_canvas.yview_moveto(pos), self.gallery_select(e, k)))
 
     def gallery_save_one(self) -> None:
         if not self.ga_sel:
@@ -1256,8 +1483,8 @@ class App(tk.Tk):
     # ======================================================== SPLASH
     def _splash(self, page: tk.Frame) -> None:
         right = self.header(page, "looks", "Splash",
-                            "The pictures shown while the client starts (inside EWSF.EWS).")
-        self.button(right, "Save all…", self.splash_save, "export").pack(side="right", padx=(8, 0))
+                            "The pictures shown while the client starts (inside EWSF.EWS) - export or replace.")
+        self.button(right, "Export all…", self.splash_save, "export").pack(side="right", padx=(8, 0))
         self.button(right, "Open EWSF.EWS…", lambda: self.splash_load(""), "open", "Accent.TButton").pack(side="right")
         self.sp_box = tk.Frame(page, bg=BG)
         self.sp_box.pack(fill="both", expand=True, padx=26, pady=(4, 14))
@@ -1272,9 +1499,15 @@ class App(tk.Tk):
             initialfile="EWSF.EWS", filetypes=[("EWSF.EWS", "*.EWS"), ("All files", "*.*")])
         if not path:
             return
-        with open(path, "rb") as f:
-            data = f.read()
-        self.sp_pics = splash.find(data)
+        self.sp_path = os.path.abspath(path)
+        if self.sp_path not in self.dirty:
+            with open(path, "rb") as f:
+                self.sp_data = f.read()
+        self.splash_render()
+
+    def splash_render(self) -> None:
+        path = self.sp_path
+        self.sp_pics = splash.find(self.sp_data)
         for w in self.sp_box.winfo_children():
             w.destroy()
         if not self.sp_pics:
@@ -1298,8 +1531,26 @@ class App(tk.Tk):
                 size = "JPEG"
             tk.Label(c, text=f"Picture {i + 1}", bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
             tk.Label(c, text=f"{size}   ·   {ext[1:].upper()}   ·   {human(len(pic))}", bg=PANEL, fg=DIM,
-                     font=(UI, 9)).pack(anchor="w", padx=14, pady=(0, 14))
+                     font=(UI, 9)).pack(anchor="w", padx=14)
+            hint = "same size, PNG or BMP" if ext == ".bmp" else f"a .jpg up to {human(len(pic))}"
+            self.button(c, "Replace…", lambda i=i: self.splash_replace(i), "image", "Accent.TButton").pack(
+                anchor="w", padx=14, pady=(8, 2))
+            tk.Label(c, text=hint, bg=PANEL, fg=FAINT, font=(UI, 8)).pack(anchor="w", padx=14, pady=(0, 14))
         self.status.set(f"{len(self.sp_pics)} pictures in {path}")
+
+    def splash_replace(self, i: int) -> None:
+        off, ext, pic = self.sp_pics[i]
+        ftypes = [("Pictures", "*.png *.bmp")] if ext == ".bmp" else [("JPEG", "*.jpg *.jpeg")]
+        path = filedialog.askopenfilename(title=f"New picture {i + 1}", filetypes=ftypes + [("All files", "*.*")])
+        if not path:
+            return
+        try:
+            self.sp_data = splash.replace(self.sp_data, i, open(path, "rb").read())
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Cannot replace", str(e))
+            return
+        self.mark_dirty(self.sp_path, f"splash picture {i + 1}")
+        self.splash_render()
 
     def splash_save(self) -> None:
         if not self.sp_pics:

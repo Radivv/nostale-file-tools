@@ -107,3 +107,84 @@ def unpack(path: str, out_dir: str) -> list[str]:
             f.write(decode(entry))
         names.append(safe)
     return names
+
+
+# ---------- writing (for editing) ----------
+_CODES = {ch: i for i, ch in enumerate(NIBBLE_TABLE) if i not in (0, 15)}
+
+
+def encode_dat(text: bytes) -> bytes:
+    """Pack text the way the client stores .dat files (reverse of decode_dat).
+
+    Runs of digits / space / - / . / newline are packed two per byte, anything else is
+    stored XOR 0x33, CR (0x0D) becomes the single byte 0xFF."""
+    out, i, n = bytearray(), 0, len(text)
+    while i < n:
+        if text[i] == 0x0D:
+            out.append(0xFF)
+            i += 1
+            continue
+        j = i
+        while j < n and text[j] in _CODES and j - i < 0x7E:
+            j += 1
+        if j - i >= 4:                                   # worth packing
+            chunk = text[i:j]
+            out.append(0x80 | len(chunk))
+            for k in range(0, len(chunk), 2):
+                hi = _CODES[chunk[k]] << 4
+                lo = _CODES[chunk[k + 1]] if k + 1 < len(chunk) else 0
+                out.append(hi | lo)
+            i = j
+            continue
+        j = i
+        while j < n and j - i < 0x7F and text[j] != 0x0D:
+            if text[j] in _CODES:                         # stop before a long packable run
+                k = j
+                while k < n and text[k] in _CODES and k - j < 4:
+                    k += 1
+                if k - j >= 4:
+                    break
+            j += 1
+        j = max(j, i + 1)
+        out.append(j - i)
+        out.extend(b ^ 0x33 for b in text[i:j])
+        i = j
+    return bytes(out)
+
+
+def encode_lst(text: bytes) -> bytes:
+    """Reverse of decode_lst: newline separated lines -> count + length-prefixed lines XOR 0x01."""
+    lines = text.split(b"\n") if text else []
+    out = bytearray(struct.pack("<i", len(lines)))
+    for line in lines:
+        out += struct.pack("<i", len(line)) + bytes(b ^ 0x01 for b in line)
+    return bytes(out)
+
+
+def encode(is_dat: bool, plain: bytes) -> bytes:
+    return encode_dat(plain) if is_dat else encode_lst(plain)
+
+
+def trailer(path: str) -> bytes:
+    """Bytes after the last file of a text archive (the client keeps a small footer there)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    count = struct.unpack_from("<i", data, 0)[0]
+    pos = 4
+    for _ in range(count):
+        name_len = struct.unpack_from("<i", data, pos + 4)[0]
+        pos += 8 + name_len
+        size = struct.unpack_from("<i", data, pos + 4)[0]
+        pos += 8 + size
+    return data[pos:]
+
+
+def write_archive(path: str, entries: list[Entry], tail: bytes = b"") -> None:
+    """Write a text archive (entries keep their encoded .data); tail = footer from trailer()."""
+    out = bytearray(struct.pack("<i", len(entries)))
+    for e in entries:
+        name = e.name.encode("latin-1")
+        out += struct.pack("<ii", e.number, len(name)) + name
+        out += struct.pack("<ii", int(e.is_dat), len(e.data)) + e.data
+    with open(path, "wb") as f:
+        f.write(bytes(out) + tail)

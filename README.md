@@ -2,6 +2,7 @@
 
 **One tool for the files of the NosTale game client** - text archives, item icons, textures, map cells,
 start-up pictures and a linked database of items, monsters, drops, quests and skills.
+**View, export and edit**: change texts and item names, replace icons, textures and the start-up picture.
 
 A window with icons for everyday use, a command line for scripts. Pure Python 3.10+, standard library
 only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.exe`** on the
@@ -21,11 +22,11 @@ allow it - see [Built on](#built-on).
 | Page | What you get |
 |---|---|
 | **Home** | Finds your `NostaleData` folder and shows what is inside, grouped: game data, languages, item icons, textures, maps, sprites, effects, sounds |
-| **Explorer** | Opens **any** `.NOS` archive: text files are decoded and shown, pictures are shown and saved as PNG, other data as a hex view. Extract selected files or all of them |
-| **Gallery** | Thumbnails of item icons (`NSipData`), textures and UI (`NStpData`, `NStpeData`, `NStpuData`), big pictures (`NS4BbData`) and map cells (`NStcData`). Search icons by **item name**, see which items use an icon, save PNG |
+| **Explorer** | Opens **any** `.NOS` archive: text files are decoded and **editable**, pictures are shown, saved as PNG and **replaceable**, other data as a hex view (replace it with a file). Extract selected files or all of them |
+| **Gallery** | Thumbnails of item icons (`NSipData`), textures and UI (`NStpData`, `NStpeData`, `NStpuData`), big pictures (`NS4BbData`) and map cells (`NStcData`). Search icons by **item name**, see which items use an icon, save PNG, **replace** with your own PNG |
 | **Database** | Items, costumes & gear, monsters, drops, quests, skills, buffs and maps in 8 languages - **linked**: an item shows its icon and the monsters that drop it (with chance), a monster shows its drops. Double-click to jump |
 | **Search** | One box across all categories |
-| **Splash** | The start-up pictures stored in `EWSF.EWS`, saved as BMP / JPG |
+| **Splash** | The start-up pictures stored in `EWSF.EWS` - export or **replace** them |
 
 ![Database: a monster with its drops](docs/db_monster.png)
 
@@ -34,6 +35,25 @@ allow it - see [Built on](#built-on).
 ![Gallery: map cells](docs/gallery_maps.png)
 
 ![Explorer: a text archive](docs/explorer.png)
+
+## Editing
+
+1. **Texts** (item names, descriptions, NPC talk, game data): open the archive in **Explorer**, click a file,
+   type in the text box, press **Apply changes**. Or **Import file…** to put in a file you edited elsewhere
+   (export it first with *Extract selected…*).
+2. **Pictures** (icons, textures, UI, map cells): click a picture in **Gallery** or **Explorer**, press
+   **Replace…** and choose a PNG or BMP of **exactly the same size**. Transparency is kept.
+3. **Start-up pictures**: **Splash** → *Open EWSF.EWS…* → **Replace…** (same size for BMP; for the JPEG,
+   a `.jpg` file that is not bigger than the old one).
+4. Changes wait in memory - the bar at the bottom shows how many. **Save** writes them; the first time,
+   the original file is copied next to it as **`.bak`** (rename it back to undo). **Save as…** writes a copy
+   instead, **Discard** forgets the changes. Close the game before saving.
+
+![Editing item names](docs/edit_text.png)
+
+Saving an archive you did not change gives a byte-for-byte identical file, so nothing else is touched.
+Change files only for your own or a private server - on official servers modified client files break
+the terms of service.
 
 ## Start
 
@@ -141,8 +161,8 @@ Licences as stated in each repository when this was written; check the repositor
 
 | Project | What it is | Licence | Used here |
 |---|---|---|---|
-| [OnexExplorer](https://github.com/OnexTale/OnexExplorer) (Pumba98 / OnexTale) | Windows GUI to open and repack `.NOS` archives | Boost 1.0 | **Code ported** to Python: compressed archives and picture formats (`nostale_tools/zlibnos.py`). Licence in [`LICENSES/`](LICENSES/BSL-1.0-OnexExplorer.txt) |
-| [NosSplash](https://github.com/morsisko/NosSplash) (morsisko) | Extracts / replaces the splash picture in `EWSF.EWS` | MIT | **Code ported** (read only): `nostale_tools/splash.py`. Licence in [`LICENSES/`](LICENSES/MIT-NosSplash.txt) |
+| [OnexExplorer](https://github.com/OnexTale/OnexExplorer) (Pumba98 / OnexTale) | Windows GUI to open and repack `.NOS` archives | Boost 1.0 | **Code ported** to Python: compressed archives, picture formats, picture replacing and repacking (`nostale_tools/zlibnos.py`). Licence in [`LICENSES/`](LICENSES/BSL-1.0-OnexExplorer.txt) |
+| [NosSplash](https://github.com/morsisko/NosSplash) (morsisko) | Extracts / replaces the splash picture in `EWSF.EWS` | MIT | **Code ported** and changed to replace pictures in place (works with clients that have several splash pictures): `nostale_tools/splash.py`. Licence in [`LICENSES/`](LICENSES/MIT-NosSplash.txt) |
 | [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, incl. a `.NOS` data reader | MIT | Reference only: which inventory bags hold wearable gear |
 | [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **Not used.** Copying it would force this whole project to AGPL-3.0, so it is only linked |
 | [nosapi](https://github.com/zakuciael/nosapi) (zakuciael) | Rust tools; `nosapi_data` parsed `.NOS` files | Apache-2.0 | Not used |

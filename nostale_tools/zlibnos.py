@@ -211,3 +211,146 @@ def unpack(path: str, out_dir: str, images_as_png: bool = True) -> list[str]:
             f.write(png(*img) if img else data)
         names.append(name)
     return names
+
+
+# ---------- writing (for editing) ----------
+def header_of(path: str) -> bytes:
+    with open(path, "rb") as f:
+        return f.read(HEADER_SIZE)
+
+
+def set_data(e: ZEntry, data: bytes) -> None:
+    """Put new (unpacked) data into an entry, compressing it if the entry was compressed."""
+    e.raw = zlib.compress(data, 6) if e.compressed else data
+    e.size, e.packed = len(data), len(e.raw)
+
+
+def write_archive(path: str, header: bytes, entries: list[ZEntry]) -> None:
+    """Write a compressed archive (layout as in OnexExplorer's NosZlibOpener::encrypt)."""
+    first = HEADER_SIZE + 4 + 1 + 8 * len(entries)
+    table, body = bytearray(), bytearray()
+    for e in entries:
+        table += struct.pack("<ii", e.id, first + len(body))
+        body += struct.pack("<iii", e.date, e.size, len(e.raw)) + bytes([int(e.compressed)]) + e.raw
+    with open(path, "wb") as f:
+        f.write(header[:HEADER_SIZE].ljust(HEADER_SIZE, b"\0") + struct.pack("<i", len(entries)) + b"\0"
+                + bytes(table) + bytes(body))
+
+
+def _q4(v: int) -> int:
+    return (v * 15 + 127) // 255
+
+
+def encode_image(kind: int, old: bytes, w: int, h: int, rgba: bytes) -> bytes:
+    """New entry data for a picture of the same size: keeps the old header, re-encodes the pixels."""
+    n = w * h
+    if len(rgba) != n * 4:
+        raise ValueError("pixel data does not match the size")
+    px = [rgba[i * 4:i * 4 + 4] for i in range(n)]
+    if kind in (24, 103) or (kind in (7, 11, 12) and old[4] == 0):
+        order = "BARG" if kind == 103 else "GBAR"
+        out = bytearray()
+        for r, g, b, a in px:
+            r, g, b, a = _q4(r), _q4(g), _q4(b), _q4(a)
+            if order == "GBAR":
+                out += bytes((g << 4 | b, a << 4 | r))
+            else:
+                out += bytes((b << 4 | a, r << 4 | g))
+        start = 13 if kind in (24, 103) else 8
+        return old[:start] + bytes(out)
+    if kind in (7, 11, 12) and old[4] == 1:
+        out = bytearray()
+        for r, g, b, a in px:
+            out += struct.pack("<H", (0x8000 if a >= 128 else 0) | (r >> 3) << 10 | (g >> 3) << 5 | b >> 3)
+        return old[:8] + bytes(out)
+    if kind in (7, 11, 12) and old[4] == 2:
+        out = bytearray(len(rgba))
+        out[0::4], out[1::4], out[2::4], out[3::4] = rgba[2::4], rgba[1::4], rgba[0::4], rgba[3::4]
+        return old[:8] + bytes(out)
+    if kind == 101:                                  # NS4BbData, 256 px wide strips
+        out = bytearray()
+        for col in range(0, w, 256):
+            cw = min(256, w - col)
+            for y in range(h):
+                row = rgba[(y * w + col) * 4:(y * w + col + cw) * 4]
+                seg = bytearray(len(row))
+                seg[0::4], seg[1::4], seg[2::4], seg[3::4] = row[2::4], row[1::4], row[0::4], row[3::4]
+                out += seg
+        return old[:4] + bytes(out)
+    if kind == 5:                                    # map cells: nearest known colour
+        pal = list(NSTC_COLORS.items())
+        out = bytearray()
+        for r, g, b, a in px:
+            code = min(pal, key=lambda kv: (kv[1][0] - r) ** 2 + (kv[1][1] - g) ** 2 + (kv[1][2] - b) ** 2)[0]
+            out.append(code)
+        return old[:4] + bytes(out)
+    raise ValueError("this picture format cannot be written")
+
+
+def read_png(data: bytes) -> tuple[int, int, bytes]:
+    """Minimal PNG reader: 8 bit grey / RGB / palette / grey+alpha / RGBA, not interlaced."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG file")
+    pos, idat, pal, trns = 8, bytearray(), b"", b""
+    w = h = depth = ctype = inter = 0
+    while pos < len(data):
+        ln, typ = struct.unpack_from(">I4s", data, pos)
+        chunk = data[pos + 8:pos + 8 + ln]
+        pos += 12 + ln
+        if typ == b"IHDR":
+            w, h, depth, ctype, _, _, inter = struct.unpack(">IIBBBBB", chunk)
+        elif typ == b"PLTE":
+            pal = chunk
+        elif typ == b"tRNS":
+            trns = chunk
+        elif typ == b"IDAT":
+            idat += chunk
+        elif typ == b"IEND":
+            break
+    if depth != 8 or inter:
+        raise ValueError("only 8-bit, non-interlaced PNG files are supported - re-save it as a normal PNG")
+    ch = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ctype]
+    raw = zlib.decompress(bytes(idat))
+    stride = w * ch
+    prev = bytearray(stride)
+    rows = []
+    p = 0
+    for _ in range(h):
+        f = raw[p]
+        line = bytearray(raw[p + 1:p + 1 + stride])
+        p += 1 + stride
+        if f == 1:
+            for i in range(ch, stride):
+                line[i] = (line[i] + line[i - ch]) & 255
+        elif f == 2:
+            line = bytearray((a + b) & 255 for a, b in zip(line, prev))
+        elif f == 3:
+            for i in range(stride):
+                left = line[i - ch] if i >= ch else 0
+                line[i] = (line[i] + ((left + prev[i]) >> 1)) & 255
+        elif f == 4:
+            for i in range(stride):
+                a = line[i - ch] if i >= ch else 0
+                b = prev[i]
+                c = prev[i - ch] if i >= ch else 0
+                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(bytes(line))
+        prev = line
+    px = b"".join(rows)
+    if ctype == 6:
+        return w, h, px
+    out = bytearray(w * h * 4)
+    if ctype == 2:
+        out[0::4], out[1::4], out[2::4] = px[0::3], px[1::3], px[2::3]
+        out[3::4] = b"\xff" * (w * h)
+    elif ctype == 0:
+        out[0::4] = out[1::4] = out[2::4] = px
+        out[3::4] = b"\xff" * (w * h)
+    elif ctype == 4:
+        out[0::4] = out[1::4] = out[2::4] = px[0::2]
+        out[3::4] = px[1::2]
+    else:
+        table = [pal[i * 3:i * 3 + 3] + bytes([trns[i] if i < len(trns) else 255]) for i in range(len(pal) // 3)]
+        return w, h, b"".join(table[v] for v in px)
+    return w, h, bytes(out)
