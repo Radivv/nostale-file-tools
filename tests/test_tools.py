@@ -6,7 +6,8 @@ import unittest
 
 import zlib
 
-from nostale_tools import client, gamedata, maps, names, nos, splash, zlibnos
+from nostale_tools import (client, compare, datedit, gamedata, gameedit, maps, modpack, names, nos, splash,
+                           zlibnos)
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
 
@@ -353,6 +354,111 @@ class PathTest(unittest.TestCase):
         self.assertEqual(path[-1], (0, 2))
         self.assertTrue(all(not c.cells[y * 4 + x] & 1 for x, y in path))
         self.assertEqual(maps.find_path(c, (0, 0), (0, 1)), [])
+
+
+ITEM_DAT = ("\tVNUM\t1\t70\r\tNAME\tzts3e\r\tINDEX\t0\t0\t0\t0\t1\t0\r\tTYPE\t0\t1\r"
+            "\tFLAG" + "\t0" * 25 + "\r\tDATA\t1\t20\t28\t20\t4\t70" + "\t0" * 14 + "\r\tLINEDESC\t1\rzts4e\r\tEND\r"
+            "#====\r\tVNUM\t2\t400\r\tNAME\tzts5e\r\tINDEX\t0\t0\t0\t0\t2\t0\r\tTYPE\t0\t1\r\tFLAG" + "\t0" * 25 +
+            "\r\tDATA\t4\t29\t43\t32\t4\t70" + "\t0" * 14 + "\r\tEND\r#====\r~\r").encode()
+MON_DAT = ("#====\r\tVNUM\t1\r\tNAME\tzts2e\r\tLEVEL\t22\r\tRACE\t0\t1\t0\r\tATTRIB\t0\t0\t11\t0\t0\t2\r"
+           "\tHP/MP\t0\t0\r\tEXP\t0\t0\r\tPREATT\t0\t0\t8\t8\t600\r\tZSKILL\t0\t1\t3\t2\t12\t0\t0\r"
+           "\tWEAPON\t22\t1\t0\t0\t0\t11\t-20\r\tARMOR\t22\t0\t-25\t0\t0\r\tITEM\t2000\t9000\t1" + "\t-1\t0\t0" * 19 +
+           "\r#====\r~\r").encode()
+
+
+class EditorTest(unittest.TestCase):
+    def test_datfile_keeps_bytes_and_edits(self):
+        d = datedit.DatFile(ITEM_DAT)
+        self.assertEqual(d.to_bytes(), ITEM_DAT)
+        self.assertEqual(sorted(d.vnums()), [1, 2])
+        f = gameedit.item_fields(d, 1)
+        old = gameedit.read(d, 1, f)
+        self.assertEqual((old["price"], old["damage_min"], old["tradable"]), (70, 20, True))
+        gameedit.apply(d, 1, f, old, dict(old, damage_min=99, tradable=False))
+        it = gamedata.item(d.record(1))
+        self.assertEqual((it["damage_min"], it["tradable"], it["damage_max"]), (99, False, 28))
+        self.assertEqual(d.block(2), datedit.DatFile(ITEM_DAT).block(2))        # other record untouched
+        d.duplicate(1, 50, {"zts3e": "zts90e", "zts4e": "zts91e"})
+        self.assertEqual(d.record(50)["NAME"], ["zts90e"])
+        self.assertEqual(d.record(50)["_desc"], "zts91e")
+        self.assertTrue(d.to_bytes().endswith(b"~\r"))
+        with self.assertRaises(ValueError):
+            d.duplicate(1, 2)
+
+    def test_monster_derived_and_drops(self):
+        d = datedit.DatFile(MON_DAT)
+        old = gameedit.read(d, 1, gameedit.MONSTER_FIELDS, gamedata.monster(d.record(1)))
+        self.assertEqual((old["hp"], old["xp"]), (765, 1540))
+        gameedit.apply(d, 1, gameedit.MONSTER_FIELDS, old, dict(old, hp=5000, respawn_seconds=5, aggressive=True),
+                       gamedata.monster)
+        m = gamedata.monster(d.record(1))
+        self.assertEqual((m["hp"], m["xp"], m["respawn_seconds"], m["aggressive"]), (5000, 1540, 5.0, True))
+        gameedit.set_drops(d, 1, gameedit.parse_drops("2000 50 2  # tail\n7; 1,5"))
+        self.assertEqual(gameedit.get_drops(d, 1), [(2000, 50.0, 2), (7, 1.5, 1)])
+
+    def test_langfile(self):
+        raw = "zts1e\tOne\rzts2e\tTwo[n]lines\r".encode("cp1250")
+        lf = datedit.LangFile(raw, "cp1250")
+        self.assertEqual(lf.to_bytes(), raw)
+        lf.set("zts2e", "Żółw\nnew")
+        lf.set("zts9e", "Added")
+        lf.copy("zts1e", "zts10e")
+        again = datedit.LangFile(lf.to_bytes(), "cp1250")
+        self.assertEqual((again.get("zts2e"), again.get("zts9e"), again.get("zts10e")), ("Żółw[n]new", "Added", "One"))
+        self.assertEqual(again.next_key(), 11)
+
+
+class PackTest(unittest.TestCase):
+    def _client(self, root, item=ITEM_DAT):
+        data = os.path.join(root, "NostaleData")
+        os.makedirs(data)
+        nos.write_archive(os.path.join(data, "NSgtdData.NOS"), [nos.Entry(0, "Item.dat", True, nos.encode_dat(item))])
+        nos.write_archive(os.path.join(data, "NSlangData_UK.NOS"),
+                          [nos.Entry(0, "_code_uk_Item.txt", True, nos.encode_dat(b"zts3e\tStick\rzts5e\tClub\r"))])
+        icon = b"\0" + struct.pack("<HH", 1, 1) + b"\0" * 8 + bytes([0x00, 0xFF])
+        make_zlib_archive(os.path.join(data, "NSipData.NOS"), b"NT Data 24", [(1, icon, True), (2, icon, True)])
+        open(os.path.join(root, "EWSF.EWS"), "wb").write(b"A" * 64)
+        return data
+
+    def test_create_apply_compare(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, "a"), os.path.join(d, "b")
+            da, db = self._client(a), self._client(b)
+            import shutil
+            for f in ("NSgtdData.NOS", "NSlangData_UK.NOS", "NSipData.NOS"):
+                shutil.copy2(os.path.join(da, f), os.path.join(da, f + ".bak"))
+            shutil.copy2(os.path.join(a, "EWSF.EWS"), os.path.join(a, "EWSF.EWS.bak"))
+            # change client a
+            dat = datedit.DatFile(ITEM_DAT)
+            dat.set(1, "VNUM", 3, 999)
+            dat.duplicate(2, 77)
+            nos.write_archive(os.path.join(da, "NSgtdData.NOS"), [nos.Entry(0, "Item.dat", True,
+                                                                           nos.encode_dat(dat.to_bytes()))])
+            nos.write_archive(os.path.join(da, "NSlangData_UK.NOS"), [nos.Entry(
+                0, "_code_uk_Item.txt", True, nos.encode_dat(b"zts3e\tRG Stick\rzts5e\tClub\rzts8e\tNew\r"))])
+            kind, es = zlibnos.read_archive(os.path.join(da, "NSipData.NOS"))
+            zlibnos.set_data(es[1], b"\0" + struct.pack("<HH", 1, 1) + b"\0" * 8 + bytes([0xF0, 0xFF]))
+            zlibnos.write_archive(os.path.join(da, "NSipData.NOS"), b"NT Data 24", es)
+            open(os.path.join(a, "EWSF.EWS"), "wb").write(b"A" * 10 + b"ZZ" + b"A" * 52)
+
+            rows = compare.diff(db, da)
+            self.assertEqual({(r["archive"], r["added"], r["changed"]) for r in rows},
+                             {("NSgtdData.NOS", 1, 1), ("NSlangData_UK.NOS", 1, 1), ("NSipData.NOS", 0, 1)})
+            pack = os.path.join(d, "p.ntmod")
+            summary = modpack.create(modpack.find_pairs(a), pack, "t")
+            self.assertEqual(len(summary), 4)
+            self.assertLess(os.path.getsize(pack), 3000)
+            res = modpack.apply(pack, b)
+            self.assertTrue(all("applied" in v for v in res.values()), res)
+            self.assertEqual(compare.diff(da, db), [])
+            self.assertEqual(open(os.path.join(b, "EWSF.EWS"), "rb").read(), open(os.path.join(a, "EWSF.EWS"), "rb").read())
+            self.assertTrue(os.path.exists(os.path.join(db, "NSgtdData.NOS.bak")))
+            hits = compare.search_text([os.path.join(db, "NSlangData_UK.NOS")], "rg stick")
+            self.assertEqual(hits[0][1:3], ("_code_uk_Item.txt", 1))
+
+    def test_resize(self):
+        self.assertEqual(zlibnos.resize(2, 2, bytes([10, 20, 30, 255] * 4), 1, 1), bytes([10, 20, 30, 255]))
+        self.assertEqual(len(zlibnos.resize(1, 1, bytes([1, 2, 3, 255]), 3, 2)), 24)
 
 
 if __name__ == "__main__":

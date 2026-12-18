@@ -9,6 +9,9 @@ A window with icons for everyday use, a command line for scripts. Pure Python 3.
 only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.exe`** on the
 [Releases](https://github.com/Radivv/nostale-file-tools/releases) page.
 
+**▶ [Try the click-through demo in your browser](https://radivv.github.io/nostale-file-tools/)** - real
+screens of the program, no download needed.
+
 Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
 It brings together what several open-source NosTale projects could do, in one place, where their licences
 allow it - see [Built on](#built-on).
@@ -44,7 +47,7 @@ allow it - see [Built on](#built-on).
    type in the text box, press **Apply changes**. Or **Import file…** to put in a file you edited elsewhere
    (export it first with *Extract selected…*).
 2. **Pictures** (icons, textures, UI, map cells): click a picture in **Gallery** or **Explorer**, press
-   **Replace…** and choose a PNG or BMP of **exactly the same size**. Transparency is kept.
+   **Replace…** and choose a PNG or BMP. A picture of another size can be resized to fit. Transparency is kept.
 3. **Start-up pictures**: **Client** → *Open EWSF.EWS…* → **Replace…** (same size for BMP; for the JPEG,
    a `.jpg` file that is not bigger than the old one).
 4. Changes wait in memory - the bar at the bottom shows how many. **Save** writes them; the first time,
@@ -57,6 +60,32 @@ Saving an archive you did not change gives a byte-for-byte identical file, so no
 Change files only for your own or a private server - on official servers modified client files break
 the terms of service.
 
+## Game data editor and tools
+
+![Editing a monster](docs/demo/edit.png)
+
+- **Edit items and monsters in a form** (Database → **Edit…**): name and description, price, level, damage,
+  defence, resistances, class, trade rules, icon; for monsters HP, MP, XP, damage, defence, element,
+  behaviour, respawn time and the **drop list**. For values the game works out from a formula (monster HP,
+  XP, damage…) you type the final number and the tool sets the right bonus.
+- **New items and monsters** (Database → **New from this…**): a copy with its own number, and its own name
+  and description in every language file of your client.
+- **Mod packs** (Home → *Create mod pack…* / *Apply mod pack…*): all your changes as one small `.ntmod` file
+  that can be put on a clean client - only the changed records, lines, pictures and maps are stored.
+- **Export for server**: decoded `.dat` files, `_code_<lang>_*.txt`, the cell grid of every map in
+  `map/<id>` and `gamedata.json` - the layout the open-source server parsers read, so client and server match.
+- **Compare two clients**: which records, texts, pictures and maps were added, removed or changed; the
+  difference can be saved as a mod pack.
+- **Translations**: every text in all languages side by side, with a filter for missing ones.
+- **Search inside game files**: find any text in all data and language files and jump to the line.
+- **Tables for Client Studio**: one click writes the name tables into `RGData` for
+  [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
+- **Polish interface**: menus, buttons and labels in English or Polish (About → Language; status messages
+  are in English for now).
+
+New items and monsters must also exist on your server. A mod pack holds the parts of the game data you
+changed - share it only where that is allowed.
+
 ## Map editor
 
 ![Maps: objects](docs/maps_edit.png)
@@ -65,7 +94,8 @@ The **Maps** page reads `NStuData` (what stands on each map) and `NStcData` (whe
 
 - **Objects** - every tree, house, fence and effect is a box seen from above (blue static, green animated,
   purple effects). Click to select, drag to move, or type the exact position and size. Rotate in 15° steps,
-  **Duplicate** to add more of the same model (a forest in a minute), **Delete** to remove. Light, sun,
+  **Duplicate** to add more of the same model (a forest in a minute), **Copy** / **Paste** to bring a model
+  from another map, **Delete** to remove. Light, sun,
   fog colour and distance and the camera tilt are in the panel on the right.
 - **Walkable cells** - paint with a brush: *Block*, *Walkable*, *Safe zone* (monsters do not attack) or
   remove a safe zone. Other bits of each cell are kept. **Path test**: click two cells and see the
@@ -77,8 +107,8 @@ The **Maps** page reads `NStuData` (what stands on each map) and `NStcData` (whe
 
 Good to know:
 
-- Only objects that are **already used on that map** can be copied - new 3D models must first be added to
-  `NStgData`, which this tool does not do.
+- Objects can be copied from any map of the client; brand-new 3D models must first be added to `NStgData`,
+  which this tool does not do.
 - NPCs, monsters and portals are **not** in the client files - the server places them. If you change the
   walkable cells, put the same grid on your server, or players and server will disagree on where one can walk.
 - There is no 3D view. For that use [taletool](https://github.com/imxeno/taletool) (JSON export of maps and
@@ -125,6 +155,11 @@ python -m nostale_tools names out/gtd out/lang out/tables uk
 
 # full item / monster / skill / buff data (stats, drops, descriptions) as JSON
 python -m nostale_tools gamedata out/gtd out/lang out/gamedata.json uk
+
+# files for a server, and mod packs
+python -m nostale_tools server-export "C:/Nostale/NostaleData" out/server uk
+python -m nostale_tools modpack-create "C:/Nostale" my-mod.ntmod "My mod"
+python -m nostale_tools modpack-apply  my-mod.ntmod "D:/CleanClient"
 
 # start-up pictures
 python -m nostale_tools splash "C:/Nostale/EWSF.EWS" out/splash

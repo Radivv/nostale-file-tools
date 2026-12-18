@@ -354,3 +354,27 @@ def read_png(data: bytes) -> tuple[int, int, bytes]:
         table = [pal[i * 3:i * 3 + 3] + bytes([trns[i] if i < len(trns) else 255]) for i in range(len(pal) // 3)]
         return w, h, b"".join(table[v] for v in px)
     return w, h, bytes(out)
+
+
+def resize(w: int, h: int, rgba: bytes, nw: int, nh: int) -> bytes:
+    """Resize an RGBA picture: averages blocks when shrinking, repeats pixels when growing."""
+    xs = [(x * w // nw, max(x * w // nw + 1, (x + 1) * w // nw)) for x in range(nw)]
+    out = bytearray(nw * nh * 4)
+    o = 0
+    for y in range(nh):
+        y0, y1 = y * h // nh, max(y * h // nh + 1, (y + 1) * h // nh)
+        rows = [rgba[r * w * 4:(r + 1) * w * 4] for r in range(y0, min(y1, h))]
+        for x0, x1 in xs:
+            r = g = b = a = n = 0
+            for row in rows:
+                for i in range(x0 * 4, min(x1, w) * 4, 4):
+                    al = row[i + 3]
+                    r += row[i] * al
+                    g += row[i + 1] * al
+                    b += row[i + 2] * al
+                    a += al
+                    n += 1
+            if a:
+                out[o:o + 4] = bytes((r // a, g // a, b // a, a // n))
+            o += 4
+    return bytes(out)

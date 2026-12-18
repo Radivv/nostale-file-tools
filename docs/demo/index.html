@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NosTale File Tools - click-through demo</title>
+<meta name="description" content="Try NosTale File Tools in your browser: click through the real screens of the program.">
+<style>
+  :root { --bg:#0d0f13; --panel:#1b1e25; --line:#2f3440; --text:#e8eaee; --dim:#9aa1ad; --gold:#d6aa4c; --blue:#7cc4ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { max-width:1320px; margin:0 auto; padding:28px 20px 10px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; }
+  h1 { font-size:26px; margin:0; text-wrap:balance; } h1 span { color:var(--gold); }
+  header p { margin:4px 0 0; color:var(--dim); max-width:62ch; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; }
+  a.btn { display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid var(--line); color:var(--text); background:var(--panel); }
+  a.btn.gold { background:var(--gold); color:#1a1406; border-color:var(--gold); }
+  a.btn:hover { filter:brightness(1.12); } a.btn:focus-visible, button:focus-visible, .hot:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  main { max-width:1320px; margin:0 auto; padding:10px 20px 40px; }
+  .frame { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .bar { display:flex; align-items:center; gap:8px; padding:9px 14px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; color:var(--dim); }
+  .bar i { width:11px; height:11px; border-radius:50%; background:#3a3f4b; display:inline-block; }
+  .screen { position:relative; aspect-ratio:1280/780; }
+  .screen img { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .18s; }
+  .screen img.on { opacity:1; }
+  .hot { position:absolute; cursor:pointer; background:transparent; border:0; padding:0; border-radius:6px; }
+  .hot:hover { background:rgba(214,170,76,.12); box-shadow:inset 0 0 0 2px rgba(214,170,76,.7); }
+  .hot.hint::after { content:""; position:absolute; right:-5px; top:-5px; width:12px; height:12px; border-radius:50%; background:var(--gold); animation:pulse 1.6s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(214,170,76,.7)} 100%{box-shadow:0 0 0 14px rgba(214,170,76,0)} }
+  @media (prefers-reduced-motion: reduce) { .hot.hint::after { animation:none; } .screen img { transition:none; } }
+  .cap { display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:16px; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+  .cap h2 { margin:0 0 2px; font-size:18px; color:var(--gold); } .cap p { margin:0; color:var(--dim); max-width:75ch; }
+  .nav { display:flex; gap:8px; align-items:center; font-variant-numeric:tabular-nums; color:var(--dim); }
+  button.step { padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:#232731; color:var(--text); font:inherit; font-weight:600; cursor:pointer; }
+  button.step:hover { background:#2f3440; }
+  .tip { color:var(--dim); font-size:14px; margin:14px 2px 0; }
+  footer { max-width:1320px; margin:0 auto; padding:0 20px 40px; color:#5f6672; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>NosTale <span>File Tools</span> - click-through demo</h1>
+    <p>These are real screens of the program. Click the menu on the left side of the window or the spots marked with a gold dot - or use the Next button.</p>
+  </div>
+  <div class="btns">
+    <a class="btn gold" href="https://github.com/Radivv/nostale-file-tools/releases/latest">Download for Windows</a>
+    <a class="btn" href="https://github.com/Radivv/nostale-file-tools">GitHub</a>
+  </div>
+</header>
+<main>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i>&nbsp; NosTale File Tools</div>
+    <div class="screen" id="screen"></div>
+  </div>
+  <div class="cap">
+    <div><h2 id="title"></h2><p id="text"></p></div>
+    <div class="nav"><button class="step" id="prev">← Back</button><span id="pos"></span><button class="step" id="next">Next →</button></div>
+  </div>
+  <p class="tip">This demo only shows pictures - the real program opens, edits and saves the files of your own NosTale client. No game files are part of this page.</p>
+</main>
+<footer>NosTale is a trademark of Gameforge 4D GmbH / Entwell Co., Ltd. This project is not affiliated with them. © 2026 Radivv (RG.LAB), MIT licence.</footer>
+<script>
+const NAV = ["home","explorer","gallery","maps","database","search","client","about"];
+const S = {
+  home:     {t:"Home", d:"The program finds your game folder and shows what is inside: data, languages, icons, textures, maps. Click a card or a quick action.",
+             h:[[248,264,242,150,"explorer"],[756,264,242,150,"gallery"],[248,426,242,150,"maps"],[246,630,201,32,"database",1],[874,630,182,32,"search"]]},
+  explorer: {t:"Explorer", d:"Open any .NOS archive. Text files are decoded and can be edited on the spot; pictures can be replaced; everything can be extracted.", h:[]},
+  gallery:  {t:"Gallery", d:"Thumbnails of icons, textures and map grids. Pick one, save it as PNG or replace it with your own picture (here: the walkable area of each map).", h:[]},
+  maps:     {t:"Maps - objects", d:"Every tree, house and effect of a map seen from above. Select, drag, rotate, resize, copy (also to another map) or delete; change light, fog and camera.",
+             h:[[642,90,155,31,"cells",1]]},
+  cells:    {t:"Maps - walkable cells", d:"Paint where players can walk and where monsters do not attack. The path test draws the shortest way between two points.",
+             h:[[478,90,158,31,"maps",1]], nav:"maps"},
+  database: {t:"Database", d:"Items, monsters, drops, quests, skills and buffs with full stats, linked together. Press Edit to change a monster or an item in a simple form.",
+             h:[[939,200,136,31,"edit",1]]},
+  edit:     {t:"Edit a monster", d:"Type the HP, XP, damage or drops you want - the tool writes it into the game file. New items and monsters can be made from a copy.",
+             h:[[639,717,113,30,"database"],[760,716,158,32,"database",1]], nav:"database"},
+  search:   {t:"Search", d:"One box for everything in the database - or search inside the text of all game files and jump to the exact line.", h:[]},
+  client:   {t:"Client", d:"Replace the start-up pictures and change the colour of GM names. Changes wait in the bar at the bottom until you press Save; originals are kept as .bak.", h:[]},
+  about:    {t:"About", d:"The open-source projects this tool is built on, with their licences. Free, MIT licensed - download it from GitHub.", h:[]},
+};
+const ORDER = ["home","explorer","gallery","maps","cells","database","edit","search","client","about"];
+const screen = document.getElementById("screen");
+const imgs = {};
+for (const k of ORDER) { const i = new Image(); i.src = k + ".png"; i.alt = S[k].t + " screen of NosTale File Tools"; imgs[k] = i; screen.appendChild(i); }
+let cur = "home";
+function pct(v, total) { return (v / total * 100) + "%"; }
+function hot(x, y, w, h, to, hint) {
+  const b = document.createElement("button");
+  b.className = "hot" + (hint ? " hint" : "");
+  b.style.cssText = `left:${pct(x,1280)};top:${pct(y,780)};width:${pct(w,1280)};height:${pct(h,780)}`;
+  b.setAttribute("aria-label", "Go to " + S[to].t);
+  b.onclick = () => show(to);
+  screen.appendChild(b);
+}
+function show(k) {
+  cur = k;
+  for (const n of ORDER) imgs[n].classList.toggle("on", n === k);
+  screen.querySelectorAll(".hot").forEach(e => e.remove());
+  NAV.forEach((n, i) => hot(0, 90 + i * 46, 220, 44, n));
+  for (const [x, y, w, h, to, hint] of S[k].h) hot(x, y, w, h, to, hint);
+  document.getElementById("title").textContent = S[k].t;
+  document.getElementById("text").textContent = S[k].d;
+  document.getElementById("pos").textContent = (ORDER.indexOf(k) + 1) + " / " + ORDER.length;
+  history.replaceState(null, "", "#" + k);
+}
+function step(d) { show(ORDER[(ORDER.indexOf(cur) + d + ORDER.length) % ORDER.length]); }
+document.getElementById("prev").onclick = () => step(-1);
+document.getElementById("next").onclick = () => step(1);
+addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+show(S[location.hash.slice(1)] ? location.hash.slice(1) : "home");
+</script>
+</body>
+</html>

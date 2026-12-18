@@ -296,6 +296,23 @@ class Scene:
         self.move(m, chain, dx, 0, dz)
         return m
 
+    def paste(self, node: Node, key: int, x: float, z: float):
+        """Put a copy of an object (maybe from another map) at x, z. Returns (node, siblings, chain)."""
+        m = copy.deepcopy(node)
+        m.children = []
+        if key not in self.keys:
+            self.keys.append(key)
+        m.geom[0] = self.keys.index(key)
+        groups = [g for g in self.roots if g.kind == 0]
+        if groups:
+            g = min(groups, key=lambda g: (g.sphere[0] - x) ** 2 + (g.sphere[2] - z) ** 2)
+            siblings, chain = g.children, [g]
+        else:
+            siblings, chain = self.roots, []
+        siblings.append(m)
+        self.set_pos(m, chain, x, m.pos[1], z)
+        return m, siblings, chain
+
     def delete(self, n: Node, siblings: list) -> None:
         siblings.remove(n)
         self.changed = True

@@ -21,8 +21,11 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
-from . import (__version__, client, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash,
+from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash,
                zlibnos)
+
+from . import i18n
+from .i18n import T
 
 UI, MONO = ("Segoe UI", "Consolas") if sys.platform == "win32" else ("DejaVu Sans", "DejaVu Sans Mono")
 BG, SIDE, PANEL, FIELD, LINE = "#121419", "#0d0f13", "#1b1e25", "#232731", "#2f3440"
@@ -45,7 +48,7 @@ GROUPS = [
     ("Sprites & animation", "monsters", "Monster, NPC and player sprites", r"^NS(mp|pp|mc|pc|pm|mn|pn)Data", "list"),
     ("Effects", "skills", "Skill and spell effects", r"^NS(eff|ed|em|es)Data", "list"),
 ]
-SUPPORT = {"text": ("Full support", GREEN), "image": ("View & export PNG", GREEN),
+SUPPORT = {"text": ("View & edit", GREEN), "image": ("View & replace", GREEN),
            "map": ("Map editor", GREEN), "list": ("List & extract", BLUE)}
 
 ITEM_FIELDS = [
@@ -220,8 +223,8 @@ class App(tk.Tk):
         tk.Label(h, image=self.ic(icon, 44), bg=BG).pack(side="left", padx=(0, 14))
         t = tk.Frame(h, bg=BG)
         t.pack(side="left")
-        tk.Label(t, text=title, bg=BG, fg=TEXT, font=(UI, 18, "bold")).pack(anchor="w")
-        tk.Label(t, text=sub, bg=BG, fg=DIM, font=(UI, 10)).pack(anchor="w")
+        tk.Label(t, text=T(title), bg=BG, fg=TEXT, font=(UI, 18, "bold")).pack(anchor="w")
+        tk.Label(t, text=T(sub), bg=BG, fg=DIM, font=(UI, 10)).pack(anchor="w")
         right = tk.Frame(h, bg=BG)
         right.pack(side="right")
         return right
@@ -230,9 +233,10 @@ class App(tk.Tk):
         return tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE, **kw)
 
     def chip(self, parent, text: str, color: str = DIM, bg: str = FIELD) -> tk.Label:
-        return tk.Label(parent, text=f" {text} ", bg=bg, fg=color, font=(UI, 9, "bold"), padx=6, pady=2)
+        return tk.Label(parent, text=f" {T(text)} ", bg=bg, fg=color, font=(UI, 9, "bold"), padx=6, pady=2)
 
     def button(self, parent, text: str, cmd, icon: str | None = None, style: str = "TButton") -> ttk.Button:
+        text = T(text)
         b = ttk.Button(parent, text=f" {text}" if icon else text, command=cmd, style=style)
         if icon:
             b.configure(image=self.ic(icon, 18), compound="left")
@@ -314,8 +318,8 @@ class App(tk.Tk):
         tk.Label(top, image=self.ic("app", 32), bg=SIDE).pack(side="left")
         t = tk.Frame(top, bg=SIDE)
         t.pack(side="left", padx=10)
-        tk.Label(t, text="NosTale", bg=SIDE, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w")
-        tk.Label(t, text="File Tools", bg=SIDE, fg=ACCENT, font=(UI, 10, "bold")).pack(anchor="w")
+        tk.Label(t, text=T("NosTale"), bg=SIDE, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w")
+        tk.Label(t, text=T("File Tools"), bg=SIDE, fg=ACCENT, font=(UI, 10, "bold")).pack(anchor="w")
         for key, label, icon in (("home", "Home", "home"), ("explorer", "Explorer", "archive"),
                                  ("gallery", "Gallery", "image"), ("maps", "Maps", "maps"),
                                  ("database", "Database", "database"),
@@ -325,7 +329,7 @@ class App(tk.Tk):
             row.pack(fill="x", pady=1)
             mark = tk.Frame(row, bg=SIDE, width=4)
             mark.pack(side="left", fill="y")
-            lab = tk.Label(row, text=f"   {label}", image=self.ic(icon, 24), compound="left", bg=SIDE,
+            lab = tk.Label(row, text=f"   {T(label)}", image=self.ic(icon, 24), compound="left", bg=SIDE,
                            fg=DIM, font=(UI, 11), anchor="w", padx=16, pady=9)
             lab.pack(fill="x")
             for w in (row, lab):
@@ -336,7 +340,7 @@ class App(tk.Tk):
         foot = tk.Frame(self.side, bg=SIDE)
         foot.pack(side="bottom", fill="x", padx=18, pady=16)
         tk.Label(foot, text=f"v{__version__}  ·  by RG.LAB", bg=SIDE, fg=FAINT, font=(UI, 9)).pack(anchor="w")
-        tk.Label(foot, text="MIT · no game files included", bg=SIDE, fg=FAINT, font=(UI, 8)).pack(anchor="w")
+        tk.Label(foot, text=T("MIT · no game files included"), bg=SIDE, fg=FAINT, font=(UI, 8)).pack(anchor="w")
         self.current = ""
 
     def _hover(self, key: str, on: bool) -> None:
@@ -392,7 +396,7 @@ class App(tk.Tk):
 
     # ======================================================== HOME
     def _home(self, page: tk.Frame) -> None:
-        hero = tk.Canvas(page, height=150, bg=BG, highlightthickness=0)
+        hero = tk.Canvas(page, height=112, bg=BG, highlightthickness=0)
         hero.pack(fill="x", padx=26, pady=(22, 0))
         self.hero = hero
         hero.bind("<Configure>", lambda e: self._draw_hero())
@@ -400,20 +404,20 @@ class App(tk.Tk):
         gf = self.card(page)
         gf.pack(fill="x", padx=26, pady=16)
         tk.Label(gf, image=self.ic("folder", 24), bg=PANEL).pack(side="left", padx=(16, 10), pady=14)
-        tk.Label(gf, text="Game folder", bg=PANEL, fg=TEXT, font=(UI, 11, "bold")).pack(side="left")
+        tk.Label(gf, text=T("Game folder"), bg=PANEL, fg=TEXT, font=(UI, 11, "bold")).pack(side="left")
         ttk.Entry(gf, textvariable=self.game_dir, width=40).pack(side="left", padx=14)
         self.button(gf, "Browse…", self.pick_game_dir, "open", "Ghost.TButton").pack(side="left")
         self.gf_state = tk.Label(gf, bg=PANEL, fg=DIM, font=(UI, 10), compound="left", padx=8)
         self.gf_state.pack(side="right", padx=16)
 
-        tk.Label(page, text="What is in your client", bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(
+        tk.Label(page, text=T("What is in your client"), bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(
             anchor="w", padx=28, pady=(2, 8))
         self.grid_box = tk.Frame(page, bg=BG)
         self.grid_box.pack(fill="x", padx=22)
 
         qa = tk.Frame(page, bg=BG)
         qa.pack(fill="x", padx=26, pady=(14, 0))
-        tk.Label(qa, text="Quick actions", bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w", pady=(0, 8))
+        tk.Label(qa, text=T("Quick actions"), bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w", pady=(0, 8))
         row = tk.Frame(qa, bg=BG)
         row.pack(anchor="w")
         self.button(row, "Build the database", lambda: (self.show("database"), self.build_db()), "build",
@@ -428,11 +432,16 @@ class App(tk.Tk):
         self.button(row2, "Export for server…", self.server_export, "export").pack(side="left", padx=(0, 8))
         self.button(row2, "Create mod pack…", self.modpack_create, "archive").pack(side="left", padx=8)
         self.button(row2, "Apply mod pack…", self.modpack_apply, "open").pack(side="left", padx=8)
+        row3 = tk.Frame(qa, bg=BG)
+        row3.pack(anchor="w", pady=(8, 0))
+        self.button(row3, "Compare two clients…", self.compare_clients, "search").pack(side="left", padx=(0, 8))
+        self.button(row3, "Translations…", self.open_translations, "globe").pack(side="left", padx=8)
+        self.button(row3, "Tables for Client Studio", self.studio_tables, "database").pack(side="left", padx=8)
 
     def _draw_hero(self) -> None:
         c = self.hero
         c.delete("all")
-        w, h = c.winfo_width(), 150
+        w, h = c.winfo_width(), 112
         steps = 60
         for i in range(steps):  # gradient
             t = i / steps
@@ -441,11 +450,11 @@ class App(tk.Tk):
             c.create_rectangle(w * i / steps, 0, w * (i + 1) / steps + 1, h, fill=col, width=0)
         for x, y, r in ((w - 120, 30, 70), (w - 40, 120, 50), (w - 260, 140, 36)):
             c.create_oval(x - r, y - r, x + r, y + r, outline="#3a3220", width=2)
-        c.create_image(48, 75, image=self.ic("app", 64))
-        c.create_text(98, 50, anchor="w", text="NosTale File Tools", fill=TEXT, font=(UI, 22, "bold"))
-        c.create_text(100, 84, anchor="w", fill=DIM, font=(UI, 11),
-                      text="Open, edit and export the data, icons and textures of your NosTale client.")
-        c.create_text(100, 112, anchor="w", fill=ACCENT, font=(UI, 10, "bold"),
+        c.create_image(48, 56, image=self.ic("app", 64))
+        c.create_text(98, 32, anchor="w", text=T("NosTale File Tools"), fill=TEXT, font=(UI, 20, "bold"))
+        c.create_text(100, 62, anchor="w", fill=DIM, font=(UI, 11),
+                      text=T("Open, edit and export the data, icons and textures of your NosTale client."))
+        c.create_text(100, 88, anchor="w", fill=ACCENT, font=(UI, 10, "bold"),
                       text=f"v{__version__}   ·   Python, no install   ·   open source (MIT)")
 
     def refresh_home(self) -> None:
@@ -458,7 +467,7 @@ class App(tk.Tk):
             self.gf_state.configure(image=self.ic("ok", 18), text=f"  {len(files)} archives · {human(total)}",
                                     fg=GREEN)
         else:
-            self.gf_state.configure(image=self.ic("warn", 18), text="  NostaleData folder not found", fg=RED)
+            self.gf_state.configure(image=self.ic("warn", 18), text=T("  NostaleData folder not found"), fg=RED)
         for i, (title, icon, desc, pattern, support) in enumerate(GROUPS):
             match = [f for f in files if re.match(pattern, f)]
             size = sum(os.path.getsize(os.path.join(d, f)) for f in match)
@@ -470,8 +479,8 @@ class App(tk.Tk):
             tk.Label(top, image=self.ic(icon, 44), bg=PANEL).pack(side="left")
             txt, col = SUPPORT[support]
             self.chip(top, txt, col).pack(side="right", anchor="n")
-            tk.Label(c, text=title, bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
-            tk.Label(c, text=desc, bg=PANEL, fg=DIM, font=(UI, 9)).pack(anchor="w", padx=14)
+            tk.Label(c, text=T(title), bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
+            tk.Label(c, text=T(desc), bg=PANEL, fg=DIM, font=(UI, 9)).pack(anchor="w", padx=14)
             tk.Label(c, text=f"{len(match)} files · {human(size)}" if match else "not found",
                      bg=PANEL, fg=ACCENT if match else FAINT, font=(UI, 10, "bold")).pack(anchor="w", padx=14,
                                                                                          pady=(6, 14))
@@ -503,11 +512,15 @@ class App(tk.Tk):
         top.pack(fill="x", padx=14, pady=(14, 4))
         tk.Label(top, image=self.ic("sound", 44), bg=PANEL).pack(side="left")
         self.chip(top, "Plain files", DIM).pack(side="right", anchor="n")
-        tk.Label(c, text="Sounds & music", bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
-        tk.Label(c, text="The wave folder", bg=PANEL, fg=DIM, font=(UI, 9)).pack(
+        tk.Label(c, text=T("Sounds & music"), bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
+        tk.Label(c, text=T("The wave folder"), bg=PANEL, fg=DIM, font=(UI, 9)).pack(
             anchor="w", padx=14)
         tk.Label(c, text=f"{n_wave} files" if n_wave else "not found", bg=PANEL, fg=ACCENT if n_wave else FAINT,
                  font=(UI, 10, "bold")).pack(anchor="w", padx=14, pady=(6, 14))
+        if n_wave:
+            c.configure(cursor="hand2")
+            for w in [c] + list(c.winfo_children()) + list(top.winfo_children()):
+                w.bind("<Button-1>", lambda e: self.open_sounds())
 
     # ======================================================== EXPLORER
     def _explorer(self, page: tk.Frame) -> None:
@@ -519,7 +532,7 @@ class App(tk.Tk):
 
         info = tk.Frame(page, bg=BG)
         info.pack(fill="x", padx=26)
-        self.ex_name = tk.Label(info, text="No archive open", bg=BG, fg=DIM, font=(UI, 12, "bold"))
+        self.ex_name = tk.Label(info, text=T("No archive open"), bg=BG, fg=DIM, font=(UI, 12, "bold"))
         self.ex_name.pack(side="left")
         self.ex_chips = tk.Frame(info, bg=BG)
         self.ex_chips.pack(side="left", padx=12)
@@ -536,7 +549,7 @@ class App(tk.Tk):
         panes.add(right, weight=3)
         self.ex_tree = self.tree(left, ("#", "type", "size", "name"), (60, 60, 90, 240))
         self.ex_tree.bind("<<TreeviewSelect>>", lambda e: self.preview())
-        self.pv_title = tk.Label(right, text="Preview", bg=PANEL, fg=DIM, font=(UI, 10, "bold"), anchor="w")
+        self.pv_title = tk.Label(right, text=T("Preview"), bg=PANEL, fg=DIM, font=(UI, 10, "bold"), anchor="w")
         self.pv_title.pack(fill="x", padx=12, pady=(8, 0))
         head = tk.Frame(right, bg=PANEL)
         head.pack(fill="x", padx=12, pady=6)
@@ -711,9 +724,11 @@ class App(tk.Tk):
             return False
         w, h, rgba = dec
         if (w, h) != (cur[0], cur[1]):
-            messagebox.showerror("Wrong size", f"The new picture must be exactly {cur[0]} x {cur[1]} px.\n"
-                                 f"Yours is {w} x {h} px.")
-            return False
+            if not messagebox.askyesno("Different size", f"The picture in the game is {cur[0]} x {cur[1]} px, "
+                                       f"yours is {w} x {h} px.\n\nResize yours to fit?"):
+                return False
+            rgba = zlibnos.resize(w, h, rgba, cur[0], cur[1])
+            w, h = cur[0], cur[1]
         try:
             zlibnos.set_data(e, zlibnos.encode_image(kind, old, w, h, rgba))
         except ValueError as ex:
@@ -746,6 +761,19 @@ class App(tk.Tk):
         self.ex_name.configure(text=f"  {name}", fg=TEXT, image=self.ic("archive", 24), compound="left")
         self.fill_explorer()
         self.status.set(f"Opened {self.ex_path}")
+        goto, self._ex_goto = getattr(self, "_ex_goto", None), None
+        if goto and not self.ex_kind:
+            for i, e in enumerate(self.ex_entries):
+                if e.name == goto[0] and self.ex_tree.exists(str(i)):
+                    self.ex_tree.selection_set(str(i))
+                    self.ex_tree.see(str(i))
+
+                    def mark(line=goto[1]):
+                        self.pv_text.see(f"{line}.0")
+                        self.pv_text.tag_configure("hit", background="#5a4a1c", foreground="#ffffff")
+                        self.pv_text.tag_add("hit", f"{line}.0", f"{line}.end")
+                    self.after(400, mark)
+                    break
 
     def fill_explorer(self) -> None:
         t = self.ex_tree
@@ -936,7 +964,7 @@ class App(tk.Tk):
         self.button(right, "Open file…", lambda: self.gallery_open(""), "open").pack(side="right", padx=8)
         bar = tk.Frame(page, bg=BG)
         bar.pack(fill="x", padx=26)
-        tk.Label(bar, text="Archive", bg=BG, fg=DIM).pack(side="left")
+        tk.Label(bar, text=T("Archive"), bg=BG, fg=DIM).pack(side="left")
         self.ga_pick = ttk.Combobox(bar, state="readonly", width=24)
         self.ga_pick.bind("<<ComboboxSelected>>", lambda e: self.gallery_open(self.ga_pick.get()))
         self.ga_pick.pack(side="left", padx=8)
@@ -944,10 +972,10 @@ class App(tk.Tk):
         self.ga_filter = tk.StringVar()
         ttk.Entry(bar, textvariable=self.ga_filter, width=22).pack(side="left")
         self.ga_filter.trace_add("write", lambda *_: self.gallery_filter())
-        tk.Label(bar, text="id or item name", bg=BG, fg=FAINT, font=(UI, 9)).pack(side="left", padx=6)
+        tk.Label(bar, text=T("id or item name"), bg=BG, fg=FAINT, font=(UI, 9)).pack(side="left", padx=6)
         self.ga_page_lbl = tk.Label(bar, text="", bg=BG, fg=DIM, font=(UI, 10, "bold"))
-        nxt = ttk.Button(bar, text="▶", width=3, command=lambda: self.gallery_page(1), style="Ghost.TButton")
-        prv = ttk.Button(bar, text="◀", width=3, command=lambda: self.gallery_page(-1), style="Ghost.TButton")
+        nxt = ttk.Button(bar, text=T("▶"), width=3, command=lambda: self.gallery_page(1), style="Ghost.TButton")
+        prv = ttk.Button(bar, text=T("◀"), width=3, command=lambda: self.gallery_page(-1), style="Ghost.TButton")
         nxt.pack(side="right")
         self.ga_page_lbl.pack(side="right", padx=8)
         prv.pack(side="right")
@@ -970,7 +998,7 @@ class App(tk.Tk):
         self.ga_canvas.bind("<Button-5>", lambda e: self.ga_canvas.yview_scroll(2, "units"))
         self.ga_big = tk.Canvas(side, bg="#16181d", height=260, highlightthickness=0)
         self.ga_big.pack(fill="x", padx=12, pady=12)
-        self.ga_info = tk.Label(side, text="Click a picture", bg=PANEL, fg=TEXT, font=(UI, 12, "bold"),
+        self.ga_info = tk.Label(side, text=T("Click a picture"), bg=PANEL, fg=TEXT, font=(UI, 12, "bold"),
                                 anchor="w", justify="left")
         self.ga_info.pack(fill="x", padx=14)
         self.ga_sub = tk.Label(side, text="", bg=PANEL, fg=DIM, font=(UI, 9), anchor="w", justify="left",
@@ -1206,8 +1234,8 @@ class App(tk.Tk):
         lb = tk.Frame(left, bg=PANEL)
         lb.pack(fill="both", expand=True, padx=4, pady=(0, 6))
         self.mp_list = ttk.Treeview(lb, columns=("id", "name"), show="headings", selectmode="browse")
-        self.mp_list.heading("id", text="id")
-        self.mp_list.heading("name", text="map")
+        self.mp_list.heading("id", text=T("id"))
+        self.mp_list.heading("name", text=T("map"))
         self.mp_list.column("id", width=46, stretch=False)
         self.mp_list.column("name", width=140)
         bar = ttk.Scrollbar(lb, orient="vertical", command=self.mp_list.yview)
@@ -1232,13 +1260,13 @@ class App(tk.Tk):
         self.mp_btn_cell.pack(side="left", padx=6)
         self.button(tools, "Fit", self.map_fit, None, "Small.TButton").pack(side="left", padx=6)
         self.mp_brushbox = tk.Frame(tools, bg=BG)
-        tk.Label(self.mp_brushbox, text="Brush", bg=BG, fg=DIM).pack(side="left", padx=(8, 4))
+        tk.Label(self.mp_brushbox, text=T("Brush"), bg=BG, fg=DIM).pack(side="left", padx=(8, 4))
         self.mp_brush = ttk.Combobox(self.mp_brushbox, state="readonly", width=16,
                                      values=["Block", "Walkable", "Safe zone (no aggro)", "Remove safe zone",
                                              "Path test"])
         self.mp_brush.current(0)
         self.mp_brush.pack(side="left")
-        tk.Label(self.mp_brushbox, text="Size", bg=BG, fg=DIM).pack(side="left", padx=(10, 4))
+        tk.Label(self.mp_brushbox, text=T("Size"), bg=BG, fg=DIM).pack(side="left", padx=(10, 4))
         self.mp_bsize = tk.Spinbox(self.mp_brushbox, from_=0, to=8, width=3, bg=FIELD, fg=TEXT,
                                    buttonbackground=FIELD, relief="flat", insertbackground=TEXT)
         self.mp_bsize.delete(0, "end")
@@ -1268,20 +1296,20 @@ class App(tk.Tk):
         self.mp_hint.pack(fill="x", pady=(6, 0))
 
         # side panel: map + scene
-        self.mp_title = tk.Label(side, text="No map", bg=PANEL, fg=TEXT, font=(UI, 13, "bold"), anchor="w",
+        self.mp_title = tk.Label(side, text=T("No map"), bg=PANEL, fg=TEXT, font=(UI, 13, "bold"), anchor="w",
                                  wraplength=320, justify="left")
         self.mp_title.pack(fill="x", padx=14, pady=(14, 0))
-        self.mp_info = tk.Label(side, text="Load the maps, then pick one on the left.", bg=PANEL, fg=DIM,
+        self.mp_info = tk.Label(side, text=T("Load the maps, then pick one on the left."), bg=PANEL, fg=DIM,
                                 font=(UI, 9), anchor="w", justify="left", wraplength=320)
         self.mp_info.pack(fill="x", padx=14, pady=(2, 8))
-        tk.Label(side, text="SCENE", bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14)
+        tk.Label(side, text=T("SCENE"), bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14)
         sc = tk.Frame(side, bg=PANEL)
         sc.pack(fill="x", padx=14, pady=4)
         self.mp_sw = {}
         for i, (key, label) in enumerate((("ambient", "Shadow"), ("diffuse", "Sun"),
                                           ("fog_color", "Fog"))):
             tk.Label(sc, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=0, column=i * 2, sticky="w", pady=2)
-            sw = tk.Label(sc, text="    ", bg="#000000", relief="flat", cursor="hand2",
+            sw = tk.Label(sc, text=T("    "), bg="#000000", relief="flat", cursor="hand2",
                           highlightthickness=1, highlightbackground=LINE)
             sw.grid(row=0, column=i * 2 + 1, sticky="w", padx=(4, 10))
             sw.bind("<Button-1>", lambda e, k=key: self.map_pick_color(k))
@@ -1300,8 +1328,8 @@ class App(tk.Tk):
         self.button(side, "Apply scene", self.map_apply_scene, "ok", "Ghost.TButton").pack(anchor="w", padx=14,
                                                                                            pady=(4, 8))
         tk.Frame(side, bg=LINE, height=1).pack(fill="x", padx=14, pady=4)
-        tk.Label(side, text="SELECTED OBJECT", bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14)
-        self.mp_obj = tk.Label(side, text="click an object on the map", bg=PANEL, fg=DIM, font=(UI, 9),
+        tk.Label(side, text=T("SELECTED OBJECT"), bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14)
+        self.mp_obj = tk.Label(side, text=T("click an object on the map"), bg=PANEL, fg=DIM, font=(UI, 9),
                                anchor="w", justify="left")
         self.mp_obj.pack(fill="x", padx=14, pady=(2, 4))
         of = tk.Frame(side, bg=PANEL)
@@ -1313,11 +1341,11 @@ class App(tk.Tk):
             v = tk.StringVar()
             ttk.Entry(of, textvariable=v, width=6).grid(row=0, column=i * 2 + 1, sticky="w", padx=(2, 6))
             self.mp_ov[key] = v
-        tk.Label(of, text="size", bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="w", pady=4)
+        tk.Label(of, text=T("size"), bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="w", pady=4)
         self.mp_ov["scale"] = tk.StringVar()
         ttk.Entry(of, textvariable=self.mp_ov["scale"], width=6).grid(row=1, column=1, sticky="w", padx=(2, 6))
-        tk.Label(of, text="colour", bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=1, column=2, columnspan=2, sticky="e")
-        self.mp_ocol = tk.Label(of, text="      ", bg="#000000", cursor="hand2", highlightthickness=1,
+        tk.Label(of, text=T("colour"), bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=1, column=2, columnspan=2, sticky="e")
+        self.mp_ocol = tk.Label(of, text=T("      "), bg="#000000", cursor="hand2", highlightthickness=1,
                                 highlightbackground=LINE)
         self.mp_ocol.grid(row=1, column=4, sticky="w", padx=4)
         self.mp_ocol.bind("<Button-1>", lambda e: self.map_obj_color())
@@ -1330,6 +1358,12 @@ class App(tk.Tk):
         r2.pack(fill="x", padx=14, pady=(4, 10))
         self.button(r2, "Duplicate", self.map_duplicate, "export", "Ghost.TButton").pack(side="left")
         self.button(r2, "Delete", self.map_delete, "warn", "Ghost.TButton").pack(side="left", padx=6)
+        r3 = tk.Frame(side, bg=PANEL)
+        r3.pack(fill="x", padx=14, pady=(0, 10))
+        self.button(r3, "Copy", self.map_copy, None, "Small.TButton").pack(side="left")
+        self.button(r3, "Paste (any map)", self.map_paste, None, "Small.TButton").pack(
+            side="left", padx=6)
+        self.mp_clip = None
 
         self.mp_entries_stu: dict = {}
         self.mp_entries_tc: dict = {}
@@ -1425,13 +1459,13 @@ class App(tk.Tk):
         if mode == "cells":
             self.mp_brushbox.pack(side="left", padx=8)
             items = (("walkable", "#ded6be"), ("blocked", "#343842"), ("safe zone", "#96d6a0"))
-            self.mp_hint.configure(text="Left drag: paint · right drag: pan · wheel: zoom · Ctrl+Z: undo")
+            self.mp_hint.configure(text=T("Left drag: paint · right drag: pan · wheel: zoom · Ctrl+Z: undo"))
         else:
             self.mp_brushbox.pack_forget()
             items = (("static", "#6b7fa8"), ("animated", "#5fa86b"), ("effect", "#b07fd0"))
-            self.mp_hint.configure(text="Click: select · drag: move · right drag: pan · wheel: zoom · Ctrl+Z: undo")
+            self.mp_hint.configure(text=T("Click: select · drag: move · right drag: pan · wheel: zoom · Ctrl+Z: undo"))
         for t, col in items:
-            tk.Label(self.mp_legend, text="■", fg=col, bg=BG, font=(UI, 12)).pack(side="left")
+            tk.Label(self.mp_legend, text=T("■"), fg=col, bg=BG, font=(UI, 12)).pack(side="left")
             tk.Label(self.mp_legend, text=t, fg=DIM, bg=BG, font=(UI, 9)).pack(side="left", padx=(0, 10))
         self.map_draw()
 
@@ -1471,7 +1505,7 @@ class App(tk.Tk):
         self.mp_items = {}
         if not self.mp_scene:
             c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11),
-                          text="Press  Load maps , then choose a map from the list.")
+                          text=T("Press  Load maps , then choose a map from the list."))
             return
         if self.mp_mode.get() == "cells":
             self._map_draw_cells()
@@ -1515,7 +1549,7 @@ class App(tk.Tk):
     def _map_draw_cells(self) -> None:
         c = self.mp_canvas
         if not self.mp_cells:
-            c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11), text="This map has no cell grid.")
+            c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11), text=T("This map has no cell grid."))
             return
         cl = self.mp_cells
         p = tk.PhotoImage(data=base64.b64encode(zlibnos.png(cl.w, cl.h, cl.rgba())).decode())
@@ -1751,7 +1785,7 @@ class App(tk.Tk):
     # ---- object panel
     def _map_obj_to_panel(self) -> None:
         if not self.mp_sel:
-            self.mp_obj.configure(text="click an object on the map")
+            self.mp_obj.configure(text=T("click an object on the map"))
             for v in self.mp_ov.values():
                 v.set("")
             self.mp_ocol.configure(bg=PANEL)
@@ -1815,6 +1849,27 @@ class App(tk.Tk):
         self._map_obj_to_panel()
         self.status.set("Copy placed next to the original - drag it where you want it.")
 
+    def map_copy(self) -> None:
+        if not self.mp_sel:
+            self.status.set("Click an object first, then Copy.")
+            return
+        n = self.mp_sel[0]
+        import copy as _copy
+        self.mp_clip = (_copy.deepcopy(n), self.mp_scene.model_key(n))
+        self.status.set(f"Copied model #{self.mp_clip[1]} - open any map and press Paste.")
+
+    def map_paste(self) -> None:
+        if not self.mp_clip or not self.mp_scene:
+            self.status.set("Nothing copied yet - select an object and press Copy.")
+            return
+        c = self.mp_canvas
+        x, z = self._s2w(c.winfo_width() / 2, c.winfo_height() / 2)
+        self._map_push_undo()
+        self.mp_sel = self.mp_scene.paste(self.mp_clip[0], self.mp_clip[1], x, z)
+        self._map_commit("pasted an object")
+        self._map_obj_to_panel()
+        self.status.set("Pasted in the middle of the view - drag it into place.")
+
     def map_delete(self) -> None:
         if not self.mp_sel:
             return
@@ -1843,13 +1898,13 @@ class App(tk.Tk):
         cats = self.card(body, width=210)
         cats.pack(side="left", fill="y")
         cats.pack_propagate(False)
-        tk.Label(cats, text="CATEGORIES", bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14,
+        tk.Label(cats, text=T("CATEGORIES"), bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14,
                                                                                         pady=(12, 6))
         self.cat_rows: dict[str, tuple] = {}
         for key, _, title, icon in CATS:
             row = tk.Frame(cats, bg=PANEL, cursor="hand2")
             row.pack(fill="x", padx=6, pady=1)
-            lab = tk.Label(row, text=f"  {title}", image=self.ic(icon, 24), compound="left", bg=PANEL, fg=TEXT,
+            lab = tk.Label(row, text=f"  {T(title)}", image=self.ic(icon, 24), compound="left", bg=PANEL, fg=TEXT,
                            font=(UI, 10), anchor="w", padx=8, pady=6)
             lab.pack(side="left", fill="x", expand=True)
             cnt = tk.Label(row, text="", bg=PANEL, fg=FAINT, font=(UI, 9))
@@ -1868,7 +1923,7 @@ class App(tk.Tk):
         tk.Label(sbar, image=self.ic("search", 18), bg=BG).pack(side="left")
         self.db_filter = tk.StringVar()
         self.db_filter.trace_add("write", lambda *_: self.db_fill())
-        ttk.Entry(sbar, textvariable=self.db_filter, width=34).pack(side="left", padx=8)
+        ttk.Entry(sbar, textvariable=self.db_filter, width=28).pack(side="left", padx=8)
         self.db_count = tk.Label(sbar, text="", bg=BG, fg=DIM, font=(UI, 9))
         self.db_count.pack(side="right")
         self.db_box = tk.Frame(mid, bg=BG)
@@ -1885,10 +1940,10 @@ class App(tk.Tk):
         self.dt_icon.pack(side="left")
         tt = tk.Frame(top, bg=PANEL)
         tt.pack(side="left", padx=12, fill="x", expand=True)
-        self.dt_title = tk.Label(tt, text="Details", bg=PANEL, fg=TEXT, font=(UI, 13, "bold"), anchor="w",
+        self.dt_title = tk.Label(tt, text=T("Details"), bg=PANEL, fg=TEXT, font=(UI, 13, "bold"), anchor="w",
                                  justify="left", wraplength=200)
         self.dt_title.pack(fill="x")
-        self.dt_cat = tk.Label(tt, text="pick a row", bg=PANEL, fg=DIM, font=(UI, 9), anchor="w")
+        self.dt_cat = tk.Label(tt, text=T("pick a row"), bg=PANEL, fg=DIM, font=(UI, 9), anchor="w")
         self.dt_cat.pack(fill="x")
         eb = tk.Frame(det, bg=PANEL)
         eb.pack(fill="x", padx=14, pady=(0, 6))
@@ -2116,7 +2171,7 @@ class App(tk.Tk):
             if g:
                 fields = self._gd_fields(g, spec, fields)
         self.dt_title.configure(text=title)
-        self.dt_cat.configure(text=title_cat)
+        self.dt_cat.configure(text=T(title_cat))
         if photo:
             self.dt_icon.configure(image=photo)
             self.dt_icon._img = photo
@@ -2145,6 +2200,7 @@ class App(tk.Tk):
             out.append(("_desc", g["description"]))
         out += base
         for key, label, fmt in spec:
+            label = T(label)
             if key.startswith("_"):
                 out.append(("_head", label))
                 continue
@@ -2152,7 +2208,7 @@ class App(tk.Tk):
             if v in (None, "", 0, [], False) and key not in ("tradable", "droppable"):
                 continue
             if isinstance(v, bool):
-                v = "yes" if v else "no"
+                v = T("yes") if v else T("no")
             elif isinstance(v, list):
                 v = ", ".join(map(str, v))
             elif fmt:
@@ -2303,7 +2359,7 @@ class App(tk.Tk):
         ttk.Entry(top, textvariable=v_name, width=52).grid(row=0, column=1, sticky="we", padx=8, pady=3)
         t_desc = None
         if kind == "item":
-            tk.Label(top, text="Description", bg=BG, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="nw")
+            tk.Label(top, text=T("Description"), bg=BG, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="nw")
             t_desc = tk.Text(top, width=52, height=3, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat",
                              font=(UI, 10), wrap="word", highlightthickness=0)
             t_desc.insert("1.0", old_desc)
@@ -2318,11 +2374,11 @@ class App(tk.Tk):
             r, c = i % half, (i // half) * 2
             if fkind == "flag":
                 var = tk.BooleanVar(value=old[fid])
-                tk.Checkbutton(grid, text=label, variable=var, bg=PANEL, fg=TEXT, selectcolor=FIELD,
+                tk.Checkbutton(grid, text=T(label), variable=var, bg=PANEL, fg=TEXT, selectcolor=FIELD,
                                activebackground=PANEL, activeforeground=TEXT, font=(UI, 10),
                                highlightthickness=0).grid(row=r, column=c, columnspan=2, sticky="w", padx=12, pady=2)
             else:
-                tk.Label(grid, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=c, sticky="w",
+                tk.Label(grid, text=T(label), bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=c, sticky="w",
                                                                                 padx=(12, 6), pady=3)
                 if fkind == "choice":
                     var = tk.StringVar(value=extra.get(old[fid], str(old[fid])))
@@ -2339,7 +2395,7 @@ class App(tk.Tk):
                           "- add the numbers up.").pack(anchor="w", padx=18)
         t_drops = None
         if kind == "monster":
-            tk.Label(win, text="Drops - one per line: item number, chance in %, amount (up to 20)", bg=BG, fg=DIM,
+            tk.Label(win, text=T("Drops - one per line: item number, chance in %, amount (up to 20)"), bg=BG, fg=DIM,
                      font=(UI, 9)).pack(anchor="w", padx=18)
             t_drops = tk.Text(win, width=60, height=7, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat",
                               font=(MONO, 10), highlightthickness=0)
@@ -2473,6 +2529,231 @@ class App(tk.Tk):
         win.do_create = create
         win.v_num, win.v_name = v_num, v_name
 
+    # ======================================================== compare, translations, misc tools
+    def compare_clients(self) -> None:
+        other = filedialog.askdirectory(title="NostaleData folder of the OTHER (original / older) client")
+        if not other:
+            return
+        if os.path.isdir(os.path.join(other, "NostaleData")):
+            other = os.path.join(other, "NostaleData")
+        self.flush_pending()
+        self.busy(True, "Comparing the two clients…")
+        mine = self.game_dir.get()
+        self.run_bg("compare", lambda: (compare.diff(other, mine), other, mine))
+
+    def _done_compare(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Compare failed", str(err))
+            return
+        rows, other, mine = result
+        self.status.set(f"Compared with {other}: {len(rows)} differences")
+        win = tk.Toplevel(self)
+        win.title("Compare clients")
+        win.geometry("1000x560")
+        win.configure(bg=BG)
+        self._tool_win = win
+        tk.Label(win, text=T("What your client has compared with the other one"), bg=BG, fg=ACCENT,
+                 font=(UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=f"{mine}   ⟷   {other}", bg=BG, fg=DIM, font=(UI, 9)).pack(anchor="w", padx=16)
+        bar = tk.Frame(win, bg=BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=10)
+
+        def as_pack() -> None:
+            out = filedialog.asksaveasfilename(title="Save the difference as a mod pack",
+                                               defaultextension=modpack.EXT, initialfile="difference" + modpack.EXT,
+                                               filetypes=[("NosTale mod pack", "*" + modpack.EXT)])
+            if out:
+                self.busy(True, "Building the mod pack…")
+                self.run_bg("pack", lambda: (modpack.create(compare.pairs(other, mine), out,
+                                                            os.path.splitext(os.path.basename(out))[0]), out))
+        self.button(bar, T("Save the difference as a mod pack…"), as_pack, "archive", "Accent.TButton").pack(
+            side="right")
+        box = tk.Frame(win, bg=BG)
+        box.pack(fill="both", expand=True, padx=16, pady=10)
+        t = self.tree(box, ("archive", "file", "new", "removed", "changed", "what"), (170, 170, 60, 70, 70, 400),
+                      icon_col=False)
+        if not rows:
+            t.insert("", "end", values=("", "", "", "", "", T("The two clients are the same.")))
+        for n, r in enumerate(rows):
+            t.insert("", "end", values=(r["archive"], r["file"], r["added"] or "", r["removed"] or "",
+                                        r["changed"] or "", r["detail"]), tags=("odd",) if n % 2 else ())
+        win.rows = rows
+
+    def open_translations(self) -> None:
+        present = [lc for lc, _ in LANGS if os.path.isfile(self.gpath(f"NSlangData_{lc.upper()}.NOS"))]
+        if not present:
+            messagebox.showerror("Translations", "No NSlangData_*.NOS files in the game folder.")
+            return
+        _, _, entries = self._read_any(self.gpath(f"NSlangData_{present[0].upper()}.NOS"))
+        prefix = f"_code_{present[0]}_"
+        tables = [e.name[len(prefix):-4] for e in entries if e.name.lower().startswith(prefix)]
+        win = tk.Toplevel(self)
+        win.title("Translations")
+        win.geometry("1180x620")
+        win.configure(bg=BG)
+        self._tool_win = win
+        top = tk.Frame(win, bg=BG)
+        top.pack(fill="x", padx=16, pady=12)
+        tk.Label(top, text=T("Translations"), bg=BG, fg=ACCENT, font=(UI, 13, "bold")).pack(side="left")
+        v_table = tk.StringVar(value="Item" if "Item" in tables else tables[0])
+        cb = ttk.Combobox(top, textvariable=v_table, values=tables, state="readonly", width=16)
+        cb.pack(side="left", padx=12)
+        tk.Label(top, image=self.ic("search", 18), bg=BG).pack(side="left")
+        v_filter = tk.StringVar()
+        ttk.Entry(top, textvariable=v_filter, width=26).pack(side="left", padx=6)
+        v_missing = tk.BooleanVar(value=False)
+        tk.Checkbutton(top, text=T("Only missing"), variable=v_missing, bg=BG, fg=TEXT, selectcolor=FIELD,
+                       activebackground=BG, activeforeground=TEXT, highlightthickness=0).pack(side="left", padx=8)
+        info = tk.Label(top, text="", bg=BG, fg=DIM, font=(UI, 9))
+        info.pack(side="right")
+        tk.Label(win, text=T("Double-click a row to edit it in every language."), bg=BG, fg=FAINT,
+                 font=(UI, 9)).pack(side="bottom", anchor="w", padx=16, pady=(0, 8))
+        box = tk.Frame(win, bg=BG)
+        box.pack(fill="both", expand=True, padx=16)
+        tree = self.tree(box, ("key", *present), (90, *([max(120, 1000 // len(present))] * len(present))),
+                         icon_col=False)
+        state = {"lfs": {}, "keys": []}
+
+        def load(*_):
+            state["lfs"] = {lc: self.lang_file(lc, v_table.get()) for lc in present}
+            first = state["lfs"][present[0]][1]
+            keys = list(first.index) if first else []
+            seen = set(keys)
+            for lc in present[1:]:
+                lf = state["lfs"][lc][1]
+                for k in (lf.index if lf else ()):
+                    if k not in seen:
+                        seen.add(k)
+                        keys.append(k)
+            state["keys"] = keys
+            fill()
+
+        def texts(k):
+            return [(lf.get(k) if lf else "") for _, lf in (state["lfs"][lc] for lc in present)]
+
+        def fill(*_):
+            tree.delete(*tree.get_children())
+            q, only = v_filter.get().lower(), v_missing.get()
+            n = miss = 0
+            for k in state["keys"]:
+                tx = texts(k)
+                missing = any(not x.strip() for x in tx)
+                miss += missing
+                if (only and not missing) or (q and q not in k.lower() and not any(q in x.lower() for x in tx)):
+                    continue
+                if n < 3000:
+                    tree.insert("", "end", iid=k, values=(k, *tx), tags=("odd",) if n % 2 else ())
+                n += 1
+            info.configure(text=f"{n:,} rows · {miss:,} with a missing language")
+
+        def edit(_=None):
+            sel = tree.selection()
+            if not sel:
+                return
+            k = sel[0]
+            dlg = tk.Toplevel(win)
+            dlg.title(k)
+            dlg.configure(bg=BG)
+            dlg.transient(win)
+            win.dlg = dlg
+            cur = texts(k)
+            vs = []
+            for r, (lc, tx) in enumerate(zip(present, cur)):
+                tk.Label(dlg, text=f"{lc}  {dict(LANGS)[lc]}", bg=BG, fg=DIM, font=(UI, 9)).grid(
+                    row=r, column=0, sticky="w", padx=(16, 8), pady=3)
+                v = tk.StringVar(value=tx)
+                ttk.Entry(dlg, textvariable=v, width=90).grid(row=r, column=1, padx=(0, 16), pady=3)
+                vs.append(v)
+
+            def ok():
+                for lc, v, old in zip(present, vs, cur):
+                    lp, lf = state["lfs"][lc]
+                    if lf is None or v.get() == old:
+                        continue
+                    try:
+                        lf.set(k, v.get())
+                    except UnicodeEncodeError as ex:
+                        messagebox.showerror("Character not allowed", f"{lc}: “{v.get()[ex.start:ex.end]}” cannot "
+                                             "be stored in this language's game file.", parent=dlg)
+                        return
+                    self.mark_dirty(lp, f"{k} ({lc})")
+                dlg.destroy()
+                tree.item(k, values=(k, *texts(k)))
+            b = tk.Frame(dlg, bg=BG)
+            b.grid(row=len(present), column=0, columnspan=2, sticky="e", padx=16, pady=12)
+            self.button(b, T("Apply"), ok, "ok", "Accent.TButton").pack(side="right")
+            self.button(b, T("Cancel"), dlg.destroy, None, "Small.TButton").pack(side="right", padx=8)
+            dlg.vs, dlg.ok = vs, ok
+        tree.bind("<Double-1>", edit)
+        cb.bind("<<ComboboxSelected>>", load)
+        v_filter.trace_add("write", fill)
+        v_missing.trace_add("write", fill)
+        win.tree, win.edit, win.v_missing, win.v_filter = tree, edit, v_missing, v_filter
+        load()
+
+    def studio_tables(self) -> None:
+        if not self.db:
+            messagebox.showinfo("Client Studio", "Build the database first (Database page).")
+            return
+        out = os.path.join(os.path.dirname(self.game_dir.get()), "RGData")
+        try:
+            os.makedirs(out, exist_ok=True)
+            n = 0
+            for f in os.listdir(self.db_dir):
+                if f.endswith(".txt"):
+                    shutil.copy2(os.path.join(self.db_dir, f), out)
+                    n += 1
+        except OSError as e:
+            messagebox.showerror("Client Studio", str(e))
+            return
+        self.status.set(f"{n} tables for NosTale Client Studio written to {out}")
+
+    def open_sounds(self) -> None:
+        folder = os.path.join(self.game_dir.get(), "wave")
+        if not os.path.isdir(folder):
+            return
+        try:
+            if sys.platform == "win32":
+                os.startfile(folder)  # noqa: S606
+            else:
+                import subprocess
+                subprocess.Popen(["xdg-open", folder])
+        except OSError:
+            pass
+        self.status.set(f"Sounds are plain files in {folder} - any player opens them.")
+
+    def search_files(self) -> None:
+        q = self.sq.get().strip()
+        if len(q) < 2:
+            self.s_count.configure(text=T("type at least 2 letters or a number"))
+            return
+        lang = (self.db_lang or "uk").upper()
+        paths = [p for p in (self.gpath("NSgtdData.NOS"), self.gpath(f"NSlangData_{lang}.NOS"),
+                             self.gpath(f"NScliData_{lang}.NOS"), self.gpath("NSetcData.NOS")) if os.path.isfile(p)]
+        self.flush_pending()
+        self.busy(True, f"Searching the game files for “{q}”…")
+        self.run_bg("fsearch", lambda: (compare.search_text(paths, q), paths))
+
+    def _done_fsearch(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Search failed", str(err))
+            return
+        hits, paths = result
+        by = {os.path.basename(p): p for p in paths}
+        t = self.s_tree
+        t.delete(*t.get_children())
+        for w in self.s_chips.winfo_children():
+            w.destroy()
+        self._s_targets = {}
+        for n, (arc, file, line, text) in enumerate(hits):
+            iid = t.insert("", "end", image=self.ic("dat", 18), values=(file, line, text, arc),
+                           tags=("odd",) if n % 2 else ())
+            self._s_targets[iid] = ("file", by[arc], file, line)
+        self.s_count.configure(text=f"{len(hits):,} lines in the game files  ·  double-click to open")
+        self.status.set(f"Found {len(hits):,} lines.")
+
     # ======================================================== server export, mod packs
     def _need_saved(self) -> bool:
         if self.dirty:
@@ -2596,7 +2877,9 @@ class App(tk.Tk):
         self.sq = tk.StringVar()
         self.s_entry = tk.Entry(box, textvariable=self.sq, bg=PANEL, fg=TEXT, insertbackground=ACCENT,
                                 relief="flat", font=(UI, 15), highlightthickness=0)
-        self.s_count = tk.Label(box, text="type at least 2 letters or a number", bg=PANEL, fg=FAINT, font=(UI, 9))
+        self.s_count = tk.Label(box, text=T("type at least 2 letters or a number"), bg=PANEL, fg=FAINT, font=(UI, 9))
+        self.button(box, "Search inside game files", self.search_files, "dat", "Ghost.TButton").pack(
+            side="right", padx=(0, 12))
         self.s_count.pack(side="right", padx=16)
         self.s_entry.pack(side="left", fill="x", expand=True, padx=6)
         self.sq.trace_add("write", lambda *_: self._search_soon())
@@ -2621,10 +2904,10 @@ class App(tk.Tk):
             w.destroy()
         q = self.sq.get().strip().lower()
         if not self.db:
-            self.s_count.configure(text="build the database first (Database page)")
+            self.s_count.configure(text=T("build the database first (Database page)"))
             return
         if len(q) < 2 and not q.isdigit():
-            self.s_count.configure(text="type at least 2 letters or a number")
+            self.s_count.configure(text=T("type at least 2 letters or a number"))
             return
         self._s_targets = {}
         total, n = 0, 0
@@ -2659,7 +2942,13 @@ class App(tk.Tk):
     def _search_open(self, e=None) -> None:
         sel = self.s_tree.selection()
         if sel and sel[0] in self._s_targets:
-            self.jump(*self._s_targets[sel[0]])
+            target = self._s_targets[sel[0]]
+            if target[0] == "file":
+                self._ex_goto = (target[2], target[3])
+                self.show("explorer")
+                self.open_archive(target[1])
+                return
+            self.jump(*target)
 
     # ======================================================== SPLASH
     def _splash(self, page: tk.Frame) -> None:
@@ -2670,12 +2959,12 @@ class App(tk.Tk):
         gm = self.card(page)
         gm.pack(fill="x", padx=26, pady=(0, 10))
         tk.Label(gm, image=self.ic("cards", 24), bg=PANEL).pack(side="left", padx=(14, 8), pady=12)
-        tk.Label(gm, text="GM name colour", bg=PANEL, fg=TEXT, font=(UI, 11, "bold")).pack(side="left")
-        self.gm_sw = tk.Label(gm, text="      ", bg=PANEL, highlightthickness=1, highlightbackground=LINE,
+        tk.Label(gm, text=T("GM name colour"), bg=PANEL, fg=TEXT, font=(UI, 11, "bold")).pack(side="left")
+        self.gm_sw = tk.Label(gm, text=T("      "), bg=PANEL, highlightthickness=1, highlightbackground=LINE,
                               cursor="hand2")
         self.gm_sw.pack(side="left", padx=12)
         self.gm_sw.bind("<Button-1>", lambda e: self.gm_change())
-        self.gm_info = tk.Label(gm, text="Open NostaleClientX.exe to change it.", bg=PANEL, fg=DIM, font=(UI, 9))
+        self.gm_info = tk.Label(gm, text=T("Open NostaleClientX.exe to change it."), bg=PANEL, fg=DIM, font=(UI, 9))
         self.gm_info.pack(side="left", padx=6)
         self.button(gm, "Change…", self.gm_change, None, "Ghost.TButton").pack(side="right", padx=(4, 14))
         self.button(gm, "Open NostaleClientX.exe…", lambda: self.gm_load(""), "open", "Ghost.TButton").pack(
@@ -2685,7 +2974,7 @@ class App(tk.Tk):
         self.sp_box.pack(fill="both", expand=True, padx=26, pady=(4, 14))
         self.sp_pics: list = []
         tk.Label(self.sp_box, bg=BG, fg=DIM, font=(UI, 11),
-                 text="Open EWSF.EWS from your NosTale folder to see its start-up pictures.").pack(pady=40)
+                 text=T("Open EWSF.EWS from your NosTale folder to see its start-up pictures.")).pack(pady=40)
 
     def splash_load(self, path: str) -> None:
         guess = os.path.join(os.path.dirname(self.game_dir.get()), "EWSF.EWS") if self.game_dir.get() else ""
@@ -2708,7 +2997,7 @@ class App(tk.Tk):
         for w in self.sp_box.winfo_children():
             w.destroy()
         if not self.sp_pics:
-            tk.Label(self.sp_box, text="No pictures found in this file.", bg=BG, fg=DIM, font=(UI, 11)).pack(pady=40)
+            tk.Label(self.sp_box, text=T("No pictures found in this file."), bg=BG, fg=DIM, font=(UI, 11)).pack(pady=40)
             return
         row = tk.Frame(self.sp_box, bg=BG)
         row.pack(fill="x")
@@ -2724,7 +3013,7 @@ class App(tk.Tk):
                 size = f"{dec[0]} × {dec[1]} px"
             else:
                 tk.Label(c, image=self.ic("image", 44), bg=PANEL).pack(pady=(40, 6))
-                tk.Label(c, text="JPEG - save it to view", bg=PANEL, fg=DIM).pack(pady=(0, 30))
+                tk.Label(c, text=T("JPEG - save it to view"), bg=PANEL, fg=DIM).pack(pady=(0, 30))
                 size = "JPEG"
             tk.Label(c, text=f"Picture {i + 1}", bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
             tk.Label(c, text=f"{size}   ·   {ext[1:].upper()}   ·   {human(len(pic))}", bg=PANEL, fg=DIM,
@@ -2804,7 +3093,7 @@ class App(tk.Tk):
         tk.Label(c, image=self.ic("app", 64), bg=PANEL).pack(side="left", padx=20, pady=14)
         t = tk.Frame(c, bg=PANEL)
         t.pack(side="left", fill="x", expand=True)
-        tk.Label(t, text="One tool for the NosTale client files", bg=PANEL, fg=TEXT, font=(UI, 15, "bold")).pack(
+        tk.Label(t, text=T("One tool for the NosTale client files"), bg=PANEL, fg=TEXT, font=(UI, 15, "bold")).pack(
             anchor="w")
         tk.Label(t, bg=PANEL, fg=DIM, font=(UI, 10), justify="left", anchor="w", text=(
             "Text archives, icons, textures, a map editor, start-up pictures and a linked database with full\n"
@@ -2817,7 +3106,17 @@ class App(tk.Tk):
                     "archive", "Ghost.TButton").pack(side="left", padx=(0, 6))
         self.button(links, "Releases", lambda: webbrowser.open(
             "https://github.com/Radivv/nostale-file-tools/releases"), "export", "Ghost.TButton").pack(side="left")
-        tk.Label(wrap, text="Built on the work of", bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w",
+        tk.Label(links, text=T("Language"), bg=PANEL, fg=DIM, font=(UI, 9)).pack(side="left", padx=(18, 6))
+        lang_box = ttk.Combobox(links, state="readonly", width=10, values=list(i18n.LANGUAGES.values()))
+        lang_box.set(i18n.LANGUAGES.get(i18n.LANG, "English"))
+        lang_box.pack(side="left")
+
+        def set_lang(_=None):
+            code = next(k for k, v in i18n.LANGUAGES.items() if v == lang_box.get())
+            i18n.save(code)
+            self.status.set(T("Restart the program to change the language."))
+        lang_box.bind("<<ComboboxSelected>>", set_lang)
+        tk.Label(wrap, text=T("Built on the work of"), bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w",
                                                                                               pady=(18, 8))
         grid = tk.Frame(wrap, bg=BG)
         grid.pack(fill="x")
