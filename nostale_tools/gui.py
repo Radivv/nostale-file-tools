@@ -21,7 +21,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
-from . import __version__, icons, maps, names, nos, splash, zlibnos
+from . import __version__, client, gamedata, icons, maps, names, nos, splash, zlibnos
 
 UI, MONO = ("Segoe UI", "Consolas") if sys.platform == "win32" else ("DejaVu Sans", "DejaVu Sans Mono")
 BG, SIDE, PANEL, FIELD, LINE = "#121419", "#0d0f13", "#1b1e25", "#232731", "#2f3440"
@@ -46,6 +46,41 @@ GROUPS = [
 ]
 SUPPORT = {"text": ("Full support", GREEN), "image": ("View & export PNG", GREEN),
            "map": ("Map editor", GREEN), "list": ("List & extract", BLUE)}
+
+ITEM_FIELDS = [
+    ("type", "Type", ""), ("slot", "Slot", ""), ("classes", "Class", ""), ("attack_type", "Made for", ""),
+    ("level", "Level", ""), ("job_level", "Job level", ""), ("sex", "Gender", ""),
+    ("_", "Stats", ""), ("damage_min", "Damage min", ""), ("damage_max", "Damage max", ""),
+    ("hit_rate", "Hit rate", ""), ("critical_luck", "Critical chance", "{} %"), ("critical_rate", "Critical", "{} %"),
+    ("close_defence", "Melee defence", ""), ("distance_defence", "Ranged defence", ""),
+    ("magic_defence", "Magic defence", ""), ("dodge", "Dodge", ""), ("hp", "HP", ""), ("mp", "MP", ""),
+    ("element", "Element", ""), ("element_rate", "Element rate", ""), ("fire_resistance", "Fire resist.", ""),
+    ("water_resistance", "Water resist.", ""), ("light_resistance", "Light resist.", ""),
+    ("dark_resistance", "Dark resist.", ""), ("basic_upgrade", "Upgrade", "+{}"), ("speed", "Speed", ""),
+    ("effect", "Effect", ""), ("effect_value", "Effect value", ""),
+    ("_", "Rules", ""), ("tradable", "Tradable", ""), ("droppable", "Droppable", ""), ("heroic", "Heroic", ""),
+    ("binds", "Binds on use", ""), ("bcards", "Buff cards", "")]
+MONSTER_FIELDS = [
+    ("level", "Level", ""), ("race", "Race", ""), ("element", "Element", ""), ("boss", "Boss", ""),
+    ("hp", "HP", "{:,}"), ("mp", "MP", "{:,}"), ("xp", "XP", "{:,}"), ("job_xp", "Job XP", "{:,}"),
+    ("_", "Attack", ""), ("attack_type", "Type", ""), ("damage_min", "Damage min", ""),
+    ("damage_max", "Damage max", ""), ("hit_rate", "Hit rate", ""), ("attack_range", "Range", "{} cells"),
+    ("critical_chance", "Critical chance", "{} %"),
+    ("_", "Defence", ""), ("close_defence", "Melee", ""), ("distance_defence", "Ranged", ""),
+    ("magic_defence", "Magic", ""), ("dodge", "Dodge", ""), ("fire_resistance", "Fire resist.", ""),
+    ("water_resistance", "Water resist.", ""), ("light_resistance", "Light resist.", ""),
+    ("dark_resistance", "Dark resist.", ""),
+    ("_", "Behaviour", ""), ("aggressive", "Attacks first", ""), ("notice_range", "Notices you at", "{} cells"),
+    ("speed", "Speed", ""), ("respawn_seconds", "Respawn", "{} s")]
+SKILL_FIELDS = [
+    ("level", "Level", ""), ("element", "Element", ""), ("mp_cost", "MP cost", ""), ("cp_cost", "CP cost", ""),
+    ("price", "Price", "{:,} gold"), ("range", "Range", "{} cells"), ("area", "Area", "{} cells"),
+    ("cast_time_seconds", "Cast time", "{} s"), ("cooldown_seconds", "Cooldown", "{} s"),
+    ("upgrade_of", "Upgrades skill", "#{}"), ("item_needed", "Needs item", "#{}")]
+BUFF_FIELDS = [
+    ("buff_type", "Kind", ""), ("level", "Level", ""), ("duration_seconds", "Lasts", "{} s"),
+    ("delay_seconds", "Starts after", "{} s"), ("then_buff", "Then buff", "#{}"),
+    ("then_buff_chance", "… with chance", "{} %"), ("bcards", "Effects (raw)", "")]
 
 CATS = [  # database categories: key, file, title, icon
     ("items", "items.txt", "Items", "items"), ("looks", "looks.txt", "Costumes & gear", "looks"),
@@ -107,6 +142,7 @@ class App(tk.Tk):
         self.button(self.dirty_bar, "Save", self.save_all, "export", "Accent.TButton").pack(side="right", padx=4, pady=3)
         self.dirty: dict[str, dict] = {}
         self.cache: dict[str, tuple] = {}
+        self.raw_files: dict[str, bytes] = {}
 
         self.pages: dict[str, tk.Frame] = {}
         self.pages_box = tk.Frame(self.main, bg=BG)
@@ -279,7 +315,7 @@ class App(tk.Tk):
         for key, label, icon in (("home", "Home", "home"), ("explorer", "Explorer", "archive"),
                                  ("gallery", "Gallery", "image"), ("maps", "Maps", "maps"),
                                  ("database", "Database", "database"),
-                                 ("search", "Search", "search"), ("splash", "Splash", "looks"),
+                                 ("search", "Search", "search"), ("splash", "Client", "looks"),
                                  ("about", "About", "info")):
             row = tk.Frame(self.side, bg=SIDE, cursor="hand2")
             row.pack(fill="x", pady=1)
@@ -318,6 +354,10 @@ class App(tk.Tk):
         self.pages[key].tkraise()
         if key == "maps" and not self.mp_entries_stu and os.path.isfile(self.gpath("NStuData.NOS")):
             self.maps_load()
+        if key == "splash" and not self.gm_path:
+            guess = os.path.join(os.path.dirname(self.game_dir.get()), "NostaleClientX.exe")
+            if self.game_dir.get() and os.path.isfile(guess):
+                self.gm_load(guess)
 
     # ======================================================== game folder
     @staticmethod
@@ -555,9 +595,9 @@ class App(tk.Tk):
 
     def _write(self, path: str, target: str) -> None:
         tmp = target + ".tmp"
-        if path.lower().endswith(".ews"):
+        if path in self.raw_files:
             with open(tmp, "wb") as f:
-                f.write(self.sp_data)
+                f.write(self.raw_files[path])
         else:
             kind, entries = self.cache[path]
             if kind:
@@ -610,6 +650,7 @@ class App(tk.Tk):
             return
         for path in list(self.dirty):
             self.cache.pop(path, None)
+            self.raw_files.pop(path, None)
             del self.dirty[path]
         self.update_dirty_bar()
         if self.ex_path:
@@ -618,6 +659,8 @@ class App(tk.Tk):
             self.gallery_open(self.ga_path)
         if getattr(self, "sp_path", ""):
             self.splash_load(self.sp_path)
+        if getattr(self, "gm_path", ""):
+            self.gm_load(self.gm_path)
         if self.mp_entries_stu:
             mid = self.mp_id
             self.mp_scene, self.mp_undo = None, []
@@ -1175,7 +1218,8 @@ class App(tk.Tk):
         self.mp_brushbox = tk.Frame(tools, bg=BG)
         tk.Label(self.mp_brushbox, text="Brush", bg=BG, fg=DIM).pack(side="left", padx=(8, 4))
         self.mp_brush = ttk.Combobox(self.mp_brushbox, state="readonly", width=16,
-                                     values=["Block", "Walkable", "Safe zone (no aggro)", "Remove safe zone"])
+                                     values=["Block", "Walkable", "Safe zone (no aggro)", "Remove safe zone",
+                                             "Path test"])
         self.mp_brush.current(0)
         self.mp_brush.pack(side="left")
         tk.Label(self.mp_brushbox, text="Size", bg=BG, fg=DIM).pack(side="left", padx=(10, 4))
@@ -1502,6 +1546,9 @@ class App(tk.Tk):
         if not self.mp_scene:
             return
         if self.mp_mode.get() == "cells":
+            if self.mp_cells and self.mp_brush.get() == "Path test":
+                self._map_path_click(e)
+                return
             if self.mp_cells:
                 self._map_push_undo()
                 self._mp_painted = 0
@@ -1523,7 +1570,40 @@ class App(tk.Tk):
         self._map_mark_sel()
         self._map_obj_to_panel()
 
+    def _map_path_click(self, e) -> None:
+        x, y = self._map_cell_at(e)
+        cl = self.mp_cells
+        if not (0 <= x < cl.w and 0 <= y < cl.h):
+            return
+        if cl.cells[y * cl.w + x] & maps.BLOCKED:
+            self.status.set("Path test: that cell is blocked - click a light (walkable) cell.")
+            return
+        pts = getattr(self, "_mp_path_pts", [])
+        pts = [(x, y)] if len(pts) != 1 else pts + [(x, y)]
+        self._mp_path_pts = pts
+        c, z = self.mp_canvas, self.mp_cell_zoom
+        c.delete("path")
+        ox, oy = self.mp_cell_off
+        for px, py in pts:
+            c.create_oval(ox + px * z - 4, oy + py * z - 4, ox + px * z + z + 4, oy + py * z + z + 4,
+                          outline=ACCENT, width=2, tags="path")
+        if len(pts) < 2:
+            self.status.set("Path test: now click the end point.")
+            return
+        path = maps.find_path(cl, pts[0], pts[1])
+        if not path:
+            self.status.set("Path test: there is no way between these two points.")
+            return
+        flat = []
+        for px, py in path:
+            flat += [ox + px * z + z / 2, oy + py * z + z / 2]
+        c.create_line(*flat, fill="#ff5a5a", width=max(2, z // 2), tags="path")
+        steps = len(path) - 1
+        self.status.set(f"Path test: {steps} steps between ({pts[0][0]}, {pts[0][1]}) and ({pts[1][0]}, {pts[1][1]}).")
+
     def _map_drag(self, e) -> None:
+        if self.mp_mode.get() == "cells" and self.mp_brush.get() == "Path test":
+            return
         if self.mp_mode.get() == "cells":
             if self.mp_cells:
                 self._map_paint(e)
@@ -1536,6 +1616,8 @@ class App(tk.Tk):
         self._mp_drag = (sx, sy, e.x, e.y, item)
 
     def _map_up(self, e) -> None:
+        if self.mp_mode.get() == "cells" and self.mp_brush.get() == "Path test":
+            return
         if self.mp_mode.get() == "cells":
             if self.mp_cells and getattr(self, "_mp_painted", 0):
                 self._map_commit_cells()
@@ -1792,14 +1874,18 @@ class App(tk.Tk):
         self.dt_title.pack(fill="x")
         self.dt_cat = tk.Label(tt, text="pick a row", bg=PANEL, fg=DIM, font=(UI, 9), anchor="w")
         self.dt_cat.pack(fill="x")
-        self.dt_fields = tk.Frame(det, bg=PANEL)
-        self.dt_fields.pack(fill="x", padx=14)
-        tk.Frame(det, bg=LINE, height=1).pack(fill="x", padx=14, pady=10)
-        self.dt_rel_title = tk.Label(det, text="", bg=PANEL, fg=ACCENT, font=(UI, 10, "bold"), anchor="w")
-        self.dt_rel_title.pack(fill="x", padx=14)
+        self.dt_fields = tk.Text(det, bg=PANEL, fg=TEXT, relief="flat", height=8, font=(UI, 9), wrap="word",
+                                 highlightthickness=0, borderwidth=0, padx=2, tabs=("120",), cursor="arrow")
+        self.dt_fields.tag_configure("k", foreground=DIM)
+        self.dt_fields.tag_configure("d", foreground=DIM, font=(UI, 9, "italic"), spacing3=6)
+        self.dt_fields.tag_configure("h", foreground=ACCENT, font=(UI, 9, "bold"), spacing1=4)
         rel = tk.Frame(det, bg=PANEL)
-        rel.pack(fill="both", expand=True, padx=8, pady=(4, 10))
-        self.dt_rel = ttk.Treeview(rel, columns=("a", "b"), show="tree", selectmode="browse")
+        rel.pack(side="bottom", fill="x", padx=8, pady=(4, 10))
+        self.dt_rel_title = tk.Label(det, text="", bg=PANEL, fg=ACCENT, font=(UI, 10, "bold"), anchor="w")
+        self.dt_rel_title.pack(side="bottom", fill="x", padx=14)
+        tk.Frame(det, bg=LINE, height=1).pack(side="bottom", fill="x", padx=14, pady=6)
+        self.dt_fields.pack(fill="both", expand=True, padx=14)
+        self.dt_rel = ttk.Treeview(rel, columns=("a", "b"), show="tree", selectmode="browse", height=7)
         self.dt_rel.column("#0", width=34, stretch=False)
         self.dt_rel.column("a", width=200)
         self.dt_rel.column("b", width=70, anchor="e")
@@ -1827,6 +1913,8 @@ class App(tk.Tk):
                 nos.unpack(gtd, os.path.join(tmp, "gtd"))
                 nos.unpack(lng, os.path.join(tmp, "lang"))
                 names.build(os.path.join(tmp, "gtd"), os.path.join(tmp, "lang"), out, lang)
+                gamedata.save(gamedata.build(os.path.join(tmp, "gtd"), os.path.join(tmp, "lang"), lang),
+                              os.path.join(out, "gamedata.json"))
             return out, lang
         self.run_bg("build", work)
 
@@ -1851,6 +1939,17 @@ class App(tk.Tk):
         if not db:
             return
         self.db, self.db_lang, self.db_dir = db, lang, folder
+        self.gd = {"items": {}, "monsters": {}, "skills": {}, "buffs": {}}
+        gp = os.path.join(folder, "gamedata.json")
+        if os.path.isfile(gp):
+            try:
+                import json
+                with open(gp, encoding="utf-8") as f:
+                    raw = json.load(f)
+                for k in self.gd:
+                    self.gd[k] = {str(x.get("vnum", x.get("id"))): x for x in raw.get(k, [])}
+            except (OSError, ValueError):
+                pass
         self._icon_names_cache = None
         self.items_by = {r[0]: r for r in db.get("items", ([], []))[1]}
         self.mon_by = {r[0]: r for r in db.get("monsters", ([], []))[1]}
@@ -1941,8 +2040,8 @@ class App(tk.Tk):
         cat = self.db_cat
         r = self.db[cat][1][int(sel[0])]
         head = self.db[cat][0]
-        for w in self.dt_fields.winfo_children():
-            w.destroy()
+        self.dt_fields.configure(state="normal")
+        self.dt_fields.delete("1.0", "end")
         self.dt_rel.delete(*self.dt_rel.get_children())
         title_cat = dict((k, t) for k, _, t, _ in CATS)[cat]
         icon_name = dict((k, i) for k, _, _, i in CATS)[cat]
@@ -1954,9 +2053,13 @@ class App(tk.Tk):
             item = self.items_by.get(vnum, [vnum, "", r[-1]])
             title = item[2]
             fields = [("Item vnum", vnum), ("Price", f"{int(item[1]):,} gold" if item[1].isdigit() else item[1])]
-            slot = self.slot_of.get(vnum)
-            if slot is not None:
-                fields.append(("Equipment slot", f"{slot}  ({names.LOOK_SLOTS.get(slot, '')})"))
+            g = getattr(self, "gd", {}).get("items", {}).get(vnum)
+            if g:
+                fields = self._gd_fields(g, ITEM_FIELDS, fields)
+            else:
+                slot = self.slot_of.get(vnum)
+                if slot is not None:
+                    fields.append(("Equipment slot", f"{slot}  ({names.LOOK_SLOTS.get(slot, '')})"))
             if vnum in self.icon_of:
                 fields.append(("Icon", f"#{self.icon_of[vnum]} in NSipData"))
             photo = self._item_photo(vnum)
@@ -1969,6 +2072,12 @@ class App(tk.Tk):
             m = self.mon_by.get(r[0], [r[0], r[1], "?"])
             title = m[2]
             fields = [("Monster vnum", r[0]), ("Level", m[1])]
+            g = getattr(self, "gd", {}).get("monsters", {}).get(r[0])
+            if g:
+                fields = self._gd_fields(g, MONSTER_FIELDS, [("Monster vnum", r[0])])
+                for sk in g.get("skills", []):
+                    sname = self.gd["skills"].get(str(sk["skill"]), {}).get("name", f"#{sk['skill']}")
+                    fields.append(("Skill", f"{sname} ({'basic attack' if sk['basic_attack'] else str(sk['chance']) + ' %'})"))
             rel_title = "Drops"
             for v, ch, am in sorted(self.drops_of.get(r[0], []), key=lambda x: -int(x[1] or 0)):
                 it = self.items_by.get(v)
@@ -1977,6 +2086,15 @@ class App(tk.Tk):
         else:
             title = r[-1]
             fields = list(zip(head[:-1], r[:-1]))
+            g = None
+            if cat == "skills":
+                g = getattr(self, "gd", {}).get("skills", {}).get(r[0])
+                spec = SKILL_FIELDS
+            elif cat == "cards":
+                g = getattr(self, "gd", {}).get("buffs", {}).get(r[0])
+                spec = BUFF_FIELDS
+            if g:
+                fields = self._gd_fields(g, spec, fields)
         self.dt_title.configure(text=title)
         self.dt_cat.configure(text=title_cat)
         if photo:
@@ -1984,16 +2102,43 @@ class App(tk.Tk):
             self.dt_icon._img = photo
         else:
             self.dt_icon.configure(image=self.ic(icon_name, 44))
-        for i, (k, v) in enumerate(fields):
-            tk.Label(self.dt_fields, text=k, bg=PANEL, fg=DIM, font=(UI, 9), anchor="w").grid(
-                row=i, column=0, sticky="w", pady=2)
-            tk.Label(self.dt_fields, text=v, bg=PANEL, fg=TEXT, font=(MONO, 10), anchor="w").grid(
-                row=i, column=1, sticky="w", padx=12, pady=2)
+        t = self.dt_fields
+        for k, v in fields:
+            if k == "_desc":
+                t.insert("end", v + "\n", "d")
+            elif k == "_head":
+                t.insert("end", v + "\n", "h")
+            else:
+                t.insert("end", f"{k}\t", "k")
+                t.insert("end", f"{v}\n")
+        t.configure(state="disabled")
         self.dt_rel_title.configure(text=f"{rel_title}  ({len(rel)})" if rel_title else "")
         self._rel_targets = {}
         for ic, a, b, target in rel:
             iid = self.dt_rel.insert("", "end", image=self.ic(ic, 18), values=(a, b))
             self._rel_targets[iid] = target
+
+    @staticmethod
+    def _gd_fields(g: dict, spec: list, base: list) -> list:
+        out = []
+        if g.get("description"):
+            out.append(("_desc", g["description"]))
+        out += base
+        for key, label, fmt in spec:
+            if key.startswith("_"):
+                out.append(("_head", label))
+                continue
+            v = g.get(key)
+            if v in (None, "", 0, [], False) and key not in ("tradable", "droppable"):
+                continue
+            if isinstance(v, bool):
+                v = "yes" if v else "no"
+            elif isinstance(v, list):
+                v = ", ".join(map(str, v))
+            elif fmt:
+                v = fmt.format(v)
+            out.append((label, v))
+        return out
 
     def _rel_jump(self, e=None) -> None:
         sel = self.dt_rel.selection()
@@ -2098,10 +2243,24 @@ class App(tk.Tk):
 
     # ======================================================== SPLASH
     def _splash(self, page: tk.Frame) -> None:
-        right = self.header(page, "looks", "Splash",
-                            "The pictures shown while the client starts (inside EWSF.EWS) - export or replace.")
+        right = self.header(page, "looks", "Client",
+                            "Start-up pictures (EWSF.EWS) and the GM name colour (NostaleClientX.exe).")
         self.button(right, "Export all…", self.splash_save, "export").pack(side="right", padx=(8, 0))
         self.button(right, "Open EWSF.EWS…", lambda: self.splash_load(""), "open", "Accent.TButton").pack(side="right")
+        gm = self.card(page)
+        gm.pack(fill="x", padx=26, pady=(0, 10))
+        tk.Label(gm, image=self.ic("cards", 24), bg=PANEL).pack(side="left", padx=(14, 8), pady=12)
+        tk.Label(gm, text="GM name colour", bg=PANEL, fg=TEXT, font=(UI, 11, "bold")).pack(side="left")
+        self.gm_sw = tk.Label(gm, text="      ", bg=PANEL, highlightthickness=1, highlightbackground=LINE,
+                              cursor="hand2")
+        self.gm_sw.pack(side="left", padx=12)
+        self.gm_sw.bind("<Button-1>", lambda e: self.gm_change())
+        self.gm_info = tk.Label(gm, text="Open NostaleClientX.exe to change it.", bg=PANEL, fg=DIM, font=(UI, 9))
+        self.gm_info.pack(side="left", padx=6)
+        self.button(gm, "Change…", self.gm_change, None, "Ghost.TButton").pack(side="right", padx=(4, 14))
+        self.button(gm, "Open NostaleClientX.exe…", lambda: self.gm_load(""), "open", "Ghost.TButton").pack(
+            side="right")
+        self.gm_path, self.gm_off = "", -1
         self.sp_box = tk.Frame(page, bg=BG)
         self.sp_box.pack(fill="both", expand=True, padx=26, pady=(4, 14))
         self.sp_pics: list = []
@@ -2116,7 +2275,9 @@ class App(tk.Tk):
         if not path:
             return
         self.sp_path = os.path.abspath(path)
-        if self.sp_path not in self.dirty:
+        if self.sp_path in self.raw_files:
+            self.sp_data = self.raw_files[self.sp_path]
+        else:
             with open(path, "rb") as f:
                 self.sp_data = f.read()
         self.splash_render()
@@ -2162,11 +2323,47 @@ class App(tk.Tk):
             return
         try:
             self.sp_data = splash.replace(self.sp_data, i, open(path, "rb").read())
+            self.raw_files[self.sp_path] = self.sp_data
         except Exception as e:  # noqa: BLE001
             messagebox.showerror("Cannot replace", str(e))
             return
         self.mark_dirty(self.sp_path, f"splash picture {i + 1}")
         self.splash_render()
+
+    def gm_load(self, path: str = "") -> None:
+        guess = os.path.join(os.path.dirname(self.game_dir.get()), "NostaleClientX.exe") if self.game_dir.get() else ""
+        if not path and guess and os.path.isfile(guess) and not self.gm_path:
+            path = guess
+        path = path or filedialog.askopenfilename(title="Open NostaleClientX.exe",
+                                                  filetypes=[("Client", "*.exe"), ("All files", "*.*")])
+        if not path:
+            return
+        self.gm_path = os.path.abspath(path)
+        data = self.raw_files.get(self.gm_path) or open(path, "rb").read()
+        original = open(path + ".bak", "rb").read() if os.path.isfile(path + ".bak") else data
+        self.gm_off = client.find(original, "gm")
+        if self.gm_off < 0:
+            self.gm_sw.configure(bg=PANEL)
+            self.gm_info.configure(text=f"{os.path.basename(path)}: the GM colour was not found in this client "
+                                        "version (it is in the newer NostaleClientX.exe).")
+            return
+        self.gm_sw.configure(bg="#%02x%02x%02x" % client.get_color(data, self.gm_off))
+        self.gm_info.configure(text=f"{os.path.basename(path)} - click the colour to change it")
+
+    def gm_change(self) -> None:
+        if not self.gm_path:
+            self.gm_load("")
+        if self.gm_off < 0:
+            return
+        from tkinter import colorchooser
+        data = self.raw_files.get(self.gm_path) or open(self.gm_path, "rb").read()
+        rgb, _ = colorchooser.askcolor(color="#%02x%02x%02x" % client.get_color(data, self.gm_off),
+                                       title="GM name colour")
+        if not rgb:
+            return
+        self.raw_files[self.gm_path] = client.set_color(data, self.gm_off, tuple(int(v) for v in rgb))
+        self.gm_sw.configure(bg="#%02x%02x%02x" % tuple(int(v) for v in rgb))
+        self.mark_dirty(self.gm_path, "GM name colour")
 
     def splash_save(self) -> None:
         if not self.sp_pics:
@@ -2184,14 +2381,14 @@ class App(tk.Tk):
         wrap.pack(fill="both", expand=True, padx=26)
         c = self.card(wrap)
         c.pack(fill="x")
-        tk.Label(c, image=self.ic("app", 128), bg=PANEL).pack(side="left", padx=20, pady=18)
+        tk.Label(c, image=self.ic("app", 64), bg=PANEL).pack(side="left", padx=20, pady=14)
         t = tk.Frame(c, bg=PANEL)
         t.pack(side="left", fill="x", expand=True)
         tk.Label(t, text="One tool for the NosTale client files", bg=PANEL, fg=TEXT, font=(UI, 15, "bold")).pack(
             anchor="w")
         tk.Label(t, bg=PANEL, fg=DIM, font=(UI, 10), justify="left", anchor="w", text=(
-            "Text archives, item icons, textures, map cells, start-up pictures and a linked database of\n"
-            "items, monsters, drops, quests and skills. Pure Python, nothing to install.\n\n"
+            "Text archives, icons, textures, a map editor, start-up pictures and a linked database with full\n"
+            "item, monster, skill and buff stats - view, edit and export. Pure Python, nothing to install.\n\n"
             "No game files are included. NosTale is a trademark of Gameforge 4D GmbH / Entwell Co., Ltd.;\n"
             "this project is not affiliated with them.")).pack(anchor="w", pady=6)
         links = tk.Frame(t, bg=PANEL)
@@ -2211,20 +2408,24 @@ class App(tk.Tk):
              "https://github.com/morsisko/NosSplash", "looks"),
             ("NosSmooth", "Rutherther", "Reference for item and monster fields", "MIT",
              "https://github.com/Rutherther/NosSmooth", "database"),
-            ("taletool", "imxeno", "Most complete format list - linked, no code used", "AGPL-3.0",
+            ("NosCore", "NosCoreIO", "Item, monster, skill and buff fields, monster stat formulas - ported", "MIT",
+             "https://github.com/NosCoreIO/NosCore", "items"),
+            ("Notale-Text-Picker", "Elendan, Fizo55", "GM name colour in NostaleClientX.exe - ported", "MIT",
+             "https://github.com/Elendan/Notale-Text-Picker", "cards"),
+            ("taletool", "imxeno", "Format notes helped with maps - no code used", "AGPL-3.0",
              "https://github.com/imxeno/taletool", "info"),
         ]
         for i, (n, a, what, lic, url, icon) in enumerate(credits):
             cc = self.card(grid, cursor="hand2")
-            cc.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 10, 0))
-            grid.columnconfigure(i, weight=1, uniform="c")
+            cc.grid(row=i // 3, column=i % 3, sticky="nsew", padx=(0 if i % 3 == 0 else 10, 0), pady=(0, 10))
+            grid.columnconfigure(i % 3, weight=1, uniform="c")
             top = tk.Frame(cc, bg=PANEL)
             top.pack(fill="x", padx=14, pady=(14, 4))
             tk.Label(top, image=self.ic(icon, 24), bg=PANEL).pack(side="left")
             self.chip(top, lic, GREEN if lic != "AGPL-3.0" else DIM).pack(side="right")
             tk.Label(cc, text=n, bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
             tk.Label(cc, text=a, bg=PANEL, fg=ACCENT, font=(UI, 9)).pack(anchor="w", padx=14)
-            tk.Label(cc, text=what, bg=PANEL, fg=DIM, font=(UI, 9), wraplength=190, justify="left").pack(
+            tk.Label(cc, text=what, bg=PANEL, fg=DIM, font=(UI, 9), wraplength=260, justify="left").pack(
                 anchor="w", padx=14, pady=(4, 14))
             for w in [cc, top] + list(cc.winfo_children()):
                 w.bind("<Button-1>", lambda e, u=url: webbrowser.open(u))

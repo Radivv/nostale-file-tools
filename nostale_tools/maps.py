@@ -338,3 +338,38 @@ class Cells:
                 c = (150, 214, 160) if v & NO_AGGRO else (222, 214, 190)
             lut.append(bytes(c) + b"\xff")
         return b"".join(lut[v] for v in self.cells)
+
+
+def find_path(cells: Cells, start: tuple[int, int], end: tuple[int, int]) -> list[tuple[int, int]]:
+    """Shortest walk between two cells (8 directions, no cutting corners), [] if there is none."""
+    import heapq
+    w, h, g = cells.w, cells.h, cells.cells
+
+    def free(x, y):
+        return 0 <= x < w and 0 <= y < h and not g[y * w + x] & BLOCKED
+    if not free(*start) or not free(*end):
+        return []
+    todo = [(0.0, start)]
+    cost = {start: 0.0}
+    came = {}
+    ex, ey = end
+    while todo:
+        _, cur = heapq.heappop(todo)
+        if cur == end:
+            path = [cur]
+            while cur in came:
+                cur = came[cur]
+                path.append(cur)
+            return path[::-1]
+        x, y = cur
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            nx, ny = x + dx, y + dy
+            if not free(nx, ny) or (dx and dy and not (free(x + dx, y) and free(x, y + dy))):
+                continue
+            nc = cost[cur] + (1.4142 if dx and dy else 1.0)
+            if nc < cost.get((nx, ny), 1e18):
+                cost[(nx, ny)] = nc
+                came[(nx, ny)] = cur
+                hx, hy = abs(nx - ex), abs(ny - ey)
+                heapq.heappush(todo, (nc + max(hx, hy) + 0.4142 * min(hx, hy), (nx, ny)))
+    return []

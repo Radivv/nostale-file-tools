@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import maps, names, nos, splash, zlibnos
+from nostale_tools import client, gamedata, maps, names, nos, splash, zlibnos
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
 
@@ -303,6 +303,56 @@ class MapTest(unittest.TestCase):
         c.paint(3, 2, 0, "safe")
         self.assertEqual(c.cells[11], 0x08)
         self.assertEqual(len(c.rgba()), 4 * 3 * 4)
+
+
+class GameDataTest(unittest.TestCase):
+    def test_item_and_monster(self):
+        with tempfile.TemporaryDirectory() as d:
+            gtd, lang = os.path.join(d, "g"), os.path.join(d, "l")
+            os.makedirs(gtd); os.makedirs(lang)
+            w = lambda p, s: open(p, "wb").write(s.encode("cp1252"))
+            w(os.path.join(gtd, "Item.dat"), "VNUM\t1\t70\nNAME\tzts3e\nINDEX\t0\t0\t0\t0\t1\t0\nTYPE\t0\t1\n"
+              "FLAG\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n"
+              "DATA\t1\t20\t28\t20\t4\t70\t0\t0\t0\t0\t0\t0\nLINEDESC\t1\nzts4e\nEND\n")
+            w(os.path.join(gtd, "monster.dat"), "VNUM\t1\nNAME\tzts2e\nLEVEL\t22\nRACE\t0\t1\t0\n"
+              "ATTRIB\t0\t0\t11\t0\t0\t2\nHP/MP\t0\t0\nEXP\t0\t0\nPREATT\t0\t0\t8\t8\t600\n"
+              "ZSKILL\t0\t1\t3\t2\t12\t0\t0\nWEAPON\t22\t1\t0\t0\t0\t11\t-20\nARMOR\t22\t0\t-25\t0\t0\n"
+              "ITEM\t2000\t9000\t1\t69\t600\t1\t-1\t0\t0\n")
+            w(os.path.join(lang, "_code_uk_Item.txt"), "zts3e\tWooden Stick\nzts4e\tFirst weapon.\n")
+            w(os.path.join(lang, "_code_uk_monster.txt"), "zts2e\tFox\n")
+            data = gamedata.build(gtd, lang, "uk")
+            it = data["items"][0]
+            self.assertEqual((it["name"], it["damage_min"], it["damage_max"], it["level"]), ("Wooden Stick", 20, 28, 1))
+            self.assertEqual(it["description"], "First weapon.")
+            self.assertEqual(it["slot"], "Main weapon")
+            m = data["monsters"][0]
+            self.assertEqual((m["name"], m["level"], m["hp"], m["xp"]), ("Fox", 22, 765, 1540))
+            self.assertEqual([x["item"] for x in m["drops"]], [2000, 69])
+            self.assertEqual(m["drops"][0]["chance_percent"], 9.0)
+
+
+class ClientTest(unittest.TestCase):
+    def test_gm_colour(self):
+        exe = b"xx" + bytes.fromhex("00FFFFFF") + bytes.fromhex("FF6CBFFF") + b"yy"
+        off = client.find(exe, "gm")
+        self.assertEqual(client.get_color(exe, off), (0xBF, 0x6C, 0xFF))
+        new = client.set_color(exe, off, (1, 2, 3))
+        self.assertEqual(client.get_color(new, off), (1, 2, 3))
+        self.assertEqual(len(new), len(exe))
+        self.assertEqual(client.find(b"nothing", "gm"), -1)
+
+
+class PathTest(unittest.TestCase):
+    def test_find_path(self):
+        grid = [0, 0, 0, 0,
+                1, 1, 1, 0,
+                0, 0, 0, 0]
+        c = maps.Cells(struct.pack("<hh", 4, 3) + bytes(grid))
+        path = maps.find_path(c, (0, 0), (0, 2))
+        self.assertEqual(path[0], (0, 0))
+        self.assertEqual(path[-1], (0, 2))
+        self.assertTrue(all(not c.cells[y * 4 + x] & 1 for x, y in path))
+        self.assertEqual(maps.find_path(c, (0, 0), (0, 1)), [])
 
 
 if __name__ == "__main__":

@@ -4,12 +4,13 @@
   unpack <archive.NOS> <out_dir>                decode every file into a folder (pictures become PNG)
   splash <EWSF.EWS> <out_dir>                   save the start-up pictures of the client
   names  <gtd_dir> <lang_dir> <out_dir> [lang]  build name tables (lang: uk, de, fr, es, it, pl, cz, tr, ...)
+  gamedata <gtd_dir> <lang_dir> <out.json> [lang]  full item / monster / skill / buff data as JSON
   gui    [archive.NOS]                          open the window (also when started with no command)
 """
 import argparse
 import sys
 
-from . import __version__, names, nos, splash, zlibnos
+from . import __version__, gamedata, names, nos, splash, zlibnos
 
 
 def main(argv=None) -> int:
@@ -30,6 +31,12 @@ def main(argv=None) -> int:
     a = sub.add_parser("unpack", help="decode every file of a .NOS archive into a folder")
     a.add_argument("archive")
     a.add_argument("out_dir")
+
+    a = sub.add_parser("gamedata", help="full item, monster, skill and buff data as JSON")
+    a.add_argument("gtd_dir")
+    a.add_argument("lang_dir")
+    a.add_argument("out_json")
+    a.add_argument("lang", nargs="?", default="uk")
 
     a = sub.add_parser("splash", help="save the start-up pictures stored in EWSF.EWS")
     a.add_argument("ewsf")
@@ -57,6 +64,10 @@ def main(argv=None) -> int:
         else:
             files = nos.unpack(args.archive, args.out_dir)
         print(f"{len(files)} files -> {args.out_dir}")
+    elif args.cmd == "gamedata":
+        data = gamedata.build(args.gtd_dir, args.lang_dir, args.lang)
+        gamedata.save(data, args.out_json)
+        print(", ".join(f"{len(v)} {k}" for k, v in data.items() if isinstance(v, list)), "->", args.out_json)
     elif args.cmd == "splash":
         files = splash.extract(args.ewsf, args.out_dir)
         print(f"{len(files)} pictures -> {args.out_dir}")
