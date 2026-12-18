@@ -10,7 +10,7 @@ only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.
 [Releases](https://github.com/Radivv/nostale-file-tools/releases) page.
 
 **▶ [Try the click-through demo in your browser](https://radivv.github.io/nostale-file-tools/)** - real
-screens of the program, no download needed ([po polsku](https://radivv.github.io/nostale-file-tools/demo/?lang=pl)).
+screens of the program, no download needed ([Polski](https://radivv.github.io/nostale-file-tools/demo/?lang=pl) · [Deutsch](https://radivv.github.io/nostale-file-tools/demo/?lang=de) · [Français](https://radivv.github.io/nostale-file-tools/demo/?lang=fr)).
 
 ![Changing a monster in 20 seconds](docs/edit_demo.gif)
 
@@ -86,7 +86,8 @@ the terms of service.
 - **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
   shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
   own PNG of any size, and frames can be saved as PNG.
-- **Sounds & music**: a list of the game's sound files with Play / Stop / Next.
+- **Sounds & music**: a list of the game's sound files with Play / Stop / Next (`.wav` and `.mp3` play inside
+  the program on Windows).
 - **Change many at once** (Tools → *Change many at once…*): pick records by level, name or number and set,
   add to, multiply or change by a percentage one of their numbers - "all monsters of level 50-60: HP +20%".
   A preview lists every old and new value first.
@@ -99,7 +100,16 @@ the terms of service.
 - **Server world**: portals, monsters and NPCs on the maps, what the NPCs sell, and recipes are not in the
   client files - the server keeps them. Put them on the walk grid with the mouse, check them (blocked cells,
   unknown numbers) and export them as JSON and SQL (table and column names of the open-source NosCore server).
-- **Polish interface**: menus, buttons, messages and the demo in English or Polish (About → Language).
+  **Import SQL…** reads the portals, monsters, NPCs, shops and recipes of an existing database dump
+  (NosCore or OpenNos column names), so you can go on from what your server already has.
+- **Quest prizes** (Tools → *Quest prizes…*): what a quest gives - gold, XP, items, reputation - in the same
+  kind of form; new prizes from a copy.
+- **NPC dialogs** (Tools → *NPC dialogs…*): what an NPC says and what its buttons do; change texts, add lines
+  and buttons, copy a whole dialog.
+- **Four languages**: the interface, its messages and the demo in English, Polish, German and French
+  (About → Language).
+
+**New here? Follow [Your own item, from nothing to the server](docs/TUTORIAL.md).**
 
 New items and monsters must also exist on your server. A mod pack holds the parts of the game data you
 changed - share it only where that is allowed.
@@ -181,6 +191,9 @@ python -m nostale_tools names out/gtd out/lang out/tables uk
 
 # full item / monster / skill / buff data (stats, drops, descriptions) as JSON
 python -m nostale_tools gamedata out/gtd out/lang out/gamedata.json uk
+
+# look for mistakes (drops of missing items, broken quest chains ...); exit code 1 when errors are found
+python -m nostale_tools check "C:/Nostale/NostaleData"
 
 # files for a server, and mod packs
 python -m nostale_tools server-export "C:/Nostale/NostaleData" out/server uk

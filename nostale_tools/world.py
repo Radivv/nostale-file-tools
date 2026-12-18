@@ -196,3 +196,157 @@ def recipes_from_text(text: str) -> list[dict]:
         except (ValueError, IndexError):
             raise ValueError(f"line {n}: write it as  item amount : ingredient amount, ingredient amount") from None
     return out
+
+
+# ---------------------------------------------------------------- reading SQL back
+_COLS = {  # our name: the column names servers use (NosCore, OpenNos)
+    "Portal": {"id": ("PortalId",), "map": ("SourceMapId",), "x": ("SourceX",), "y": ("SourceY",),
+               "to_map": ("DestinationMapId",), "to_x": ("DestinationX",), "to_y": ("DestinationY",),
+               "type": ("Type",)},
+    "MapMonster": {"id": ("MapMonsterId",), "map": ("MapId",), "x": ("MapX",), "y": ("MapY",),
+                   "vnum": ("VNum", "MonsterVNum"), "dir": ("Direction", "Position"), "moving": ("IsMoving",)},
+    "MapNpc": {"id": ("MapNpcId",), "map": ("MapId",), "x": ("MapX",), "y": ("MapY",), "vnum": ("VNum", "NpcVNum"),
+               "dir": ("Direction", "Position"), "dialog": ("Dialog",)},
+    "Shop": {"id": ("ShopId",), "npc": ("MapNpcId",), "menu_type": ("MenuType",), "shop_type": ("ShopType",)},
+    "ShopItem": {"shop": ("ShopId",), "slot": ("Slot",), "item": ("ItemVNum",)},
+    "Recipe": {"id": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",), "npc": ("MapNpcId",)},
+    "RecipeItem": {"recipe": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",)},
+}
+
+
+def _sql_values(text: str) -> list[list]:
+    """The (...) groups after VALUES, each as a list of Python values."""
+    rows, i, n = [], 0, len(text)
+    while i < n:
+        if text[i] != "(":
+            i += 1
+            continue
+        i += 1
+        row, cur, in_str = [], "", False
+        while i < n:
+            ch = text[i]
+            if in_str:
+                if ch == "'" and text[i + 1:i + 2] == "'":
+                    cur += "'"
+                    i += 1
+                elif ch == "'":
+                    in_str = False
+                else:
+                    cur += ch
+            elif ch == "'":
+                in_str = True
+                cur = "\0" + cur.rstrip("Nn")
+            elif ch == ",":
+                row.append(cur)
+                cur = ""
+            elif ch == ")":
+                row.append(cur)
+                break
+            else:
+                cur += ch
+            i += 1
+        out = []
+        for v in row:
+            if v.startswith("\0"):
+                out.append(v[1:])
+                continue
+            v = v.strip()
+            low = v.lower()
+            if low in ("null", ""):
+                out.append(None)
+            elif low in ("true", "false"):
+                out.append(low == "true")
+            else:
+                try:
+                    out.append(int(float(v)))
+                except ValueError:
+                    out.append(v)
+        rows.append(out)
+        i += 1
+    return rows
+
+
+def from_sql(text: str) -> tuple[dict, list[str]]:
+    """Read INSERT statements of a server database dump into a world. Returns (world, notes).
+
+    Understands INSERT INTO Portal / MapMonster / MapNpc / Shop / ShopItem / Recipe / RecipeItem with a
+    column list (quotes "x", [x] or `x` are fine, several value groups per statement too).
+    """
+    import re
+    w = json.loads(json.dumps(EMPTY))
+    notes, raw = [], {k: [] for k in _COLS}
+    pattern = re.compile(r"INSERT\s+INTO\s+([\w\.\"\[\]`]+)\s*(\(([^)]*)\))?\s*VALUES\s*(.*?);\s*(?=INSERT|COMMIT|$|--|\n\s*\n)",
+                         re.I | re.S)
+    clean = lambda s: s.strip().strip('"[]`').split(".")[-1].strip('"[]`')
+    for m in pattern.finditer(text + "\n;"):
+        table = clean(m.group(1))
+        table = next((t for t in _COLS if t.lower() == table.lower()), None)
+        if not table:
+            continue
+        if not m.group(3):
+            notes.append(f"{table}: an INSERT without a column list was skipped")
+            continue
+        cols = [clean(c).lower() for c in m.group(3).split(",")]
+        want = {ours: next((cols.index(c.lower()) for c in names if c.lower() in cols), None)
+                for ours, names in _COLS[table].items()}
+        for row in _sql_values(m.group(4)):
+            raw[table].append({ours: (row[i] if i is not None and i < len(row) else None) for ours, i in want.items()})
+
+    def n(v, default=0):
+        return default if v is None or isinstance(v, str) else int(v)
+    for r in raw["Portal"]:
+        w["portals"].append(portal(n(r["map"]), n(r["x"]), n(r["y"]), n(r["to_map"]), n(r["to_x"]), n(r["to_y"]),
+                                   n(r["type"], -1)))
+    for r in raw["MapMonster"]:
+        w["monsters"].append(monster(n(r["map"]), n(r["x"]), n(r["y"]), n(r["vnum"]), n(r["dir"], 2),
+                                     True if r["moving"] is None else bool(r["moving"])))
+    npc_at = {}
+    for r in raw["MapNpc"]:
+        npc_at[r["id"]] = len(w["npcs"])
+        w["npcs"].append(npc(n(r["map"]), n(r["x"]), n(r["y"]), n(r["vnum"]), n(r["dir"], 2),
+                             None if r["dialog"] is None else n(r["dialog"])))
+    shops = {}
+    for r in raw["Shop"]:
+        if r["npc"] in npc_at:
+            shops[r["id"]] = (npc_at[r["npc"]], n(r["menu_type"]), n(r["shop_type"]))
+        else:
+            notes.append(f"shop {r['id']}: its NPC {r['npc']} is not in the file")
+    stock: dict = {}
+    for r in raw["ShopItem"]:
+        stock.setdefault(r["shop"], []).append((n(r["slot"]), n(r["item"])))
+    for sid, (idx, menu, kind) in shops.items():
+        set_shop(w["npcs"][idx], [v for _, v in sorted(stock.get(sid, []))], menu, kind)
+    parts: dict = {}
+    for r in raw["RecipeItem"]:
+        parts.setdefault(r["recipe"], []).append((n(r["item"]), n(r["amount"], 1)))
+    for r in raw["Recipe"]:
+        if parts.get(r["id"]):
+            w["recipes"].append(recipe(n(r["item"]), n(r["amount"], 1), parts[r["id"]], npc_at.get(r["npc"])))
+    if not any(raw.values()):
+        notes.append("no INSERT statements for Portal, MapMonster, MapNpc, Shop, ShopItem, Recipe or RecipeItem found")
+    return w, notes
+
+
+def merge(base: dict, extra: dict) -> int:
+    """Add everything of `extra` that `base` does not have yet. Returns how many things were added."""
+    added = 0
+    shift = len(base["npcs"])
+    for kind in ("portals", "monsters"):
+        for o in extra[kind]:
+            if o not in base[kind]:
+                base[kind].append(o)
+                added += 1
+    index = {}
+    for i, o in enumerate(extra["npcs"]):
+        if o in base["npcs"]:
+            index[i] = base["npcs"].index(o)
+        else:
+            index[i] = len(base["npcs"])
+            base["npcs"].append(o)
+            added += 1
+    for r in extra["recipes"]:
+        r = dict(r, npc=index.get(r.get("npc")) if r.get("npc") is not None else None)
+        if r not in base["recipes"]:
+            base["recipes"].append(r)
+            added += 1
+    return added

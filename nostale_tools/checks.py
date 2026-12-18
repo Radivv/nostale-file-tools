@@ -84,6 +84,12 @@ def run(dats: dict[str, DatFile], langs: dict[str, dict[str, LangFile]], main_la
                         add(WARNING, kind, v, f"monster {v}: level below zero", "Odd numbers")
                 except (KeyError, ValueError):
                     pass
+            elif kind == "prize":
+                pz = gameedit.prize(rec)
+                if items and pz["prize_type"] in (7, 8, 14):
+                    for x in (pz["values"][:4] if pz["prize_type"] != 8 else pz["values"]):
+                        if x > 0 and str(x) not in item_ids:
+                            add(ERROR, kind, v, f"prize {v}: gives item {x}, which does not exist", "Prize of nothing")
             elif kind == "quest":
                 q = gameedit.quest(rec)
                 if q["next_quest"] > 0 and str(q["next_quest"]) not in dat.index:
@@ -117,3 +123,28 @@ def summary(problems: list[dict]) -> dict[str, int]:
     for r in problems:
         out[r["group"]] = out.get(r["group"], 0) + 1
     return out
+
+
+def run_folder(data_dir: str, main_lang: str = "uk") -> list[dict]:
+    """Check a NostaleData folder straight from its archives (used by the command line)."""
+    import glob
+    import os
+
+    from . import names, nos, zlibnos
+    dats, langs = {}, {}
+    wanted = {info["file"] for info in gameedit.KINDS.values()}
+    tables = {info["table"] for info in gameedit.KINDS.values() if info["table"]}
+    for e in nos.read_archive(os.path.join(data_dir, "NSgtdData.NOS")):
+        if e.name in wanted:
+            dats[e.name] = DatFile(nos.decode(e))
+    for path in glob.glob(os.path.join(data_dir, "NSlangData_*.NOS")):
+        code = os.path.basename(path)[11:-4].lower()
+        got = {}
+        for e in nos.read_archive(path):
+            parts = e.name[:-4].split("_", 3)
+            if len(parts) == 4 and parts[3] in tables:
+                got[parts[3]] = LangFile(nos.decode(e), names.ENCODINGS.get(code, "cp1252"))
+        langs[code] = got
+    icons = os.path.join(data_dir, "NSipData.NOS")
+    icon_ids = {e.id for e in zlibnos.read_archive(icons)[1]} if os.path.isfile(icons) else None
+    return run(dats, langs, main_lang, icon_ids)

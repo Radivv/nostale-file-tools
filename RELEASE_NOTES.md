@@ -1,16 +1,16 @@
-Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (also in Polish).
+Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
-New since 2.4.0:
+New in 2.8.0:
 
-- **Editors for skills, buffs and quests**, next to items and monsters. New ones can be made from a copy.
-- **Change many at once**: for example all monsters of level 50-60 get 20% more HP, with a preview.
-- **Check for problems**: drops of items that do not exist, broken quest chains, missing names, icons, translations.
-- **Tables for Excel (CSV)**: export, edit in a spreadsheet, import back.
-- **History of changes**: take back single saved changes, also much later.
-- **Server world**: portals, monsters, NPCs, shops and recipes on the map, exported as JSON and SQL.
-- **Maps**: overview of all maps, walk grid under the objects, new map from a copy.
-- **Sprites**: frames of monsters and players, played in the game's order; a frame can be replaced with a PNG.
-- **Sounds**: list with Play / Stop / Next.
-- **Polish interface** including messages.
+- **Quest prizes** editor: gold, XP, items, reputation - what a quest gives.
+- **NPC dialogs** editor: texts and buttons of every NPC dialog, new lines, copy of a whole dialog.
+- **Server world: Import SQL** - read portals, monsters, NPCs, shops and recipes from a database dump.
+- **`check` on the command line**: `python -m nostale_tools check <NostaleData>` (exit code 1 on errors).
+- **German and French** interface, messages and demo.
+- `.mp3` sounds play inside the program on Windows.
+- Step-by-step guide: [Your own item, from nothing to the server](https://github.com/Radivv/nostale-file-tools/blob/main/docs/TUTORIAL.md).
+
+2.5 - 2.7 added: editors for skills, buffs and quests, change many at once, problem check, tables for Excel,
+history of changes, server world, map overview, new map from a copy, sprite frames and animations.
 
 Download `NosTaleFileTools.exe` below (Windows, no Python needed). No game files are included.

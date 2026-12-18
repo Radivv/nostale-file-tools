@@ -2460,6 +2460,11 @@ class App(ToolsMixin, tk.Tk):
         """Refresh the in-memory database for one changed or new record."""
         vnum = str(vnum)
         info = gameedit.KINDS[kind]
+        if info["cat"] is None:                       # quest prizes: no database page, only their own list
+            hook = getattr(self, "_prize_refresh", None)
+            if hook:
+                hook(vnum)
+            return
         file, table, fn, cat = info["file"], info["table"], info["fn"], info["cat"]
         _, dat = self.dat_file(file)
         rec = dat.record(vnum)
@@ -2551,7 +2556,10 @@ class App(ToolsMixin, tk.Tk):
         tk.Label(top, text=f"{T('Title') if kind == 'quest' else T('Name')} ({lc})", bg=BG, fg=DIM,
                  font=(UI, 9)).grid(row=0, column=0, sticky="w")
         v_name = tk.StringVar(value=old_name)
-        ttk.Entry(top, textvariable=v_name, width=52).grid(row=0, column=1, sticky="we", padx=8, pady=3)
+        name_entry = ttk.Entry(top, textvariable=v_name, width=52)
+        name_entry.grid(row=0, column=1, sticky="we", padx=8, pady=3)
+        if not name_key:
+            top.pack_forget()
         t_desc = None
         if kind == "item" or (desc_key and lf is not None and desc_key in lf.index):
             tk.Label(top, text=T("Description"), bg=BG, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="nw")
@@ -2577,14 +2585,22 @@ class App(ToolsMixin, tk.Tk):
                                                                                 padx=(12, 6), pady=3)
                 if fkind == "choice":
                     var = tk.StringVar(value=extra.get(old[fid], str(old[fid])))
-                    ttk.Combobox(grid, textvariable=var, values=list(extra.values()), state="readonly",
-                                 width=10).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
+                    var.set(T(extra[old[fid]]) if old[fid] in extra else str(old[fid]))
+                    ttk.Combobox(grid, textvariable=var, values=[T(x) for x in extra.values()], state="readonly",
+                                 width=max(10, min(40, max(len(T(x)) for x in extra.values()))),
+                                 ).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
                 else:
                     shown = old[fid]
                     var = tk.StringVar(value=f"{shown:g}" if isinstance(shown, float) else str(shown))
                     ttk.Entry(grid, textvariable=var, width=12).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
             widgets[fid] = var
+        if kind == "prize":
+            tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left", wraplength=560,
+                     text=T("Which numbers are used depends on the kind: an amount, a percentage and a level, or item "
+                            "numbers. -1 = not used. The kinds are named after the notes in the game file itself."
+                            )).pack(anchor="w", padx=18)
         if kind == "quest":
+            self.button(win, "Prizes…", self.open_prizes, None, "Small.TButton").pack(anchor="w", padx=18, pady=(0, 4))
             shared = sum(1 for v in dat.index if (dat.record(v).get("TITLE") or [""])[0] == name_key) if name_key else 0
             tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left", wraplength=560,
                      text=(f"The title is shared by {shared} quests - changing it changes all of them. " if shared > 1
@@ -2618,7 +2634,7 @@ class App(ToolsMixin, tk.Tk):
                     if fkind == "flag":
                         new[fid] = bool(raw)
                     elif fkind == "choice":
-                        new[fid] = next((k for k, v in extra.items() if v == raw), old[fid])
+                        new[fid] = next((k for k, v in extra.items() if raw in (v, T(v))), old[fid])
                     elif fkind == "scaled":
                         new[fid] = float(str(raw).replace(",", "."))
                     else:
@@ -3020,6 +3036,12 @@ class App(ToolsMixin, tk.Tk):
                 import winsound
                 winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
                 return "playing"
+            if sys.platform == "win32" and path.lower().endswith((".mp3", ".mid", ".wma")):
+                import ctypes
+                mci = ctypes.windll.winmm.mciSendStringW
+                mci("close rgsound", None, 0, None)
+                if mci(f'open "{path}" alias rgsound', None, 0, None) == 0 and mci("play rgsound", None, 0, None) == 0:
+                    return "playing"
             if sys.platform == "win32":
                 os.startfile(path)  # noqa: S606
             else:
@@ -3032,8 +3054,10 @@ class App(ToolsMixin, tk.Tk):
     def stop_sound(self) -> None:
         if sys.platform == "win32":
             try:
+                import ctypes
                 import winsound
                 winsound.PlaySound(None, winsound.SND_PURGE)
+                ctypes.windll.winmm.mciSendStringW("close rgsound", None, 0, None)
             except Exception:  # noqa: BLE001
                 pass
 

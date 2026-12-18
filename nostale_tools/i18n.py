@@ -10,7 +10,7 @@ import locale
 import os
 
 SETTINGS = os.path.join(os.path.expanduser("~"), ".nostale_file_tools", "settings.json")
-LANGUAGES = {"en": "English", "pl": "Polski"}
+LANGUAGES = {"en": "English", "pl": "Polski", "de": "Deutsch", "fr": "Français"}
 
 PL = {
     # navigation and page headers
@@ -323,8 +323,41 @@ MSG_PL.update({
     "One entry holds the frames of one look. Replace… swaps the frame you see for your own PNG.":
         "Jeden wpis to klatki jednego wyglądu. Podmień… zamienia widoczną klatkę na Twój PNG.",
 })
-MSG_TABLES = {"pl": MSG_PL}
-TABLES = {"pl": PL}
+PL.update({
+    "+ Button": "+ Przycisk", "+ Text line": "+ Linia tekstu", "Button does": "Przycisk robi", "Copy dialog": "Kopiuj dialog",
+    ". n_talk N 0 = open page N of this dialog  ·  . n_run N 0 = run server action N  ·  . shopping N 0 = open the shop":
+        ". n_talk N 0 = otwórz stronę N tego dialogu  ·  . n_run N 0 = akcja serwera N  ·  . shopping N 0 = otwórz sklep",
+    "A quest names up to four of these by number. Double-click one to change it.":
+        "Quest wskazuje do czterech z nich po numerze. Kliknij dwa razy, żeby zmienić.",
+    "Bad": "Zły", "Good": "Dobry", "Neutral": "Neutralny", "Fire": "Ogień", "Water": "Woda", "Light": "Światło",
+    "Dark": "Ciemność", "HP": "HP", "MP": "MP", "Delete line": "Usuń linię", "Import SQL…": "Import SQL…",
+    "Gold: amount": "Złoto: ilość", "Gold: per monster killed": "Złoto: za każdego zabitego potwora",
+    "Hero XP: % of a level (%, level)": "XP bohatera: % poziomu (%, poziom)",
+    "Item that fits the class, 5th = amount": "Przedmiot pasujący do klasy, 5. liczba = ilość",
+    "Items (up to 4 numbers), 5th = amount": "Przedmioty (do 4 numerów), 5. liczba = ilość",
+    "NPC dialogs": "Dialogi NPC", "NPC dialogs…": "Dialogi NPC…", "Number 1": "Liczba 1", "Number 2": "Liczba 2",
+    "Number 3": "Liczba 3", "Number 4": "Liczba 4", "Number 5": "Liczba 5", "One item out of these": "Jeden przedmiot z tych",
+    "Prize of nothing": "Nagroda nieistniejąca", "Prizes…": "Nagrody…", "Quest prize": "Nagroda za quest",
+    "Quest prizes": "Nagrody za questy", "Quest prizes…": "Nagrody za questy…", "Raise level to": "Podnieś poziom do",
+    "Raise level, job level to": "Podnieś poziom i poziom klasy do", "Text": "Tekst",
+    "What an NPC says and which buttons it shows. The dialog number is the one you give an NPC in the server world.":
+        "Co mówi NPC i jakie pokazuje przyciski. Numer dialogu to ten, który wpisujesz NPC w świecie serwera.",
+    "Which numbers are used depends on the kind: an amount, a percentage and a level, or item numbers. -1 = not used. "
+    "The kinds are named after the notes in the game file itself.":
+        "To, które liczby są używane, zależy od rodzaju: ilość, procent i poziom albo numery przedmiotów. "
+        "-1 = nieużywane. Nazwy rodzajów pochodzą z notatek w samym pliku gry.",
+    "XP: % of a level (%, level)": "XP: % poziomu (%, poziom)", "XP: per monster killed": "XP: za każdego zabitego potwora",
+    "button": "przycisk", "does": "robi", "page": "strona", "tag": "znacznik", "text": "tekst", "title": "tytuł",
+})
+MSG_PL.update({
+    "Added {} things from the file.{}": "Dodano {} rzeczy z pliku.{}",
+    "The {} language file has no NPC texts.": "Plik językowy {} nie ma tekstów NPC.",
+    "Pick a prize to copy first.": "Najpierw wybierz nagrodę do skopiowania.",
+})
+from . import i18n_de, i18n_fr  # noqa: E402
+
+MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
+TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
 
 def _system() -> str:
@@ -332,7 +365,10 @@ def _system() -> str:
         code = (locale.getlocale()[0] or os.environ.get("LANG", "") or "").lower()
     except (ValueError, TypeError):
         code = ""
-    return "pl" if code.startswith(("pl", "polish")) else "en"
+    for lang, starts in (("pl", ("pl", "polish")), ("de", ("de", "german")), ("fr", ("fr", "french"))):
+        if code.startswith(starts):
+            return lang
+    return "en"
 
 
 def load() -> str:

@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import (bulk, checks, client, compare, datedit, history, i18n, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
+from nostale_tools import (bulk, checks, client, compare, datedit, history, i18n, npctalk, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
                            zlibnos)
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
@@ -669,8 +669,12 @@ class WorldTest(unittest.TestCase):
 
     def test_messages(self):
         table = i18n._compile(i18n.MSG_PL)
-        for en, pl in i18n.MSG_PL.items():
-            self.assertEqual(en.count("{}"), pl.count("{}"), en)           # every changing part is kept
+        for lang, msgs in i18n.MSG_TABLES.items():
+            for en, loc in msgs.items():
+                self.assertEqual(en.count("{}"), loc.count("{}"), (lang, en))   # every changing part is kept
+        for lang in ("de", "fr"):                                              # same texts in every language
+            self.assertEqual(set(i18n.MSG_TABLES[lang]), set(i18n.MSG_PL))
+            self.assertFalse({k for k in i18n.PL if len(k) > 3} - set(i18n.TABLES[lang]))
         rx = next(r for _, r, _ in table if r.fullmatch("Reading NSgtdData.NOS…"))
         self.assertEqual(rx.fullmatch("Reading NSgtdData.NOS…").group(1), "NSgtdData.NOS")
 
@@ -707,6 +711,76 @@ class AnimationTest(unittest.TestCase):
         self.assertEqual(zlibnos.encode_frames(zlibnos.frames(data)), data)
         with self.assertRaises(ValueError):
             zlibnos.encode_frames([(2, 2, 0, 0, b"1234")])
+
+
+TALK = ("# NPC talk\r% 1\rt zts1e\rs 0\rc <img=5001>\rc zts14e\rc <img ilst=-1>\tzts22e\rc <end>\r"
+        "b zts15e  . n_talk 2 0\rb zts16e  . shopping 3 0\r% 2\rt zts1e\rs 0\rc zts30e\r").encode()
+PRIZE_DAT = ("#=======\tnote\rBEGIN\rVNUM\t1\t1\rDATA\t500\t-1\t-1\t-1\t-1\rEND\r\r#=======\tx\rBEGIN\r"
+             "VNUM\t2\t7\rDATA\t1\t2\t-1\t-1\t3\rEND\r\r~\r").encode()
+
+
+class TalkPrizeSqlTest(unittest.TestCase):
+    def test_npctalk(self):
+        t = npctalk.TalkFile(TALK)
+        self.assertEqual(t.to_bytes(), TALK)
+        self.assertEqual([(n, b - a) for n, a, b in t.dialogs()], [(1, 9), (2, 4)])
+        self.assertEqual(t.title_key(1), "zts1e")
+        self.assertEqual(t.keys_of(1), ["zts1e", "zts14e", "zts22e", "zts15e", "zts16e"])
+        a, _ = t.span(1)
+        self.assertEqual(npctalk.parse(t.lines[a + 3]), {"kind": "tag", "key": "", "rest": "<img=5001>"})
+        self.assertEqual(npctalk.parse(t.lines[a + 5]), {"kind": "text", "key": "zts22e", "rest": "<img ilst=-1>"})
+        self.assertEqual(npctalk.parse(t.lines[a + 7]), {"kind": "button", "key": "zts15e", "rest": ". n_talk 2 0"})
+        t.set_action(a + 7, ". n_run 5 0")
+        self.assertEqual(t.lines[a + 7], "b zts15e  . n_run 5 0")
+        with self.assertRaises(ValueError):
+            t.set_action(a + 2, "x")
+        t.insert(a + 8, "c zts99e")
+        t.delete(a + 8)
+        t.duplicate(1, 7, {"zts14e": "zts80e"})
+        again = npctalk.TalkFile(t.to_bytes())
+        self.assertEqual([n for n, _, _ in again.dialogs()], [1, 2, 7])
+        self.assertEqual(again.keys_of(7)[:2], ["zts1e", "zts80e"])
+        self.assertEqual(again.lines[again.span(2)[0]:again.span(2)[1]], npctalk.TalkFile(TALK).lines[10:14])
+        with self.assertRaises(ValueError):
+            t.duplicate(1, 2)
+
+    def test_prizes(self):
+        d = datedit.DatFile(PRIZE_DAT)
+        f, old = gameedit.values("prize", d, 2)
+        self.assertEqual((old["prize_type"], old["value_1"], old["value_5"]), (7, 1, 3))
+        self.assertEqual(gameedit.prize_text(gameedit.prize(d.record(2)), {1: "Stick", 2: "Club"}.get),
+                         "3 × Stick / Club")
+        self.assertEqual(gameedit.prize_text(gameedit.prize(d.record(1))), "500 gold")
+        gameedit.apply(d, 2, f, old, dict(old, prize_type=1, value_1=900))
+        self.assertEqual(gameedit.prize(d.record(2))["prize_type"], 1)
+        d.duplicate(1, 9)
+        self.assertEqual(sorted(datedit.DatFile(d.to_bytes()).vnums()), [1, 2, 9])
+        items = datedit.DatFile(ITEM_DAT)
+        got = checks.run({"Item.dat": items, "qstprize.dat": datedit.DatFile(PRIZE_DAT.replace(b"DATA\t1\t2", b"DATA\t1\t77"))},
+                         {"uk": {}}, "uk")
+        self.assertEqual([r["text"] for r in got if r["kind"] == "prize"], ["prize 2: gives item 77, which does not exist"])
+
+    def test_sql_round_trip(self):
+        w = world.load("/no/such/file")
+        w["portals"].append(world.portal(1, 5, 5, 2, 0, 0))
+        w["monsters"] += [world.monster(1, 1, 1, 24), world.monster(2, 3, 4, 25, 5, False)]
+        n = world.npc(1, 2, 0, 300, dialog=3)
+        world.set_shop(n, [1, 2, 77], 1, 4)
+        w["npcs"] += [world.npc(9, 9, 9, 301), n]
+        w["recipes"] = world.recipes_from_text("1012 1 : 2038 5, 2042 3 @ 2\n5 2 : 6")
+        back, notes = world.from_sql(world.to_sql(w))
+        self.assertEqual((back, notes), (w, []))
+        other = ("INSERT INTO [dbo].[MapMonster] ([MapMonsterId], [IsMoving], [MapId], [MapX], [MapY], [MonsterVNum], "
+                 "[Position]) VALUES (1, 1, 1, 10, 20, 24, 2), (2, 0, 1, 11, 21, 25, 3);\n"
+                 "INSERT INTO `Portal` (`DestinationMapId`,`DestinationX`,`DestinationY`,`SourceMapId`,`SourceX`,"
+                 "`SourceY`,`Type`) VALUES (2,1,2,1,3,4,-1);\nINSERT INTO Recipe VALUES (1,2,3);\n"
+                 "INSERT INTO \"Account\" (\"Name\") VALUES (N'it''s; (x)');")
+        got, notes = world.from_sql(other)
+        self.assertEqual(got["monsters"], [world.monster(1, 10, 20, 24, 2, True), world.monster(1, 11, 21, 25, 3, False)])
+        self.assertEqual(got["portals"], [world.portal(1, 3, 4, 2, 1, 2)])
+        self.assertEqual(notes, ["Recipe: an INSERT without a column list was skipped"])
+        self.assertEqual((world.merge(w, got), world.merge(w, got)), (3, 0))
+        self.assertTrue(world.from_sql("select 1")[1])
 
 
 if __name__ == "__main__":

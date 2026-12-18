@@ -11,7 +11,7 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import bulk, checks, datedit, gameedit, history, maps, names, nos, world, zlibnos
+from . import bulk, checks, datedit, gameedit, history, maps, names, nos, npctalk, world, zlibnos
 from . import i18n
 from .i18n import T
 
@@ -104,6 +104,7 @@ class ToolsMixin:
 
     TOOLS = [("Check for problems…", "check_problems"), ("Change many at once…", "bulk_change"), None,
              ("Export a table for Excel (CSV)…", "csv_export"), ("Import a table (CSV)…", "csv_import"), None,
+             ("Quest prizes…", "open_prizes"), ("NPC dialogs…", "open_dialogs"), None,
              ("History of changes…", "open_history"), ("Server world: portals, monsters, shops…", "open_world")]
 
     def tools_menu(self, widget) -> None:
@@ -858,6 +859,26 @@ class ToolsMixin:
                 world.save(os.path.splitext(out)[0] + ".json", W)
                 self.status.set(f"Exported the server world to {out} (and .json next to it)")
 
+        def import_sql(path=None):
+            path = path or filedialog.askopenfilename(parent=win, filetypes=[("SQL", "*.sql *.txt"),
+                                                                             ("All files", "*.*")])
+            if not path:
+                return None
+            raw = open(path, "rb").read()
+            try:
+                text = raw.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("latin-1")
+            got, notes = world.from_sql(text)
+            n = world.merge(W, got)
+            if n:
+                touched()
+            redraw()
+            messagebox.showinfo("Import", f"Added {n} things from the file." + ("\n\n" + "\n".join(notes[:10])
+                                                                               if notes else ""), parent=win)
+            return n
+        win.import_sql = import_sql
+
         def recipes():
             rw = tk.Toplevel(win, bg=G.BG)
             rw.title(T("Recipes"))
@@ -894,6 +915,7 @@ class ToolsMixin:
             win.destroy()
         self.button(bar, "Save", save, "ok", "Accent.TButton").pack(side="right")
         self.button(bar, "Export SQL…", export, "export").pack(side="right", padx=8)
+        self.button(bar, "Import SQL…", lambda: import_sql(), "open").pack(side="right")
         self.button(bar, "Check", check, None, "Small.TButton").pack(side="right")
         self.button(bar, "Recipes…", recipes, None, "Small.TButton").pack(side="right", padx=8)
         info.pack(side="left")
@@ -908,3 +930,272 @@ class ToolsMixin:
         win.load_map, win.down, win.drag, win.up, win.apply_form, win.fvars = load_map, down, drag, up, apply_form, fvars
         win.save, win.check, win.recipes, win.delete_sel, win.export = save, check, recipes, delete_sel, export
         self.world_win = win
+
+    # ------------------------------------------------------------------ quest prizes
+    def open_prizes(self) -> None:
+        if not self._need_db():
+            return
+        try:
+            path, dat = self.dat_file("qstprize.dat")
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Quest prizes", str(e))
+            return
+        win = self.tool_window("Quest prizes", "760x560")
+        tk.Label(win, text=T("Quest prizes"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16,
+                                                                                                pady=(12, 0))
+        tk.Label(win, text=T("A quest names up to four of these by number. Double-click one to change it."),
+                 bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=8)
+        flt = tk.StringVar()
+        tk.Label(top, text=T("Filter"), bg=G.BG, fg=G.DIM).pack(side="left")
+        ttk.Entry(top, textvariable=flt, width=26).pack(side="left", padx=6)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16)
+        tree = self.tree(box, ("number", "what"), (90, 600), icon_col=False)
+        item_name = self.name_fn("item")
+
+        def fill(keep=None):
+            tree.delete(*tree.get_children())
+            q = flt.get().strip().lower()
+            for n, v in enumerate(sorted(dat.vnums())):
+                text = gameedit.prize_text(gameedit.prize(dat.record(v)), item_name)
+                if q and q not in text.lower() and q != str(v):
+                    continue
+                tree.insert("", "end", iid=str(v), values=(v, text), tags=("odd",) if n % 2 else ())
+            if keep and tree.exists(str(keep)):
+                tree.selection_set(str(keep))
+                tree.see(str(keep))
+
+        def edit(e=None):
+            sel = tree.selection()
+            if sel:
+                self.open_editor("prize", sel[0])
+
+        def new():
+            sel = tree.selection()
+            if not sel:
+                messagebox.showinfo("Quest prizes", "Pick a prize to copy first.", parent=win)
+                return None
+            num = max(dat.vnums()) + 1
+            dat.duplicate(sel[0], num)
+            self.mark_dirty(path, f"new prize {num}")
+            fill(num)
+            self.open_editor("prize", str(num))
+            return num
+        self._prize_refresh = lambda v: win.winfo_exists() and fill(v)
+        self.button(bar, "Edit…", edit, None, "Accent.TButton").pack(side="right")
+        self.button(bar, "New from this…", new, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        tree.bind("<Double-1>", edit)
+        flt.trace_add("write", lambda *a: fill())
+        fill()
+        win.tree, win.new, win.edit = tree, new, edit
+
+    # ------------------------------------------------------------------ NPC dialogs
+    def talk_file(self):
+        path, e = self._entry(self.gpath("NSgtdData.NOS"), "npctalk.dat")
+        if e is None:
+            raise FileNotFoundError("npctalk.dat not found in NSgtdData.NOS")
+        key = (path, e.name)
+        cur = self.pending.get(key)
+        if cur is None or not isinstance(cur[1], npctalk.TalkFile):
+            if cur is not None:
+                self.flush_pending(path)
+            self.pending[key] = (e, npctalk.TalkFile(nos.decode(e)))
+        return path, self.pending[key][1]
+
+    def open_dialogs(self) -> None:
+        if not self._need_db():
+            return
+        lc = self.db_lang or "uk"
+        try:
+            path, talk = self.talk_file()
+            lpath, lf = self.lang_file(lc, "npctalk")
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("NPC dialogs", str(e))
+            return
+        if lf is None:
+            messagebox.showerror("NPC dialogs", f"The {lc.upper()} language file has no NPC texts.")
+            return
+        win = self.tool_window("NPC dialogs", "1080x660")
+        tk.Label(win, text=T("NPC dialogs"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16,
+                                                                                               pady=(12, 0))
+        tk.Label(win, text=T("What an NPC says and which buttons it shows. The dialog number is the one you give an "
+                             "NPC in the server world."), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        body = tk.Frame(win, bg=G.BG)
+        body.pack(fill="both", expand=True, padx=16, pady=10)
+        left = tk.Frame(body, bg=G.BG, width=330)
+        left.pack(side="left", fill="y")
+        left.pack_propagate(False)
+        flt = tk.StringVar()
+        ttk.Entry(left, textvariable=flt).pack(fill="x", pady=(0, 6))
+        dlist = self.tree(left, ("number", "title"), (70, 230), icon_col=False)
+        right = tk.Frame(body, bg=G.BG)
+        right.pack(side="left", fill="both", expand=True, padx=(12, 0))
+        edit = self.card(right)
+        edit.pack(side="bottom", fill="x", pady=(8, 0))
+        lines = self.tree(right, ("kind", "text", "does"), (80, 420, 190), icon_col=False)
+        st = {"dialog": None, "rows": []}
+        v_text, v_action = tk.StringVar(), tk.StringVar()
+        tk.Label(edit, text=T("Text") + f" ({lc})", bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=0, column=0,
+                                                                                            sticky="w", padx=12, pady=6)
+        e_text = ttk.Entry(edit, textvariable=v_text, width=70)
+        e_text.grid(row=0, column=1, sticky="we", padx=(0, 12))
+        tk.Label(edit, text=T("Button does"), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=1, column=0, sticky="w",
+                                                                                      padx=12)
+        ttk.Entry(edit, textvariable=v_action, width=40).grid(row=1, column=1, sticky="w", padx=(0, 12))
+        tk.Label(edit, bg=G.PANEL, fg=G.FAINT, font=(G.UI, 8), justify="left",
+                 text=T(". n_talk N 0 = open page N of this dialog  ·  . n_run N 0 = run server action N  ·  "
+                        ". shopping N 0 = open the shop")).grid(row=2, column=0, columnspan=2, sticky="w", padx=12,
+                                                                 pady=(2, 0))
+        btns = tk.Frame(edit, bg=G.PANEL)
+        btns.grid(row=3, column=0, columnspan=2, sticky="w", padx=12, pady=8)
+        label = {"title": "title", "page": "page", "text": "text", "tag": "tag", "button": "button", "dialog": "",
+                 "other": ""}
+
+        def fill_dialogs(keep=None):
+            dlist.delete(*dlist.get_children())
+            q = flt.get().strip().lower()
+            for n, (num, a, b) in enumerate(talk.dialogs()):
+                title = lf.get(talk.title_key(num))
+                if q and q not in title.lower() and q != str(num):
+                    continue
+                if dlist.exists(str(num)):
+                    continue
+                dlist.insert("", "end", iid=str(num), values=(num, title), tags=("odd",) if n % 2 else ())
+            if keep is not None and dlist.exists(str(keep)):
+                dlist.selection_set(str(keep))
+                dlist.see(str(keep))
+
+        def show(keep_row=None):
+            lines.delete(*lines.get_children())
+            st["rows"] = []
+            if st["dialog"] is None:
+                return
+            a, b = talk.span(st["dialog"])
+            for i in range(a + 1, b):
+                p = npctalk.parse(talk.lines[i])
+                if p["kind"] == "other" and not talk.lines[i].strip():
+                    continue
+                text = lf.get(p["key"]).replace("[n]", " ") if p["key"] else p["rest"]
+                if p["kind"] == "page":
+                    text = f"— {T('page')} {p['rest']} —"
+                does = p["rest"] if p["kind"] == "button" else (p["rest"] if p["key"] and p["rest"] else "")
+                st["rows"].append(i)
+                lines.insert("", "end", iid=str(i), values=(T(label.get(p["kind"], "")), text, does))
+            if keep_row is not None and lines.exists(str(keep_row)):
+                lines.selection_set(str(keep_row))
+                lines.see(str(keep_row))
+
+        def pick_dialog(e=None):
+            sel = dlist.selection()
+            if sel:
+                st["dialog"] = int(sel[0])
+                show()
+
+        def pick_line(e=None):
+            sel = lines.selection()
+            v_text.set("")
+            v_action.set("")
+            if sel:
+                p = npctalk.parse(talk.lines[int(sel[0])])
+                v_text.set(lf.get(p["key"]).replace("[n]", "\\n") if p["key"] else "")
+                v_action.set(p["rest"] if p["kind"] == "button" else "")
+
+        def apply():
+            sel = lines.selection()
+            if not sel:
+                return
+            i = int(sel[0])
+            p = npctalk.parse(talk.lines[i])
+            try:
+                if p["key"]:
+                    new = v_text.get().replace("\\n", "\n")
+                    if new != lf.get(p["key"]).replace("[n]", "\n"):
+                        lf.set(p["key"], new)
+                        self.mark_dirty(lpath, f"NPC text {p['key']}")
+                if p["kind"] == "button" and v_action.get().strip() != p["rest"]:
+                    talk.set_action(i, v_action.get())
+                    self.mark_dirty(path, f"button of dialog {st['dialog']}")
+            except UnicodeEncodeError as ex:
+                messagebox.showerror("Character not allowed", f"The {lc} game files cannot store "
+                                     f"“{v_text.get()[ex.start:ex.end]}”.", parent=win)
+                return
+            show(i)
+            fill_dialogs(st["dialog"])
+
+        def new_key(text: str) -> str:
+            lfs = [(c, *self.lang_file(c, "npctalk")) for c, _ in G.LANGS]
+            lfs = [x for x in lfs if x[2] is not None]
+            key = f"zts{max(x[2].next_key() for x in lfs)}e"
+            for c, lp, f in lfs:
+                try:
+                    f.set(key, text)
+                except UnicodeEncodeError:
+                    f.set(key, text.encode("ascii", "replace").decode())
+                self.mark_dirty(lp, f"new NPC text {key}")
+            return key
+
+        def add(kind: str):
+            if st["dialog"] is None:
+                return
+            sel = lines.selection()
+            a, b = talk.span(st["dialog"])
+            at = int(sel[0]) + 1 if sel else b
+            if kind == "text":
+                talk.insert(at, f"c {new_key('New text')}")
+            else:
+                at = b if not sel or npctalk.parse(talk.lines[int(sel[0])])["kind"] != "button" else at
+                talk.insert(at, f"b {new_key('New button')}  . n_talk 100 0")
+            self.mark_dirty(path, f"new {kind} in dialog {st['dialog']}")
+            show(at)
+            pick_line()
+
+        def delete():
+            sel = lines.selection()
+            if not sel:
+                return
+            try:
+                talk.delete(int(sel[0]))
+            except ValueError:
+                return
+            self.mark_dirty(path, f"line removed from dialog {st['dialog']}")
+            show()
+
+        def copy_dialog():
+            if st["dialog"] is None:
+                return None
+            num = max(n for n, _, _ in talk.dialogs()) + 1
+            lfs = [(c, *self.lang_file(c, "npctalk")) for c, _ in G.LANGS]
+            lfs = [x for x in lfs if x[2] is not None]
+            k = max(x[2].next_key() for x in lfs)
+            key_map = {}
+            for old in talk.keys_of(st["dialog"]):
+                key_map[old] = f"zts{k}e"
+                for c, lp, f in lfs:
+                    f.copy(old, key_map[old])
+                k += 1
+            for c, lp, f in lfs:
+                self.mark_dirty(lp, f"texts of new dialog {num}")
+            talk.duplicate(st["dialog"], num, key_map)
+            self.mark_dirty(path, f"new dialog {num}")
+            st["dialog"] = num
+            fill_dialogs(num)
+            show()
+            return num
+        self.button(btns, "Apply", apply, "ok", "Accent.TButton").pack(side="left")
+        self.button(btns, "+ Text line", lambda: add("text"), None, "Small.TButton").pack(side="left", padx=(10, 2))
+        self.button(btns, "+ Button", lambda: add("button"), None, "Small.TButton").pack(side="left", padx=2)
+        self.button(btns, "Delete line", delete, "warn", "Ghost.TButton").pack(side="left", padx=8)
+        self.button(btns, "Copy dialog", copy_dialog, None, "Small.TButton").pack(side="left", padx=8)
+        edit.columnconfigure(1, weight=1)
+        dlist.bind("<<TreeviewSelect>>", pick_dialog)
+        lines.bind("<<TreeviewSelect>>", pick_line)
+        e_text.bind("<Return>", lambda e: apply())
+        flt.trace_add("write", lambda *a: fill_dialogs())
+        fill_dialogs()
+        win.dlist, win.lines, win.v_text, win.v_action, win.st = dlist, lines, v_text, v_action, st
+        win.apply, win.add, win.delete, win.copy_dialog, win.talk = apply, add, delete, copy_dialog, talk

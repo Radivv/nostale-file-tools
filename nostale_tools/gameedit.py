@@ -216,6 +216,42 @@ def quest(rec: dict) -> dict:
             "next_quest": n("LINK", 2), "prizes": [n("PRIZE", c) for c in range(2, 6) if n("PRIZE", c) > 0]}
 
 
+# What the numbers of a prize mean - taken from the notes the game's authors left in qstprize.dat itself.
+PRIZE_TYPES = {1: "Gold: amount", 2: "Gold: per monster killed", 3: "XP: % of a level (%, level)",
+               4: "XP: per monster killed", 5: "Job XP", 7: "Items (up to 4 numbers), 5th = amount",
+               8: "One item out of these", 9: "Reputation", 14: "Item that fits the class, 5th = amount",
+               15: "Hero XP: % of a level (%, level)", 17: "Raise level to", 18: "Raise level, job level to"}
+PRIZE_FIELDS = [("prize_type", "Kind", "choice", "VNUM", 3, PRIZE_TYPES)] + [
+    (f"value_{n}", f"Number {n}", "int", "DATA", n + 1, None) for n in range(1, 6)]
+
+
+def prize(rec: dict) -> dict:
+    n = lambda k, c: gamedata.num(rec, k, c)
+    return {"vnum": n("VNUM", 2), "prize_type": n("VNUM", 3), "values": [n("DATA", c) for c in range(2, 7)]}
+
+
+def prize_text(p: dict, item_name=None) -> str:
+    """Short description of a prize for lists."""
+    v, t = p["values"], p["prize_type"]
+    nm = (lambda x: (item_name(x) if item_name else "") or f"item {x}")
+    if t == 1:
+        return f"{v[0]:,} gold"
+    if t in (7, 14):
+        items = [nm(x) for x in v[:4] if x > 0]
+        return f"{max(v[4], 1)} × " + " / ".join(items)
+    if t == 8:
+        return "one of: " + ", ".join(nm(x) for x in v if x > 0)
+    if t == 9:
+        return f"{v[0]:,} reputation"
+    if t in (3, 15):
+        return f"{v[0]}% of the {'hero ' if t == 15 else ''}XP of level {abs(v[1])}"
+    if t == 17:
+        return f"level becomes {v[0]}"
+    if t == 18:
+        return f"level becomes {v[0]}, job level {v[1]}"
+    return PRIZE_TYPES.get(t, f"type {t}") + " → " + " ".join(str(x) for x in v if x != -1)
+
+
 def _skill_shown(rec: dict) -> dict:
     return gamedata.skill(rec)
 
@@ -230,6 +266,7 @@ KINDS = {
     "buff": {"file": "Card.dat", "table": "Card", "fn": gamedata.card, "cat": "cards", "title": "Buff",
              "gd": "buffs"},
     "quest": {"file": "quest.dat", "table": "quest", "fn": quest, "cat": "quests", "title": "Quest", "gd": None},
+    "prize": {"file": "qstprize.dat", "table": "", "fn": prize, "cat": None, "title": "Quest prize", "gd": None},
 }
 CAT_KIND = {"items": "item", "looks": "item", "monsters": "monster", "drops": "monster", "skills": "skill",
             "cards": "buff", "quests": "quest"}
@@ -238,13 +275,16 @@ CAT_KIND = {"items": "item", "looks": "item", "monsters": "monster", "drops": "m
 def fields_for(kind: str, dat: DatFile, vnum) -> list[tuple]:
     if kind == "item":
         return item_fields(dat, vnum)
-    return {"monster": MONSTER_FIELDS, "skill": SKILL_FIELDS, "buff": CARD_FIELDS, "quest": QUEST_FIELDS}[kind]
+    return {"monster": MONSTER_FIELDS, "skill": SKILL_FIELDS, "buff": CARD_FIELDS, "quest": QUEST_FIELDS,
+            "prize": PRIZE_FIELDS}[kind]
 
 
 def text_keys(kind: str, rec: dict) -> tuple[str, str]:
     """(key of the name, key of the description) in the language file; "" when the record has none."""
     if kind == "quest":
         return (rec.get("TITLE") or [""])[0], (rec.get("DESC") or [""])[0]
+    if kind == "prize":
+        return "", ""
     name = (rec.get("NAME") or [""])[0]
     if kind == "buff":
         return name, (rec.get("DESC") or [""])[0].strip()

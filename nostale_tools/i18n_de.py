@@ -1,0 +1,903 @@
+"""Deutsch interface texts. UI: fixed labels; MSG: messages with changing parts ({})."""
+
+UI = {'Home': 'Start',
+ 'Explorer': 'Explorer',
+ 'Gallery': 'Galerie',
+ 'Maps': 'Karten',
+ 'Database': 'Datenbank',
+ 'Search': 'Suche',
+ 'Client': 'Client',
+ 'About': 'Über',
+ 'Any .NOS archive - edit texts, replace pictures.': 'Jedes .NOS-Archiv - Texte bearbeiten, Bilder ersetzen.',
+ 'Item icons, textures and pictures - view, export, replace.': 'Item-Icons, Texturen und Bilder - ansehen, '
+                                                               'exportieren, ersetzen.',
+ 'Objects, light, fog and walkable cells.': 'Objekte, Licht, Nebel und begehbare Felder.',
+ 'Items, monsters, drops, quests, skills, buffs and maps - linked together.': 'Items, Monster, Quests, Skills und '
+                                                                              'mehr.',
+ 'One box for items, monsters, quests, skills, buffs and maps.': 'Ein Feld für Items, Monster, Quests, Skills, Buffs '
+                                                                 'und Karten.',
+ 'Start-up pictures (EWSF.EWS) and the GM name colour (NostaleClientX.exe).': 'Startbilder (EWSF.EWS) und die Farbe '
+                                                                              'der GM-Namen (NostaleClientX.exe).',
+ 'Open, edit and export the data, icons and textures of your NosTale client.': 'Daten, Icons und Texturen deines '
+                                                                               'NosTale-Clients öffnen, bearbeiten '
+                                                                               'und exportieren.',
+ 'Game folder': 'Spielordner',
+ 'Browse…': 'Wählen…',
+ 'What is in your client': 'Was in deinem Client steckt',
+ 'Quick actions': 'Schnellzugriff',
+ 'Build the database': 'Datenbank erstellen',
+ 'Open any .NOS file…': '.NOS-Datei öffnen…',
+ 'Browse item icons': 'Item-Icons ansehen',
+ 'Search everything': 'Alles durchsuchen',
+ 'Export for server…': 'Export für Server…',
+ 'Create mod pack…': 'Mod-Paket erstellen…',
+ 'Apply mod pack…': 'Mod-Paket anwenden…',
+ 'Compare two clients…': 'Zwei Clients vergleichen…',
+ 'Translations…': 'Übersetzungen…',
+ 'Tables for Client Studio': 'Tabellen für Client Studio',
+ '  NostaleData folder not found': '  NostaleData-Ordner nicht gefunden',
+ 'Game data': 'Spieldaten',
+ 'Items, monsters, skills, quests': 'Items, Monster, Skills, Quests',
+ 'Languages': 'Sprachen',
+ 'Names and texts in 8 languages': 'Namen und Texte in 8 Sprachen',
+ 'Item icons': 'Item-Icons',
+ 'Every item, skill and buff icon': 'Item-, Skill-, Buff-Icons',
+ 'Textures & UI': 'Texturen & UI',
+ 'Interface, textures, big pictures': 'UI, Texturen, große Bilder',
+ 'Objects, light, fog, walkable cells': 'Objekte, Licht, Nebel, Felder',
+ 'Sprites & animation': 'Sprites & Animation',
+ 'Monster, NPC and player sprites': 'Monster, NPCs, Spieler',
+ 'Effects': 'Effekte',
+ 'Skill and spell effects': 'Skill- und Zaubereffekte',
+ 'Map overview': 'Kartenübersicht',
+ 'View & play': 'Ansehen & abspielen',
+ 'Show the walk grid under objects': 'Lauffelder unter den Objekten zeigen',
+ 'Filter': 'Filter',
+ 'Overview': 'Übersicht',
+ 'Play': 'Abspielen',
+ 'Stop': 'Stopp',
+ 'Next': 'Weiter',
+ 'Double-click a file to play it.': 'Doppelklick auf eine Datei spielt sie ab.',
+ 'File': 'Datei',
+ 'Sounds & music': 'Sounds & Musik',
+ 'Listen to the game sounds': 'Spielsounds anhören',
+ 'Plain files': 'Normale Dateien',
+ 'View & edit': 'Ansehen & bearbeiten',
+ 'View & replace': 'Ansehen & ersetzen',
+ 'Map editor': 'Karteneditor',
+ 'List & extract': 'Liste & Entpacken',
+ 'MIT · no game files included': 'MIT · ohne Spieldateien',
+ 'Save': 'Speichern',
+ 'Save as…': 'Speichern als…',
+ 'Discard': 'Verwerfen',
+ 'Apply': 'Anwenden',
+ 'Cancel': 'Abbrechen',
+ 'Create': 'Erstellen',
+ 'Undo': 'Rückgängig',
+ 'Delete': 'Löschen',
+ 'Duplicate': 'Duplizieren',
+ 'Copy': 'Kopieren',
+ 'Edit…': 'Bearbeiten…',
+ 'Change…': 'Ändern…',
+ 'Replace…': 'Ersetzen…',
+ 'yes': 'ja',
+ 'no': 'nein',
+ 'Open .NOS…': '.NOS öffnen…',
+ 'Extract selected…': 'Auswahl entpacken…',
+ 'Extract all…': 'Alles entpacken…',
+ 'No archive open': 'Kein Archiv geöffnet',
+ 'Preview': 'Vorschau',
+ 'Save PNG…': 'PNG speichern…',
+ 'Apply changes': 'Änderungen anwenden',
+ 'Import file…': 'Datei importieren…',
+ 'text archive': 'Textarchiv',
+ 'Open file…': 'Datei öffnen…',
+ 'Save page as PNG…': 'Seite als PNG speichern…',
+ 'Archive': 'Archiv',
+ 'id or item name': 'ID oder Item-Name',
+ 'Click a picture': 'Klicke ein Bild an',
+ 'Load maps': 'Karten laden',
+ 'Objects': 'Objekte',
+ 'Walkable cells': 'Begehbare Felder',
+ 'Fit': 'Ganz',
+ 'map': 'Karte',
+ 'No map': 'Keine Karte',
+ 'Load the maps, then pick one on the left.': 'Lade die Karten und wähle links eine aus.',
+ 'Apply scene': 'Szene anwenden',
+ 'click an object on the map': 'klicke ein Objekt auf der Karte an',
+ 'Paste (any map)': 'Einfügen (jede Karte)',
+ 'Brush': 'Pinsel',
+ 'Size': 'Größe',
+ 'SCENE': 'SZENE',
+ 'SELECTED OBJECT': 'GEWÄHLTES OBJEKT',
+ 'size': 'Größe',
+ 'colour': 'Farbe',
+ 'Left drag: paint · right drag: pan · wheel: zoom · Ctrl+Z: undo': 'Links ziehen: malen · rechts ziehen: '
+                                                                    'verschieben · Rad: Zoom · Strg+Z: rückgängig',
+ 'Click: select · drag: move · right drag: pan · wheel: zoom · Ctrl+Z: undo': 'Klick: wählen · ziehen: bewegen · '
+                                                                              'rechts ziehen: Ansicht · Rad: Zoom · '
+                                                                              'Strg+Z: rückgängig',
+ 'Press  Load maps , then choose a map from the list.': 'Drücke  Karten laden  und wähle eine Karte aus der Liste.',
+ 'This map has no cell grid.': 'Diese Karte hat kein Feldraster.',
+ 'Build': 'Erstellen',
+ 'Export tables…': 'Tabellen exportieren…',
+ 'CATEGORIES': 'KATEGORIEN',
+ 'Details': 'Details',
+ 'pick a row': 'Zeile wählen',
+ 'New from this…': 'Neu aus diesem…',
+ 'Items': 'Items',
+ 'Costumes & gear': 'Kostüme & Ausrüstung',
+ 'Monsters': 'Monster',
+ 'Drops': 'Drops',
+ 'Quests': 'Quests',
+ 'Skills': 'Skills',
+ 'Buffs': 'Buffs',
+ 'Description': 'Beschreibung',
+ 'Drops - one per line: item number, chance in %, amount (up to 20)': 'Drops - einer pro Zeile: Item-Nummer, Chance '
+                                                                      'in %, Menge (bis zu 20)',
+ 'type at least 2 letters or a number': 'mindestens 2 Buchstaben oder eine Zahl eingeben',
+ 'Search inside game files': 'In Spieldateien suchen',
+ 'build the database first (Database page)': 'zuerst die Datenbank erstellen (Seite Datenbank)',
+ 'Export all…': 'Alles exportieren…',
+ 'Open EWSF.EWS…': 'EWSF.EWS öffnen…',
+ 'GM name colour': 'Farbe der GM-Namen',
+ 'Open NostaleClientX.exe to change it.': 'Öffne NostaleClientX.exe, um sie zu ändern.',
+ 'Open NostaleClientX.exe…': 'NostaleClientX.exe öffnen…',
+ 'Open EWSF.EWS from your NosTale folder to see its start-up pictures.': 'Öffne EWSF.EWS aus deinem NosTale-Ordner, '
+                                                                         'um die Startbilder zu sehen.',
+ 'No pictures found in this file.': 'Keine Bilder in dieser Datei gefunden.',
+ 'JPEG - save it to view': 'JPEG - zum Ansehen speichern',
+ 'What your client has compared with the other one': 'Was dein Client im Vergleich zum anderen hat',
+ 'The two clients are the same.': 'Die beiden Clients sind gleich.',
+ 'Save the difference as a mod pack…': 'Unterschied als Mod-Paket speichern…',
+ 'Translations': 'Übersetzungen',
+ 'Only missing': 'Nur fehlende',
+ 'Double-click a row to edit it in every language.': 'Doppelklick auf eine Zeile: in jeder Sprache bearbeiten.',
+ 'One tool for the NosTale client files': 'Ein Werkzeug für die Dateien des NosTale-Clients',
+ 'Built on the work of': 'Baut auf der Arbeit von',
+ 'Releases': 'Versionen',
+ 'Language': 'Sprache',
+ 'Restart the program to change the language.': 'Starte das Programm neu, um die Sprache zu wechseln.',
+ 'Type': 'Typ',
+ 'Slot': 'Platz',
+ 'Class': 'Klasse',
+ 'Made for': 'Gemacht für',
+ 'Level': 'Level',
+ 'Job level': 'Job-Level',
+ 'Gender': 'Geschlecht',
+ 'Stats': 'Werte',
+ 'Damage min': 'Schaden min',
+ 'Damage max': 'Schaden max',
+ 'Hit rate': 'Trefferrate',
+ 'Critical chance': 'Kritische Chance',
+ 'Critical chance %': 'Kritische Chance %',
+ 'Critical': 'Kritisch',
+ 'Critical %': 'Kritisch %',
+ 'Melee defence': 'Nahkampf-Verteidigung',
+ 'Ranged defence': 'Fernkampf-Verteidigung',
+ 'Magic defence': 'Magie-Verteidigung',
+ 'Dodge': 'Ausweichen',
+ 'Element': 'Element',
+ 'Element (0-4)': 'Element (0-4)',
+ 'Element rate': 'Elementrate',
+ 'Fire resist.': 'Feuerresist.',
+ 'Water resist.': 'Wasserresist.',
+ 'Light resist.': 'Lichtresist.',
+ 'Dark resist.': 'Dunkelresist.',
+ 'Fire resistance': 'Feuerresistenz',
+ 'Water resistance': 'Wasserresistenz',
+ 'Light resistance': 'Lichtresistenz',
+ 'Dark resistance': 'Dunkelresistenz',
+ 'Upgrade': 'Upgrade',
+ 'Upgrade +': 'Upgrade +',
+ 'Speed': 'Tempo',
+ 'Effect': 'Effekt',
+ 'Effect id': 'Effekt-ID',
+ 'Effect value': 'Effektwert',
+ 'Rules': 'Regeln',
+ 'Tradable': 'Handelbar',
+ 'Droppable': 'Ablegbar',
+ 'Heroic': 'Heroisch',
+ 'Binds on use': 'Bindet beim Benutzen',
+ 'Buff cards': 'Buff-Karten',
+ 'Race': 'Rasse',
+ 'Boss': 'Boss',
+ 'Job XP': 'Job-XP',
+ 'Attack': 'Angriff',
+ 'Range': 'Reichweite',
+ 'Defence': 'Verteidigung',
+ 'Melee': 'Nahkampf',
+ 'Ranged': 'Fernkampf',
+ 'Magic': 'Magie',
+ 'Behaviour': 'Verhalten',
+ 'Attacks first': 'Greift zuerst an',
+ 'Notices you at': 'Bemerkt dich ab',
+ 'Notices you at (cells)': 'Bemerkt dich ab (Felder)',
+ 'Respawn': 'Respawn',
+ 'Respawn (seconds)': 'Respawn (Sekunden)',
+ 'MP cost': 'MP-Kosten',
+ 'CP cost': 'CP-Kosten',
+ 'Price': 'Preis',
+ 'Price (gold)': 'Preis (Gold)',
+ 'Area': 'Fläche',
+ 'Cast time': 'Zauberzeit',
+ 'Cooldown': 'Abklingzeit',
+ 'Upgrades skill': 'Verbessert Skill',
+ 'Needs item': 'Braucht Item',
+ 'Kind': 'Art',
+ 'Lasts': 'Dauert',
+ 'Starts after': 'Beginnt nach',
+ 'Then buff': 'Danach Buff',
+ '… with chance': '… mit Chance',
+ 'Effects (raw)': 'Effekte (roh)',
+ 'Icon number': 'Icon-Nummer',
+ 'Class mask': 'Klassenmaske',
+ 'Can be traded': 'Kann gehandelt werden',
+ 'Can be dropped': 'Kann abgelegt werden',
+ 'Can be sold': 'Kann verkauft werden',
+ 'Reputation': 'Ruf',
+ 'Miniland points': 'Miniland-Punkte',
+ 'Width': 'Breite',
+ 'Height': 'Höhe',
+ 'Max cellon level': 'Max. Cellon-Level',
+ 'Max cellons': 'Max. Cellons',
+ 'SP type': 'SP-Typ',
+ 'More tools ▾': 'Mehr Werkzeuge ▾',
+ 'Tools ▾': 'Werkzeuge ▾',
+ 'More ▾': 'Mehr ▾',
+ 'Check for problems…': 'Auf Fehler prüfen…',
+ 'Change many at once…': 'Viele auf einmal ändern…',
+ 'Export a table for Excel (CSV)…': 'Tabelle für Excel exportieren (CSV)…',
+ 'Import a table (CSV)…': 'Tabelle importieren (CSV)…',
+ 'History of changes…': 'Verlauf der Änderungen…',
+ 'Server world: portals, monsters, shops…': 'Serverwelt: Portale, Monster, Shops…',
+ 'New map from this one…': 'Neue Karte aus dieser…',
+ 'Title': 'Titel',
+ 'Name': 'Name',
+ 'New map': 'Neue Karte',
+ 'changed': 'geändert',
+ 'will change': 'werden geändert',
+ 'Close': 'Schließen',
+ 'Take the picked changes back': 'Gewählte Änderungen zurücknehmen',
+ 'Recipes': 'Rezepte',
+ 'Recipes…': 'Rezepte…',
+ 'Export SQL…': 'SQL exportieren…',
+ 'Check': 'Prüfen',
+ 'Check for problems': 'Auf Fehler prüfen',
+ 'Change many at once': 'Viele auf einmal ändern',
+ 'Pick which records, which number and what to do with it. Preview shows the result before anything is changed.': 'Wähle '
+                                                                                                                  'welche '
+                                                                                                                  'Datensätze, '
+                                                                                                                  'welche '
+                                                                                                                  'Zahl '
+                                                                                                                  'und '
+                                                                                                                  'was '
+                                                                                                                  'damit '
+                                                                                                                  'geschehen '
+                                                                                                                  'soll. '
+                                                                                                                  'Die '
+                                                                                                                  'Vorschau '
+                                                                                                                  'zeigt '
+                                                                                                                  'das '
+                                                                                                                  'Ergebnis, '
+                                                                                                                  'bevor '
+                                                                                                                  'etwas '
+                                                                                                                  'geändert '
+                                                                                                                  'wird.',
+ 'History of changes': 'Verlauf der Änderungen',
+ 'Every saved change to items, monsters, skills, quests and texts. Pick rows and take them back - also long after saving. Pictures and maps are not listed (use the .bak file).': 'Jede '
+                                                                                                                                                                                  'gespeicherte '
+                                                                                                                                                                                  'Änderung '
+                                                                                                                                                                                  'an '
+                                                                                                                                                                                  'Items, '
+                                                                                                                                                                                  'Monstern, '
+                                                                                                                                                                                  'Skills, '
+                                                                                                                                                                                  'Quests '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'Texten. '
+                                                                                                                                                                                  'Wähle '
+                                                                                                                                                                                  'Zeilen '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'nimm '
+                                                                                                                                                                                  'sie '
+                                                                                                                                                                                  'zurück '
+                                                                                                                                                                                  '- '
+                                                                                                                                                                                  'auch '
+                                                                                                                                                                                  'lange '
+                                                                                                                                                                                  'nach '
+                                                                                                                                                                                  'dem '
+                                                                                                                                                                                  'Speichern. '
+                                                                                                                                                                                  'Bilder '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'Karten '
+                                                                                                                                                                                  'stehen '
+                                                                                                                                                                                  'hier '
+                                                                                                                                                                                  'nicht '
+                                                                                                                                                                                  '(dafür '
+                                                                                                                                                                                  'gibt '
+                                                                                                                                                                                  'es '
+                                                                                                                                                                                  'die '
+                                                                                                                                                                                  '.bak-Datei).',
+ 'Objects, light and walk grid are copied; the new map gets its own name in every language. Your server must know the new map too.': 'Objekte, '
+                                                                                                                                     'Licht '
+                                                                                                                                     'und '
+                                                                                                                                     'Lauffelder '
+                                                                                                                                     'werden '
+                                                                                                                                     'kopiert; '
+                                                                                                                                     'die '
+                                                                                                                                     'neue '
+                                                                                                                                     'Karte '
+                                                                                                                                     'bekommt '
+                                                                                                                                     'in '
+                                                                                                                                     'jeder '
+                                                                                                                                     'Sprache '
+                                                                                                                                     'einen '
+                                                                                                                                     'eigenen '
+                                                                                                                                     'Namen. '
+                                                                                                                                     'Dein '
+                                                                                                                                     'Server '
+                                                                                                                                     'muss '
+                                                                                                                                     'die '
+                                                                                                                                     'neue '
+                                                                                                                                     'Karte '
+                                                                                                                                     'auch '
+                                                                                                                                     'kennen.',
+ 'Server world': 'Serverwelt',
+ 'Portals, monsters, NPCs, shops and recipes are not in the game files - the server keeps them. Set them up here and export them for your server.': 'Portale, '
+                                                                                                                                                    'Monster, '
+                                                                                                                                                    'NPCs, '
+                                                                                                                                                    'Shops '
+                                                                                                                                                    'und '
+                                                                                                                                                    'Rezepte '
+                                                                                                                                                    'stehen '
+                                                                                                                                                    'nicht '
+                                                                                                                                                    'in '
+                                                                                                                                                    'den '
+                                                                                                                                                    'Spieldateien '
+                                                                                                                                                    '- '
+                                                                                                                                                    'der '
+                                                                                                                                                    'Server '
+                                                                                                                                                    'verwaltet '
+                                                                                                                                                    'sie. '
+                                                                                                                                                    'Richte '
+                                                                                                                                                    'sie '
+                                                                                                                                                    'hier '
+                                                                                                                                                    'ein '
+                                                                                                                                                    'und '
+                                                                                                                                                    'exportiere '
+                                                                                                                                                    'sie '
+                                                                                                                                                    'für '
+                                                                                                                                                    'deinen '
+                                                                                                                                                    'Server.',
+ 'Map': 'Karte',
+ 'number for new': 'Nummer für neu',
+ 'On this map': 'Auf dieser Karte',
+ 'Portal': 'Portal',
+ 'shop': 'Shop',
+ 'Monster': 'Monster',
+ 'double-click a row to open it': 'Doppelklick auf eine Zeile öffnet sie',
+ 'Nothing wrong found.': 'Keine Fehler gefunden.',
+ 'records match': 'Datensätze passen',
+ 'Nothing saved yet - the list fills as you save changes.': 'Noch nichts gespeichert - die Liste füllt sich, wenn du '
+                                                            'Änderungen speicherst.',
+ 'New map - a copy of': 'Neue Karte - Kopie von',
+ 'portals': 'Portale',
+ 'monsters': 'Monster',
+ 'recipes': 'Rezepte',
+ 'not saved': 'nicht gespeichert',
+ 'One recipe per line:   made item, amount  :  ingredient amount, ingredient amount   @ NPC number from the list (optional).   Example:  1012 1 : 2038 5, 2042 3 @ 1': 'Ein '
+                                                                                                                                                                       'Rezept '
+                                                                                                                                                                       'pro '
+                                                                                                                                                                       'Zeile:   '
+                                                                                                                                                                       'hergestelltes '
+                                                                                                                                                                       'Item, '
+                                                                                                                                                                       'Menge  '
+                                                                                                                                                                       ':  '
+                                                                                                                                                                       'Zutat '
+                                                                                                                                                                       'Menge, '
+                                                                                                                                                                       'Zutat '
+                                                                                                                                                                       'Menge   '
+                                                                                                                                                                       '@ '
+                                                                                                                                                                       'NPC-Nummer '
+                                                                                                                                                                       'aus '
+                                                                                                                                                                       'der '
+                                                                                                                                                                       'Liste '
+                                                                                                                                                                       '(optional).   '
+                                                                                                                                                                       'Beispiel:  '
+                                                                                                                                                                       '1012 '
+                                                                                                                                                                       '1 '
+                                                                                                                                                                       ': '
+                                                                                                                                                                       '2038 '
+                                                                                                                                                                       '5, '
+                                                                                                                                                                       '2042 '
+                                                                                                                                                                       '3 '
+                                                                                                                                                                       '@ '
+                                                                                                                                                                       '1',
+ 'Pick a tool above and click on the map to put something there.\n\nSelect / move: click a marker, drag it to another cell.': 'Wähle '
+                                                                                                                              'oben '
+                                                                                                                              'ein '
+                                                                                                                              'Werkzeug '
+                                                                                                                              'und '
+                                                                                                                              'klicke '
+                                                                                                                              'auf '
+                                                                                                                              'die '
+                                                                                                                              'Karte, '
+                                                                                                                              'um '
+                                                                                                                              'etwas '
+                                                                                                                              'zu '
+                                                                                                                              'platzieren.\n'
+                                                                                                                              '\n'
+                                                                                                                              'Wählen '
+                                                                                                                              '/ '
+                                                                                                                              'bewegen: '
+                                                                                                                              'Marker '
+                                                                                                                              'anklicken '
+                                                                                                                              'und '
+                                                                                                                              'auf '
+                                                                                                                              'ein '
+                                                                                                                              'anderes '
+                                                                                                                              'Feld '
+                                                                                                                              'ziehen.',
+ 'Walks around': 'Läuft umher',
+ 'Shop: item numbers, in the order of the shop slots': 'Shop: Item-Nummern in der Reihenfolge der Shop-Plätze',
+ 'warnings': 'Warnungen',
+ 'errors': 'Fehler',
+ 'error': 'Fehler',
+ 'warning': 'Warnung',
+ 'Select / move': 'Wählen / bewegen',
+ '+ Portal': '+ Portal',
+ '+ Monster': '+ Monster',
+ '+ NPC': '+ NPC',
+ 'Goes to map': 'Führt zu Karte',
+ 'at x': 'bei x',
+ 'at y': 'bei y',
+ 'Type (-1 normal)': 'Typ (-1 normal)',
+ 'Monster number': 'Monster-Nummer',
+ 'NPC number': 'NPC-Nummer',
+ 'Looks (0-7)': 'Blickrichtung (0-7)',
+ 'Dialog number': 'Dialog-Nummer',
+ 'What': 'Was',
+ 'Level from': 'Level von',
+ 'to': 'bis',
+ 'Name has': 'Name enthält',
+ 'Number from': 'Nummer von',
+ 'Field': 'Feld',
+ 'Do': 'Aktion',
+ 'Number': 'Nummer',
+ 'Item': 'Item',
+ 'Skill': 'Skill',
+ 'Buff': 'Buff',
+ 'Quest': 'Quest',
+ 'Set to': 'Setzen auf',
+ 'Add': 'Addieren',
+ 'Change by %': 'Ändern um %',
+ 'Multiply by': 'Multiplizieren mit',
+ 'in the file': 'in der Datei',
+ 'taken back': 'zurückgenommen',
+ 'changed again': 'erneut geändert',
+ 'Same number twice': 'Gleiche Nummer doppelt',
+ 'No name': 'Kein Name',
+ 'No description': 'Keine Beschreibung',
+ 'No icon': 'Kein Icon',
+ 'Odd numbers': 'Seltsame Zahlen',
+ 'Drop of nothing': 'Drop von nichts',
+ 'Broken quest chain': 'Kaputte Questkette',
+ 'Missing translation': 'Fehlende Übersetzung',
+ 'Damaged record': 'Beschädigter Datensatz',
+ 'Level needed': 'Benötigtes Level',
+ 'Class number': 'Klassen-Nummer',
+ 'Cast time (seconds)': 'Zauberzeit (Sekunden)',
+ 'Cooldown (seconds)': 'Abklingzeit (Sekunden)',
+ 'Range (cells)': 'Reichweite (Felder)',
+ 'Area (cells)': 'Fläche (Felder)',
+ 'Target type': 'Zieltyp',
+ 'Hit type': 'Treffertyp',
+ 'Item needed (number)': 'Benötigtes Item (Nummer)',
+ 'Upgrade of skill': 'Upgrade von Skill',
+ 'Group': 'Gruppe',
+ 'Lasts (seconds)': 'Dauert (Sekunden)',
+ 'Starts after (seconds)': 'Beginnt nach (Sekunden)',
+ 'Then gives buff': 'Gibt danach Buff',
+ 'Chance of that %': 'Chance dafür %',
+ 'Quest type': 'Quest-Typ',
+ 'Level to': 'Level bis',
+ 'Next quest (-1 = none)': 'Nächste Quest (-1 = keine)',
+ 'Goal: first number': 'Ziel: erste Zahl',
+ 'Goal: second number': 'Ziel: zweite Zahl',
+ 'Goal: third number': 'Ziel: dritte Zahl',
+ 'Goal: amount': 'Ziel: Menge',
+ 'Target map': 'Zielkarte',
+ 'Target x': 'Ziel x',
+ 'Target y': 'Ziel y',
+ 'Prize 1 (-1 = none)': 'Belohnung 1 (-1 = keine)',
+ 'Prize 2': 'Belohnung 2',
+ 'Prize 3': 'Belohnung 3',
+ 'Prize 4': 'Belohnung 4',
+ 'number': 'Nummer',
+ 'name': 'Name',
+ 'now': 'jetzt',
+ 'after': 'danach',
+ 'when': 'wann',
+ 'file': 'Datei',
+ 'change': 'Änderung',
+ 'state': 'Stand',
+ 'kind': 'Art',
+ 'group': 'Gruppe',
+ 'problem': 'Problem',
+ 'what': 'was',
+ 'where': 'wo',
+ 'level': 'Level',
+ 'price': 'Preis',
+ 'monster': 'Monster',
+ 'drops': 'Drops',
+ 'type': 'Typ',
+ 'Shadow': 'Schatten',
+ 'Sun': 'Sonne',
+ 'Fog': 'Nebel',
+ 'Fog start': 'Nebel ab',
+ 'Fog end': 'Nebel bis',
+ 'Tilt °': 'Neigung °',
+ 'Turn °': 'Drehung °',
+ '+ Button': '+ Button',
+ '+ Text line': '+ Textzeile',
+ 'Button does': 'Button macht',
+ 'Copy dialog': 'Dialog kopieren',
+ '. n_talk N 0 = open page N of this dialog  ·  . n_run N 0 = run server action N  ·  . shopping N 0 = open the shop': '. '
+                                                                                                                       'n_talk '
+                                                                                                                       'N '
+                                                                                                                       '0 '
+                                                                                                                       '= '
+                                                                                                                       'Seite '
+                                                                                                                       'N '
+                                                                                                                       'dieses '
+                                                                                                                       'Dialogs '
+                                                                                                                       'öffnen  '
+                                                                                                                       '·  '
+                                                                                                                       '. '
+                                                                                                                       'n_run '
+                                                                                                                       'N '
+                                                                                                                       '0 '
+                                                                                                                       '= '
+                                                                                                                       'Serveraktion '
+                                                                                                                       'N  '
+                                                                                                                       '·  '
+                                                                                                                       '. '
+                                                                                                                       'shopping '
+                                                                                                                       'N '
+                                                                                                                       '0 '
+                                                                                                                       '= '
+                                                                                                                       'Shop '
+                                                                                                                       'öffnen',
+ 'A quest names up to four of these by number. Double-click one to change it.': 'Eine Quest nennt bis zu vier davon '
+                                                                                'per Nummer. Doppelklick zum Ändern.',
+ 'Bad': 'Schlecht',
+ 'Good': 'Gut',
+ 'Neutral': 'Neutral',
+ 'Fire': 'Feuer',
+ 'Water': 'Wasser',
+ 'Light': 'Licht',
+ 'Dark': 'Dunkel',
+ 'Delete line': 'Zeile löschen',
+ 'Import SQL…': 'SQL importieren…',
+ 'Gold: amount': 'Gold: Menge',
+ 'Gold: per monster killed': 'Gold: pro getötetem Monster',
+ 'Hero XP: % of a level (%, level)': 'Helden-XP: % eines Levels (%, Level)',
+ 'Item that fits the class, 5th = amount': 'Item passend zur Klasse, 5. Zahl = Menge',
+ 'Items (up to 4 numbers), 5th = amount': 'Items (bis zu 4 Nummern), 5. Zahl = Menge',
+ 'NPC dialogs': 'NPC-Dialoge',
+ 'NPC dialogs…': 'NPC-Dialoge…',
+ 'Number 1': 'Zahl 1',
+ 'Number 2': 'Zahl 2',
+ 'Number 3': 'Zahl 3',
+ 'Number 4': 'Zahl 4',
+ 'Number 5': 'Zahl 5',
+ 'One item out of these': 'Ein Item aus diesen',
+ 'Prize of nothing': 'Belohnung ohne Item',
+ 'Prizes…': 'Belohnungen…',
+ 'Quest prize': 'Quest-Belohnung',
+ 'Quest prizes': 'Quest-Belohnungen',
+ 'Quest prizes…': 'Quest-Belohnungen…',
+ 'Raise level to': 'Level erhöhen auf',
+ 'Raise level, job level to': 'Level und Job-Level erhöhen auf',
+ 'Text': 'Text',
+ 'What an NPC says and which buttons it shows. The dialog number is the one you give an NPC in the server world.': 'Was '
+                                                                                                                   'ein '
+                                                                                                                   'NPC '
+                                                                                                                   'sagt '
+                                                                                                                   'und '
+                                                                                                                   'welche '
+                                                                                                                   'Buttons '
+                                                                                                                   'er '
+                                                                                                                   'zeigt. '
+                                                                                                                   'Die '
+                                                                                                                   'Dialognummer '
+                                                                                                                   'ist '
+                                                                                                                   'die, '
+                                                                                                                   'die '
+                                                                                                                   'du '
+                                                                                                                   'einem '
+                                                                                                                   'NPC '
+                                                                                                                   'in '
+                                                                                                                   'der '
+                                                                                                                   'Serverwelt '
+                                                                                                                   'gibst.',
+ 'Which numbers are used depends on the kind: an amount, a percentage and a level, or item numbers. -1 = not used. The kinds are named after the notes in the game file itself.': 'Welche '
+                                                                                                                                                                                  'Zahlen '
+                                                                                                                                                                                  'benutzt '
+                                                                                                                                                                                  'werden, '
+                                                                                                                                                                                  'hängt '
+                                                                                                                                                                                  'von '
+                                                                                                                                                                                  'der '
+                                                                                                                                                                                  'Art '
+                                                                                                                                                                                  'ab: '
+                                                                                                                                                                                  'eine '
+                                                                                                                                                                                  'Menge, '
+                                                                                                                                                                                  'ein '
+                                                                                                                                                                                  'Prozentwert '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'ein '
+                                                                                                                                                                                  'Level '
+                                                                                                                                                                                  'oder '
+                                                                                                                                                                                  'Item-Nummern. '
+                                                                                                                                                                                  '-1 '
+                                                                                                                                                                                  '= '
+                                                                                                                                                                                  'unbenutzt. '
+                                                                                                                                                                                  'Die '
+                                                                                                                                                                                  'Arten '
+                                                                                                                                                                                  'sind '
+                                                                                                                                                                                  'nach '
+                                                                                                                                                                                  'den '
+                                                                                                                                                                                  'Notizen '
+                                                                                                                                                                                  'in '
+                                                                                                                                                                                  'der '
+                                                                                                                                                                                  'Spieldatei '
+                                                                                                                                                                                  'selbst '
+                                                                                                                                                                                  'benannt.',
+ 'XP: % of a level (%, level)': 'XP: % eines Levels (%, Level)',
+ 'XP: per monster killed': 'XP: pro getötetem Monster',
+ 'button': 'Button',
+ 'does': 'macht',
+ 'page': 'Seite',
+ 'tag': 'Tag',
+ 'text': 'Text',
+ 'title': 'Titel'}
+
+MSG = {'Reading {}…': 'Lese {}…',
+ 'Changed {} in {} - press Save to write it to the file.': '{} in {} geändert - drücke Speichern, um es in die Datei '
+                                                           'zu schreiben.',
+ 'Saved a copy as {} - the original file is unchanged': 'Kopie gespeichert als {} - die Originaldatei ist '
+                                                        'unverändert',
+ 'Changes discarded.': 'Änderungen verworfen.',
+ 'Opened {}': '{} geöffnet',
+ 'Extracting {} files…': 'Entpacke {} Dateien…',
+ 'Extracted {} files to {}': '{} Dateien entpackt nach {}',
+ '{}: {} pictures': '{}: {} Bilder',
+ 'Saved {} pictures to {}': '{} Bilder gespeichert in {}',
+ 'Reading the maps…': 'Lese die Karten…',
+ '{} maps · pick one on the left': '{} Karten · wähle links eine aus',
+ 'Path test: {} steps between ({}, {}) and ({}, {}).': 'Wegtest: {} Schritte zwischen ({}, {}) und ({}, {}).',
+ 'Copy placed next to the original - drag it where you want it.': 'Die Kopie steht neben dem Original - zieh sie an '
+                                                                  'die gewünschte Stelle.',
+ 'Copied model #{} - open any map and press Paste.': 'Modell #{} kopiert - öffne eine beliebige Karte und drücke '
+                                                     'Einfügen.',
+ 'Pasted in the middle of the view - drag it into place.': 'In der Mitte der Ansicht eingefügt - zieh es an seinen '
+                                                           'Platz.',
+ 'Unpacking archives and building the database…': 'Entpacke Archive und erstelle die Datenbank…',
+ 'Database ready ({}): {}': 'Datenbank bereit ({}): {}',
+ 'Comparing the two clients…': 'Vergleiche die beiden Clients…',
+ 'Compared with {}: {} differences': 'Verglichen mit {}: {} Unterschiede',
+ '{} tables for NosTale Client Studio written to {}': '{} Tabellen für NosTale Client Studio geschrieben nach {}',
+ 'Searching the game files for “{}”…': 'Suche in den Spieldateien nach „{}“…',
+ 'Found {} lines.': '{} Zeilen gefunden.',
+ 'Exporting data for the server…': 'Exportiere Daten für den Server…',
+ 'Server files in {}: {}': 'Serverdateien in {}: {}',
+ 'Building the mod pack…': 'Erstelle das Mod-Paket…',
+ 'Mod pack saved ({}): {}': 'Mod-Paket gespeichert ({}): {}',
+ 'Applying the mod pack…': 'Wende das Mod-Paket an…',
+ 'Mod pack applied: {}': 'Mod-Paket angewendet: {}',
+ '{} pictures in {}': '{} Bilder in {}',
+ 'Saved {} (the original is kept as .bak)': '{} gespeichert (das Original bleibt als .bak erhalten)',
+ 'Discard changes': 'Änderungen verwerfen',
+ 'Forget all unsaved changes?': 'Alle ungespeicherten Änderungen verwerfen?',
+ 'Cannot open': 'Öffnen nicht möglich',
+ 'This file could not be read as a NosTale archive.\n\n{}': 'Diese Datei konnte nicht als NosTale-Archiv gelesen '
+                                                            'werden.\n'
+                                                            '\n'
+                                                            '{}',
+ 'Could not open the file.': 'Die Datei konnte nicht geöffnet werden.',
+ 'Saved {}': '{} gespeichert',
+ 'Extract failed': 'Entpacken fehlgeschlagen',
+ 'Extract': 'Entpacken',
+ 'Select one or more files first (Ctrl or Shift + click).': 'Wähle zuerst eine oder mehrere Dateien (Strg oder '
+                                                            'Umschalt + Klick).',
+ 'Not an image archive.\n\n{}': 'Kein Bildarchiv.\n\n{}',
+ 'No pictures': 'Keine Bilder',
+ 'This archive has no pictures - open it in the Explorer.': 'Dieses Archiv hat keine Bilder - öffne es im Explorer.',
+ 'Replace': 'Ersetzen',
+ 'Click a picture first.': 'Klicke zuerst ein Bild an.',
+ 'Sprites with many frames can be viewed and saved as PNG, but not replaced yet.': 'Sprites mit vielen Frames können '
+                                                                                   'angesehen und als PNG '
+                                                                                   'gespeichert, aber noch nicht '
+                                                                                   'ersetzt werden.',
+ 'Not found': 'Nicht gefunden',
+ '{} not found.\n\nChoose the NostaleData folder on the Home page.': '{} nicht gefunden.\n'
+                                                                     '\n'
+                                                                     'Wähle den NostaleData-Ordner auf der '
+                                                                     'Startseite.',
+ 'Cannot read the maps': 'Karten können nicht gelesen werden',
+ 'Path test: that cell is blocked - click a light (walkable) cell.': 'Wegtest: dieses Feld ist blockiert - klicke '
+                                                                     'ein helles (begehbares) Feld an.',
+ 'Path test: now click the end point.': 'Wegtest: klicke jetzt den Endpunkt an.',
+ 'Path test: there is no way between these two points.': 'Wegtest: zwischen diesen beiden Punkten gibt es keinen '
+                                                         'Weg.',
+ 'Nothing to undo.': 'Nichts rückgängig zu machen.',
+ 'Click an object first, then Copy.': 'Klicke zuerst ein Objekt an, dann Kopieren.',
+ 'Nothing copied yet - select an object and press Copy.': 'Noch nichts kopiert - wähle ein Objekt und drücke '
+                                                          'Kopieren.',
+ 'Files not found': 'Dateien nicht gefunden',
+ 'Missing:\n{}\n\nChoose the NostaleData folder of your client on the Home page.': 'Es fehlt:\n'
+                                                                                   '{}\n'
+                                                                                   '\n'
+                                                                                   'Wähle den NostaleData-Ordner '
+                                                                                   'deines Clients auf der '
+                                                                                   'Startseite.',
+ 'Build failed': 'Erstellen fehlgeschlagen',
+ 'Edit': 'Bearbeiten',
+ 'Pick an item, monster, skill, buff or quest in the list first.': 'Wähle zuerst ein Item, Monster, einen Skill, '
+                                                                   'Buff oder eine Quest aus der Liste.',
+ 'Compare failed': 'Vergleich fehlgeschlagen',
+ 'Translations': 'Übersetzungen',
+ 'No NSlangData_*.NOS files in the game folder.': 'Keine NSlangData_*.NOS-Dateien im Spielordner.',
+ 'Build the database first (Database page).': 'Erstelle zuerst die Datenbank (Seite Datenbank).',
+ 'Load the maps first (Load maps).': 'Lade zuerst die Karten (Karten laden).',
+ 'No sound files found next to the game data.': 'Keine Sounddateien neben den Spieldaten gefunden.',
+ 'Search failed': 'Suche fehlgeschlagen',
+ 'Save first': 'Zuerst speichern',
+ 'You have unsaved changes - press Save (or Discard) first.': 'Du hast ungespeicherte Änderungen - drücke zuerst '
+                                                              'Speichern (oder Verwerfen).',
+ 'Export failed': 'Export fehlgeschlagen',
+ 'Mod pack': 'Mod-Paket',
+ 'Nothing to pack yet.\n\nA pack holds the difference between your files and their .bak originals - change something and save it first.': 'Noch '
+                                                                                                                                          'nichts '
+                                                                                                                                          'zu '
+                                                                                                                                          'packen.\n'
+                                                                                                                                          '\n'
+                                                                                                                                          'Ein '
+                                                                                                                                          'Paket '
+                                                                                                                                          'enthält '
+                                                                                                                                          'den '
+                                                                                                                                          'Unterschied '
+                                                                                                                                          'zwischen '
+                                                                                                                                          'deinen '
+                                                                                                                                          'Dateien '
+                                                                                                                                          'und '
+                                                                                                                                          'ihren '
+                                                                                                                                          '.bak-Originalen '
+                                                                                                                                          '- '
+                                                                                                                                          'ändere '
+                                                                                                                                          'zuerst '
+                                                                                                                                          'etwas '
+                                                                                                                                          'und '
+                                                                                                                                          'speichere '
+                                                                                                                                          'es.',
+ 'Mod pack failed': 'Mod-Paket fehlgeschlagen',
+ 'Mod pack: no differences found.': 'Mod-Paket: keine Unterschiede gefunden.',
+ 'Apply mod pack': 'Mod-Paket anwenden',
+ '{}\n\nIt changes:\n{}\n\nOriginals are kept as .bak. Close the game first. Apply it?': '{}\n'
+                                                                                         '\n'
+                                                                                         'Es ändert:\n'
+                                                                                         '{}\n'
+                                                                                         '\n'
+                                                                                         'Originale bleiben als .bak '
+                                                                                         'erhalten. Schließe zuerst '
+                                                                                         'das Spiel. Anwenden?',
+ '{}\n\nIf the game is running, close it and try again.': '{}\n'
+                                                          '\n'
+                                                          'Wenn das Spiel läuft, schließe es und versuche es erneut.',
+ 'Export': 'Export',
+ 'Build the database first.': 'Erstelle zuerst die Datenbank.',
+ 'Tables copied to {}': 'Tabellen kopiert nach {}',
+ 'Cannot save': 'Speichern nicht möglich',
+ 'Cannot read the picture': 'Bild kann nicht gelesen werden',
+ 'Different size': 'Andere Größe',
+ 'The picture in the game is {} x {} px, yours is {} x {} px.\n\nResize yours to fit?': 'Das Bild im Spiel hat {} x '
+                                                                                        '{} px, deines hat {} x {} '
+                                                                                        'px.\n'
+                                                                                        '\n'
+                                                                                        'Deines passend skalieren?',
+ 'Cannot replace': 'Ersetzen nicht möglich',
+ 'Character not allowed': 'Zeichen nicht erlaubt',
+ 'The game file uses the {} code page and cannot store “{}”. Use another character.': 'Die Spieldatei benutzt die '
+                                                                                      'Codepage {} und kann „{}“ '
+                                                                                      'nicht speichern. Nimm ein '
+                                                                                      'anderes Zeichen.',
+ 'Cannot read this map': 'Diese Karte kann nicht gelesen werden',
+ 'Scene': 'Szene',
+ 'Use whole numbers.': 'Benutze ganze Zahlen.',
+ 'Object': 'Objekt',
+ 'Use numbers, for example 12.5': 'Benutze Zahlen, zum Beispiel 12.5',
+ 'Cannot edit': 'Bearbeiten nicht möglich',
+ 'Cannot copy': 'Kopieren nicht möglich',
+ 'This is not a mod pack.\n\n{}': 'Das ist kein Mod-Paket.\n\n{}',
+ '{} is in use or read-only.\n\nClose the game (and the launcher) and press Save again.': '{} wird benutzt oder ist '
+                                                                                          'schreibgeschützt.\n'
+                                                                                          '\n'
+                                                                                          'Schließe das Spiel (und '
+                                                                                          'den Launcher) und drücke '
+                                                                                          'erneut Speichern.',
+ 'Check the numbers': 'Prüfe die Zahlen',
+ 'Use whole numbers.\n\n{}': 'Benutze ganze Zahlen.\n\n{}',
+ 'The {} game files cannot store “{}”.': 'Die Spieldateien ({}) können „{}“ nicht speichern.',
+ 'Number': 'Nummer',
+ 'Use a whole number that is not taken yet.': 'Benutze eine ganze Zahl, die noch nicht vergeben ist.',
+ "{}: “{}” cannot be stored in this language's game file.": '{}: „{}“ kann in der Spieldatei dieser Sprache nicht '
+                                                            'gespeichert werden.',
+ 'Checking the game data…': 'Prüfe die Spieldaten…',
+ 'Check done: {} errors, {} warnings': 'Prüfung fertig: {} Fehler, {} Warnungen',
+ 'Table': 'Tabelle',
+ 'Open Items, Monsters, Skills, Buffs or Quests in the Database first.': 'Öffne zuerst Items, Monster, Skills, Buffs '
+                                                                         'oder Quests in der Datenbank.',
+ 'Saved {} {}s to {}': '{} Datensätze ({}) gespeichert in {}',
+ 'Map {} “{}” made from map {} - press Save to write it to the files.': 'Karte {} „{}“ aus Karte {} erstellt - '
+                                                                        'drücke Speichern, um sie in die Dateien zu '
+                                                                        'schreiben.',
+ 'Database': 'Datenbank',
+ 'Build the database first (Database → Build).': 'Erstelle zuerst die Datenbank (Datenbank → Erstellen).',
+ 'Check failed': 'Prüfung fehlgeschlagen',
+ 'Import': 'Import',
+ 'The table is the same as the game data - nothing to change.': 'Die Tabelle ist gleich wie die Spieldaten - nichts '
+                                                                'zu ändern.',
+ 'Took back {} change{} - press Save to write the file': 'Zurückgenommene Änderungen: {}{} - drücke Speichern, um '
+                                                         'die Datei zu schreiben',
+ 'These changes are already taken back.': 'Diese Änderungen sind schon zurückgenommen.',
+ 'New map': 'Neue Karte',
+ 'Load the maps and open the map you want to copy first.': 'Lade zuerst die Karten und öffne die Karte, die du '
+                                                           'kopieren willst.',
+ 'Reading the maps… open the server world again in a moment.': 'Lese die Karten… öffne die Serverwelt gleich noch '
+                                                               'einmal.',
+ 'Server world saved to {}': 'Serverwelt gespeichert in {}',
+ 'Check': 'Prüfen',
+ 'Nothing wrong found.': 'Keine Fehler gefunden.',
+ '{}\n\nApply?': '{}\n\nAnwenden?',
+ 'History': 'Verlauf',
+ 'Pick one or more rows first.': 'Wähle zuerst eine oder mehrere Zeilen.',
+ 'Map': 'Karte',
+ 'Map {} has no walk grid.': 'Karte {} hat keine Lauffelder.',
+ 'Exported the server world to {} (and .json next to it)': 'Serverwelt exportiert nach {} (und .json daneben)',
+ 'Server world': 'Serverwelt',
+ 'Save the changes?': 'Änderungen speichern?',
+ 'Use numbers in the level, number and amount boxes.': 'Benutze Zahlen in den Feldern für Level, Nummer und Menge.',
+ '{} of these were changed again later. Taking them back also removes those later changes.\n\nGo on?': '{} davon '
+                                                                                                       'wurden '
+                                                                                                       'später noch '
+                                                                                                       'einmal '
+                                                                                                       'geändert. '
+                                                                                                       'Beim '
+                                                                                                       'Zurücknehmen '
+                                                                                                       'gehen auch '
+                                                                                                       'diese '
+                                                                                                       'späteren '
+                                                                                                       'Änderungen '
+                                                                                                       'verloren.\n'
+                                                                                                       '\n'
+                                                                                                       'Weiter?',
+ 'Recipes': 'Rezepte',
+ 'Undone - map {}{}': 'Rückgängig - Karte {}{}',
+ 'Ready.': 'Bereit.',
+ '✎  {} unsaved changes · {}': '✎  Ungespeicherte Änderungen: {} · {}',
+ '✎  {} unsaved change · {}': '✎  Ungespeicherte Änderung: {} · {}',
+ '{} numbers in {} {}s will change.': '{} Zahlen in {} Datensätzen ({}) werden geändert.',
+ '{} numbers in {} {}s will change, and {} names.': '{} Zahlen in {} Datensätzen ({}) werden geändert, dazu {} '
+                                                    'Namen.',
+ 'Animation #{}: {} steps': 'Animation #{}: {} Schritte',
+ ', loops': ', in Schleife',
+ 'Play shows the frames in the order the game uses.': 'Abspielen zeigt die Frames in der Reihenfolge des Spiels.',
+ 'One entry holds the frames of one look. Replace… swaps the frame you see for your own PNG.': 'Ein Eintrag enthält '
+                                                                                               'die Frames eines '
+                                                                                               'Aussehens. Ersetzen… '
+                                                                                               'tauscht den '
+                                                                                               'sichtbaren Frame '
+                                                                                               'gegen dein PNG.',
+ 'Added {} things from the file.{}': '{} Dinge aus der Datei hinzugefügt.{}',
+ 'The {} language file has no NPC texts.': 'Die Sprachdatei {} hat keine NPC-Texte.',
+ 'Pick a prize to copy first.': 'Wähle zuerst eine Belohnung zum Kopieren.'}

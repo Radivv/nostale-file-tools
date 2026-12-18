@@ -63,7 +63,20 @@ def main(argv=None) -> int:
     a.add_argument("out_dir")
     a.add_argument("lang", nargs="?", default="uk", help="language code in the file names (default: uk = English)")
 
+    a = sub.add_parser("check", help="look for mistakes in the game data (exit code 1 when errors are found)")
+    a.add_argument("data_dir", help="the NostaleData folder")
+    a.add_argument("lang", nargs="?", default="uk")
+    a.add_argument("--warnings", action="store_true", help="also print the warnings")
+
     args = p.parse_args(argv)
+    if args.cmd == "check":
+        from . import checks
+        found = checks.run_folder(args.data_dir, args.lang)
+        errors = [r for r in found if r["level"] == checks.ERROR]
+        for r in (found if args.warnings else errors):
+            print(f"{r['level']:7}  {r['group']:22}  {r['text']}")
+        print(f"{len(errors)} errors, {len(found) - len(errors)} warnings")
+        return 1 if errors else 0
     if args.cmd == "list":
         if zlibnos.is_zlib_archive(args.archive):
             kind, entries = zlibnos.read_archive(args.archive)
