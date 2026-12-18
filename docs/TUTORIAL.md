@@ -26,8 +26,8 @@ Change what you need: price, level, damage, hit rate, class mask, whether it can
 
 ## 4. Give it its own icon
 
-1. In the item form, note the **Icon number** - or type a number that no icon uses yet only if you know how
-   to add entries; the simple way is to reuse a number and replace the picture.
+1. In the item form, note the **Icon number**. The copy shares its icon with the item it was made from, so
+   to give only the new item a new look, type the number of an icon you do not use elsewhere.
 2. Gallery → `NSipData.NOS`, type the icon number in the filter, select the icon and press **Replace…**.
 3. Choose your PNG. A picture of another size is resized for you; transparency is kept.
 
