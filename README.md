@@ -96,7 +96,7 @@ Other open-source projects around NosTale files and clients. Thanks to their aut
 | [nosapi_data](https://github.com/zakuciael/nosapi/tree/main/crates/nosapi_data) (zakuciael) | Rust library for parsing `.NOS` files | Apache-2.0 |
 | [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, with a `.NOS` file reader (`NosSmooth.Data.NOSFiles`) | MIT |
 | [devtale](https://github.com/imxeno/devtale) (imxeno) | Toolkit for NosTale development | GPL-3.0 |
-| [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT |
+| [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT on the `V1` branch; the newer default branch has no licence file |
 | [NosCore](https://github.com/NosCoreIO/NosCore) | Server emulator (C#) that also reads the client data | MIT |
 | [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio) | My client mod and window editor, uses tables made by this tool | MIT |
 
