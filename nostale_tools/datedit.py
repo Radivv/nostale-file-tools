@@ -94,11 +94,47 @@ class DatFile:
         self.changed = True
         self._index()
 
+    def remove(self, vnum) -> None:
+        """Take a record out of the file."""
+        a, b = self.index[str(vnum)]
+        del self.lines[a:b]
+        self.changed = True
+        self._index()
+
+    def duplicates(self) -> list[str]:
+        """Numbers that start more than one record (the game uses only one of them)."""
+        seen, out = set(), []
+        for line in self.lines:
+            f = line.strip().split("\t")
+            if f[0] == "VNUM" and len(f) > 1:
+                if f[1] in seen and f[1] not in out:
+                    out.append(f[1])
+                seen.add(f[1])
+        return out
+
     def duplicate(self, vnum, new_vnum, replace: dict[str, str] | None = None) -> None:
         """Copy a record under a new vnum; `replace` swaps whole tokens (name / description keys)."""
         if str(new_vnum) in self.index:
             raise ValueError(f"vnum {new_vnum} already exists")
         a, b = self.index[str(vnum)]
+        if any(line.strip() == "BEGIN" for line in self.lines[:a]):       # quest.dat style: BEGIN ... END
+            end = next((i for i in range(a, b) if self.lines[i].strip() == "END"), b - 1)
+            out = []
+            for line in self.lines[a:end + 1]:
+                parts = line.split("\t")
+                if parts[0].strip() == "VNUM":
+                    parts[1] = str(new_vnum)
+                elif replace:
+                    parts = [replace.get(q.strip(), q) if q.strip() in replace else q for q in parts]
+                out.append("\t".join(parts))
+            tail = self.lines[self._end:]
+            body = self.lines[:self._end]
+            while body and body[-1].strip() in ("", "BEGIN") or (body and body[-1].lstrip().startswith("#")):
+                body.pop()
+            self.lines = body + ["", "#=======\t ", "BEGIN"] + out + [""] + [t for t in tail if t.strip() == "~"] + [""]
+            self.changed = True
+            self._index()
+            return
         out = []
         for line in self.lines[a:b]:
             parts = line.split("\t")
@@ -154,6 +190,21 @@ class LangFile:
             self.lines.insert(end, line)
             self.index[key] = end
         self.changed = True
+
+    def remove(self, key: str) -> None:
+        i = self.index.get(key)
+        if i is None:
+            return
+        del self.lines[i]
+        self.index = {}
+        for n, line in enumerate(self.lines):
+            if "\t" in line:
+                self.index.setdefault(line.split("\t", 1)[0].strip(), n)
+        self.changed = True
+
+    def raw(self, key: str):
+        i = self.index.get(key)
+        return None if i is None else self.lines[i]
 
     def next_key(self) -> int:
         nums = [int(m.group(1)) for k in self.index if (m := re.fullmatch(r"zts(\d+)e", k))]

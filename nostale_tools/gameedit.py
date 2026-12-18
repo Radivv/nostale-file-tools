@@ -160,3 +160,104 @@ def parse_drops(text: str) -> list[tuple[int, float, int]]:
     if len(out) > 20:
         raise ValueError("a monster can have at most 20 drops")
     return out
+
+
+# ---------------------------------------------------------------- skills, buffs, quests
+SKILL_FIELDS = [
+    ("level", "Level needed", "int", "LEVEL", 2, None),
+    ("cp_cost", "CP cost", "int", "COST", 2, None),
+    ("price", "Price (gold)", "int", "COST", 3, None),
+    ("class", "Class number", "int", "TYPE", 4, None),
+    ("element", "Element", "choice", "TYPE", 7, ELEMENT_CHOICE),
+    ("mp_cost", "MP cost", "int", "DATA", 10, None),
+    ("cast_time_seconds", "Cast time (seconds)", "scaled", "DATA", 6, None),
+    ("cooldown_seconds", "Cooldown (seconds)", "scaled", "DATA", 7, None),
+    ("range", "Range (cells)", "int", "TARGET", 4, None),
+    ("area", "Area (cells)", "int", "TARGET", 5, None),
+    ("target_type", "Target type", "int", "TARGET", 2, None),
+    ("hit_type", "Hit type", "int", "TARGET", 3, None),
+    ("item_needed", "Item needed (number)", "int", "DATA", 12, None),
+    ("upgrade_of", "Upgrade of skill", "int", "DATA", 2, None),
+]
+BUFF_CHOICE = {0: "Good", 1: "Neutral", 2: "Bad"}
+CARD_FIELDS = [
+    ("level", "Level", "int", "GROUP", 3, None),
+    ("group", "Group", "int", "GROUP", 2, None),
+    ("buff_type", "Kind", "choice", "STYLE", 3, BUFF_CHOICE),
+    ("duration_seconds", "Lasts (seconds)", "scaled", "TIME", 2, None),
+    ("delay_seconds", "Starts after (seconds)", "scaled", "TIME", 3, None),
+    ("effect", "Effect id", "int", "EFFECT", 2, None),
+    ("then_buff", "Then gives buff", "int", "LAST", 2, None),
+    ("then_buff_chance", "Chance of that %", "int", "LAST", 3, None),
+]
+QUEST_FIELDS = [
+    ("quest_type", "Quest type", "int", "VNUM", 3, None),
+    ("level_min", "Level from", "int", "LEVEL", 2, None),
+    ("level_max", "Level to", "int", "LEVEL", 3, None),
+    ("next_quest", "Next quest (-1 = none)", "int", "LINK", 2, None),
+    ("goal_1", "Goal: first number", "int", "DATA", 2, None),
+    ("goal_2", "Goal: second number", "int", "DATA", 3, None),
+    ("goal_3", "Goal: third number", "int", "DATA", 4, None),
+    ("goal_4", "Goal: amount", "int", "DATA", 5, None),
+    ("target_map", "Target map", "int", "TARGET", 2, None),
+    ("target_x", "Target x", "int", "TARGET", 3, None),
+    ("target_y", "Target y", "int", "TARGET", 4, None),
+    ("prize_1", "Prize 1 (-1 = none)", "int", "PRIZE", 2, None),
+    ("prize_2", "Prize 2", "int", "PRIZE", 3, None),
+    ("prize_3", "Prize 3", "int", "PRIZE", 4, None),
+    ("prize_4", "Prize 4", "int", "PRIZE", 5, None),
+]
+
+
+def quest(rec: dict) -> dict:
+    n = lambda k, c: gamedata.num(rec, k, c)
+    return {"vnum": n("VNUM", 2), "quest_type": n("VNUM", 3), "level_min": n("LEVEL", 2), "level_max": n("LEVEL", 3),
+            "name_key": gamedata.col(rec, "TITLE", 2, ""), "desc_key": gamedata.col(rec, "DESC", 2, ""),
+            "next_quest": n("LINK", 2), "prizes": [n("PRIZE", c) for c in range(2, 6) if n("PRIZE", c) > 0]}
+
+
+def _skill_shown(rec: dict) -> dict:
+    return gamedata.skill(rec)
+
+
+KINDS = {
+    "item": {"file": "Item.dat", "table": "Item", "fn": gamedata.item, "cat": "items", "title": "Item",
+             "gd": "items"},
+    "monster": {"file": "monster.dat", "table": "monster", "fn": gamedata.monster, "cat": "monsters",
+                "title": "Monster", "gd": "monsters"},
+    "skill": {"file": "Skill.dat", "table": "Skill", "fn": gamedata.skill, "cat": "skills", "title": "Skill",
+              "gd": "skills"},
+    "buff": {"file": "Card.dat", "table": "Card", "fn": gamedata.card, "cat": "cards", "title": "Buff",
+             "gd": "buffs"},
+    "quest": {"file": "quest.dat", "table": "quest", "fn": quest, "cat": "quests", "title": "Quest", "gd": None},
+}
+CAT_KIND = {"items": "item", "looks": "item", "monsters": "monster", "drops": "monster", "skills": "skill",
+            "cards": "buff", "quests": "quest"}
+
+
+def fields_for(kind: str, dat: DatFile, vnum) -> list[tuple]:
+    if kind == "item":
+        return item_fields(dat, vnum)
+    return {"monster": MONSTER_FIELDS, "skill": SKILL_FIELDS, "buff": CARD_FIELDS, "quest": QUEST_FIELDS}[kind]
+
+
+def text_keys(kind: str, rec: dict) -> tuple[str, str]:
+    """(key of the name, key of the description) in the language file; "" when the record has none."""
+    if kind == "quest":
+        return (rec.get("TITLE") or [""])[0], (rec.get("DESC") or [""])[0]
+    name = (rec.get("NAME") or [""])[0]
+    if kind == "buff":
+        return name, (rec.get("DESC") or [""])[0].strip()
+    return name, rec.get("_desc", "")
+
+
+def level_of(kind: str, shown: dict):
+    if kind == "quest":
+        return shown.get("level_min")
+    return shown.get("level")
+
+
+def values(kind: str, dat: DatFile, vnum) -> tuple[list, dict]:
+    """(fields, current values) of one record."""
+    fields = fields_for(kind, dat, vnum)
+    return fields, read(dat, vnum, fields, KINDS[kind]["fn"](dat.record(vnum)))

@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import (client, compare, datedit, gamedata, gameedit, maps, modpack, names, nos, splash,
+from nostale_tools import (bulk, checks, client, compare, datedit, history, i18n, world, gamedata, gameedit, maps, modpack, names, nos, splash,
                            zlibnos)
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
@@ -501,6 +501,178 @@ class SpriteTest(unittest.TestCase):
         self.assertEqual(zlibnos.image(17, data), (1, 1, bytes([255, 0, 0, 255])))
         self.assertEqual(zlibnos.frames(b""), [])
         self.assertEqual(zlibnos.frames(bytes([2]) + bytes(5)), [])           # cut file: no crash
+
+
+SKILL_DAT = ("\tVNUM\t240\r\tNAME\tzts158e\r\tTYPE\t1\t0\t2\t1\t0\t0\r\tCOST\t0\t7\t0\r\tLEVEL\t3\t0\t0\t0\t0\r"
+             "\tTARGET\t0\t0\t8\t0\t0\r\tDATA\t0\t0\t0\t0\t0\t7\t0\t0\t0\t0\t0\t8\t0\t0\t0\r\tZ_DESC\t2\rzts159e\r\r"
+             "#=========================================================\r~\r").encode()
+CARD_DAT = ("\tVNUM\t50\r\tNAME\tzts99e\r\tGROUP\t38\t1\r\tSTYLE\t0\t0\t0\t0\t0\r\tEFFECT\t-1\t10170\r\tTIME\t600\t0\r"
+            "\t1ST\t36\t2\t0\t0\t0\t0\r\t2ST\t0\t0\r\tLAST\t0\t0\r\tDESC\t\r\tEND\r#====\r~\r").encode()
+QUEST_DAT = ("#=======\t \rBEGIN\rVNUM\t1\t7\t0\t1\t-1\t-1\rLEVEL\t1\t99\rTITLE\tzts1e\rDESC\tzts2e\rTALK\t3500\t-1\t0\t0\r"
+             "TARGET\t0\t0\t0\rDATA\t0\t1\t-1\t1\rPRIZE\t-1\t-1\t-1\t-1\rLINK\t2\rEND\r\r#=======\t \rBEGIN\r"
+             "VNUM\t2\t6\t1\t1\t-1\t-1\rLEVEL\t1\t99\rTITLE\tzts1e\rDESC\tzts3e\rTALK\t3501\t-1\t0\t0\rTARGET\t0\t0\t0\r"
+             "DATA\t333\t1\t1\t-1\rPRIZE\t2\t-1\t-1\t-1\rLINK\t9\rEND\r\r~\r").encode()
+
+
+class MoreKindsTest(unittest.TestCase):
+    def test_skill_buff_quest_fields(self):
+        d = datedit.DatFile(SKILL_DAT)
+        f, old = gameedit.values("skill", d, 240)
+        self.assertEqual((old["level"], old["price"], old["cooldown_seconds"], old["range"]), (3, 7, 0.7, 8))
+        gameedit.apply(d, 240, f, old, dict(old, cooldown_seconds=12.5, mp_cost=77, element=1))
+        new = gameedit.values("skill", d, 240)[1]
+        self.assertEqual((new["cooldown_seconds"], new["mp_cost"], new["element"]), (12.5, 77, 1))
+        gameedit.apply(d, 240, f, new, old)
+        self.assertEqual(d.to_bytes(), SKILL_DAT)
+        self.assertEqual(gameedit.text_keys("skill", d.record(240)), ("zts158e", "zts159e"))
+
+        c = datedit.DatFile(CARD_DAT)
+        f, old = gameedit.values("buff", c, 50)
+        self.assertEqual((old["duration_seconds"], old["group"], old["buff_type"]), (60.0, 38, 0))
+        gameedit.apply(c, 50, f, old, dict(old, duration_seconds=30, buff_type=2))
+        self.assertEqual(gamedata.card(c.record(50))["duration_seconds"], 30.0)
+
+        q = datedit.DatFile(QUEST_DAT)
+        self.assertEqual(q.to_bytes(), QUEST_DAT)
+        f, old = gameedit.values("quest", q, 2)
+        self.assertEqual((old["quest_type"], old["goal_1"], old["prize_1"], old["next_quest"]), (6, 333, 2, 9))
+        self.assertEqual(gameedit.text_keys("quest", q.record(2)), ("zts1e", "zts3e"))
+        q.duplicate(2, 7, {"zts3e": "zts50e"})
+        again = datedit.DatFile(q.to_bytes())
+        self.assertEqual(sorted(again.vnums()), [1, 2, 7])
+        self.assertEqual(gameedit.text_keys("quest", again.record(7)), ("zts1e", "zts50e"))
+        self.assertEqual(again.block(1), datedit.DatFile(QUEST_DAT).block(1))
+        self.assertTrue(again.to_bytes().rstrip(b"\r").endswith(b"~"))
+        self.assertIn(b"BEGIN\rVNUM\t7\t", again.to_bytes())
+
+    def test_bulk_and_csv(self):
+        d = datedit.DatFile(ITEM_DAT)
+        self.assertEqual(bulk.select("item", d, vnum_from=2), [2])
+        self.assertEqual(bulk.select("item", d, name_has="cl", name_of={1: "Stick", 2: "Club"}.get), [2])
+        self.assertEqual(bulk.change("item", d, [1, 2], "price", "percent", 50, dry=True), [(1, 70, 105), (2, 400, 600)])
+        self.assertFalse(d.changed)
+        bulk.change("item", d, [1, 2], "price", "multiply", 2)
+        self.assertEqual([gamedata.item(d.record(v))["price"] for v in (1, 2)], [140, 800])
+        self.assertEqual(bulk.change("item", d, [1], "no_such_field", "set", 1), [])
+        m = datedit.DatFile(MON_DAT)
+        self.assertEqual(bulk.select("monster", m, 20, 30), [1])
+        self.assertEqual(bulk.select("monster", m, 30, 40), [])
+        bulk.change("monster", m, [1], "hp", "set", 5000)
+        self.assertEqual(gamedata.monster(m.record(1))["hp"], 5000)
+
+        d = datedit.DatFile(ITEM_DAT)
+        text = bulk.to_csv("item", d, [1, 2], {1: "Stick", 2: "Club"}.get)
+        self.assertEqual(bulk.from_csv("item", d, text)["changed"], [])            # untouched table: nothing changes
+        self.assertEqual(d.to_bytes(), ITEM_DAT)
+        lines = text.splitlines()
+        head = lines[0].split(";")
+        row = lines[1].split(";")
+        row[head.index("price")] = "123"
+        row[head.index("tradable")] = "0"
+        row[1] = "Big stick"
+        res = bulk.from_csv("item", d, "\ufeff" + "\n".join([lines[0], ";".join(row), "999;x;1"]))
+        self.assertEqual(sorted(res["changed"]), [(1, "price", 70, 123), (1, "tradable", True, False)])
+        self.assertEqual((res["names"][1], res["unknown"]), ("Big stick", [999]))
+        it = gamedata.item(d.record(1))
+        self.assertEqual((it["price"], it["tradable"]), (123, False))
+        self.assertTrue(bulk.from_csv("item", d, "id;name\n1;x")["errors"])
+        self.assertEqual(bulk.from_csv("item", d, text.replace(";", ","))["changed"][0][:2], (1, "price"))  # comma file
+
+
+class ChecksHistoryTest(unittest.TestCase):
+    def test_checks(self):
+        items, mon, q = datedit.DatFile(ITEM_DAT), datedit.DatFile(MON_DAT), datedit.DatFile(QUEST_DAT)
+        uk = {"Item": datedit.LangFile(b"zts3e\tStick\rzts4e\tDesc\r"),
+              "monster": datedit.LangFile(b"zts2e\tRat\r"), "quest": datedit.LangFile(b"zts1e\tT\rzts2e\tA\rzts3e\tB\r")}
+        pl = {"Item": datedit.LangFile(b"zts3e\tKij\r", "cp1250")}
+        got = checks.run({"Item.dat": items, "monster.dat": mon, "quest.dat": q}, {"uk": uk, "pl": pl}, "uk",
+                         icon_ids={1})
+        texts = [r["text"] for r in got]
+        self.assertTrue(any("monster 1: drops item 2000" in t for t in texts))       # item 2000 does not exist
+        self.assertTrue(any("item 2" in t and "zts5e" in t for t in texts))          # no name text
+        self.assertTrue(any("item 2: icon 2" in t for t in texts))
+        self.assertTrue(any("quest 2: the next quest 9" in t for t in texts))
+        self.assertTrue(any(t.startswith("PL Item: 1 texts are missing") for t in texts))
+        self.assertEqual(got[0]["level"], checks.ERROR)
+        self.assertFalse(any("item 1:" in t for t in texts))
+        twice = datedit.DatFile(ITEM_DAT.replace(b"\tVNUM\t2\t", b"\tVNUM\t1\t"))
+        self.assertEqual(twice.duplicates(), ["1"])
+
+    def test_history(self):
+        old = [nos.Entry(0, "Item.dat", True, nos.encode_dat(ITEM_DAT)),
+               nos.Entry(1, "_code_uk_Item.txt", True, nos.encode_dat(b"zts3e\tStick\rzts5e\tClub\r"))]
+        d = datedit.DatFile(ITEM_DAT)
+        d.set(1, "VNUM", 3, 999)
+        d.duplicate(2, 9)
+        lf = datedit.LangFile(b"zts3e\tStick\rzts5e\tClub\r")
+        lf.set("zts3e", "Big stick")
+        lf.set("zts7e", "New")
+        new = [nos.Entry(0, "Item.dat", True, nos.encode_dat(d.to_bytes())),
+               nos.Entry(1, "_code_uk_Item.txt", True, nos.encode_dat(lf.to_bytes()))]
+        ch = history.diff_entries(old, new)
+        self.assertEqual(sorted((c["file"], c["type"], c["key"], c["old"] is None) for c in ch),
+                         [("Item.dat", "record", "1", False), ("Item.dat", "record", "9", True),
+                          ("_code_uk_Item.txt", "line", "zts3e", False), ("_code_uk_Item.txt", "line", "zts7e", True)])
+        self.assertIn("changed VNUM", history.describe(next(c for c in ch if c["key"] == "1")))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = history.path_for(tmp, "C:/Game/NostaleData")
+            history.add(path, "NSgtdData.NOS", ch, "test")
+            history.add(path, "NSgtdData.NOS", [])
+            loaded = history.load(path)
+            self.assertEqual((len(loaded), len(loaded[0]["changes"])), (1, 4))
+            ch = loaded[0]["changes"]
+        for c in ch:
+            obj = d if c["type"] == "record" else lf
+            self.assertEqual(history.state(c, obj), "same")
+            history.revert(c, obj)
+            self.assertEqual(history.state(c, obj), "undone")
+        self.assertEqual(d.to_bytes(), ITEM_DAT)
+        self.assertEqual(lf.to_bytes(), b"zts3e\tStick\rzts5e\tClub\r")
+
+
+class WorldTest(unittest.TestCase):
+    def test_world(self):
+        w = world.load("/no/such/file.json")
+        w["portals"].append(world.portal(1, 5, 5, 2, 0, 0))
+        w["monsters"].append(world.monster(1, 1, 1, 24))
+        n = world.npc(1, 2, 0, 300, dialog=3)
+        world.set_shop(n, [1, 2, 77])
+        w["npcs"].append(n)
+        w["recipes"] = world.recipes_from_text("1012 1 : 2038 5, 2042 3 @ 1\n# note\n5 2 : 6")
+        self.assertEqual(w["recipes"][0], {"item": 1012, "amount": 1, "npc": 0,
+                                           "ingredients": [{"item": 2038, "amount": 5}, {"item": 2042, "amount": 3}]})
+        self.assertEqual(world.recipes_from_text(world.recipes_to_text(w)), w["recipes"])
+        with self.assertRaises(ValueError):
+            world.recipes_from_text("nonsense")
+        cells = maps.Cells(struct.pack("<hh", 3, 2) + bytes([0, 0, 1, 0, 0, 0]))
+        pr = world.problems(w, {1: cells, 2: cells}.get, item_ids={1, 2, 1012, 2038, 2042, 5, 6},
+                            monster_ids={24}, map_ids={1, 2})
+        self.assertEqual(pr, ["portal 1: 5,5 is outside map 1 (3 x 2)", "NPC 1: 2,0 on map 1 is a blocked cell",
+                              "NPC 1: number 300 is not in monster.dat", "NPC 1: sells item 77, which does not exist"])
+        sql = world.to_sql(w)
+        self.assertEqual(sql.count("INSERT INTO"), 1 + 1 + 1 + 1 + 3 + 2 + 3)
+        self.assertIn('"MapNpc"', sql)
+        self.assertIn("VALUES (100000,1,5,5,2,0,0,-1,FALSE);", sql)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "RGWorld", world.FILE)
+            world.save(p, w)
+            self.assertEqual(world.load(p), w)
+        self.assertEqual([k for k, _, _ in world.on_map(w, 1)], ["portals", "monsters", "npcs"])
+
+    def test_new_map_row(self):
+        text = "# head\r\r1 1 1 4 zts1e\rDATA 0\r\r4400 4499 1 -1 zts95e\rDATA 0\r"
+        out = maps.add_map_row(text, 20000, "zts500e", 1)
+        self.assertTrue(out.startswith(text.rstrip("\r")))
+        self.assertTrue(out.endswith("\r\r20000 20000 1 4 zts500e\rDATA 0\r"))
+        self.assertEqual(maps.add_map_row(text, 7, "k", 4450).split("\r")[-3], "7 7 1 -1 k")
+        self.assertEqual(len(maps.map_ids_in(out)), 1 + 100 + 1)
+
+    def test_messages(self):
+        table = i18n._compile(i18n.MSG_PL)
+        for en, pl in i18n.MSG_PL.items():
+            self.assertEqual(en.count("{}"), pl.count("{}"), en)           # every changing part is kept
+        rx = next(r for _, r, _ in table if r.fullmatch("Reading NSgtdData.NOS…"))
+        self.assertEqual(rx.fullmatch("Reading NSgtdData.NOS…").group(1), "NSgtdData.NOS")
 
 
 if __name__ == "__main__":

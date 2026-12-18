@@ -434,3 +434,29 @@ def find_path(cells: Cells, start: tuple[int, int], end: tuple[int, int]) -> lis
                 hx, hy = abs(nx - ex), abs(ny - ey)
                 heapq.heappush(todo, (nc + max(hx, hy) + 0.4142 * min(hx, hy), (nx, ny)))
     return []
+
+
+def add_map_row(mapid_text: str, new_id: int, name_key: str, like_id: int | None = None) -> str:
+    """MapIDData.dat (decoded, latin-1 text) with one more line for a new map; world-map point copied from
+    the map it was made from when that one has a line of its own."""
+    lines = mapid_text.split("\r")
+    world, point = "1", "-1"
+    if like_id is not None:
+        for line in lines:
+            f = line.split()
+            if len(f) >= 5 and f[0].isdigit() and f[1].isdigit() and int(f[0]) <= like_id <= int(f[1]):
+                world, point = f[2], f[3]
+                break
+    while lines and lines[-1].strip() == "":
+        lines.pop()
+    lines += ["", f"{new_id} {new_id} {world} {point} {name_key}", "DATA 0", ""]
+    return "\r".join(lines)
+
+
+def map_ids_in(mapid_text: str) -> set[int]:
+    out = set()
+    for line in mapid_text.split("\r"):
+        f = line.split()
+        if len(f) >= 5 and f[0].isdigit() and f[1].isdigit() and int(f[1]) - int(f[0]) < 5000:
+            out.update(range(int(f[0]), int(f[1]) + 1))
+    return out

@@ -1,7 +1,7 @@
 """Interface language. English is the source text; other languages are dictionaries.
 
 The choice is kept in ~/.nostale_file_tools/settings.json; the first start follows the system language.
-Status-bar messages and error boxes are in English for now.
+Messages with changing parts (status bar, boxes) are matched by pattern, see MSG_PL.
 """
 from __future__ import annotations
 
@@ -129,6 +129,195 @@ PL = {
     "Miniland points": "Punkty minilandu", "Width": "Szerokość", "Height": "Wysokość",
     "Max cellon level": "Maks. poziom cellonu", "Max cellons": "Maks. cellonów", "SP type": "Typ SP",
 }
+PL.update({
+    # tools added in 2.6
+    "More tools ▾": "Więcej narzędzi ▾", "Tools ▾": "Narzędzia ▾", "More ▾": "Więcej ▾",
+    "Check for problems…": "Sprawdź błędy…", "Change many at once…": "Zmień wiele naraz…",
+    "Export a table for Excel (CSV)…": "Eksport tabeli do Excela (CSV)…",
+    "Import a table (CSV)…": "Import tabeli (CSV)…", "History of changes…": "Historia zmian…",
+    "Server world: portals, monsters, shops…": "Świat serwera: portale, potwory, sklepy…",
+    "New map from this one…": "Nowa mapa z tej…", "Title": "Tytuł", "Name": "Nazwa", "New map": "Nowa mapa",
+    "changed": "zmienionych", "will change": "się zmieni", "Close": "Zamknij",
+    "Take the picked changes back": "Cofnij zaznaczone zmiany", "Recipes": "Receptury", "Recipes…": "Receptury…",
+    "Export SQL…": "Eksport SQL…", "Check": "Sprawdź", "Check for problems": "Sprawdzanie błędów",
+    "Change many at once": "Zmiana wielu naraz",
+    "Pick which records, which number and what to do with it. Preview shows the result before anything is changed.":
+        "Wybierz które rekordy, którą liczbę i co z nią zrobić. Podgląd pokazuje wynik, zanim cokolwiek się zmieni.",
+    "History of changes": "Historia zmian",
+    "Every saved change to items, monsters, skills, quests and texts. Pick rows and take them back - also long "
+    "after saving. Pictures and maps are not listed (use the .bak file).":
+        "Każda zapisana zmiana przedmiotów, potworów, umiejętności, questów i tekstów. Zaznacz wiersze i cofnij je - "
+        "także długo po zapisaniu. Obrazków i map tu nie ma (od tego jest plik .bak).",
+    "Objects, light and walk grid are copied; the new map gets its own name in every language. Your server must "
+    "know the new map too.":
+        "Kopiowane są obiekty, światło i pola chodzenia; nowa mapa dostaje własną nazwę w każdym języku. "
+        "Twój serwer też musi znać nową mapę.",
+    "Server world": "Świat serwera",
+    "Portals, monsters, NPCs, shops and recipes are not in the game files - the server keeps them. Set them up "
+    "here and export them for your server.":
+        "Portali, potworów, NPC, sklepów i receptur nie ma w plikach gry - trzyma je serwer. Ustaw je tutaj "
+        "i wyeksportuj dla swojego serwera.",
+    "Map": "Mapa", "number for new": "numer dla nowego", "On this map": "Na tej mapie", "Portal": "Portal",
+    "shop": "sklep", "NPC": "NPC", "Monster": "Potwór", "double-click a row to open it":
+        "kliknij dwa razy wiersz, żeby go otworzyć", "Nothing wrong found.": "Nie znaleziono błędów.",
+    "records match": "rekordów pasuje", "Nothing saved yet - the list fills as you save changes.":
+        "Nic jeszcze nie zapisano - lista wypełnia się, gdy zapisujesz zmiany.",
+    "New map - a copy of": "Nowa mapa - kopia", "portals": "portali", "monsters": "potworów",
+    "recipes": "receptur", "not saved": "niezapisane",
+    "One recipe per line:   made item, amount  :  ingredient amount, ingredient amount   @ NPC number from the "
+    "list (optional).   Example:  1012 1 : 2038 5, 2042 3 @ 1":
+        "Jedna receptura w linii:   zrobiony przedmiot, ilość  :  składnik ilość, składnik ilość   @ numer NPC "
+        "z listy (opcjonalnie).   Przykład:  1012 1 : 2038 5, 2042 3 @ 1",
+    "Pick a tool above and click on the map to put something there.\n\nSelect / move: click a marker, drag it to "
+    "another cell.": "Wybierz narzędzie u góry i kliknij na mapie, żeby coś postawić.\n\nZaznacz / przesuń: "
+                     "kliknij znacznik i przeciągnij go na inne pole.",
+    "Walks around": "Chodzi po mapie", "Shop: item numbers, in the order of the shop slots":
+        "Sklep: numery przedmiotów, w kolejności miejsc w sklepie", "warnings": "ostrzeżeń", "errors": "błędów",
+    "error": "błąd", "warning": "ostrzeżenie", "Select / move": "Zaznacz / przesuń", "+ Portal": "+ Portal",
+    "+ Monster": "+ Potwór", "+ NPC": "+ NPC", "x": "x", "y": "y", "Goes to map": "Prowadzi na mapę",
+    "at x": "na x", "at y": "na y", "Type (-1 normal)": "Typ (-1 zwykły)", "Monster number": "Numer potwora",
+    "NPC number": "Numer NPC", "Looks (0-7)": "Kierunek (0-7)", "Dialog number": "Numer dialogu",
+    "What": "Co", "Level from": "Poziom od", "to": "do", "Name has": "Nazwa zawiera", "Number from": "Numer od",
+    "Field": "Pole", "Do": "Zrób", "Preview": "Podgląd", "Number": "Numer",
+    "Items": "Przedmioty", "Monsters": "Potwory", "Skills": "Umiejętności", "Buffs": "Buffy", "Quests": "Questy",
+    "Item": "Przedmiot", "Skill": "Umiejętność", "Buff": "Buff", "Quest": "Quest",
+    "Set to": "Ustaw na", "Add": "Dodaj", "Change by %": "Zmień o %", "Multiply by": "Pomnóż przez",
+    "in the file": "w pliku", "taken back": "cofnięta", "changed again": "zmieniona ponownie",
+    "Same number twice": "Ten sam numer dwa razy", "No name": "Brak nazwy", "No description": "Brak opisu",
+    "No icon": "Brak ikony", "Odd numbers": "Dziwne liczby", "Drop of nothing": "Drop nieistniejącego",
+    "Broken quest chain": "Zerwany łańcuch questów", "Missing translation": "Brak tłumaczenia",
+    "Damaged record": "Uszkodzony rekord",
+    # skill, buff and quest fields
+    "Level needed": "Wymagany poziom", "CP cost": "Koszt CP", "Price (gold)": "Cena (złoto)",
+    "Class number": "Numer klasy", "MP cost": "Koszt MP", "Cast time (seconds)": "Czas rzucania (sekundy)",
+    "Cooldown (seconds)": "Odnowienie (sekundy)", "Range (cells)": "Zasięg (pola)", "Area (cells)": "Obszar (pola)",
+    "Target type": "Typ celu", "Hit type": "Typ trafienia", "Item needed (number)": "Wymagany przedmiot (numer)",
+    "Upgrade of skill": "Ulepszenie umiejętności", "Group": "Grupa", "Lasts (seconds)": "Trwa (sekundy)",
+    "Starts after (seconds)": "Zaczyna po (sekundy)", "Effect id": "Numer efektu",
+    "Then gives buff": "Potem daje buff", "Chance of that %": "Szansa na to %", "Quest type": "Typ questa",
+    "Level to": "Poziom do", "Next quest (-1 = none)": "Następny quest (-1 = brak)",
+    "Goal: first number": "Cel: pierwsza liczba", "Goal: second number": "Cel: druga liczba",
+    "Goal: third number": "Cel: trzecia liczba", "Goal: amount": "Cel: ilość", "Target map": "Mapa celu",
+    "Target x": "Cel x", "Target y": "Cel y", "Prize 1 (-1 = none)": "Nagroda 1 (-1 = brak)",
+    "Prize 2": "Nagroda 2", "Prize 3": "Nagroda 3", "Prize 4": "Nagroda 4",
+    "number": "numer", "name": "nazwa", "now": "teraz", "after": "potem", "when": "kiedy", "file": "plik",
+    "change": "zmiana", "state": "stan", "kind": "rodzaj", "group": "grupa", "problem": "problem", "what": "co",
+    "where": "gdzie", "level": "poziom", "price": "cena", "monster": "potwór", "drops": "dropy", "size": "rozmiar",
+    "type": "typ", "map": "mapa",
+    "Play": "Odtwórz", "Stop": "Stop", "Shadow": "Cień", "Sun": "Słońce", "Fog": "Mgła", "Fog start": "Mgła od",
+    "Fog end": "Mgła do", "Tilt °": "Pochylenie °", "Turn °": "Obrót °",
+})
+
+# Messages with changing parts: English template -> Polish template ({} = the changing part, same order).
+MSG_PL = {
+    "Reading {}…": "Wczytuję {}…",
+    "Changed {} in {} - press Save to write it to the file.": "Zmieniono {} w {} - naciśnij Zapisz, żeby zapisać do pliku.",
+    "Saved a copy as {} - the original file is unchanged": "Zapisano kopię jako {} - oryginalny plik bez zmian",
+    "Changes discarded.": "Zmiany odrzucone.", "Opened {}": "Otwarto {}",
+    "Extracting {} files…": "Wypakowuję {} plików…", "Extracted {} files to {}": "Wypakowano {} plików do {}",
+    "{}: {} pictures": "{}: {} obrazków", "Saved {} pictures to {}": "Zapisano {} obrazków do {}",
+    "Reading the maps…": "Wczytuję mapy…", "{} maps · pick one on the left": "{} map · wybierz jedną z listy po lewej",
+    "Path test: {} steps between ({}, {}) and ({}, {}).": "Test drogi: {} kroków między ({}, {}) a ({}, {}).",
+    "Copy placed next to the original - drag it where you want it.":
+        "Kopia stoi obok oryginału - przeciągnij ją tam, gdzie chcesz.",
+    "Copied model #{} - open any map and press Paste.": "Skopiowano model #{} - otwórz dowolną mapę i naciśnij Wklej.",
+    "Pasted in the middle of the view - drag it into place.": "Wklejono na środku widoku - przeciągnij na miejsce.",
+    "Unpacking archives and building the database…": "Rozpakowuję archiwa i buduję bazę danych…",
+    "Database ready ({}): {}": "Baza gotowa ({}): {}",
+    "Comparing the two clients…": "Porównuję dwa klienty…", "Compared with {}: {} differences": "Porównano z {}: {} różnic",
+    "{} tables for NosTale Client Studio written to {}": "Zapisano {} tabel dla NosTale Client Studio do {}",
+    "Searching the game files for “{}”…": "Szukam „{}” w plikach gry…", "Found {} lines.": "Znaleziono {} linii.",
+    "Exporting data for the server…": "Eksportuję dane dla serwera…", "Server files in {}: {}": "Pliki dla serwera w {}: {}",
+    "Building the mod pack…": "Buduję paczkę modów…", "Mod pack saved ({}): {}": "Paczka modów zapisana ({}): {}",
+    "Applying the mod pack…": "Nakładam paczkę modów…", "Mod pack applied: {}": "Paczka modów nałożona: {}",
+    "{} pictures in {}": "{} obrazków w {}",
+    "Saved {} (the original is kept as .bak)": "Zapisano {} (oryginał zostaje jako .bak)",
+    "Discard changes": "Odrzuć zmiany", "Forget all unsaved changes?": "Porzucić wszystkie niezapisane zmiany?",
+    "Cannot open": "Nie można otworzyć",
+    "This file could not be read as a NosTale archive.\n\n{}": "Tego pliku nie da się odczytać jako archiwum NosTale.\n\n{}",
+    "Could not open the file.": "Nie udało się otworzyć pliku.", "Saved {}": "Zapisano {}",
+    "Extract failed": "Wypakowanie nie powiodło się", "Extract": "Wypakuj",
+    "Select one or more files first (Ctrl or Shift + click).": "Najpierw zaznacz jeden lub więcej plików (Ctrl lub Shift + klik).",
+    "Not an image archive.\n\n{}": "To nie jest archiwum z obrazkami.\n\n{}", "No pictures": "Brak obrazków",
+    "This archive has no pictures - open it in the Explorer.": "To archiwum nie ma obrazków - otwórz je w Eksploratorze.",
+    "Replace": "Podmień", "Click a picture first.": "Najpierw kliknij obrazek.",
+    "Sprites with many frames can be viewed and saved as PNG, but not replaced yet.":
+        "Sprite'y z wieloma klatkami można oglądać i zapisywać do PNG, ale jeszcze nie podmieniać.",
+    "Not found": "Nie znaleziono",
+    "{} not found.\n\nChoose the NostaleData folder on the Home page.": "Nie znaleziono {}.\n\nWybierz folder NostaleData na stronie Start.",
+    "Cannot read the maps": "Nie można wczytać map",
+    "Path test: that cell is blocked - click a light (walkable) cell.": "Test drogi: to pole jest zablokowane - kliknij jasne pole.",
+    "Path test: now click the end point.": "Test drogi: teraz kliknij punkt końcowy.",
+    "Path test: there is no way between these two points.": "Test drogi: między tymi punktami nie ma przejścia.",
+    "Nothing to undo.": "Nie ma czego cofać.", "Click an object first, then Copy.": "Najpierw kliknij obiekt, potem Kopiuj.",
+    "Nothing copied yet - select an object and press Copy.": "Nic jeszcze nie skopiowano - zaznacz obiekt i naciśnij Kopiuj.",
+    "Files not found": "Nie znaleziono plików",
+    "Missing:\n{}\n\nChoose the NostaleData folder of your client on the Home page.":
+        "Brakuje:\n{}\n\nWybierz folder NostaleData swojego klienta na stronie Start.",
+    "Build failed": "Budowanie nie powiodło się", "Edit": "Edycja",
+    "Pick an item, monster, skill, buff or quest in the list first.":
+        "Najpierw wybierz z listy przedmiot, potwora, umiejętność, buff albo quest.",
+    "Compare failed": "Porównanie nie powiodło się", "Translations": "Tłumaczenia",
+    "No NSlangData_*.NOS files in the game folder.": "W folderze gry nie ma plików NSlangData_*.NOS.",
+    "Build the database first (Database page).": "Najpierw zbuduj bazę danych (strona Baza danych).",
+    "Load the maps first (Load maps).": "Najpierw wczytaj mapy (Wczytaj mapy).",
+    "No sound files found next to the game data.": "Nie znaleziono plików dźwiękowych obok danych gry.",
+    "Search failed": "Szukanie nie powiodło się", "Save first": "Najpierw zapisz",
+    "You have unsaved changes - press Save (or Discard) first.": "Masz niezapisane zmiany - najpierw naciśnij Zapisz (albo Odrzuć).",
+    "Export failed": "Eksport nie powiódł się", "Mod pack": "Paczka modów",
+    "Nothing to pack yet.\n\nA pack holds the difference between your files and their .bak originals - change "
+    "something and save it first.": "Nie ma jeszcze czego pakować.\n\nPaczka to różnica między Twoimi plikami a "
+                                    "oryginałami .bak - najpierw coś zmień i zapisz.",
+    "Mod pack failed": "Paczka modów nie powiodła się", "Mod pack: no differences found.": "Paczka modów: nie znaleziono różnic.",
+    "Apply mod pack": "Nałóż paczkę modów",
+    "{}\n\nIt changes:\n{}\n\nOriginals are kept as .bak. Close the game first. Apply it?":
+        "{}\n\nZmienia:\n{}\n\nOryginały zostają jako .bak. Najpierw zamknij grę. Nałożyć?",
+    "{}\n\nIf the game is running, close it and try again.": "{}\n\nJeśli gra jest włączona, zamknij ją i spróbuj ponownie.",
+    "Export": "Eksport", "Build the database first.": "Najpierw zbuduj bazę danych.", "Tables copied to {}": "Tabele skopiowane do {}",
+    "Cannot save": "Nie można zapisać", "Cannot read the picture": "Nie można odczytać obrazka", "Different size": "Inny rozmiar",
+    "The picture in the game is {} x {} px, yours is {} x {} px.\n\nResize yours to fit?":
+        "Obrazek w grze ma {} x {} px, Twój ma {} x {} px.\n\nZmienić rozmiar Twojego, żeby pasował?",
+    "Cannot replace": "Nie można podmienić", "Character not allowed": "Niedozwolony znak",
+    "The game file uses the {} code page and cannot store “{}”. Use another character.":
+        "Plik gry używa strony kodowej {} i nie zapisze „{}”. Użyj innego znaku.",
+    "Cannot read this map": "Nie można odczytać tej mapy", "Scene": "Scena", "Use whole numbers.": "Używaj liczb całkowitych.",
+    "Object": "Obiekt", "Use numbers, for example 12.5": "Używaj liczb, na przykład 12.5",
+    "Cannot edit": "Nie można edytować", "Cannot copy": "Nie można skopiować",
+    "This is not a mod pack.\n\n{}": "To nie jest paczka modów.\n\n{}",
+    "{} is in use or read-only.\n\nClose the game (and the launcher) and press Save again.":
+        "Plik {} jest w użyciu albo tylko do odczytu.\n\nZamknij grę (i launcher) i naciśnij Zapisz jeszcze raz.",
+    "Check the numbers": "Sprawdź liczby", "Use whole numbers.\n\n{}": "Używaj liczb całkowitych.\n\n{}",
+    "The {} game files cannot store “{}”.": "Pliki gry {} nie zapiszą „{}”.", "Number": "Numer",
+    "Use a whole number that is not taken yet.": "Podaj liczbę całkowitą, która nie jest jeszcze zajęta.",
+    "{}: “{}” cannot be stored in this language's game file.": "{}: „{}” nie da się zapisać w pliku gry tego języka.",
+    "Checking the game data…": "Sprawdzam dane gry…", "Check done: {} errors, {} warnings": "Sprawdzono: {} błędów, {} ostrzeżeń",
+    "Table": "Tabela",
+    "Open Items, Monsters, Skills, Buffs or Quests in the Database first.":
+        "Najpierw otwórz w Bazie danych Przedmioty, Potwory, Umiejętności, Buffy albo Questy.",
+    "Saved {} {}s to {}": "Zapisano {} rekordów ({}) do {}",
+    "Map {} “{}” made from map {} - press Save to write it to the files.":
+        "Mapa {} „{}” zrobiona z mapy {} - naciśnij Zapisz, żeby zapisać do plików.",
+    "Database": "Baza danych", "Build the database first (Database → Build).": "Najpierw zbuduj bazę danych (Baza danych → Zbuduj).",
+    "Check failed": "Sprawdzanie nie powiodło się", "Import": "Import",
+    "The table is the same as the game data - nothing to change.": "Tabela jest taka sama jak dane gry - nie ma czego zmieniać.",
+    "Took back {} change{} - press Save to write the file": "Cofnięto zmian: {}{} - naciśnij Zapisz, żeby zapisać plik",
+    "These changes are already taken back.": "Te zmiany są już cofnięte.", "New map": "Nowa mapa",
+    "Load the maps and open the map you want to copy first.": "Najpierw wczytaj mapy i otwórz mapę, którą chcesz skopiować.",
+    "Reading the maps… open the server world again in a moment.": "Wczytuję mapy… za chwilę otwórz świat serwera jeszcze raz.",
+    "Server world saved to {}": "Świat serwera zapisany w {}", "Check": "Sprawdź", "Nothing wrong found.": "Nie znaleziono błędów.",
+    "{}\n\nApply?": "{}\n\nZastosować?", "History": "Historia", "Pick one or more rows first.": "Najpierw zaznacz jeden lub więcej wierszy.",
+    "Map": "Mapa", "Map {} has no walk grid.": "Mapa {} nie ma pól chodzenia.",
+    "Exported the server world to {} (and .json next to it)": "Świat serwera wyeksportowany do {} (i plik .json obok)",
+    "Server world": "Świat serwera", "Save the changes?": "Zapisać zmiany?",
+    "Use numbers in the level, number and amount boxes.": "W polach poziomu, numeru i ilości wpisz liczby.",
+    "{} of these were changed again later. Taking them back also removes those later changes.\n\nGo on?":
+        "{} z nich zmieniono później jeszcze raz. Cofnięcie usunie też te późniejsze zmiany.\n\nKontynuować?",
+    "Recipes": "Receptury", "Undone - map {}{}": "Cofnięto - mapa {}{}", "Ready.": "Gotowe.",
+    "✎  {} unsaved changes · {}": "✎  Niezapisane zmiany: {} · {}", "✎  {} unsaved change · {}": "✎  Niezapisana zmiana: {} · {}",
+    "{} numbers in {} {}s will change.": "Zmieni się {} liczb w {} rekordach ({}).",
+    "{} numbers in {} {}s will change, and {} names.": "Zmieni się {} liczb w {} rekordach ({}) i {} nazw.",
+}
+MSG_TABLES = {"pl": MSG_PL}
 TABLES = {"pl": PL}
 
 
@@ -161,3 +350,64 @@ STRINGS = TABLES.get(LANG, {})
 
 def T(text: str) -> str:
     return STRINGS.get(text, text)
+
+
+def _compile(table: dict):
+    import re
+    out = []
+    for en, loc in table.items():
+        if "{}" not in en:
+            continue
+        pat = "(.*?)".join(re.escape(x) for x in en.split("{}"))
+        out.append((len(en), re.compile(pat, re.S), loc))
+    out.sort(key=lambda t: -t[0])
+    return out
+
+
+_MSG = MSG_TABLES.get(LANG, {})
+_PATTERNS = _compile(_MSG)
+
+
+def M(text):
+    """Translate a finished message (status bar, message box) - also when it has changing parts in it."""
+    if not _MSG or not isinstance(text, str) or not text:
+        return text
+    if text in _MSG:
+        return _MSG[text]
+    if text in STRINGS:
+        return STRINGS[text]
+    for _, rx, loc in _PATTERNS:
+        m = rx.fullmatch(text)
+        if m:
+            try:
+                return loc.format(*m.groups())
+            except (IndexError, KeyError):
+                return text
+    return text
+
+
+class Boxes:
+    """tkinter.messagebox with translated titles and texts."""
+    def __init__(self, real) -> None:
+        self._real = real
+
+    def _call(self, name, title=None, message=None, **kw):
+        return getattr(self._real, name)(M(title), M(message), **kw)
+
+    def showerror(self, title=None, message=None, **kw):
+        return self._call("showerror", title, message, **kw)
+
+    def showinfo(self, title=None, message=None, **kw):
+        return self._call("showinfo", title, message, **kw)
+
+    def showwarning(self, title=None, message=None, **kw):
+        return self._call("showwarning", title, message, **kw)
+
+    def askyesno(self, title=None, message=None, **kw):
+        return self._call("askyesno", title, message, **kw)
+
+    def askokcancel(self, title=None, message=None, **kw):
+        return self._call("askokcancel", title, message, **kw)
+
+    def askyesnocancel(self, title=None, message=None, **kw):
+        return self._call("askyesnocancel", title, message, **kw)

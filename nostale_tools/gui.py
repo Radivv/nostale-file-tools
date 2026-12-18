@@ -24,8 +24,11 @@ from tkinter import filedialog, messagebox, ttk
 from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash,
                zlibnos)
 
-from . import i18n
-from .i18n import T
+from . import bulk, checks, history, i18n, world
+from .gui_tools import ToolsMixin
+from .i18n import M, T
+
+messagebox = i18n.Boxes(messagebox)
 
 UI, MONO = ("Segoe UI", "Consolas") if sys.platform == "win32" else ("DejaVu Sans", "DejaVu Sans Mono")
 BG, SIDE, PANEL, FIELD, LINE = "#121419", "#0d0f13", "#1b1e25", "#232731", "#2f3440"
@@ -109,7 +112,13 @@ def text_encoding(name: str) -> str:
     return "cp1252" if low.startswith("_code_") or low.startswith("const") else "cp1250"
 
 
-class App(tk.Tk):
+class StatusVar(tk.StringVar):
+    """The status line: every message goes through the translation table."""
+    def set(self, value):  # noqa: A003
+        super().set(M(value))
+
+
+class App(ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -130,7 +139,7 @@ class App(tk.Tk):
         self.side.pack_propagate(False)
         self.main = tk.Frame(self, bg=BG)
         self.main.pack(side="left", fill="both", expand=True)
-        self.status = tk.StringVar(value="Ready.")
+        self.status = StatusVar(value=M("Ready."))
         bar = tk.Frame(self.main, bg=PANEL)
         bar.pack(side="bottom", fill="x")
         self.status_lbl = tk.Label(bar, textvariable=self.status, bg=PANEL, fg=DIM, anchor="w", font=(UI, 9),
@@ -251,7 +260,7 @@ class App(tk.Tk):
             t.column("#0", width=40, stretch=False, anchor="center")
             t.heading("#0", text="")
         for c, w in zip(columns, widths):
-            t.heading(c, text=c, command=lambda c=c: self._sort(t, c))
+            t.heading(c, text=T(c), command=lambda c=c: self._sort(t, c))
             t.column(c, width=w, stretch=(w >= 200), anchor="w")
         bar = ttk.Scrollbar(box, orient="vertical", command=t.yview)
         t.configure(yscrollcommand=bar.set)
@@ -437,6 +446,9 @@ class App(tk.Tk):
         self.button(row3, "Compare two clients…", self.compare_clients, "search").pack(side="left", padx=(0, 8))
         self.button(row3, "Translations…", self.open_translations, "globe").pack(side="left", padx=8)
         self.button(row3, "Tables for Client Studio", self.studio_tables, "database").pack(side="left", padx=8)
+        b = self.button(row3, "More tools ▾", None, "build")
+        b.configure(command=lambda b=b: self.tools_menu(b))
+        b.pack(side="left", padx=8)
 
     def _draw_hero(self) -> None:
         c = self.hero
@@ -610,7 +622,7 @@ class App(tk.Tk):
         files = ", ".join(os.path.basename(p) for p in self.dirty)
         if len(files) > 34:
             files = f"{len(self.dirty)} files"
-        self.dirty_lbl.configure(text=f"✎  {n} unsaved change{'s' if n > 1 else ''} · {files}")
+        self.dirty_lbl.configure(text=M(f"✎  {n} unsaved change{'s' if n > 1 else ''} · {files}"))
         if len(self.dirty) == 1:
             self.btn_save_as.pack(side="right", padx=4, pady=3)
         else:
@@ -638,6 +650,7 @@ class App(tk.Tk):
                 backup = path + ".bak"
                 if not os.path.exists(backup):
                     shutil.copy2(path, backup)
+                self._note_history(path)
                 self._write(path, path)
             except PermissionError:
                 messagebox.showerror("Cannot save", f"{os.path.basename(path)} is in use or read-only.\n\n"
@@ -654,6 +667,21 @@ class App(tk.Tk):
             self.status.set(f"Saved {', '.join(done)} (the original is kept as .bak)")
             if rebuild and self.db and not self.dirty:
                 self.build_db()
+
+    def history_path(self) -> str:
+        return history.path_for(CACHE, self.game_dir.get())
+
+    def _note_history(self, path: str) -> None:
+        """Before a text archive is overwritten: remember which records and lines are about to change."""
+        try:
+            if path in self.raw_files or path not in self.cache or self.cache[path][0]:
+                return
+            self.flush_pending(path)
+            changes = history.diff_entries(list(nos.read_archive(path)), self.cache[path][1])
+            note = "; ".join(dict.fromkeys(self.dirty.get(path, {}).get("what", [])))[:300]
+            history.add(self.history_path(), os.path.basename(path), changes, note)
+        except Exception as e:  # noqa: BLE001  - the history must never stop a save
+            print("history:", e)
 
     def save_as(self) -> None:
         if len(self.dirty) != 1:
@@ -1281,6 +1309,9 @@ class App(tk.Tk):
         self.button(right, "Undo", self.map_undo, None, "Ghost.TButton").pack(side="right", padx=(8, 0))
         self.button(right, "Load maps", self.maps_load, "open", "Accent.TButton").pack(side="right")
         self.button(right, "Overview", self.maps_overview, None, "Ghost.TButton").pack(side="right", padx=(0, 8))
+        mb = self.button(right, "More ▾", None, None, "Ghost.TButton")
+        mb.configure(command=lambda: self.maps_menu(mb))
+        mb.pack(side="right", padx=(0, 8))
         body = tk.Frame(page, bg=BG)
         body.pack(fill="both", expand=True, padx=26, pady=(0, 14))
 
@@ -1995,6 +2026,9 @@ class App(tk.Tk):
         right = self.header(page, "database", "Database",
                             "Items, monsters, drops, quests, skills, buffs and maps - linked together.")
         self.button(right, "Export tables…", self.export_db, "export").pack(side="right", padx=(8, 0))
+        tb = self.button(right, "Tools ▾", None, None, "Ghost.TButton")
+        tb.configure(command=lambda: self.tools_menu(tb))
+        tb.pack(side="right", padx=(8, 0))
         self.btn_build = self.button(right, "Build", self.build_db, "build", "Accent.TButton")
         self.btn_build.pack(side="right", padx=8)
         self.db_lang_box = ttk.Combobox(right, state="readonly", width=13,
@@ -2360,13 +2394,11 @@ class App(tk.Tk):
 
     def _selected_game_object(self):
         sel = self.db_tree.selection() if self.db else ()
-        if not sel or self.db_cat not in ("items", "looks", "monsters", "drops"):
-            messagebox.showinfo("Edit", "Pick an item or a monster in the list first.")
+        if not sel or self.db_cat not in gameedit.CAT_KIND:
+            messagebox.showinfo("Edit", "Pick an item, monster, skill, buff or quest in the list first.")
             return None
         r = self.db[self.db_cat][1][int(sel[0])]
-        if self.db_cat in ("items", "looks"):
-            return "item", (r[0] if self.db_cat == "items" else r[1])
-        return "monster", r[0]
+        return gameedit.CAT_KIND[self.db_cat], (r[1] if self.db_cat == "looks" else r[0])
 
     def edit_selected(self) -> None:
         got = self._selected_game_object()
@@ -2383,21 +2415,22 @@ class App(tk.Tk):
                 self.drops_of.setdefault(r[0], []).append((v, ch, am))
                 self.dropped_by.setdefault(v, []).append((r[0], ch, am))
 
-    def _after_game_edit(self, kind: str, vnum: str) -> None:
+    def _after_game_edit(self, kind: str, vnum: str, refresh: bool = True) -> None:
         """Refresh the in-memory database for one changed or new record."""
         vnum = str(vnum)
-        file, table, fn, cat = (("Item.dat", "Item", gamedata.item, "items") if kind == "item"
-                                else ("monster.dat", "monster", gamedata.monster, "monsters"))
+        info = gameedit.KINDS[kind]
+        file, table, fn, cat = info["file"], info["table"], info["fn"], info["cat"]
         _, dat = self.dat_file(file)
         rec = dat.record(vnum)
         d = fn(rec)
         _, lf = self.lang_file(self.db_lang or "uk", table)
         d["name"] = lf.get(d.pop("name_key", "")) if lf else ""
-        desc = lf.get(d.pop("desc_key", "")) if lf and d.get("desc_key") else ""
+        desc = lf.get(d.get("desc_key", "")) if lf and d.get("desc_key") else ""
         d.pop("desc_key", None)
         if desc:
             d["description"] = desc.replace("[n]", "\n").strip()
-        self.gd.setdefault("items" if kind == "item" else "monsters", {})[vnum] = d
+        if info["gd"]:
+            self.gd.setdefault(info["gd"], {})[vnum] = d
 
         def upsert(key, match_col, row):
             rows = self.db.setdefault(key, ([], []))[1]
@@ -2415,15 +2448,25 @@ class App(tk.Tk):
                 if r[1] == vnum:
                     r[2] = d["name"]
             self._icon_names_cache = None
+        elif kind == "skill":
+            upsert("skills", 0, [vnum, str(d.get("cast_id", 0)), d["name"]])
+        elif kind == "buff":
+            upsert("cards", 0, [vnum, "0", d["name"]])
+        elif kind == "quest":
+            upsert("quests", 0, [vnum, (d.get("description") or d["name"]).replace("\n", " ")])
         else:
             self.mon_by[vnum] = upsert("monsters", 0, [vnum, str(d["level"]), d["name"]])
             drops = ";".join(f"{x['item']}:{round(x['chance_percent'] * 1000)}:{x['amount']}"
                              for x in d.get("drops", []))
             upsert("drops", 0, [vnum, str(d["level"]), drops])
             self._index_drops()
+        if not refresh:
+            return
         for key, (_, _, cnt) in self.cat_rows.items():
             cnt.configure(text=f"{len(self.db.get(key, ([], []))[1]):,}")
         self.db_fill()
+        if self.db_cat not in self.db:
+            return
         col = 1 if self.db_cat == "looks" else 0
         idx = next((i for i, r in enumerate(self.db[self.db_cat][1]) if r[col] == vnum), None)
         if idx is not None and not self.db_tree.exists(str(idx)):
@@ -2436,13 +2479,13 @@ class App(tk.Tk):
 
     def open_editor(self, kind: str, vnum: str) -> None:
         vnum = str(vnum)
-        file, table, shown_fn = (("Item.dat", "Item", gamedata.item) if kind == "item"
-                                 else ("monster.dat", "monster", gamedata.monster))
+        info = gameedit.KINDS[kind]
+        file, table, shown_fn = info["file"], info["table"], info["fn"]
         try:
             path, dat = self.dat_file(file)
             if vnum not in dat.index:
                 raise KeyError(f"{kind} {vnum} is not in {file}")
-            fields = gameedit.item_fields(dat, vnum) if kind == "item" else gameedit.MONSTER_FIELDS
+            fields = gameedit.fields_for(kind, dat, vnum)
             rec = dat.record(vnum)
             old = gameedit.read(dat, vnum, fields, shown_fn(rec))
         except Exception as e:  # noqa: BLE001
@@ -2450,7 +2493,7 @@ class App(tk.Tk):
             return
         lc = self.db_lang or "uk"
         lpath, lf = self.lang_file(lc, table)
-        name_key, desc_key = (rec.get("NAME") or [""])[0], rec.get("_desc", "")
+        name_key, desc_key = gameedit.text_keys(kind, rec)
         old_name = lf.get(name_key) if lf else ""
         old_desc = lf.get(desc_key).replace("[n]", "\n") if lf and desc_key else ""
         old_drops = gameedit.get_drops(dat, vnum) if kind == "monster" else []
@@ -2460,15 +2503,16 @@ class App(tk.Tk):
         win.configure(bg=BG)
         win.transient(self)
         self._editor = win
-        tk.Label(win, text=f"{'Item' if kind == 'item' else 'Monster'} #{vnum}", bg=BG, fg=ACCENT,
+        tk.Label(win, text=f"{T(info['title'])} #{vnum}", bg=BG, fg=ACCENT,
                  font=(UI, 13, "bold")).pack(anchor="w", padx=18, pady=(14, 6))
         top = tk.Frame(win, bg=BG)
         top.pack(fill="x", padx=18)
-        tk.Label(top, text=f"Name ({lc})", bg=BG, fg=DIM, font=(UI, 9)).grid(row=0, column=0, sticky="w")
+        tk.Label(top, text=f"{T('Title') if kind == 'quest' else T('Name')} ({lc})", bg=BG, fg=DIM,
+                 font=(UI, 9)).grid(row=0, column=0, sticky="w")
         v_name = tk.StringVar(value=old_name)
         ttk.Entry(top, textvariable=v_name, width=52).grid(row=0, column=1, sticky="we", padx=8, pady=3)
         t_desc = None
-        if kind == "item":
+        if kind == "item" or (desc_key and lf is not None and desc_key in lf.index):
             tk.Label(top, text=T("Description"), bg=BG, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="nw")
             t_desc = tk.Text(top, width=52, height=3, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat",
                              font=(UI, 10), wrap="word", highlightthickness=0)
@@ -2499,6 +2543,12 @@ class App(tk.Tk):
                     var = tk.StringVar(value=f"{shown:g}" if isinstance(shown, float) else str(shown))
                     ttk.Entry(grid, textvariable=var, width=12).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
             widgets[fid] = var
+        if kind == "quest":
+            shared = sum(1 for v in dat.index if (dat.record(v).get("TITLE") or [""])[0] == name_key) if name_key else 0
+            tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left", wraplength=560,
+                     text=(f"The title is shared by {shared} quests - changing it changes all of them. " if shared > 1
+                           else "") + "What the goal numbers mean depends on the quest type (monster or item number, "
+                          "amount…). Prizes are numbers from qstprize.dat.").pack(anchor="w", padx=18)
         if kind == "item":
             tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left",
                      text="Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist "
@@ -2572,7 +2622,7 @@ class App(tk.Tk):
         if not got:
             return
         kind, vnum = got
-        file, table = ("Item.dat", "Item") if kind == "item" else ("monster.dat", "monster")
+        file, table = gameedit.KINDS[kind]["file"], gameedit.KINDS[kind]["table"]
         try:
             path, dat = self.dat_file(file)
         except Exception as e:  # noqa: BLE001
@@ -2580,7 +2630,9 @@ class App(tk.Tk):
             return
         _, lf0 = self.lang_file(self.db_lang or "uk", table)
         rec = dat.record(vnum)
-        name_key, desc_key = (rec.get("NAME") or [""])[0], rec.get("_desc", "")
+        name_key, desc_key = gameedit.text_keys(kind, rec)
+        if not desc_key.startswith("zts"):
+            desc_key = ""
         win = tk.Toplevel(self)
         win.title(f"New {kind} from #{vnum}")
         win.configure(bg=BG)
@@ -2628,6 +2680,7 @@ class App(tk.Tk):
             win.destroy()
             if self.db_cat in ("looks", "drops"):
                 self.db_show("items" if kind == "item" else "monsters")
+            self.db_rows_changed = True
             self.db_filter.set("")
             self._after_game_edit(kind, str(new))
             self.open_editor(kind, str(new))
