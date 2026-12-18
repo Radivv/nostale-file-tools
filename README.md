@@ -10,6 +10,8 @@ Pure Python 3.10+, standard library only, no install needed. Made by **RG.LAB** 
 
 > This project does not contain any game files or any data taken from them. You need your own copy of the game client.
 
+![nostale-file-tools in a terminal](docs/terminal.png)
+
 ## Usage
 
 ```bash
@@ -50,6 +52,10 @@ maps.txt              404 rows
 | `skills.txt` | vnum, cast id, name |
 | `cards.txt` | id, 0, effect name (buffs / debuffs) |
 | `maps.txt` | first map id, last map id, name |
+
+A few rows of the generated tables (screenshot from my own client; the tables themselves are not part of this repository):
+
+![Generated tables](docs/tables.png)
 
 It can also be used as a library:
 
