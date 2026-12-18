@@ -6,7 +6,7 @@ Small Python tools for the data files of the **NosTale** game client (the `.NOS`
 - **unpack** an archive and decode every file to plain text
 - **names** - build clean, tab separated tables of item, monster, quest, skill, card, costume and map names in any client language
 
-Pure Python 3.9+, standard library only, no install needed. Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
+Pure Python 3.10+, standard library only, no install needed. Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
 
 > This project does not contain any game files or any data taken from them. You need your own copy of the game client.
 
