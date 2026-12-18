@@ -5,12 +5,15 @@
   splash <EWSF.EWS> <out_dir>                   save the start-up pictures of the client
   names  <gtd_dir> <lang_dir> <out_dir> [lang]  build name tables (lang: uk, de, fr, es, it, pl, cz, tr, ...)
   gamedata <gtd_dir> <lang_dir> <out.json> [lang]  full item / monster / skill / buff data as JSON
+  server-export <NostaleData> <out_dir> [lang]   decoded data, language files and map grids for a server
+  modpack-create <game_folder> <out.ntmod> [name]  pack every change (files that have a .bak) into one file
+  modpack-apply  <pack.ntmod> <game_folder>        put a pack on a client (originals kept as .bak)
   gui    [archive.NOS]                          open the window (also when started with no command)
 """
 import argparse
 import sys
 
-from . import __version__, gamedata, names, nos, splash, zlibnos
+from . import __version__, gamedata, modpack, names, nos, splash, zlibnos
 
 
 def main(argv=None) -> int:
@@ -37,6 +40,18 @@ def main(argv=None) -> int:
     a.add_argument("lang_dir")
     a.add_argument("out_json")
     a.add_argument("lang", nargs="?", default="uk")
+
+    a = sub.add_parser("server-export", help="decoded data, language files and map grids for a server")
+    a.add_argument("data_dir")
+    a.add_argument("out_dir")
+    a.add_argument("lang", nargs="?", default="uk")
+    a = sub.add_parser("modpack-create", help="pack every change (files that have a .bak) into one file")
+    a.add_argument("game_dir")
+    a.add_argument("out_pack")
+    a.add_argument("name", nargs="?", default="")
+    a = sub.add_parser("modpack-apply", help="put a mod pack on a client")
+    a.add_argument("pack")
+    a.add_argument("game_dir")
 
     a = sub.add_parser("splash", help="save the start-up pictures stored in EWSF.EWS")
     a.add_argument("ewsf")
@@ -68,6 +83,17 @@ def main(argv=None) -> int:
         data = gamedata.build(args.gtd_dir, args.lang_dir, args.lang)
         gamedata.save(data, args.out_json)
         print(", ".join(f"{len(v)} {k}" for k, v in data.items() if isinstance(v, list)), "->", args.out_json)
+    elif args.cmd == "server-export":
+        for k, v in modpack.server_export(args.data_dir, args.out_dir, args.lang).items():
+            print(f"{k:16} {v}")
+    elif args.cmd == "modpack-create":
+        res = modpack.create(modpack.find_pairs(args.game_dir), args.out_pack, args.name)
+        for k, v in res.items():
+            print(f"{k:32} {v}")
+        print("nothing changed" if not res else f"-> {args.out_pack}")
+    elif args.cmd == "modpack-apply":
+        for k, v in modpack.apply(args.pack, args.game_dir).items():
+            print(f"{k:32} {v}")
     elif args.cmd == "splash":
         files = splash.extract(args.ewsf, args.out_dir)
         print(f"{len(files)} pictures -> {args.out_dir}")

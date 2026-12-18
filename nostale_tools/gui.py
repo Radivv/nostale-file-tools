@@ -21,7 +21,8 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
-from . import __version__, client, gamedata, icons, maps, names, nos, splash, zlibnos
+from . import (__version__, client, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash,
+               zlibnos)
 
 UI, MONO = ("Segoe UI", "Consolas") if sys.platform == "win32" else ("DejaVu Sans", "DejaVu Sans Mono")
 BG, SIDE, PANEL, FIELD, LINE = "#121419", "#0d0f13", "#1b1e25", "#232731", "#2f3440"
@@ -143,6 +144,9 @@ class App(tk.Tk):
         self.dirty: dict[str, dict] = {}
         self.cache: dict[str, tuple] = {}
         self.raw_files: dict[str, bytes] = {}
+        self.pending: dict[tuple, tuple] = {}
+        self.gd: dict = {"items": {}, "monsters": {}, "skills": {}, "buffs": {}}
+        self.items_by, self.mon_by, self.icon_of, self.slot_of = {}, {}, {}, {}
 
         self.pages: dict[str, tk.Frame] = {}
         self.pages_box = tk.Frame(self.main, bg=BG)
@@ -419,6 +423,11 @@ class App(tk.Tk):
         self.button(row, "Browse item icons", lambda: (self.show("gallery"), self.gallery_open("NSipData.NOS")),
                     "items").pack(side="left", padx=8)
         self.button(row, "Search everything", lambda: self.show("search"), "search").pack(side="left", padx=8)
+        row2 = tk.Frame(qa, bg=BG)
+        row2.pack(anchor="w", pady=(8, 0))
+        self.button(row2, "Export for server…", self.server_export, "export").pack(side="left", padx=(0, 8))
+        self.button(row2, "Create mod pack…", self.modpack_create, "archive").pack(side="left", padx=8)
+        self.button(row2, "Apply mod pack…", self.modpack_apply, "open").pack(side="left", padx=8)
 
     def _draw_hero(self) -> None:
         c = self.hero
@@ -599,6 +608,7 @@ class App(tk.Tk):
             with open(tmp, "wb") as f:
                 f.write(self.raw_files[path])
         else:
+            self.flush_pending(path)
             kind, entries = self.cache[path]
             if kind:
                 zlibnos.write_archive(tmp, zlibnos.header_of(path), entries)
@@ -626,8 +636,9 @@ class App(tk.Tk):
             del self.dirty[path]
         self.update_dirty_bar()
         if done:
-            self.status.set(f"Saved {', '.join(done)} (the original is kept as .bak)" +
-                            ("  ·  rebuild the database to see the new names" if rebuild else ""))
+            self.status.set(f"Saved {', '.join(done)} (the original is kept as .bak)")
+            if rebuild and self.db and not self.dirty:
+                self.build_db()
 
     def save_as(self) -> None:
         if len(self.dirty) != 1:
@@ -651,6 +662,8 @@ class App(tk.Tk):
         for path in list(self.dirty):
             self.cache.pop(path, None)
             self.raw_files.pop(path, None)
+            for k in [k for k in self.pending if k[0] == path]:
+                del self.pending[k]
             del self.dirty[path]
         self.update_dirty_bar()
         if self.ex_path:
@@ -667,6 +680,8 @@ class App(tk.Tk):
             self.maps_load()
             if mid is not None:
                 self.after(1500, lambda: self.map_open(mid))
+        if self.db:
+            self.load_db(self.db_dir, self.db_lang)
         self.status.set("Changes discarded.")
 
     def read_picture_file(self, title: str):
@@ -754,6 +769,7 @@ class App(tk.Tk):
                 break
 
     def preview(self) -> None:
+        self.flush_pending(self.ex_path)
         sel = self.ex_tree.selection()
         if not sel:
             return
@@ -1874,6 +1890,10 @@ class App(tk.Tk):
         self.dt_title.pack(fill="x")
         self.dt_cat = tk.Label(tt, text="pick a row", bg=PANEL, fg=DIM, font=(UI, 9), anchor="w")
         self.dt_cat.pack(fill="x")
+        eb = tk.Frame(det, bg=PANEL)
+        eb.pack(fill="x", padx=14, pady=(0, 6))
+        self.button(eb, "Edit…", self.edit_selected, None, "Accent.TButton").pack(side="left")
+        self.button(eb, "New from this…", self.duplicate_selected, None, "Small.TButton").pack(side="left", padx=6)
         self.dt_fields = tk.Text(det, bg=PANEL, fg=TEXT, relief="flat", height=8, font=(UI, 9), wrap="word",
                                  highlightthickness=0, borderwidth=0, padx=2, tabs=("120",), cursor="arrow")
         self.dt_fields.tag_configure("k", foreground=DIM)
@@ -2139,6 +2159,406 @@ class App(tk.Tk):
                 v = fmt.format(v)
             out.append((label, v))
         return out
+
+    # ======================================================== game data editing
+    def _entry(self, arc_path: str, name: str):
+        path, _, entries = self._read_any(arc_path)
+        return path, next((x for x in entries if getattr(x, "name", "").lower() == name.lower()), None)
+
+    def dat_file(self, name: str):
+        path, e = self._entry(self.gpath("NSgtdData.NOS"), name)
+        if e is None:
+            raise FileNotFoundError(f"{name} not found in NSgtdData.NOS")
+        key = (path, e.name)
+        if key not in self.pending:
+            self.pending[key] = (e, datedit.DatFile(nos.decode(e)))
+        return path, self.pending[key][1]
+
+    def lang_file(self, lc: str, table: str):
+        arc = self.gpath(f"NSlangData_{lc.upper()}.NOS")
+        if not os.path.isfile(arc):
+            return None, None
+        path, e = self._entry(arc, f"_code_{lc}_{table}.txt")
+        if e is None:
+            return None, None
+        key = (path, e.name)
+        if key not in self.pending:
+            self.pending[key] = (e, datedit.LangFile(nos.decode(e), names.ENCODINGS.get(lc, "cp1252")))
+        return path, self.pending[key][1]
+
+    def flush_pending(self, path: str | None = None) -> None:
+        for (p, _), (e, f) in self.pending.items():
+            if (path is None or p == path) and f.changed:
+                e.data = nos.encode(e.is_dat, f.to_bytes())
+                f.changed = False
+
+    def _selected_game_object(self):
+        sel = self.db_tree.selection() if self.db else ()
+        if not sel or self.db_cat not in ("items", "looks", "monsters", "drops"):
+            messagebox.showinfo("Edit", "Pick an item or a monster in the list first.")
+            return None
+        r = self.db[self.db_cat][1][int(sel[0])]
+        if self.db_cat in ("items", "looks"):
+            return "item", (r[0] if self.db_cat == "items" else r[1])
+        return "monster", r[0]
+
+    def edit_selected(self) -> None:
+        got = self._selected_game_object()
+        if got:
+            self.open_editor(*got)
+
+    def _index_drops(self) -> None:
+        self.drops_of, self.dropped_by = {}, {}
+        for r in self.db.get("drops", ([], []))[1]:
+            if len(r) < 3 or not r[2]:
+                continue
+            for d in r[2].split(";"):
+                v, ch, am = (d.split(":") + ["", "", ""])[:3]
+                self.drops_of.setdefault(r[0], []).append((v, ch, am))
+                self.dropped_by.setdefault(v, []).append((r[0], ch, am))
+
+    def _after_game_edit(self, kind: str, vnum: str) -> None:
+        """Refresh the in-memory database for one changed or new record."""
+        vnum = str(vnum)
+        file, table, fn, cat = (("Item.dat", "Item", gamedata.item, "items") if kind == "item"
+                                else ("monster.dat", "monster", gamedata.monster, "monsters"))
+        _, dat = self.dat_file(file)
+        rec = dat.record(vnum)
+        d = fn(rec)
+        _, lf = self.lang_file(self.db_lang or "uk", table)
+        d["name"] = lf.get(d.pop("name_key", "")) if lf else ""
+        desc = lf.get(d.pop("desc_key", "")) if lf and d.get("desc_key") else ""
+        d.pop("desc_key", None)
+        if desc:
+            d["description"] = desc.replace("[n]", "\n").strip()
+        self.gd.setdefault("items" if kind == "item" else "monsters", {})[vnum] = d
+
+        def upsert(key, match_col, row):
+            rows = self.db.setdefault(key, ([], []))[1]
+            for r in rows:
+                if r[match_col] == vnum:
+                    r[:] = row
+                    return r
+            rows.append(row)
+            return row
+        if kind == "item":
+            self.items_by[vnum] = upsert("items", 0, [vnum, str(d["price"]), d["name"]])
+            upsert("item_icons", 0, [vnum, str(d["icon"])])
+            self.icon_of[vnum] = str(d["icon"])
+            for r in self.db.get("looks", ([], []))[1]:
+                if r[1] == vnum:
+                    r[2] = d["name"]
+            self._icon_names_cache = None
+        else:
+            self.mon_by[vnum] = upsert("monsters", 0, [vnum, str(d["level"]), d["name"]])
+            drops = ";".join(f"{x['item']}:{round(x['chance_percent'] * 1000)}:{x['amount']}"
+                             for x in d.get("drops", []))
+            upsert("drops", 0, [vnum, str(d["level"]), drops])
+            self._index_drops()
+        for key, (_, _, cnt) in self.cat_rows.items():
+            cnt.configure(text=f"{len(self.db.get(key, ([], []))[1]):,}")
+        self.db_fill()
+        col = 1 if self.db_cat == "looks" else 0
+        idx = next((i for i, r in enumerate(self.db[self.db_cat][1]) if r[col] == vnum), None)
+        if idx is not None and not self.db_tree.exists(str(idx)):
+            self.db_filter.set("")
+        for i, r in enumerate(self.db[self.db_cat][1]):
+            if r[col] == vnum and self.db_tree.exists(str(i)):
+                self.db_tree.selection_set(str(i))
+                self.db_tree.see(str(i))
+                break
+
+    def open_editor(self, kind: str, vnum: str) -> None:
+        vnum = str(vnum)
+        file, table, shown_fn = (("Item.dat", "Item", gamedata.item) if kind == "item"
+                                 else ("monster.dat", "monster", gamedata.monster))
+        try:
+            path, dat = self.dat_file(file)
+            if vnum not in dat.index:
+                raise KeyError(f"{kind} {vnum} is not in {file}")
+            fields = gameedit.item_fields(dat, vnum) if kind == "item" else gameedit.MONSTER_FIELDS
+            rec = dat.record(vnum)
+            old = gameedit.read(dat, vnum, fields, shown_fn(rec))
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Cannot edit", str(e))
+            return
+        lc = self.db_lang or "uk"
+        lpath, lf = self.lang_file(lc, table)
+        name_key, desc_key = (rec.get("NAME") or [""])[0], rec.get("_desc", "")
+        old_name = lf.get(name_key) if lf else ""
+        old_desc = lf.get(desc_key).replace("[n]", "\n") if lf and desc_key else ""
+        old_drops = gameedit.get_drops(dat, vnum) if kind == "monster" else []
+
+        win = tk.Toplevel(self)
+        win.title(f"Edit {kind} #{vnum}")
+        win.configure(bg=BG)
+        win.transient(self)
+        self._editor = win
+        tk.Label(win, text=f"{'Item' if kind == 'item' else 'Monster'} #{vnum}", bg=BG, fg=ACCENT,
+                 font=(UI, 13, "bold")).pack(anchor="w", padx=18, pady=(14, 6))
+        top = tk.Frame(win, bg=BG)
+        top.pack(fill="x", padx=18)
+        tk.Label(top, text=f"Name ({lc})", bg=BG, fg=DIM, font=(UI, 9)).grid(row=0, column=0, sticky="w")
+        v_name = tk.StringVar(value=old_name)
+        ttk.Entry(top, textvariable=v_name, width=52).grid(row=0, column=1, sticky="we", padx=8, pady=3)
+        t_desc = None
+        if kind == "item":
+            tk.Label(top, text="Description", bg=BG, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="nw")
+            t_desc = tk.Text(top, width=52, height=3, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat",
+                             font=(UI, 10), wrap="word", highlightthickness=0)
+            t_desc.insert("1.0", old_desc)
+            t_desc.grid(row=1, column=1, sticky="we", padx=8, pady=3)
+        grid = self.card(win)
+        grid.pack(fill="x", padx=18, pady=10)
+        widgets = {}
+        half = (len(fields) + 1) // 2
+        for i, (fid, label, fkind, _, _, extra) in enumerate(fields):
+            if fid not in old:
+                continue
+            r, c = i % half, (i // half) * 2
+            if fkind == "flag":
+                var = tk.BooleanVar(value=old[fid])
+                tk.Checkbutton(grid, text=label, variable=var, bg=PANEL, fg=TEXT, selectcolor=FIELD,
+                               activebackground=PANEL, activeforeground=TEXT, font=(UI, 10),
+                               highlightthickness=0).grid(row=r, column=c, columnspan=2, sticky="w", padx=12, pady=2)
+            else:
+                tk.Label(grid, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=c, sticky="w",
+                                                                                padx=(12, 6), pady=3)
+                if fkind == "choice":
+                    var = tk.StringVar(value=extra.get(old[fid], str(old[fid])))
+                    ttk.Combobox(grid, textvariable=var, values=list(extra.values()), state="readonly",
+                                 width=10).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
+                else:
+                    shown = old[fid]
+                    var = tk.StringVar(value=f"{shown:g}" if isinstance(shown, float) else str(shown))
+                    ttk.Entry(grid, textvariable=var, width=12).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
+            widgets[fid] = var
+        if kind == "item":
+            tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left",
+                     text="Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist "
+                          "- add the numbers up.").pack(anchor="w", padx=18)
+        t_drops = None
+        if kind == "monster":
+            tk.Label(win, text="Drops - one per line: item number, chance in %, amount (up to 20)", bg=BG, fg=DIM,
+                     font=(UI, 9)).pack(anchor="w", padx=18)
+            t_drops = tk.Text(win, width=60, height=7, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat",
+                              font=(MONO, 10), highlightthickness=0)
+            for item, chance, amount in old_drops:
+                nm = self.items_by.get(str(item), ["", "", ""])[2]
+                t_drops.insert("end", f"{item}  {chance:g}  {amount}    # {nm}\n")
+            t_drops.pack(fill="x", padx=18, pady=(2, 6))
+            tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left",
+                     text="HP, XP, damage and defence: type the final number you want - the tool works out the rest."
+                     ).pack(anchor="w", padx=18)
+
+        def save() -> None:
+            new = {}
+            try:
+                for fid, label, fkind, _, _, extra in fields:
+                    if fid not in widgets:
+                        continue
+                    raw = widgets[fid].get()
+                    if fkind == "flag":
+                        new[fid] = bool(raw)
+                    elif fkind == "choice":
+                        new[fid] = next((k for k, v in extra.items() if v == raw), old[fid])
+                    elif fkind == "scaled":
+                        new[fid] = float(str(raw).replace(",", "."))
+                    else:
+                        new[fid] = int(str(raw).strip())
+                drops = gameedit.parse_drops(t_drops.get("1.0", "end")) if t_drops else []
+            except ValueError as ex:
+                messagebox.showerror("Check the numbers", f"Use whole numbers.\n\n{ex}", parent=win)
+                return
+            name = v_name.get().strip()
+            desc = t_desc.get("1.0", "end-1c").strip() if t_desc else old_desc
+            try:
+                if lf and name != old_name and name_key:
+                    lf.set(name_key, name)
+                if lf and t_desc and desc != old_desc.strip() and desc_key:
+                    lf.set(desc_key, desc)
+            except UnicodeEncodeError as ex:
+                messagebox.showerror("Character not allowed", f"The {lc} game files cannot store "
+                                     f"“{name[ex.start:ex.end] or desc[ex.start:ex.end]}”.", parent=win)
+                return
+            changed = gameedit.apply(dat, vnum, fields, old, new, shown_fn)
+            if t_drops is not None and drops != old_drops:
+                gameedit.set_drops(dat, vnum, drops)
+                changed.append("drops")
+            if changed:
+                self.mark_dirty(path, f"{kind} {vnum}")
+            if lf and lf.changed:
+                self.mark_dirty(lpath, f"name of {kind} {vnum}")
+            win.destroy()
+            self._after_game_edit(kind, vnum)
+
+        bar = tk.Frame(win, bg=BG)
+        bar.pack(fill="x", padx=18, pady=(6, 14))
+        self.button(bar, "Apply", save, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
+        win.do_save = save
+        win.widgets = widgets
+        win.t_drops = t_drops
+        win.v_name = v_name
+
+    def duplicate_selected(self) -> None:
+        got = self._selected_game_object()
+        if not got:
+            return
+        kind, vnum = got
+        file, table = ("Item.dat", "Item") if kind == "item" else ("monster.dat", "monster")
+        try:
+            path, dat = self.dat_file(file)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Cannot copy", str(e))
+            return
+        _, lf0 = self.lang_file(self.db_lang or "uk", table)
+        rec = dat.record(vnum)
+        name_key, desc_key = (rec.get("NAME") or [""])[0], rec.get("_desc", "")
+        win = tk.Toplevel(self)
+        win.title(f"New {kind} from #{vnum}")
+        win.configure(bg=BG)
+        win.transient(self)
+        self._editor = win
+        tk.Label(win, text=f"New {kind} - a copy of #{vnum}", bg=BG, fg=ACCENT, font=(UI, 13, "bold")).grid(
+            row=0, column=0, columnspan=2, sticky="w", padx=18, pady=(14, 8))
+        v_num = tk.StringVar(value=str(max(dat.vnums()) + 1))
+        v_name = tk.StringVar(value=((lf0.get(name_key) if lf0 else "") + " (new)").strip())
+        for r, (label, var, w) in enumerate((("Number (vnum)", v_num, 10), ("Name", v_name, 40)), start=1):
+            tk.Label(win, text=label, bg=BG, fg=DIM, font=(UI, 9)).grid(row=r, column=0, sticky="w", padx=18, pady=4)
+            ttk.Entry(win, textvariable=var, width=w).grid(row=r, column=1, sticky="w", padx=(0, 18))
+        tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left", wraplength=420,
+                 text="The copy gets its own name and description in every language of your client. "
+                      "Your server must know the new number too.").grid(row=3, column=0, columnspan=2, sticky="w",
+                                                                         padx=18, pady=4)
+
+        def create() -> None:
+            try:
+                new = int(v_num.get())
+                if new < 0 or str(new) in dat.index:
+                    raise ValueError
+            except ValueError:
+                messagebox.showerror("Number", "Use a whole number that is not taken yet.", parent=win)
+                return
+            name = v_name.get().strip() or f"New {kind}"
+            lfs = [(lc, *self.lang_file(lc, table)) for lc, _ in LANGS]
+            lfs = [x for x in lfs if x[2] is not None]
+            k = max((x[2].next_key() for x in lfs), default=1)
+            replace = {}
+            if name_key:
+                replace[name_key] = f"zts{k}e"
+            if desc_key:
+                replace[desc_key] = f"zts{k + 1}e"
+            for lc, lp, lf in lfs:
+                try:
+                    lf.set(f"zts{k}e", name)
+                except UnicodeEncodeError:
+                    lf.set(f"zts{k}e", name.encode("ascii", "replace").decode())
+                if desc_key:
+                    lf.copy(desc_key, f"zts{k + 1}e")
+                self.mark_dirty(lp, f"name of new {kind} {new}")
+            dat.duplicate(vnum, new, replace)
+            self.mark_dirty(path, f"new {kind} {new}")
+            win.destroy()
+            if self.db_cat in ("looks", "drops"):
+                self.db_show("items" if kind == "item" else "monsters")
+            self.db_filter.set("")
+            self._after_game_edit(kind, str(new))
+            self.open_editor(kind, str(new))
+
+        bar = tk.Frame(win, bg=BG)
+        bar.grid(row=4, column=0, columnspan=2, sticky="e", padx=18, pady=(8, 14))
+        self.button(bar, "Create", create, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
+        win.do_create = create
+        win.v_num, win.v_name = v_num, v_name
+
+    # ======================================================== server export, mod packs
+    def _need_saved(self) -> bool:
+        if self.dirty:
+            messagebox.showinfo("Save first", "You have unsaved changes - press Save (or Discard) first.")
+            return False
+        return True
+
+    def server_export(self) -> None:
+        if not self._need_saved():
+            return
+        out = filedialog.askdirectory(title="Folder for the server files")
+        if not out:
+            return
+        lang = self.db_lang_box.get().split()[0]
+        self.busy(True, "Exporting data for the server…")
+        self.run_bg("srv", lambda: (modpack.server_export(self.game_dir.get(), out, lang), out))
+
+    def _done_srv(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Export failed", str(err))
+            return
+        res, out = result
+        self.status.set(f"Server files in {out}: " + ", ".join(f"{v} {k}" for k, v in res.items() if v != 1))
+
+    def modpack_create(self) -> None:
+        if not self._need_saved():
+            return
+        root = os.path.dirname(self.game_dir.get())
+        pairs = modpack.find_pairs(root)
+        if not pairs:
+            messagebox.showinfo("Mod pack", "Nothing to pack yet.\n\nA pack holds the difference between your files "
+                                "and their .bak originals - change something and save it first.")
+            return
+        out = filedialog.asksaveasfilename(title="Save the mod pack", defaultextension=modpack.EXT,
+                                           initialfile="my-mod" + modpack.EXT,
+                                           filetypes=[("NosTale mod pack", "*" + modpack.EXT)])
+        if not out:
+            return
+        name = os.path.splitext(os.path.basename(out))[0]
+        self.busy(True, "Building the mod pack…")
+        self.run_bg("pack", lambda: (modpack.create(pairs, out, name), out))
+
+    def _done_pack(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Mod pack failed", str(err))
+            return
+        res, out = result
+        if not res:
+            self.status.set("Mod pack: no differences found.")
+            return
+        self.status.set(f"Mod pack saved ({human(os.path.getsize(out))}): " +
+                        ", ".join(f"{k.split('/')[-1]} {v}" for k, v in res.items()))
+
+    def modpack_apply(self) -> None:
+        if not self._need_saved():
+            return
+        path = filedialog.askopenfilename(title="Open a mod pack",
+                                          filetypes=[("NosTale mod pack", "*" + modpack.EXT), ("All files", "*.*")])
+        if not path:
+            return
+        try:
+            man = modpack.describe(path)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Mod pack", f"This is not a mod pack.\n\n{e}")
+            return
+        files = "\n".join(f"  • {k}" for k in man["files"])
+        if not messagebox.askyesno("Apply mod pack", f"{man.get('name', 'Mod pack')}\n\nIt changes:\n{files}\n\n"
+                                   "Originals are kept as .bak. Close the game first. Apply it?"):
+            return
+        root = os.path.dirname(self.game_dir.get())
+        self.busy(True, "Applying the mod pack…")
+        self.run_bg("applypack", lambda: modpack.apply(path, root))
+
+    def _done_applypack(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Mod pack failed", f"{err}\n\nIf the game is running, close it and try again.")
+            return
+        self.cache.clear()
+        self.pending.clear()
+        self.raw_files.clear()
+        self.status.set("Mod pack applied: " + ", ".join(f"{k.split('/')[-1]} - {v}" for k, v in result.items()))
+        if self.db:
+            self.build_db()
 
     def _rel_jump(self, e=None) -> None:
         sel = self.dt_rel.selection()
