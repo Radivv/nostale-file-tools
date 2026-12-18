@@ -1,0 +1,25 @@
+name: windows-exe
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name NosTaleFileTools NosTaleFileTools.pyw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NosTaleFileTools
+          path: dist/NosTaleFileTools.exe
+      - if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/NosTaleFileTools.exe --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

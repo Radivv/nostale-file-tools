@@ -5,14 +5,26 @@ Small Python tools for the data files of the **NosTale** game client (the `.NOS`
 - **list** the files inside a `.NOS` archive
 - **unpack** an archive and decode every file to plain text
 - **names** - build clean, tab separated tables of item, monster, quest, skill, card, costume and map names in any client language
+- a simple **window** for all of it - no command line needed
 
-Pure Python 3.10+, standard library only, no install needed. Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
+Pure Python 3.10+, standard library only, no install needed. On Windows there is also a ready `.exe` on the [Releases](https://github.com/Radivv/nostale-file-tools/releases) page. Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
 
 > This project does not contain any game files or any data taken from them. You need your own copy of the game client.
 
 ![nostale-file-tools in a terminal](docs/terminal.png)
 
-## Usage
+## Window (GUI)
+
+![Archive tab](docs/gui-archive.png)
+
+Start it with **`NosTaleFileTools.exe`** from Releases, by double-clicking **`NosTaleFileTools.pyw`**, or with `python -m nostale_tools`.
+
+- **Archive** - open any text `.NOS` archive (`NSgtdData`, `NSlangData_*`, `NScliData_*`, ...), search its files, preview them as text, extract the selected files or all of them. Click a column header to sort.
+- **Name tables** - pick your `NostaleData` folder (found automatically in the usual install places) and a language, press **Build tables…**, then browse and search the result. **Open tables folder…** shows tables you built earlier.
+
+![Name tables tab](docs/gui-tables.png)
+
+## Command line
 
 ```bash
 git clone https://github.com/Radivv/nostale-file-tools

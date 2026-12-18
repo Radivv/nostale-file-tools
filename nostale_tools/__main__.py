@@ -3,6 +3,7 @@
   list   <archive.NOS>                          list the files in an archive
   unpack <archive.NOS> <out_dir>                decode every file into a folder
   names  <gtd_dir> <lang_dir> <out_dir> [lang]  build name tables (lang: uk, de, fr, es, it, pl, cz, tr, ...)
+  gui    [archive.NOS]                          open the window (also when started with no command)
 """
 import argparse
 import sys
@@ -11,9 +12,16 @@ from . import __version__, nos, names
 
 
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if not argv or argv[0] == "gui":
+        from . import gui
+        sys.argv = [sys.argv[0]] + argv[1:]
+        return gui.main()
     p = argparse.ArgumentParser(prog="nostale_tools", description="Tools for NosTale client data files.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("gui", help="open the window")
 
     a = sub.add_parser("list", help="list the files in a .NOS archive")
     a.add_argument("archive")
