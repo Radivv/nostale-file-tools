@@ -26,9 +26,9 @@ allow it - see [Built on](#built-on).
 | **Explorer** | Opens **any** `.NOS` archive: text files are decoded and **editable**, pictures are shown, saved as PNG and **replaceable**, other data as a hex view (replace it with a file). Extract selected files or all of them |
 | **Gallery** | Thumbnails of item icons (`NSipData`), textures and UI (`NStpData`, `NStpeData`, `NStpuData`), big pictures (`NS4BbData`) and map cells (`NStcData`). Search icons by **item name**, see which items use an icon, save PNG, **replace** with your own PNG |
 | **Maps** | All 779 maps seen from above: **select, drag, copy, delete, rotate and resize objects**, change light, fog and camera, and **paint walkable cells and safe zones**. Undo with Ctrl+Z |
-| **Database** | Items, costumes & gear, monsters, drops, quests, skills, buffs and maps in 8 languages - **linked**: an item shows its icon and the monsters that drop it (with chance), a monster shows its drops. Double-click to jump |
+| **Database** | Items, costumes & gear, monsters, drops, quests, skills, buffs and maps in 8 languages - **linked**: an item shows its icon, **full stats** (damage, defence, resistances, level, class, trade rules, description) and the monsters that drop it; a monster shows **HP, MP, XP, damage, defence, dodge, element, behaviour**, its skills and drops. Double-click to jump. Exports everything as JSON |
 | **Search** | One box across all categories |
-| **Splash** | The start-up pictures stored in `EWSF.EWS` - export or **replace** them |
+| **Client** | The start-up pictures stored in `EWSF.EWS` - export or **replace** them - and the **GM name colour** in `NostaleClientX.exe` |
 
 ![Database: a monster with its drops](docs/db_monster.png)
 
@@ -45,7 +45,7 @@ allow it - see [Built on](#built-on).
    (export it first with *Extract selected…*).
 2. **Pictures** (icons, textures, UI, map cells): click a picture in **Gallery** or **Explorer**, press
    **Replace…** and choose a PNG or BMP of **exactly the same size**. Transparency is kept.
-3. **Start-up pictures**: **Splash** → *Open EWSF.EWS…* → **Replace…** (same size for BMP; for the JPEG,
+3. **Start-up pictures**: **Client** → *Open EWSF.EWS…* → **Replace…** (same size for BMP; for the JPEG,
    a `.jpg` file that is not bigger than the old one).
 4. Changes wait in memory - the bar at the bottom shows how many. **Save** writes them; the first time,
    the original file is copied next to it as **`.bak`** (rename it back to undo). **Save as…** writes a copy
@@ -68,11 +68,12 @@ The **Maps** page reads `NStuData` (what stands on each map) and `NStcData` (whe
   **Duplicate** to add more of the same model (a forest in a minute), **Delete** to remove. Light, sun,
   fog colour and distance and the camera tilt are in the panel on the right.
 - **Walkable cells** - paint with a brush: *Block*, *Walkable*, *Safe zone* (monsters do not attack) or
-  remove a safe zone. Other bits of each cell are kept.
+  remove a safe zone. Other bits of each cell are kept. **Path test**: click two cells and see the
+  shortest walk between them, to check that a path you painted really connects.
 - Saving works like everywhere else: changes wait until **Save**, the original is kept as `.bak`.
   Unchanged maps are written back byte for byte.
 
-![Maps: walkable cells](docs/maps_cells.png)
+![Maps: walkable cells and a path test](docs/maps_path.png)
 
 Good to know:
 
@@ -121,6 +122,9 @@ python -m nostale_tools unpack "C:/Nostale/NostaleData/NSipData.NOS"   out/icons
 # name tables (English); use de, fr, es, it, pl, cz, tr for other languages
 python -m nostale_tools unpack "C:/Nostale/NostaleData/NSlangData_UK.NOS" out/lang
 python -m nostale_tools names out/gtd out/lang out/tables uk
+
+# full item / monster / skill / buff data (stats, drops, descriptions) as JSON
+python -m nostale_tools gamedata out/gtd out/lang out/gamedata.json uk
 
 # start-up pictures
 python -m nostale_tools splash "C:/Nostale/EWSF.EWS" out/splash
@@ -194,13 +198,18 @@ Licences as stated in each repository when this was written; check the repositor
 | [OnexExplorer](https://github.com/OnexTale/OnexExplorer) (Pumba98 / OnexTale) | Windows GUI to open and repack `.NOS` archives | Boost 1.0 | **Code ported** to Python: compressed archives, picture formats, picture replacing and repacking (`nostale_tools/zlibnos.py`). Licence in [`LICENSES/`](LICENSES/BSL-1.0-OnexExplorer.txt) |
 | [NosSplash](https://github.com/morsisko/NosSplash) (morsisko) | Extracts / replaces the splash picture in `EWSF.EWS` | MIT | **Code ported** and changed to replace pictures in place (works with clients that have several splash pictures): `nostale_tools/splash.py`. Licence in [`LICENSES/`](LICENSES/MIT-NosSplash.txt) |
 | NosPlacer (Bejine, Quarry) and Memorium Placer | 3D map editors for NosTale, closed source | none published | Not used. Their `.bin` exports can be imported with Explorer → Import file… |
+| [NosCore](https://github.com/NosCoreIO/NosCore) and [NosCore.Algorithm](https://github.com/NosCoreIO/NosCore.Algorithm) (NosCoreIO) | Server emulator; its parser reads the client data files | MIT | **Code ported**: which column of `Item.dat`, `monster.dat`, `Skill.dat`, `Card.dat` holds which stat, and the monster HP / MP / defence / damage formulas (`nostale_tools/gamedata.py`). Licence in [`LICENSES/`](LICENSES/MIT-NosCore.txt) |
+| [Notale-Text-Picker](https://github.com/Elendan/Notale-Text-Picker) (Elendan, Fizo55) | Changes the GM name colour in the client | MIT | **Code ported**: `nostale_tools/client.py`. Licence in [`LICENSES/`](LICENSES/MIT-Notale-Text-Picker.txt) |
 | [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, incl. a `.NOS` data reader | MIT | Reference only: which inventory bags hold wearable gear |
 | [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **No code used** - copying it would force this whole project to AGPL-3.0. Its published format notes helped to understand the map layout; the map code here (`nostale_tools/maps.py`) is written from scratch |
 | [nosapi](https://github.com/zakuciael/nosapi) (zakuciael) | Rust tools; `nosapi_data` parsed `.NOS` files | Apache-2.0 | Not used |
 | [devtale](https://github.com/imxeno/devtale) (imxeno) | Toolkit for NosTale development | GPL-3.0 | Not used |
 | [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT on the `V1` branch; newer default branch has no licence file | Not used here (used in NosTale Client Studio) |
-| [NosCore](https://github.com/NosCoreIO/NosCore) | Server emulator (C#) | MIT | Not used |
 | [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio) | My client mod and window editor, uses the tables made by this tool | MIT | Sister project |
+
+Also looked at and **not** used: OpenNos, SaltyEmu, ChickenAPI, NosWings (GPL - would force GPL on this
+project), imxeno/nosdata (AGPL), NosTale-Data-Picker (GPL), NosResolution (patches the running game, not files),
+NostaleMap (no licence) and many bots, launchers and packet tools that do not touch the client files.
 
 Thanks to all of them - the knowledge they shared made this possible.
 
@@ -216,7 +225,8 @@ Short answer: **it depends on each project's licence.** General information, not
 | AGPL-3.0 | Yes | Like GPL, and also when people only use it over a network |
 | No licence file | **No** - all rights reserved by default | Ask the author |
 
-So this project **ported code only from Boost and MIT projects** (OnexExplorer, NosSplash), kept their
+So this project **ported code only from Boost and MIT projects** (OnexExplorer, NosSplash, NosCore,
+Notale-Text-Picker), kept their
 licence texts in [`LICENSES/`](LICENSES/) and names them at the top of the ported files. Everything else
 was written from scratch. GPL/AGPL projects are linked, not copied, so this project can stay MIT.
 
@@ -234,5 +244,6 @@ with, endorsed by or connected to Gameforge or Entwell. It contains no game asse
 ## Licence
 
 MIT - see [LICENSE](LICENSE). © 2026 Radivv (RG.LAB). Ported parts keep their own licences:
-Boost Software License 1.0 (OnexExplorer) and MIT (NosSplash), see [`LICENSES/`](LICENSES/).
+Boost Software License 1.0 (OnexExplorer) and MIT (NosSplash, NosCore, Notale-Text-Picker), see
+[`LICENSES/`](LICENSES/).
 The GUI icons are original drawings made for this project (`tools/make_icons.py`).
