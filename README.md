@@ -1,100 +1,130 @@
 # NosTale File Tools
 
-Small Python tools for the data files of the **NosTale** game client (the `.NOS` archives in `NostaleData`).
+**One tool for the files of the NosTale game client** - text archives, item icons, textures, map cells,
+start-up pictures and a linked database of items, monsters, drops, quests and skills.
 
-- **list** the files inside a `.NOS` archive
-- **unpack** an archive and decode every file to plain text
-- **names** - build clean, tab separated tables of item, monster, quest, skill, card, costume and map names in any client language
-- a simple **window** for all of it - no command line needed
+A window with icons for everyday use, a command line for scripts. Pure Python 3.10+, standard library
+only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.exe`** on the
+[Releases](https://github.com/Radivv/nostale-file-tools/releases) page.
 
-Pure Python 3.10+, standard library only, no install needed. On Windows there is also a ready `.exe` on the [Releases](https://github.com/Radivv/nostale-file-tools/releases) page. Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
+Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
+It brings together what several open-source NosTale projects could do, in one place, where their licences
+allow it - see [Built on](#built-on).
 
-> This project does not contain any game files or any data taken from them. You need your own copy of the game client.
+> This repository contains **no game files** and nothing taken from them. Point the tool at your own
+> `NostaleData` folder. The screenshots below avoid the game's art on purpose.
 
-![nostale-file-tools in a terminal](docs/terminal.png)
+![Home](docs/home.png)
 
-## Window (GUI)
+## What it can do
 
-![Archive tab](docs/gui-archive.png)
+| Page | What you get |
+|---|---|
+| **Home** | Finds your `NostaleData` folder and shows what is inside, grouped: game data, languages, item icons, textures, maps, sprites, effects, sounds |
+| **Explorer** | Opens **any** `.NOS` archive: text files are decoded and shown, pictures are shown and saved as PNG, other data as a hex view. Extract selected files or all of them |
+| **Gallery** | Thumbnails of item icons (`NSipData`), textures and UI (`NStpData`, `NStpeData`, `NStpuData`), big pictures (`NS4BbData`) and map cells (`NStcData`). Search icons by **item name**, see which items use an icon, save PNG |
+| **Database** | Items, costumes & gear, monsters, drops, quests, skills, buffs and maps in 8 languages - **linked**: an item shows its icon and the monsters that drop it (with chance), a monster shows its drops. Double-click to jump |
+| **Search** | One box across all categories |
+| **Splash** | The start-up pictures stored in `EWSF.EWS`, saved as BMP / JPG |
 
-Start it with **`NosTaleFileTools.exe`** from Releases, by double-clicking **`NosTaleFileTools.pyw`**, or with `python -m nostale_tools`.
+![Database: a monster with its drops](docs/db_monster.png)
 
-- **Archive** - open any text `.NOS` archive (`NSgtdData`, `NSlangData_*`, `NScliData_*`, ...), search its files, preview them as text, extract the selected files or all of them. Click a column header to sort.
-- **Name tables** - pick your `NostaleData` folder (found automatically in the usual install places) and a language, press **Build tables…**, then browse and search the result. **Open tables folder…** shows tables you built earlier.
+![Search across everything](docs/search.png)
 
-![Name tables tab](docs/gui-tables.png)
+![Gallery: map cells](docs/gallery_maps.png)
+
+![Explorer: a text archive](docs/explorer.png)
+
+## Start
+
+- **Windows:** download `NosTaleFileTools.exe` from [Releases](https://github.com/Radivv/nostale-file-tools/releases) and run it.
+- **With Python:** `git clone https://github.com/Radivv/nostale-file-tools`, then double-click **`NosTaleFileTools.pyw`** or run `python -m nostale_tools`.
+
+The database is built once per language (a few seconds) and kept in `~/.nostale_file_tools`.
+
+## Supported archives
+
+| Archive | Contains | Support |
+|---|---|---|
+| `NSgtdData`, `NSetcData` | Game data: items, monsters, skills, quests, maps… | decode, database |
+| `NSlangData_*`, `NScliData_*` | Names and client texts (uk, de, fr, es, it, pl, cz, tr) | decode, database |
+| `NSipData` | Item, skill and buff icons | pictures → PNG |
+| `NStpData*`, `NStpeData*`, `NStpuData*` | Textures and interface | pictures → PNG |
+| `NS4BbData` | Big pictures (loading screens…) | pictures → PNG |
+| `NStcData` | Map cells (walkable / blocked) | picture → PNG |
+| `NSmpData`, `NSppData`, `NSmcData`, `NStgData`, `NSeffData` and the rest | Sprites, animations, geometry, effects | list and extract raw data |
+| `EWSF.EWS` | Start-up (splash) pictures | extract |
+
+Sprites, 3D geometry and effects are listed and extracted as raw files; decoding them is not done
+yet. [taletool](https://github.com/imxeno/taletool) supports them (see its licence below).
 
 ## Command line
 
 ```bash
-git clone https://github.com/Radivv/nostale-file-tools
-cd nostale-file-tools
-
-# what is inside an archive
+# what is inside an archive (text or compressed)
 python -m nostale_tools list "C:/Nostale/NostaleData/NSlangData_UK.NOS"
 
-# decode archives to text files
-python -m nostale_tools unpack "C:/Nostale/NostaleData/NSgtdData.NOS"     out/gtd
-python -m nostale_tools unpack "C:/Nostale/NostaleData/NSlangData_UK.NOS" out/lang
+# decode an archive to a folder - text files as text, pictures as PNG
+python -m nostale_tools unpack "C:/Nostale/NostaleData/NSgtdData.NOS"  out/gtd
+python -m nostale_tools unpack "C:/Nostale/NostaleData/NSipData.NOS"   out/icons
 
 # name tables (English); use de, fr, es, it, pl, cz, tr for other languages
+python -m nostale_tools unpack "C:/Nostale/NostaleData/NSlangData_UK.NOS" out/lang
 python -m nostale_tools names out/gtd out/lang out/tables uk
+
+# start-up pictures
+python -m nostale_tools splash "C:/Nostale/EWSF.EWS" out/splash
 ```
 
-Example output of `names` on a 0.9.3 client:
+![Command line](docs/terminal.png)
 
-```
-items.txt            6964 rows
-looks.txt            6243 rows
-monsters.txt         2683 rows
-monster_info.txt     2724 rows
-quests.txt           3273 rows
-skills.txt           1578 rows
-cards.txt            2767 rows
-maps.txt              404 rows
-```
+`names` writes UTF-8, tab separated tables:
 
 | Table | Columns |
 |---|---|
 | `items.txt` | vnum, price, name |
-| `looks.txt` | equipment slot, vnum, name (weapons, armor, hats, wings, costumes, ...) |
+| `item_icons.txt` | vnum, icon (file id in `NSipData`) |
+| `looks.txt` | equipment slot, vnum, name - wearable gear only (weapons, armor, hats, wings, costumes…) |
 | `monsters.txt` | vnum, level, name |
-| `monster_info.txt` | vnum, level, drops (`vnum:chance:amount;...`) |
+| `monster_info.txt` | vnum, level, drops (`vnum:chance:amount;...`, chance in 1/1000 %) |
 | `quests.txt` | vnum, name |
 | `skills.txt` | vnum, cast id, name |
 | `cards.txt` | id, 0, effect name (buffs / debuffs) |
 | `maps.txt` | first map id, last map id, name |
 
-A few rows of the generated tables (screenshot from my own client; the tables themselves are not part of this repository):
-
-![Generated tables](docs/tables.png)
-
-It can also be used as a library:
+As a library:
 
 ```python
-from nostale_tools import nos
-for entry in nos.read_archive("NSgtdData.NOS"):
+from nostale_tools import nos, zlibnos
+
+for entry in nos.read_archive("NSgtdData.NOS"):              # text archives
     text = nos.decode(entry).decode("cp1250")
+
+kind, entries = zlibnos.read_archive("NSipData.NOS")          # compressed archives
+w, h, rgba = zlibnos.image(kind, entries[0].data())
+open("icon.png", "wb").write(zlibnos.png(w, h, rgba))
 ```
 
-## File format (short)
+## File formats (short)
+
+**Text archives** (`NSgtdData`, `NSlangData_*`, …):
 
 ```
-int32  file count
-repeat:
-  int32  file number
-  int32  name length, then the name
-  int32  is_dat   (1 = .dat text, 0 = .lst list)
-  int32  data length, then the data
+int32 file count, then per file: int32 number, int32 name length, name,
+int32 is_dat (1 = .dat text, 0 = .lst list), int32 data length, data
 ```
 
-- `.dat` (and the `_code_<lang>_*.txt` language files): every block starts with a byte.
-  `0xFF` = new line; bit 7 set = packed block, two characters per byte from a 16 entry table
-  (digits, space, `-`, `.`, new line); otherwise plain block, every byte XOR `0x33`.
+- `.dat`: every block starts with a byte. `0xFF` = new line; bit 7 set = packed block, two characters
+  per byte from a 16 entry table (digits, space, `-`, `.`, new line); otherwise every byte XOR `0x33`.
 - `.lst`: count, then length-prefixed lines, every byte XOR `0x01`.
-- Language files are in the Windows code page of the language: cp1250 (pl, cz), cp1254 (tr), cp1252 (the rest).
+- Language files use the Windows code page of the language: cp1250 (pl, cz), cp1254 (tr), cp1252 (others).
 
-All numbers are little endian. Archives with images, models and maps (`NSipData`, `NSmpData`, `NStpData`, ...) use other formats and are not covered.
+**Compressed archives** (`NT Data NN` or `32GBS V1.0` header): 16 byte header, int32 file count, a
+separator byte, then `id, offset` pairs; at each offset `date, size, packed size, compressed flag`
+and the data (zlib). Pictures: `NSipData` 4444 colour, `NStpData` 4444 / 1555 / 8888 by a format byte,
+`NS4BbData` 8888 in 256 px wide strips, `NStcData` one byte per map cell.
+
+All numbers are little endian.
 
 ## Tests
 
@@ -104,41 +134,54 @@ python -m unittest discover -s tests -t . -v
 
 The tests build small fake archives, so they need no game files.
 
-## Related projects
+## Built on
 
-Other open-source projects around NosTale files and clients. Thanks to their authors - the community knowledge they shared made this kind of tool possible. Licences as stated in each repository at the time of writing; always check the repository itself.
+Other open-source NosTale projects that work with `.NOS` files, what this tool took from them, and why.
+Licences as stated in each repository when this was written; check the repository itself.
 
-| Project | What it is | Licence |
-|---|---|---|
-| [OnexExplorer](https://github.com/Pumba98/OnexExplorer) (Pumba98) | Windows GUI to open, export and repack `.NOS` archives, including images and models | Boost Software License 1.0 |
-| [nosapi_data](https://github.com/zakuciael/nosapi/tree/main/crates/nosapi_data) (zakuciael) | Rust library for parsing `.NOS` files | Apache-2.0 |
-| [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, with a `.NOS` file reader (`NosSmooth.Data.NOSFiles`) | MIT |
-| [devtale](https://github.com/imxeno/devtale) (imxeno) | Toolkit for NosTale development | GPL-3.0 |
-| [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT on the `V1` branch; the newer default branch has no licence file |
-| [NosCore](https://github.com/NosCoreIO/NosCore) | Server emulator (C#) that also reads the client data | MIT |
-| [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio) | My client mod and window editor, uses tables made by this tool | MIT |
+| Project | What it is | Licence | Used here |
+|---|---|---|---|
+| [OnexExplorer](https://github.com/OnexTale/OnexExplorer) (Pumba98 / OnexTale) | Windows GUI to open and repack `.NOS` archives | Boost 1.0 | **Code ported** to Python: compressed archives and picture formats (`nostale_tools/zlibnos.py`). Licence in [`LICENSES/`](LICENSES/BSL-1.0-OnexExplorer.txt) |
+| [NosSplash](https://github.com/morsisko/NosSplash) (morsisko) | Extracts / replaces the splash picture in `EWSF.EWS` | MIT | **Code ported** (read only): `nostale_tools/splash.py`. Licence in [`LICENSES/`](LICENSES/MIT-NosSplash.txt) |
+| [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, incl. a `.NOS` data reader | MIT | Reference only: which inventory bags hold wearable gear |
+| [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **Not used.** Copying it would force this whole project to AGPL-3.0, so it is only linked |
+| [nosapi](https://github.com/zakuciael/nosapi) (zakuciael) | Rust tools; `nosapi_data` parsed `.NOS` files | Apache-2.0 | Not used |
+| [devtale](https://github.com/imxeno/devtale) (imxeno) | Toolkit for NosTale development | GPL-3.0 | Not used |
+| [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT on the `V1` branch; newer default branch has no licence file | Not used here (used in NosTale Client Studio) |
+| [NosCore](https://github.com/NosCoreIO/NosCore) | Server emulator (C#) | MIT | Not used |
+| [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio) | My client mod and window editor, uses the tables made by this tool | MIT | Sister project |
+
+Thanks to all of them - the knowledge they shared made this possible.
 
 ## Is it legal to use or change code from these projects?
 
-Short answer: **it depends on the licence of each project.** This is general information, not legal advice.
-
-**This repository** is an independent implementation. It was written from the description of the file format and checked against my own game client; **no code was copied** from the projects above. A file format is not protected by copyright the way code is - knowing how bytes are laid out and writing your own reader is normal reverse engineering for interoperability. You may use this code under the MIT licence.
-
-**If you want to reuse or change code from another project:**
+Short answer: **it depends on each project's licence.** General information, not legal advice.
 
 | Licence | Can I copy and change it? | What I must do |
 |---|---|---|
-| MIT, Boost | Yes, also in closed or paid projects | Keep the copyright notice and licence text (Boost: in source copies) |
+| MIT, Boost | Yes, also in closed or paid projects | Keep the copyright notice and licence text |
 | Apache-2.0 | Yes, also in closed or paid projects | Keep the licence and `NOTICE` file, mark files you changed |
 | GPL-3.0 | Yes | Your whole program must also be GPL-3.0 and you must publish its source when you share it |
-| No licence file | **No** - all rights reserved by default | Ask the author for permission |
+| AGPL-3.0 | Yes | Like GPL, and also when people only use it over a network |
+| No licence file | **No** - all rights reserved by default | Ask the author |
 
-**Game files are a different matter.** The archives, texts, images and data inside them belong to Gameforge / Entwell. Reading your own copy for your own use is one thing, but **publishing extracted data** (for example the generated tables) can break copyright and the game's terms of service. That is why `.gitignore` here blocks `.NOS`, `.dat` and output folders. Also note that the official game terms may forbid modifying the client; private servers are a grey area at best.
+So this project **ported code only from Boost and MIT projects** (OnexExplorer, NosSplash), kept their
+licence texts in [`LICENSES/`](LICENSES/) and names them at the top of the ported files. Everything else
+was written from scratch. GPL/AGPL projects are linked, not copied, so this project can stay MIT.
+
+Reading a file format and writing your own reader is normal reverse engineering for interoperability.
+**Game files are a different matter**: the archives, texts, pictures and data inside them belong to
+Gameforge / Entwell. Using your own copy for yourself is one thing; **publishing what you extract** can
+break copyright and the game's terms of service. That is why `.gitignore` here blocks `.NOS`, `.dat` and
+output folders. The official terms may also forbid modifying the client.
 
 ## Disclaimer
 
-NosTale is a registered trademark of Gameforge 4D GmbH / Entwell Co., Ltd. This project is not affiliated with, endorsed by or connected to Gameforge or Entwell. It contains no game assets.
+NosTale is a registered trademark of Gameforge 4D GmbH / Entwell Co., Ltd. This project is not affiliated
+with, endorsed by or connected to Gameforge or Entwell. It contains no game assets.
 
 ## Licence
 
-MIT - see [LICENSE](LICENSE). © 2026 Radivv (RG.LAB)
+MIT - see [LICENSE](LICENSE). © 2026 Radivv (RG.LAB). Ported parts keep their own licences:
+Boost Software License 1.0 (OnexExplorer) and MIT (NosSplash), see [`LICENSES/`](LICENSES/).
+The GUI icons are original drawings made for this project (`tools/make_icons.py`).

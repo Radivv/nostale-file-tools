@@ -1,14 +1,15 @@
 """Command line: python -m nostale_tools <command> ...
 
   list   <archive.NOS>                          list the files in an archive
-  unpack <archive.NOS> <out_dir>                decode every file into a folder
+  unpack <archive.NOS> <out_dir>                decode every file into a folder (pictures become PNG)
+  splash <EWSF.EWS> <out_dir>                   save the start-up pictures of the client
   names  <gtd_dir> <lang_dir> <out_dir> [lang]  build name tables (lang: uk, de, fr, es, it, pl, cz, tr, ...)
   gui    [archive.NOS]                          open the window (also when started with no command)
 """
 import argparse
 import sys
 
-from . import __version__, nos, names
+from . import __version__, names, nos, splash, zlibnos
 
 
 def main(argv=None) -> int:
@@ -30,6 +31,10 @@ def main(argv=None) -> int:
     a.add_argument("archive")
     a.add_argument("out_dir")
 
+    a = sub.add_parser("splash", help="save the start-up pictures stored in EWSF.EWS")
+    a.add_argument("ewsf")
+    a.add_argument("out_dir")
+
     a = sub.add_parser("names", help="build name tables from unpacked NSgtdData and NSlangData folders")
     a.add_argument("gtd_dir")
     a.add_argument("lang_dir")
@@ -38,11 +43,23 @@ def main(argv=None) -> int:
 
     args = p.parse_args(argv)
     if args.cmd == "list":
-        for e in nos.read_archive(args.archive):
-            print(f"{e.number:5}  {'dat' if e.is_dat else 'lst':3}  {len(e.data):9}  {e.name}")
+        if zlibnos.is_zlib_archive(args.archive):
+            kind, entries = zlibnos.read_archive(args.archive)
+            print(f"# {zlibnos.KINDS.get(kind, kind)}, {len(entries)} files")
+            for e in entries:
+                print(f"{e.id:10}  {'zlib' if e.compressed else 'raw ':4}  {e.size:9}")
+        else:
+            for e in nos.read_archive(args.archive):
+                print(f"{e.number:5}  {'dat' if e.is_dat else 'lst':3}  {len(e.data):9}  {e.name}")
     elif args.cmd == "unpack":
-        files = nos.unpack(args.archive, args.out_dir)
+        if zlibnos.is_zlib_archive(args.archive):
+            files = zlibnos.unpack(args.archive, args.out_dir)
+        else:
+            files = nos.unpack(args.archive, args.out_dir)
         print(f"{len(files)} files -> {args.out_dir}")
+    elif args.cmd == "splash":
+        files = splash.extract(args.ewsf, args.out_dir)
+        print(f"{len(files)} pictures -> {args.out_dir}")
     elif args.cmd == "names":
         for name, rows in names.build(args.gtd_dir, args.lang_dir, args.out_dir, args.lang).items():
             print(f"{name:18} {rows:6} rows")

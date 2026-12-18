@@ -3,7 +3,9 @@ import struct
 import tempfile
 import unittest
 
-from nostale_tools import nos, names
+import zlib
+
+from nostale_tools import names, nos, splash, zlibnos
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
 
@@ -96,6 +98,65 @@ class NamesTest(unittest.TestCase):
             self.assertEqual(read("monster_info.txt"), ["1\t3\t1:5000:1"])
             self.assertEqual(read("skills.txt"), ["200\t7\tSlash"])
             self.assertEqual(read("maps.txt"), ["1\t1\tNosVille"])
+
+
+def make_zlib_archive(path, header, files):
+    """files: list of (id, data, compressed)"""
+    head = header.ljust(16, b"\0")
+    table, body = bytearray(), bytearray()
+    first = 16 + 4 + 1 + 8 * len(files)
+    for fid, data, comp in files:
+        stored = zlib.compress(data) if comp else data
+        table += struct.pack("<ii", fid, first + len(body))
+        body += struct.pack("<iii", 0, len(data), len(stored)) + bytes([int(comp)]) + stored
+    open(path, "wb").write(head + struct.pack("<i", len(files)) + b"\0" + bytes(table) + bytes(body))
+
+
+class ZlibTest(unittest.TestCase):
+    def test_icon_archive(self):
+        # NSipData icon 2 x 1: pixel 1 opaque red, pixel 2 transparent
+        icon = b"\0" + struct.pack("<HH", 2, 1) + b"\0" * 8 + bytes([0x00, 0xFF, 0x00, 0x00])
+        with tempfile.TemporaryDirectory() as d:
+            arc = os.path.join(d, "NSipData.NOS")
+            make_zlib_archive(arc, b"NT Data 24", [(7, icon, True), (8, b"raw", False)])
+            self.assertTrue(zlibnos.is_zlib_archive(arc))
+            kind, entries = zlibnos.read_archive(arc)
+            self.assertEqual(kind, 24)
+            self.assertEqual([e.id for e in entries], [7, 8])
+            w, h, rgba = zlibnos.image(kind, entries[0].data())
+            self.assertEqual((w, h), (2, 1))
+            self.assertEqual(rgba, bytes([255, 0, 0, 255, 0, 0, 0, 0]))
+            self.assertEqual(entries[1].data(), b"raw")
+            self.assertTrue(zlibnos.png(w, h, rgba).startswith(b"\x89PNG"))
+
+    def test_texture_formats(self):
+        # NStpData, format 2 (BGRA 8888), 1 x 2 px, non-square on purpose
+        tex = struct.pack("<HH", 1, 2) + bytes([2, 0, 0, 0]) + bytes([1, 2, 3, 4, 5, 6, 7, 8])
+        self.assertEqual(zlibnos.image(7, tex), (1, 2, bytes([3, 2, 1, 4, 7, 6, 5, 8])))
+        # format 1 (ARGB 1555): 0x8000 | red 31
+        tex = struct.pack("<HH", 1, 1) + bytes([1, 0, 0, 0]) + struct.pack("<H", 0x8000 | 31 << 10)
+        self.assertEqual(zlibnos.image(7, tex), (1, 1, bytes([248, 0, 0, 255])))
+        self.assertIsNone(zlibnos.image(16, b"anything"))
+
+    def test_text_archive_is_not_zlib(self):
+        with tempfile.TemporaryDirectory() as d:
+            arc = os.path.join(d, "x.NOS")
+            make_archive(arc, [("a.lst", False, encode_lst([b"x"]))])
+            self.assertFalse(zlibnos.is_zlib_archive(arc))
+
+
+class SplashTest(unittest.TestCase):
+    def test_find_and_bmp(self):
+        # 1 x 1 BMP, 24 bit, blue pixel
+        px = bytes([255, 0, 0, 0])
+        bmp = (b"BM" + struct.pack("<IHHI", 54 + len(px), 0, 0, 54) +
+               struct.pack("<IiiHHIIiiII", 40, 1, 1, 1, 24, 0, len(px), 0, 0, 0, 0) + px)
+        blob = b"junk" + b"Picture.Data" + b"\x0a" + b"\0\0\0\0" + bytes([7]) + b"TBitmap" + \
+            struct.pack("<I", len(bmp)) + bmp + b"tail"
+        found = splash.find(blob)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0][1], ".bmp")
+        self.assertEqual(splash.bmp_rgba(found[0][2]), (1, 1, bytes([0, 0, 255, 255])))
 
 
 if __name__ == "__main__":

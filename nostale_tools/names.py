@@ -1,4 +1,4 @@
-"""Name tables (items, monsters, quests, skills, cards, costumes, maps) from
+"""Name tables (items, item icons, monsters, quests, skills, cards, costumes, maps) from
 unpacked NSgtdData (*.dat) and NSlangData_<LANG> (_code_<lang>_*.txt) files.
 
 Every table is a UTF-8, tab separated text file with a '#' header line.
@@ -10,6 +10,9 @@ from typing import Iterator
 
 # code page of the language files
 ENCODINGS = {"pl": "cp1250", "cz": "cp1250", "tr": "cp1254"}   # everything else: cp1252
+
+# inventory bags that hold wearable gear (INDEX, 1st field; same rule as NosSmooth's ItemParser)
+EQUIP_BAGS = {"0", "4", "8"}
 
 # EquipmentSlot values (Item.dat INDEX, 4th field) used by look items
 LOOK_SLOTS = {"0": "weapon", "1": "armor", "2": "hat", "5": "secondary weapon", "9": "mask",
@@ -80,8 +83,15 @@ def build(gtd_dir: str, lang_dir: str, out_dir: str, lang: str = "uk") -> dict[s
     for r in records(gtd_dir, "Item.dat"):
         idx = r.get("INDEX") or []
         name = items.get(_first(r, "NAME"))
-        if len(idx) >= 4 and idx[3] in LOOK_SLOTS and name:
+        if len(idx) >= 4 and idx[0] in EQUIP_BAGS and idx[3] in LOOK_SLOTS and name:
             looks.append((idx[3], r["VNUM"][0], _clean(name)))
+    icons = []
+    for r in records(gtd_dir, "Item.dat"):
+        idx = r.get("INDEX") or []
+        if len(idx) >= 5 and idx[4].lstrip("-").isdigit() and idx[4] != "-1":
+            icons.append((r["VNUM"][0], idx[4]))
+    result["item_icons.txt"] = _write(out("item_icons.txt"), "vnum\ticon (file id in NSipData)", icons)
+
     result["looks.txt"] = _write(out("looks.txt"), "slot\tvnum\tname  (" +
                                  ", ".join(f"{k} {v}" for k, v in LOOK_SLOTS.items()) + ")", looks)
 
