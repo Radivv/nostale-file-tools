@@ -10,7 +10,9 @@ only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.
 [Releases](https://github.com/Radivv/nostale-file-tools/releases) page.
 
 **▶ [Try the click-through demo in your browser](https://radivv.github.io/nostale-file-tools/)** - real
-screens of the program, no download needed.
+screens of the program, no download needed ([po polsku](https://radivv.github.io/nostale-file-tools/demo/?lang=pl)).
+
+![Changing a monster in 20 seconds](docs/edit_demo.gif)
 
 Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
 It brings together what several open-source NosTale projects could do, in one place, where their licences
@@ -64,11 +66,12 @@ the terms of service.
 
 ![Editing a monster](docs/demo/edit.png)
 
-- **Edit items and monsters in a form** (Database → **Edit…**): name and description, price, level, damage,
-  defence, resistances, class, trade rules, icon; for monsters HP, MP, XP, damage, defence, element,
-  behaviour, respawn time and the **drop list**. For values the game works out from a formula (monster HP,
+- **Edit items, monsters, skills, buffs and quests in a form** (Database → **Edit…**): name and description,
+  price, level, damage, defence, resistances, class, trade rules, icon; for monsters HP, MP, XP, damage,
+  defence, element, behaviour, respawn time and the **drop list**; for skills cost, cooldown, cast time, range;
+  for buffs duration and kind; for quests levels, goals, prizes and the next quest. For values the game works out from a formula (monster HP,
   XP, damage…) you type the final number and the tool sets the right bonus.
-- **New items and monsters** (Database → **New from this…**): a copy with its own number, and its own name
+- **New items, monsters, skills, buffs and quests** (Database → **New from this…**): a copy with its own number, and its own name
   and description in every language file of your client.
 - **Mod packs** (Home → *Create mod pack…* / *Apply mod pack…*): all your changes as one small `.ntmod` file
   that can be put on a clean client - only the changed records, lines, pictures and maps are stored.
@@ -80,11 +83,23 @@ the terms of service.
 - **Search inside game files**: find any text in all data and language files and jump to the line.
 - **Tables for Client Studio**: one click writes the name tables into `RGData` for
   [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
-- **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites, with
-  **Play** to see them one after another, and PNG export.
+- **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
+  shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
+  own PNG of any size, and frames can be saved as PNG.
 - **Sounds & music**: a list of the game's sound files with Play / Stop / Next.
-- **Polish interface**: menus, buttons and labels in English or Polish (About → Language; status messages
-  are in English for now).
+- **Change many at once** (Tools → *Change many at once…*): pick records by level, name or number and set,
+  add to, multiply or change by a percentage one of their numbers - "all monsters of level 50-60: HP +20%".
+  A preview lists every old and new value first.
+- **Check for problems**: drops of items that do not exist, quest chains that lead nowhere, the same number
+  used twice, missing names, descriptions, icons and translations. Double-click a row to open the record.
+- **Tables for Excel**: export items, monsters, skills, buffs or quests as CSV, edit them in a spreadsheet and
+  import the file back - only the cells you changed are written.
+- **History of changes**: every saved change to records and texts is noted (what it was, what it is now) and
+  can be taken back one by one, also weeks later.
+- **Server world**: portals, monsters and NPCs on the maps, what the NPCs sell, and recipes are not in the
+  client files - the server keeps them. Put them on the walk grid with the mouse, check them (blocked cells,
+  unknown numbers) and export them as JSON and SQL (table and column names of the open-source NosCore server).
+- **Polish interface**: menus, buttons, messages and the demo in English or Polish (About → Language).
 
 New items and monsters must also exist on your server. A mod pack holds the parts of the game data you
 changed - share it only where that is allowed.
@@ -93,7 +108,8 @@ changed - share it only where that is allowed.
 
 ![All maps at a glance](docs/overview.png)
 
-**Overview** shows every map as a small picture of its walk grid - click one to open it. In the object view
+**Overview** shows every map as a small picture of its walk grid - click one to open it. **More → New map
+from this one…** makes a copy of the open map under a new number, with its own name in every language. In the object view
 the walk grid is drawn under the objects (one unit of an object position is two cells), so you see at once
 whether a tree or a house stands where players walk.
 
@@ -245,7 +261,7 @@ Licences as stated in each repository when this was written; check the repositor
 | [NosCore](https://github.com/NosCoreIO/NosCore) and [NosCore.Algorithm](https://github.com/NosCoreIO/NosCore.Algorithm) (NosCoreIO) | Server emulator; its parser reads the client data files | MIT | **Code ported**: which column of `Item.dat`, `monster.dat`, `Skill.dat`, `Card.dat` holds which stat, and the monster HP / MP / defence / damage formulas (`nostale_tools/gamedata.py`). Licence in [`LICENSES/`](LICENSES/MIT-NosCore.txt) |
 | [Notale-Text-Picker](https://github.com/Elendan/Notale-Text-Picker) (Elendan, Fizo55) | Changes the GM name colour in the client | MIT | **Code ported**: `nostale_tools/client.py`. Licence in [`LICENSES/`](LICENSES/MIT-Notale-Text-Picker.txt) |
 | [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, incl. a `.NOS` data reader | MIT | Reference only: which inventory bags hold wearable gear |
-| [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **No code used** - copying it would force this whole project to AGPL-3.0. Its published format notes helped to understand the map layout; the map code here (`nostale_tools/maps.py`) is written from scratch |
+| [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **No code used** - copying it would force this whole project to AGPL-3.0. Its published format notes helped to understand the map layout; the map and sprite code here (`nostale_tools/maps.py`, `sprites.py`) is written from scratch |
 | [nosapi](https://github.com/zakuciael/nosapi) (zakuciael) | Rust tools; `nosapi_data` parsed `.NOS` files | Apache-2.0 | Not used |
 | [devtale](https://github.com/imxeno/devtale) (imxeno) | Toolkit for NosTale development | GPL-3.0 | Not used |
 | [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT on the `V1` branch; newer default branch has no licence file | Not used here (used in NosTale Client Studio) |

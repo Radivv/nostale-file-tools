@@ -1,5 +1,9 @@
 name: windows-exe
+# Builds NosTaleFileTools.exe. A push that changes the version number makes the release by itself.
 on:
+  push:
+    branches: [main]
+    paths: ["nostale_tools/__init__.py"]
   release:
     types: [published]
   workflow_dispatch:
@@ -23,3 +27,15 @@ jobs:
         run: gh release upload "${{ github.event.release.tag_name }}" dist/NosTaleFileTools.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+      - if: github.event_name != 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python -c "import nostale_tools; print(nostale_tools.__version__)")
+          if gh release view "v$ver" >/dev/null 2>&1; then
+            gh release upload "v$ver" dist/NosTaleFileTools.exe --clobber
+          else
+            gh release create "v$ver" dist/NosTaleFileTools.exe --title "NosTale File Tools $ver" \
+              --notes-file RELEASE_NOTES.md --target "$GITHUB_SHA"
+          fi

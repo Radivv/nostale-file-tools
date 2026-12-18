@@ -21,7 +21,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
-from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash,
+from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
 
 from . import bulk, checks, history, i18n, world
@@ -767,6 +767,25 @@ class App(ToolsMixin, tk.Tk):
         self.mark_dirty(path, f"picture #{e.id}")
         return True
 
+    def replace_frame(self, path: str, e, index: int, picture=None) -> bool:
+        """Swap one frame of a sprite entry for a PNG/BMP of any size (its place on the sprite is kept)."""
+        fr = zlibnos.frames(e.data())
+        if not (0 <= index < len(fr)):
+            return False
+        dec = picture or self.read_picture_file(f"New picture for frame {index + 1} of sprite #{e.id} - "
+                                                f"{fr[index][0]} x {fr[index][1]} px")
+        if not dec:
+            return False
+        w, h, rgba = dec
+        fr[index] = (w, h, fr[index][2], fr[index][3], rgba)
+        try:
+            zlibnos.set_data(e, zlibnos.encode_frames(fr))
+        except ValueError as ex:
+            messagebox.showerror("Cannot replace", str(ex))
+            return False
+        self.mark_dirty(path, f"frame {index + 1} of sprite #{e.id}")
+        return True
+
     def _done_open(self, result, err) -> None:
         self.busy(False)
         if err:
@@ -1078,7 +1097,12 @@ class App(ToolsMixin, tk.Tk):
         self.ga_path = os.path.abspath(path)
         self.ga_pick.set(self.ga_name)
         self.busy(True, f"Reading {self.ga_name}…")
-        self.run_bg("gallery", lambda p: self._read_any(p)[1:], path)
+        def work(p):
+            res = self._read_any(p)[1:]
+            self.ga_anims = sprites.for_archive(p) if res[0] in zlibnos.SPRITE_KINDS else None
+            return res
+        self.ga_anims = None
+        self.run_bg("gallery", work, path)
 
     def _done_gallery(self, result, err) -> None:
         self.busy(False)
@@ -1203,6 +1227,9 @@ class App(ToolsMixin, tk.Tk):
             if not pics:
                 return
             self.ga_frames, self.ga_frame_no = (bw, bh, pics, e.id), 0
+            anims = self.ga_anims.of(e.id) if getattr(self, "ga_anims", None) else []
+            anims = [a for a in anims if max(a[1]) < len(pics)]
+            self.ga_order = anims[0] if anims else None
             self.ga_frames_box.pack(fill="x", padx=14, pady=(0, 8), after=self.ga_sub)
             self.ga_play_btn.configure(text=T("Play"))
             self.ga_sel_entry = (e, k)
@@ -1211,8 +1238,12 @@ class App(ToolsMixin, tk.Tk):
             self.ga_sub.configure(text=f"#{e.id}   ·   {len(pics)} frames   ·   {bw} × {bh} px   ·   "
                                        f"{zlibnos.KINDS.get(self.ga_kind, '')}   ·   {human(e.size)}")
             self.ga_used.delete("1.0", "end")
-            self.ga_used.insert("end", "One entry holds the frames of one body part or of a whole monster. "
-                                       "Play shows them one after another.")
+            if self.ga_order:
+                self.ga_used.insert("end", M(f"Animation #{self.ga_order[0]}: {len(self.ga_order[1])} steps") +
+                                    (M(", loops") if self.ga_order[2] else "") + "\n" +
+                                    M("Play shows the frames in the order the game uses.") + "\n\n")
+            self.ga_used.insert("end", M("One entry holds the frames of one look. Replace… swaps the frame you "
+                                         "see for your own PNG."))
             return
         img = zlibnos.image(self.ga_kind, e.data())
         if not img or not img[0]:
@@ -1251,10 +1282,17 @@ class App(ToolsMixin, tk.Tk):
         self._ga_playing = not self._ga_playing
         self.ga_play_btn.configure(text=T("Stop") if self._ga_playing else T("Play"))
         frames = self.ga_frames
+        order = (getattr(self, "ga_order", None) or (0, None, True))[1]
+        pos = [0]
 
         def tick():
             if self._ga_playing and self.ga_frames is frames and self.current == "gallery":
-                self.gallery_frame(1)
+                if order:
+                    self.ga_frame_no = order[pos[0] % len(order)]
+                    pos[0] += 1
+                    self.gallery_frame(0)
+                else:
+                    self.gallery_frame(1)
                 self.after(110, tick)
             elif self.ga_frames is frames:
                 self._ga_playing = False
@@ -1268,8 +1306,11 @@ class App(ToolsMixin, tk.Tk):
             messagebox.showinfo("Replace", "Click a picture first.")
             return
         if self.ga_kind in zlibnos.SPRITE_KINDS:
-            messagebox.showinfo("Replace", "Sprites with many frames can be viewed and saved as PNG, "
-                                           "but not replaced yet.")
+            e, k = sel
+            if self.replace_frame(self.ga_path, e, self.ga_frame_no):
+                no = self.ga_frame_no
+                self.gallery_layout()
+                self.after(300, lambda: (self.gallery_select(e, k), self.gallery_frame(no)))
             return
         e, k = sel
         if self.replace_picture(self.ga_path, self.ga_kind, e):
@@ -1305,7 +1346,7 @@ class App(ToolsMixin, tk.Tk):
     # ======================================================== MAPS
     def _maps(self, page: tk.Frame) -> None:
         right = self.header(page, "maps", "Maps",
-                            "Map objects, light, fog, camera and walkable cells - view and edit.")
+                            "Objects, light, fog and walkable cells.")
         self.button(right, "Undo", self.map_undo, None, "Ghost.TButton").pack(side="right", padx=(8, 0))
         self.button(right, "Load maps", self.maps_load, "open", "Accent.TButton").pack(side="right")
         self.button(right, "Overview", self.maps_overview, None, "Ghost.TButton").pack(side="right", padx=(0, 8))

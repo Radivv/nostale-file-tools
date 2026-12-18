@@ -40,11 +40,12 @@
 <body>
 <header>
   <div>
-    <h1>NosTale <span>File Tools</span> - click-through demo</h1>
-    <p>These are real screens of the program. Click the menu on the left side of the window or the spots marked with a gold dot - or use the Next button.</p>
+    <h1>NosTale <span>File Tools</span> - <b id="h1" style="font-weight:inherit"></b></h1>
+    <p id="lead"></p>
   </div>
   <div class="btns">
-    <a class="btn gold" href="https://github.com/Radivv/nostale-file-tools/releases/latest">Download for Windows</a>
+    <a class="btn" id="lang" href="#"></a>
+    <a class="btn gold" id="dl" href="https://github.com/Radivv/nostale-file-tools/releases/latest"></a>
     <a class="btn" href="https://github.com/Radivv/nostale-file-tools">GitHub</a>
   </div>
 </header>
@@ -55,41 +56,37 @@
   </div>
   <div class="cap">
     <div><h2 id="title"></h2><p id="text"></p></div>
-    <div class="nav"><button class="step" id="prev">← Back</button><span id="pos"></span><button class="step" id="next">Next →</button></div>
+    <div class="nav"><button class="step" id="prev"></button><span id="pos"></span><button class="step" id="next"></button></div>
   </div>
-  <p class="tip">This demo only shows pictures - the real program opens, edits and saves the files of your own NosTale client. No game files are part of this page.</p>
+  <p class="tip" id="tip"></p>
 </main>
-<footer>NosTale is a trademark of Gameforge 4D GmbH / Entwell Co., Ltd. This project is not affiliated with them. © 2026 Radivv (RG.LAB), MIT licence.</footer>
+<footer id="foot"></footer>
 <script>
+const TEXT = {"en": {"h1": "click-through demo", "lead": "These are real screens of the program. Click the menu on the left side of the window or the spots marked with a gold dot - or use the Next button.", "dl": "Download for Windows", "back": "← Back", "next": "Next →", "tip": "This demo only shows pictures - the real program opens, edits and saves the files of your own NosTale client. No game files are part of this page.", "foot": "NosTale is a trademark of Gameforge 4D GmbH / Entwell Co., Ltd. This project is not affiliated with them. © 2026 Radivv (RG.LAB), MIT licence.", "goto": "Go to ", "alt": " screen of NosTale File Tools", "s": {"home": ["Home", "The program finds your game folder and shows what is inside: data, languages, icons, textures, maps. Click a card or a quick action."], "explorer": ["Explorer", "Open any .NOS archive. Text files are decoded and can be edited on the spot; pictures can be replaced; everything can be extracted."], "gallery": ["Gallery", "Thumbnails of icons, textures, sprites and map grids. Pick one, save it as PNG or replace it with your own picture."], "maps": ["Maps - objects", "Every tree, house and effect of a map seen from above, with the walk grid under it. Select, drag, rotate, resize, copy (also to another map) or delete; change light and fog."], "cells": ["Maps - walkable cells", "Paint where players can walk and where monsters do not attack. The path test draws the shortest way between two points."], "overview": ["Maps - overview", "All maps at a glance. Click one to open it. A new map can be made as a copy of any other."], "world": ["Server world", "Portals, monsters, NPCs, shops and recipes are kept by the server, not by the game files. Put them on the map here and export them as SQL."], "database": ["Database", "Items, monsters, drops, quests, skills and buffs with full stats, linked together. Press Edit to change one in a simple form."], "edit": ["Edit a monster", "Type the HP, XP, damage or drops you want - the tool writes it into the game file. Items, skills, buffs and quests have the same kind of form."], "bulk": ["Change many at once", "For example: all monsters of level 50 to 60 get 20% more HP. The preview shows every number before anything is changed. Tables can also go to Excel and back."], "checks": ["Check for problems", "Finds mistakes before the game does: drops of items that do not exist, broken quest chains, missing names, icons and translations."], "search": ["Search", "One box for everything in the database - or search inside the text of all game files and jump to the exact line."], "client": ["Client", "Replace the start-up pictures and change the colour of GM names. Changes wait in the bar at the bottom until you press Save; originals are kept as .bak."], "about": ["About", "The open-source projects this tool is built on, with their licences. Free, MIT licensed - download it from GitHub."]}}, "pl": {"h1": "demo do klikania", "lead": "To prawdziwe ekrany programu. Klikaj menu po lewej stronie okna albo miejsca oznaczone złotą kropką - albo użyj przycisku Dalej.", "dl": "Pobierz na Windows", "back": "← Wstecz", "next": "Dalej →", "tip": "To demo pokazuje tylko obrazki - prawdziwy program otwiera, edytuje i zapisuje pliki Twojego klienta NosTale. Na tej stronie nie ma żadnych plików gry.", "foot": "NosTale to znak towarowy Gameforge 4D GmbH / Entwell Co., Ltd. Ten projekt nie jest z nimi powiązany. © 2026 Radivv (RG.LAB), licencja MIT.", "goto": "Przejdź do: ", "alt": " - ekran NosTale File Tools", "s": {"home": ["Start", "Program sam znajduje folder gry i pokazuje, co w nim jest: dane, języki, ikony, tekstury, mapy. Kliknij kartę albo szybką akcję."], "explorer": ["Eksplorator", "Otwórz dowolne archiwum .NOS. Pliki tekstowe są odkodowane i można je edytować na miejscu; obrazki można podmienić; wszystko da się wypakować."], "gallery": ["Galeria", "Miniatury ikon, tekstur, sprite'ów i siatek map. Wybierz jedną, zapisz jako PNG albo podmień na własny obrazek."], "maps": ["Mapy - obiekty", "Każde drzewo, dom i efekt mapy widziane z góry, a pod spodem pola chodzenia. Zaznaczaj, przesuwaj, obracaj, skaluj, kopiuj (także na inną mapę) i usuwaj; zmieniaj światło i mgłę."], "cells": ["Mapy - pola do chodzenia", "Maluj, gdzie gracze mogą chodzić i gdzie potwory nie atakują. Test drogi rysuje najkrótszą trasę między dwoma punktami."], "overview": ["Mapy - przegląd", "Wszystkie mapy na jednym ekranie. Kliknij jedną, żeby ją otworzyć. Nową mapę można zrobić jako kopię dowolnej innej."], "world": ["Świat serwera", "Portale, potwory, NPC, sklepy i receptury trzyma serwer, a nie pliki gry. Tutaj ustawiasz je na mapie i eksportujesz jako SQL."], "database": ["Baza danych", "Przedmioty, potwory, dropy, questy, umiejętności i buffy z pełnymi statystykami, połączone ze sobą. Naciśnij Edytuj, żeby zmienić coś w prostym formularzu."], "edit": ["Edycja potwora", "Wpisz HP, XP, obrażenia albo dropy, jakie chcesz - program zapisze to do pliku gry. Przedmioty, umiejętności, buffy i questy mają taki sam formularz."], "bulk": ["Zmiana wielu naraz", "Na przykład: wszystkie potwory od poziomu 50 do 60 dostają 20% więcej HP. Podgląd pokazuje każdą liczbę, zanim cokolwiek się zmieni. Tabele można też wysłać do Excela i z powrotem."], "checks": ["Sprawdzanie błędów", "Znajduje błędy, zanim zrobi to gra: dropy nieistniejących przedmiotów, zerwane łańcuchy questów, brakujące nazwy, ikony i tłumaczenia."], "search": ["Szukaj", "Jedno pole na wszystko w bazie - albo szukanie w tekście wszystkich plików gry ze skokiem do konkretnej linii."], "client": ["Klient", "Podmień obrazki startowe i zmień kolor nicków GM. Zmiany czekają na pasku na dole, aż naciśniesz Zapisz; oryginały zostają jako .bak."], "about": ["O programie", "Projekty open source, na których opiera się to narzędzie, z ich licencjami. Darmowe, licencja MIT - pobierz z GitHuba."]}}};
+const SPOTS = {"en": {"home": [[248, 264, 242, 150, "explorer", 0], [756, 264, 242, 150, "gallery", 0], [0, 228, 220, 44, "maps", 0], [246, 630, 201, 32, "database", 1], [874, 630, 182, 32, "search", 0], [873, 710, 147, 32, "bulk", 1]], "maps": [[642, 89, 154, 32, "cells", 1], [838, 34, 121, 29, "overview", 1], [709, 34, 121, 29, "world", 1]], "cells": [[478, 89, 147, 32, "maps", 1]], "database": [[939, 200, 136, 31, "edit", 1], [966, 34, 121, 29, "bulk", 1]], "edit": [[760, 716, 158, 32, "database", 1], [639, 717, 113, 29, "database", 0]], "bulk": [[266, 637, 113, 29, "checks", 1]]}, "pl": {"home": [[248, 264, 242, 150, "explorer", 0], [756, 264, 242, 150, "gallery", 0], [0, 228, 220, 44, "maps", 0], [246, 630, 210, 32, "database", 1], [854, 630, 197, 32, "search", 0], [885, 710, 175, 32, "bulk", 1]], "maps": [[642, 89, 181, 32, "cells", 1], [835, 34, 121, 29, "overview", 1], [706, 34, 121, 29, "world", 1]], "cells": [[478, 89, 147, 32, "maps", 1]], "database": [[939, 200, 136, 31, "edit", 1], [944, 34, 121, 29, "bulk", 1]], "edit": [[779, 716, 158, 32, "database", 1], [658, 717, 113, 29, "database", 0]], "bulk": [[266, 637, 113, 29, "checks", 1]]}};
+const ORDER = ["home", "explorer", "gallery", "maps", "cells", "overview", "world", "database", "edit", "bulk", "checks", "search", "client", "about"];
+const NAVOF = {"cells": "maps", "overview": "maps", "world": "maps", "edit": "database", "bulk": "database", "checks": "database"};
 const NAV = ["home","explorer","gallery","maps","database","search","client","about"];
-const S = {
-  home:     {t:"Home", d:"The program finds your game folder and shows what is inside: data, languages, icons, textures, maps. Click a card or a quick action.",
-             h:[[248,264,242,150,"explorer"],[756,264,242,150,"gallery"],[248,426,242,150,"maps"],[246,630,201,32,"database",1],[874,630,182,32,"search"]]},
-  explorer: {t:"Explorer", d:"Open any .NOS archive. Text files are decoded and can be edited on the spot; pictures can be replaced; everything can be extracted.", h:[]},
-  gallery:  {t:"Gallery", d:"Thumbnails of icons, textures and map grids. Pick one, save it as PNG or replace it with your own picture (here: the walkable area of each map).", h:[]},
-  maps:     {t:"Maps - objects", d:"Every tree, house and effect of a map seen from above. Select, drag, rotate, resize, copy (also to another map) or delete; change light, fog and camera.",
-             h:[[642,90,155,31,"cells",1]]},
-  cells:    {t:"Maps - walkable cells", d:"Paint where players can walk and where monsters do not attack. The path test draws the shortest way between two points.",
-             h:[[478,90,158,31,"maps",1]], nav:"maps"},
-  database: {t:"Database", d:"Items, monsters, drops, quests, skills and buffs with full stats, linked together. Press Edit to change a monster or an item in a simple form.",
-             h:[[939,200,136,31,"edit",1]]},
-  edit:     {t:"Edit a monster", d:"Type the HP, XP, damage or drops you want - the tool writes it into the game file. New items and monsters can be made from a copy.",
-             h:[[639,717,113,30,"database"],[760,716,158,32,"database",1]], nav:"database"},
-  search:   {t:"Search", d:"One box for everything in the database - or search inside the text of all game files and jump to the exact line.", h:[]},
-  client:   {t:"Client", d:"Replace the start-up pictures and change the colour of GM names. Changes wait in the bar at the bottom until you press Save; originals are kept as .bak.", h:[]},
-  about:    {t:"About", d:"The open-source projects this tool is built on, with their licences. Free, MIT licensed - download it from GitHub.", h:[]},
-};
-const ORDER = ["home","explorer","gallery","maps","cells","database","edit","search","client","about"];
+const q = new URLSearchParams(location.search).get("lang");
+const L = q === "pl" || q === "en" ? q : ((navigator.language || "en").toLowerCase().startsWith("pl") ? "pl" : "en");
+const X = TEXT[L], S = X.s, DIR = L === "en" ? "" : L + "/";
+document.documentElement.lang = L;
+for (const id of ["h1","lead","tip","foot"]) document.getElementById(id).textContent = X[id];
+document.getElementById("dl").textContent = X.dl;
+document.getElementById("prev").textContent = X.back;
+document.getElementById("next").textContent = X.next;
+const lang = document.getElementById("lang");
+lang.textContent = L === "pl" ? "English" : "Polski";
 const screen = document.getElementById("screen");
 const imgs = {};
-for (const k of ORDER) { const i = new Image(); i.src = k + ".png"; i.alt = S[k].t + " screen of NosTale File Tools"; imgs[k] = i; screen.appendChild(i); }
+for (const k of ORDER) { const i = new Image(); i.src = DIR + k + ".png"; i.alt = S[k][0] + X.alt; if (k !== "home") i.loading = "lazy"; imgs[k] = i; screen.appendChild(i); }
 let cur = "home";
 function pct(v, total) { return (v / total * 100) + "%"; }
 function hot(x, y, w, h, to, hint) {
   const b = document.createElement("button");
   b.className = "hot" + (hint ? " hint" : "");
   b.style.cssText = `left:${pct(x,1280)};top:${pct(y,780)};width:${pct(w,1280)};height:${pct(h,780)}`;
-  b.setAttribute("aria-label", "Go to " + S[to].t);
+  b.setAttribute("aria-label", X.goto + S[to][0]);
   b.onclick = () => show(to);
   screen.appendChild(b);
 }
@@ -98,11 +95,12 @@ function show(k) {
   for (const n of ORDER) imgs[n].classList.toggle("on", n === k);
   screen.querySelectorAll(".hot").forEach(e => e.remove());
   NAV.forEach((n, i) => hot(0, 90 + i * 46, 220, 44, n));
-  for (const [x, y, w, h, to, hint] of S[k].h) hot(x, y, w, h, to, hint);
-  document.getElementById("title").textContent = S[k].t;
-  document.getElementById("text").textContent = S[k].d;
+  for (const [x, y, w, h, to, hint] of (SPOTS[L][k] || [])) hot(x, y, w, h, to, hint);
+  document.getElementById("title").textContent = S[k][0];
+  document.getElementById("text").textContent = S[k][1];
   document.getElementById("pos").textContent = (ORDER.indexOf(k) + 1) + " / " + ORDER.length;
-  history.replaceState(null, "", "#" + k);
+  history.replaceState(null, "", location.search + "#" + k);
+  lang.href = "?lang=" + (L === "pl" ? "en" : "pl") + "#" + k;
 }
 function step(d) { show(ORDER[(ORDER.indexOf(cur) + d + ORDER.length) % ORDER.length]); }
 document.getElementById("prev").onclick = () => step(-1);

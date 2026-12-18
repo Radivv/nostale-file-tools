@@ -185,6 +185,28 @@ def frames(data: bytes) -> list[tuple[int, int, int, int, bytes]]:
     return out
 
 
+def encode_frames(fr: list[tuple[int, int, int, int, bytes]]) -> bytes:
+    """Entry data of a sprite from its frames (width, height, x, y, RGBA): the opposite of frames()."""
+    if len(fr) > 255:
+        raise ValueError("a sprite can hold at most 255 frames")
+    table, body = bytearray(), bytearray()
+    start = 1 + 12 * len(fr)
+    for w, h, x, y, px in fr:
+        if not w or not h:
+            table += struct.pack("<HHhhI", 0, 0, x, y, start + len(body))
+            continue
+        if len(px) != w * h * 4:
+            raise ValueError("pixel data does not match the size")
+        table += struct.pack("<HHhhI", w, h, x, y, start + len(body))
+        out = bytearray(w * h * 2)
+        for i in range(w * h):
+            r, g, b, a = px[i * 4:i * 4 + 4]
+            out[i * 2] = _q4(g) << 4 | _q4(b)
+            out[i * 2 + 1] = _q4(a) << 4 | _q4(r)
+        body += out
+    return bytes([len(fr)]) + bytes(table) + bytes(body)
+
+
 def compose(fr: list[tuple[int, int, int, int, bytes]]) -> tuple[int, int, list[bytes]]:
     """All frames drawn into one common box (so an animation does not jump): (width, height, [RGBA per frame])."""
     real = [f for f in fr if f[0] and f[1]]

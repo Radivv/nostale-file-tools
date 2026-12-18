@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import (bulk, checks, client, compare, datedit, history, i18n, world, gamedata, gameedit, maps, modpack, names, nos, splash,
+from nostale_tools import (bulk, checks, client, compare, datedit, history, i18n, sprites, world, gamedata, gameedit, maps, modpack, names, nos, splash,
                            zlibnos)
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
@@ -673,6 +673,40 @@ class WorldTest(unittest.TestCase):
             self.assertEqual(en.count("{}"), pl.count("{}"), en)           # every changing part is kept
         rx = next(r for _, r, _ in table if r.fullmatch("Reading NSgtdData.NOS…"))
         self.assertEqual(rx.fullmatch("Reading NSgtdData.NOS…").group(1), "NSgtdData.NOS")
+
+
+def make_ccinf(path, entries):
+    """entries: (id, base, remap, anim, [extra keys])"""
+    body = struct.pack("<i", len(entries))
+    for eid, base, remap, anim, keys in entries:
+        body += struct.pack("<4i", eid, base, remap, anim)
+        body += bytes([len(keys)]) + b"".join(struct.pack("<Hi", n, k) for n, k in enumerate(keys)) + bytes(6)
+    head = bytes.fromhex("4343494E462056312E32301A14110420") + struct.pack("<II", len(body), len(body)) + b"\0"
+    with open(path, "wb") as f:
+        f.write(head + body)
+
+
+class AnimationTest(unittest.TestCase):
+    def test_index_and_animation(self):
+        with tempfile.TemporaryDirectory() as d:
+            make_ccinf(os.path.join(d, "NSmnData.NOS"), [(256, 9, -1, 0, []), (257, 17, -1, 1, [9]), (258, 5, -1, 7, [])])
+            make_zlib_archive(os.path.join(d, "NSmcData.NOS"), b"NT Data 16",
+                              [(0, bytes([4, 0x80, 0, 0, 2, 0, 4, 1, 6, 0]), True), (1, bytes([2, 0, 1, 0, 0, 0]), True)])
+            open(os.path.join(d, "NSmpData00.NOS"), "wb").close()
+            a = sprites.for_archive(os.path.join(d, "NSmpData00.NOS"))
+            self.assertEqual(a.of(9), [(0, [0, 2, 4, 6], True), (1, [1, 0], False)])
+            self.assertEqual(a.of(17), [(1, [1, 0], False)])
+            self.assertEqual(a.of(5), [])                         # its animation file does not exist
+            self.assertIsNone(sprites.for_archive(os.path.join(d, "NSipData.NOS")))
+            self.assertEqual(sprites.read_index(os.path.join(d, "NSmnData.NOS"))[1]["keys"], [9])
+
+    def test_encode_frames(self):
+        fr = [(1, 1, -3, 4, bytes([255, 0, 0, 255])), (0, 0, 9, 9, b""), (2, 1, 1, 1, bytes([0, 255, 0, 255, 0, 0, 255, 0]))]
+        data = zlibnos.encode_frames(fr)
+        self.assertEqual(zlibnos.frames(data), fr)
+        self.assertEqual(zlibnos.encode_frames(zlibnos.frames(data)), data)
+        with self.assertRaises(ValueError):
+            zlibnos.encode_frames([(2, 2, 0, 0, b"1234")])
 
 
 if __name__ == "__main__":

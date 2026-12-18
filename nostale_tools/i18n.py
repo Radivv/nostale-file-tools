@@ -19,8 +19,8 @@ PL = {
     "Any .NOS archive - edit texts, replace pictures.": "Dowolne archiwum .NOS - edycja tekstów, podmiana obrazków.",
     "Item icons, textures and pictures - view, export, replace.":
         "Ikony przedmiotów, tekstury i obrazki - podgląd, eksport, podmiana.",
-    "Map objects, light, fog, camera and walkable cells - view and edit.":
-        "Obiekty na mapie, światło, mgła, kamera i pola do chodzenia - podgląd i edycja.",
+    "Objects, light, fog and walkable cells.":
+        "Obiekty, światło, mgła i pola do chodzenia.",
     "Items, monsters, drops, quests, skills, buffs and maps - linked together.":
         "Przedmioty, potwory, dropy, questy, buffy i mapy.",
     "One box for items, monsters, quests, skills, buffs and maps.":
@@ -317,6 +317,12 @@ MSG_PL = {
     "{} numbers in {} {}s will change.": "Zmieni się {} liczb w {} rekordach ({}).",
     "{} numbers in {} {}s will change, and {} names.": "Zmieni się {} liczb w {} rekordach ({}) i {} nazw.",
 }
+MSG_PL.update({
+    "Animation #{}: {} steps": "Animacja #{}: {} kroków", ", loops": ", w pętli",
+    "Play shows the frames in the order the game uses.": "Odtwórz pokazuje klatki w kolejności używanej przez grę.",
+    "One entry holds the frames of one look. Replace… swaps the frame you see for your own PNG.":
+        "Jeden wpis to klatki jednego wyglądu. Podmień… zamienia widoczną klatkę na Twój PNG.",
+})
 MSG_TABLES = {"pl": MSG_PL}
 TABLES = {"pl": PL}
 
