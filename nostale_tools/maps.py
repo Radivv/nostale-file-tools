@@ -1,0 +1,340 @@
+"""NosTale map scenes (entries of NStuData*.NOS) and map cell grids (entries of NStcData.NOS).
+
+Written from scratch for this project. The layout follows the public format notes of the
+NosTale research community; no code was copied.
+
+A scene payload (after zlib) is:
+    133 byte header        light colours, fog, camera limits, bounds
+    u16 + i32[n]           geometry keys (resource ids in NStgData)
+    node list              u16 count, then nodes; every node ends with its own child list
+
+Node kinds: 0 group (bounding sphere only), 1 static geometry, 2 geometry with scale and
+animation frame, 3 effect geometry (2 + animation ids, blending, billboard flag).
+
+Everything is little endian. Unchanged parts are written back byte for byte, so saving a
+scene you did not touch gives an identical payload.
+"""
+from __future__ import annotations
+
+import copy
+import math
+import struct
+from dataclasses import dataclass, field
+
+HEADER = 133
+GEOM = struct.Struct("<H4s6f4f3f4h")          # 66 bytes shared by kinds 1, 2, 3
+EXTRA2 = struct.Struct("<fH")                  # scale, frame offset
+EXTRA3 = struct.Struct("<hhhHHHB")             # colour/transform/texture anim, unknown, src, dst, billboard
+GROUP = struct.Struct("<4f")
+
+KIND_NAMES = {0: "group", 1: "static", 2: "animated", 3: "effect"}
+
+# cell flag bits (NStcData)
+BLOCKED = 0x01
+NO_AGGRO = 0x08
+
+
+@dataclass
+class Node:
+    kind: int
+    geom: list | None = None        # GEOM fields for kinds 1-3
+    extra2: list | None = None      # scale, frame
+    extra3: list | None = None
+    sphere: list | None = None      # group sphere: x, y, z, r
+    children: list["Node"] = field(default_factory=list)
+
+    # --- convenient views on geom ---
+    @property
+    def key_index(self) -> int:
+        return self.geom[0]
+
+    @property
+    def color(self) -> bytes:        # B, G, R, A
+        return self.geom[1]
+
+    @color.setter
+    def color(self, bgra: bytes) -> None:
+        self.geom[1] = bytes(bgra)
+
+    @property
+    def bounds(self) -> list[float]:  # min x, y, z, max x, y, z
+        return self.geom[2:8]
+
+    @property
+    def pos(self) -> list[float]:
+        return self.geom[12:15]
+
+    @property
+    def quat(self) -> list[int]:
+        return self.geom[15:19]
+
+    @property
+    def scale(self) -> float:
+        return self.extra2[0] if self.extra2 else 1.0
+
+
+def _read_nodes(d: bytes, p: int, out: list) -> int:
+    count = struct.unpack_from("<H", d, p)[0]
+    p += 2
+    for _ in range(count):
+        kind = d[p]
+        p += 1
+        n = Node(kind)
+        if kind == 0:
+            n.sphere = list(GROUP.unpack_from(d, p))
+            p += GROUP.size
+        elif kind in (1, 2, 3):
+            n.geom = list(GEOM.unpack_from(d, p))
+            p += GEOM.size
+            if kind >= 2:
+                n.extra2 = list(EXTRA2.unpack_from(d, p))
+                p += EXTRA2.size
+            if kind == 3:
+                n.extra3 = list(EXTRA3.unpack_from(d, p))
+                p += EXTRA3.size
+        else:
+            raise ValueError(f"unknown node kind {kind} at {p - 1}")
+        p = _read_nodes(d, p, n.children)
+        out.append(n)
+    return p
+
+
+def _write_nodes(nodes: list, out: bytearray) -> None:
+    out += struct.pack("<H", len(nodes))
+    for n in nodes:
+        out.append(n.kind)
+        if n.kind == 0:
+            out += GROUP.pack(*n.sphere)
+        else:
+            out += GEOM.pack(*n.geom)
+            if n.kind >= 2:
+                out += EXTRA2.pack(*n.extra2)
+            if n.kind == 3:
+                out += EXTRA3.pack(*n.extra3)
+        _write_nodes(n.children, out)
+
+
+class Scene:
+    def __init__(self, data: bytes) -> None:
+        if len(data) < HEADER + 4:
+            raise ValueError("not a map scene")
+        self.header = bytearray(data[:HEADER])
+        n = struct.unpack_from("<H", data, HEADER)[0]
+        self.keys = list(struct.unpack_from(f"<{n}i", data, HEADER + 2))
+        self.roots: list[Node] = []
+        end = _read_nodes(data, HEADER + 2 + 4 * n, self.roots)
+        self.tail = data[end:]
+        self._original = bytes(data)
+        self.changed = False
+
+    # ---------- writing ----------
+    def to_bytes(self) -> bytes:
+        if not self.changed:
+            return self._original
+        out = bytearray(self.header)
+        out += struct.pack("<H", len(self.keys)) + struct.pack(f"<{len(self.keys)}i", *self.keys)
+        _write_nodes(self.roots, out)
+        return bytes(out) + self.tail
+
+    # ---------- header ----------
+    def _get(self, fmt: str, off: int):
+        return struct.unpack_from(fmt, self.header, off)
+
+    def _set(self, fmt: str, off: int, *vals) -> None:
+        struct.pack_into(fmt, self.header, off, *vals)
+        self.changed = True
+
+    @property
+    def scene_bounds(self) -> tuple:
+        return self._get("<6f", 0x1F)
+
+    @property
+    def ambient(self) -> tuple[int, int, int]:          # RGB
+        b, g, r, _ = self.header[0x5F:0x63]
+        return r, g, b
+
+    @ambient.setter
+    def ambient(self, rgb) -> None:
+        self.header[0x5F:0x62] = bytes((rgb[2], rgb[1], rgb[0]))
+        self.changed = True
+
+    @property
+    def diffuse(self) -> tuple[int, int, int]:
+        b, g, r, _ = self.header[0x63:0x67]
+        return r, g, b
+
+    @diffuse.setter
+    def diffuse(self, rgb) -> None:
+        self.header[0x63:0x66] = bytes((rgb[2], rgb[1], rgb[0]))
+        self.changed = True
+
+    @property
+    def fog_color(self) -> tuple[int, int, int]:
+        v = self._get("<I", 0x67)[0]
+        return (v >> 16) & 255, (v >> 8) & 255, v & 255
+
+    @fog_color.setter
+    def fog_color(self, rgb) -> None:
+        v = self._get("<I", 0x67)[0] & 0xFF000000
+        self._set("<I", 0x67, v | rgb[0] << 16 | rgb[1] << 8 | rgb[2])
+
+    @property
+    def fog(self) -> tuple[int, int]:                  # start, end (0-255 -> 0-150 world units)
+        return self.header[0x77], self.header[0x78]
+
+    @fog.setter
+    def fog(self, se) -> None:
+        self.header[0x77], self.header[0x78] = max(0, min(255, int(se[0]))), max(0, min(255, int(se[1])))
+        self.changed = True
+
+    @property
+    def yaw(self) -> tuple[int, int, int]:             # angle, min, max (32767 = 180 degrees)
+        return self._get("<3h", 0x6B)
+
+    @yaw.setter
+    def yaw(self, v) -> None:
+        self._set("<3h", 0x6B, *[max(-32768, min(32767, int(x))) for x in v])
+
+    @property
+    def pitch(self) -> tuple[int, int, int]:
+        return self._get("<3h", 0x71)
+
+    @pitch.setter
+    def pitch(self, v) -> None:
+        self._set("<3h", 0x71, *[max(-32768, min(32767, int(x))) for x in v])
+
+    # ---------- objects ----------
+    def walk(self):
+        """(node, parent list, chain of ancestor groups) for every node."""
+        def rec(nodes, chain):
+            for n in nodes:
+                yield n, nodes, chain
+                yield from rec(n.children, chain + [n])
+        yield from rec(self.roots, [])
+
+    def objects(self) -> list[tuple[Node, list, list]]:
+        return [t for t in self.walk() if t[0].kind != 0]
+
+    def model_key(self, n: Node) -> int:
+        return self.keys[n.key_index] if 0 <= n.key_index < len(self.keys) else -1
+
+    def _refit(self, n: Node, chain: list) -> None:
+        """Grow the enclosing group spheres and the scene bounds so the object stays visible."""
+        cx, cy, cz, r = n.geom[8:12]
+        for g in reversed(chain):
+            if g.kind != 0:
+                continue
+            gx, gy, gz, gr = g.sphere
+            need = math.dist((gx, gy, gz), (cx, cy, cz)) + r
+            if need > gr:
+                g.sphere[3] = need
+        b = list(self.scene_bounds)
+        mn, mx = n.geom[2:5], n.geom[5:8]
+        nb = [min(b[0], mn[0]), min(b[1], mn[1]), min(b[2], mn[2]), max(b[3], mx[0]), max(b[4], mx[1]),
+              max(b[5], mx[2])]
+        if nb != b:
+            self._set("<6f", 0x1F, *nb)
+        self.changed = True
+
+    def move(self, n: Node, chain: list, dx: float, dy: float, dz: float) -> None:
+        g = n.geom
+        for i, d in ((2, dx), (3, dy), (4, dz), (5, dx), (6, dy), (7, dz), (8, dx), (9, dy), (10, dz),
+                     (12, dx), (13, dy), (14, dz)):
+            g[i] += d
+        self._refit(n, chain)
+
+    def set_pos(self, n: Node, chain: list, x: float, y: float, z: float) -> None:
+        px, py, pz = n.pos
+        self.move(n, chain, x - px, y - py, z - pz)
+
+    def rotate_y(self, n: Node, chain: list, degrees: float) -> None:
+        """Turn the object around the vertical axis (keeps its own tilt)."""
+        a = math.radians(degrees) / 2
+        qw2, qy2 = math.cos(a), math.sin(a)
+        x, y, z, w = (v / 32768 for v in n.quat)
+        # q' = qy * q
+        nx = qw2 * x + qy2 * z
+        ny = qw2 * y + qy2 * w
+        nz = qw2 * z - qy2 * x
+        nw = qw2 * w - qy2 * y
+        n.geom[15:19] = [max(-32768, min(32767, round(v * 32768))) for v in (nx, ny, nz, nw)]
+        # footprint: rotate the box corners around the position and take the new box
+        px, py, pz = n.pos
+        mn, mx = n.geom[2:5], n.geom[5:8]
+        c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+        xs, zs = [], []
+        for cx in (mn[0], mx[0]):
+            for cz in (mn[2], mx[2]):
+                rx, rz = cx - px, cz - pz
+                xs.append(px + rx * c + rz * s)
+                zs.append(pz - rx * s + rz * c)
+        n.geom[2], n.geom[4], n.geom[5], n.geom[7] = min(xs), min(zs), max(xs), max(zs)
+        sx, sz = n.geom[8] - px, n.geom[10] - pz
+        n.geom[8], n.geom[10] = px + sx * c + sz * s, pz - sx * s + sz * c
+        self._refit(n, chain)
+
+    def set_scale(self, n: Node, chain: list, scale: float) -> None:
+        if n.kind < 2 or scale <= 0:
+            return
+        k = scale / (n.extra2[0] or 1.0)
+        n.extra2[0] = scale
+        px, py, pz = n.pos
+        g = n.geom
+        for i, p in ((2, px), (3, py), (4, pz), (5, px), (6, py), (7, pz), (8, px), (9, py), (10, pz)):
+            g[i] = p + (g[i] - p) * k
+        g[11] *= k
+        self._refit(n, chain)
+
+    def set_color(self, n: Node, rgba) -> None:
+        r, g, b, a = rgba
+        n.color = bytes((b, g, r, a))
+        self.changed = True
+
+    def duplicate(self, n: Node, siblings: list, chain: list, dx: float = 1.0, dz: float = 1.0) -> Node:
+        m = copy.deepcopy(n)
+        siblings.insert(siblings.index(n) + 1, m)
+        self.move(m, chain, dx, 0, dz)
+        return m
+
+    def delete(self, n: Node, siblings: list) -> None:
+        siblings.remove(n)
+        self.changed = True
+
+
+# ---------- cell grids ----------
+class Cells:
+    def __init__(self, data: bytes) -> None:
+        self.w, self.h = struct.unpack_from("<hh", data, 0)
+        self.cells = bytearray(data[4:4 + self.w * self.h])
+        self.tail = data[4 + self.w * self.h:]
+        self.changed = False
+
+    def to_bytes(self) -> bytes:
+        return struct.pack("<hh", self.w, self.h) + bytes(self.cells) + self.tail
+
+    def paint(self, x: int, y: int, radius: int, mode: str) -> int:
+        """mode: block, walk, safe, unsafe. Returns how many cells changed."""
+        n = 0
+        for yy in range(y - radius, y + radius + 1):
+            for xx in range(x - radius, x + radius + 1):
+                if 0 <= xx < self.w and 0 <= yy < self.h and (xx - x) ** 2 + (yy - y) ** 2 <= radius * radius + radius:
+                    i = yy * self.w + xx
+                    v = self.cells[i]
+                    nv = {"block": v | BLOCKED, "walk": v & ~BLOCKED, "safe": v | NO_AGGRO,
+                          "unsafe": v & ~NO_AGGRO}[mode] & 255
+                    if nv != v:
+                        self.cells[i] = nv
+                        n += 1
+        if n:
+            self.changed = True
+        return n
+
+    def rgba(self) -> bytes:
+        lut = []
+        for v in range(256):
+            if v & BLOCKED:
+                c = (52, 56, 66)
+            else:
+                c = (150, 214, 160) if v & NO_AGGRO else (222, 214, 190)
+            lut.append(bytes(c) + b"\xff")
+        return b"".join(lut[v] for v in self.cells)

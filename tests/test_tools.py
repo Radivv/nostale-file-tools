@@ -6,7 +6,7 @@ import unittest
 
 import zlib
 
-from nostale_tools import names, nos, splash, zlibnos
+from nostale_tools import maps, names, nos, splash, zlibnos
 
 CODES = {ch: i for i, ch in enumerate(nos.NIBBLE_TABLE) if i not in (0, 15)}
 
@@ -245,6 +245,64 @@ class EditTest(unittest.TestCase):
         self.assertEqual(splash.bmp_rgba(splash.find(new)[0][2]), (1, 1, bytes([10, 20, 30, 255])))
         with self.assertRaises(ValueError):
             splash.replace(blob, 0, zlibnos.png(2, 1, bytes(8)))
+
+
+def make_scene():
+    """Tiny map scene: one group with one static object, plus one animated root object."""
+    header = bytearray(133)
+    struct.pack_into("<6f", header, 0x1F, -1, -1, -1, 1, 1, 1)
+    header[0x5F:0x63] = bytes([10, 20, 30, 255])
+    struct.pack_into("<I", header, 0x67, 0x00B3B3B3)
+    header[0x77], header[0x78] = 150, 200
+    body = bytearray(header) + struct.pack("<H", 2) + struct.pack("<2i", 369, 2775)
+    geom = maps.GEOM.pack(0, bytes([255, 255, 255, 255]), -0.5, 0, -0.5, 0.5, 1, 0.5, 0, 0.5, 0, 0.8,
+                          0, 0, 0, 0, 0, 0, 32767)
+    body += struct.pack("<H", 2)
+    body += bytes([0]) + maps.GROUP.pack(0, 0, 0, 1) + struct.pack("<H", 1)
+    body += bytes([1]) + geom + struct.pack("<H", 0)
+    body += bytes([2]) + geom + maps.EXTRA2.pack(1.0, 0) + struct.pack("<H", 0)
+    return bytes(body)
+
+
+class MapTest(unittest.TestCase):
+    def test_round_trip_and_edits(self):
+        data = make_scene()
+        sc = maps.Scene(data)
+        self.assertEqual(sc.to_bytes(), data)
+        sc.changed = True
+        self.assertEqual(sc.to_bytes(), data)                     # re-encoding gives the same bytes
+        self.assertEqual(sc.ambient, (30, 20, 10))
+        self.assertEqual(sc.fog, (150, 200))
+        objs = sc.objects()
+        self.assertEqual([o[0].kind for o in objs], [1, 2])
+        n, sib, chain = objs[0]
+        sc.move(n, chain, 5, 0, 0)
+        self.assertEqual(n.pos[0], 5)
+        self.assertGreaterEqual(chain[0].sphere[3], 5)            # group sphere grew
+        self.assertGreaterEqual(sc.scene_bounds[3], 5.5)          # scene bounds grew
+        sc.rotate_y(n, chain, 90)
+        self.assertNotEqual(n.quat, [0, 0, 0, 32767])
+        m = sc.duplicate(n, sib, chain)
+        sc.set_scale(objs[1][0], objs[1][2], 2.0)
+        sc.fog_color = (1, 2, 3)
+        again = maps.Scene(sc.to_bytes())
+        self.assertEqual(len(again.objects()), 3)
+        self.assertEqual(again.fog_color, (1, 2, 3))
+        self.assertEqual(again.objects()[2][0].scale, 2.0)
+        sc.delete(m, sib)
+        self.assertEqual(len(maps.Scene(sc.to_bytes()).objects()), 2)
+
+    def test_cells_paint(self):
+        raw = struct.pack("<hh", 4, 3) + bytes([0, 1, 0x0B, 0] * 3)
+        c = maps.Cells(raw)
+        self.assertEqual(c.to_bytes(), raw)
+        c.paint(0, 0, 0, "block")
+        self.assertEqual(c.cells[0], 1)
+        c.paint(2, 0, 0, "walk")
+        self.assertEqual(c.cells[2], 0x0A)                         # other bits kept
+        c.paint(3, 2, 0, "safe")
+        self.assertEqual(c.cells[11], 0x08)
+        self.assertEqual(len(c.rgba()), 4 * 3 * 4)
 
 
 if __name__ == "__main__":

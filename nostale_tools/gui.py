@@ -21,7 +21,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
-from . import __version__, icons, names, nos, splash, zlibnos
+from . import __version__, icons, maps, names, nos, splash, zlibnos
 
 UI, MONO = ("Segoe UI", "Consolas") if sys.platform == "win32" else ("DejaVu Sans", "DejaVu Sans Mono")
 BG, SIDE, PANEL, FIELD, LINE = "#121419", "#0d0f13", "#1b1e25", "#232731", "#2f3440"
@@ -40,12 +40,12 @@ GROUPS = [
     ("Languages", "globe", "Names and texts in 8 languages", r"^NS(lang|cli)Data_", "text"),
     ("Item icons", "items", "Every item, skill and buff icon", r"^NSipData", "image"),
     ("Textures & UI", "image", "Interface, textures, big pictures", r"^NS(tp|tpe|tpu|4Bb)Data", "image"),
-    ("Maps", "maps", "Map cells, geometry, heights", r"^NS(tc|tg|tge|grd|tk|ts|tu)Data", "mixed"),
+    ("Maps", "maps", "Objects, light, fog, walkable cells", r"^NS(tc|tg|tge|grd|tk|ts|tu)Data", "map"),
     ("Sprites & animation", "monsters", "Monster, NPC and player sprites", r"^NS(mp|pp|mc|pc|pm|mn|pn)Data", "list"),
     ("Effects", "skills", "Skill and spell effects", r"^NS(eff|ed|em|es)Data", "list"),
 ]
 SUPPORT = {"text": ("Full support", GREEN), "image": ("View & export PNG", GREEN),
-           "mixed": ("Map cells as image", BLUE), "list": ("List & extract", BLUE)}
+           "map": ("Map editor", GREEN), "list": ("List & extract", BLUE)}
 
 CATS = [  # database categories: key, file, title, icon
     ("items", "items.txt", "Items", "items"), ("looks", "looks.txt", "Costumes & gear", "looks"),
@@ -114,7 +114,7 @@ class App(tk.Tk):
         self.nav: dict[str, tuple[tk.Frame, tk.Label, tk.Frame]] = {}
         self._sidebar()
         for key, build in (("home", self._home), ("explorer", self._explorer), ("gallery", self._gallery),
-                           ("database", self._database), ("search", self._search), ("splash", self._splash),
+                           ("maps", self._maps), ("database", self._database), ("search", self._search), ("splash", self._splash),
                            ("about", self._about)):
             page = tk.Frame(self.pages_box, bg=BG)
             page.place(relx=0, rely=0, relwidth=1, relheight=1)
@@ -152,6 +152,8 @@ class App(tk.Tk):
         s.configure("Accent.TButton", background=ACCENT, foreground="#1a1406", font=(UI, 10, "bold"))
         s.map("Accent.TButton", background=[("active", "#e6bf68"), ("disabled", PANEL)])
         s.configure("Ghost.TButton", background=PANEL, foreground=TEXT, padding=(10, 5))
+        s.configure("Small.TButton", background=FIELD, foreground=TEXT, padding=(6, 5))
+        s.map("Small.TButton", background=[("active", LINE)])
         s.map("Ghost.TButton", background=[("active", LINE)])
         s.configure("TEntry", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, padding=6, borderwidth=0)
         s.configure("TCombobox", fieldbackground=FIELD, background=FIELD, foreground=TEXT, arrowcolor=TEXT,
@@ -275,7 +277,8 @@ class App(tk.Tk):
         tk.Label(t, text="NosTale", bg=SIDE, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w")
         tk.Label(t, text="File Tools", bg=SIDE, fg=ACCENT, font=(UI, 10, "bold")).pack(anchor="w")
         for key, label, icon in (("home", "Home", "home"), ("explorer", "Explorer", "archive"),
-                                 ("gallery", "Gallery", "image"), ("database", "Database", "database"),
+                                 ("gallery", "Gallery", "image"), ("maps", "Maps", "maps"),
+                                 ("database", "Database", "database"),
                                  ("search", "Search", "search"), ("splash", "Splash", "looks"),
                                  ("about", "About", "info")):
             row = tk.Frame(self.side, bg=SIDE, cursor="hand2")
@@ -313,6 +316,8 @@ class App(tk.Tk):
                           font=(UI, 11, "bold") if sel else (UI, 11))
             mark.configure(bg=ACCENT if sel else SIDE)
         self.pages[key].tkraise()
+        if key == "maps" and not self.mp_entries_stu and os.path.isfile(self.gpath("NStuData.NOS")):
+            self.maps_load()
 
     # ======================================================== game folder
     @staticmethod
@@ -427,12 +432,16 @@ class App(tk.Tk):
                     first = next((f for f in match if "lang" in f and "_UK" in f), first)
                 if title == "Maps":
                     first = next((f for f in match if f.startswith("NStcData")), first)
-                target = "gallery" if support == "image" or first.startswith("NStcData") else "explorer"
+                target = "gallery" if support == "image" else "explorer"
+                if title == "Maps":
+                    target = "maps"
 
                 def go(e=None, f=first, t=target):
                     self.show(t)
                     if t == "gallery":
                         self.gallery_open(f)
+                    elif t == "maps":
+                        pass
                     else:
                         self.open_archive(self.gpath(f))
                 for w in [c] + list(c.winfo_children()) + list(top.winfo_children()):
@@ -609,6 +618,12 @@ class App(tk.Tk):
             self.gallery_open(self.ga_path)
         if getattr(self, "sp_path", ""):
             self.splash_load(self.sp_path)
+        if self.mp_entries_stu:
+            mid = self.mp_id
+            self.mp_scene, self.mp_undo = None, []
+            self.maps_load()
+            if mid is not None:
+                self.after(1500, lambda: self.map_open(mid))
         self.status.set("Changes discarded.")
 
     def read_picture_file(self, title: str):
@@ -1110,6 +1125,607 @@ class App(tk.Tk):
                 open(os.path.join(out, f"{self.ga_name[:-4]}_{e.id}.png"), "wb").write(zlibnos.png(*img))
                 n += 1
         self.status.set(f"Saved {n} pictures to {out}")
+
+    # ======================================================== MAPS
+    def _maps(self, page: tk.Frame) -> None:
+        right = self.header(page, "maps", "Maps",
+                            "Map objects, light, fog, camera and walkable cells - view and edit.")
+        self.button(right, "Undo", self.map_undo, None, "Ghost.TButton").pack(side="right", padx=(8, 0))
+        self.button(right, "Load maps", self.maps_load, "open", "Accent.TButton").pack(side="right")
+        body = tk.Frame(page, bg=BG)
+        body.pack(fill="both", expand=True, padx=26, pady=(0, 14))
+
+        left = self.card(body, width=220)
+        left.pack(side="left", fill="y")
+        left.pack_propagate(False)
+        sb = tk.Frame(left, bg=PANEL)
+        sb.pack(fill="x", padx=10, pady=10)
+        tk.Label(sb, image=self.ic("search", 18), bg=PANEL).pack(side="left")
+        self.mp_filter = tk.StringVar()
+        self.mp_filter.trace_add("write", lambda *_: self.maps_fill())
+        ttk.Entry(sb, textvariable=self.mp_filter).pack(side="left", fill="x", expand=True, padx=6)
+        lb = tk.Frame(left, bg=PANEL)
+        lb.pack(fill="both", expand=True, padx=4, pady=(0, 6))
+        self.mp_list = ttk.Treeview(lb, columns=("id", "name"), show="headings", selectmode="browse")
+        self.mp_list.heading("id", text="id")
+        self.mp_list.heading("name", text="map")
+        self.mp_list.column("id", width=46, stretch=False)
+        self.mp_list.column("name", width=140)
+        bar = ttk.Scrollbar(lb, orient="vertical", command=self.mp_list.yview)
+        self.mp_list.configure(yscrollcommand=bar.set)
+        self.mp_list.pack(side="left", fill="both", expand=True)
+        bar.pack(side="right", fill="y")
+        self.mp_list.tag_configure("odd", background="#1f232b")
+        self.mp_list.bind("<<TreeviewSelect>>", lambda e: self.map_open())
+
+        side = self.card(body, width=350)
+        side.pack(side="right", fill="y")
+        side.pack_propagate(False)
+        mid = tk.Frame(body, bg=BG)
+        mid.pack(side="left", fill="both", expand=True, padx=12)
+
+        tools = tk.Frame(mid, bg=BG)
+        tools.pack(fill="x", pady=(0, 8))
+        self.mp_mode = tk.StringVar(value="objects")
+        self.mp_btn_obj = self.button(tools, "Objects", lambda: self.map_mode("objects"), "model")
+        self.mp_btn_obj.pack(side="left")
+        self.mp_btn_cell = self.button(tools, "Walkable cells", lambda: self.map_mode("cells"), "maps")
+        self.mp_btn_cell.pack(side="left", padx=6)
+        self.button(tools, "Fit", self.map_fit, None, "Small.TButton").pack(side="left", padx=6)
+        self.mp_brushbox = tk.Frame(tools, bg=BG)
+        tk.Label(self.mp_brushbox, text="Brush", bg=BG, fg=DIM).pack(side="left", padx=(8, 4))
+        self.mp_brush = ttk.Combobox(self.mp_brushbox, state="readonly", width=16,
+                                     values=["Block", "Walkable", "Safe zone (no aggro)", "Remove safe zone"])
+        self.mp_brush.current(0)
+        self.mp_brush.pack(side="left")
+        tk.Label(self.mp_brushbox, text="Size", bg=BG, fg=DIM).pack(side="left", padx=(10, 4))
+        self.mp_bsize = tk.Spinbox(self.mp_brushbox, from_=0, to=8, width=3, bg=FIELD, fg=TEXT,
+                                   buttonbackground=FIELD, relief="flat", insertbackground=TEXT)
+        self.mp_bsize.delete(0, "end")
+        self.mp_bsize.insert(0, "1")
+        self.mp_bsize.pack(side="left")
+        self.mp_legend = tk.Frame(tools, bg=BG)
+        self.mp_legend.pack(side="right")
+
+        cbox = self.card(mid)
+        cbox.pack(fill="both", expand=True)
+        self.mp_canvas = tk.Canvas(cbox, bg="#101216", highlightthickness=0, cursor="crosshair")
+        self.mp_canvas.pack(fill="both", expand=True)
+        c = self.mp_canvas
+        c.bind("<ButtonPress-1>", self._map_down)
+        c.bind("<B1-Motion>", self._map_drag)
+        c.bind("<ButtonRelease-1>", self._map_up)
+        for b in ("<ButtonPress-2>", "<ButtonPress-3>"):
+            c.bind(b, lambda e: setattr(self, "_mp_pan", (e.x, e.y)))
+        for b in ("<B2-Motion>", "<B3-Motion>"):
+            c.bind(b, self._map_pan)
+        c.bind("<MouseWheel>", lambda e: self._map_zoom(e, 1 if e.delta > 0 else -1))
+        c.bind("<Button-4>", lambda e: self._map_zoom(e, 1))
+        c.bind("<Button-5>", lambda e: self._map_zoom(e, -1))
+        c.bind("<Configure>", lambda e: self.map_draw())
+        self.bind_all("<Control-z>", lambda e: self.map_undo() if self.current == "maps" else None)
+        self.mp_hint = tk.Label(mid, text="", bg=BG, fg=FAINT, font=(UI, 9), anchor="w")
+        self.mp_hint.pack(fill="x", pady=(6, 0))
+
+        # side panel: map + scene
+        self.mp_title = tk.Label(side, text="No map", bg=PANEL, fg=TEXT, font=(UI, 13, "bold"), anchor="w",
+                                 wraplength=320, justify="left")
+        self.mp_title.pack(fill="x", padx=14, pady=(14, 0))
+        self.mp_info = tk.Label(side, text="Load the maps, then pick one on the left.", bg=PANEL, fg=DIM,
+                                font=(UI, 9), anchor="w", justify="left", wraplength=320)
+        self.mp_info.pack(fill="x", padx=14, pady=(2, 8))
+        tk.Label(side, text="SCENE", bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14)
+        sc = tk.Frame(side, bg=PANEL)
+        sc.pack(fill="x", padx=14, pady=4)
+        self.mp_sw = {}
+        for i, (key, label) in enumerate((("ambient", "Shadow"), ("diffuse", "Sun"),
+                                          ("fog_color", "Fog"))):
+            tk.Label(sc, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=0, column=i * 2, sticky="w", pady=2)
+            sw = tk.Label(sc, text="    ", bg="#000000", relief="flat", cursor="hand2",
+                          highlightthickness=1, highlightbackground=LINE)
+            sw.grid(row=0, column=i * 2 + 1, sticky="w", padx=(4, 10))
+            sw.bind("<Button-1>", lambda e, k=key: self.map_pick_color(k))
+            self.mp_sw[key] = sw
+        self.mp_vars = {}
+        for i, (key, label, lo, hi) in enumerate((("fog_start", "Fog start", 0, 255), ("fog_end", "Fog end", 0, 255),
+                                                  ("pitch", "Tilt °", -90, 90),
+                                                  ("yaw", "Turn °", -180, 180)), start=3):
+            r, col = 3 + (i - 3) // 2, ((i - 3) % 2) * 2
+            tk.Label(sc, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=col, sticky="w", pady=2)
+            v = tk.StringVar()
+            tk.Spinbox(sc, from_=lo, to=hi, textvariable=v, width=4, bg=FIELD, fg=TEXT, buttonbackground=FIELD,
+                       relief="flat", insertbackground=TEXT).grid(row=r, column=col + 1, sticky="w", padx=(4, 10),
+                                                                  pady=2)
+            self.mp_vars[key] = v
+        self.button(side, "Apply scene", self.map_apply_scene, "ok", "Ghost.TButton").pack(anchor="w", padx=14,
+                                                                                           pady=(4, 8))
+        tk.Frame(side, bg=LINE, height=1).pack(fill="x", padx=14, pady=4)
+        tk.Label(side, text="SELECTED OBJECT", bg=PANEL, fg=FAINT, font=(UI, 8, "bold")).pack(anchor="w", padx=14)
+        self.mp_obj = tk.Label(side, text="click an object on the map", bg=PANEL, fg=DIM, font=(UI, 9),
+                               anchor="w", justify="left")
+        self.mp_obj.pack(fill="x", padx=14, pady=(2, 4))
+        of = tk.Frame(side, bg=PANEL)
+        of.pack(fill="x", padx=14)
+        self.mp_ov = {}
+        for i, key in enumerate(("x", "y", "z")):
+            tk.Label(of, text=key if key != "y" else "y↑", bg=PANEL, fg=DIM, font=(UI, 9)).grid(
+                row=0, column=i * 2, sticky="w")
+            v = tk.StringVar()
+            ttk.Entry(of, textvariable=v, width=6).grid(row=0, column=i * 2 + 1, sticky="w", padx=(2, 6))
+            self.mp_ov[key] = v
+        tk.Label(of, text="size", bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=1, column=0, sticky="w", pady=4)
+        self.mp_ov["scale"] = tk.StringVar()
+        ttk.Entry(of, textvariable=self.mp_ov["scale"], width=6).grid(row=1, column=1, sticky="w", padx=(2, 6))
+        tk.Label(of, text="colour", bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=1, column=2, columnspan=2, sticky="e")
+        self.mp_ocol = tk.Label(of, text="      ", bg="#000000", cursor="hand2", highlightthickness=1,
+                                highlightbackground=LINE)
+        self.mp_ocol.grid(row=1, column=4, sticky="w", padx=4)
+        self.mp_ocol.bind("<Button-1>", lambda e: self.map_obj_color())
+        r1 = tk.Frame(side, bg=PANEL)
+        r1.pack(fill="x", padx=14, pady=(4, 2))
+        self.button(r1, "Apply", self.map_apply_obj, None, "Accent.TButton").pack(side="left")
+        self.button(r1, "⟲15°", lambda: self.map_rotate(-15), None, "Small.TButton").pack(side="left", padx=(6, 2))
+        self.button(r1, "⟳15°", lambda: self.map_rotate(15), None, "Small.TButton").pack(side="left")
+        r2 = tk.Frame(side, bg=PANEL)
+        r2.pack(fill="x", padx=14, pady=(4, 10))
+        self.button(r2, "Duplicate", self.map_duplicate, "export", "Ghost.TButton").pack(side="left")
+        self.button(r2, "Delete", self.map_delete, "warn", "Ghost.TButton").pack(side="left", padx=6)
+
+        self.mp_entries_stu: dict = {}
+        self.mp_entries_tc: dict = {}
+        self.mp_scene = None
+        self.mp_cells = None
+        self.mp_id = None
+        self.mp_sel = None          # (node, siblings, chain)
+        self.mp_view = [0.0, 0.0, 4.0]   # offset x, offset y, pixels per unit
+        self.mp_cell_zoom = 3
+        self.mp_cell_off = [10, 10]
+        self.mp_undo: list = []
+        self.mp_items: dict = {}
+        self._mp_drag = None
+        self.map_mode("objects")
+
+    # ---- loading
+    def maps_load(self) -> None:
+        stu, tc = self.gpath("NStuData.NOS"), self.gpath("NStcData.NOS")
+        if not os.path.isfile(stu):
+            messagebox.showerror("Not found", f"{stu} not found.\n\nChoose the NostaleData folder on the Home page.")
+            return
+        self.busy(True, "Reading the maps…")
+
+        def work():
+            a = self._read_any(stu)
+            b = self._read_any(tc) if os.path.isfile(tc) else (tc, 0, [])
+            return a, b
+        self.run_bg("maps", work)
+
+    def _done_maps(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Cannot read the maps", str(err))
+            return
+        (self.mp_stu_path, _, stu), (self.mp_tc_path, _, tc) = result
+        self.mp_entries_stu = {e.id: e for e in stu}
+        self.mp_entries_tc = {e.id: e for e in tc}
+        self.maps_fill()
+        self.status.set(f"{len(stu)} maps · pick one on the left")
+
+    def _map_name(self, mid: int) -> str:
+        for r in self.db.get("maps", ([], []))[1] if self.db else []:
+            try:
+                if int(r[0]) <= mid <= int(r[1]):
+                    return r[2]
+            except ValueError:
+                pass
+        return ""
+
+    def maps_fill(self) -> None:
+        t = self.mp_list
+        t.delete(*t.get_children())
+        q = self.mp_filter.get().strip().lower()
+        n = 0
+        for mid in sorted(self.mp_entries_stu):
+            name = self._map_name(mid) or "-"
+            if q and q not in name.lower() and q != str(mid):
+                continue
+            t.insert("", "end", iid=str(mid), values=(mid, name), tags=("odd",) if n % 2 else ())
+            n += 1
+
+    def map_open(self, mid: int | None = None) -> None:
+        if mid is None:
+            sel = self.mp_list.selection()
+            if not sel:
+                return
+            mid = int(sel[0])
+        try:
+            self.mp_scene = maps.Scene(self.mp_entries_stu[mid].data())
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Cannot read this map", str(e))
+            return
+        tce = self.mp_entries_tc.get(mid)
+        self.mp_cells = maps.Cells(tce.data()) if tce else None
+        self.mp_id, self.mp_sel = mid, None
+        objs = self.mp_scene.objects()
+        name = self._map_name(mid)
+        self.mp_title.configure(text=f"{name or 'Map'}  #{mid}")
+        cells = f"{self.mp_cells.w} × {self.mp_cells.h} cells" if self.mp_cells else "no cell grid"
+        self.mp_info.configure(text=f"{len(objs):,} objects · {len(self.mp_scene.keys)} models · {cells}")
+        self._map_scene_to_panel()
+        self._map_obj_to_panel()
+        self.map_fit()
+
+    # ---- view
+    def map_mode(self, mode: str) -> None:
+        self.mp_mode.set(mode)
+        on, off = (self.mp_btn_obj, self.mp_btn_cell) if mode == "objects" else (self.mp_btn_cell, self.mp_btn_obj)
+        on.configure(style="Accent.TButton")
+        off.configure(style="TButton")
+        for w in self.mp_legend.winfo_children():
+            w.destroy()
+        if mode == "cells":
+            self.mp_brushbox.pack(side="left", padx=8)
+            items = (("walkable", "#ded6be"), ("blocked", "#343842"), ("safe zone", "#96d6a0"))
+            self.mp_hint.configure(text="Left drag: paint · right drag: pan · wheel: zoom · Ctrl+Z: undo")
+        else:
+            self.mp_brushbox.pack_forget()
+            items = (("static", "#6b7fa8"), ("animated", "#5fa86b"), ("effect", "#b07fd0"))
+            self.mp_hint.configure(text="Click: select · drag: move · right drag: pan · wheel: zoom · Ctrl+Z: undo")
+        for t, col in items:
+            tk.Label(self.mp_legend, text="■", fg=col, bg=BG, font=(UI, 12)).pack(side="left")
+            tk.Label(self.mp_legend, text=t, fg=DIM, bg=BG, font=(UI, 9)).pack(side="left", padx=(0, 10))
+        self.map_draw()
+
+    def map_fit(self) -> None:
+        c = self.mp_canvas
+        cw, ch = max(c.winfo_width(), 300), max(c.winfo_height(), 300)
+        if self.mp_scene:
+            xs, zs = [], []
+            for n, _, _ in self.mp_scene.objects():
+                xs.append(n.pos[0])
+                zs.append(n.pos[2])
+            if xs:
+                xs.sort()
+                zs.sort()
+                k = len(xs)
+                x0, x1 = xs[int(k * 0.01)], xs[int(k * 0.99) - 1 if k > 1 else 0]
+                z0, z1 = zs[int(k * 0.01)], zs[int(k * 0.99) - 1 if k > 1 else 0]
+                s = min((cw - 40) / max(x1 - x0, 1), (ch - 40) / max(z1 - z0, 1))
+                self.mp_view = [cw / 2 - (x0 + x1) / 2 * s, ch / 2 + (z0 + z1) / 2 * s, s]
+        if self.mp_cells:
+            z = max(1, min(12, min((cw - 20) // self.mp_cells.w, (ch - 20) // self.mp_cells.h)))
+            self.mp_cell_zoom = z
+            self.mp_cell_off = [(cw - self.mp_cells.w * z) // 2, (ch - self.mp_cells.h * z) // 2]
+        self.map_draw()
+
+    def _w2s(self, x: float, z: float) -> tuple[float, float]:
+        ox, oy, s = self.mp_view
+        return ox + x * s, oy - z * s
+
+    def _s2w(self, sx: float, sy: float) -> tuple[float, float]:
+        ox, oy, s = self.mp_view
+        return (sx - ox) / s, (oy - sy) / s
+
+    def map_draw(self) -> None:
+        c = self.mp_canvas
+        c.delete("all")
+        self.mp_items = {}
+        if not self.mp_scene:
+            c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11),
+                          text="Press  Load maps , then choose a map from the list.")
+            return
+        if self.mp_mode.get() == "cells":
+            self._map_draw_cells()
+            return
+        cols = {1: ("#4f5f80", "#6b7fa8"), 2: ("#3f7a4b", "#5fa86b"), 3: ("#7a4f96", "#b07fd0")}
+        objs = self.mp_scene.objects()
+        b = self.mp_scene.scene_bounds
+        x0, y0 = self._w2s(b[0], b[5])
+        x1, y1 = self._w2s(b[3], b[2])
+        c.create_rectangle(x0, y0, x1, y1, outline="#2a2f38", dash=(4, 4))
+        area_all = max((b[3] - b[0]) * (b[5] - b[2]), 1)
+        objs.sort(key=lambda t: -(t[0].bounds[3] - t[0].bounds[0]) * (t[0].bounds[5] - t[0].bounds[2]))
+        for n, sib, chain in objs:
+            mn = n.bounds
+            ax, ay = self._w2s(mn[0], mn[5])
+            bx, by = self._w2s(mn[3], mn[2])
+            fill, line = cols.get(n.kind, ("#555", "#777"))
+            if (bx - ax) * (by - ay) > 1600 or (mn[3] - mn[0]) * (mn[5] - mn[2]) > area_all * 0.02:
+                it = c.create_rectangle(ax, ay, bx, by, outline="#2a303b", fill="")
+            else:
+                if bx - ax < 3:
+                    px, py = self._w2s(n.pos[0], n.pos[2])
+                    ax, ay, bx, by = px - 1.5, py - 1.5, px + 1.5, py + 1.5
+                it = c.create_rectangle(ax, ay, bx, by, outline=line, fill=fill)
+            self.mp_items[it] = (n, sib, chain)
+        self._map_mark_sel()
+
+    def _map_mark_sel(self) -> None:
+        c = self.mp_canvas
+        c.delete("sel")
+        if not self.mp_sel:
+            return
+        n = self.mp_sel[0]
+        mn = n.bounds
+        ax, ay = self._w2s(mn[0], mn[5])
+        bx, by = self._w2s(mn[3], mn[2])
+        c.create_rectangle(ax - 2, ay - 2, bx + 2, by + 2, outline=ACCENT, width=2, tags="sel")
+        px, py = self._w2s(n.pos[0], n.pos[2])
+        c.create_oval(px - 4, py - 4, px + 4, py + 4, fill=ACCENT, outline="", tags="sel")
+
+    def _map_draw_cells(self) -> None:
+        c = self.mp_canvas
+        if not self.mp_cells:
+            c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11), text="This map has no cell grid.")
+            return
+        cl = self.mp_cells
+        p = tk.PhotoImage(data=base64.b64encode(zlibnos.png(cl.w, cl.h, cl.rgba())).decode())
+        if self.mp_cell_zoom > 1:
+            p = p.zoom(self.mp_cell_zoom)
+        self._mp_cell_img = p
+        c.create_image(self.mp_cell_off[0], self.mp_cell_off[1], anchor="nw", image=p, tags="cells")
+
+    def _map_zoom(self, e, step: int) -> None:
+        if self.mp_mode.get() == "cells":
+            if not self.mp_cells:
+                return
+            z0 = self.mp_cell_zoom
+            z1 = max(1, min(16, z0 + step))
+            if z1 == z0:
+                return
+            cx, cy = (e.x - self.mp_cell_off[0]) / z0, (e.y - self.mp_cell_off[1]) / z0
+            self.mp_cell_zoom = z1
+            self.mp_cell_off = [e.x - cx * z1, e.y - cy * z1]
+        else:
+            k = 1.25 if step > 0 else 0.8
+            wx, wz = self._s2w(e.x, e.y)
+            s = max(0.3, min(200, self.mp_view[2] * k))
+            self.mp_view = [e.x - wx * s, e.y + wz * s, s]
+        self.map_draw()
+
+    def _map_pan(self, e) -> None:
+        x0, y0 = getattr(self, "_mp_pan", (e.x, e.y))
+        dx, dy = e.x - x0, e.y - y0
+        self._mp_pan = (e.x, e.y)
+        if self.mp_mode.get() == "cells":
+            self.mp_cell_off = [self.mp_cell_off[0] + dx, self.mp_cell_off[1] + dy]
+        else:
+            self.mp_view[0] += dx
+            self.mp_view[1] += dy
+        self.mp_canvas.move("all", dx, dy)
+
+    # ---- mouse: select, drag, paint
+    def _map_cell_at(self, e) -> tuple[int, int]:
+        z = self.mp_cell_zoom
+        return int((e.x - self.mp_cell_off[0]) // z), int((e.y - self.mp_cell_off[1]) // z)
+
+    def _map_down(self, e) -> None:
+        if not self.mp_scene:
+            return
+        if self.mp_mode.get() == "cells":
+            if self.mp_cells:
+                self._map_push_undo()
+                self._mp_painted = 0
+                self._map_paint(e)
+            return
+        hits = [i for i in self.mp_canvas.find_overlapping(e.x - 2, e.y - 2, e.x + 2, e.y + 2) if i in self.mp_items]
+        if not hits:
+            self.mp_sel = None
+            self._map_mark_sel()
+            self._map_obj_to_panel()
+            return
+
+        def area(i):
+            x0, y0, x1, y1 = self.mp_canvas.coords(i)
+            return (x1 - x0) * (y1 - y0)
+        best = min(hits, key=area)
+        self.mp_sel = self.mp_items[best]
+        self._mp_drag = (e.x, e.y, e.x, e.y, best)
+        self._map_mark_sel()
+        self._map_obj_to_panel()
+
+    def _map_drag(self, e) -> None:
+        if self.mp_mode.get() == "cells":
+            if self.mp_cells:
+                self._map_paint(e)
+            return
+        if not self._mp_drag:
+            return
+        sx, sy, lx, ly, item = self._mp_drag
+        self.mp_canvas.move(item, e.x - lx, e.y - ly)
+        self.mp_canvas.move("sel", e.x - lx, e.y - ly)
+        self._mp_drag = (sx, sy, e.x, e.y, item)
+
+    def _map_up(self, e) -> None:
+        if self.mp_mode.get() == "cells":
+            if self.mp_cells and getattr(self, "_mp_painted", 0):
+                self._map_commit_cells()
+            return
+        if not self._mp_drag or not self.mp_sel:
+            self._mp_drag = None
+            return
+        sx, sy, _, _, _ = self._mp_drag
+        self._mp_drag = None
+        if abs(e.x - sx) + abs(e.y - sy) < 3:
+            return
+        s = self.mp_view[2]
+        n, sib, chain = self.mp_sel
+        self._map_push_undo()
+        self.mp_scene.move(n, chain, (e.x - sx) / s, 0, -(e.y - sy) / s)
+        self._map_commit(f"moved an object")
+        self._map_obj_to_panel()
+
+    def _map_paint(self, e) -> None:
+        x, y = self._map_cell_at(e)
+        mode = {"Block": "block", "Walkable": "walk", "Safe zone (no aggro)": "safe",
+                "Remove safe zone": "unsafe"}[self.mp_brush.get()]
+        try:
+            r = int(self.mp_bsize.get())
+        except ValueError:
+            r = 1
+        if self.mp_cells.paint(x, y, r, mode):
+            self._mp_painted += 1
+            now = self.tk.call("clock", "milliseconds")
+            if now - getattr(self, "_mp_last_draw", 0) > 60:
+                self._mp_last_draw = now
+                self.mp_canvas.delete("cells")
+                self._map_draw_cells()
+
+    # ---- commit / undo
+    def _map_push_undo(self) -> None:
+        self.mp_undo.append((self.mp_id, self.mp_scene.to_bytes(),
+                             self.mp_cells.to_bytes() if self.mp_cells else None))
+        del self.mp_undo[:-30]
+
+    def _map_commit(self, what: str) -> None:
+        zlibnos.set_data(self.mp_entries_stu[self.mp_id], self.mp_scene.to_bytes())
+        self.mark_dirty(self.mp_stu_path, f"map {self.mp_id}: {what}")
+        self.map_draw()
+
+    def _map_commit_cells(self) -> None:
+        zlibnos.set_data(self.mp_entries_tc[self.mp_id], self.mp_cells.to_bytes())
+        self.mark_dirty(self.mp_tc_path, f"cells of map {self.mp_id}")
+        self.mp_canvas.delete("cells")
+        self._map_draw_cells()
+
+    def map_undo(self) -> None:
+        if not self.mp_undo:
+            self.status.set("Nothing to undo.")
+            return
+        mid, scene, cells = self.mp_undo.pop()
+        zlibnos.set_data(self.mp_entries_stu[mid], scene)
+        if cells is not None and mid in self.mp_entries_tc:
+            zlibnos.set_data(self.mp_entries_tc[mid], cells)
+        sel = self.mp_sel
+        self.map_open(mid) if mid != self.mp_id else None
+        self.mp_scene = maps.Scene(scene)
+        self.mp_scene.changed = True
+        if cells is not None:
+            self.mp_cells = maps.Cells(cells)
+        self.mp_sel = None
+        self._map_scene_to_panel()
+        self._map_obj_to_panel()
+        self.map_draw()
+        self.status.set(f"Undone - map {mid}" + (" (select the object again)" if sel else ""))
+
+    # ---- scene panel
+    def _map_scene_to_panel(self) -> None:
+        sc = self.mp_scene
+        if not sc:
+            return
+        for key in ("ambient", "diffuse", "fog_color"):
+            self.mp_sw[key].configure(bg="#%02x%02x%02x" % getattr(sc, key))
+        self.mp_vars["fog_start"].set(sc.fog[0])
+        self.mp_vars["fog_end"].set(sc.fog[1])
+        self.mp_vars["pitch"].set(round(sc.pitch[0] * 180 / 32767))
+        self.mp_vars["yaw"].set(round(sc.yaw[0] * 180 / 32767))
+
+    def map_pick_color(self, key: str) -> None:
+        if not self.mp_scene:
+            return
+        from tkinter import colorchooser
+        cur = "#%02x%02x%02x" % getattr(self.mp_scene, key)
+        rgb, _ = colorchooser.askcolor(color=cur, title="Choose a colour")
+        if rgb:
+            self._map_push_undo()
+            setattr(self.mp_scene, key, tuple(int(v) for v in rgb))
+            self._map_scene_to_panel()
+            self._map_commit(key.replace("_", " "))
+
+    def map_apply_scene(self) -> None:
+        sc = self.mp_scene
+        if not sc:
+            return
+        try:
+            fs, fe = int(self.mp_vars["fog_start"].get()), int(self.mp_vars["fog_end"].get())
+            pitch = float(self.mp_vars["pitch"].get()) * 32767 / 180
+            yaw = float(self.mp_vars["yaw"].get()) * 32767 / 180
+        except ValueError:
+            messagebox.showerror("Scene", "Use whole numbers.")
+            return
+        self._map_push_undo()
+        sc.fog = (fs, fe)
+        p = sc.pitch
+        sc.pitch = (pitch, p[1], p[2])
+        y = sc.yaw
+        sc.yaw = (yaw, y[1], y[2])
+        self._map_commit("light / fog / camera")
+
+    # ---- object panel
+    def _map_obj_to_panel(self) -> None:
+        if not self.mp_sel:
+            self.mp_obj.configure(text="click an object on the map")
+            for v in self.mp_ov.values():
+                v.set("")
+            self.mp_ocol.configure(bg=PANEL)
+            return
+        n = self.mp_sel[0]
+        key = self.mp_scene.model_key(n)
+        self.mp_obj.configure(text=f"{maps.KIND_NAMES[n.kind].capitalize()}  ·  model #{key} (NStgData)")
+        for k, v in zip("xyz", n.pos):
+            self.mp_ov[k].set(f"{v:.2f}")
+        self.mp_ov["scale"].set(f"{n.scale:.2f}" if n.kind >= 2 else "-")
+        b, g, r, a = n.color
+        self.mp_ocol.configure(bg="#%02x%02x%02x" % (r, g, b))
+
+    def map_apply_obj(self) -> None:
+        if not self.mp_sel:
+            return
+        n, sib, chain = self.mp_sel
+        try:
+            x, y, z = (float(self.mp_ov[k].get().replace(",", ".")) for k in "xyz")
+            sc = self.mp_ov["scale"].get().replace(",", ".")
+            scale = float(sc) if n.kind >= 2 and sc not in ("", "-") else None
+        except ValueError:
+            messagebox.showerror("Object", "Use numbers, for example 12.5")
+            return
+        self._map_push_undo()
+        self.mp_scene.set_pos(n, chain, x, y, z)
+        if scale:
+            self.mp_scene.set_scale(n, chain, scale)
+        self._map_commit("object position / size")
+        self._map_obj_to_panel()
+
+    def map_obj_color(self) -> None:
+        if not self.mp_sel:
+            return
+        from tkinter import colorchooser
+        n = self.mp_sel[0]
+        b, g, r, a = n.color
+        rgb, _ = colorchooser.askcolor(color="#%02x%02x%02x" % (r, g, b), title="Object colour")
+        if rgb:
+            self._map_push_undo()
+            self.mp_scene.set_color(n, (int(rgb[0]), int(rgb[1]), int(rgb[2]), a))
+            self._map_commit("object colour")
+            self._map_obj_to_panel()
+
+    def map_rotate(self, deg: float) -> None:
+        if not self.mp_sel:
+            return
+        n, sib, chain = self.mp_sel
+        self._map_push_undo()
+        self.mp_scene.rotate_y(n, chain, deg)
+        self._map_commit("rotated an object")
+
+    def map_duplicate(self) -> None:
+        if not self.mp_sel:
+            return
+        n, sib, chain = self.mp_sel
+        self._map_push_undo()
+        m = self.mp_scene.duplicate(n, sib, chain)
+        self.mp_sel = (m, sib, chain)
+        self._map_commit("duplicated an object")
+        self._map_obj_to_panel()
+        self.status.set("Copy placed next to the original - drag it where you want it.")
+
+    def map_delete(self) -> None:
+        if not self.mp_sel:
+            return
+        n, sib, chain = self.mp_sel
+        self._map_push_undo()
+        self.mp_scene.delete(n, sib)
+        self.mp_sel = None
+        self._map_commit("deleted an object")
+        self._map_obj_to_panel()
 
     # ======================================================== DATABASE
     def _database(self, page: tk.Frame) -> None:

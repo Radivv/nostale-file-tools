@@ -2,7 +2,8 @@
 
 **One tool for the files of the NosTale game client** - text archives, item icons, textures, map cells,
 start-up pictures and a linked database of items, monsters, drops, quests and skills.
-**View, export and edit**: change texts and item names, replace icons, textures and the start-up picture.
+**View, export and edit**: change texts and item names, replace icons, textures and the start-up picture,
+and edit maps - move, copy and delete objects, change light, fog and camera, paint walkable cells.
 
 A window with icons for everyday use, a command line for scripts. Pure Python 3.10+, standard library
 only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.exe`** on the
@@ -24,6 +25,7 @@ allow it - see [Built on](#built-on).
 | **Home** | Finds your `NostaleData` folder and shows what is inside, grouped: game data, languages, item icons, textures, maps, sprites, effects, sounds |
 | **Explorer** | Opens **any** `.NOS` archive: text files are decoded and **editable**, pictures are shown, saved as PNG and **replaceable**, other data as a hex view (replace it with a file). Extract selected files or all of them |
 | **Gallery** | Thumbnails of item icons (`NSipData`), textures and UI (`NStpData`, `NStpeData`, `NStpuData`), big pictures (`NS4BbData`) and map cells (`NStcData`). Search icons by **item name**, see which items use an icon, save PNG, **replace** with your own PNG |
+| **Maps** | All 779 maps seen from above: **select, drag, copy, delete, rotate and resize objects**, change light, fog and camera, and **paint walkable cells and safe zones**. Undo with Ctrl+Z |
 | **Database** | Items, costumes & gear, monsters, drops, quests, skills, buffs and maps in 8 languages - **linked**: an item shows its icon and the monsters that drop it (with chance), a monster shows its drops. Double-click to jump |
 | **Search** | One box across all categories |
 | **Splash** | The start-up pictures stored in `EWSF.EWS` - export or **replace** them |
@@ -55,6 +57,33 @@ Saving an archive you did not change gives a byte-for-byte identical file, so no
 Change files only for your own or a private server - on official servers modified client files break
 the terms of service.
 
+## Map editor
+
+![Maps: objects](docs/maps_edit.png)
+
+The **Maps** page reads `NStuData` (what stands on each map) and `NStcData` (where you can walk).
+
+- **Objects** - every tree, house, fence and effect is a box seen from above (blue static, green animated,
+  purple effects). Click to select, drag to move, or type the exact position and size. Rotate in 15° steps,
+  **Duplicate** to add more of the same model (a forest in a minute), **Delete** to remove. Light, sun,
+  fog colour and distance and the camera tilt are in the panel on the right.
+- **Walkable cells** - paint with a brush: *Block*, *Walkable*, *Safe zone* (monsters do not attack) or
+  remove a safe zone. Other bits of each cell are kept.
+- Saving works like everywhere else: changes wait until **Save**, the original is kept as `.bak`.
+  Unchanged maps are written back byte for byte.
+
+![Maps: walkable cells](docs/maps_cells.png)
+
+Good to know:
+
+- Only objects that are **already used on that map** can be copied - new 3D models must first be added to
+  `NStgData`, which this tool does not do.
+- NPCs, monsters and portals are **not** in the client files - the server places them. If you change the
+  walkable cells, put the same grid on your server, or players and server will disagree on where one can walk.
+- There is no 3D view. For that use [taletool](https://github.com/imxeno/taletool) (JSON export of maps and
+  models) or a dedicated editor such as NosPlacer / Memorium Placer (closed source, see below). A NosPlacer
+  `.bin` export can be put into `NStuData` with **Explorer → Import file…**.
+
 ## Start
 
 - **Windows:** download `NosTaleFileTools.exe` from [Releases](https://github.com/Radivv/nostale-file-tools/releases) and run it.
@@ -71,7 +100,8 @@ The database is built once per language (a few seconds) and kept in `~/.nostale_
 | `NSipData` | Item, skill and buff icons | pictures → PNG |
 | `NStpData*`, `NStpeData*`, `NStpuData*` | Textures and interface | pictures → PNG |
 | `NS4BbData` | Big pictures (loading screens…) | pictures → PNG |
-| `NStcData` | Map cells (walkable / blocked) | picture → PNG |
+| `NStuData` | What stands on each map: objects, light, fog, camera | **map editor** |
+| `NStcData` | Map cells (walkable / blocked / safe zone) | **map editor**, picture → PNG |
 | `NSmpData`, `NSppData`, `NSmcData`, `NStgData`, `NSeffData` and the rest | Sprites, animations, geometry, effects | list and extract raw data |
 | `EWSF.EWS` | Start-up (splash) pictures | extract |
 
@@ -163,8 +193,9 @@ Licences as stated in each repository when this was written; check the repositor
 |---|---|---|---|
 | [OnexExplorer](https://github.com/OnexTale/OnexExplorer) (Pumba98 / OnexTale) | Windows GUI to open and repack `.NOS` archives | Boost 1.0 | **Code ported** to Python: compressed archives, picture formats, picture replacing and repacking (`nostale_tools/zlibnos.py`). Licence in [`LICENSES/`](LICENSES/BSL-1.0-OnexExplorer.txt) |
 | [NosSplash](https://github.com/morsisko/NosSplash) (morsisko) | Extracts / replaces the splash picture in `EWSF.EWS` | MIT | **Code ported** and changed to replace pictures in place (works with clients that have several splash pictures): `nostale_tools/splash.py`. Licence in [`LICENSES/`](LICENSES/MIT-NosSplash.txt) |
+| NosPlacer (Bejine, Quarry) and Memorium Placer | 3D map editors for NosTale, closed source | none published | Not used. Their `.bin` exports can be imported with Explorer → Import file… |
 | [NosSmooth](https://github.com/Rutherther/NosSmooth) (Rutherther) | C# libraries for NosTale, incl. a `.NOS` data reader | MIT | Reference only: which inventory bags hold wearable gear |
-| [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **Not used.** Copying it would force this whole project to AGPL-3.0, so it is only linked |
+| [taletool](https://github.com/imxeno/taletool) (imxeno) | Rust CLI for almost every client format, incl. sprites and geometry | AGPL-3.0 | **No code used** - copying it would force this whole project to AGPL-3.0. Its published format notes helped to understand the map layout; the map code here (`nostale_tools/maps.py`) is written from scratch |
 | [nosapi](https://github.com/zakuciael/nosapi) (zakuciael) | Rust tools; `nosapi_data` parsed `.NOS` files | Apache-2.0 | Not used |
 | [devtale](https://github.com/imxeno/devtale) (imxeno) | Toolkit for NosTale development | GPL-3.0 | Not used |
 | [NosTaleSDK](https://github.com/ApourtArtt/NosTaleSDK) (ApourtArtt) | C++ SDK for client mods | MIT on the `V1` branch; newer default branch has no licence file | Not used here (used in NosTale Client Studio) |
