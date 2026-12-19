@@ -86,8 +86,8 @@ the terms of service.
 - **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
   shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
   own PNG of any size, and frames can be saved as PNG.
-- **Sounds & music**: a list of the game's sound files with Play / Stop / Next (`.wav` and `.mp3` play inside
-  the program on Windows).
+- **Sounds & music**: the music in `NostaleData/wave` (MP3 files the game names by number) and the sound
+  effects packed in `snd.pck` ("DelDX Pack File"), with Play / Stop / Next and **Export sounds…** to `.wav`.
 - **Change many at once** (Tools → *Change many at once…*): pick records by level, name or number and set,
   add to, multiply or change by a percentage one of their numbers - "all monsters of level 50-60: HP +20%".
   A preview lists every old and new value first.

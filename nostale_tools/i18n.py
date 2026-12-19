@@ -768,6 +768,46 @@ MSG_PL.update({'Copied.': 'Skopiowano.',
 PL["Weapon (item number)"] = "Broń (numer przedmiotu)"
 from . import i18n_de, i18n_fr  # noqa: E402
 
+PL.update({'Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist - add the numbers up.': 'Maska '
+                                                                                                                   'klas: '
+                                                                                                                   '0 '
+                                                                                                                   '= '
+                                                                                                                   'wszyscy, '
+                                                                                                                   '1 '
+                                                                                                                   'poszukiwacz, '
+                                                                                                                   '2 '
+                                                                                                                   'szermierz, '
+                                                                                                                   '4 '
+                                                                                                                   'łucznik, '
+                                                                                                                   '8 '
+                                                                                                                   'mag, '
+                                                                                                                   '16 '
+                                                                                                                   'mistrz '
+                                                                                                                   'sztuk '
+                                                                                                                   'walki '
+                                                                                                                   '- '
+                                                                                                                   'dodaj '
+                                                                                                                   'liczby.',
+ 'Export sounds…': 'Wypakuj dźwięki…',
+ 'Folder for the sound files': 'Folder na pliki dźwiękowe',
+ 'HP, XP, damage and defence: type the final number you want - the tool works out the rest.': 'HP, XP, '
+                                                                                              'obrażenia i '
+                                                                                              'obrona: wpisz '
+                                                                                              'końcową '
+                                                                                              'liczbę, którą '
+                                                                                              'chcesz mieć - '
+                                                                                              'program sam '
+                                                                                              'policzy '
+                                                                                              'resztę.',
+ 'not found': 'nie znaleziono'})
+MSG_PL.update({'  {} archives · {}': '  Archiwa: {} · {}',
+ 'Edit {} #{}': 'Edycja: {} #{}',
+ 'New {} from #{}': 'Nowy {} na podstawie #{}',
+ 'No sound pack (snd.pck) found next to the game data.': 'Nie znaleziono paczki dźwięków (snd.pck) obok '
+                                                         'danych gry.',
+ '{} files': 'Pliki: {}',
+ '{} files · {}': 'Pliki: {} · {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

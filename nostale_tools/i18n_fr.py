@@ -1389,3 +1389,45 @@ MSG = {'Reading {}…': 'Lecture de {}…',
  'Done.\n\n{}': 'Terminé.\n\n{}',
  'Filled {} texts with the original': "{} textes remplis avec l'original",
  'Plugin problem - {}': "Problème d'extension - {}"}
+
+UI.update({'Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist - add the numbers up.': 'Masque '
+                                                                                                                   'de '
+                                                                                                                   'classe '
+                                                                                                                   ': '
+                                                                                                                   '0 '
+                                                                                                                   '= '
+                                                                                                                   'tous, '
+                                                                                                                   '1 '
+                                                                                                                   'aventurier, '
+                                                                                                                   '2 '
+                                                                                                                   'escrimeur, '
+                                                                                                                   '4 '
+                                                                                                                   'archer, '
+                                                                                                                   '8 '
+                                                                                                                   'mage, '
+                                                                                                                   '16 '
+                                                                                                                   'artiste '
+                                                                                                                   'martial '
+                                                                                                                   '- '
+                                                                                                                   'additionnez '
+                                                                                                                   'les '
+                                                                                                                   'nombres.',
+ 'Export sounds…': 'Extraire les sons…',
+ 'Folder for the sound files': 'Dossier pour les fichiers son',
+ 'HP, XP, damage and defence: type the final number you want - the tool works out the rest.': 'PV, XP, '
+                                                                                              'dégâts et '
+                                                                                              'défense : '
+                                                                                              'saisissez le '
+                                                                                              'nombre final '
+                                                                                              'voulu - '
+                                                                                              "l'outil "
+                                                                                              'calcule le '
+                                                                                              'reste.',
+ 'not found': 'introuvable'})
+MSG.update({'  {} archives · {}': '  {} archives · {}',
+ 'Edit {} #{}': 'Modifier : {} #{}',
+ 'New {} from #{}': 'Nouveau : {} à partir de #{}',
+ 'No sound pack (snd.pck) found next to the game data.': 'Aucun pack de sons (snd.pck) trouvé à côté des '
+                                                         'données du jeu.',
+ '{} files': '{} fichiers',
+ '{} files · {}': '{} fichiers · {}'})

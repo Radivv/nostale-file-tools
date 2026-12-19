@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.0.1 (after the first test of the .exe on a real Windows client):
+
+- **Sounds & music now finds the real game files**: the music in `NostaleData/wave` (MP3 files named by
+  number) and the 2,600+ sound effects inside `snd.pck`. Play them, or **Export sounds…** to .wav files.
+- The home page counters, editor window titles and editor hints follow the chosen language.
+
 New in 3.0.0:
 
 - **Website with your database** - items, monsters, drops and icons as a small site for any web host.

@@ -1329,3 +1329,40 @@ MSG = {'Reading {}…': 'Lese {}…',
  'Done.\n\n{}': 'Fertig.\n\n{}',
  'Filled {} texts with the original': '{} Texte mit dem Original gefüllt',
  'Plugin problem - {}': 'Plugin-Problem - {}'}
+
+UI.update({'Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist - add the numbers up.': 'Klassenmaske: '
+                                                                                                                   '0 '
+                                                                                                                   '= '
+                                                                                                                   'alle, '
+                                                                                                                   '1 '
+                                                                                                                   'Abenteurer, '
+                                                                                                                   '2 '
+                                                                                                                   'Schwertkämpfer, '
+                                                                                                                   '4 '
+                                                                                                                   'Bogenschütze, '
+                                                                                                                   '8 '
+                                                                                                                   'Magier, '
+                                                                                                                   '16 '
+                                                                                                                   'Kampfkünstler '
+                                                                                                                   '- '
+                                                                                                                   'Zahlen '
+                                                                                                                   'addieren.',
+ 'Export sounds…': 'Sounds entpacken…',
+ 'Folder for the sound files': 'Ordner für die Sounddateien',
+ 'HP, XP, damage and defence: type the final number you want - the tool works out the rest.': 'LP, EP, '
+                                                                                              'Schaden und '
+                                                                                              'Verteidigung: '
+                                                                                              'Trage die '
+                                                                                              'gewünschte '
+                                                                                              'Endzahl ein - '
+                                                                                              'das Programm '
+                                                                                              'rechnet den '
+                                                                                              'Rest aus.',
+ 'not found': 'nicht gefunden'})
+MSG.update({'  {} archives · {}': '  {} Archive · {}',
+ 'Edit {} #{}': 'Bearbeiten: {} #{}',
+ 'New {} from #{}': 'Neu: {} aus #{}',
+ 'No sound pack (snd.pck) found next to the game data.': 'Kein Soundpaket (snd.pck) neben den Spieldaten '
+                                                         'gefunden.',
+ '{} files': '{} Dateien',
+ '{} files · {}': '{} Dateien · {}'})

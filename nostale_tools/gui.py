@@ -478,7 +478,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         d = self.game_dir.get()
         if files:
             total = sum(os.path.getsize(os.path.join(d, f)) for f in files)
-            self.gf_state.configure(image=self.ic("ok", 18), text=f"  {len(files)} archives · {human(total)}",
+            self.gf_state.configure(image=self.ic("ok", 18), text=M(f"  {len(files)} archives · {human(total)}"),
                                     fg=GREEN)
         else:
             self.gf_state.configure(image=self.ic("warn", 18), text=T("  NostaleData folder not found"), fg=RED)
@@ -495,7 +495,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             self.chip(top, txt, col).pack(side="right", anchor="n")
             tk.Label(c, text=T(title), bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
             tk.Label(c, text=T(desc), bg=PANEL, fg=DIM, font=(UI, 9)).pack(anchor="w", padx=14)
-            tk.Label(c, text=f"{len(match)} files · {human(size)}" if match else "not found",
+            tk.Label(c, text=M(f"{len(match)} files · {human(size)}") if match else T("not found"),
                      bg=PANEL, fg=ACCENT if match else FAINT, font=(UI, 10, "bold")).pack(anchor="w", padx=14,
                                                                                          pady=(6, 14))
             if match:
@@ -531,7 +531,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         tk.Label(c, text=T("Sounds & music"), bg=PANEL, fg=TEXT, font=(UI, 12, "bold")).pack(anchor="w", padx=14)
         tk.Label(c, text=T("Listen to the game sounds"), bg=PANEL, fg=DIM, font=(UI, 9)).pack(
             anchor="w", padx=14)
-        tk.Label(c, text=f"{n_wave} files" if n_wave else "not found", bg=PANEL, fg=ACCENT if n_wave else FAINT,
+        tk.Label(c, text=M(f"{n_wave} files") if n_wave else T("not found"), bg=PANEL, fg=ACCENT if n_wave else FAINT,
                  font=(UI, 10, "bold")).pack(anchor="w", padx=14, pady=(6, 14))
         if n_wave:
             c.configure(cursor="hand2")
@@ -2591,7 +2591,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         old_drops = gameedit.get_drops(dat, vnum) if kind == "monster" else []
 
         win = tk.Toplevel(self)
-        win.title(f"Edit {kind} #{vnum}")
+        win.title(M(f"Edit {kind} #{vnum}"))
         win.configure(bg=BG)
         self._editor = win
         self.place_editor(win)
@@ -2655,8 +2655,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
                           "amount…). Prizes are numbers from qstprize.dat.").pack(anchor="w", padx=18)
         if kind == "item":
             tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left",
-                     text="Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist "
-                          "- add the numbers up.").pack(anchor="w", padx=18)
+                     text=T("Class mask: 0 = everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist - add the numbers up.")).pack(anchor="w", padx=18)
         t_drops = None
         if kind == "monster":
             tk.Label(win, text=T("Drops - one per line: item number, chance in %, amount (up to 20)"), bg=BG, fg=DIM,
@@ -2668,7 +2667,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
                 t_drops.insert("end", f"{item}  {chance:g}  {amount}    # {nm}\n")
             t_drops.pack(fill="x", padx=18, pady=(2, 6))
             tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left",
-                     text="HP, XP, damage and defence: type the final number you want - the tool works out the rest."
+                     text=T("HP, XP, damage and defence: type the final number you want - the tool works out the rest.")
                      ).pack(anchor="w", padx=18)
 
         t_fish = {}
@@ -2767,7 +2766,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         if not desc_key.startswith("zts"):
             desc_key = ""
         win = tk.Toplevel(self)
-        win.title(f"New {kind} from #{vnum}")
+        win.title(M(f"New {kind} from #{vnum}"))
         win.configure(bg=BG)
         win.transient(self)
         self._editor = win
@@ -3094,29 +3093,70 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self.overview_win = win
 
     def sound_files(self) -> list[tuple[str, str]]:
+        """Music files next to the data (also the ones named by number) and the sounds inside snd.pck."""
+        from . import sounds
         root = self.game_dir.get()
+        key = root
+        cached = getattr(self, "_sound_cache", None)
+        if cached and cached[0] == key:
+            return cached[1]
         out = []
+        self.sound_pack = None
         for base in {root, os.path.dirname(root.rstrip("/\\"))}:
             for sub in ("wave", "music", "sound", "bgm"):
                 folder = os.path.join(base, sub)
-                if os.path.isdir(folder):
-                    for f in sorted(os.listdir(folder)):
-                        if f.lower().endswith((".wav", ".mp3", ".ogg", ".mid")):
-                            out.append((f"{sub}/{f}", os.path.join(folder, f)))
+                if not os.path.isdir(folder):
+                    continue
+                for f in sorted(os.listdir(folder)):
+                    full = os.path.join(folder, f)
+                    low = f.lower()
+                    if low == "snd.pck":
+                        try:
+                            self.sound_pack = sounds.Pack(full)
+                        except (OSError, ValueError):
+                            pass
+                    elif low.endswith((".wav", ".mp3", ".ogg", ".mid")) or (
+                            low.startswith("bgm") and sounds.kind_of(full)):
+                        out.append((f"{sub}/{f}", full))
+        if self.sound_pack:
+            for i, (name, sid, _, _) in enumerate(self.sound_pack.entries):
+                label = f"snd.pck/{sid if sid >= 0 else i:>5}  {name}"
+                out.append((label, f"pck:{i}"))
+        self._sound_cache = (key, out)
         return out
+
+    def sound_size(self, path: str) -> int:
+        if path.startswith("pck:"):
+            return self.sound_pack.entries[int(path[4:])][3]
+        try:
+            return os.path.getsize(path)
+        except OSError:
+            return 0
 
     def play_sound(self, path: str) -> str:
         """Plays a file: .wav inside the program on Windows, anything else in the system player."""
+        from . import sounds
         try:
-            if sys.platform == "win32" and path.lower().endswith(".wav"):
+            if path.startswith("pck:"):                   # a sound from snd.pck: write it out first
+                i = int(path[4:])
+                tmp = os.path.join(CACHE, "sound_preview.wav")
+                os.makedirs(CACHE, exist_ok=True)
+                self.stop_sound()
+                with open(tmp, "wb") as f:
+                    f.write(self.sound_pack.data(i))
+                path = tmp
+            kind = sounds.kind_of(path)
+            if sys.platform == "win32" and kind == "wav":
                 import winsound
                 winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
                 return "playing"
-            if sys.platform == "win32" and path.lower().endswith((".mp3", ".mid", ".wma")):
+            if sys.platform == "win32" and kind in ("mp3", "mid"):
                 import ctypes
                 mci = ctypes.windll.winmm.mciSendStringW
                 mci("close rgsound", None, 0, None)
-                if mci(f'open "{path}" alias rgsound', None, 0, None) == 0 and mci("play rgsound", None, 0, None) == 0:
+                how = "type mpegvideo " if kind == "mp3" else ""    # the game names music by number, not .mp3
+                if mci(f'open "{path}" {how}alias rgsound', None, 0, None) == 0 and \
+                        mci("play rgsound", None, 0, None) == 0:
                     return "playing"
             if sys.platform == "win32":
                 os.startfile(path)  # noqa: S606
@@ -3126,6 +3166,17 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             return "opened"
         except Exception as e:  # noqa: BLE001
             return f"error: {e}"
+
+    def export_sounds(self) -> None:
+        """Writes every sound of snd.pck as a .wav file into a folder you pick."""
+        if not getattr(self, "sound_pack", None):
+            self.status.set("No sound pack (snd.pck) found next to the game data.")
+            return
+        out = filedialog.askdirectory(title=T("Folder for the sound files"))
+        if not out:
+            return
+        n = self.sound_pack.extract_all(out)
+        self.status.set(f"Extracted {n} files to {out}")
 
     def stop_sound(self) -> None:
         if sys.platform == "win32":
@@ -3144,7 +3195,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             return
         win = tk.Toplevel(self, bg=BG)
         win.title(T("Sounds & music"))
-        win.geometry("560x560")
+        win.geometry("640x560")
         top = tk.Frame(win, bg=BG)
         top.pack(fill="x", padx=14, pady=10)
         tk.Label(top, text=T("Sounds & music"), bg=BG, fg=TEXT, font=(UI, 14, "bold")).pack(side="left")
@@ -3159,7 +3210,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         tree = ttk.Treeview(box, columns=("file", "size"), show="headings", selectmode="browse")
         tree.heading("file", text=T("File"))
         tree.heading("size", text=T("Size"))
-        tree.column("file", width=380)
+        tree.column("file", width=460)
         tree.column("size", width=90, anchor="e")
         sb = ttk.Scrollbar(box, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=sb.set)
@@ -3173,10 +3224,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             for n, (name, path) in enumerate(files):
                 if q and q not in name.lower():
                     continue
-                try:
-                    size = f"{os.path.getsize(path) / 1024:,.0f} kB"
-                except OSError:
-                    size = ""
+                size = f"{self.sound_size(path) / 1024:,.0f} kB"
                 tree.insert("", "end", iid=name, values=(name, size), tags=("odd",) if n % 2 else ())
 
         def play(*_):
@@ -3199,6 +3247,8 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self.button(bar, "Play", play, None, "Accent.TButton").pack(side="left")
         self.button(bar, "Stop", self.stop_sound, None, "Ghost.TButton").pack(side="left", padx=6)
         self.button(bar, "Next", lambda: step(1), None, "Small.TButton").pack(side="left")
+        if getattr(self, "sound_pack", None):
+            self.button(bar, "Export sounds…", self.export_sounds, None, "Small.TButton").pack(side="right")
         now.pack(side="left", padx=12)
         tree.bind("<Double-1>", play)
         tree.bind("<Return>", play)

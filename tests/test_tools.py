@@ -1068,3 +1068,25 @@ class ExtrasTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_sound_pack_and_music_detection(tmp_path):
+    import struct
+    from nostale_tools import sounds
+    wavs = [b"RIFF" + struct.pack("<I", 4 + n) + b"WAVE" + bytes(n) for n in (10, 30)]
+    names = ["\ubc84\ud2bc.1.wav".encode("euc-kr"), b"yeti_hurt.3018.wav"]
+    head = bytes([16]) + b"DelDX Pack File " + bytes(3) + struct.pack("<II", 10, 2)
+    offset = len(head) + 2 * 76
+    table = b""
+    for name, wav in zip(names, wavs):
+        table += bytes([len(name)]) + name.ljust(67, b"\0") + struct.pack("<II", offset, len(wav))
+        offset += len(wav)
+    pck = tmp_path / "snd.pck"
+    pck.write_bytes(head + table + b"".join(wavs))
+    pack = sounds.Pack(str(pck))
+    assert [(e[1], e[3]) for e in pack.entries] == [(1, len(wavs[0])), (3018, len(wavs[1]))]
+    assert pack.data(1) == wavs[1] and pack.file_name(1) == "sound_3018.wav"
+    assert pack.extract_all(str(tmp_path / "out")) == 2
+    music = tmp_path / "BGM (1).30000"
+    music.write_bytes(b"ID3\x03\x00" + bytes(20))
+    assert sounds.kind_of(str(music)) == "mp3" and sounds.kind_of(str(pck)) == ""
