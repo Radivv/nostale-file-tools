@@ -1,6 +1,6 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
-New in 3.6.0 (database):
+New in 3.6.1 (database):
 
 - **Filter by fields** with saved filters (`level>=50, damage_max>500, name~sword`), **compare two records**,
   your own **notes** on records, and the records you changed are coloured in the list.

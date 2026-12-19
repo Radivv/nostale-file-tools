@@ -1359,6 +1359,307 @@ PL.update({'Cut': 'Przycinanie',
  'What is this sound? (your own note)': 'Co to za dźwięk? (Twoja notatka)'})
 MSG_PL.update({'The file is {} s long. Start at second:': 'Plik trwa {} s. Początek w sekundzie:'})
 
+PL.update({'1. Choose what you want to make.   2. Find something similar that is already in the game - the new one starts as its copy.   3. Press Next: give it a number and a name, then change what should be different.': '1. '
+                                                                                                                                                                                                                   'Wybierz, '
+                                                                                                                                                                                                                   'co '
+                                                                                                                                                                                                                   'chcesz '
+                                                                                                                                                                                                                   'zrobić.   '
+                                                                                                                                                                                                                   '2. '
+                                                                                                                                                                                                                   'Znajdź '
+                                                                                                                                                                                                                   'coś '
+                                                                                                                                                                                                                   'podobnego, '
+                                                                                                                                                                                                                   'co '
+                                                                                                                                                                                                                   'już '
+                                                                                                                                                                                                                   'jest '
+                                                                                                                                                                                                                   'w '
+                                                                                                                                                                                                                   'grze '
+                                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                                   'nowy '
+                                                                                                                                                                                                                   'rekord '
+                                                                                                                                                                                                                   'zaczyna '
+                                                                                                                                                                                                                   'jako '
+                                                                                                                                                                                                                   'jego '
+                                                                                                                                                                                                                   'kopia.   '
+                                                                                                                                                                                                                   '3. '
+                                                                                                                                                                                                                   'Naciśnij '
+                                                                                                                                                                                                                   'Dalej: '
+                                                                                                                                                                                                                   'nadaj '
+                                                                                                                                                                                                                   'numer '
+                                                                                                                                                                                                                   'i '
+                                                                                                                                                                                                                   'nazwę, '
+                                                                                                                                                                                                                   'potem '
+                                                                                                                                                                                                                   'zmień '
+                                                                                                                                                                                                                   'to, '
+                                                                                                                                                                                                                   'co '
+                                                                                                                                                                                                                   'ma '
+                                                                                                                                                                                                                   'być '
+                                                                                                                                                                                                                   'inne.',
+ 'Also list names longer than how many letters? (0 = do not check the length)': 'Wypisać też nazwy dłuższe '
+                                                                                'niż ile liter? (0 = nie '
+                                                                                'sprawdzaj długości)',
+ 'Changes every monster at once. 100 leaves a value as it is, 200 doubles it, 50 halves it. A drop chance never goes above 100 %. Private servers often multiply XP and drops on the server instead - then leave this alone.': 'Zmienia '
+                                                                                                                                                                                                                               'wszystkie '
+                                                                                                                                                                                                                               'potwory '
+                                                                                                                                                                                                                               'naraz. '
+                                                                                                                                                                                                                               '100 '
+                                                                                                                                                                                                                               'zostawia '
+                                                                                                                                                                                                                               'wartość '
+                                                                                                                                                                                                                               'bez '
+                                                                                                                                                                                                                               'zmian, '
+                                                                                                                                                                                                                               '200 '
+                                                                                                                                                                                                                               'podwaja, '
+                                                                                                                                                                                                                               '50 '
+                                                                                                                                                                                                                               'zmniejsza '
+                                                                                                                                                                                                                               'o '
+                                                                                                                                                                                                                               'połowę. '
+                                                                                                                                                                                                                               'Szansa '
+                                                                                                                                                                                                                               'na '
+                                                                                                                                                                                                                               'drop '
+                                                                                                                                                                                                                               'nigdy '
+                                                                                                                                                                                                                               'nie '
+                                                                                                                                                                                                                               'przekroczy '
+                                                                                                                                                                                                                               '100 '
+                                                                                                                                                                                                                               '%. '
+                                                                                                                                                                                                                               'Prywatne '
+                                                                                                                                                                                                                               'serwery '
+                                                                                                                                                                                                                               'często '
+                                                                                                                                                                                                                               'mnożą '
+                                                                                                                                                                                                                               'XP '
+                                                                                                                                                                                                                               'i '
+                                                                                                                                                                                                                               'drop '
+                                                                                                                                                                                                                               'po '
+                                                                                                                                                                                                                               'stronie '
+                                                                                                                                                                                                                               'serwera '
+                                                                                                                                                                                                                               '- '
+                                                                                                                                                                                                                               'wtedy '
+                                                                                                                                                                                                                               'tego '
+                                                                                                                                                                                                                               'nie '
+                                                                                                                                                                                                                               'ruszaj.',
+ 'Check the texts': 'Sprawdzanie tekstów',
+ 'Check the texts…': 'Sprawdź teksty…',
+ 'Compare': 'Porównanie',
+ 'Compare two records': 'Porównanie dwóch rekordów',
+ 'Compare two records…': 'Porównaj dwa rekordy…',
+ 'Count first': 'Najpierw policz',
+ 'Drop chance in %': 'Szansa na drop w %',
+ 'Filter by fields': 'Filtr po polach',
+ 'Filter by fields…': 'Filtr po polach…',
+ 'Find': 'Szukaj',
+ 'Job XP in %': 'XP profesji w %',
+ 'Match upper and lower case': 'Rozróżniaj wielkie i małe litery',
+ 'Name for this filter:': 'Nazwa tego filtra:',
+ 'New': 'Nowy',
+ 'New item, monster or quest': 'Nowy przedmiot, potwór lub quest',
+ 'New item, monster or quest (guided)…': 'Nowy przedmiot, potwór lub quest (krok po kroku)…',
+ 'One of the two numbers does not exist.': 'Jeden z dwóch numerów nie istnieje.',
+ 'Pick the record the new one should start from.': 'Wybierz rekord, od którego ma zacząć nowy.',
+ 'Put them in again': 'Wgraj je ponownie',
+ 'Rates of the whole game': 'Mnożniki całej gry',
+ 'Rates of the whole game…': 'Mnożniki całej gry…',
+ 'Replace': 'Zamień',
+ 'Replace with': 'Zamień na',
+ 'Replaces a word or phrase in every text of every language file of the client - for example the name of your server. Count first shows how many texts it would touch.': 'Zamienia '
+                                                                                                                                                                         'słowo '
+                                                                                                                                                                         'lub '
+                                                                                                                                                                         'frazę '
+                                                                                                                                                                         'w '
+                                                                                                                                                                         'każdym '
+                                                                                                                                                                         'tekście '
+                                                                                                                                                                         'każdego '
+                                                                                                                                                                         'pliku '
+                                                                                                                                                                         'językowego '
+                                                                                                                                                                         'klienta '
+                                                                                                                                                                         '- '
+                                                                                                                                                                         'na '
+                                                                                                                                                                         'przykład '
+                                                                                                                                                                         'nazwę '
+                                                                                                                                                                         'Twojego '
+                                                                                                                                                                         'serwera. '
+                                                                                                                                                                         '„Najpierw '
+                                                                                                                                                                         'policz” '
+                                                                                                                                                                         'pokazuje, '
+                                                                                                                                                                         'ilu '
+                                                                                                                                                                         'tekstów '
+                                                                                                                                                                         'to '
+                                                                                                                                                                         'dotyczy.',
+ 'Report of the update…': 'Raport z aktualizacji…',
+ 'Save this filter…': 'Zapisz ten filtr…',
+ 'Search and replace in all languages': 'Znajdź i zamień we wszystkich językach',
+ 'Search and replace in all languages…': 'Znajdź i zamień we wszystkich językach…',
+ 'Show in the database': 'Pokaż w bazie',
+ 'Slips a player would see: double spaces, spaces at the ends, a missing space after a comma, brackets that are not closed, texts that are too long. Spelling is not checked - the tool has no dictionary.': 'Wpadki, '
+                                                                                                                                                                                                             'które '
+                                                                                                                                                                                                             'zobaczy '
+                                                                                                                                                                                                             'gracz: '
+                                                                                                                                                                                                             'podwójne '
+                                                                                                                                                                                                             'spacje, '
+                                                                                                                                                                                                             'spacje '
+                                                                                                                                                                                                             'na '
+                                                                                                                                                                                                             'końcach, '
+                                                                                                                                                                                                             'brak '
+                                                                                                                                                                                                             'spacji '
+                                                                                                                                                                                                             'po '
+                                                                                                                                                                                                             'przecinku, '
+                                                                                                                                                                                                             'niezamknięte '
+                                                                                                                                                                                                             'nawiasy, '
+                                                                                                                                                                                                             'za '
+                                                                                                                                                                                                             'długie '
+                                                                                                                                                                                                             'teksty. '
+                                                                                                                                                                                                             'Pisowni '
+                                                                                                                                                                                                             'program '
+                                                                                                                                                                                                             'nie '
+                                                                                                                                                                                                             'sprawdza '
+                                                                                                                                                                                                             '- '
+                                                                                                                                                                                                             'nie '
+                                                                                                                                                                                                             'ma '
+                                                                                                                                                                                                             'słownika.',
+ 'There is no old copy to compare with - a report needs the .bak file of a file the update replaced.': 'Nie '
+                                                                                                       'ma '
+                                                                                                       'starej '
+                                                                                                       'kopii '
+                                                                                                       'do '
+                                                                                                       'porównania '
+                                                                                                       '- '
+                                                                                                       'raport '
+                                                                                                       'potrzebuje '
+                                                                                                       'pliku '
+                                                                                                       '.bak '
+                                                                                                       'pliku, '
+                                                                                                       'który '
+                                                                                                       'podmieniła '
+                                                                                                       'aktualizacja.',
+ 'Type at least two letters to look for.': 'Wpisz co najmniej dwie litery do wyszukania.',
+ 'Type numbers, for example 150.': 'Wpisz liczby, na przykład 150.',
+ 'Value of the drops': 'Wartość dropu',
+ 'Value of the drops…': 'Wartość dropu…',
+ 'What one kill is worth on average: chance × amount × shop price of every drop. Gold that monsters drop directly comes from the server and is not counted.': 'Ile '
+                                                                                                                                                              'średnio '
+                                                                                                                                                              'wart '
+                                                                                                                                                              'jest '
+                                                                                                                                                              'jeden '
+                                                                                                                                                              'zabity '
+                                                                                                                                                              'potwór: '
+                                                                                                                                                              'szansa '
+                                                                                                                                                              '× '
+                                                                                                                                                              'ilość '
+                                                                                                                                                              '× '
+                                                                                                                                                              'cena '
+                                                                                                                                                              'sklepowa '
+                                                                                                                                                              'każdego '
+                                                                                                                                                              'dropu. '
+                                                                                                                                                              'Złoto, '
+                                                                                                                                                              'które '
+                                                                                                                                                              'potwory '
+                                                                                                                                                              'zostawiają '
+                                                                                                                                                              'bezpośrednio, '
+                                                                                                                                                              'pochodzi '
+                                                                                                                                                              'z '
+                                                                                                                                                              'serwera '
+                                                                                                                                                              'i '
+                                                                                                                                                              'nie '
+                                                                                                                                                              'jest '
+                                                                                                                                                              'liczone.',
+ 'Whole save: off': 'Cały zapis: wyłącz',
+ 'Whole save: on': 'Cały zapis: włącz',
+ 'Write conditions separated by commas, for example:  level>=50, damage_max>500, name~sword   ( ~ means "contains" ). The field names are listed on the right.': 'Wpisz '
+                                                                                                                                                                 'warunki '
+                                                                                                                                                                 'oddzielone '
+                                                                                                                                                                 'przecinkami, '
+                                                                                                                                                                 'na '
+                                                                                                                                                                 'przykład:  '
+                                                                                                                                                                 'level>=50, '
+                                                                                                                                                                 'damage_max>500, '
+                                                                                                                                                                 'name~sword   '
+                                                                                                                                                                 '( '
+                                                                                                                                                                 '~ '
+                                                                                                                                                                 'znaczy '
+                                                                                                                                                                 '„zawiera" '
+                                                                                                                                                                 '). '
+                                                                                                                                                                 'Nazwy '
+                                                                                                                                                                 'pól '
+                                                                                                                                                                 'są '
+                                                                                                                                                                 'wypisane '
+                                                                                                                                                                 'po '
+                                                                                                                                                                 'prawej.',
+ 'XP in %': 'XP w %',
+ 'Your note for this record (only you see it; empty = none):': 'Twoja notatka do tego rekordu (widzisz ją '
+                                                               'tylko Ty; puste = brak):',
+ 'a [ ] bracket is not closed': 'niezamknięty nawias [ ]',
+ 'a single % sign': 'pojedynczy znak %',
+ 'field': 'pole',
+ 'gold per kill': 'złoto za zabicie',
+ 'no space after a comma or mark': 'brak spacji po przecinku lub znaku',
+ 'space at the start or the end': 'spacja na początku lub końcu',
+ 'two spaces in a row': 'dwie spacje pod rząd',
+ 'values': 'wartości'})
+MSG_PL.update({'A game update or the launcher replaced files you had changed.\n\n{} of your changes can be put in again safely. Do that now?\n\n(You still have to press Save; Tools - After a game update shows the details.)': 'Aktualizacja '
+                                                                                                                                                                                                                   'gry '
+                                                                                                                                                                                                                   'albo '
+                                                                                                                                                                                                                   'launcher '
+                                                                                                                                                                                                                   'podmieniły '
+                                                                                                                                                                                                                   'pliki, '
+                                                                                                                                                                                                                   'które '
+                                                                                                                                                                                                                   'zmieniłeś.\n'
+                                                                                                                                                                                                                   '\n'
+                                                                                                                                                                                                                   '{} '
+                                                                                                                                                                                                                   'Twoich '
+                                                                                                                                                                                                                   'zmian '
+                                                                                                                                                                                                                   'da '
+                                                                                                                                                                                                                   'się '
+                                                                                                                                                                                                                   'bezpiecznie '
+                                                                                                                                                                                                                   'wgrać '
+                                                                                                                                                                                                                   'ponownie. '
+                                                                                                                                                                                                                   'Zrobić '
+                                                                                                                                                                                                                   'to '
+                                                                                                                                                                                                                   'teraz?\n'
+                                                                                                                                                                                                                   '\n'
+                                                                                                                                                                                                                   '(Potem '
+                                                                                                                                                                                                                   'trzeba '
+                                                                                                                                                                                                                   'jeszcze '
+                                                                                                                                                                                                                   'nacisnąć '
+                                                                                                                                                                                                                   'Zapisz; '
+                                                                                                                                                                                                                   'szczegóły '
+                                                                                                                                                                                                                   'są '
+                                                                                                                                                                                                                   'w '
+                                                                                                                                                                                                                   'Narzędzia '
+                                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                                   'Po '
+                                                                                                                                                                                                                   'aktualizacji '
+                                                                                                                                                                                                                   'gry.)',
+ 'Number of the other {} to put next to #{}:': 'Numer drugiego rekordu ({}) do porównania z #{}:',
+ 'Put {} changes in again - press Save to write the file': 'Wgrano ponownie zmian: {} - naciśnij Zapisz, '
+                                                           'żeby zapisać plik',
+ 'These changes are in the file already.': 'Te zmiany już są w pliku.',
+ 'XP of {} monsters, job XP of {} monsters and {} drop chances changed - press Save to write the file.': 'Zmieniono: '
+                                                                                                         'XP '
+                                                                                                         'u '
+                                                                                                         '{} '
+                                                                                                         'potworów, '
+                                                                                                         'XP '
+                                                                                                         'profesji '
+                                                                                                         'u '
+                                                                                                         '{} '
+                                                                                                         'potworów '
+                                                                                                         'i '
+                                                                                                         '{} '
+                                                                                                         'szans '
+                                                                                                         'na '
+                                                                                                         'drop '
+                                                                                                         '- '
+                                                                                                         'naciśnij '
+                                                                                                         'Zapisz.',
+ 'XP of {} monsters, job XP of {} monsters and {} drop chances would change.': 'Zmieniłoby się: XP u {} '
+                                                                               'potworów, XP profesji u {} '
+                                                                               'potworów i {} szans na drop.',
+ 'cannot read the condition “{}” - write it like level>=50 or name~sword': 'nie rozumiem warunku „{}” - pisz '
+                                                                           'np. level>=50 albo name~sword',
+ 'longer than {} letters ({})': 'dłuższy niż {} liter ({})',
+ '{} found': 'znaleziono: {}',
+ '{} records fit': 'pasujących rekordów: {}',
+ '{} texts changed - press Save to write the files': 'zmieniono tekstów: {} - naciśnij Zapisz, żeby zapisać '
+                                                     'pliki',
+ '{} texts would change': 'zmieniłoby się tekstów: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
