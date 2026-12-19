@@ -1,5 +1,19 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.2.0:
+
+- **After a game update** (Tools): the tool notices when a game update or the launcher's file check wrote
+  fresh files over the ones you changed. It lists what the update added and changed, shows which of your
+  changes are gone, and puts them in again where the update did not touch the same record.
+- **Launcher warning** before the first save in a client that has the Gameforge launcher files.
+- **Backups know the game version**: an old `.bak` is replaced instead of kept after an update, and restoring
+  a whole-client backup made before an update asks first.
+- **Picture of the map from above** (Maps - More): the map drawn from its 3D models and textures. The model
+  format of `NStgData` is documented in `nostale_tools/models.py`.
+- **Whole character**: pick model, pose and direction, named layers, monsters and NPCs, **Save GIF**,
+  **Save all frames**, and a jump to the Gallery to replace a layer with your own picture.
+- **Replace sounds and music** with your own `.wav` / `.mp3` (the pack `snd.pck` is rebuilt).
+
 New in 3.1.0:
 
 - **Whole character from layers** (Tools): a player look put together from its base sprite and the layers the

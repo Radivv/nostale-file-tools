@@ -96,3 +96,39 @@ class Pack:
                     o.write(f.read(size))
                 done += 1
         return done
+
+    def replace(self, changes: dict[int, bytes], out_path: str | None = None) -> None:
+        """Write the pack again with other .wav data for some entries ({index: data}); offsets are rebuilt.
+
+        The file is written next to the pack and swapped in at the end, so a failure leaves the pack as it was."""
+        for data in changes.values():
+            if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+                raise ValueError("sounds in the pack must be .wav files")
+        with open(self.path, "rb") as src:
+            head = src.read(28)
+            count = struct.unpack_from("<I", head, 24)[0]
+            table = bytearray(src.read(count * _ENTRY))
+            if count != len(self.entries):
+                raise ValueError("this pack has entries the tool could not read - it is left as it is")
+            target = out_path or self.path
+            tmp = target + ".tmp"
+            offset = 28 + len(table)
+            new_entries = []
+            with open(tmp, "wb") as out:
+                out.write(head)
+                out.write(table)                               # placeholder, written again below
+                for i, (name, sid, off, size) in enumerate(self.entries):
+                    if i in changes:
+                        data = changes[i]
+                    else:
+                        src.seek(off)
+                        data = src.read(size)
+                    out.write(data)
+                    struct.pack_into("<II", table, i * _ENTRY + 68, offset, len(data))
+                    new_entries.append((name, sid, offset, len(data)))
+                    offset += len(data)
+                out.seek(28)
+                out.write(table)
+        os.replace(tmp, target)
+        if target == self.path:
+            self.entries = new_entries

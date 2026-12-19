@@ -86,6 +86,11 @@ the terms of service.
 - **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
   shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
   own PNG of any size, and frames can be saved as PNG.
+- **After a game update**: notices when an update or the launcher replaced files you had changed, shows what
+  the update changed, and puts your own changes in again. Old `.bak` files of a previous game version are
+  not put back by mistake.
+- **Picture of the map from above**: a map drawn from its 3D models (`NStgData`) and textures (`NStpData`).
+- **Replace sounds and music** with your own files; export a character animation as GIF or a frame sheet.
 - **Whole character from layers** (Tools): a player look drawn from its base sprite and up to 7 layers
   (`NSpnData` says which sprites of `NSppData*` belong together), with variants, animation and Save PNG.
 - **Sounds & music**: the music in `NostaleData/wave` (MP3 files the game names by number) and the sound

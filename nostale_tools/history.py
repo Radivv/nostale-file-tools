@@ -55,6 +55,8 @@ def diff_entries(old_entries: list, new_entries: list) -> list[dict]:
 def describe(ch: dict) -> str:
     what = "record" if ch["type"] == "record" else "text"
     if ch["old"] is None:
+        if ch["type"] == "line":
+            return f"new text {ch['key']}: “{ch['new'].split(chr(9), 1)[-1][:60]}”"
         return f"new {what} {ch['key']}"
     if ch["new"] is None:
         return f"removed {what} {ch['key']}"

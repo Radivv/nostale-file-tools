@@ -6,15 +6,16 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import (backup, bulk, checks, datedit, effects, gameedit, history, mappoints, maps, names, nos, npctalk, refs,
+from . import (backup, bulk, checks, datedit, effects, gameedit, history, mappoints, maps, names, nos, npctalk, patchguard, refs,
                transfer, world, zlibnos)
 from . import i18n
-from .i18n import T
+from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
 
@@ -108,13 +109,15 @@ class ToolsMixin:
              ("Quest prizes…", "open_prizes"), ("NPC dialogs…", "open_dialogs"),
              ("Teams, fishing, NosMall…", "open_more_lists"), ("World map places…", "open_map_points"), None,
              ("Take records from another client…", "take_records"), ("Backups of the client…", "open_backups"),
-             ("History of changes…", "open_history"), ("Server world: portals, monsters, shops…", "open_world")]
+             ("History of changes…", "open_history"), ("After a game update…", "open_after_update"),
+             ("Server world: portals, monsters, shops…", "open_world")]
 
     def tools_menu(self, widget) -> None:
         self._menu(widget, [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS])
 
     def maps_menu(self, widget) -> None:
-        self._menu(widget, [("New map from this one…", self.map_new_from_copy),
+        self._menu(widget, [("Picture of the map from above…", self.map_picture),
+                            ("New map from this one…", self.map_new_from_copy),
                             ("Server world: portals, monsters, shops…", self.open_world)])
 
     # ------------------------------------------------------------------ 9: check for problems
@@ -477,6 +480,188 @@ class ToolsMixin:
                      font=(G.UI, 10)).pack(side="left", padx=12)
         fill()
         win.tree, win.back, win.rows = tree, back, rows
+
+    # ------------------------------------------------------------------ the map drawn from above, with textures
+    def map_top_view(self, scene, ppu: float = 5.0):
+        """(w, h, RGBA, origin) of a scene drawn from its 3D models and textures; files that are missing
+        leave flat colours.  Slow (pure Python): run it in the background."""
+        from . import models
+        folder = self.game_dir.get()
+        look = getattr(self, "_model_lookup", None) or zlibnos.Lookup()
+        self._model_lookup = look
+        geo = sorted(f for f in os.listdir(folder) if re.match(r"NStgData[0-9A-F]+\.NOS$", f, re.I))
+        tex = sorted(f for f in os.listdir(folder) if re.match(r"NStpData[0-9A-F]+\.NOS$", f, re.I))
+
+        def pick(files, key):
+            want = files[key % len(files)] if len(files) in (4, 32) else None
+            return ([want] if want else []) + [f for f in files if f != want]
+
+        def model_of(key):
+            for name in pick(geo, key):
+                data = look.data(os.path.join(folder, name), key)
+                if data:
+                    return models.Model(data)
+            return None
+
+        def texture_of(key):
+            for name in pick(tex, key)[:1] or []:
+                data = look.data(os.path.join(folder, name), key)
+                if data:
+                    return zlibnos.image(7, data)
+            return None
+        if not geo:
+            raise FileNotFoundError("the model archives (NStgData) are not in the game folder")
+        return models.top_view(scene, model_of, texture_of if tex else None, ppu)
+
+    def map_picture(self):
+        if not getattr(self, "mp_scene", None):
+            messagebox.showinfo("Map picture", "Load the maps and open a map first.")
+            return None
+        mid = self.mp_id
+        self.busy(True, f"Drawing map {mid} from above - this takes a while…")
+        self.run_bg("map_picture", lambda: (mid, self.map_top_view(self.mp_scene)))
+        return mid
+
+    def _done_map_picture(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Map picture", str(err))
+            return
+        mid, (w, h, rgba, _origin) = result
+        win = self.tool_window("Picture of the map from above", "900x760")
+        win.picture = (w, h, rgba)
+        tk.Label(win, text=T("Picture of the map from above") + f"  ·  {mid}", bg=G.BG, fg=G.ACCENT,
+                 font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("Drawn from the 3D models and textures of the map, seen straight from above. "
+                             "Parts whose texture file is missing are shown in a flat colour."),
+                 bg=G.BG, fg=G.DIM, font=(G.UI, 9), wraplength=860, justify="left").pack(anchor="w", padx=16)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        win.photo = self.photo(w, h, rgba, 640)
+        tk.Label(win, image=win.photo, bg=G.FIELD).pack(fill="both", expand=True, padx=16, pady=8)
+
+        def save(path=None):
+            path = path or filedialog.asksaveasfilename(defaultextension=".png", initialfile=f"map_{mid}.png",
+                                                        filetypes=[("PNG", "*.png")])
+            if path:
+                with open(path, "wb") as f:
+                    f.write(zlibnos.png(w, h, rgba))
+                self.status.set(f"Saved {os.path.basename(path)}")
+            return path
+        self.button(bar, "Save PNG…", save, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        win.save = save
+        self.map_picture_win = win
+        self.status.set(f"Map {mid}: {w} × {h} px")
+
+    # ------------------------------------------------------------------ after a game update
+    def update_notice(self) -> None:
+        """At start: say so when an update or the launcher replaced files this tool had saved."""
+        try:
+            names_ = patchguard.replaced(G.CACHE, self.game_dir.get())
+        except Exception:  # noqa: BLE001
+            return
+        if names_:
+            self.status.set(f"{len(names_)} files you changed were replaced by a game update or the launcher - "
+                            "see Tools, After a game update.")
+
+    def open_after_update(self):
+        data_dir = self.game_dir.get()
+        win = self.tool_window("After a game update", "1000x620")
+        tk.Label(win, text=T("After a game update"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("A game update or the launcher's file check writes fresh files over the ones you "
+                             "changed. Here you see which files that happened to, what the update changed in them, "
+                             "and you can put your own changes in again."),
+                 bg=G.BG, fg=G.DIM, font=(G.UI, 9), wraplength=940, justify="left").pack(anchor="w", padx=16)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        head = tk.Label(win, text="", bg=G.BG, fg=G.TEXT, font=(G.UI, 10), justify="left", anchor="w")
+        head.pack(fill="x", padx=16, pady=(8, 0))
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16, pady=8)
+        tree = self.tree(box, ("file", "what", "change"), (190, 170, 560), icon_col=False)
+        win.mine, win.files = [], []
+
+        def obj_of(arc):
+            return lambda ch: self.text_obj(os.path.join(data_dir, arc), ch["file"], ch["type"])[1]
+
+        def fill():
+            tree.delete(*tree.get_children())
+            win.mine.clear()
+            win.files = patchguard.replaced(G.CACHE, data_dir)
+            n_new = n_changed = 0
+            for arc in win.files:
+                if not re.match(r"NS(gtd|lang|cli|etc)Data", arc, re.I):
+                    tree.insert("", "end", values=(arc, T("replaced"), T("pictures or maps: look at them in the "
+                                                                       "Gallery or the map editor")))
+                    continue
+                try:
+                    changes = patchguard.update_changes(data_dir, arc)
+                except Exception:  # noqa: BLE001
+                    changes = []
+                mine = patchguard.lost(self.history_path(), arc, obj_of(arc))
+                own = {(c["file"], c["type"], str(c["key"])) for c, _ in mine}
+                for ch, st in mine:
+                    win.mine.append((arc, ch, st))
+                    label = "your change - can go back in" if st == "clean" else "your change - the update changed this too"
+                    tree.insert("", "end", iid=f"m{len(win.mine) - 1}", tags=("ok" if st == "clean" else "warn",),
+                                values=(ch["file"], T(label), history.describe(
+                                    {**ch, "old": ch["old"], "new": ch["new"]})))
+                shown = 0
+                for ch in changes:
+                    if (ch["file"], ch["type"], str(ch["key"])) in own:
+                        continue
+                    n_new += ch["old"] is None
+                    n_changed += ch["old"] is not None
+                    if shown < 1500:
+                        tree.insert("", "end", values=(ch["file"], T("game update"), history.describe(ch)))
+                        shown += 1
+            clean = sum(1 for m in win.mine if m[2] == "clean")
+            if not win.files:
+                head.configure(text=T("Nothing was replaced: the files you saved are still the way you saved them."))
+            else:
+                head.configure(text=M(f"Replaced files: {len(win.files)}") + "   ·   " +
+                               M(f"the update added {n_new} and changed {n_changed} records or texts") + "   ·   " +
+                               M(f"your changes missing now: {len(win.mine)} ({clean} can go back in)"))
+
+        def put_back():
+            n = skipped = 0
+            for arc, ch, st in win.mine:
+                if st != "clean":
+                    skipped += 1
+                    continue
+                path, obj = self.text_obj(os.path.join(data_dir, arc), ch["file"], ch["type"])
+                patchguard.reapply(ch, obj)
+                self.mark_dirty(path, f"again after update: {history.describe(ch)[:60]}")
+                n += 1
+            self.status.set(f"Put {n} of your changes in again ({skipped} left out: the update changed them too) - "
+                            "press Save to write the files" if n else "There is nothing to put in again.")
+            fill()
+            return n
+
+        def accept():
+            if not win.files:
+                return []
+            if not messagebox.askyesno("After a game update", "Take the files as they are now as the new starting "
+                                       "point?\n\nThe old .bak files of the replaced files are deleted (they are from "
+                                       "the previous game version) and the list is emptied. Your changes that are "
+                                       "not put in again stay in the History.", parent=win):
+                return []
+            gone = patchguard.accept(G.CACHE, data_dir)
+            self.status.set(f"Removed {len(gone)} old backup files; the current files are the starting point now.")
+            fill()
+            return gone
+
+        tree.tag_configure("ok", foreground=G.GREEN)
+        tree.tag_configure("warn", foreground=G.ACCENT)
+        self.button(bar, "Put my changes in again", put_back, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Remove old backups, start from the new files", accept, None, "Small.TButton").pack(
+            side="right", padx=8)
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        fill()
+        win.fill, win.put_back, win.accept, win.tree, win.head = fill, put_back, accept, tree, head
+        return win
 
     # ------------------------------------------------------------------ 12: new map from a copy
     def map_new_from_copy(self) -> None:
@@ -1535,6 +1720,12 @@ class ToolsMixin:
             sel = tree.selection()
             if not sel:
                 messagebox.showinfo("Backup", "Pick a backup first.", parent=win)
+                return None
+            old = backup.outdated(sel[0], data_dir)
+            if old and not messagebox.askyesno(
+                    "Restore", f"The game was updated after this backup ({len(old)} game files are different "
+                    "now).\n\nPutting it back would mix two game versions and the game may not start. "
+                    "Use Tools - After a game update instead.\n\nPut it back anyway?", parent=win, icon="warning"):
                 return None
             if not messagebox.askyesno("Restore", "Put every file of this backup back?\n\nWhat you changed after it "
                                        "is lost. Close the game first.", parent=win):

@@ -1091,6 +1091,15 @@ def test_sound_pack_and_music_detection(tmp_path):
     assert [(e[1], e[3]) for e in pack.entries] == [(1, len(wavs[0])), (3018, len(wavs[1]))]
     assert pack.data(1) == wavs[1] and pack.file_name(1) == "sound_3018.wav"
     assert pack.extract_all(str(tmp_path / "out")) == 2
+    new = b"RIFF" + struct.pack("<I", 4 + 50) + b"WAVE" + bytes(range(50))
+    pack.replace({0: new})
+    again = sounds.Pack(str(pck))
+    assert again.data(0) == new and again.data(1) == wavs[1] and [e[1] for e in again.entries] == [1, 3018]
+    try:
+        pack.replace({1: b"ID3 not a wav"})
+        raise AssertionError("an mp3 must be refused")
+    except ValueError:
+        pass
     music = tmp_path / "BGM (1).30000"
     music.write_bytes(b"ID3\x03\x00" + bytes(20))
     assert sounds.kind_of(str(music)) == "mp3" and sounds.kind_of(str(pck)) == ""
@@ -1118,3 +1127,77 @@ def test_whole_character_from_layers(tmp_path):
     assert looks.parts(7) == [100, 200] and looks.parts(7, {1: 1}) == [100, 201] and looks.parts(7, {1: -1}) == [100]
     w, h, x, y, px = looks.frames(7)[0]
     assert (w, h) == (1, 2) and px == blue + red
+
+
+def test_patchguard_update_replaces_file_and_changes_go_back(tmp_path):
+    """Save a change, let 'the launcher' write a newer original over it, find and re-apply the change."""
+    import shutil
+    from nostale_tools import datedit, history, nos, patchguard
+    data_dir = tmp_path / "NostaleData"
+    data_dir.mkdir()
+    cache = str(tmp_path / "cache")
+    (tmp_path / "gf_wrapper.dll").write_bytes(b"x")
+    assert patchguard.launcher_files(str(data_dir)) == ["gf_wrapper.dll"]
+
+    def write(path, text):
+        nos.write_archive(str(path), [nos.Entry(name="_code_uk_Item.txt", number=0, is_dat=True,
+                                                data=nos.encode(True, text.encode("cp1252")))], b"")
+    v1 = "zts1e\tWooden Stick\rzts2e\tSword\r"
+    v2 = "zts1e\tWooden Stick\rzts2e\tLong Sword\rzts3e\tSnow Sword\r"           # the update: 1 changed, 1 new
+    arc = data_dir / "NSlangData_UK.NOS"
+    write(arc, v1)
+    shutil.copy2(arc, str(arc) + ".bak")
+    old = list(nos.read_archive(str(arc)))
+    write(arc, v1.replace("Wooden Stick", "RG Test Stick"))
+    hist = str(tmp_path / "h.json")
+    history.add(hist, arc.name, history.diff_entries(old, list(nos.read_archive(str(arc)))))
+    patchguard.note_saved(cache, str(data_dir), str(arc))
+    assert patchguard.replaced(cache, str(data_dir)) == []
+
+    write(arc, v2)                                                                 # launcher repairs the file
+    assert patchguard.replaced(cache, str(data_dir)) == [arc.name]
+    assert patchguard.stale_backups(cache, str(data_dir)) == [str(arc) + ".bak"]
+    assert patchguard.summary(patchguard.update_changes(str(data_dir), arc.name)) == {"new": 1, "changed": 1, "removed": 0}
+    lang = datedit.LangFile(nos.decode(list(nos.read_archive(str(arc)))[0]))
+    mine = patchguard.lost(hist, arc.name, lambda ch: lang)
+    assert [(c["key"], st) for c, st in mine] == [("zts1e", "clean")]
+    patchguard.reapply(mine[0][0], lang)
+    assert lang.raw("zts1e").endswith("RG Test Stick") and lang.raw("zts3e").endswith("Snow Sword")
+    assert patchguard.accept(cache, str(data_dir)) == [arc.name + ".bak"]
+    assert patchguard.replaced(cache, str(data_dir)) == [] and not (tmp_path / "NostaleData" / (arc.name + ".bak")).exists()
+
+
+def test_model_parse_gif_and_top_view():
+    import struct
+    from nostale_tools import gif, models
+
+    # one square model, 2 x 2 units, lying flat, one texture
+    pos = [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)]
+    data = struct.pack("<6f4f", -1, 0, -1, 1, 0, 1, 0, 0, 0, 1.5) + bytes(12) + struct.pack("<H", 4)
+    data += b"".join(struct.pack("<3f", *p) for p in pos)
+    data += struct.pack("<8h", 0, 0, 32767, 0, 32767, 32767, 0, 32767) + bytes([0, 127, 0] * 4)
+    data += struct.pack("<HH6H", 1, 6, 0, 1, 2, 2, 3, 0)
+    data += struct.pack("<H3f4h3f", 1, 0, 0, 0, 0, 0, 0, 32767, 1, 1, 1) + bytes(6)
+    data += struct.pack("<HiBH", 1, 828, 0, 0) + bytes(2)
+    m = models.Model(data)
+    assert len(m.pos) == 4 and m.groups == [(0, 1, 2, 2, 3, 0)] and m.textures() == {828}
+    assert models.rotate((0, 0, 0, 32767), (1, 2, 3)) == (1, 2, 3)
+
+    class Node:
+        pos, quat, scale = (5.0, 0.0, 5.0), (0, 0, 0, 32767), 1.0
+
+    class Scene:
+        scene_bounds = (0, 0, 0, 10, 1, 10)
+        def objects(self): return [(Node, [], [])]
+        def model_key(self, n): return 7
+    red = (2, 2, bytes([200, 10, 10, 255] * 4))
+    w, h, px, origin = models.top_view(Scene(), lambda k: m, lambda t: red, ppu=2)
+    assert (w, h, origin) == (21, 21, (0, 0))
+    assert px[(10 * w + 10) * 4:(10 * w + 10) * 4 + 4] == bytes([200, 10, 10, 255])      # centre of the square
+    assert px[:4] == bytes(4)                                                            # outside: empty
+
+    frames = [bytes([255, 0, 0, 255, 0, 0, 0, 0]), bytes([0, 0, 0, 0, 0, 255, 0, 255])]
+    g = gif.encode(2, 1, frames, 100, 2)
+    assert g[:6] == b"GIF89a" and struct.unpack_from("<HH", g, 6) == (4, 2) and g[-1:] == b";"
+    assert g.count(b"\x21\xF9\x04") == 2
+    assert gif.sheet(2, 1, frames) == (4, 1, frames[0] + frames[1])

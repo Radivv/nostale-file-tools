@@ -122,6 +122,16 @@ class Looks:
                 return data
         return None
 
+    def file_of(self, sprite_id: int) -> str | None:
+        """Name of the archive that holds a sprite entry."""
+        for name in self.files:
+            try:
+                if sprite_id in self.lookup.table(os.path.join(self.folder, name)):
+                    return name
+            except (OSError, ValueError):
+                continue
+        return None
+
     def parts(self, look_id: int, pick: dict[int, int] | None = None) -> list[int]:
         """Sprite entries of a look, bottom first: the base, then one variant of every layer that has any."""
         e = self.by_id[look_id]

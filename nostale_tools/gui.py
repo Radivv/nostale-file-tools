@@ -24,7 +24,7 @@ from tkinter import filedialog, messagebox, ttk
 from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
 
-from . import backup, bulk, checks, effects, history, i18n, mappoints, refs, transfer, world
+from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
 from .gui_more import MoreMixin
 from .gui_tools import ToolsMixin
 from .i18n import M, T
@@ -177,6 +177,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self.after(150, self._startup)
         self.after(100, self._poll)
         self.after(300, self.load_plugins)
+        self.after(900, self.update_notice)
 
     # ======================================================== look
     def _icons(self) -> None:
@@ -647,13 +648,18 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
 
     def save_all(self) -> None:
         done, rebuild = [], False
+        if self.dirty and not self.launcher_warning():
+            return
         for path in list(self.dirty):
             try:
                 backup = path + ".bak"
-                if not os.path.exists(backup):
+                # an update replaced the file since our last save: the old .bak is from the previous game version
+                if not os.path.exists(backup) or patchguard.is_replaced(CACHE, self.game_dir.get(), path):
                     shutil.copy2(path, backup)
                 self._note_history(path)
                 self._write(path, path)
+                if os.path.dirname(os.path.abspath(path)) == os.path.abspath(self.game_dir.get()):
+                    patchguard.note_saved(CACHE, self.game_dir.get(), path)
             except PermissionError:
                 messagebox.showerror("Cannot save", f"{os.path.basename(path)} is in use or read-only.\n\n"
                                      "Close the game (and the launcher) and press Save again.")
@@ -669,6 +675,26 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             self.status.set(f"Saved {', '.join(done)} (the original is kept as .bak)")
             if rebuild and self.db and not self.dirty:
                 self.build_db()
+
+    def launcher_warning(self) -> bool:
+        """Once per game folder, before the first save: a client with the launcher may put its files back."""
+        found = patchguard.launcher_files(self.game_dir.get())
+        flag = os.path.join(CACHE, "launcher_" + os.path.basename(self.history_path())[8:-5] + ".ok")
+        if not found or os.path.exists(flag):
+            return True
+        ok = messagebox.askokcancel(
+            "Launcher", "This client has the Gameforge launcher files (" + ", ".join(found[:2]) + ").\n\n"
+            "If you start the game through that launcher, it checks the files at start and puts the originals "
+            "back - your changes would be gone. Changes stay when the client is started without that check "
+            "(for example a private server client).\n\nThe tool notices when that happens and can put your "
+            "changes in again (Tools - After a game update).\n\nSave now?")
+        if ok:
+            try:
+                os.makedirs(CACHE, exist_ok=True)
+                open(flag, "w").close()
+            except OSError:
+                pass
+        return ok
 
     def history_path(self) -> str:
         return history.path_for(CACHE, self.game_dir.get())
@@ -1120,7 +1146,8 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self.ga_kind, self.ga_all = kind, entries
         if kind == 24:
             self.icon_archive = (kind, {e.id: e for e in entries})
-        self.ga_filter.set("")
+        self.ga_filter.set(getattr(self, "_ga_want", "") or "")
+        self._ga_want = ""
         self.gallery_filter()
         self.status.set(f"{self.ga_name}: {len(entries):,} pictures")
 
@@ -3167,6 +3194,41 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         except Exception as e:  # noqa: BLE001
             return f"error: {e}"
 
+    def replace_sound(self, path: str, new_file: str | None = None) -> bool:
+        """Put your own file in place of a game sound (.wav for snd.pck, .mp3 for the music). Close the game first."""
+        from . import sounds
+        in_pack = path.startswith("pck:")
+        want = "wav" if in_pack else (sounds.kind_of(path) or "mp3")
+        if not new_file:
+            new_file = filedialog.askopenfilename(title=T("Your sound file"),
+                                                  filetypes=[(want.upper(), f"*.{want}"), ("All files", "*.*")])
+        if not new_file:
+            return False
+        if sounds.kind_of(new_file) != want:
+            messagebox.showerror("Sound", f"This sound needs a .{want} file.")
+            return False
+        try:
+            self.stop_sound()
+            target = self.sound_pack.path if in_pack else path
+            if not os.path.exists(target + ".bak"):
+                shutil.copy2(target, target + ".bak")
+            if in_pack:
+                with open(new_file, "rb") as f:
+                    self.sound_pack.replace({int(path[4:]): f.read()})
+            else:
+                shutil.copyfile(new_file, target + ".tmp")
+                os.replace(target + ".tmp", target)
+        except PermissionError:
+            messagebox.showerror("Cannot save", f"{os.path.basename(target)} is in use or read-only.\n\n"
+                                 "Close the game (and the launcher) and press Save again.")
+            return False
+        except (OSError, ValueError) as e:
+            messagebox.showerror("Sound", str(e))
+            return False
+        self._sound_cache = None
+        self.status.set(f"Replaced the sound with {os.path.basename(new_file)} (the original is kept as .bak)")
+        return True
+
     def export_sounds(self) -> None:
         """Writes every sound of snd.pck as a .wav file into a folder you pick."""
         if not getattr(self, "sound_pack", None):
@@ -3247,6 +3309,22 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self.button(bar, "Play", play, None, "Accent.TButton").pack(side="left")
         self.button(bar, "Stop", self.stop_sound, None, "Ghost.TButton").pack(side="left", padx=6)
         self.button(bar, "Next", lambda: step(1), None, "Small.TButton").pack(side="left")
+
+        def swap(new_file=None):
+            sel = tree.selection()
+            if not sel:
+                now.configure(text=T("Pick a file first."))
+                return False
+            done = self.replace_sound(paths[sel[0]], new_file)
+            if done:
+                keep = tree.index(sel[0])
+                fill()
+                kids = tree.get_children()
+                if kids:
+                    tree.selection_set(kids[min(keep, len(kids) - 1)])
+            return done
+        self.button(bar, "Replace…", swap, None, "Small.TButton").pack(side="left", padx=6)
+        win.swap = swap
         if getattr(self, "sound_pack", None):
             self.button(bar, "Export sounds…", self.export_sounds, None, "Small.TButton").pack(side="right")
         now.pack(side="left", padx=12)

@@ -51,8 +51,31 @@ def make(data_dir: str, note: str = "", progress=None) -> str:
         shutil.copy2(path, os.path.join(dest, name))
         total += os.path.getsize(path)
     with open(os.path.join(dest, "backup.json"), "w", encoding="utf-8") as f:
-        json.dump({"time": stamp, "note": note, "files": [n for _, n in files], "bytes": total}, f)
+        json.dump({"time": stamp, "note": note, "files": [n for _, n in files], "bytes": total,
+                   "game": game_stamp(data_dir)}, f)
     return dest
+
+
+def game_stamp(data_dir: str) -> dict:
+    """Sizes of the archives this tool never writes: they only change when the game itself is updated."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(data_dir, "*.NOS"))):
+        name = os.path.basename(p)
+        if not EDITABLE.match(name):
+            out[name] = os.path.getsize(p)
+    return out
+
+
+def outdated(folder: str, data_dir: str) -> list[str]:
+    """Untouched game archives that differ from the time of this backup: not empty = the game was updated
+    since, and putting the backup back would mix two game versions."""
+    try:
+        with open(os.path.join(folder, "backup.json"), encoding="utf-8") as f:
+            then = json.load(f).get("game") or {}
+    except (OSError, ValueError):
+        return []
+    now = game_stamp(data_dir)
+    return sorted(n for n in then if n in now and now[n] != then[n])
 
 
 def list_all(data_dir: str) -> list[dict]:
