@@ -157,3 +157,41 @@ class Looks:
             done = zlibnos.layer([s[i] for s in stacks if i < len(s)])
             out.append(done or (0, 0, 0, 0, b""))
         return out
+
+
+# ---------------------------------------------------------------- what a look number means
+CLASSES = {0: "Adventurer", 1: "Swordsman", 2: "Archer", 3: "Mage", 4: "Martial artist"}
+# layer of a player look for every equipment slot of Item.dat (the look of the item picks the variant)
+SLOT_LAYER = {"1": 0, "13": 0, "2": 2, "14": 2, "9": 3, "5": 4, "0": 5}
+
+
+def split_id(look_id: int, player: bool = True) -> dict:
+    """Parts of a look number.
+
+    Players:  bits 0-7 direction, 8-15 pose, 16-22 class, 23 second gender, 24+ morph (specialist card, mount ...).
+    Monsters: bits 0-7 direction, 8-15 pose, 16+ skin (the first number of SETTING in monster.dat)."""
+    out = {"dir": look_id & 255, "pose": (look_id >> 8) & 255, "model": look_id >> 16}
+    if player:
+        out.update({"class": (look_id >> 16) & 127, "gender": (look_id >> 23) & 1, "morph": look_id >> 24})
+    return out
+
+
+def model_label(model: int, player: bool = True) -> str:
+    if not player:
+        return f"skin {model}"
+    cls, gender, morph = model & 127, (model >> 7) & 1, model >> 8
+    if morph:
+        return f"morph {morph}" + (f" · {CLASSES[cls]}" if cls in CLASSES and cls else "") + (" · 2" if gender else "")
+    return CLASSES.get(cls, f"class {cls}") + (" · 2" if gender else " · 1")
+
+
+def write_animation(order: list[int], loop: bool, old: bytes = b"") -> bytes:
+    """Entry data of NSmcData / NSpcData for a play order; other flag bits of the old entry are kept."""
+    if not order or len(order) > 255 or max(order) > 255:
+        raise ValueError("an animation needs 1 to 255 steps with frame numbers up to 255")
+    flags = (old[1] if len(old) > 1 else 0) & 0x7F | (0x80 if loop else 0)
+    body = bytearray()
+    for i, f in enumerate(order):
+        second = old[3 + 2 * i] if len(old) > 3 + 2 * i else 0
+        body += bytes((f, second))
+    return bytes((len(order), flags)) + bytes(body) + old[2 + 2 * old[0]:] if old else bytes((len(order), flags)) + bytes(body)

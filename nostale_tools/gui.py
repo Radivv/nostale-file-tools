@@ -25,6 +25,7 @@ from . import (__version__, client, compare, datedit, gamedata, gameedit, icons,
                zlibnos)
 
 from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
+from .gui_chars import CharMixin
 from .gui_maps import MapMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
@@ -121,7 +122,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -1097,6 +1098,9 @@ class App(MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
             side="left", fill="x", expand=True, padx=(0, 4))
         self.button(btns, "Replace…", self.gallery_replace, "image", "Accent.TButton").pack(
             side="left", fill="x", expand=True, padx=(4, 0))
+        gm = self.button(side, "Colour, own frames ▾", None, None, "Small.TButton")
+        gm.configure(command=lambda: self.gallery_more_menu(gm))
+        gm.pack(side="bottom", fill="x", padx=12, pady=(0, 6))
         self.ga_add_btn = self.button(side, "Add a new icon…", self.gallery_add_icon, None, "Small.TButton")
         self.ga_add_btn.pack(side="bottom", fill="x", padx=12)
         self.ga_used = tk.Text(side, bg=PANEL, fg=TEXT, relief="flat", height=10, font=(UI, 9),
@@ -2230,6 +2234,9 @@ class App(MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
         self.fav_btn.pack(side="left", padx=(0, 6))
         self.button(eb2, "Where used…", self.where_used_selected, None, "Ghost.TButton").pack(side="left")
         self.button(eb2, "Delete…", self.delete_selected, "warn", "Ghost.TButton").pack(side="left", padx=6)
+        eb3 = tk.Frame(det, bg=PANEL)
+        eb3.pack(fill="x", padx=14, pady=(0, 6))
+        self.button(eb3, "How it looks in the game…", self.show_look_selected, None, "Ghost.TButton").pack(side="left")
         self.dt_fields = tk.Text(det, bg=PANEL, fg=TEXT, relief="flat", height=8, font=(UI, 9), wrap="word",
                                  highlightthickness=0, borderwidth=0, padx=2, tabs=("120",), cursor="arrow")
         self.dt_fields.tag_configure("k", foreground=DIM)
@@ -2427,6 +2434,7 @@ class App(MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
         elif cat in ("monsters", "drops"):
             m = self.mon_by.get(r[0], [r[0], r[1], "?"])
             title = m[2]
+            photo = self.monster_photo(r[0])
             fields = [("Monster vnum", r[0]), ("Level", m[1])]
             g = getattr(self, "gd", {}).get("monsters", {}).get(r[0])
             if g:

@@ -1859,3 +1859,77 @@ MSG.update({'Compared with the other file: {} objects only here, {} only there, 
  '{} objects selected - drag one to move them all.': '{} Objekte ausgewählt - ziehe eines, um alle zu '
                                                      'verschieben.',
  '{} triangles': '{} Dreiecke'})
+
+UI.update({'All poses and directions in one picture…': 'Alle Posen und Richtungen in einem Bild…',
+ 'Animation': 'Animation',
+ 'Apply the order': 'Folge anwenden',
+ 'Change the colour…': 'Farbe ändern…',
+ 'Click a picture first.': 'Klicke zuerst ein Bild an.',
+ 'Colour': 'Farbe',
+ 'Colour, own frames ▾': 'Farbe, eigene Bilder ▾',
+ 'Export every look as GIF…': 'Jedes Aussehen als GIF exportieren…',
+ 'Folder for the pictures': 'Ordner für die Bilder',
+ 'Frame order': 'Bildfolge',
+ 'Frames': 'Bilder',
+ 'Frames from my PNG files…': 'Bilder aus meinen PNG-Dateien…',
+ 'How it looks in the game…': 'So sieht es im Spiel aus…',
+ 'Look (skin number)': 'Aussehen (Skin-Nummer)',
+ 'Loops': 'Schleife',
+ 'Name the model…': 'Modell benennen…',
+ 'Name the pose…': 'Pose benennen…',
+ 'Open a sprite archive (NSmpData, NSppData) and click a sprite first.': 'Öffne zuerst ein Sprite-Archiv '
+                                                                         '(NSmpData, NSppData) und klicke '
+                                                                         'einen Sprite an.',
+ 'PNG files of the frames, in order': 'PNG-Dateien der Bilder, in Reihenfolge',
+ 'Pick a monster or an item that can be worn.': 'Wähle ein Monster oder einen tragbaren Gegenstand.',
+ 'Save twice as large, smoothed': 'Doppelt so groß und geglättet speichern',
+ 'Second weapon': 'Zweitwaffe',
+ 'The picture of this monster is not in the game files.': 'Das Bild dieses Monsters ist nicht in den '
+                                                          'Spieldateien.',
+ 'This item does not change how a character looks.': 'Dieser Gegenstand ändert das Aussehen nicht.',
+ 'This look has no animation of its own.': 'Dieses Aussehen hat keine eigene Animation.',
+ 'Turn the colours by how many degrees? (0-360; 120 turns red into green, 240 into blue)': 'Um wie viel Grad '
+                                                                                           'die Farben '
+                                                                                           'drehen? (0-360; '
+                                                                                           '120 macht Rot zu '
+                                                                                           'Grün, 240 zu '
+                                                                                           'Blau)',
+ 'class': 'Klasse',
+ 'morph': 'Verwandlung',
+ 'pose': 'Pose',
+ 'sitting': 'sitzend',
+ 'standing': 'stehend'})
+MSG.update({'Colour of #{} changed - press Save to write the file.': 'Farbe von #{} geändert - drücke Speichern.',
+ 'Frame order of animation {} changed - press Save to write the file.': 'Bildfolge der Animation {} geändert '
+                                                                        '- drücke Speichern.',
+ 'Looks: {} of {} files in {}': 'Aussehen: {} von {} Dateien in {}',
+ 'Sprite #{} now has {} frames (it had {}) - check the frame order in Tools, Whole character, then press Save.': 'Sprite '
+                                                                                                                 '#{} '
+                                                                                                                 'hat '
+                                                                                                                 'jetzt '
+                                                                                                                 '{} '
+                                                                                                                 'Bilder '
+                                                                                                                 '(vorher '
+                                                                                                                 '{}) '
+                                                                                                                 '- '
+                                                                                                                 'prüfe '
+                                                                                                                 'die '
+                                                                                                                 'Bildfolge '
+                                                                                                                 'unter '
+                                                                                                                 'Werkzeuge, '
+                                                                                                                 'Ganze '
+                                                                                                                 'Figur, '
+                                                                                                                 'dann '
+                                                                                                                 'Speichern.',
+ 'The picture of this item is not in the game files.': 'Das Bild dieses Gegenstands ist nicht in den '
+                                                       'Spieldateien.',
+ 'Type frame numbers that exist, separated by spaces - this look has frames 0 to {}.': 'Gib vorhandene '
+                                                                                       'Bildnummern mit '
+                                                                                       'Leerzeichen ein - '
+                                                                                       'dieses Aussehen hat '
+                                                                                       'die Bilder 0 bis {}.',
+ 'Writing {} looks - this takes long; the files appear in the folder one by one…': 'Schreibe {} Aussehen - '
+                                                                                   'das dauert lange; die '
+                                                                                   'Dateien erscheinen nach '
+                                                                                   'und nach…',
+ 'Your name for {} {} (empty = none):': 'Dein Name für {} {} (leer = keiner):'})

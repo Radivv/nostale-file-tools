@@ -1,5 +1,17 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.4.0 (characters and monsters):
+
+- **Monsters show their picture** in the database, and **How it looks in the game…** opens the animated look
+  of a monster or puts an item (clothes, hat, mask, weapon) on a character of the right class.
+- The monster editor has the field **Look (skin number)**: give a monster the graphics of another one.
+- **Whole character**: class names, your own names for models and poses, item names in the layer lists,
+  **all poses and directions in one picture**, **export every look as GIF**, saving twice as large with
+  smoothed edges, and an editor for the **frame order** of an animation.
+- **Gallery**: change the colour of a picture or a whole sprite, and replace all frames of a sprite with
+  your own PNG files.
+- What the look numbers mean is documented in `nostale_tools/sprites.py`.
+
 New in 3.3.0:
 
 - **Map editor**: the picture of the map can lie under the objects (kept on disk, so it is instant the second

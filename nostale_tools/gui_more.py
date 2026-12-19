@@ -10,7 +10,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import (calc, datedit, extras, gameedit, gif, history, i18n, modpack, names, nos, plugins, scripts, site, sprites,
+from . import (calc, datedit, extras, gameedit, gif, pixels, history, i18n, modpack, names, nos, plugins, scripts, site, sprites,
                translate, zlibnos)
 from .i18n import T
 
@@ -915,15 +915,12 @@ class MoreMixin:
         win.st, win.load, win.fill, win.save, win.read, win.v_lang = st, load, fill, save, read, v_lang
 
     # ------------------------------------------------------------------ whole character (base + layers)
-    LAYER_NAMES = ("Clothes", "Hair", "Hat", "Mask, glasses", "Extra layer", "Weapon", "Extra layer 2")
+    LAYER_NAMES = ("Clothes", "Hair", "Hat", "Mask, glasses", "Second weapon", "Weapon", "Extra layer")
 
     def open_character(self, player: bool = True):
         """A look of a player (or monster) put together from its base sprite and the layers drawn over it."""
         folder = self.game_dir.get()
-        try:
-            looks = sprites.Looks(folder, player)
-        except (OSError, ValueError):
-            looks = None
+        looks = self.looks_get(player)
         if not looks or not looks.index or not looks.files:
             self.status.set("The sprite index (NSpnData.NOS) and the NSppData files are needed for this." if player
                             else "The sprite index (NSmnData.NOS) and the NSmpData files are needed for this.")
@@ -931,7 +928,7 @@ class MoreMixin:
         old = getattr(self, "character_win", None)
         if old is not None and old.winfo_exists():
             old.destroy()
-        win = self.tool_window("Whole character from layers", "800x660")
+        win = self.tool_window("Whole character from layers", "900x720")
         win.player = player
         win.looks, win.at, win.playing, win.step = looks, 0, False, 0
         ids = [e["id"] for e in looks.index]
@@ -963,9 +960,16 @@ class MoreMixin:
             r = tk.Frame(side, bg=G.PANEL)
             r.pack(fill="x", padx=12, pady=2)
             tk.Label(r, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9), width=13, anchor="w").pack(side="left")
-            part_cb[key] = ttk.Combobox(r, textvariable=parts_v[key], state="readonly", width=12)
+            part_cb[key] = ttk.Combobox(r, textvariable=parts_v[key], state="readonly", width=24)
             part_cb[key].pack(side="left")
-        part_cb["model"].configure(values=[str(m) for m in models])
+
+        def shown(kind: str, number: int) -> str:
+            name = self.look_label(kind, player, number) if kind in ("m", "p") else ""
+            return f"{number}  ·  {name}" if name else str(number)
+
+        def number_of(key: str) -> int:
+            return int(parts_v[key].get().split()[0])
+        part_cb["model"].configure(values=[shown("m", m) for m in models])
         tk.Frame(side, bg=G.PANEL, height=8).pack()
         picks = [tk.StringVar() for _ in range(7)]
         boxes = []
@@ -974,11 +978,30 @@ class MoreMixin:
             r.pack(fill="x", padx=12, pady=2)
             tk.Label(r, text=T(self.LAYER_NAMES[n]), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9), width=13, anchor="w").pack(
                 side="left")
-            cb = ttk.Combobox(r, textvariable=picks[n], state="readonly", width=16)
+            cb = ttk.Combobox(r, textvariable=picks[n], state="readonly", width=24)
             cb.pack(side="left")
             boxes.append(cb)
-        info = tk.Label(side, text="", bg=G.PANEL, fg=G.FAINT, font=(G.UI, 9), justify="left", anchor="w")
+        info = tk.Label(side, text="", bg=G.PANEL, fg=G.FAINT, font=(G.UI, 9), justify="left", anchor="w",
+                        wraplength=300)
         info.pack(fill="x", padx=12, pady=8)
+        v_order, v_loop, v_smooth = tk.StringVar(), tk.BooleanVar(), tk.BooleanVar(value=False)
+        orow = tk.Frame(side, bg=G.PANEL)
+        orow.pack(fill="x", padx=12, pady=(0, 2))
+        tk.Label(orow, text=T("Frame order"), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9), width=13, anchor="w").pack(side="left")
+        ttk.Entry(orow, textvariable=v_order, width=26).pack(side="left")
+        orow2 = tk.Frame(side, bg=G.PANEL)
+        orow2.pack(fill="x", padx=12, pady=(0, 6))
+        tk.Checkbutton(orow2, text=T("Loops"), variable=v_loop, bg=G.PANEL, fg=G.TEXT, selectcolor=G.FIELD,
+                       activebackground=G.PANEL, activeforeground=G.TEXT, highlightthickness=0, bd=0,
+                       font=(G.UI, 9)).pack(side="left")
+        self.button(orow2, "Apply the order", lambda: apply_order(), None, "Small.TButton").pack(side="left", padx=8)
+        nrow = tk.Frame(side, bg=G.PANEL)
+        nrow.pack(fill="x", padx=12, pady=(0, 6))
+        self.button(nrow, "Name the model…", lambda: name_part("model"), None, "Small.TButton").pack(side="left")
+        self.button(nrow, "Name the pose…", lambda: name_part("pose"), None, "Small.TButton").pack(side="left", padx=6)
+        tk.Checkbutton(side, text=T("Save twice as large, smoothed"), variable=v_smooth, bg=G.PANEL, fg=G.TEXT,
+                       selectcolor=G.FIELD, activebackground=G.PANEL, activeforeground=G.TEXT, highlightthickness=0,
+                       bd=0, font=(G.UI, 9)).pack(anchor="w", padx=12, pady=(0, 8))
 
         def chosen() -> dict:
             out = {}
@@ -1001,14 +1024,21 @@ class MoreMixin:
             model = look >> 16
             poses = sorted({(i >> 8) & 255 for i in ids if i >> 16 == model})
             dirs = sorted({i & 255 for i in ids if i >> 8 == look >> 8})
-            part_cb["pose"].configure(values=[str(x) for x in poses])
+            part_cb["model"].configure(values=[shown("m", m) for m in models])
+            part_cb["pose"].configure(values=[shown("p", x) for x in poses])
             part_cb["dir"].configure(values=[str(x) for x in dirs])
-            parts_v["model"].set(str(model))
-            parts_v["pose"].set(str((look >> 8) & 255))
+            parts_v["model"].set(shown("m", model))
+            parts_v["pose"].set(shown("p", (look >> 8) & 255))
             parts_v["dir"].set(str(look & 255))
+            order, loops = looks.order(look)
+            v_order.set(" ".join(str(i) for i in order))
+            v_loop.set(loops)
             for n, cb in enumerate(boxes):
                 cells = e["layers"][n]
-                cb.configure(values=[T("none")] + [f"{sel}  ·  #{key}" for sel, key in cells] if cells else [])
+                worn = self.look_item_names() if (player and self.db) else {}
+                cb.configure(values=[T("none")] + [
+                    f"{sel}  ·  #{key}" + (f"  ·  {worn[(n, sel)][0]}" if (n, sel) in worn else "")
+                    for sel, key in cells] if cells else [])
                 picks[n].set(cb.cget("values")[1] if cells else "")
             draw()
 
@@ -1036,8 +1066,8 @@ class MoreMixin:
 
         def pick_part(key):
             try:
-                model, pose, d = (int(parts_v[k].get()) for k in ("model", "pose", "dir"))
-            except ValueError:
+                model, pose, d = (number_of(k) for k in ("model", "pose", "dir"))
+            except (ValueError, IndexError):
                 return
             want = model << 16 | pose << 8 | d
             if want not in looks.by_id:                    # nearest look of that model / pose that exists
@@ -1051,6 +1081,51 @@ class MoreMixin:
         def sequence() -> list[bytes]:
             return [win.frames[i] for i in win.order]
 
+        def big(w, h, px):
+            """Twice the size with smoothed edges when the box is ticked."""
+            return pixels.scale2x(w, h, px) if v_smooth.get() else (w, h, px)
+
+        def wear(layer: int, variant: int) -> bool:
+            """Show a given variant (the look number of an item) in a layer. False when this look has none."""
+            cells = looks.by_id[ids[win.at]]["layers"][layer]
+            for i, (sel, _) in enumerate(cells):
+                if sel == variant:
+                    boxes[layer].current(i + 1)
+                    draw()
+                    return True
+            return False
+
+        def name_part(key: str, text=None):
+            kind = "m" if key == "model" else "p"
+            if self.look_name_dialog(kind, player, number_of(key), text):
+                load()
+
+        def sheet(path=None):
+            got = self.look_sheet(looks, ids[win.at] >> 16, chosen())
+            if not got:
+                return None
+            path = path or filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG", "*.png")],
+                                                        initialfile=f"model_{ids[win.at] >> 16}_all.png")
+            if path:
+                with open(path, "wb") as f:
+                    f.write(zlibnos.png(*big(*got)))
+                self.status.set(f"Saved {os.path.basename(path)}")
+            return path
+
+        def apply_order():
+            try:
+                order = [int(x) for x in v_order.get().replace(",", " ").split()]
+            except ValueError:
+                order = []
+            if not order or max(order) >= len(getattr(win, "frames", [])):
+                messagebox.showerror("Animation", "Type frame numbers that exist, separated by spaces - "
+                                     f"this look has frames 0 to {len(getattr(win, 'frames', [])) - 1}.", parent=win)
+                return False
+            done = self.animation_set(player, ids[win.at], order, v_loop.get())
+            if done:
+                draw()
+            return done
+
         def save_gif():
             if not getattr(win, "frames", None):
                 return None
@@ -1058,8 +1133,12 @@ class MoreMixin:
                                                 filetypes=[("GIF", "*.gif")])
             if path:
                 w, h = win.box
+                seq = sequence()
+                if v_smooth.get():
+                    seq = [pixels.scale2x(w, h, f)[2] for f in seq]
+                    w, h = w * 2, h * 2
                 with open(path, "wb") as f:
-                    f.write(gif.encode(w, h, sequence(), 140, 3))
+                    f.write(gif.encode(w, h, seq, 140, 1 if v_smooth.get() else 3))
                 self.status.set(f"Saved {os.path.basename(path)}")
             return path
 
@@ -1071,7 +1150,7 @@ class MoreMixin:
             if path:
                 w, h = win.box
                 with open(path, "wb") as f:
-                    f.write(zlibnos.png(*gif.sheet(w, h, win.frames)))
+                    f.write(zlibnos.png(*big(*gif.sheet(w, h, win.frames))))
                 self.status.set(f"Saved {os.path.basename(path)}")
             return path
 
@@ -1119,7 +1198,7 @@ class MoreMixin:
             if path:
                 w, h = win.box
                 with open(path, "wb") as f:
-                    f.write(zlibnos.png(w, h, win.frames[win.order[win.step % len(win.order)]]))
+                    f.write(zlibnos.png(*big(w, h, win.frames[win.order[win.step % len(win.order)]])))
                 self.status.set(f"Saved {os.path.basename(path)}")
 
         self.button(row, "◀", lambda: move(-1), None, "Small.TButton").pack(side="left")
@@ -1134,6 +1213,11 @@ class MoreMixin:
         self.button(bar, "Replace in the Gallery…", to_gallery, None, "Small.TButton").pack(side="left", padx=(6, 0))
         self.button(bar, "Monsters and NPCs" if player else "Players",
                     lambda: self.open_character(not player), None, "Small.TButton").pack(side="right")
+        bar2 = tk.Frame(win, bg=G.BG)
+        bar2.pack(fill="x", padx=16, pady=(0, 12))
+        self.button(bar2, "All poses and directions in one picture…", sheet, None, "Small.TButton").pack(side="left")
+        self.button(bar2, "Export every look as GIF…", lambda: self.export_all_looks(player), None,
+                    "Small.TButton").pack(side="left", padx=6)
         ent.bind("<Return>", load)
         for cb in boxes:
             cb.bind("<<ComboboxSelected>>", draw)
@@ -1142,6 +1226,8 @@ class MoreMixin:
         win.load, win.draw, win.move, win.play, win.boxes, win.v_look = load, draw, move, play, boxes, v_look
         win.parts_v, win.pick_part, win.save_gif, win.save_sheet, win.to_gallery = (
             parts_v, pick_part, save_gif, save_sheet, to_gallery)
+        win.wear, win.name_part, win.sheet, win.apply_order, win.v_order, win.v_loop, win.v_smooth, win.shown = (
+            wear, name_part, sheet, apply_order, v_order, v_loop, v_smooth, shown)
         load()
         self.character_win = win
         return win

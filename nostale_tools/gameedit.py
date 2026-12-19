@@ -53,6 +53,7 @@ def item_fields(dat: DatFile, vnum) -> list[tuple]:
 
 MONSTER_FIELDS = [
     ("level", "Level", "int", "LEVEL", 2, None),
+    ("skin", "Look (skin number)", "int", "SETTING", 2, None),
     ("hp", "HP", "derived", "HP/MP", 2, None), ("mp", "MP", "derived", "HP/MP", 3, None),
     ("xp", "XP", "derived", "EXP", 2, None), ("job_xp", "Job XP", "derived", "EXP", 3, None),
     ("damage_min", "Damage min", "derived", "WEAPON", 4, None),

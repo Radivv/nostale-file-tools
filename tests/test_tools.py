@@ -1236,3 +1236,22 @@ def test_model_views_obj_and_scene_diff(tmp_path):
     b = S([(N(1, 1), 7), (N(2.5, 2), 7), (N(3, 3), 8), (N(9, 9), 8)])
     d = maps.diff_scenes(a, b)
     assert d["same"] == 2 and sorted(d["added"]) == [(7, 2.5, 2), (8, 9, 9)] and d["removed"] == [(7, 2, 2)]
+
+
+def test_pixels_look_numbers_and_animation_order():
+    from nostale_tools import pixels, sprites
+    red = bytes([255, 0, 0, 255])
+    assert pixels.recolor(red + bytes(4), 120) == bytes([0, 255, 0, 255]) + bytes(4)        # red -> green, hole kept
+    assert pixels.recolor(red, 0) == red
+    w, h, px = pixels.scale2x(2, 2, red + bytes(4) + bytes(4) + red)
+    assert (w, h, len(px)) == (4, 4, 64) and px[:4] == red and px[-4:] == red
+    assert sprites.split_id(0x66802801)["morph"] == 0x66 and sprites.split_id(0x66802801)["gender"] == 1
+    assert sprites.split_id(65538) == {"dir": 2, "pose": 0, "model": 1, "class": 1, "gender": 0, "morph": 0}
+    assert sprites.split_id(40239362, False) == {"dir": 2, "pose": 1, "model": 614}
+    assert sprites.model_label(1) == "Swordsman · 1" and sprites.model_label(128) == "Adventurer · 2"
+    old = bytes([3, 0x80, 0, 9, 1, 9, 2, 9])
+    assert sprites.animation(old) == ([0, 1, 2], True)
+    assert sprites.write_animation([0, 1, 2], True, old) == old
+    new = sprites.write_animation([2, 2], False, old)
+    assert sprites.animation(new) == ([2, 2], False) and new[3] == 9
+    assert sprites.SLOT_LAYER["14"] == 2 and sprites.SLOT_LAYER["0"] == 5

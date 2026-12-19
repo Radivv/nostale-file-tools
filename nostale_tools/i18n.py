@@ -1272,6 +1272,81 @@ MSG_PL.update({'Compared with the other file: {} objects only here, {} only ther
                                                      'przesunąć wszystkie.',
  '{} triangles': 'trójkątów: {}'})
 
+PL.update({'All poses and directions in one picture…': 'Wszystkie pozy i kierunki na jednym obrazie…',
+ 'Animation': 'Animacja',
+ 'Apply the order': 'Zastosuj kolejność',
+ 'Change the colour…': 'Zmień kolor…',
+ 'Click a picture first.': 'Najpierw kliknij obrazek.',
+ 'Colour': 'Kolor',
+ 'Colour, own frames ▾': 'Kolor, własne klatki ▾',
+ 'Export every look as GIF…': 'Eksportuj wszystkie wyglądy jako GIF…',
+ 'Folder for the pictures': 'Folder na obrazy',
+ 'Frame order': 'Kolejność klatek',
+ 'Frames': 'Klatki',
+ 'Frames from my PNG files…': 'Klatki z moich plików PNG…',
+ 'How it looks in the game…': 'Jak to wygląda w grze…',
+ 'Look (skin number)': 'Wygląd (numer skina)',
+ 'Loops': 'Zapętlona',
+ 'Name the model…': 'Nazwij model…',
+ 'Name the pose…': 'Nazwij pozę…',
+ 'Open a sprite archive (NSmpData, NSppData) and click a sprite first.': 'Najpierw otwórz archiwum grafik '
+                                                                         '(NSmpData, NSppData) i kliknij '
+                                                                         'grafikę.',
+ 'PNG files of the frames, in order': 'Pliki PNG klatek, po kolei',
+ 'Pick a monster or an item that can be worn.': 'Wybierz potwora albo przedmiot, który można założyć.',
+ 'Save twice as large, smoothed': 'Zapisuj 2× większe, wygładzone',
+ 'Second weapon': 'Druga broń',
+ 'The picture of this monster is not in the game files.': 'Grafiki tego potwora nie ma w plikach gry.',
+ 'This item does not change how a character looks.': 'Ten przedmiot nie zmienia wyglądu postaci.',
+ 'This look has no animation of its own.': 'Ten wygląd nie ma własnej animacji.',
+ 'Turn the colours by how many degrees? (0-360; 120 turns red into green, 240 into blue)': 'O ile stopni '
+                                                                                           'obrócić kolory? '
+                                                                                           '(0-360; 120 '
+                                                                                           'zmienia czerwony '
+                                                                                           'w zielony, 240 w '
+                                                                                           'niebieski)',
+ 'class': 'klasa',
+ 'morph': 'przemiana',
+ 'pose': 'poza',
+ 'sitting': 'siedzi',
+ 'standing': 'stoi'})
+MSG_PL.update({'Colour of #{} changed - press Save to write the file.': 'Zmieniono kolor #{} - naciśnij Zapisz, żeby '
+                                                          'zapisać plik.',
+ 'Frame order of animation {} changed - press Save to write the file.': 'Zmieniono kolejność klatek animacji '
+                                                                        '{} - naciśnij Zapisz, żeby zapisać '
+                                                                        'plik.',
+ 'Looks: {} of {} files in {}': 'Wyglądy: {} z {} plików w {}',
+ 'Sprite #{} now has {} frames (it had {}) - check the frame order in Tools, Whole character, then press Save.': 'Grafika '
+                                                                                                                 '#{} '
+                                                                                                                 'ma '
+                                                                                                                 'teraz '
+                                                                                                                 '{} '
+                                                                                                                 'klatek '
+                                                                                                                 '(miała '
+                                                                                                                 '{}) '
+                                                                                                                 '- '
+                                                                                                                 'sprawdź '
+                                                                                                                 'kolejność '
+                                                                                                                 'klatek '
+                                                                                                                 'w '
+                                                                                                                 'Narzędzia, '
+                                                                                                                 'Cała '
+                                                                                                                 'postać, '
+                                                                                                                 'potem '
+                                                                                                                 'naciśnij '
+                                                                                                                 'Zapisz.',
+ 'The picture of this item is not in the game files.': 'Grafiki tego przedmiotu nie ma w plikach gry.',
+ 'Type frame numbers that exist, separated by spaces - this look has frames 0 to {}.': 'Wpisz istniejące '
+                                                                                       'numery klatek '
+                                                                                       'oddzielone spacjami '
+                                                                                       '- ten wygląd ma '
+                                                                                       'klatki od 0 do {}.',
+ 'Writing {} looks - this takes long; the files appear in the folder one by one…': 'Zapisuję wyglądy ({}) - '
+                                                                                   'to długo trwa; pliki '
+                                                                                   'pojawiają się w folderze '
+                                                                                   'po kolei…',
+ 'Your name for {} {} (empty = none):': 'Twoja nazwa dla: {} {} (puste = brak):'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
