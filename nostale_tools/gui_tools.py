@@ -117,6 +117,12 @@ class ToolsMixin:
 
     def maps_menu(self, widget) -> None:
         self._menu(widget, [("Picture of the map from above…", self.map_picture),
+                            ("Pictures of all maps (atlas)…", self.map_atlas),
+                            ("Export the map as 3D file (OBJ)…", self.map_export_obj),
+                            ("3D models…", self.open_model_catalogue),
+                            ("Objects of the map…", self.open_map_objects),
+                            ("Scatter copies of the object…", self.map_scatter),
+                            ("Compare with another version…", self.map_compare), None,
                             ("New map from this one…", self.map_new_from_copy),
                             ("Server world: portals, monsters, shops…", self.open_world)])
 

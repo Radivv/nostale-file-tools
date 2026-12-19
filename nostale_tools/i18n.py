@@ -1123,6 +1123,155 @@ MSG_PL.update({'Drawing map {} from above - this takes a while…': 'Rysuję map
                                                                                                           'aktualizacji '
                                                                                                           'gry.'})
 
+PL.update({'3D model': 'Model 3D',
+ '3D models': 'Modele 3D',
+ '3D models…': 'Modele 3D…',
+ '3D view…': 'Podgląd 3D…',
+ 'Click the object to scatter first.': 'Najpierw kliknij obiekt do rozsiania.',
+ 'Compare map': 'Porównanie mapy',
+ 'Compare with another version…': 'Porównaj z inną wersją…',
+ 'Ctrl + click: several objects.\nShift + drag: measure.': 'Ctrl + klik: kilka obiektów.\n'
+                                                           'Shift + przeciągnij: pomiar.',
+ 'Drag with the mouse to turn the model. When you let go it is drawn with its textures.': 'Przeciągnij '
+                                                                                          'myszką, żeby '
+                                                                                          'obrócić model. Po '
+                                                                                          'puszczeniu rysuje '
+                                                                                          'się z teksturami.',
+ 'Every 3D model of the maps. Filter by number or by shape; click a picture to turn the model, export it or put it on the open map.': 'Wszystkie '
+                                                                                                                                      'modele '
+                                                                                                                                      '3D '
+                                                                                                                                      'map. '
+                                                                                                                                      'Filtruj '
+                                                                                                                                      'po '
+                                                                                                                                      'numerze '
+                                                                                                                                      'albo '
+                                                                                                                                      'kształcie; '
+                                                                                                                                      'kliknij '
+                                                                                                                                      'obrazek, '
+                                                                                                                                      'żeby '
+                                                                                                                                      'obrócić '
+                                                                                                                                      'model, '
+                                                                                                                                      'wyeksportować '
+                                                                                                                                      'go '
+                                                                                                                                      'albo '
+                                                                                                                                      'wstawić '
+                                                                                                                                      'na '
+                                                                                                                                      'otwartą '
+                                                                                                                                      'mapę.',
+ 'Every 3D model this map uses and how often. Select picks all objects of a model; Swap shows another model in their place.': 'Każdy '
+                                                                                                                              'model '
+                                                                                                                              '3D '
+                                                                                                                              'użyty '
+                                                                                                                              'na '
+                                                                                                                              'tej '
+                                                                                                                              'mapie '
+                                                                                                                              'i '
+                                                                                                                              'ile '
+                                                                                                                              'razy. '
+                                                                                                                              'Zaznacz '
+                                                                                                                              'wybiera '
+                                                                                                                              'wszystkie '
+                                                                                                                              'obiekty '
+                                                                                                                              'z '
+                                                                                                                              'modelem; '
+                                                                                                                              'Zamień '
+                                                                                                                              'pokazuje '
+                                                                                                                              'w '
+                                                                                                                              'ich '
+                                                                                                                              'miejscu '
+                                                                                                                              'inny '
+                                                                                                                              'model.',
+ 'Export OBJ…': 'Eksport OBJ…',
+ 'Export map': 'Eksport mapy',
+ 'Export the map as 3D file (OBJ)…': 'Eksportuj mapę jako plik 3D (OBJ)…',
+ 'Folder for the map pictures': 'Folder na obrazy map',
+ 'How many copies?': 'Ile kopii?',
+ 'Map atlas': 'Atlas map',
+ 'NStuData.NOS of the other version (or its .bak)': 'NStuData.NOS innej wersji (albo jej .bak)',
+ 'Number of the model to show instead:': 'Numer modelu, który ma być pokazany zamiast:',
+ 'Objects of the map': 'Obiekty mapy',
+ 'Objects of the map…': 'Obiekty mapy…',
+ 'On which maps?': 'Na których mapach?',
+ 'Only models of the open map': 'Tylko modele otwartej mapy',
+ 'Picture of the map under objects': 'Obraz mapy pod obiektami',
+ 'Pictures of all maps (atlas)…': 'Obrazy wszystkich map (atlas)…',
+ 'Portals, monsters and NPCs of the server': 'Portale, potwory i NPC serwera',
+ 'Press Load maps first.': 'Najpierw naciśnij Wczytaj mapy.',
+ 'Press Load maps on the Maps page first.': 'Najpierw naciśnij Wczytaj mapy na stronie Mapy.',
+ 'Put on the open map': 'Wstaw na otwartą mapę',
+ 'Replace texture in the Gallery…': 'Podmień teksturę w Galerii…',
+ 'Scatter': 'Rozsiewanie',
+ 'Scatter copies of the object…': 'Rozsiej kopie obiektu…',
+ 'Select these objects': 'Zaznacz te obiekty',
+ 'Show': 'Pokaż',
+ 'Snap moved objects to cells': 'Przyciągaj przesuwane obiekty do pól',
+ 'Swap model': 'Zamiana modelu',
+ 'Swap model…': 'Zamień model…',
+ 'Turn and export…': 'Obróć i eksportuj…',
+ 'Within how many cells around the object?': 'W promieniu ilu pól od obiektu?',
+ 'all': 'wszystkie',
+ 'flat': 'płaskie',
+ 'large': 'duże',
+ 'model': 'model',
+ 'no map uses this model': 'żadna mapa nie używa tego modelu',
+ 'objects': 'obiekty',
+ 'small': 'małe',
+ 'tall': 'wysokie',
+ 'textures': 'tekstury'})
+MSG_PL.update({'Compared with the other file: {} objects only here, {} only there, {} the same - marked on the map.': 'Porównano '
+                                                                                                        'z '
+                                                                                                        'drugim '
+                                                                                                        'plikiem: '
+                                                                                                        '{} '
+                                                                                                        'obiektów '
+                                                                                                        'tylko '
+                                                                                                        'tutaj, '
+                                                                                                        '{} '
+                                                                                                        'tylko '
+                                                                                                        'tam, '
+                                                                                                        '{} '
+                                                                                                        'takich '
+                                                                                                        'samych '
+                                                                                                        '- '
+                                                                                                        'zaznaczone '
+                                                                                                        'na '
+                                                                                                        'mapie.',
+ 'Copied {} objects - open any map and press Paste.': 'Skopiowano obiekty: {} - otwórz dowolną mapę i '
+                                                      'naciśnij Wklej.',
+ 'Distance: {} cells ({} world units)': 'Odległość: {} pól ({} jednostek świata)',
+ 'Drawing {} maps - this takes long; the pictures appear in the folder one by one…': 'Rysuję mapy ({}) - to '
+                                                                                     'długo trwa; obrazy '
+                                                                                     'pojawiają się w '
+                                                                                     'folderze po kolei…',
+ 'Map atlas: {} of {} pictures in {}': 'Atlas map: {} z {} obrazów w {}',
+ 'Map {} is not in that file.': 'Mapy {} nie ma w tym pliku.',
+ 'Model {} is not in the game files or cannot be read.': 'Modelu {} nie ma w plikach gry albo nie da się go '
+                                                         'odczytać.',
+ 'Model {} is on {} maps:': 'Model {} jest na mapach ({}):',
+ 'Model {} picked.': 'Wybrano model {}.',
+ 'Model {} put in the middle of the view - drag it into place.': 'Model {} wstawiony na środku widoku - '
+                                                                 'przeciągnij go na miejsce.',
+ 'Model {} swapped for {} ({} objects) - press Save to write the file.': 'Model {} zamieniony na {} '
+                                                                         '(obiektów: {}) - naciśnij Zapisz, '
+                                                                         'żeby zapisać plik.',
+ 'Placed {} copies - they are selected, so you can drag or delete them together.': 'Wstawiono kopie: {} - są '
+                                                                                   'zaznaczone, więc możesz '
+                                                                                   'je razem przesunąć albo '
+                                                                                   'usunąć.',
+ 'Saved {}: {} triangles, {} textures': 'Zapisano {}: trójkątów {}, tekstur {}',
+ 'The model archives (NStgData) are not in the game folder.': 'W folderze gry nie ma archiwów modeli '
+                                                              '(NStgData).',
+ 'The texture file of this model is not in the game folder.': 'Pliku z teksturą tego modelu nie ma w '
+                                                              'folderze gry.',
+ 'This map has no plain object to use as a pattern.': 'Ta mapa nie ma zwykłego obiektu, który mógłby '
+                                                      'posłużyć za wzór.',
+ 'Writing map {} as OBJ - this takes a while…': 'Zapisuję mapę {} jako OBJ - to chwilę potrwa…',
+ '{} cells': '{} pól',
+ '{} models': 'modeli: {}',
+ '{} objects selected - drag one to move them all.': 'Zaznaczone obiekty: {} - przeciągnij jeden, żeby '
+                                                     'przesunąć wszystkie.',
+ '{} triangles': 'trójkątów: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

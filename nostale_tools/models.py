@@ -160,3 +160,216 @@ def top_view(scene, model_of, texture_of=None, ppu: float = 4.0, bounds=None, pr
                             depth[at] = y
                             color[at * 4:at * 4 + 4] = bytes((r, g, b, 255))
     return W, H, bytes(color), (x0, z0)
+
+
+# ---------------------------------------------------------------- single models: views and export
+def world_vertices(m: Model, obj: dict) -> list[tuple[float, float, float]]:
+    sx, sy, sz = obj["scale"]
+    ox, oy, oz = obj["pos"]
+    out = []
+    for vx, vy, vz in m.pos:
+        a, b, c = rotate(obj["quat"], (vx * sx, vy * sy, vz * sz))
+        out.append((a + ox, b + oy, c + oz))
+    return out
+
+
+def triangles(m: Model):
+    """(texture, (p0, p1, p2), (uv0, uv1, uv2)) of every triangle, in model space."""
+    for obj in m.objects:
+        pts = world_vertices(m, obj)
+        for tex, _flag, group in obj["parts"]:
+            if group >= len(m.groups):
+                continue
+            idx = m.groups[group]
+            for t in range(0, len(idx) - 2, 3):
+                i0, i1, i2 = idx[t], idx[t + 1], idx[t + 2]
+                yield tex, (pts[i0], pts[i1], pts[i2]), (m.uv[i0], m.uv[i1], m.uv[i2])
+
+
+def _view(yaw: float, pitch: float):
+    import math
+    cy, sy_, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
+
+    def f(p):
+        x, y, z = p
+        x, z = x * cy - z * sy_, x * sy_ + z * cy            # turn around the vertical axis
+        return x, y * cp - z * sp, y * sp + z * cp            # tilt: screen x, screen up, depth (towards viewer)
+    return f
+
+
+def flat_color(tex: int) -> tuple[int, int, int]:
+    h = (tex * 2654435761) & 0xFFFFFF
+    return 110 + (h & 63), 120 + ((h >> 8) & 63), 100 + ((h >> 16) & 63)
+
+
+def average_color(img) -> tuple[int, int, int]:
+    w, h, px = img
+    step = max(1, (w * h) // 400)
+    r = g = b = n = 0
+    for i in range(0, w * h, step):
+        if px[i * 4 + 3] >= 96:
+            r += px[i * 4]
+            g += px[i * 4 + 1]
+            b += px[i * 4 + 2]
+            n += 1
+    return (r // n, g // n, b // n) if n else (128, 128, 128)
+
+
+def outline(m: Model, yaw: float, pitch: float, size: int, color_of=None):
+    """Quick view for turning a model with the mouse: [(depth, [x0, y0, x1, y1, x2, y2], "#rrggbb")], far first."""
+    f = _view(yaw, pitch)
+    tris = [(tex, [f(p) for p in pts]) for tex, pts, _ in triangles(m)]
+    if not tris:
+        return []
+    xs = [p[0] for _, t in tris for p in t]
+    ys = [p[1] for _, t in tris for p in t]
+    span = max(max(xs) - min(xs), max(ys) - min(ys), 1e-6)
+    k = (size - 16) / span
+    cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    out = []
+    for tex, t in tris:
+        (ax, ay, az), (bx, by, bz), (cx_, cy_, cz) = t
+        # light from the upper left front: brighter when the triangle faces it
+        ux, uy, uz = bx - ax, by - ay, bz - az
+        vx, vy, vz = cx_ - ax, cy_ - ay, cz - az
+        nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+        ln = (nx * nx + ny * ny + nz * nz) ** 0.5 or 1.0
+        shade = 0.55 + 0.45 * abs((-0.3 * nx + 0.6 * ny + 0.74 * nz) / ln)
+        r, g, b = (color_of(tex) if color_of else None) or flat_color(tex)
+        col = "#%02x%02x%02x" % (int(r * shade), int(g * shade), int(b * shade))
+        pts = []
+        for x, y, _ in t:
+            pts += [size / 2 + (x - cx) * k, size / 2 - (y - cy) * k]
+        out.append(((az + bz + cz) / 3, pts, col))
+    out.sort(key=lambda t: t[0])
+    return out
+
+
+def render(m: Model, yaw: float, pitch: float, size: int, texture_of=None) -> tuple[int, int, bytes]:
+    """A model drawn with its textures from a chosen side: (size, size, RGBA). Slow - not for dragging."""
+    f = _view(yaw, pitch)
+    tris = [(tex, [f(p) for p in pts], uv) for tex, pts, uv in triangles(m)]
+    color = bytearray(size * size * 4)
+    if not tris:
+        return size, size, bytes(color)
+    xs = [p[0] for _, t, _ in tris for p in t]
+    ys = [p[1] for _, t, _ in tris for p in t]
+    span = max(max(xs) - min(xs), max(ys) - min(ys), 1e-6)
+    k = (size - 8) / span
+    mx, my = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    depth = [-1e30] * (size * size)
+    cache: dict[int, object] = {}
+    for tex, t, uv in tris:
+        if tex not in cache:
+            try:
+                cache[tex] = texture_of(tex) if (texture_of and tex >= 0) else None
+            except Exception:  # noqa: BLE001
+                cache[tex] = None
+        img = cache[tex]
+        fr, fg, fb = flat_color(tex)
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = [(size / 2 + (x - mx) * k, size / 2 - (y - my) * k, z)
+                                                     for x, y, z in t]
+        area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+        if abs(area) < 1e-9:
+            continue
+        uv0, uv1, uv2 = uv
+        for py in range(max(int(min(ay, by, cy)), 0), min(int(max(ay, by, cy)), size - 1) + 1):
+            fy = py + 0.5
+            for px in range(max(int(min(ax, bx, cx)), 0), min(int(max(ax, bx, cx)), size - 1) + 1):
+                fx = px + 0.5
+                w0 = ((bx - fx) * (cy - fy) - (cx - fx) * (by - fy)) / area
+                w1 = ((cx - fx) * (ay - fy) - (ax - fx) * (cy - fy)) / area
+                w2 = 1.0 - w0 - w1
+                if w0 < -0.001 or w1 < -0.001 or w2 < -0.001:
+                    continue
+                z = w0 * az + w1 * bz + w2 * cz
+                at = py * size + px
+                if z <= depth[at]:
+                    continue
+                if img:
+                    tw, th, tp = img
+                    u = (w0 * uv0[0] + w1 * uv1[0] + w2 * uv2[0]) % 1.0
+                    v = (w0 * uv0[1] + w1 * uv1[1] + w2 * uv2[1]) % 1.0
+                    o = (int(v * th) % th * tw + int(u * tw) % tw) * 4
+                    if tp[o + 3] < 96:
+                        continue
+                    r, g, b = tp[o], tp[o + 1], tp[o + 2]
+                else:
+                    r, g, b = fr, fg, fb
+                depth[at] = z
+                color[at * 4:at * 4 + 4] = bytes((r, g, b, 255))
+    return size, size, bytes(color)
+
+
+def shape_of(m: Model) -> str:
+    """Rough kind by the bounding box: "flat" (ground, water, paths), "tall" (trees, poles, walls),
+    "small" (flowers, stones, props) or "large" (houses, rocks)."""
+    x0, y0, z0, x1, y1, z1 = m.box
+    w, h, d = x1 - x0, y1 - y0, z1 - z0
+    side = max(w, d)
+    if h < 0.15 * max(side, 0.01) or h < 0.05:
+        return "flat"
+    if side < 2.0 and h < 2.5:
+        return "small"
+    if h > 1.6 * side:
+        return "tall"
+    return "large"
+
+
+def write_obj(path: str, items, texture_of=None, png=None) -> dict:
+    """Wavefront OBJ (+ .mtl and the textures as PNG next to it) for Blender, Unity and the like.
+
+    items: [(name, Model, transform or None)], transform(point) -> point puts a model into the map.
+    png(w, h, rgba) -> bytes writes a texture.  The game's z axis points the other way than OBJ's, so x is
+    mirrored to keep the model the right way round.  Returns counts: {vertices, triangles, textures}."""
+    import os
+    base = os.path.splitext(path)[0]
+    mtl_name = os.path.basename(base) + ".mtl"
+    used: dict[int, bool] = {}
+    nv = nt = 0
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"# NosTale File Tools\nmtllib {mtl_name}\n")
+        for name, m, tf in items:
+            f.write(f"o {name}\n")
+            current = None
+            for tex, pts, uvs in triangles(m):
+                if tf:
+                    pts = [tf(p) for p in pts]
+                if tex != current:
+                    f.write(f"usemtl tex_{tex if tex >= 0 else 'none'}\n")
+                    current = tex
+                    used.setdefault(tex, False)
+                for (x, y, z), (u, v) in zip(pts, uvs):
+                    f.write(f"v {-x:.4f} {y:.4f} {z:.4f}\nvt {u:.5f} {1 - v:.5f}\n")
+                f.write(f"f {nv + 3}/{nv + 3} {nv + 2}/{nv + 2} {nv + 1}/{nv + 1}\n")
+                nv += 3
+                nt += 1
+    textures = 0
+    with open(base + ".mtl", "w", encoding="utf-8", newline="\n") as f:
+        for tex in used:
+            name = f"tex_{tex if tex >= 0 else 'none'}"
+            f.write(f"newmtl {name}\nKd 0.8 0.8 0.8\nKa 1 1 1\nillum 1\n")
+            img = None
+            if tex >= 0 and texture_of and png:
+                try:
+                    img = texture_of(tex)
+                except Exception:  # noqa: BLE001
+                    img = None
+            if img:
+                file = f"{os.path.basename(base)}_{name}.png"
+                with open(os.path.join(os.path.dirname(path), file), "wb") as t:
+                    t.write(png(*img))
+                f.write(f"map_Kd {file}\nmap_d {file}\n")
+                textures += 1
+            f.write("\n")
+    return {"vertices": nv, "triangles": nt, "textures": textures}
+
+
+def node_transform(node):
+    """transform(point) for a map object (Node of maps.Scene): model space -> map space."""
+    npos, nquat, ns = node.pos, node.quat, node.scale
+
+    def tf(p):
+        a, b, c = rotate(nquat, (p[0] * ns, p[1] * ns, p[2] * ns))
+        return a + npos[0], b + npos[1], c + npos[2]
+    return tf

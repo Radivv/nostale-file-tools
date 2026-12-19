@@ -1201,3 +1201,38 @@ def test_model_parse_gif_and_top_view():
     assert g[:6] == b"GIF89a" and struct.unpack_from("<HH", g, 6) == (4, 2) and g[-1:] == b";"
     assert g.count(b"\x21\xF9\x04") == 2
     assert gif.sheet(2, 1, frames) == (4, 1, frames[0] + frames[1])
+
+
+def test_model_views_obj_and_scene_diff(tmp_path):
+    import struct
+    from nostale_tools import maps, models
+    pos = [(-1, 0, -1), (1, 0, -1), (1, 2, 1), (-1, 2, 1)]
+    data = struct.pack("<6f4f", -1, 0, -1, 1, 2, 1, 0, 1, 0, 1.7) + bytes(12) + struct.pack("<H", 4)
+    data += b"".join(struct.pack("<3f", *p) for p in pos)
+    data += struct.pack("<8h", 0, 0, 32767, 0, 32767, 32767, 0, 32767) + bytes([0, 127, 0] * 4)
+    data += struct.pack("<HH6H", 1, 6, 0, 1, 2, 2, 3, 0)
+    data += struct.pack("<H3f4h3f", 1, 0, 0, 0, 0, 0, 0, 32767, 1, 1, 1) + bytes(6)
+    data += struct.pack("<HiBH", 1, 5, 0, 0) + bytes(2)
+    m = models.Model(data)
+    assert len(list(models.triangles(m))) == 2 and models.shape_of(m) == "large"
+    w, h, px = models.render(m, 0.0, 0.0, 32, lambda t: (1, 1, bytes([9, 8, 7, 255])))
+    assert (w, h) == (32, 32) and px[(16 * 32 + 16) * 4:(16 * 32 + 16) * 4 + 4] == bytes([9, 8, 7, 255])
+    shapes = models.outline(m, 0.3, 0.4, 100)
+    assert len(shapes) == 2 and len(shapes[0][1]) == 6 and shapes[0][2].startswith("#")
+    res = models.write_obj(str(tmp_path / "a.obj"), [("one", m, lambda p: (p[0] + 10, p[1], p[2]))],
+                           lambda t: (1, 1, bytes([9, 8, 7, 255])), lambda w, h, p: b"PNG")
+    text = (tmp_path / "a.obj").read_text()
+    assert res == {"vertices": 6, "triangles": 2, "textures": 1} and "v -9.0000 0.0000 -1.0000" in text
+    assert "map_Kd a_tex_5.png" in (tmp_path / "a.mtl").read_text() and (tmp_path / "a_tex_5.png").read_bytes() == b"PNG"
+
+    class N:
+        def __init__(self, x, z): self.pos = [x, 0.0, z]
+
+    class S:
+        def __init__(self, objs): self._o = objs
+        def objects(self): return [(n, [], []) for n, _ in self._o]
+        def model_key(self, n): return dict((id(a), k) for a, k in self._o)[id(n)]
+    a = S([(N(1, 1), 7), (N(2, 2), 7), (N(3, 3), 8)])
+    b = S([(N(1, 1), 7), (N(2.5, 2), 7), (N(3, 3), 8), (N(9, 9), 8)])
+    d = maps.diff_scenes(a, b)
+    assert d["same"] == 2 and sorted(d["added"]) == [(7, 2.5, 2), (8, 9, 9)] and d["removed"] == [(7, 2, 2)]

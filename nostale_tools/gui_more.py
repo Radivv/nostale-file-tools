@@ -30,7 +30,7 @@ class MoreMixin:
                   ("Charts…", "open_charts"), ("Damage calculator…", "open_calc"), None,
                   ("Website with your database…", "export_site"), ("Patch notes from the history…", "open_patch_notes"),
                   ("Missing translations…", "open_missing"), ("Tutorial script and acts…", "open_scripts"), None,
-                  ("Whole character from layers…", "open_character")]
+                  ("Whole character from layers…", "open_character"), ("3D models…", "open_model_catalogue")]
 
     # ------------------------------------------------------------------ menu, plugins
     def tools_menu(self, widget) -> None:

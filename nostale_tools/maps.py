@@ -318,6 +318,26 @@ class Scene:
         self.changed = True
 
 
+def diff_scenes(old: "Scene", new: "Scene") -> dict:
+    """Objects by model and place (to a tenth of a unit): {"added": [(model, x, z)], "removed": [...], "same": n}.
+
+    added = only in new, removed = only in old. An object that was moved shows up once in each list."""
+    def bag(sc):
+        out: dict = {}
+        for n, _, _ in sc.objects():
+            k = (sc.model_key(n), round(n.pos[0], 1), round(n.pos[2], 1))
+            out[k] = out.get(k, 0) + 1
+        return out
+    a, b = bag(old), bag(new)
+    added, removed, same = [], [], 0
+    for k, n in b.items():
+        same += min(n, a.get(k, 0))
+        added += [k] * max(0, n - a.get(k, 0))
+    for k, n in a.items():
+        removed += [k] * max(0, n - b.get(k, 0))
+    return {"added": added, "removed": removed, "same": same}
+
+
 # ---------- cell grids ----------
 class Cells:
     def __init__(self, data: bytes) -> None:

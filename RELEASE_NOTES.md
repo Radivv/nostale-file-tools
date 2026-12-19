@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.3.0:
+
+- **Map editor**: the picture of the map can lie under the objects (kept on disk, so it is instant the second
+  time); portals, monsters and NPCs of the server world are marked; **Ctrl + click** selects several objects to
+  move, copy, paste or delete together; **Shift + drag** measures a distance; snapping to cells; **scatter**
+  copies of an object; list of the models of a map with **select all** and **swap model**; compare the open
+  map with another version; **atlas**: pictures of all maps into a folder.
+- **3D models**: turn a model with the mouse, catalogue of all models with pictures and a shape filter, put a
+  model on the open map, see on which maps it is used, jump to its texture in the Gallery.
+- **Export to OBJ** (Blender, Unity): one model or a whole map, with materials and textures as PNG.
+
 New in 3.2.0:
 
 - **After a game update** (Tools): the tool notices when a game update or the launcher's file check wrote

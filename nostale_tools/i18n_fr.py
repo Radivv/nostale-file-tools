@@ -1823,3 +1823,164 @@ MSG.update({'Drawing map {} from above - this takes a while…': 'Dessin de la c
                                                                                                           'jour '
                                                                                                           'du '
                                                                                                           'jeu.'})
+
+UI.update({'3D model': 'Modèle 3D',
+ '3D models': 'Modèles 3D',
+ '3D models…': 'Modèles 3D…',
+ '3D view…': 'Vue 3D…',
+ 'Click the object to scatter first.': "Cliquez d'abord sur l'objet à disperser.",
+ 'Compare map': 'Comparer la carte',
+ 'Compare with another version…': 'Comparer avec une autre version…',
+ 'Ctrl + click: several objects.\nShift + drag: measure.': 'Ctrl + clic : plusieurs objets.\n'
+                                                           'Maj + glisser : mesurer.',
+ 'Drag with the mouse to turn the model. When you let go it is drawn with its textures.': 'Faites glisser la '
+                                                                                          'souris pour '
+                                                                                          'tourner le '
+                                                                                          'modèle. Au '
+                                                                                          'relâchement il '
+                                                                                          'est dessiné avec '
+                                                                                          'ses textures.',
+ 'Every 3D model of the maps. Filter by number or by shape; click a picture to turn the model, export it or put it on the open map.': 'Tous '
+                                                                                                                                      'les '
+                                                                                                                                      'modèles '
+                                                                                                                                      '3D '
+                                                                                                                                      'des '
+                                                                                                                                      'cartes. '
+                                                                                                                                      'Filtrez '
+                                                                                                                                      'par '
+                                                                                                                                      'numéro '
+                                                                                                                                      'ou '
+                                                                                                                                      'par '
+                                                                                                                                      'forme '
+                                                                                                                                      '; '
+                                                                                                                                      'cliquez '
+                                                                                                                                      'une '
+                                                                                                                                      'image '
+                                                                                                                                      'pour '
+                                                                                                                                      'tourner '
+                                                                                                                                      'le '
+                                                                                                                                      'modèle, '
+                                                                                                                                      "l'exporter "
+                                                                                                                                      'ou '
+                                                                                                                                      'le '
+                                                                                                                                      'poser '
+                                                                                                                                      'sur '
+                                                                                                                                      'la '
+                                                                                                                                      'carte '
+                                                                                                                                      'ouverte.',
+ 'Every 3D model this map uses and how often. Select picks all objects of a model; Swap shows another model in their place.': 'Chaque '
+                                                                                                                              'modèle '
+                                                                                                                              '3D '
+                                                                                                                              'de '
+                                                                                                                              'cette '
+                                                                                                                              'carte '
+                                                                                                                              'et '
+                                                                                                                              'combien '
+                                                                                                                              'de '
+                                                                                                                              'fois. '
+                                                                                                                              'Sélectionner '
+                                                                                                                              'prend '
+                                                                                                                              'tous '
+                                                                                                                              'les '
+                                                                                                                              'objets '
+                                                                                                                              "d'un "
+                                                                                                                              'modèle '
+                                                                                                                              '; '
+                                                                                                                              'Échanger '
+                                                                                                                              'affiche '
+                                                                                                                              'un '
+                                                                                                                              'autre '
+                                                                                                                              'modèle '
+                                                                                                                              'à '
+                                                                                                                              'leur '
+                                                                                                                              'place.',
+ 'Export OBJ…': 'Exporter en OBJ…',
+ 'Export map': 'Exporter la carte',
+ 'Export the map as 3D file (OBJ)…': 'Exporter la carte en fichier 3D (OBJ)…',
+ 'Folder for the map pictures': 'Dossier pour les images des cartes',
+ 'How many copies?': 'Combien de copies ?',
+ 'Map atlas': 'Atlas des cartes',
+ 'NStuData.NOS of the other version (or its .bak)': "NStuData.NOS de l'autre version (ou son .bak)",
+ 'Number of the model to show instead:': 'Numéro du modèle à afficher à la place :',
+ 'Objects of the map': 'Objets de la carte',
+ 'Objects of the map…': 'Objets de la carte…',
+ 'On which maps?': 'Sur quelles cartes ?',
+ 'Only models of the open map': 'Seulement les modèles de la carte ouverte',
+ 'Picture of the map under objects': 'Image de la carte sous les objets',
+ 'Pictures of all maps (atlas)…': 'Images de toutes les cartes (atlas)…',
+ 'Portals, monsters and NPCs of the server': 'Portails, monstres et PNJ du serveur',
+ 'Press Load maps first.': "Appuyez d'abord sur Charger les cartes.",
+ 'Press Load maps on the Maps page first.': "Appuyez d'abord sur Charger les cartes dans la page Cartes.",
+ 'Put on the open map': 'Poser sur la carte ouverte',
+ 'Replace texture in the Gallery…': 'Remplacer la texture dans la Galerie…',
+ 'Scatter': 'Dispersion',
+ 'Scatter copies of the object…': "Disperser des copies de l'objet…",
+ 'Select these objects': 'Sélectionner ces objets',
+ 'Show': 'Afficher',
+ 'Snap moved objects to cells': 'Aligner les objets déplacés sur les cases',
+ 'Swap model': 'Échange de modèle',
+ 'Swap model…': 'Échanger le modèle…',
+ 'Turn and export…': 'Tourner et exporter…',
+ 'Within how many cells around the object?': 'Dans un rayon de combien de cases ?',
+ 'all': 'tous',
+ 'flat': 'plats',
+ 'large': 'grands',
+ 'model': 'modèle',
+ 'no map uses this model': "aucune carte n'utilise ce modèle",
+ 'objects': 'objets',
+ 'small': 'petits',
+ 'tall': 'hauts',
+ 'textures': 'textures'})
+MSG.update({'Compared with the other file: {} objects only here, {} only there, {} the same - marked on the map.': 'Comparé '
+                                                                                                        'à '
+                                                                                                        "l'autre "
+                                                                                                        'fichier '
+                                                                                                        ': '
+                                                                                                        '{} '
+                                                                                                        'objets '
+                                                                                                        'seulement '
+                                                                                                        'ici, '
+                                                                                                        '{} '
+                                                                                                        'seulement '
+                                                                                                        'là, '
+                                                                                                        '{} '
+                                                                                                        'identiques '
+                                                                                                        '- '
+                                                                                                        'marqués '
+                                                                                                        'sur '
+                                                                                                        'la '
+                                                                                                        'carte.',
+ 'Copied {} objects - open any map and press Paste.': '{} objets copiés - ouvrez une carte et appuyez sur '
+                                                      'Coller.',
+ 'Distance: {} cells ({} world units)': 'Distance : {} cases ({} unités du monde)',
+ 'Drawing {} maps - this takes long; the pictures appear in the folder one by one…': 'Dessin de {} cartes - '
+                                                                                     "c'est long ; les "
+                                                                                     'images arrivent une à '
+                                                                                     'une dans le dossier…',
+ 'Map atlas: {} of {} pictures in {}': 'Atlas : {} images sur {} dans {}',
+ 'Map {} is not in that file.': "La carte {} n'est pas dans ce fichier.",
+ 'Model {} is not in the game files or cannot be read.': "Le modèle {} n'est pas dans les fichiers du jeu ou "
+                                                         'est illisible.',
+ 'Model {} is on {} maps:': 'Le modèle {} est sur {} cartes :',
+ 'Model {} picked.': 'Modèle {} choisi.',
+ 'Model {} put in the middle of the view - drag it into place.': 'Modèle {} posé au milieu de la vue - '
+                                                                 'glissez-le à sa place.',
+ 'Model {} swapped for {} ({} objects) - press Save to write the file.': 'Modèle {} échangé contre {} ({} '
+                                                                         'objets) - appuyez sur Enregistrer.',
+ 'Placed {} copies - they are selected, so you can drag or delete them together.': '{} copies posées - elles '
+                                                                                   'sont sélectionnées, vous '
+                                                                                   'pouvez les déplacer ou '
+                                                                                   'les supprimer ensemble.',
+ 'Saved {}: {} triangles, {} textures': '{} enregistré : {} triangles, {} textures',
+ 'The model archives (NStgData) are not in the game folder.': 'Les archives de modèles (NStgData) ne sont '
+                                                              'pas dans le dossier du jeu.',
+ 'The texture file of this model is not in the game folder.': "Le fichier de texture de ce modèle n'est pas "
+                                                              'dans le dossier du jeu.',
+ 'This map has no plain object to use as a pattern.': "Cette carte n'a pas d'objet simple à prendre pour "
+                                                      'modèle.',
+ 'Writing map {} as OBJ - this takes a while…': 'Écriture de la carte {} en OBJ - cela prend un moment…',
+ '{} cells': '{} cases',
+ '{} models': '{} modèles',
+ '{} objects selected - drag one to move them all.': '{} objets sélectionnés - glissez-en un pour tous les '
+                                                     'déplacer.',
+ '{} triangles': '{} triangles'})

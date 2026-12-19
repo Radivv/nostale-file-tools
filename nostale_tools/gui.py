@@ -25,6 +25,8 @@ from . import (__version__, client, compare, datedit, gamedata, gameedit, icons,
                zlibnos)
 
 from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
+from .gui_maps import MapMixin
+from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_tools import ToolsMixin
 from .i18n import M, T
@@ -119,7 +121,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(MoreMixin, ToolsMixin, tk.Tk):
+class App(MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -1565,7 +1567,18 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         tk.Checkbutton(side, text=T("Show the walk grid under objects"), variable=self.mp_grid_on,
                        command=lambda: self.map_draw(), bg=PANEL, fg=TEXT, selectcolor=FIELD, activebackground=PANEL,
                        activeforeground=TEXT, highlightthickness=0, bd=0, font=(UI, 10)).pack(
-            anchor="w", padx=14, pady=(0, 10))
+            anchor="w", padx=14, pady=(0, 2))
+        self.mp_pic_on, self.mp_marks_on, self.mp_snap_on = (tk.BooleanVar(value=False), tk.BooleanVar(value=True),
+                                                             tk.BooleanVar(value=False))
+        self.mp_multi, self._mp_pic, self._mp_ruler, self.mp_compare_marks = [], None, None, None
+        for text, var, cmd in (("Picture of the map under objects", self.mp_pic_on, self.map_picture_toggle),
+                               ("Portals, monsters and NPCs of the server", self.mp_marks_on, self.map_draw),
+                               ("Snap moved objects to cells", self.mp_snap_on, None)):
+            tk.Checkbutton(side, text=T(text), variable=var, command=cmd, bg=PANEL, fg=TEXT, selectcolor=FIELD,
+                           activebackground=PANEL, activeforeground=TEXT, highlightthickness=0, bd=0,
+                           font=(UI, 10)).pack(anchor="w", padx=14, pady=(0, 2))
+        tk.Label(side, text=T("Ctrl + click: several objects.\nShift + drag: measure."), bg=PANEL, fg=FAINT,
+                 font=(UI, 9), justify="left").pack(anchor="w", padx=14, pady=(2, 10))
 
         self.mp_entries_stu: dict = {}
         self.mp_entries_tc: dict = {}
@@ -1641,6 +1654,10 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         tce = self.mp_entries_tc.get(mid)
         self.mp_cells = maps.Cells(tce.data()) if tce else None
         self.mp_id, self.mp_sel = mid, None
+        self.mp_multi, self.mp_compare_marks = [], None
+        if getattr(self, "_mp_pic", None) and self._mp_pic["map"] != mid:
+            self._mp_pic = None
+            self.mp_pic_on.set(False)
         objs = self.mp_scene.objects()
         name = self._map_name(mid)
         self.mp_title.configure(text=f"{name or 'Map'}  #{mid}")
@@ -1715,7 +1732,10 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         cols = {1: ("#4f5f80", "#6b7fa8"), 2: ("#3f7a4b", "#5fa86b"), 3: ("#7a4f96", "#b07fd0")}
         objs = self.mp_scene.objects()
         b = self.mp_scene.scene_bounds
-        self._map_underlay()
+        self.map_picture_snap()
+        with_pic = self.map_picture_draw()
+        if not with_pic:
+            self._map_underlay()
         x0, y0 = self._w2s(b[0], b[2])
         x1, y1 = self._w2s(b[3], b[5])
         c.create_rectangle(x0, y0, x1, y1, outline="#2a2f38", dash=(4, 4))
@@ -1732,8 +1752,11 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
                 if bx - ax < 3:
                     px, py = self._w2s(n.pos[0], n.pos[2])
                     ax, ay, bx, by = px - 1.5, py - 1.5, px + 1.5, py + 1.5
-                it = c.create_rectangle(ax, ay, bx, by, outline=line, fill=fill)
+                # over the picture the boxes are see-through, so the map itself stays visible
+                it = c.create_rectangle(ax, ay, bx, by, outline=line, fill=fill, stipple="gray12" if with_pic else "")
             self.mp_items[it] = (n, sib, chain)
+        self.map_marks_draw()
+        self.map_compare_draw()
         self._map_mark_sel()
 
     def _map_underlay(self) -> None:
@@ -1777,6 +1800,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         c.delete("sel")
         if not self.mp_sel:
             return
+        self.map_mark_multi()
         n = self.mp_sel[0]
         mn = n.bounds
         ax, ay = self._w2s(mn[0], mn[2])
@@ -1849,7 +1873,18 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
                 self._mp_painted = 0
                 self._map_paint(e)
             return
+        if self.map_ruler(e, "down"):
+            return
         hits = [i for i in self.mp_canvas.find_overlapping(e.x - 2, e.y - 2, e.x + 2, e.y + 2) if i in self.mp_items]
+        if hits:
+            def _area(i):
+                x0, y0, x1, y1 = self.mp_canvas.coords(i)
+                return (x1 - x0) * (y1 - y0)
+            first = self.mp_items[min(hits, key=_area)]
+        else:
+            first = None
+        if self.map_click_select(e, first):
+            return
         if not hits:
             self.mp_sel = None
             self._map_mark_sel()
@@ -1860,7 +1895,13 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             x0, y0, x1, y1 = self.mp_canvas.coords(i)
             return (x1 - x0) * (y1 - y0)
         best = min(hits, key=area)
-        self.mp_sel = self.mp_items[best]
+        if self.mp_multi:                                    # clicked one of several: keep the group, drag it
+            group = self.map_selected()
+            hit = self.mp_items[best]
+            self.mp_sel = hit
+            self.mp_multi = [t for t in group if t[0] is not hit[0]]
+        else:
+            self.mp_sel = self.mp_items[best]
         self._mp_drag = (e.x, e.y, e.x, e.y, best)
         self._map_mark_sel()
         self._map_obj_to_panel()
@@ -1903,9 +1944,16 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             if self.mp_cells:
                 self._map_paint(e)
             return
+        if self.map_ruler(e, "drag"):
+            return
         if not self._mp_drag:
             return
         sx, sy, lx, ly, item = self._mp_drag
+        if self.mp_multi:
+            ids = {id(t[0]) for t in self.mp_multi}
+            for it, t in self.mp_items.items():
+                if id(t[0]) in ids:
+                    self.mp_canvas.move(it, e.x - lx, e.y - ly)
         self.mp_canvas.move(item, e.x - lx, e.y - ly)
         self.mp_canvas.move("sel", e.x - lx, e.y - ly)
         self._mp_drag = (sx, sy, e.x, e.y, item)
@@ -1917,6 +1965,8 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
             if self.mp_cells and getattr(self, "_mp_painted", 0):
                 self._map_commit_cells()
             return
+        if self.map_ruler(e, "up"):
+            return
         if not self._mp_drag or not self.mp_sel:
             self._mp_drag = None
             return
@@ -1925,10 +1975,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         if abs(e.x - sx) + abs(e.y - sy) < 3:
             return
         s = self.mp_view[2]
-        n, sib, chain = self.mp_sel
-        self._map_push_undo()
-        self.mp_scene.move(n, chain, (e.x - sx) / s, 0, (e.y - sy) / s)
-        self._map_commit(f"moved an object")
+        self.map_move_selected((e.x - sx) / s, (e.y - sy) / s)
         self._map_obj_to_panel()
 
     def _map_paint(self, e) -> None:
@@ -1965,6 +2012,7 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self._map_draw_cells()
 
     def map_undo(self) -> None:
+        self.mp_multi = []
         if not self.mp_undo:
             self.status.set("Nothing to undo.")
             return
@@ -2095,35 +2143,13 @@ class App(MoreMixin, ToolsMixin, tk.Tk):
         self.status.set("Copy placed next to the original - drag it where you want it.")
 
     def map_copy(self) -> None:
-        if not self.mp_sel:
-            self.status.set("Click an object first, then Copy.")
-            return
-        n = self.mp_sel[0]
-        import copy as _copy
-        self.mp_clip = (_copy.deepcopy(n), self.mp_scene.model_key(n))
-        self.status.set(f"Copied model #{self.mp_clip[1]} - open any map and press Paste.")
+        self.map_copy_selected()
 
     def map_paste(self) -> None:
-        if not self.mp_clip or not self.mp_scene:
-            self.status.set("Nothing copied yet - select an object and press Copy.")
-            return
-        c = self.mp_canvas
-        x, z = self._s2w(c.winfo_width() / 2, c.winfo_height() / 2)
-        self._map_push_undo()
-        self.mp_sel = self.mp_scene.paste(self.mp_clip[0], self.mp_clip[1], x, z)
-        self._map_commit("pasted an object")
-        self._map_obj_to_panel()
-        self.status.set("Pasted in the middle of the view - drag it into place.")
+        self.map_paste_many()
 
     def map_delete(self) -> None:
-        if not self.mp_sel:
-            return
-        n, sib, chain = self.mp_sel
-        self._map_push_undo()
-        self.mp_scene.delete(n, sib)
-        self.mp_sel = None
-        self._map_commit("deleted an object")
-        self._map_obj_to_panel()
+        self.map_delete_selected()
 
     # ======================================================== DATABASE
     def _database(self, page: tk.Frame) -> None:

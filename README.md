@@ -86,6 +86,10 @@ the terms of service.
 - **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
   shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
   own PNG of any size, and frames can be saved as PNG.
+- **3D models and OBJ export**: turn the models of the maps with the mouse, browse them in a catalogue, and
+  export one model or a whole map as Wavefront OBJ with textures.
+- **Map editor extras**: map picture under the objects, several objects at once, ruler, snapping, scatter,
+  model swap, compare two versions of a map, atlas of all maps.
 - **After a game update**: notices when an update or the launcher replaced files you had changed, shows what
   the update changed, and puts your own changes in again. Old `.bak` files of a previous game version are
   not put back by mistake.
