@@ -1301,3 +1301,30 @@ def test_wav_trim_volume_and_sounds_in_mod_pack(tmp_path):
     modpack.apply(str(out), str(tmp_path / "other"))
     assert sounds.Pack(str(other / "snd.pck")).data(1) == cut and sounds.Pack(str(other / "snd.pck")).data(0) == loud
     assert (other / "BGM (1).30000").read_bytes() == b"ID3new music" and (other / "snd.pck.bak").exists()
+
+
+def test_dbtools_filters_drops_texts_report():
+    from nostale_tools import datedit, dbtools
+    conds = dbtools.parse_filter("level>=50, damage_max > 500; name~sword")
+    assert conds == [("level", ">=", "50"), ("damage_max", ">", "500"), ("name", "~", "sword")]
+    assert dbtools.matches({"level": 60, "damage_max": 900}, "Long Sword", conds)
+    assert not dbtools.matches({"level": 60, "damage_max": 100}, "Long Sword", conds)
+    assert not dbtools.matches({"level": 60}, "Long Sword", conds)                 # field missing
+    try:
+        dbtools.parse_filter("level big")
+        raise AssertionError("bad condition must be refused")
+    except ValueError:
+        pass
+    dat = datedit.DatFile(b"\tVNUM\t1\r\tNAME\tzts1e\r\tITEM\t10\t50000\t2\t11\t90000\t1\t-1\t0\t0\r\tEND\r")
+    assert dbtools.drops_of(dat, 1) == [(10, 50000, 2), (11, 90000, 1)]
+    assert dbtools.drop_value(dat, 1, {10: 100, 11: 10}.get) == 0.5 * 2 * 100 + 0.9 * 10
+    assert dbtools.scale_drops(dat, [1], 2.0) == 2 and dbtools.drops_of(dat, 1) == [(10, 100000, 2), (11, 100000, 1)]
+    lang = datedit.LangFile(b"zts1e\tGood  name\rzts2e\tBroken [n text\rzts3e\tFine\rzts4e\tA very long name here\r")
+    issues = {(k, p) for k, p, _ in dbtools.text_issues(lang, 12)}
+    assert ("zts1e", "two spaces in a row") in issues and ("zts2e", "a [ ] bracket is not closed") in issues
+    assert ("zts4e", "longer than 12 letters (21)") in issues and not any(k == "zts3e" for k, _ in issues)
+    assert dbtools.replace_text(lang, "fine", "Great", dry=True) == ["zts3e"] and lang.get("zts3e") == "Fine"
+    assert dbtools.replace_text(lang, "fine", "Great") == ["zts3e"] and lang.get("zts3e") == "Great"
+    assert dbtools.replace_text(lang, "fine", "x", match_case=True) == []
+    page = dbtools.report_html("Update", "intro", [("New items", [("n", "zts9e", "Snow <Sword>", "")]), ("Empty", [])])
+    assert "Snow &lt;Sword&gt;" in page and "Empty" not in page and "New items" in page

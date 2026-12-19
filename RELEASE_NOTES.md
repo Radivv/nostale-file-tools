@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.6.0 (database):
+
+- **Filter by fields** with saved filters (`level>=50, damage_max>500, name~sword`), **compare two records**,
+  your own **notes** on records, and the records you changed are coloured in the list.
+- **Value of the drops** (gold worth of one kill), **rates of the whole game** (XP, job XP, drop chances),
+  **search and replace in all languages**, **text check** (double spaces, open brackets, too long names).
+- **Guided new item, monster or quest**.
+- **History**: put changes in again, and switch a whole save off and on.
+- **After a game update**: the tool offers at start to put your lost changes in again, and writes a
+  **report page** of what the update added and changed, with item icons.
+
 New in 3.5.0 (sounds):
 
 - **Sounds & music**: stars and your own notes for sounds (searchable), **Play all** one after the other,

@@ -36,6 +36,7 @@ class MoreMixin:
     def tools_menu(self, widget) -> None:
         items = [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS]
         items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.MORE_TOOLS]
+        items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.DB_TOOLS]
         extra = getattr(self, "plugin_tools", [])
         if extra:
             items += [None] + list(extra)

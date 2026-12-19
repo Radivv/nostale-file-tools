@@ -27,6 +27,7 @@ from . import (__version__, client, compare, datedit, gamedata, gameedit, icons,
 
 from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
 from .gui_chars import CharMixin
+from .gui_db import DbMixin
 from .gui_maps import MapMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
@@ -123,7 +124,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -661,6 +662,7 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
                 if not os.path.exists(backup) or patchguard.is_replaced(CACHE, self.game_dir.get(), path):
                     shutil.copy2(path, backup)
                 self._note_history(path)
+                self._my_changes = None
                 self._write(path, path)
                 if os.path.dirname(os.path.abspath(path)) == os.path.abspath(self.game_dir.get()):
                     patchguard.note_saved(CACHE, self.game_dir.get(), path)
@@ -2238,6 +2240,7 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
         eb3 = tk.Frame(det, bg=PANEL)
         eb3.pack(fill="x", padx=14, pady=(0, 6))
         self.button(eb3, "How it looks in the game…", self.show_look_selected, None, "Ghost.TButton").pack(side="left")
+        self.button(eb3, "Note…", self.note_selected, None, "Ghost.TButton").pack(side="left", padx=6)
         self.dt_fields = tk.Text(det, bg=PANEL, fg=TEXT, relief="flat", height=8, font=(UI, 9), wrap="word",
                                  highlightthickness=0, borderwidth=0, padx=2, tabs=("120",), cursor="arrow")
         self.dt_fields.tag_configure("k", foreground=DIM)
@@ -2380,6 +2383,7 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
             if n >= 20000:
                 break
         self.db_count.configure(text=f"{n:,} of {len(rows):,}")
+        self.db_mark_mine()
 
     def _item_photo(self, vnum: str):
         icon = self.icon_of.get(vnum)
@@ -2460,6 +2464,10 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
                 spec = BUFF_FIELDS
             if g:
                 fields = self._gd_fields(g, spec, fields)
+        if cat in gameedit.CAT_KIND:
+            note = self.record_note(gameedit.CAT_KIND[cat], r[1] if cat == "looks" else r[0])
+            if note:
+                fields = [("_desc", "✎ " + note)] + list(fields)
         self.dt_title.configure(text=title)
         self.dt_cat.configure(text=T(title_cat))
         if photo:

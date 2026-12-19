@@ -421,7 +421,7 @@ class ToolsMixin:
         return res
 
     # ------------------------------------------------------------------ 10: history
-    def open_history(self) -> None:
+    def open_history(self):
         data = history.load(self.history_path())
         win = self.tool_window("History of changes", "1000x600")
         tk.Label(win, text=T("History of changes"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
@@ -479,13 +479,46 @@ class ToolsMixin:
             self.status.set(f"Took back {n} change{'s' if n != 1 else ''} - press Save to write the file"
                             if n else "These changes are already taken back.")
             return n
+        def again():
+            sel = [rows[int(i)] for i in tree.selection()]
+            if not sel:
+                messagebox.showinfo("History", "Pick one or more rows first.", parent=win)
+                return 0
+            n = 0
+            for b, ch in sel:
+                path, obj = obj_of(b, ch)
+                if history.state(ch, obj) == "same":
+                    continue
+                patchguard.reapply(ch, obj)
+                self.mark_dirty(path, f"put in again: {history.describe(ch)[:60]}")
+                n += 1
+            fill()
+            self.status.set(f"Put {n} changes in again - press Save to write the file"
+                            if n else "These changes are in the file already.")
+            return n
+
+        def whole_save(on: bool):
+            """Switch a whole save (all its changes) off or on again."""
+            sel = tree.selection()
+            if not sel:
+                messagebox.showinfo("History", "Pick one or more rows first.", parent=win)
+                return 0
+            batch = rows[int(sel[0])][0]
+            ids = [str(i) for i, (b, _) in enumerate(rows) if b is batch]
+            tree.selection_set(ids)
+            return again() if on else back()
         self.button(bar, "Take the picked changes back", back, "ok", "Accent.TButton").pack(side="right")
+        self.button(bar, "Put them in again", again, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Whole save: off", lambda: whole_save(False), None, "Small.TButton").pack(side="right")
+        self.button(bar, "Whole save: on", lambda: whole_save(True), None, "Small.TButton").pack(side="right", padx=8)
+        win.again, win.whole_save = again, whole_save
         self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
         if not data:
             tk.Label(bar, text=T("Nothing saved yet - the list fills as you save changes."), bg=G.BG, fg=G.DIM,
                      font=(G.UI, 10)).pack(side="left", padx=12)
         fill()
         win.tree, win.back, win.rows = tree, back, rows
+        return win
 
     # ------------------------------------------------------------------ the map drawn from above, with textures
     def map_top_view(self, scene, ppu: float = 5.0):
@@ -570,6 +603,36 @@ class ToolsMixin:
         if names_:
             self.status.set(f"{len(names_)} files you changed were replaced by a game update or the launcher - "
                             "see Tools, After a game update.")
+            self.after(400, self.update_offer)
+
+    def update_offer(self, ask=None) -> int:
+        """44: right at the start, offer to put the lost changes in again when that is safe for all of them."""
+        data_dir = self.game_dir.get()
+        clean = []
+        for arc in patchguard.replaced(G.CACHE, data_dir):
+            if not re.match(r"NS(gtd|lang|cli|etc)Data", arc, re.I):
+                continue
+            try:
+                mine = patchguard.lost(self.history_path(), arc,
+                                       lambda ch, a=arc: self.text_obj(os.path.join(data_dir, a), ch["file"],
+                                                                       ch["type"])[1])
+            except Exception:  # noqa: BLE001
+                continue
+            clean += [(arc, ch) for ch, st in mine if st == "clean"]
+        if not clean:
+            return 0
+        ask = ask or messagebox.askyesno
+        if not ask("After a game update", f"A game update or the launcher replaced files you had changed.\n\n"
+                   f"{len(clean)} of your changes can be put in again safely. Do that now?\n\n"
+                   "(You still have to press Save; Tools - After a game update shows the details.)"):
+            return 0
+        for arc, ch in clean:
+            path, obj = self.text_obj(os.path.join(data_dir, arc), ch["file"], ch["type"])
+            patchguard.reapply(ch, obj)
+            self.mark_dirty(path, f"again after update: {history.describe(ch)[:60]}")
+        self.status.set(f"Put {len(clean)} of your changes in again (0 left out: the update changed them too) - "
+                        "press Save to write the files")
+        return len(clean)
 
     def open_after_update(self):
         data_dir = self.game_dir.get()
@@ -664,6 +727,7 @@ class ToolsMixin:
         self.button(bar, "Put my changes in again", put_back, "ok", "Accent.TButton").pack(side="right")
         self.button(bar, "Remove old backups, start from the new files", accept, None, "Small.TButton").pack(
             side="right", padx=8)
+        self.button(bar, "Report of the update…", lambda: self.update_report(), None, "Small.TButton").pack(side="right")
         self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
         fill()
         win.fill, win.put_back, win.accept, win.tree, win.head = fill, put_back, accept, tree, head
