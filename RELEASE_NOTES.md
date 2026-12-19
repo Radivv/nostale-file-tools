@@ -1,5 +1,14 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.7.0 (mod packs, server, program):
+
+- **Mod packs**: apply several packs at once (the tool says where two packs change the same thing), **take a
+  pack off again**, and write a **web page with a check code** for a pack so players can see it was not changed.
+- **Server**: monsters per map with their levels, and a shop preview with item icons and prices.
+- **Program**: recent game folders, a **working copy** of the whole client (a launcher never touches it),
+  **read-only mode**, keyboard shortcuts (Ctrl + S, Ctrl + F, Ctrl + 1…7, F1, F5) and a check for a new
+  version at start (can be switched off on the About page).
+
 New in 3.6.1 (database):
 
 - **Filter by fields** with saved filters (`level>=50, damage_max>500, name~sword`), **compare two records**,

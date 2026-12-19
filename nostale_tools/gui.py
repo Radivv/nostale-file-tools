@@ -26,6 +26,7 @@ from . import (__version__, client, compare, datedit, gamedata, gameedit, icons,
                zlibnos)
 
 from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
+from .gui_app import AppMixin
 from .gui_chars import CharMixin
 from .gui_db import DbMixin
 from .gui_maps import MapMixin
@@ -124,7 +125,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -399,11 +400,14 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
     def pick_game_dir(self) -> None:
         d = filedialog.askdirectory(title="NostaleData folder", initialdir=self.game_dir.get() or None)
         if d:
-            self.game_dir.set(d)
-            self.refresh_home()
-            self.refresh_gallery_list()
+            self.use_game_dir(d)
 
     def _startup(self) -> None:
+        self.recent_start()
+        if self.game_dir.get():
+            self.recent_add(self.game_dir.get())
+        self.bind_shortcuts()
+        self.after(1500, self.update_check)
         self.refresh_home()
         self.refresh_gallery_list()
         for code, _ in LANGS:
@@ -424,6 +428,9 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
         tk.Label(gf, text=T("Game folder"), bg=PANEL, fg=TEXT, font=(UI, 11, "bold")).pack(side="left")
         ttk.Entry(gf, textvariable=self.game_dir, width=40).pack(side="left", padx=14)
         self.button(gf, "Browse…", self.pick_game_dir, "open", "Ghost.TButton").pack(side="left")
+        rb = self.button(gf, "Recent ▾", None, None, "Ghost.TButton")
+        rb.configure(command=lambda: self.recent_menu(rb))
+        rb.pack(side="left", padx=(6, 0))
         self.gf_state = tk.Label(gf, bg=PANEL, fg=DIM, font=(UI, 10), compound="left", padx=8)
         self.gf_state.pack(side="right", padx=16)
 
@@ -449,6 +456,9 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
         self.button(row2, "Export for server…", self.server_export, "export").pack(side="left", padx=(0, 8))
         self.button(row2, "Create mod pack…", self.modpack_create, "archive").pack(side="left", padx=8)
         self.button(row2, "Apply mod pack…", self.modpack_apply, "open").pack(side="left", padx=8)
+        pm = self.button(row2, "Packs ▾", None, None, "Ghost.TButton")
+        pm.configure(command=lambda: self.modpack_menu(pm))
+        pm.pack(side="left")
         row3 = tk.Frame(qa, bg=BG)
         row3.pack(anchor="w", pady=(8, 0))
         self.button(row3, "Compare two clients…", self.compare_clients, "search").pack(side="left", padx=(0, 8))
@@ -653,6 +663,8 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
 
     def save_all(self) -> None:
         done, rebuild = [], False
+        if self.dirty and self.read_only_stop():
+            return
         if self.dirty and not self.launcher_warning():
             return
         for path in list(self.dirty):
@@ -1053,7 +1065,8 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
         self.ga_pick.pack(side="left", padx=8)
         tk.Label(bar, image=self.ic("search", 18), bg=BG).pack(side="left", padx=(14, 4))
         self.ga_filter = tk.StringVar()
-        ttk.Entry(bar, textvariable=self.ga_filter, width=22).pack(side="left")
+        self.ga_filter_entry = ttk.Entry(bar, textvariable=self.ga_filter, width=22)
+        self.ga_filter_entry.pack(side="left")
         self.ga_filter.trace_add("write", lambda *_: self.gallery_filter())
         tk.Label(bar, text=T("id or item name"), bg=BG, fg=FAINT, font=(UI, 9)).pack(side="left", padx=6)
         self.ga_page_lbl = tk.Label(bar, text="", bg=BG, fg=DIM, font=(UI, 10, "bold"))
@@ -2204,7 +2217,8 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
         tk.Label(sbar, image=self.ic("search", 18), bg=BG).pack(side="left")
         self.db_filter = tk.StringVar()
         self.db_filter.trace_add("write", lambda *_: self.db_fill())
-        ttk.Entry(sbar, textvariable=self.db_filter, width=28).pack(side="left", padx=8)
+        self.db_filter_entry = ttk.Entry(sbar, textvariable=self.db_filter, width=28)
+        self.db_filter_entry.pack(side="left", padx=8)
         self.db_count = tk.Label(sbar, text="", bg=BG, fg=DIM, font=(UI, 9))
         self.db_count.pack(side="right")
         self.db_box = tk.Frame(mid, bg=BG)
@@ -3895,6 +3909,9 @@ class App(CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk
             side="bottom", anchor="w", pady=(0, 6))
         c = self.card(wrap)
         c.pack(fill="x")
+        extras_box = tk.Frame(wrap, bg=BG)
+        extras_box.pack(side="bottom", fill="x", pady=(0, 10))
+        self.about_extras(extras_box)
         tk.Label(c, image=self.ic("app", 64), bg=PANEL).pack(side="left", padx=20, pady=14)
         t = tk.Frame(c, bg=PANEL)
         t.pack(side="left", fill="x", expand=True)

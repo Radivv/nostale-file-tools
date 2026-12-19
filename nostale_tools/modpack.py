@@ -252,6 +252,100 @@ def apply(pack_path: str, game_root: str, backup: bool = True) -> dict:
     return result
 
 
+def uninstall(pack_path: str, game_root: str) -> dict:
+    """Take a pack off again: every file the pack changes goes back to its .bak. Returns {file: what happened}.
+
+    This puts back the state from before the first change to that file - other changes made to the same file
+    after the .bak was written go too, so the answer names every file it touched."""
+    result = {}
+    for rel in describe(pack_path)["files"]:
+        path = os.path.join(game_root, *rel.split("/"))
+        if os.path.isfile(path + ".bak"):
+            shutil.copy2(path + ".bak", path + ".tmp")
+            os.replace(path + ".tmp", path)
+            os.remove(path + ".bak")
+            result[rel] = "original put back"
+        else:
+            result[rel] = "no .bak - left as it is"
+    return result
+
+
+def touched(pack_path: str) -> dict[str, set]:
+    """What a pack changes, as comparable keys: {file: {("record", entry, vnum), ("line", entry, key), ...}}."""
+    out: dict[str, set] = {}
+    for rel, entry in describe(pack_path)["files"].items():
+        keys: set = set()
+        kind = entry["kind"]
+        if kind == "text":
+            for name, ch in entry["entries"].items():
+                if ch["mode"] == "records":
+                    keys |= {("record", name, str(v)) for v in ch["records"]}
+                elif ch["mode"] == "lines":
+                    keys |= {("line", name, k) for k in ch["lines"]}
+                else:
+                    keys.add(("whole", name, ""))
+        elif kind == "binary":
+            keys |= {("entry", "", str(i[0])) for i in entry["ids"]}
+        elif kind == "sounds":
+            keys |= {("sound", "", str(i[1])) for i in entry["sounds"]}
+        elif kind == "file":
+            keys.add(("file", "", ""))
+        else:
+            keys |= {("bytes", "", str(r[0])) for r in entry.get("runs", [])}
+        out[rel] = keys
+    return out
+
+
+def conflicts(packs: list[str]) -> list[tuple[str, str, str, tuple]]:
+    """(pack a, pack b, file, key) for everything two packs both change - the later pack would win there."""
+    seen = [(os.path.basename(p), touched(p)) for p in packs]
+    out = []
+    for i, (na, a) in enumerate(seen):
+        for nb, b in seen[i + 1:]:
+            for rel in set(a) & set(b):
+                whole_a = any(k[0] in ("whole", "file") for k in a[rel])
+                whole_b = any(k[0] in ("whole", "file") for k in b[rel])
+                both = a[rel] & b[rel]
+                if (whole_a or whole_b) and not both:
+                    both = {("whole", "", "")}
+                out += [(na, nb, rel, k) for k in sorted(both)]
+    return out
+
+
+def fingerprint(pack_path: str) -> str:
+    """SHA-256 over the contents of a pack (names and data, in order): the same pack always gives the same
+    code, so players can check that nobody changed it on the way.  Not a signature - it proves nothing about
+    who made the pack."""
+    import hashlib
+    h = hashlib.sha256()
+    with zipfile.ZipFile(pack_path) as z:
+        for name in sorted(z.namelist()):
+            h.update(name.encode("utf-8") + b"\0" + z.read(name) + b"\0")
+    return h.hexdigest()
+
+
+def page(pack_path: str) -> str:
+    """A small web page that presents a pack: name, author, description, what it changes, its check code."""
+    import html
+    man = describe(pack_path)
+    rows = "".join(f"<li><b>{html.escape(rel)}</b> - {len(keys)} change{'s' if len(keys) != 1 else ''}</li>"
+                   for rel, keys in sorted(touched(pack_path).items()))
+    pic = f'<img src="{html.escape(man["picture"])}" alt="" style="max-width:100%;border-radius:8px">' if man.get(
+        "picture") else ""
+    return ("<!doctype html><html><head><meta charset=\"utf-8\"><title>" + html.escape(man.get("name", "Mod pack"))
+            + "</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#14161b;color:#e8eaee;max-width:760px;"
+            "margin:40px auto;padding:0 16px}h1{color:#d6aa4c}code{background:#20242c;padding:2px 6px;border-radius:4px;"
+            "word-break:break-all}small{color:#9aa1ad}</style></head><body><h1>" + html.escape(man.get("name", "Mod pack"))
+            + "</h1><p><small>" + html.escape(man.get("author", "")) + " · " + html.escape(man.get("created", ""))
+            + " · " + html.escape(man.get("tool", "")) + "</small></p>" + pic + "<p>"
+            + html.escape(man.get("description", "")).replace("\n", "<br>") + "</p><h2>What it changes</h2><ul>" + rows
+            + "</ul><h2>How to install</h2><p>Open <b>NosTale File Tools</b>, press <b>Apply mod pack…</b> and pick "
+            "<code>" + html.escape(os.path.basename(pack_path)) + "</code>. Close the game first. The originals are "
+            "kept as .bak files, and the tool can take the pack off again.</p><h2>Check code</h2><p><code>"
+            + fingerprint(pack_path) + "</code><br><small>The tool shows this code before it applies the pack. "
+            "If it differs, the file is not the one the author published.</small></p></body></html>")
+
+
 def server_export(game_data_dir: str, out_dir: str, lang: str = "uk") -> dict:
     """Files in the layout the open-source server parsers read: decoded .dat files and
     _code_<lang>_*.txt in one folder, the cell grid of every map in map/<map id>, plus gamedata.json."""

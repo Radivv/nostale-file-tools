@@ -224,3 +224,12 @@ def outliers(points: list[tuple[int, int, float]], factor: float = 10.0) -> set[
         if mid > 0 and (val > mid * factor or val < mid / factor):
             out.add(v)
     return out
+
+
+def newer(latest: str, current: str) -> bool:
+    def parts(v):
+        out = []
+        for x in v.lstrip("vV").split("."):
+            out.append(int("".join(c for c in x if c.isdigit()) or 0))
+        return out
+    return parts(latest) > parts(current)

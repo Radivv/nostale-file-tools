@@ -110,7 +110,8 @@ class ToolsMixin:
              ("Teams, fishing, NosMall…", "open_more_lists"), ("World map places…", "open_map_points"), None,
              ("Take records from another client…", "take_records"), ("Backups of the client…", "open_backups"),
              ("History of changes…", "open_history"), ("After a game update…", "open_after_update"),
-             ("Server world: portals, monsters, shops…", "open_world")]
+             ("Server world: portals, monsters, shops…", "open_world"),
+             ("Monsters per map (server)…", "open_respawn_plan"), ("Shop preview (server)…", "open_shop_preview")]
 
     def tools_menu(self, widget) -> None:
         self._menu(widget, [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS])

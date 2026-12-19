@@ -1328,3 +1328,49 @@ def test_dbtools_filters_drops_texts_report():
     assert dbtools.replace_text(lang, "fine", "x", match_case=True) == []
     page = dbtools.report_html("Update", "intro", [("New items", [("n", "zts9e", "Snow <Sword>", "")]), ("Empty", [])])
     assert "Snow &lt;Sword&gt;" in page and "Empty" not in page and "New items" in page
+
+
+def test_mod_pack_uninstall_conflicts_fingerprint_page(tmp_path):
+    import shutil
+    from nostale_tools import modpack, nos
+
+    def client(root, text):
+        d = root / "NostaleData"
+        d.mkdir(parents=True, exist_ok=True)
+        nos.write_archive(str(d / "NSlangData_UK.NOS"), [nos.Entry(0, "_code_uk_Item.txt", True,
+                                                                  nos.encode(True, text.encode("cp1252")))], b"")
+        return d / "NSlangData_UK.NOS"
+    base = "zts1e\tStick\rzts2e\tSword\rzts3e\tBow\r"
+
+    def make(name, text):
+        root = tmp_path / name
+        arc = client(root, base)
+        shutil.copy2(arc, str(arc) + ".bak")
+        client(root, text)
+        out = tmp_path / f"{name}.zip"
+        modpack.create(modpack.find_pairs(str(root)), str(out), name=name, description="line one\nline two")
+        return str(out)
+    a = make("a", base.replace("Stick", "Big Stick"))
+    b = make("b", base.replace("Stick", "Small Stick").replace("Bow", "Long Bow"))
+    c = make("c", base.replace("Sword", "Blade"))
+    assert modpack.touched(a) == {"NostaleData/NSlangData_UK.NOS": {("line", "_code_uk_Item.txt", "zts1e")}}
+    assert modpack.conflicts([a, b, c]) == [("a.zip", "b.zip", "NostaleData/NSlangData_UK.NOS",
+                                             ("line", "_code_uk_Item.txt", "zts1e"))]
+    assert modpack.conflicts([a, c]) == []
+    assert modpack.fingerprint(a) == modpack.fingerprint(a) and modpack.fingerprint(a) != modpack.fingerprint(b)
+    html = modpack.page(a)
+    assert "<h1>a</h1>" in html and modpack.fingerprint(a) in html and "line one<br>line two" in html
+    game = tmp_path / "game"
+    arc = client(game, base)
+    original = arc.read_bytes()
+    modpack.apply(a, str(game))
+    assert arc.read_bytes() != original and (game / "NostaleData" / "NSlangData_UK.NOS.bak").exists()
+    assert modpack.uninstall(a, str(game)) == {"NostaleData/NSlangData_UK.NOS": "original put back"}
+    assert arc.read_bytes() == original and not (game / "NostaleData" / "NSlangData_UK.NOS.bak").exists()
+    assert modpack.uninstall(a, str(game)) == {"NostaleData/NSlangData_UK.NOS": "no .bak - left as it is"}
+
+
+def test_version_compare():
+    from nostale_tools.extras import newer
+    assert newer("v3.10.0", "3.9.2") and newer("3.6.1", "3.6.0") and not newer("v3.6.0", "3.6.0")
+    assert not newer("", "3.6.0") and not newer("v3.5.9", "3.6.0")

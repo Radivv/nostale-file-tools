@@ -1660,6 +1660,128 @@ MSG_PL.update({'A game update or the launcher replaced files you had changed.\n\
                                                      'pliki',
  '{} texts would change': 'zmieniłoby się tekstów: {}'})
 
+PL.update({'Apply several packs…': 'Nałóż kilka paczek…',
+ 'Build the database again': 'Zbuduj bazę od nowa',
+ 'Check for a new version now': 'Sprawdź teraz nową wersję',
+ 'Could not reach GitHub to check for a new version.': 'Nie udało się połączyć z GitHubem, żeby sprawdzić '
+                                                       'nową wersję.',
+ 'Download': 'Pobierz',
+ 'How many monsters of the server world stand on each map and at which levels. Build the database to see the levels.': 'Ile '
+                                                                                                                       'potworów '
+                                                                                                                       'świata '
+                                                                                                                       'serwera '
+                                                                                                                       'stoi '
+                                                                                                                       'na '
+                                                                                                                       'każdej '
+                                                                                                                       'mapie '
+                                                                                                                       'i '
+                                                                                                                       'na '
+                                                                                                                       'jakich '
+                                                                                                                       'poziomach. '
+                                                                                                                       'Zbuduj '
+                                                                                                                       'bazę, '
+                                                                                                                       'żeby '
+                                                                                                                       'widzieć '
+                                                                                                                       'poziomy.',
+ 'Jump to the filter box of the page': 'Przejdź do pola filtra na stronie',
+ 'Keyboard shortcuts': 'Skróty klawiszowe',
+ 'Keyboard shortcuts…': 'Skróty klawiszowe…',
+ 'Look for a new version at start (asks GitHub once)': 'Szukaj nowej wersji przy starcie (jedno pytanie do '
+                                                       'GitHuba)',
+ 'Make a working copy of the client…': 'Zrób kopię roboczą klienta…',
+ 'Measure a distance': 'Zmierz odległość',
+ 'Mod packs to apply, in order': 'Paczki modów do nałożenia, po kolei',
+ 'Monsters per map': 'Potwory na mapach',
+ 'Monsters per map (server)…': 'Potwory na mapach (serwer)…',
+ 'Move the view': 'Przesuń widok',
+ 'No NPC of the server world has a shop yet (Tools - Server world).': 'Żaden NPC świata serwera nie ma '
+                                                                      'jeszcze sklepu (Narzędzia - Świat '
+                                                                      'serwera).',
+ 'Packs ▾': 'Paczki ▾',
+ 'Read-only': 'Tylko do odczytu',
+ 'Read-only mode (never write to the game files)': 'Tryb tylko do odczytu (nigdy nie zapisuj plików gry)',
+ 'Read-only mode is off - Save writes to the game files again.': 'Tryb tylko do odczytu wyłączony - Zapisz '
+                                                                 'znowu zapisuje pliki gry.',
+ 'Read-only mode is on, so nothing is written to the game files.\n\nSwitch it off on the About page to save.': 'Włączony '
+                                                                                                               'jest '
+                                                                                                               'tryb '
+                                                                                                               'tylko '
+                                                                                                               'do '
+                                                                                                               'odczytu, '
+                                                                                                               'więc '
+                                                                                                               'nic '
+                                                                                                               'nie '
+                                                                                                               'jest '
+                                                                                                               'zapisywane '
+                                                                                                               'w '
+                                                                                                               'plikach '
+                                                                                                               'gry.\n'
+                                                                                                               '\n'
+                                                                                                               'Wyłącz '
+                                                                                                               'go '
+                                                                                                               'na '
+                                                                                                               'stronie '
+                                                                                                               'O '
+                                                                                                               'programie, '
+                                                                                                               'żeby '
+                                                                                                               'zapisać.',
+ 'Read-only mode: the tool will not write to the game files.': 'Tryb tylko do odczytu: program nie będzie '
+                                                               'zapisywał plików gry.',
+ 'Recent ▾': 'Ostatnie ▾',
+ 'Save all changes': 'Zapisz wszystkie zmiany',
+ 'Select several objects': 'Zaznacz kilka obiektów',
+ 'Shop': 'Sklep',
+ 'Shop preview': 'Podgląd sklepu',
+ 'Shop preview (server)…': 'Podgląd sklepu (serwer)…',
+ 'Switch between the pages': 'Przełączanie stron',
+ 'Take a pack off again…': 'Zdejmij paczkę…',
+ 'The mod pack to take off again': 'Paczka modów do zdjęcia',
+ 'The server world has no monsters yet (Tools - Server world).': 'Świat serwera nie ma jeszcze potworów '
+                                                                 '(Narzędzia - Świat serwera).',
+ 'This folder already has files in it - choose another place.': 'W tym folderze są już pliki - wybierz inne '
+                                                                'miejsce.',
+ 'This folder is not there any more.': 'Tego folderu już nie ma.',
+ 'This list': 'Ta lista',
+ 'Undo / redo (map editor, database records)': 'Cofnij / ponów (edytor map, rekordy bazy)',
+ 'Web page and check code of a pack…': 'Strona i kod kontrolny paczki…',
+ 'Where should the copy of the client go? (a new folder is made inside)': 'Gdzie ma trafić kopia klienta? (w '
+                                                                          'środku powstanie nowy folder)',
+ 'Working copy': 'Kopia robocza',
+ 'You have the newest version.': 'Masz najnowszą wersję.',
+ 'Zoom': 'Powiększenie',
+ 'average': 'średnio',
+ 'level from': 'poziom od',
+ 'level to': 'poziom do'})
+MSG_PL.update({'A newer version is out: {} (you have {}) - see the About page.': 'Jest nowsza wersja: {} (masz {}) - '
+                                                                   'zobacz stronę O programie.',
+ 'Applied {} mod packs. Build the database again.': 'Nałożono paczki modów: {}. Zbuduj bazę od nowa.',
+ 'Copy the whole client ({} GB) to\n{}\n\nand work on the copy from now on? The original stays untouched.': 'Skopiować '
+                                                                                                            'całego '
+                                                                                                            'klienta '
+                                                                                                            '({} '
+                                                                                                            'GB) '
+                                                                                                            'do\n'
+                                                                                                            '{}\n'
+                                                                                                            '\n'
+                                                                                                            'i '
+                                                                                                            'od '
+                                                                                                            'teraz '
+                                                                                                            'pracować '
+                                                                                                            'na '
+                                                                                                            'kopii? '
+                                                                                                            'Oryginał '
+                                                                                                            'zostaje '
+                                                                                                            'nietknięty.',
+ 'Copying the client ({} GB) - this takes a few minutes…': 'Kopiuję klienta ({} GB) - to potrwa kilka minut…',
+ 'Download {}': 'Pobierz {}',
+ 'Game folder: {}': 'Folder gry: {}',
+ 'Mod pack taken off: {} of {} files put back. Build the database again.': 'Paczka zdjęta: przywrócono {} z '
+                                                                           '{} plików. Zbuduj bazę od nowa.',
+ 'Not enough room: the client needs {} GB, the disk has {} GB free.': 'Za mało miejsca: klient potrzebuje {} '
+                                                                      'GB, na dysku jest wolne {} GB.',
+ 'Working copy ready ({} files) - you now work in {}': 'Kopia robocza gotowa (plików: {}) - teraz pracujesz '
+                                                       'w {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

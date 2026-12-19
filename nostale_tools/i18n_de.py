@@ -2253,3 +2253,132 @@ MSG.update({'A game update or the launcher replaced files you had changed.\n\n{}
  '{} records fit': '{} Einträge passen',
  '{} texts changed - press Save to write the files': '{} Texte geändert - drücke Speichern',
  '{} texts would change': '{} Texte würden sich ändern'})
+
+UI.update({'Apply several packs…': 'Mehrere Pakete anwenden…',
+ 'Build the database again': 'Datenbank neu aufbauen',
+ 'Check for a new version now': 'Jetzt nach neuer Version suchen',
+ 'Could not reach GitHub to check for a new version.': 'GitHub war nicht erreichbar.',
+ 'Download': 'Herunterladen',
+ 'How many monsters of the server world stand on each map and at which levels. Build the database to see the levels.': 'Wie '
+                                                                                                                       'viele '
+                                                                                                                       'Monster '
+                                                                                                                       'der '
+                                                                                                                       'Serverwelt '
+                                                                                                                       'auf '
+                                                                                                                       'jeder '
+                                                                                                                       'Karte '
+                                                                                                                       'stehen '
+                                                                                                                       'und '
+                                                                                                                       'auf '
+                                                                                                                       'welchen '
+                                                                                                                       'Stufen. '
+                                                                                                                       'Baue '
+                                                                                                                       'die '
+                                                                                                                       'Datenbank, '
+                                                                                                                       'um '
+                                                                                                                       'die '
+                                                                                                                       'Stufen '
+                                                                                                                       'zu '
+                                                                                                                       'sehen.',
+ 'Jump to the filter box of the page': 'Zum Filterfeld der Seite springen',
+ 'Keyboard shortcuts': 'Tastenkürzel',
+ 'Keyboard shortcuts…': 'Tastenkürzel…',
+ 'Look for a new version at start (asks GitHub once)': 'Beim Start nach einer neuen Version suchen (fragt '
+                                                       'GitHub einmal)',
+ 'Make a working copy of the client…': 'Arbeitskopie des Clients anlegen…',
+ 'Measure a distance': 'Abstand messen',
+ 'Mod packs to apply, in order': 'Mod-Pakete zum Anwenden, in Reihenfolge',
+ 'Monsters per map': 'Monster pro Karte',
+ 'Monsters per map (server)…': 'Monster pro Karte (Server)…',
+ 'Move the view': 'Ansicht verschieben',
+ 'No NPC of the server world has a shop yet (Tools - Server world).': 'Noch kein NPC der Serverwelt hat '
+                                                                      'einen Laden (Werkzeuge - Serverwelt).',
+ 'Packs ▾': 'Pakete ▾',
+ 'Read-only': 'Nur lesen',
+ 'Read-only mode (never write to the game files)': 'Nur-lesen-Modus (nie in die Spieldateien schreiben)',
+ 'Read-only mode is off - Save writes to the game files again.': 'Nur-lesen-Modus aus - Speichern schreibt '
+                                                                 'wieder in die Spieldateien.',
+ 'Read-only mode is on, so nothing is written to the game files.\n\nSwitch it off on the About page to save.': 'Der '
+                                                                                                               'Nur-lesen-Modus '
+                                                                                                               'ist '
+                                                                                                               'an, '
+                                                                                                               'daher '
+                                                                                                               'wird '
+                                                                                                               'nichts '
+                                                                                                               'in '
+                                                                                                               'die '
+                                                                                                               'Spieldateien '
+                                                                                                               'geschrieben.\n'
+                                                                                                               '\n'
+                                                                                                               'Schalte '
+                                                                                                               'ihn '
+                                                                                                               'auf '
+                                                                                                               'der '
+                                                                                                               'Seite '
+                                                                                                               'Über '
+                                                                                                               'aus, '
+                                                                                                               'um '
+                                                                                                               'zu '
+                                                                                                               'speichern.',
+ 'Read-only mode: the tool will not write to the game files.': 'Nur-lesen-Modus: das Programm schreibt nicht '
+                                                               'in die Spieldateien.',
+ 'Recent ▾': 'Zuletzt ▾',
+ 'Save all changes': 'Alle Änderungen speichern',
+ 'Select several objects': 'Mehrere Objekte auswählen',
+ 'Shop': 'Laden',
+ 'Shop preview': 'Ladenvorschau',
+ 'Shop preview (server)…': 'Ladenvorschau (Server)…',
+ 'Switch between the pages': 'Zwischen den Seiten wechseln',
+ 'Take a pack off again…': 'Paket wieder entfernen…',
+ 'The mod pack to take off again': 'Das zu entfernende Mod-Paket',
+ 'The server world has no monsters yet (Tools - Server world).': 'Die Serverwelt hat noch keine Monster '
+                                                                 '(Werkzeuge - Serverwelt).',
+ 'This folder already has files in it - choose another place.': 'In diesem Ordner sind schon Dateien - wähle '
+                                                                'einen anderen Ort.',
+ 'This folder is not there any more.': 'Diesen Ordner gibt es nicht mehr.',
+ 'This list': 'Diese Liste',
+ 'Undo / redo (map editor, database records)': 'Rückgängig / wiederholen (Karteneditor, Datenbank)',
+ 'Web page and check code of a pack…': 'Webseite und Prüfcode eines Pakets…',
+ 'Where should the copy of the client go? (a new folder is made inside)': 'Wohin soll die Kopie des Clients? '
+                                                                          '(darin wird ein neuer Ordner '
+                                                                          'angelegt)',
+ 'Working copy': 'Arbeitskopie',
+ 'You have the newest version.': 'Du hast die neueste Version.',
+ 'Zoom': 'Zoom',
+ 'average': 'Schnitt',
+ 'level from': 'Stufe von',
+ 'level to': 'Stufe bis'})
+MSG.update({'A newer version is out: {} (you have {}) - see the About page.': 'Eine neuere Version ist da: {} (du hast '
+                                                                   '{}) - siehe Über.',
+ 'Applied {} mod packs. Build the database again.': '{} Mod-Pakete angewendet. Baue die Datenbank neu.',
+ 'Copy the whole client ({} GB) to\n{}\n\nand work on the copy from now on? The original stays untouched.': 'Den '
+                                                                                                            'ganzen '
+                                                                                                            'Client '
+                                                                                                            '({} '
+                                                                                                            'GB) '
+                                                                                                            'kopieren '
+                                                                                                            'nach\n'
+                                                                                                            '{}\n'
+                                                                                                            '\n'
+                                                                                                            'und '
+                                                                                                            'ab '
+                                                                                                            'jetzt '
+                                                                                                            'an '
+                                                                                                            'der '
+                                                                                                            'Kopie '
+                                                                                                            'arbeiten? '
+                                                                                                            'Das '
+                                                                                                            'Original '
+                                                                                                            'bleibt '
+                                                                                                            'unberührt.',
+ 'Copying the client ({} GB) - this takes a few minutes…': 'Kopiere den Client ({} GB) - das dauert einige '
+                                                           'Minuten…',
+ 'Download {}': '{} herunterladen',
+ 'Game folder: {}': 'Spielordner: {}',
+ 'Mod pack taken off: {} of {} files put back. Build the database again.': 'Paket entfernt: {} von {} '
+                                                                           'Dateien zurückgesetzt. Baue die '
+                                                                           'Datenbank neu.',
+ 'Not enough room: the client needs {} GB, the disk has {} GB free.': 'Zu wenig Platz: der Client braucht {} '
+                                                                      'GB, frei sind {} GB.',
+ 'Working copy ready ({} files) - you now work in {}': 'Arbeitskopie fertig ({} Dateien) - du arbeitest '
+                                                       'jetzt in {}'})
