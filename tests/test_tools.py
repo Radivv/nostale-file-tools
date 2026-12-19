@@ -494,10 +494,14 @@ class SpriteTest(unittest.TestCase):
         self.assertEqual(fr[0][4], bytes([255, 0, 0, 255]))
         self.assertEqual(fr[2][4], bytes([0, 255, 0, 255, 0, 0, 255, 255]))
         w, h, pics = zlibnos.compose(fr)
-        self.assertEqual((w, h, len(pics)), (3, 2, 3))
-        self.assertEqual(pics[0], bytes([255, 0, 0, 255]) + bytes(20))
-        self.assertEqual(pics[1], bytes(24))
-        self.assertEqual(pics[2], bytes(12) + bytes(4) + bytes([0, 255, 0, 255, 0, 0, 255, 255]))
+        # x, y are hot spots: the second picture sits one pixel up and left of the first
+        self.assertEqual((w, h, len(pics)), (2, 2, 3))
+        self.assertEqual(pics[0], bytes(12) + bytes([255, 0, 0, 255]))
+        self.assertEqual(pics[1], bytes(16))
+        self.assertEqual(pics[2], bytes([0, 255, 0, 255, 0, 0, 255, 255]) + bytes(8))
+        both = zlibnos.layer([fr[0], fr[2]])
+        self.assertEqual(both[:4], (2, 2, 1, 1))
+        self.assertEqual(both[4], bytes([0, 255, 0, 255, 0, 0, 255, 255]) + bytes(4) + bytes([255, 0, 0, 255]))
         self.assertEqual(zlibnos.image(17, data), (1, 1, bytes([255, 0, 0, 255])))
         self.assertEqual(zlibnos.frames(b""), [])
         self.assertEqual(zlibnos.frames(bytes([2]) + bytes(5)), [])           # cut file: no crash
@@ -1090,3 +1094,27 @@ def test_sound_pack_and_music_detection(tmp_path):
     music = tmp_path / "BGM (1).30000"
     music.write_bytes(b"ID3\x03\x00" + bytes(20))
     assert sounds.kind_of(str(music)) == "mp3" and sounds.kind_of(str(pck)) == ""
+
+
+def test_whole_character_from_layers(tmp_path):
+    import struct
+    from nostale_tools import sprites, zlibnos
+    red, blue = bytes([255, 0, 0, 255]), bytes([0, 0, 255, 255])
+    body = zlibnos.encode_frames([(1, 1, 0, 0, red)])
+    hat = zlibnos.encode_frames([(1, 1, 0, 1, blue)])           # hot spot one lower = drawn one pixel higher
+    index = b"CCINF V1.20".ljust(0x19, b"\0") + struct.pack("<i", 1) + struct.pack("<4i", 7, 100, 0, 0)
+    index += bytes([0]) + bytes([2]) + struct.pack("<Hi", 0, 200) + struct.pack("<Hi", 1, 201) + bytes(5)
+    (tmp_path / "NSpnData.NOS").write_bytes(index)
+    e = sprites.read_index(str(tmp_path / "NSpnData.NOS"))[0]
+    assert e["layers"][1] == [(0, 200), (1, 201)] and e["base"] == 100
+
+    def entry(i, data):
+        z = zlibnos.ZEntry(i, 0, 0, 0, True, b"")
+        zlibnos.set_data(z, data)
+        return z
+    header = b"NT Data 14".ljust(zlibnos.HEADER_SIZE, b"\0")
+    zlibnos.write_archive(str(tmp_path / "NSppData00.NOS"), header, [entry(100, body), entry(200, hat), entry(201, hat)])
+    looks = sprites.Looks(str(tmp_path))
+    assert looks.parts(7) == [100, 200] and looks.parts(7, {1: 1}) == [100, 201] and looks.parts(7, {1: -1}) == [100]
+    w, h, x, y, px = looks.frames(7)[0]
+    assert (w, h) == (1, 2) and px == blue + red

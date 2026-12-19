@@ -208,12 +208,15 @@ def encode_frames(fr: list[tuple[int, int, int, int, bytes]]) -> bytes:
 
 
 def compose(fr: list[tuple[int, int, int, int, bytes]]) -> tuple[int, int, list[bytes]]:
-    """All frames drawn into one common box (so an animation does not jump): (width, height, [RGBA per frame])."""
+    """All frames drawn into one common box (so an animation does not jump): (width, height, [RGBA per frame]).
+
+    x, y of a frame are its hot spot (the point of the picture that sits on the sprite origin), so a frame is
+    drawn at (-x, -y).  Checked on real monster sprites: with this the feet stay on the ground."""
     real = [f for f in fr if f[0] and f[1]]
     if not real:
         return 0, 0, []
-    x0, y0 = min(f[2] for f in real), min(f[3] for f in real)
-    x1, y1 = max(f[2] + f[0] for f in real), max(f[3] + f[1] for f in real)
+    x0, y0 = min(-f[2] for f in real), min(-f[3] for f in real)
+    x1, y1 = max(-f[2] + f[0] for f in real), max(-f[3] + f[1] for f in real)
     bw, bh = x1 - x0, y1 - y0
     blank = bytes(bw * 4)
     out = []
@@ -221,12 +224,65 @@ def compose(fr: list[tuple[int, int, int, int, bytes]]) -> tuple[int, int, list[
         if not w or not h:
             out.append(blank * bh)
             continue
+        x, y = -x, -y
         left, right = bytes((x - x0) * 4), bytes((x1 - x - w) * 4)
         rows = [blank] * (y - y0)
         rows += [left + px[r * w * 4:(r + 1) * w * 4] + right for r in range(h)]
         rows += [blank] * (y1 - y - h)
         out.append(b"".join(rows))
     return bw, bh, out
+
+
+def layer(frames_list: list[tuple[int, int, int, int, bytes]]) -> tuple[int, int, int, int, bytes] | None:
+    """Several frames (one per layer, bottom first) drawn over each other: one frame (w, h, x, y, RGBA)."""
+    real = [f for f in frames_list if f[0] and f[1]]
+    if not real:
+        return None
+    x0, y0 = min(-f[2] for f in real), min(-f[3] for f in real)
+    x1, y1 = max(-f[2] + f[0] for f in real), max(-f[3] + f[1] for f in real)
+    bw, bh = x1 - x0, y1 - y0
+    canvas = bytearray(bw * bh * 4)
+    for w, h, x, y, px in real:
+        left, top = -x - x0, -y - y0
+        for r in range(h):
+            row = px[r * w * 4:(r + 1) * w * 4]
+            at = ((top + r) * bw + left) * 4
+            if 0 not in row[3::4]:                        # no holes: copy the row in one go
+                canvas[at:at + w * 4] = row
+                continue
+            for c in range(w):
+                if row[c * 4 + 3]:
+                    canvas[at + c * 4:at + c * 4 + 4] = row[c * 4:c * 4 + 4]
+    return bw, bh, -x0, -y0, bytes(canvas)
+
+
+class Lookup:
+    """Reads single entries of big compressed archives without loading the whole file."""
+
+    def __init__(self) -> None:
+        self.tables: dict[str, dict[int, int]] = {}
+
+    def table(self, path: str) -> dict[int, int]:
+        if path not in self.tables:
+            with open(path, "rb") as f:
+                head = f.read(HEADER_SIZE + 5)
+                if not kind_of(head[:HEADER_SIZE]):
+                    raise ValueError("not a compressed NosTale archive")
+                count = struct.unpack_from("<i", head, HEADER_SIZE)[0]
+                raw = f.read(8 * count)
+            self.tables[path] = dict(struct.iter_unpack("<ii", raw))
+        return self.tables[path]
+
+    def data(self, path: str, entry_id: int) -> bytes | None:
+        off = self.table(path).get(entry_id)
+        if off is None:
+            return None
+        with open(path, "rb") as f:
+            f.seek(off)
+            _, _, packed = struct.unpack("<iii", f.read(12))
+            compressed = f.read(1) != b"\0"
+            raw = f.read(packed)
+        return zlib.decompress(raw) if compressed else raw
 
 
 def image(kind: int, data: bytes) -> tuple[int, int, bytes] | None:

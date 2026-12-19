@@ -16,7 +16,10 @@ MAGIC = b"CCINF V1.20"
 
 
 def read_index(path: str) -> list[dict]:
-    """Entries of NSmnData.NOS / NSpnData.NOS: {id, base, remap, anim, keys} (keys = extra sprite entries)."""
+    """Entries of NSmnData.NOS / NSpnData.NOS: {id, base, remap, anim, keys, layers}.
+
+    layers = 7 lists of (variant, sprite entry): the parts drawn over the base (clothes, hair, hat, mask,
+    weapon ...), each in the variants the game can pick from; keys = all those entries in one flat list."""
     with open(path, "rb") as f:
         d = f.read()
     if d[:len(MAGIC)] != MAGIC:
@@ -26,14 +29,18 @@ def read_index(path: str) -> list[dict]:
     for _ in range(n):
         eid, base, remap, anim = struct.unpack_from("<4i", d, p)
         p += 16
-        keys = []
+        keys, layers = [], []
         for _list in range(7):
             count = d[p]
             p += 1
+            cells = []
             for _cell in range(count):
-                keys.append(struct.unpack_from("<i", d, p + 2)[0])
+                sel, key = struct.unpack_from("<Hi", d, p)
+                cells.append((sel, key))
+                keys.append(key)
                 p += 6
-        out.append({"id": eid, "base": base, "remap": remap, "anim": anim, "keys": keys})
+            layers.append(cells)
+        out.append({"id": eid, "base": base, "remap": remap, "anim": anim, "keys": keys, "layers": layers})
     return out
 
 
@@ -82,3 +89,61 @@ def for_archive(sprite_archive: str):
         return Animations(a, b)
     except Exception:  # noqa: BLE001
         return None
+
+
+PER_FILE = 2048          # sprite entries are spread over the numbered archives: file = (id // 2048) % files
+
+
+class Looks:
+    """Whole characters: the base sprite plus its layers (NSpnData + NSppData*, or NSmnData + NSmpData*)."""
+
+    def __init__(self, folder: str, player: bool = True) -> None:
+        self.folder = folder
+        stem = "NSpp" if player else "NSmp"
+        self.index = read_index(os.path.join(folder, "NSpnData.NOS" if player else "NSmnData.NOS"))
+        self.by_id = {e["id"]: e for e in self.index}
+        self.files = sorted(f for f in os.listdir(folder)
+                            if f.lower().startswith(stem.lower() + "data") and f.lower().endswith(".nos"))
+        self.lookup = zlibnos.Lookup()
+        anim = os.path.join(folder, "NSpcData.NOS" if player else "NSmcData.NOS")
+        self.anims = {e.id: e for e in zlibnos.read_archive(anim)[1]} if os.path.isfile(anim) else {}
+
+    def entry(self, sprite_id: int) -> bytes | None:
+        if not self.files:
+            return None
+        want = (sprite_id // PER_FILE) % 32                 # the file number is the hex end of its name
+        first = next((f for f in self.files if f[8:-4].lower() == f"{want:02x}"), None)
+        for name in ([first] if first else []) + [f for f in self.files if f != first]:
+            try:
+                data = self.lookup.data(os.path.join(self.folder, name), sprite_id)
+            except (OSError, ValueError):
+                continue
+            if data is not None:
+                return data
+        return None
+
+    def parts(self, look_id: int, pick: dict[int, int] | None = None) -> list[int]:
+        """Sprite entries of a look, bottom first: the base, then one variant of every layer that has any."""
+        e = self.by_id[look_id]
+        out = [e["base"]] if e["base"] >= 0 else []
+        for n, cells in enumerate(e["layers"]):
+            if cells:
+                i = (pick or {}).get(n, 0)
+                if i >= 0:                                # -1 = leave this layer out
+                    out.append(cells[min(i, len(cells) - 1)][1])
+        return out
+
+    def order(self, look_id: int) -> tuple[list[int], bool]:
+        e = self.by_id[look_id]
+        if e["anim"] in self.anims:
+            return animation(self.anims[e["anim"]].data())
+        return [], False
+
+    def frames(self, look_id: int, pick: dict[int, int] | None = None) -> list[tuple[int, int, int, int, bytes]]:
+        """Every frame of the look with all layers drawn in: [(w, h, x, y, RGBA)]."""
+        stacks = [zlibnos.frames(d) for d in (self.entry(k) for k in self.parts(look_id, pick)) if d]
+        out = []
+        for i in range(max((len(s) for s in stacks), default=0)):
+            done = zlibnos.layer([s[i] for s in stacks if i < len(s)])
+            out.append(done or (0, 0, 0, 0, b""))
+        return out

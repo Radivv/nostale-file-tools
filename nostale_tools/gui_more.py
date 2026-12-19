@@ -10,8 +10,8 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import (calc, datedit, extras, gameedit, history, i18n, modpack, names, nos, plugins, scripts, site, translate,
-               zlibnos)
+from . import (calc, datedit, extras, gameedit, history, i18n, modpack, names, nos, plugins, scripts, site, sprites,
+               translate, zlibnos)
 from .i18n import T
 
 messagebox = i18n.Boxes(messagebox)
@@ -29,7 +29,8 @@ class MoreMixin:
     MORE_TOOLS = [("Favourites and recent…", "open_marks"), ("Drop table of the whole game…", "open_drop_table"),
                   ("Charts…", "open_charts"), ("Damage calculator…", "open_calc"), None,
                   ("Website with your database…", "export_site"), ("Patch notes from the history…", "open_patch_notes"),
-                  ("Missing translations…", "open_missing"), ("Tutorial script and acts…", "open_scripts")]
+                  ("Missing translations…", "open_missing"), ("Tutorial script and acts…", "open_scripts"), None,
+                  ("Whole character from layers…", "open_character")]
 
     # ------------------------------------------------------------------ menu, plugins
     def tools_menu(self, widget) -> None:
@@ -912,3 +913,141 @@ class MoreMixin:
         cb.bind("<<ComboboxSelected>>", load)
         load()
         win.st, win.load, win.fill, win.save, win.read, win.v_lang = st, load, fill, save, read, v_lang
+
+    # ------------------------------------------------------------------ whole character (base + layers)
+    LAYER_NAMES = ("Layer 1", "Layer 2", "Layer 3", "Layer 4", "Layer 5", "Layer 6", "Layer 7")
+
+    def open_character(self, player: bool = True):
+        """A look of a player (or monster) put together from its base sprite and the layers drawn over it."""
+        folder = self.game_dir.get()
+        try:
+            looks = sprites.Looks(folder, player)
+        except (OSError, ValueError):
+            looks = None
+        if not looks or not looks.index or not looks.files:
+            self.status.set("The sprite index (NSpnData.NOS) and the NSppData files are needed for this.")
+            return None
+        win = self.tool_window("Whole character from layers", "760x600")
+        win.looks, win.at, win.playing, win.step = looks, 0, False, 0
+        ids = [e["id"] for e in looks.index]
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, pady=(12, 4))
+        tk.Label(top, text=T("Whole character from layers"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            side="left")
+        tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=720,
+                 text=T("The game draws a character from a base sprite and up to 7 layers (clothes, hair, hat, "
+                        "mask, weapon ...). Pick a look and the variant of every layer; Play runs the animation "
+                        "of that look.")).pack(anchor="w", padx=16)
+        body = tk.Frame(win, bg=G.BG)
+        body.pack(fill="both", expand=True, padx=16, pady=8)
+        side = self.card(body)
+        side.pack(side="left", fill="y")
+        view = tk.Label(body, bg=G.FIELD, bd=0)
+        view.pack(side="left", fill="both", expand=True, padx=(10, 0))
+        v_look = tk.StringVar(value=str(ids[0]))
+        row = tk.Frame(side, bg=G.PANEL)
+        row.pack(fill="x", padx=12, pady=(12, 6))
+        tk.Label(row, text=T("Look"), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).pack(side="left")
+        ent = ttk.Entry(row, textvariable=v_look, width=8)
+        ent.pack(side="left", padx=6)
+        picks = [tk.StringVar() for _ in range(7)]
+        boxes = []
+        for n in range(7):
+            r = tk.Frame(side, bg=G.PANEL)
+            r.pack(fill="x", padx=12, pady=2)
+            tk.Label(r, text=T(self.LAYER_NAMES[n]), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9), width=9, anchor="w").pack(
+                side="left")
+            cb = ttk.Combobox(r, textvariable=picks[n], state="readonly", width=16)
+            cb.pack(side="left")
+            boxes.append(cb)
+        info = tk.Label(side, text="", bg=G.PANEL, fg=G.FAINT, font=(G.UI, 9), justify="left", anchor="w")
+        info.pack(fill="x", padx=12, pady=8)
+
+        def chosen() -> dict:
+            out = {}
+            for n, cb in enumerate(boxes):
+                i = cb.current()
+                if cb.cget("values"):
+                    out[n] = i - 1                         # first line = "none"
+            return out
+
+        def load(*_):
+            try:
+                look = int(v_look.get())
+            except ValueError:
+                return
+            if look not in looks.by_id:
+                info.configure(text=T("No look with this number."))
+                return
+            win.at = ids.index(look)
+            e = looks.by_id[look]
+            for n, cb in enumerate(boxes):
+                cells = e["layers"][n]
+                cb.configure(values=[T("none")] + [f"{sel}  ·  #{key}" for sel, key in cells] if cells else [])
+                picks[n].set(cb.cget("values")[1] if cells else "")
+            draw()
+
+        def draw(*_):
+            look = ids[win.at]
+            fr = looks.frames(look, chosen())
+            w, h, pics = zlibnos.compose(fr)
+            win.frames, win.box = pics, (w, h)
+            win.order = [i for i in looks.order(look)[0] if i < len(pics)] or list(range(len(pics)))
+            win.step = 0
+            parts = looks.parts(look, chosen())
+            missing = [k for k in parts if looks.entry(k) is None]
+            info.configure(text=f"#{look}   ·   {len(pics)} " + T("frames") + f"   ·   {w} × {h} px\n"
+                           + T("sprites") + ": " + ", ".join(str(k) for k in parts)
+                           + (("\n" + T("not found") + ": " + ", ".join(map(str, missing))) if missing else ""))
+            show()
+
+        def show():
+            if not getattr(win, "frames", None):
+                view.configure(image="")
+                return
+            w, h = win.box
+            win.photo = self.photo(w, h, win.frames[win.order[win.step % len(win.order)]], 420)
+            view.configure(image=win.photo)
+
+        def tick():
+            if win.playing and win.winfo_exists():
+                win.step += 1
+                show()
+                win.after(140, tick)
+
+        def play():
+            win.playing = not win.playing
+            b_play.configure(text=T("Stop") if win.playing else T("Play"))
+            if win.playing:
+                tick()
+
+        def move(d):
+            win.at = (win.at + d) % len(ids)
+            v_look.set(str(ids[win.at]))
+            load()
+
+        def save():
+            if not getattr(win, "frames", None):
+                return
+            path = filedialog.asksaveasfilename(defaultextension=".png", initialfile=f"look_{ids[win.at]}.png",
+                                                filetypes=[("PNG", "*.png")])
+            if path:
+                w, h = win.box
+                with open(path, "wb") as f:
+                    f.write(zlibnos.png(w, h, win.frames[win.order[win.step % len(win.order)]]))
+                self.status.set(f"Saved {os.path.basename(path)}")
+
+        self.button(row, "◀", lambda: move(-1), None, "Small.TButton").pack(side="left")
+        self.button(row, "▶", lambda: move(1), None, "Small.TButton").pack(side="left", padx=2)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(fill="x", padx=16, pady=(0, 12))
+        b_play = self.button(bar, "Play", play, None, "Accent.TButton")
+        b_play.pack(side="left")
+        self.button(bar, "Save PNG…", save, None, "Small.TButton").pack(side="left", padx=8)
+        ent.bind("<Return>", load)
+        for cb in boxes:
+            cb.bind("<<ComboboxSelected>>", draw)
+        win.load, win.draw, win.move, win.play, win.boxes, win.v_look = load, draw, move, play, boxes, v_look
+        load()
+        self.character_win = win
+        return win

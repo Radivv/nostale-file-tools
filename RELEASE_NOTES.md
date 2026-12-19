@@ -1,9 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
-New in 3.0.1 (after the first test of the .exe on a real Windows client):
+New in 3.1.0:
 
-- **Sounds & music now finds the real game files**: the music in `NostaleData/wave` (MP3 files named by
-  number) and the 2,600+ sound effects inside `snd.pck`. Play them, or **Export sounds…** to .wav files.
+- **Whole character from layers** (Tools): a player look put together from its base sprite and the layers the
+  game draws over it (clothes, hair, hat, mask, weapon), with the variant of every layer, the animation and
+  Save PNG. Checked on a real client.
+- **Sprite animations sit still now**: the frame position is a hot spot, so feet stay on the ground in Play.
+- **Sounds & music finds the real game files**: the music in `NostaleData/wave` (MP3 files named by number)
+  and the 2,600+ sound effects inside `snd.pck`. Play them, or **Export sounds…** to .wav files.
 - The home page counters, editor window titles and editor hints follow the chosen language.
 
 New in 3.0.0:

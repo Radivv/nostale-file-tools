@@ -808,6 +808,51 @@ MSG_PL.update({'  {} archives · {}': '  Archiwa: {} · {}',
  '{} files': 'Pliki: {}',
  '{} files · {}': 'Pliki: {} · {}'})
 
+PL.update({'Layer 1': 'Warstwa 1',
+ 'Layer 2': 'Warstwa 2',
+ 'Layer 3': 'Warstwa 3',
+ 'Layer 4': 'Warstwa 4',
+ 'Layer 5': 'Warstwa 5',
+ 'Layer 6': 'Warstwa 6',
+ 'Layer 7': 'Warstwa 7',
+ 'Look': 'Wygląd',
+ 'No look with this number.': 'Nie ma wyglądu o tym numerze.',
+ 'The game draws a character from a base sprite and up to 7 layers (clothes, hair, hat, mask, weapon ...). Pick a look and the variant of every layer; Play runs the animation of that look.': 'Gra '
+                                                                                                                                                                                               'rysuje '
+                                                                                                                                                                                               'postać '
+                                                                                                                                                                                               'z '
+                                                                                                                                                                                               'grafiki '
+                                                                                                                                                                                               'bazowej '
+                                                                                                                                                                                               'i '
+                                                                                                                                                                                               'maksymalnie '
+                                                                                                                                                                                               '7 '
+                                                                                                                                                                                               'warstw '
+                                                                                                                                                                                               '(ubranie, '
+                                                                                                                                                                                               'włosy, '
+                                                                                                                                                                                               'czapka, '
+                                                                                                                                                                                               'maska, '
+                                                                                                                                                                                               'broń...). '
+                                                                                                                                                                                               'Wybierz '
+                                                                                                                                                                                               'wygląd '
+                                                                                                                                                                                               'i '
+                                                                                                                                                                                               'wariant '
+                                                                                                                                                                                               'każdej '
+                                                                                                                                                                                               'warstwy; '
+                                                                                                                                                                                               'Odtwórz '
+                                                                                                                                                                                               'puszcza '
+                                                                                                                                                                                               'animację '
+                                                                                                                                                                                               'tego '
+                                                                                                                                                                                               'wyglądu.',
+ 'Whole character from layers': 'Cała postać z warstw',
+ 'Whole character from layers…': 'Cała postać z warstw…',
+ 'frames': 'klatek',
+ 'none': 'brak',
+ 'sprites': 'grafiki'})
+MSG_PL.update({'The sprite index (NSpnData.NOS) and the NSppData files are needed for this.': 'Do tego potrzebny jest '
+                                                                                'indeks grafik '
+                                                                                '(NSpnData.NOS) i pliki '
+                                                                                'NSppData.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

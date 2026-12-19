@@ -1431,3 +1431,60 @@ MSG.update({'  {} archives · {}': '  {} archives · {}',
                                                          'données du jeu.',
  '{} files': '{} fichiers',
  '{} files · {}': '{} fichiers · {}'})
+
+UI.update({'Layer 1': 'Calque 1',
+ 'Layer 2': 'Calque 2',
+ 'Layer 3': 'Calque 3',
+ 'Layer 4': 'Calque 4',
+ 'Layer 5': 'Calque 5',
+ 'Layer 6': 'Calque 6',
+ 'Layer 7': 'Calque 7',
+ 'Look': 'Apparence',
+ 'No look with this number.': 'Aucune apparence avec ce numéro.',
+ 'The game draws a character from a base sprite and up to 7 layers (clothes, hair, hat, mask, weapon ...). Pick a look and the variant of every layer; Play runs the animation of that look.': 'Le '
+                                                                                                                                                                                               'jeu '
+                                                                                                                                                                                               'dessine '
+                                                                                                                                                                                               'un '
+                                                                                                                                                                                               'personnage '
+                                                                                                                                                                                               'à '
+                                                                                                                                                                                               'partir '
+                                                                                                                                                                                               "d'un "
+                                                                                                                                                                                               'sprite '
+                                                                                                                                                                                               'de '
+                                                                                                                                                                                               'base '
+                                                                                                                                                                                               'et '
+                                                                                                                                                                                               'de '
+                                                                                                                                                                                               '7 '
+                                                                                                                                                                                               'calques '
+                                                                                                                                                                                               'au '
+                                                                                                                                                                                               'plus '
+                                                                                                                                                                                               '(vêtements, '
+                                                                                                                                                                                               'cheveux, '
+                                                                                                                                                                                               'chapeau, '
+                                                                                                                                                                                               'masque, '
+                                                                                                                                                                                               'arme '
+                                                                                                                                                                                               '...). '
+                                                                                                                                                                                               'Choisissez '
+                                                                                                                                                                                               'une '
+                                                                                                                                                                                               'apparence '
+                                                                                                                                                                                               'et '
+                                                                                                                                                                                               'la '
+                                                                                                                                                                                               'variante '
+                                                                                                                                                                                               'de '
+                                                                                                                                                                                               'chaque '
+                                                                                                                                                                                               'calque '
+                                                                                                                                                                                               '; '
+                                                                                                                                                                                               'Lecture '
+                                                                                                                                                                                               'joue '
+                                                                                                                                                                                               "l'animation "
+                                                                                                                                                                                               'de '
+                                                                                                                                                                                               'cette '
+                                                                                                                                                                                               'apparence.',
+ 'Whole character from layers': 'Personnage complet par calques',
+ 'Whole character from layers…': 'Personnage complet par calques…',
+ 'frames': 'images',
+ 'none': 'aucun',
+ 'sprites': 'sprites'})
+MSG.update({'The sprite index (NSpnData.NOS) and the NSppData files are needed for this.': "Il faut l'index des sprites "
+                                                                                '(NSpnData.NOS) et les '
+                                                                                'fichiers NSppData.'})

@@ -1366,3 +1366,55 @@ MSG.update({'  {} archives · {}': '  {} Archive · {}',
                                                          'gefunden.',
  '{} files': '{} Dateien',
  '{} files · {}': '{} Dateien · {}'})
+
+UI.update({'Layer 1': 'Ebene 1',
+ 'Layer 2': 'Ebene 2',
+ 'Layer 3': 'Ebene 3',
+ 'Layer 4': 'Ebene 4',
+ 'Layer 5': 'Ebene 5',
+ 'Layer 6': 'Ebene 6',
+ 'Layer 7': 'Ebene 7',
+ 'Look': 'Aussehen',
+ 'No look with this number.': 'Kein Aussehen mit dieser Nummer.',
+ 'The game draws a character from a base sprite and up to 7 layers (clothes, hair, hat, mask, weapon ...). Pick a look and the variant of every layer; Play runs the animation of that look.': 'Das '
+                                                                                                                                                                                               'Spiel '
+                                                                                                                                                                                               'zeichnet '
+                                                                                                                                                                                               'eine '
+                                                                                                                                                                                               'Figur '
+                                                                                                                                                                                               'aus '
+                                                                                                                                                                                               'einem '
+                                                                                                                                                                                               'Basis-Sprite '
+                                                                                                                                                                                               'und '
+                                                                                                                                                                                               'bis '
+                                                                                                                                                                                               'zu '
+                                                                                                                                                                                               '7 '
+                                                                                                                                                                                               'Ebenen '
+                                                                                                                                                                                               '(Kleidung, '
+                                                                                                                                                                                               'Haare, '
+                                                                                                                                                                                               'Hut, '
+                                                                                                                                                                                               'Maske, '
+                                                                                                                                                                                               'Waffe '
+                                                                                                                                                                                               '...). '
+                                                                                                                                                                                               'Wähle '
+                                                                                                                                                                                               'ein '
+                                                                                                                                                                                               'Aussehen '
+                                                                                                                                                                                               'und '
+                                                                                                                                                                                               'die '
+                                                                                                                                                                                               'Variante '
+                                                                                                                                                                                               'jeder '
+                                                                                                                                                                                               'Ebene; '
+                                                                                                                                                                                               'Abspielen '
+                                                                                                                                                                                               'zeigt '
+                                                                                                                                                                                               'die '
+                                                                                                                                                                                               'Animation '
+                                                                                                                                                                                               'dieses '
+                                                                                                                                                                                               'Aussehens.',
+ 'Whole character from layers': 'Ganze Figur aus Ebenen',
+ 'Whole character from layers…': 'Ganze Figur aus Ebenen…',
+ 'frames': 'Bilder',
+ 'none': 'keine',
+ 'sprites': 'Sprites'})
+MSG.update({'The sprite index (NSpnData.NOS) and the NSppData files are needed for this.': 'Dafür werden der '
+                                                                                'Sprite-Index (NSpnData.NOS) '
+                                                                                'und die NSppData-Dateien '
+                                                                                'gebraucht.'})

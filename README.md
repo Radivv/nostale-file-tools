@@ -86,6 +86,8 @@ the terms of service.
 - **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
   shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
   own PNG of any size, and frames can be saved as PNG.
+- **Whole character from layers** (Tools): a player look drawn from its base sprite and up to 7 layers
+  (`NSpnData` says which sprites of `NSppData*` belong together), with variants, animation and Save PNG.
 - **Sounds & music**: the music in `NostaleData/wave` (MP3 files the game names by number) and the sound
   effects packed in `snd.pck` ("DelDX Pack File"), with Play / Stop / Next and **Export sounds…** to `.wav`.
 - **Change many at once** (Tools → *Change many at once…*): pick records by level, name or number and set,
