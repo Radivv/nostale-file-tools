@@ -1933,3 +1933,15 @@ MSG.update({'Colour of #{} changed - press Save to write the file.': 'Farbe von 
                                                                                    'Dateien erscheinen nach '
                                                                                    'und nach…',
  'Your name for {} {} (empty = none):': 'Dein Name für {} {} (leer = keiner):'})
+
+UI.update({'Cut': 'Schneiden',
+ 'Cut my file…': 'Meine Datei schneiden…',
+ 'End at second:': 'Ende bei Sekunde:',
+ 'Note': 'Notiz',
+ 'Note…': 'Notiz…',
+ 'Only favourites': 'Nur Favoriten',
+ 'Play all': 'Alle abspielen',
+ 'Same loudness as the original': 'Gleiche Lautstärke wie das Original',
+ 'Stop the run': 'Durchlauf stoppen',
+ 'What is this sound? (your own note)': 'Was ist das für ein Sound? (deine Notiz)'})
+MSG.update({'The file is {} s long. Start at second:': 'Die Datei ist {} s lang. Start bei Sekunde:'})

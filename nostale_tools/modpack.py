@@ -25,7 +25,8 @@ EXT = ".ntmod"
 def find_pairs(game_root: str) -> list[tuple[str, str, str]]:
     """(relative name, changed file, original .bak) for every file that has a .bak next to it."""
     out = []
-    for folder, rel in ((os.path.join(game_root, "NostaleData"), "NostaleData/"), (game_root, "")):
+    for folder, rel in ((os.path.join(game_root, "NostaleData"), "NostaleData/"),
+                        (os.path.join(game_root, "NostaleData", "wave"), "NostaleData/wave/"), (game_root, "")):
         for bak in sorted(glob.glob(os.path.join(folder, "*.bak"))):
             cur = bak[:-4]
             if os.path.isfile(cur):
@@ -42,6 +43,10 @@ def _lang_lines(data: bytes) -> dict[str, str]:
 
 
 def _is_archive(path: str) -> str:
+    if os.path.basename(path).lower() == "snd.pck":
+        return "sounds"
+    if os.path.basename(os.path.dirname(path)).lower() == "wave":
+        return "file"
     if zlibnos.is_zlib_archive(path):
         return "binary"
     try:
@@ -104,6 +109,20 @@ def create(pairs: list[tuple[str, str, str]], out_path: str, name: str = "", aut
                     z.writestr(f"bin/{rel}/{e.id}", e.data())
                     entry["ids"].append([e.id, e.date, bool(e.compressed)])
                     n += 1
+            elif kind == "sounds":                         # only the sounds that differ, not the whole 260 MB pack
+                from . import sounds
+                new_p, old_p = sounds.Pack(cur), sounds.Pack(orig)
+                entry["sounds"] = []
+                if len(new_p) == len(old_p):
+                    for i in range(len(new_p)):
+                        if new_p.entries[i][3] != old_p.entries[i][3] or new_p.data(i) != old_p.data(i):
+                            z.writestr(f"snd/{i}.wav", new_p.data(i))
+                            entry["sounds"].append([i, new_p.entries[i][1]])
+                            n += 1
+                entry["count"] = len(new_p)
+            elif kind == "file":                           # own music: the whole file
+                z.write(cur, f"file/{rel}")
+                n = 1
             else:
                 a, b = open(cur, "rb").read(), open(orig, "rb").read()
                 if len(a) != len(b):
@@ -184,6 +203,20 @@ def apply(pack_path: str, game_root: str, backup: bool = True) -> dict:
                         e.data = nos.encode(e.is_dat, SEP.join(lines).encode("latin-1"))
                 tail = nos.trailer(path)
                 nos.write_archive(path + ".tmp", entries, tail)
+            elif entry["kind"] == "sounds":
+                from . import sounds
+                pack = sounds.Pack(path)
+                if len(pack) != entry.get("count"):
+                    result[rel] = "different client version - skipped"
+                    continue
+                changes = {i: z.read(f"snd/{i}.wav") for i, sid in entry["sounds"]
+                           if i < len(pack) and pack.entries[i][1] == sid}
+                pack.replace(changes, path + ".tmp")
+                n = len(changes)
+            elif entry["kind"] == "file":
+                with open(path + ".tmp", "wb") as f:
+                    f.write(z.read(f"file/{rel}"))
+                n = 1
             elif entry["kind"] == "binary":
                 header = zlibnos.header_of(path)
                 _, entries = zlibnos.read_archive(path)

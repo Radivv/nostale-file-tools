@@ -1255,3 +1255,49 @@ def test_pixels_look_numbers_and_animation_order():
     new = sprites.write_animation([2, 2], False, old)
     assert sprites.animation(new) == ([2, 2], False) and new[3] == 9
     assert sprites.SLOT_LAYER["14"] == 2 and sprites.SLOT_LAYER["0"] == 5
+
+
+def test_wav_trim_volume_and_sounds_in_mod_pack(tmp_path):
+    import struct
+    from nostale_tools import modpack, sounds
+
+    def wav(samples, rate=1000):
+        body = struct.pack(f"<{len(samples)}h", *samples)
+        return (b"RIFF" + struct.pack("<I", 36 + len(body)) + b"WAVE" + b"fmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate,
+                rate * 2, 2, 16) + b"data" + struct.pack("<I", len(body)) + body)
+    loud, quiet = wav([8000, -8000] * 500), wav([800, -800] * 1000)
+    info = sounds.wav_info(quiet)
+    assert info["rate"] == 1000 and abs(info["seconds"] - 2.0) < 1e-6 and info["pcm"]
+    cut = sounds.trim(quiet, 0.5, 1.0)
+    assert abs(sounds.wav_info(cut)["seconds"] - 0.5) < 1e-6 and cut[:4] == b"RIFF"
+    assert abs(sounds.loudness(sounds.match_volume(quiet, loud)) - sounds.loudness(loud)) < 10
+    assert sounds.match_volume(b"ID3", loud) == b"ID3"
+
+    def pack_file(path, wavs):
+        head = bytes([16]) + b"DelDX Pack File " + bytes(3) + struct.pack("<II", 10, len(wavs))
+        off, table = len(head) + len(wavs) * 76, b""
+        for i, w in enumerate(wavs):
+            name = f"s.{i + 1}.wav".encode()
+            table += bytes([len(name)]) + name.ljust(67, b"\0") + struct.pack("<II", off, len(w))
+            off += len(w)
+        path.write_bytes(head + table + b"".join(wavs))
+    game = tmp_path / "game"
+    wave = game / "NostaleData" / "wave"
+    wave.mkdir(parents=True)
+    pack_file(wave / "snd.pck.bak", [loud, quiet])
+    pack_file(wave / "snd.pck", [loud, cut])
+    (wave / "BGM (1).30000.bak").write_bytes(b"ID3old")
+    (wave / "BGM (1).30000").write_bytes(b"ID3new music")
+    pairs = modpack.find_pairs(str(game))
+    assert sorted(p[0] for p in pairs) == ["NostaleData/wave/BGM (1).30000", "NostaleData/wave/snd.pck"]
+    out = tmp_path / "mod.zip"
+    summary = modpack.create(pairs, str(out))
+    assert summary == {"NostaleData/wave/BGM (1).30000": "1 change", "NostaleData/wave/snd.pck": "1 change"}
+    assert out.stat().st_size < 4000                                  # only the changed sound, not the pack
+    other = tmp_path / "other" / "NostaleData" / "wave"
+    other.mkdir(parents=True)
+    pack_file(other / "snd.pck", [loud, quiet])
+    (other / "BGM (1).30000").write_bytes(b"ID3old")
+    modpack.apply(str(out), str(tmp_path / "other"))
+    assert sounds.Pack(str(other / "snd.pck")).data(1) == cut and sounds.Pack(str(other / "snd.pck")).data(0) == loud
+    assert (other / "BGM (1).30000").read_bytes() == b"ID3new music" and (other / "snd.pck.bak").exists()

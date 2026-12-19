@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.5.0 (sounds):
+
+- **Sounds & music**: stars and your own notes for sounds (searchable), **Play all** one after the other,
+  a replaced sound is made as loud as the original, and **Cut my file…** trims your own .wav first.
+- **Mod packs carry sounds and music**: only the sounds you changed go into the pack, not the whole
+  260 MB sound file.
+
 New in 3.4.0 (characters and monsters):
 
 - **Monsters show their picture** in the database, and **How it looks in the game…** opens the animated look

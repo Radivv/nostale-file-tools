@@ -2062,3 +2062,15 @@ MSG.update({'Colour of #{} changed - press Save to write the file.': 'Couleur de
                                                                                    '; les fichiers arrivent '
                                                                                    'un à un…',
  'Your name for {} {} (empty = none):': 'Votre nom pour {} {} (vide = aucun) :'})
+
+UI.update({'Cut': 'Couper',
+ 'Cut my file…': 'Couper mon fichier…',
+ 'End at second:': 'Fin à la seconde :',
+ 'Note': 'Note',
+ 'Note…': 'Note…',
+ 'Only favourites': 'Favoris seulement',
+ 'Play all': 'Tout lire',
+ 'Same loudness as the original': "Même volume que l'original",
+ 'Stop the run': 'Arrêter la lecture',
+ 'What is this sound? (your own note)': 'Quel est ce son ? (votre note)'})
+MSG.update({'The file is {} s long. Start at second:': 'Le fichier dure {} s. Début à la seconde :'})

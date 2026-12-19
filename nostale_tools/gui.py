@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import glob
+import json
 import os
 import queue
 import re
@@ -19,7 +20,7 @@ import sys
 import threading
 import tkinter as tk
 import webbrowser
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox, ttk, simpledialog
 
 from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
@@ -3248,7 +3249,11 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
                 shutil.copy2(target, target + ".bak")
             if in_pack:
                 with open(new_file, "rb") as f:
-                    self.sound_pack.replace({int(path[4:]): f.read()})
+                    data = f.read()
+                match = getattr(self, "_sound_match", None)
+                if match is None or match.get():           # as loud as the sound it replaces
+                    data = sounds.match_volume(data, self.sound_pack.data(int(path[4:])))
+                self.sound_pack.replace({int(path[4:]): data})
             else:
                 shutil.copyfile(new_file, target + ".tmp")
                 os.replace(target + ".tmp", target)
@@ -3262,6 +3267,70 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
         self._sound_cache = None
         self.status.set(f"Replaced the sound with {os.path.basename(new_file)} (the original is kept as .bak)")
         return True
+
+    def sound_notes(self) -> dict:
+        """Own stars and notes for sounds: {"snd.pck/ 3018": {"fav": True, "note": "yeti"}}."""
+        if getattr(self, "_sound_notes", None) is None:
+            try:
+                with open(os.path.join(CACHE, "sound_notes.json"), encoding="utf-8") as f:
+                    self._sound_notes = json.load(f)
+            except (OSError, ValueError):
+                self._sound_notes = {}
+        return self._sound_notes
+
+    def sound_notes_save(self) -> None:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(os.path.join(CACHE, "sound_notes.json"), "w", encoding="utf-8") as f:
+            json.dump(self._sound_notes, f, ensure_ascii=False)
+
+    def sound_ms(self, path: str) -> int:
+        """How long a sound plays, in milliseconds (a guess of 3 s for music the tool cannot measure)."""
+        from . import sounds
+        try:
+            if path.startswith("pck:"):
+                info = sounds.wav_info(self.sound_pack.data(int(path[4:])))
+            else:
+                with open(path, "rb") as f:
+                    info = sounds.wav_info(f.read(200_000_000))
+            return int(info["seconds"] * 1000) + 250 if info else 3000
+        except Exception:  # noqa: BLE001
+            return 3000
+
+    def cut_sound_file(self, src: str | None = None, start: float | None = None, end: float | None = None,
+                       out: str | None = None):
+        """Cut one of your own .wav files to a part of it and save that as a new file."""
+        from . import sounds
+        src = src or filedialog.askopenfilename(title=T("Your sound file"), filetypes=[("WAV", "*.wav")])
+        if not src:
+            return None
+        with open(src, "rb") as f:
+            data = f.read()
+        info = sounds.wav_info(data)
+        if not info:
+            messagebox.showerror("Sound", "This sound needs a .wav file.")
+            return None
+        if start is None:
+            start = simpledialog.askfloat(T("Cut"), M(f"The file is {info['seconds']:.2f} s long. Start at second:"),
+                                          initialvalue=0.0, minvalue=0.0, parent=self)
+            if start is None:
+                return None
+            end = simpledialog.askfloat(T("Cut"), T("End at second:"), initialvalue=round(info["seconds"], 2),
+                                        minvalue=0.0, parent=self)
+            if end is None:
+                return None
+        try:
+            cut = sounds.trim(data, start, end)
+        except ValueError as e:
+            messagebox.showerror("Sound", str(e))
+            return None
+        out = out or filedialog.asksaveasfilename(defaultextension=".wav", filetypes=[("WAV", "*.wav")],
+                                                  initialfile=os.path.splitext(os.path.basename(src))[0] + "_cut.wav")
+        if not out:
+            return None
+        with open(out, "wb") as f:
+            f.write(cut)
+        self.status.set(f"Saved {os.path.basename(out)}")
+        return out
 
     def export_sounds(self) -> None:
         """Writes every sound of snd.pck as a .wav file into a folder you pick."""
@@ -3291,11 +3360,13 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
             return
         win = tk.Toplevel(self, bg=BG)
         win.title(T("Sounds & music"))
-        win.geometry("640x560")
+        win.geometry("820x600")
         top = tk.Frame(win, bg=BG)
         top.pack(fill="x", padx=14, pady=10)
         tk.Label(top, text=T("Sounds & music"), bg=BG, fg=TEXT, font=(UI, 14, "bold")).pack(side="left")
         flt = tk.StringVar()
+        only_fav, v_match = tk.BooleanVar(value=False), tk.BooleanVar(value=True)
+        notes = self.sound_notes()
         ttk.Entry(top, textvariable=flt, width=20).pack(side="right")
         tk.Label(top, text=T("Filter"), bg=BG, fg=DIM, font=(UI, 10)).pack(side="right", padx=6)
         bar = tk.Frame(win, bg=BG)
@@ -3303,25 +3374,41 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
         now = tk.Label(bar, text=T("Double-click a file to play it."), bg=BG, fg=DIM, font=(UI, 10))
         box = tk.Frame(win, bg=BG)
         box.pack(fill="both", expand=True, padx=14)
-        tree = ttk.Treeview(box, columns=("file", "size"), show="headings", selectmode="browse")
+        tree = ttk.Treeview(box, columns=("fav", "file", "size", "note"), show="headings", selectmode="browse")
+        tree.heading("fav", text="★")
         tree.heading("file", text=T("File"))
         tree.heading("size", text=T("Size"))
-        tree.column("file", width=460)
-        tree.column("size", width=90, anchor="e")
+        tree.heading("note", text=T("Note"))
+        tree.column("fav", width=30, anchor="center")
+        tree.column("file", width=380)
+        tree.column("size", width=80, anchor="e")
+        tree.column("note", width=240)
         sb = ttk.Scrollbar(box, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
         tree.pack(side="left", fill="both", expand=True)
         paths = dict(files)
 
+        def key_of(name: str) -> str:
+            path = paths[name]
+            if path.startswith("pck:"):                     # the sound number stays the same after an update
+                i = int(path[4:])
+                sid = self.sound_pack.entries[i][1]
+                return f"snd:{sid}" if sid >= 0 else f"snd:#{i}"
+            return os.path.basename(path)
+
         def fill(*_):
             tree.delete(*tree.get_children())
             q = flt.get().strip().lower()
             for n, (name, path) in enumerate(files):
-                if q and q not in name.lower():
+                info = notes.get(key_of(name), {})
+                if only_fav.get() and not info.get("fav"):
+                    continue
+                if q and q not in name.lower() and q not in info.get("note", "").lower():
                     continue
                 size = f"{self.sound_size(path) / 1024:,.0f} kB"
-                tree.insert("", "end", iid=name, values=(name, size), tags=("odd",) if n % 2 else ())
+                tree.insert("", "end", iid=name, values=("★" if info.get("fav") else "", name, size,
+                                                         info.get("note", "")), tags=("odd",) if n % 2 else ())
 
         def play(*_):
             sel = tree.selection()
@@ -3359,6 +3446,61 @@ class App(CharMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
             return done
         self.button(bar, "Replace…", swap, None, "Small.TButton").pack(side="left", padx=6)
         win.swap = swap
+
+        def mark(fav=None, note=None, ask=False):
+            sel = tree.selection()
+            if not sel:
+                now.configure(text=T("Pick a file first."))
+                return False
+            info = notes.setdefault(key_of(sel[0]), {})
+            if ask:
+                note = simpledialog.askstring(T("Note"), T("What is this sound? (your own note)"),
+                                              initialvalue=info.get("note", ""), parent=win)
+                if note is None:
+                    return False
+            if note is not None:
+                info["note"] = note.strip()[:80]
+            else:
+                info["fav"] = (not info.get("fav")) if fav is None else fav
+            self.sound_notes_save()
+            keep = sel[0]
+            fill()
+            if tree.exists(keep):
+                tree.selection_set(keep)
+            return True
+
+        def play_all():
+            """One after the other from the picked row; Stop ends it."""
+            win.auto = not getattr(win, "auto", False)
+            b_all.configure(text=T("Stop the run") if win.auto else T("Play all"))
+            if win.auto:
+                play()
+                win.after(self.sound_ms(paths[tree.selection()[0]]) if tree.selection() else 800, run_next)
+
+        def run_next():
+            if not getattr(win, "auto", False) or not win.winfo_exists():
+                return
+            kids = tree.get_children()
+            sel = tree.selection()
+            if not kids or not sel or kids.index(sel[0]) == len(kids) - 1:
+                win.auto = False
+                b_all.configure(text=T("Play all"))
+                return
+            step(1)
+            win.after(self.sound_ms(paths[tree.selection()[0]]), run_next)
+        bar2 = tk.Frame(win, bg=BG)
+        bar2.pack(side="bottom", fill="x", padx=14)
+        b_all = self.button(bar2, "Play all", play_all, None, "Small.TButton")
+        b_all.pack(side="left")
+        self.button(bar2, "★", lambda: mark(), None, "Small.TButton").pack(side="left", padx=6)
+        self.button(bar2, "Note…", lambda: mark(ask=True), None, "Small.TButton").pack(side="left")
+        for text, var, cmd in (("Only favourites", only_fav, fill), ("Same loudness as the original", v_match, None)):
+            tk.Checkbutton(bar2, text=T(text), variable=var, command=cmd, bg=BG, fg=TEXT, selectcolor=FIELD,
+                           activebackground=BG, activeforeground=TEXT, highlightthickness=0, bd=0,
+                           font=(UI, 9)).pack(side="left", padx=8)
+        self.button(bar2, "Cut my file…", lambda: self.cut_sound_file(), None, "Small.TButton").pack(side="right")
+        win.mark, win.play_all, win.only_fav, win.v_match, win.fill = mark, play_all, only_fav, v_match, fill
+        self._sound_match = v_match
         if getattr(self, "sound_pack", None):
             self.button(bar, "Export sounds…", self.export_sounds, None, "Small.TButton").pack(side="right")
         now.pack(side="left", padx=12)

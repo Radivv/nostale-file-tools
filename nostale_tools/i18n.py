@@ -1347,6 +1347,18 @@ MSG_PL.update({'Colour of #{} changed - press Save to write the file.': 'Zmienio
                                                                                    'po kolei…',
  'Your name for {} {} (empty = none):': 'Twoja nazwa dla: {} {} (puste = brak):'})
 
+PL.update({'Cut': 'Przycinanie',
+ 'Cut my file…': 'Przytnij mój plik…',
+ 'End at second:': 'Koniec w sekundzie:',
+ 'Note': 'Notatka',
+ 'Note…': 'Notatka…',
+ 'Only favourites': 'Tylko ulubione',
+ 'Play all': 'Odtwarzaj po kolei',
+ 'Same loudness as the original': 'Głośność jak w oryginale',
+ 'Stop the run': 'Zatrzymaj odsłuch',
+ 'What is this sound? (your own note)': 'Co to za dźwięk? (Twoja notatka)'})
+MSG_PL.update({'The file is {} s long. Start at second:': 'Plik trwa {} s. Początek w sekundzie:'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

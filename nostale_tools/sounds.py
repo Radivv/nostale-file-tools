@@ -132,3 +132,70 @@ class Pack:
         os.replace(tmp, target)
         if target == self.path:
             self.entries = new_entries
+
+
+# ---------------------------------------------------------------- .wav helpers (16-bit PCM)
+def wav_info(data: bytes) -> dict | None:
+    """{channels, rate, bits, start, size, seconds} of a RIFF/WAVE file, or None when it is not plain PCM."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return None
+    p, fmt = 12, None
+    while p + 8 <= len(data):
+        tag, size = data[p:p + 4], struct.unpack_from("<I", data, p + 4)[0]
+        if tag == b"fmt ":
+            kind, ch, rate, _, _, bits = struct.unpack_from("<HHIIHH", data, p + 8)
+            fmt = (kind, ch, rate, bits)
+        elif tag == b"data" and fmt:
+            kind, ch, rate, bits = fmt
+            size = min(size, len(data) - p - 8)
+            step = ch * bits // 8
+            return {"pcm": kind == 1, "channels": ch, "rate": rate, "bits": bits, "start": p + 8, "size": size,
+                    "seconds": size / (rate * step) if rate and step else 0.0}
+        p += 8 + size + (size & 1)
+    return None
+
+
+def _rebuild(data: bytes, info: dict, body: bytes) -> bytes:
+    head = bytearray(data[:info["start"]])
+    struct.pack_into("<I", head, info["start"] - 4, len(body))
+    out = bytes(head) + body
+    return out[:4] + struct.pack("<I", len(out) - 8) + out[8:]
+
+
+def trim(data: bytes, start: float = 0.0, end: float | None = None) -> bytes:
+    """Cut a .wav to the part between two times in seconds."""
+    info = wav_info(data)
+    if not info:
+        raise ValueError("not a .wav file")
+    step = info["channels"] * info["bits"] // 8
+    a = max(0, int(start * info["rate"])) * step
+    b = info["size"] if end is None else min(info["size"], int(end * info["rate"]) * step)
+    if b <= a:
+        raise ValueError("the end must be after the start")
+    return _rebuild(data, info, data[info["start"] + a:info["start"] + b])
+
+
+def loudness(data: bytes) -> float:
+    """Average level (RMS) of a 16-bit PCM .wav, 0 when it cannot be measured."""
+    info = wav_info(data)
+    if not info or not info["pcm"] or info["bits"] != 16 or info["size"] < 2:
+        return 0.0
+    n = info["size"] // 2
+    step = max(1, n // 20000)                             # a sample of the samples is plenty
+    vals = struct.unpack_from(f"<{n}h", data, info["start"])[::step]
+    return (sum(v * v for v in vals) / len(vals)) ** 0.5
+
+
+def match_volume(data: bytes, reference: bytes) -> bytes:
+    """data made about as loud as reference (both 16-bit PCM); returned unchanged when that is not possible."""
+    have, want = loudness(data), loudness(reference)
+    info = wav_info(data)
+    if not have or not want or not info:
+        return data
+    k = want / have
+    n = info["size"] // 2
+    vals = struct.unpack_from(f"<{n}h", data, info["start"])
+    peak = max(1, max(abs(v) for v in vals))
+    k = min(k, 32767 / peak)                              # never clip
+    body = struct.pack(f"<{n}h", *(int(v * k) for v in vals))
+    return _rebuild(data, info, body + data[info["start"] + n * 2:info["start"] + info["size"]])
