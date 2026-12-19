@@ -73,7 +73,7 @@ const NAVOF = {"cells": "maps", "overview": "maps", "world": "maps", "edit": "da
 const NAV = ["home","explorer","gallery","maps","database","search","client","about"];
 const q = new URLSearchParams(location.search).get("lang");
 const nav2 = (navigator.language || "en").toLowerCase().slice(0, 2);
-const L = TEXT[q] ? q : (TEXT[nav2] ? nav2 : "en");
+const L = TEXT[q] ? q : "en";      // English unless a language is picked
 const LANGS = {en:"English", pl:"Polski", de:"Deutsch", fr:"Français"};
 const X = TEXT[L], S = X.s, DIR = L === "en" ? "" : L + "/";
 document.documentElement.lang = L;
