@@ -1,9 +1,17 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.14.0 (editing the client):
+
+- **Texts of the game window** (More tools): every button, menu, window title and message of the client
+  (`conststring.dat` in `NScliData_<language>.NOS`, about 7900 texts), with a second language beside it,
+  search, **find and replace**, "only texts still as in the other language", and a warning when a new text
+  lost a `%d` / `%s` / `{0}` mark. The Explorer now also reads these files in the right code page (Polish,
+  Czech, Turkish letters).
+- **Fonts of the game**: put your own .ttf in place of one of the game's fonts, and back.
+- The "map for Unity" export was taken out again.
+
 New in 3.13.0:
 
-- **Map for Unity** also writes the **walk grid** (`walk.png`, a flat picture under the map, switched off at
-  first) and **empty objects for portals, monsters and NPCs** of your server world - places for your own prefabs.
 - **Explorer** marks the files you changed (compared with the `.bak`) with ✎ and an accent colour.
 - **Gallery page of several mod packs** - one web page with a card for every pack (picture, author,
   description, changes, check code).

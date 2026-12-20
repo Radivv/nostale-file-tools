@@ -9,7 +9,6 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog
 
 from . import i18n, maps, models, zlibnos
-from .unity_script import write_unity
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -25,8 +24,7 @@ G = _Theme()
 
 class Map2Mixin:
     MAP2_TOOLS = [("Block the cells under objects…", "map_block_under"), ("Monster heat map…", "map_heat"),
-                  ("Big picture with grid and labels…", "map_print"), ("Where players cannot get…", "map_reach"),
-                  ("Map for Unity (models + scene)…", "map_export_unity")]
+                  ("Big picture with grid and labels…", "map_print"), ("Where players cannot get…", "map_reach")]
 
     # ------------------------------------------------------------------ 12
     def map_block_under(self, confirm: bool = True) -> int:
@@ -176,40 +174,6 @@ class Map2Mixin:
         if out:
             save_png(out)
         return win
-
-    # ------------------------------------------------------------------ 19
-    def map_export_unity(self, out_dir: str | None = None):
-        """Every model of the map once as OBJ, scene.json with where each object stands, and an editor script
-        that builds the map in Unity from it."""
-        if not getattr(self, "mp_scene", None):
-            messagebox.showinfo("Map", "Load the maps and open a map first.")
-            return None
-        out_dir = out_dir or filedialog.askdirectory(title=T("Folder for the Unity export"))
-        if not out_dir:
-            return None
-        mid, scene = self.mp_id, self.mp_scene
-        out = os.path.join(out_dir, f"NosTaleMap{mid}")
-        self.busy(True, M(f"Writing map {mid} for Unity…"))
-
-        w = self._world() if hasattr(self, "_world") else None
-        marks = []
-        for kind, key, num in (("portals", "portal", "to_map"), ("monsters", "monster", "vnum"), ("npcs", "npc", "vnum")):
-            marks += [(key, o[num], o["x"], o["y"]) for o in (w or {}).get(kind, []) if o["map"] == mid]
-
-        def work():
-            return out, write_unity(out, mid, scene, self.model_get, self.model_texture, self.mp_cells, marks)
-        self.run_bg("map_unity", work)
-        return out
-
-    def _done_map_unity(self, result, err) -> None:
-        self.busy(False)
-        if err:
-            messagebox.showerror("Map", str(err))
-            return
-        out, res = result
-        self.map_unity_result = res
-        self.status.set(M(f"Saved {os.path.basename(out)}: {res['objects']} objects, {res['models']} models - copy "
-                          f"the folder into Assets and use the menu NosTale, Import map scene"))
 
     # ------------------------------------------------------------------ 21
     def unused_models(self) -> list[int]:

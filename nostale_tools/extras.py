@@ -237,16 +237,17 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
-    "3.13.0": ["Map for Unity now also brings the walk grid (a flat picture you can switch on) and empty objects "
-               "where portals, monsters and NPCs of your server world stand.",
-               "Explorer: files you changed are marked with ✎ (compared with the .bak), and a gallery page for "
+    "3.14.0": ["Texts of the game window: every button, menu and message of the client, with a second language "
+               "beside it, search, find and replace, and a check of the %d / %s marks.",
+               "Fonts of the game: put your own font in place of the game's (and back)."],
+    "3.13.0": ["Explorer: files you changed are marked with ✎ (compared with the .bak), and a gallery page for "
                "several mod packs."],
     "3.12.0": ["Server: fill a box with monsters in one go (only on walkable cells), and a list of all bosses with "
                "the maps where they stand."],
     "3.11.0": ["Mod packs: look at every change of a pack before applying it, and make smaller packs (only texts, "
                "only game data, only pictures and maps).",
                "Maps: where players cannot get from the portals (cut-off cells, monsters and NPCs on blocked "
-               "cells), and a map for Unity: every model, the scene and an import script.",
+               "cells).",
                "Characters: specialist card names next to the morph looks.",
                "Command line: sounds and report."],
     "3.10.0": ["Maps: block the walkable cells under trees and houses in one go, monster heat map, big picture "

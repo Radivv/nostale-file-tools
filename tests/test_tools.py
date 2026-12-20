@@ -1517,32 +1517,6 @@ def test_reach_from_portals():
     assert bad == [("monster", 4, 1, "cut off"), ("npc", 2, 0, "blocked")]
 
 
-def test_unity_export(tmp_path):
-    import json
-    from types import SimpleNamespace
-    from nostale_tools import models, unity_script
-    m = models.Model.__new__(models.Model)
-    m.pos, m.uv = [(0, 0, 0), (1, 0, 0), (0, 1, 0)], [(0, 0), (1, 0), (0, 1)]
-    m.groups = [[0, 1, 2]]
-    m.objects = [{"pos": (0, 0, 0), "quat": (0, 0, 0, 32767), "scale": (1, 1, 1), "parts": [(-1, 0, 0)]}]
-    nodes = [SimpleNamespace(key=5, pos=[1, 2, 3], quat=[0, 0, 0, 32767], scale=0.5, color=bytes([10, 20, 30, 255])),
-             SimpleNamespace(key=5, pos=[4, 5, 6], quat=[0, 32767, 0, 0], scale=1.0, color=bytes([255] * 4)),
-             SimpleNamespace(key=9, pos=[0, 0, 0], quat=[0, 0, 0, 32767], scale=1.0, color=bytes([255] * 4))]
-    scene = SimpleNamespace(objects=lambda: [(n, [], None) for n in nodes], model_key=lambda n: n.key)
-    import struct
-    from nostale_tools import maps
-    cells = maps.Cells(struct.pack("<hh", 2, 1) + bytes([0, 1]))
-    res = unity_script.write_unity(str(tmp_path / "u"), 7, scene, lambda k: m if k == 5 else None, None, cells, [("monster", 24, 4, 6)])
-    assert res == {"objects": 2, "models": 1, "missing": 1}
-    sc = json.load(open(tmp_path / "u" / "scene.json"))
-    assert sc["map"] == 7 and sc["objects"][0]["pos"] == [1, 2, 3] and sc["objects"][1]["rot"] == [0, 1.0, 0, 0]
-    assert abs(sc["objects"][0]["color"][0] - 30 / 255) < 1e-9
-    assert sc["marks"] == [{"kind": "monster", "number": 24, "x": 2.0, "z": 3.0}]
-    assert sc["walk"]["w"] == 2 and sc["walk"]["flags"] == "AAE=" and (tmp_path / "u" / "walk.png").exists()
-    assert (tmp_path / "u" / "models" / "model_5.obj").exists()
-    assert "MenuItem" in (tmp_path / "u" / "Editor" / "NosTaleMapImport.cs").read_text()
-
-
 def test_spawn_zone_and_bosses():
     from nostale_tools import maps, world
     import struct
@@ -1552,3 +1526,22 @@ def test_spawn_zone_and_bosses():
     assert all(m["x"] > 0 and m["map"] == 3 and m["vnum"] == 24 for m in got) and (1, 1) not in {(m["x"], m["y"]) for m in got}
     b = world.bosses({"1": {"boss": True, "level": 50, "hp": 9}, "2": {"level": 3}}, {"monsters": [world.monster(5, 1, 1, 1)]})
     assert b == [(1, 50, 9, [5])]
+
+
+def test_client_texts():
+    from nostale_tools import clienttext
+    raw = "0\x0bInfo\r1\x0bOk\r2\x0bPrzerwij\r\r".encode("cp1250")
+    c = clienttext.ConstStrings(raw, "pl")
+    assert c.items() == [("0", "Info"), ("1", "Ok"), ("2", "Przerwij")] and c.to_bytes() == raw
+    assert c.set("2", "Przerwać") and c.get("2") == "Przerwać" and c.changed
+    assert not c.set("1", "日本")          # not in the Polish code page: refused, nothing changed
+    assert c.get("1") == "Ok"
+    assert c.set("9", "Nowy")
+    assert c.to_bytes() == "0\x0bInfo\r1\x0bOk\r2\x0bPrzerwać\r9\x0bNowy\r\r".encode("cp1250")
+    assert clienttext.ConstStrings(c.to_bytes(), "pl").get("9") == "Nowy"
+
+
+def test_client_text_marks():
+    from nostale_tools.clienttext import marks_ok
+    assert marks_ok("Gold: %d (%s)", "Złoto: %s (%d)") and marks_ok("{0} won", "{0} wygrał")
+    assert not marks_ok("Gold: %d", "Złoto") and not marks_ok("{0}", "{1}")

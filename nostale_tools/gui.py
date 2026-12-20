@@ -34,6 +34,7 @@ from .gui_maps import MapMixin
 from .gui_maps2 import Map2Mixin
 from .gui_reports2 import Report2Mixin
 from .gui_program import ProgramMixin
+from .gui_clienttext import ClientTextMixin, FontsMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_reports import ReportMixin
@@ -142,10 +143,11 @@ def human(n: float) -> str:
     return ""
 
 
-def text_encoding(name: str) -> str:
+def text_encoding(name: str, archive: str = "") -> str:
     low = name.lower()
+    arc = os.path.basename(archive).lower()
     for code, enc in names.ENCODINGS.items():
-        if f"_{code}_" in low:
+        if f"_{code}_" in low or arc.startswith(f"nsclidata_{code}."):   # conststring.dat of NScliData_PL ...
             return enc
     return "cp1252" if low.startswith("_code_") or low.startswith("const") else "cp1250"
 
@@ -156,7 +158,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(ProgramMixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -960,7 +962,7 @@ class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, R
         if not self.ex_kind:
             raw = nos.decode(e)
             self.pv_nl = "\r\n" if b"\r\n" in raw else "\r" if b"\r" in raw else "\n"
-            text = raw.decode(text_encoding(e.name), "replace").replace("\r\n", "\n").replace("\r", "\n")
+            text = raw.decode(text_encoding(e.name, self.ex_path), "replace").replace("\r\n", "\n").replace("\r", "\n")
             self.pv_title.configure(text=f"{e.name}   ·   {text.count(chr(10)) + 1:,} lines   ·   editable")
             self.pv_apply.pack(side="left")
             self.pv_import.pack(side="left", padx=6)
@@ -997,7 +999,7 @@ class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, R
             return
         e = self.ex_entries[self.pv_idx]
         text = self.pv_text.get("1.0", "end-1c")
-        enc = text_encoding(e.name)
+        enc = text_encoding(e.name, self.ex_path)
         try:
             plain = text.replace("\n", self.pv_nl).encode(enc)
         except UnicodeEncodeError as ex:
