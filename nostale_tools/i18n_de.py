@@ -3304,3 +3304,59 @@ UI.update({'Characters: specialist card names next to the morph looks.': 'Figure
                                                                                                                                                'und '
                                                                                                                                                'Karten).'})
 MSG.update({})
+
+UI.update({'+ Zone of monsters': '+ Monsterzone',
+ 'Bosses': 'Bosse',
+ 'Bosses…': 'Bosse…',
+ 'Every monster the game files mark as a boss, and the maps where your server world places it (- = nowhere yet; raids and events place bosses on their own).': 'Jedes '
+                                                                                                                                                               'Monster, '
+                                                                                                                                                               'das '
+                                                                                                                                                               'die '
+                                                                                                                                                               'Spieldateien '
+                                                                                                                                                               'als '
+                                                                                                                                                               'Boss '
+                                                                                                                                                               'markieren, '
+                                                                                                                                                               'und '
+                                                                                                                                                               'die '
+                                                                                                                                                               'Karten, '
+                                                                                                                                                               'auf '
+                                                                                                                                                               'denen '
+                                                                                                                                                               'deine '
+                                                                                                                                                               'Serverwelt '
+                                                                                                                                                               'es '
+                                                                                                                                                               'platziert '
+                                                                                                                                                               '(- '
+                                                                                                                                                               '= '
+                                                                                                                                                               'noch '
+                                                                                                                                                               'nirgends; '
+                                                                                                                                                               'Raids '
+                                                                                                                                                               'und '
+                                                                                                                                                               'Events '
+                                                                                                                                                               'setzen '
+                                                                                                                                                               'Bosse '
+                                                                                                                                                               'selbst).',
+ 'Server: fill a box with monsters in one go (only on walkable cells), and a list of all bosses with the maps where they stand.': 'Server: '
+                                                                                                                                  'ein '
+                                                                                                                                  'Rechteck '
+                                                                                                                                  'auf '
+                                                                                                                                  'einmal '
+                                                                                                                                  'mit '
+                                                                                                                                  'Monstern '
+                                                                                                                                  'füllen '
+                                                                                                                                  '(nur '
+                                                                                                                                  'auf '
+                                                                                                                                  'begehbaren '
+                                                                                                                                  'Feldern) '
+                                                                                                                                  'und '
+                                                                                                                                  'eine '
+                                                                                                                                  'Liste '
+                                                                                                                                  'aller '
+                                                                                                                                  'Bosse '
+                                                                                                                                  'mit '
+                                                                                                                                  'ihren '
+                                                                                                                                  'Karten.',
+ 'Zone of monsters': 'Monsterzone',
+ 'maps': 'Karten'})
+MSG.update({'How many monsters {} in this box?': 'Wie viele Monster {} in diesem Rechteck?',
+ '{} monsters placed on walkable cells of the box': '{} Monster auf begehbaren Feldern des Rechtecks '
+                                                    'platziert'})

@@ -9,7 +9,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox
 
-from . import analysis, gameedit, i18n
+from . import analysis, gameedit, i18n, world
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -26,7 +26,7 @@ G = _Theme()
 class Report2Mixin:
     REPORT2_TOOLS = [("Difficulty by level…", "open_difficulty"), ("Quests with a wrong goal…", "open_quest_goals"),
                      ("Loot by level…", "open_economy"), ("Check the shops…", "open_shop_check"),
-                     ("Bestiary page (HTML)…", "export_bestiary")]
+                     ("Bestiary page (HTML)…", "export_bestiary"), ("Bosses…", "open_bosses")]
 
     def _gd_ok(self) -> bool:
         if not self._need_db():
@@ -145,3 +145,14 @@ class Report2Mixin:
             except Exception:  # noqa: BLE001
                 pass
         return out, len(mons)
+
+    # ------------------------------------------------------------------ 59
+    def open_bosses(self):
+        if not self._gd_ok():
+            return None
+        w = self._world()
+        rows = [(v, self._mname(v), lv, hp, ", ".join(map(str, maps_)) or "-")
+                for v, lv, hp, maps_ in world.bosses(self.gd["monsters"], w)]
+        return self._list_window("Bosses", "Every monster the game files mark as a boss, and the maps where your server "
+                                 "world places it (- = nowhere yet; raids and events place bosses on their own).",
+                                 ("vnum", "name", "level", "HP", "maps"), (80, 320, 70, 110, 180), rows, "monsters")

@@ -3572,3 +3572,66 @@ UI.update({'Characters: specialist card names next to the morph looks.': 'Person
                                                                                                                                                'et '
                                                                                                                                                'cartes).'})
 MSG.update({})
+
+UI.update({'+ Zone of monsters': '+ Zone de monstres',
+ 'Bosses': 'Boss',
+ 'Bosses…': 'Boss…',
+ 'Every monster the game files mark as a boss, and the maps where your server world places it (- = nowhere yet; raids and events place bosses on their own).': 'Chaque '
+                                                                                                                                                               'monstre '
+                                                                                                                                                               'marqué '
+                                                                                                                                                               'boss '
+                                                                                                                                                               'dans '
+                                                                                                                                                               'les '
+                                                                                                                                                               'fichiers '
+                                                                                                                                                               'du '
+                                                                                                                                                               'jeu, '
+                                                                                                                                                               'et '
+                                                                                                                                                               'les '
+                                                                                                                                                               'cartes '
+                                                                                                                                                               'où '
+                                                                                                                                                               'votre '
+                                                                                                                                                               'monde '
+                                                                                                                                                               'serveur '
+                                                                                                                                                               'le '
+                                                                                                                                                               'place '
+                                                                                                                                                               '(- '
+                                                                                                                                                               '= '
+                                                                                                                                                               'nulle '
+                                                                                                                                                               'part '
+                                                                                                                                                               '; '
+                                                                                                                                                               'raids '
+                                                                                                                                                               'et '
+                                                                                                                                                               'événements '
+                                                                                                                                                               'placent '
+                                                                                                                                                               'eux-mêmes '
+                                                                                                                                                               'les '
+                                                                                                                                                               'boss).',
+ 'Server: fill a box with monsters in one go (only on walkable cells), and a list of all bosses with the maps where they stand.': 'Serveur '
+                                                                                                                                  ': '
+                                                                                                                                  'remplir '
+                                                                                                                                  'un '
+                                                                                                                                  'rectangle '
+                                                                                                                                  'de '
+                                                                                                                                  'monstres '
+                                                                                                                                  "d'un "
+                                                                                                                                  'coup '
+                                                                                                                                  '(seulement '
+                                                                                                                                  'sur '
+                                                                                                                                  'les '
+                                                                                                                                  'cases '
+                                                                                                                                  'praticables), '
+                                                                                                                                  'et '
+                                                                                                                                  'la '
+                                                                                                                                  'liste '
+                                                                                                                                  'de '
+                                                                                                                                  'tous '
+                                                                                                                                  'les '
+                                                                                                                                  'boss '
+                                                                                                                                  'avec '
+                                                                                                                                  'leurs '
+                                                                                                                                  'cartes.',
+ 'Zone of monsters': 'Zone de monstres',
+ 'maps': 'cartes'})
+MSG.update({'How many monsters {} in this box?': 'Combien de monstres {} dans ce rectangle ?',
+ '{} monsters placed on walkable cells of the box': '{} monstres placés sur les cases praticables du '
+                                                    'rectangle'})

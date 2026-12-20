@@ -350,3 +350,30 @@ def merge(base: dict, extra: dict) -> int:
             base["recipes"].append(r)
             added += 1
     return added
+
+
+def spawn_zone(cells, map_id: int, box: tuple[int, int, int, int], vnum: int, count: int, seed: int = 0,
+               taken: set | None = None) -> list[dict]:
+    """count monsters on random walkable cells inside box (x0, y0, x1, y1), never two on one cell."""
+    import random
+    from .maps import BLOCKED
+    x0, y0, x1, y1 = box
+    x0, x1 = sorted((max(0, x0), min(cells.w - 1, x1)))
+    y0, y1 = sorted((max(0, y0), min(cells.h - 1, y1)))
+    taken = set(taken or ())
+    free = [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)
+            if not cells.cells[y * cells.w + x] & BLOCKED and (x, y) not in taken]
+    rnd = random.Random(seed)
+    rnd.shuffle(free)
+    return [monster(map_id, x, y, vnum, rnd.randrange(8)) for x, y in free[:count]]
+
+
+def bosses(monsters: dict, world: dict | None) -> list[tuple]:
+    """(vnum, level, hp, maps where the server world places it) of every boss of monster data."""
+    where: dict[int, set] = {}
+    for m in (world or {}).get("monsters", []):
+        where.setdefault(int(m["vnum"]), set()).add(m["map"])
+    out = [(int(v), int(m.get("level") or 0), int(m.get("hp") or 0), sorted(where.get(int(v), ())))
+           for v, m in monsters.items() if m.get("boss")]
+    out.sort(key=lambda t: (t[1], t[0]))
+    return out

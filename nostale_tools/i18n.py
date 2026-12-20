@@ -2677,6 +2677,62 @@ PL.update({'Characters: specialist card names next to the morph looks.': 'Postac
                                                                                                                                                'mapy).'})
 MSG_PL.update({})
 
+PL.update({'+ Zone of monsters': '+ Strefa potworów',
+ 'Bosses': 'Bossowie',
+ 'Bosses…': 'Bossowie…',
+ 'Every monster the game files mark as a boss, and the maps where your server world places it (- = nowhere yet; raids and events place bosses on their own).': 'Każdy '
+                                                                                                                                                               'potwór '
+                                                                                                                                                               'oznaczony '
+                                                                                                                                                               'w '
+                                                                                                                                                               'plikach '
+                                                                                                                                                               'gry '
+                                                                                                                                                               'jako '
+                                                                                                                                                               'boss '
+                                                                                                                                                               'i '
+                                                                                                                                                               'mapy, '
+                                                                                                                                                               'na '
+                                                                                                                                                               'których '
+                                                                                                                                                               'stawia '
+                                                                                                                                                               'go '
+                                                                                                                                                               'Twój '
+                                                                                                                                                               'świat '
+                                                                                                                                                               'serwera '
+                                                                                                                                                               '(- '
+                                                                                                                                                               '= '
+                                                                                                                                                               'jeszcze '
+                                                                                                                                                               'nigdzie; '
+                                                                                                                                                               'rajdy '
+                                                                                                                                                               'i '
+                                                                                                                                                               'eventy '
+                                                                                                                                                               'stawiają '
+                                                                                                                                                               'bossów '
+                                                                                                                                                               'same).',
+ 'Server: fill a box with monsters in one go (only on walkable cells), and a list of all bosses with the maps where they stand.': 'Serwer: '
+                                                                                                                                  'wypełnij '
+                                                                                                                                  'prostokąt '
+                                                                                                                                  'potworami '
+                                                                                                                                  'jednym '
+                                                                                                                                  'ruchem '
+                                                                                                                                  '(tylko '
+                                                                                                                                  'na '
+                                                                                                                                  'polach '
+                                                                                                                                  'do '
+                                                                                                                                  'chodzenia) '
+                                                                                                                                  'oraz '
+                                                                                                                                  'lista '
+                                                                                                                                  'wszystkich '
+                                                                                                                                  'bossów '
+                                                                                                                                  'z '
+                                                                                                                                  'mapami, '
+                                                                                                                                  'na '
+                                                                                                                                  'których '
+                                                                                                                                  'stoją.',
+ 'Zone of monsters': 'Strefa potworów',
+ 'maps': 'mapy'})
+MSG_PL.update({'How many monsters {} in this box?': 'Ile potworów {} w tym prostokącie?',
+ '{} monsters placed on walkable cells of the box': 'Postawiono {} potworów na polach do chodzenia w '
+                                                    'prostokącie'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -203,6 +203,7 @@ Good to know:
 ## Start
 
 - **Windows:** download `NosTaleFileTools.exe` from [Releases](https://github.com/Radivv/nostale-file-tools/releases) and run it.
+- **Linux:** download `NosTaleFileTools-linux` from the same page, `chmod +x` it and run it.
 - **With Python:** `git clone https://github.com/Radivv/nostale-file-tools`, then double-click **`NosTaleFileTools.pyw`** or run `python -m nostale_tools`.
 
 The database is built once per language (a few seconds) and kept in `~/.nostale_file_tools`.

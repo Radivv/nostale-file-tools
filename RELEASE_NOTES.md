@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.12.0 (server, Linux):
+
+- **Zone of monsters** in the server world: drag a box on the map, say how many - they are put on random
+  walkable cells (never two on one cell).
+- **Bosses**: every boss of the game files, its level, HP and the maps where your server world places it.
+- A **Linux build** (`NosTaleFileTools-linux`) next to the Windows .exe.
+
 New in 3.11.0 (mod packs, maps, Unity):
 
 - **Look at a mod pack before applying it**: every record, text line (now → after), picture and sound it

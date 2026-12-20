@@ -39,3 +39,20 @@ jobs:
             gh release create "v$ver" dist/NosTaleFileTools.exe --title "NosTale File Tools $ver" \
               --notes-file RELEASE_NOTES.md --target "$GITHUB_SHA"
           fi
+  linux:
+    needs: exe
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name NosTaleFileTools-linux NosTaleFileTools.pyw
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python -c "import nostale_tools; print(nostale_tools.__version__)")
+          tag="${{ github.event.release.tag_name }}"
+          gh release upload "${tag:-v$ver}" dist/NosTaleFileTools-linux --clobber

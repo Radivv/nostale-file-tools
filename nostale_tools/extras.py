@@ -237,6 +237,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.12.0": ["Server: fill a box with monsters in one go (only on walkable cells), and a list of all bosses with "
+               "the maps where they stand."],
     "3.11.0": ["Mod packs: look at every change of a pack before applying it, and make smaller packs (only texts, "
                "only game data, only pictures and maps).",
                "Maps: where players cannot get from the portals (cut-off cells, monsters and NPCs on blocked "

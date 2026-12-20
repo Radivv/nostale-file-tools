@@ -10,7 +10,7 @@ import re
 import sys
 import threading
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from . import (backup, bulk, checks, datedit, effects, gameedit, history, mappoints, maps, names, nos, npctalk, patchguard, refs,
                transfer, world, zlibnos)
@@ -854,7 +854,7 @@ class ToolsMixin:
         map_name.pack(side="left", padx=(0, 14))
         v_tool = tk.StringVar(value="select")
         for key, label in (("select", "Select / move"), ("portal", "+ Portal"), ("monster", "+ Monster"),
-                           ("npc", "+ NPC")):
+                           ("npc", "+ NPC"), ("zone", "+ Zone of monsters")):
             tk.Radiobutton(tools, text=T(label), value=key, variable=v_tool, indicatoron=False, bg=G.FIELD,
                            fg=G.TEXT, selectcolor=G.ACCENT, activebackground=G.FIELD, activeforeground=G.TEXT,
                            bd=0, padx=10, pady=4, font=(G.UI, 9, "bold")).pack(side="left", padx=2)
@@ -1055,6 +1055,9 @@ class ToolsMixin:
             except ValueError:
                 num = 1
             m = st["map"]
+            if tool == "zone":                         # drag a box, the monsters come when the mouse is let go
+                st["zone"] = (x, y)
+                return
             if tool == "portal":
                 W["portals"].append(world.portal(m, x, y, num if num in self.mp_entries_tc else m, x, y))
                 st["sel"] = ("portals", len(W["portals"]) - 1)
@@ -1069,6 +1072,15 @@ class ToolsMixin:
             show_form()
 
         def drag(e):
+            if v_tool.get() == "zone" and st.get("zone"):
+                x, y = cell_at(e)
+                ox, oy = st["off"]
+                z = st["zoom"]
+                cv.delete("zonebox")
+                a, b = st["zone"]
+                cv.create_rectangle(ox + min(a, x) * z, oy + min(b, y) * z, ox + (max(a, x) + 1) * z,
+                                    oy + (max(b, y) + 1) * z, outline=G.RED, dash=(4, 3), width=2, tags="zonebox")
+                return
             if v_tool.get() != "select" or not st["sel"] or not st["drag"]:
                 return
             x, y = cell_at(e)
@@ -1081,9 +1093,39 @@ class ToolsMixin:
                     redraw()
 
         def up(e):
+            if v_tool.get() == "zone" and st.get("zone"):
+                cv.delete("zonebox")
+                a, b = st.pop("zone")
+                x, y = cell_at(e)
+                fill_zone((a, b, x, y))
+                return
             if st["drag"]:
                 st["drag"] = False
                 show_form()
+
+        def fill_zone(box, count=None):
+            if st["cells"] is None:
+                return []
+            try:
+                num = int(v_new.get())
+            except ValueError:
+                num = 1
+            if count is None:
+                count = simpledialog.askinteger(T("Zone of monsters"), M(f"How many monsters {num} in this box?"),
+                                                initialvalue=8, minvalue=1, maxvalue=500, parent=win)
+            if not count:
+                return []
+            taken = {(o["x"], o["y"]) for _, _, o in world.on_map(W, st["map"])}
+            new = world.spawn_zone(st["cells"], st["map"], box, num, count, seed=len(W["monsters"]), taken=taken)
+            W["monsters"] += new
+            if new:
+                st["sel"] = ("monsters", len(W["monsters"]) - 1)
+                touched()
+            redraw()
+            show_form()
+            self.status.set(M(f"{len(new)} monsters placed on walkable cells of the box"))
+            return new
+        win.fill_zone = fill_zone
 
         def pick_row(e=None):
             sel = tree.selection()

@@ -1533,3 +1533,14 @@ def test_unity_export(tmp_path):
     assert abs(sc["objects"][0]["color"][0] - 30 / 255) < 1e-9
     assert (tmp_path / "u" / "models" / "model_5.obj").exists()
     assert "MenuItem" in (tmp_path / "u" / "Editor" / "NosTaleMapImport.cs").read_text()
+
+
+def test_spawn_zone_and_bosses():
+    from nostale_tools import maps, world
+    import struct
+    c = maps.Cells(struct.pack("<hh", 4, 4) + bytes([1, 0, 0, 0] * 4))
+    got = world.spawn_zone(c, 3, (0, 0, 3, 3), 24, 20, seed=1, taken={(1, 1)})
+    assert len(got) == 11 and len({(m["x"], m["y"]) for m in got}) == 11
+    assert all(m["x"] > 0 and m["map"] == 3 and m["vnum"] == 24 for m in got) and (1, 1) not in {(m["x"], m["y"]) for m in got}
+    b = world.bosses({"1": {"boss": True, "level": 50, "hp": 9}, "2": {"level": 3}}, {"monsters": [world.monster(5, 1, 1, 1)]})
+    assert b == [(1, 50, 9, [5])]
