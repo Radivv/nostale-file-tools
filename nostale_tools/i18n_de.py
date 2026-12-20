@@ -4589,3 +4589,197 @@ UI.update({'A skill against monsters, prices that stand out with a suggested pri
                                                                                'auf Polnisch auf der '
                                                                                'Projektseite.'})
 MSG.update({})
+
+UI.update({'Changes': 'Änderungen',
+ 'Check the whole game…': 'Ganzes Spiel prüfen…',
+ 'Everything you changed or added (compared with the .bak files) is checked like a player meets it: names and descriptions in every language, icons, prices, drops, prizes, where monsters stand, new maps. Double-click a row to open it.': 'Alles, '
+                                                                                                                                                                                                                                             'was '
+                                                                                                                                                                                                                                             'du '
+                                                                                                                                                                                                                                             'geändert '
+                                                                                                                                                                                                                                             'oder '
+                                                                                                                                                                                                                                             'hinzugefügt '
+                                                                                                                                                                                                                                             'hast '
+                                                                                                                                                                                                                                             '(verglichen '
+                                                                                                                                                                                                                                             'mit '
+                                                                                                                                                                                                                                             'den '
+                                                                                                                                                                                                                                             '.bak-Dateien), '
+                                                                                                                                                                                                                                             'wird '
+                                                                                                                                                                                                                                             'so '
+                                                                                                                                                                                                                                             'geprüft, '
+                                                                                                                                                                                                                                             'wie '
+                                                                                                                                                                                                                                             'ein '
+                                                                                                                                                                                                                                             'Spieler '
+                                                                                                                                                                                                                                             'es '
+                                                                                                                                                                                                                                             'sieht: '
+                                                                                                                                                                                                                                             'Namen '
+                                                                                                                                                                                                                                             'und '
+                                                                                                                                                                                                                                             'Beschreibungen '
+                                                                                                                                                                                                                                             'in '
+                                                                                                                                                                                                                                             'jeder '
+                                                                                                                                                                                                                                             'Sprache, '
+                                                                                                                                                                                                                                             'Symbole, '
+                                                                                                                                                                                                                                             'Preise, '
+                                                                                                                                                                                                                                             'Drops, '
+                                                                                                                                                                                                                                             'Belohnungen, '
+                                                                                                                                                                                                                                             'wo '
+                                                                                                                                                                                                                                             'Monster '
+                                                                                                                                                                                                                                             'stehen, '
+                                                                                                                                                                                                                                             'neue '
+                                                                                                                                                                                                                                             'Karten. '
+                                                                                                                                                                                                                                             'Doppelklick '
+                                                                                                                                                                                                                                             'öffnet '
+                                                                                                                                                                                                                                             'eine '
+                                                                                                                                                                                                                                             'Zeile.',
+ 'Fix what can be fixed': 'Beheben, was geht',
+ 'Game versions': 'Spielversionen',
+ 'Game versions (what an update changed)…': 'Spielversionen (was ein Update geändert hat)…',
+ 'Is my mod ready?': 'Ist mein Mod fertig?',
+ 'Is my mod ready?…': 'Ist mein Mod fertig?…',
+ 'Keep a version first, then compare.': 'Behalte zuerst eine Version, dann vergleiche.',
+ 'Keep this game version now': 'Diese Spielversion jetzt behalten',
+ 'List of my changes (for players)…': 'Liste meiner Änderungen (für Spieler)…',
+ 'List of my changes…': 'Liste meiner Änderungen…',
+ 'No drops': 'Keine Drops',
+ 'No price': 'Kein Preis',
+ 'No prize': 'Keine Belohnung',
+ 'No walkable cells': 'Keine begehbaren Felder',
+ 'No way in': 'Kein Zugang',
+ 'Not ready: fix the red rows first.': 'Nicht fertig: zuerst die roten Zeilen beheben.',
+ 'Not translated': 'Nicht übersetzt',
+ 'Nothing changed yet (no .bak files, or they are the same as the game files).': 'Noch nichts geändert '
+                                                                                 '(keine .bak-Dateien, oder '
+                                                                                 'sie gleichen den '
+                                                                                 'Spieldateien).',
+ 'Page for the team (HTML)…': 'Seite für das Team (HTML)…',
+ 'Ready, with warnings to look at.': 'Fertig, mit Warnungen zum Ansehen.',
+ 'Ready.': 'Fertig.',
+ 'Stands nowhere': 'Steht nirgends',
+ 'Text too long': 'Text zu lang',
+ 'The data and text files of the game are kept after every update (and when you press Keep). Compare any two: what the update added, changed or took away, and where it touched something you changed yourself.': 'Die '
+                                                                                                                                                                                                                  'Daten- '
+                                                                                                                                                                                                                  'und '
+                                                                                                                                                                                                                  'Textdateien '
+                                                                                                                                                                                                                  'des '
+                                                                                                                                                                                                                  'Spiels '
+                                                                                                                                                                                                                  'werden '
+                                                                                                                                                                                                                  'nach '
+                                                                                                                                                                                                                  'jedem '
+                                                                                                                                                                                                                  'Update '
+                                                                                                                                                                                                                  'behalten '
+                                                                                                                                                                                                                  '(und '
+                                                                                                                                                                                                                  'wenn '
+                                                                                                                                                                                                                  'du '
+                                                                                                                                                                                                                  'Behalten '
+                                                                                                                                                                                                                  'drückst). '
+                                                                                                                                                                                                                  'Vergleiche '
+                                                                                                                                                                                                                  'zwei '
+                                                                                                                                                                                                                  'beliebige: '
+                                                                                                                                                                                                                  'was '
+                                                                                                                                                                                                                  'das '
+                                                                                                                                                                                                                  'Update '
+                                                                                                                                                                                                                  'hinzugefügt, '
+                                                                                                                                                                                                                  'geändert '
+                                                                                                                                                                                                                  'oder '
+                                                                                                                                                                                                                  'entfernt '
+                                                                                                                                                                                                                  'hat '
+                                                                                                                                                                                                                  'und '
+                                                                                                                                                                                                                  'wo '
+                                                                                                                                                                                                                  'es '
+                                                                                                                                                                                                                  'etwas '
+                                                                                                                                                                                                                  'berührt, '
+                                                                                                                                                                                                                  'das '
+                                                                                                                                                                                                                  'du '
+                                                                                                                                                                                                                  'selbst '
+                                                                                                                                                                                                                  'geändert '
+                                                                                                                                                                                                                  'hast.',
+ 'This version is kept already.': 'Diese Version ist schon behalten.',
+ 'Wrong goal': 'Falsches Ziel',
+ 'added': 'hinzugefügt',
+ 'can be fixed': 'behebbar',
+ 'drops nothing': 'lässt nichts fallen',
+ 'every cell is blocked': 'jedes Feld ist gesperrt',
+ 'first start': 'erster Start',
+ 'gives no prize': 'gibt keine Belohnung',
+ 'kept by hand': 'von Hand behalten',
+ 'modified': 'geändert',
+ 'newer': 'neuer',
+ 'no map of the server world uses it': 'keine Karte der Serverwelt nutzt es',
+ 'no name': 'kein Name',
+ 'no portal of the server world leads here': 'kein Portal der Serverwelt führt hierher',
+ 'older': 'älter',
+ 'taken away': 'entfernt',
+ 'the INDEX or VNUM line is damaged': 'die Zeile INDEX oder VNUM ist beschädigt',
+ 'the game files now': 'die Spieldateien jetzt',
+ 'you changed it too': 'du hast es auch geändert'})
+MSG.update({'Game version kept ({})': 'Spielversion behalten ({})',
+ 'Game version kept for later comparisons ({})': 'Spielversion für spätere Vergleiche behalten ({})',
+ 'drop chance {} %': 'Dropchance {} %',
+ 'drops item {}, which does not exist': 'lässt Gegenstand {} fallen, den es nicht gibt',
+ 'hunts monster {}, which does not exist': 'jagt Monster {}, das es nicht gibt',
+ 'icon {} is not in NSipData': 'Symbol {} ist nicht in NSipData',
+ 'level {} to {}': 'Stufe {} bis {}',
+ 'next quest {} does not exist': 'nächste Quest {} gibt es nicht',
+ 'no description in {}': 'keine Beschreibung in {}',
+ 'no name in {}': 'kein Name in {}',
+ 'price {} - shops give it away or cannot sell it': 'Preis {} - Läden verschenken es oder können es nicht '
+                                                    'verkaufen',
+ 'the name has {} letters (more than {} may not fit)': 'der Name hat {} Zeichen (mehr als {} passt '
+                                                       'vielleicht nicht)',
+ 'the {} description has {} letters': 'die {}-Beschreibung hat {} Zeichen',
+ 'the {} name is still “{}”': 'der {}-Name ist noch „{}“',
+ 'wants item {}, which does not exist': 'will Gegenstand {}, den es nicht gibt',
+ '{} new, {} changed, {} taken away': '{} neu, {} geändert, {} entfernt',
+ '{} problems fixed - press Save to write the files': '{} Probleme behoben - Speichern schreibt die Dateien',
+ '{}: {} new, {} changed': '{}: {} neu, {} geändert'})
+
+UI.update({'Game versions: the game files are kept after every update; compare any two and see where an update touched your own changes.': 'Spielversionen: '
+                                                                                                                                 'die '
+                                                                                                                                 'Spieldateien '
+                                                                                                                                 'werden '
+                                                                                                                                 'nach '
+                                                                                                                                 'jedem '
+                                                                                                                                 'Update '
+                                                                                                                                 'behalten; '
+                                                                                                                                 'vergleiche '
+                                                                                                                                 'zwei '
+                                                                                                                                 'und '
+                                                                                                                                 'sieh, '
+                                                                                                                                 'wo '
+                                                                                                                                 'ein '
+                                                                                                                                 'Update '
+                                                                                                                                 'deine '
+                                                                                                                                 'Änderungen '
+                                                                                                                                 'berührt.',
+ 'Is my mod ready?: everything you changed is checked like a player meets it (names in every language, icons, prices, drops, prizes, monsters, maps), with fixes and a page for the team.': 'Ist '
+                                                                                                                                                                                            'mein '
+                                                                                                                                                                                            'Mod '
+                                                                                                                                                                                            'fertig?: '
+                                                                                                                                                                                            'alles '
+                                                                                                                                                                                            'Geänderte '
+                                                                                                                                                                                            'wird '
+                                                                                                                                                                                            'geprüft '
+                                                                                                                                                                                            'wie '
+                                                                                                                                                                                            'ein '
+                                                                                                                                                                                            'Spieler '
+                                                                                                                                                                                            'es '
+                                                                                                                                                                                            'sieht '
+                                                                                                                                                                                            '(Namen '
+                                                                                                                                                                                            'in '
+                                                                                                                                                                                            'jeder '
+                                                                                                                                                                                            'Sprache, '
+                                                                                                                                                                                            'Symbole, '
+                                                                                                                                                                                            'Preise, '
+                                                                                                                                                                                            'Drops, '
+                                                                                                                                                                                            'Belohnungen, '
+                                                                                                                                                                                            'Monster, '
+                                                                                                                                                                                            'Karten), '
+                                                                                                                                                                                            'mit '
+                                                                                                                                                                                            'Reparatur '
+                                                                                                                                                                                            'und '
+                                                                                                                                                                                            'Seite '
+                                                                                                                                                                                            'für '
+                                                                                                                                                                                            'das '
+                                                                                                                                                                                            'Team.',
+ 'List of your changes for players, made by itself.': 'Liste deiner Änderungen für Spieler, automatisch '
+                                                      'erstellt.'})
+MSG.update({})

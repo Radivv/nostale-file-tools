@@ -4965,3 +4965,222 @@ UI.update({'A skill against monsters, prices that stand out with a suggested pri
                                                                                'polonais sur la page du '
                                                                                'projet.'})
 MSG.update({})
+
+UI.update({'Changes': 'Modifications',
+ 'Check the whole game…': 'Vérifier tout le jeu…',
+ 'Everything you changed or added (compared with the .bak files) is checked like a player meets it: names and descriptions in every language, icons, prices, drops, prizes, where monsters stand, new maps. Double-click a row to open it.': 'Tout '
+                                                                                                                                                                                                                                             'ce '
+                                                                                                                                                                                                                                             'que '
+                                                                                                                                                                                                                                             'vous '
+                                                                                                                                                                                                                                             'avez '
+                                                                                                                                                                                                                                             'changé '
+                                                                                                                                                                                                                                             'ou '
+                                                                                                                                                                                                                                             'ajouté '
+                                                                                                                                                                                                                                             '(par '
+                                                                                                                                                                                                                                             'rapport '
+                                                                                                                                                                                                                                             'aux '
+                                                                                                                                                                                                                                             '.bak) '
+                                                                                                                                                                                                                                             'est '
+                                                                                                                                                                                                                                             'vérifié '
+                                                                                                                                                                                                                                             'comme '
+                                                                                                                                                                                                                                             'un '
+                                                                                                                                                                                                                                             'joueur '
+                                                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                                                             'verra '
+                                                                                                                                                                                                                                             ': '
+                                                                                                                                                                                                                                             'noms '
+                                                                                                                                                                                                                                             'et '
+                                                                                                                                                                                                                                             'descriptions '
+                                                                                                                                                                                                                                             'dans '
+                                                                                                                                                                                                                                             'chaque '
+                                                                                                                                                                                                                                             'langue, '
+                                                                                                                                                                                                                                             'icônes, '
+                                                                                                                                                                                                                                             'prix, '
+                                                                                                                                                                                                                                             'butins, '
+                                                                                                                                                                                                                                             'récompenses, '
+                                                                                                                                                                                                                                             'où '
+                                                                                                                                                                                                                                             'sont '
+                                                                                                                                                                                                                                             'les '
+                                                                                                                                                                                                                                             'monstres, '
+                                                                                                                                                                                                                                             'nouvelles '
+                                                                                                                                                                                                                                             'cartes. '
+                                                                                                                                                                                                                                             'Double-clic '
+                                                                                                                                                                                                                                             'pour '
+                                                                                                                                                                                                                                             'ouvrir '
+                                                                                                                                                                                                                                             'une '
+                                                                                                                                                                                                                                             'ligne.',
+ 'Fix what can be fixed': "Corriger ce qui peut l'être",
+ 'Game versions': 'Versions du jeu',
+ 'Game versions (what an update changed)…': "Versions du jeu (ce qu'une mise à jour a changé)…",
+ 'Is my mod ready?': 'Mon mod est-il prêt ?',
+ 'Is my mod ready?…': 'Mon mod est-il prêt ?…',
+ 'Keep a version first, then compare.': "Gardez d'abord une version, puis comparez.",
+ 'Keep this game version now': 'Garder cette version du jeu maintenant',
+ 'List of my changes (for players)…': 'Liste de mes changements (pour les joueurs)…',
+ 'List of my changes…': 'Liste de mes changements…',
+ 'No drops': 'Pas de butin',
+ 'No price': 'Pas de prix',
+ 'No prize': 'Pas de récompense',
+ 'No walkable cells': 'Aucune case praticable',
+ 'No way in': "Pas d'accès",
+ 'Not ready: fix the red rows first.': "Pas prêt : corrigez d'abord les lignes rouges.",
+ 'Not translated': 'Non traduit',
+ 'Nothing changed yet (no .bak files, or they are the same as the game files).': "Rien n'a encore changé "
+                                                                                 '(pas de .bak, ou '
+                                                                                 'identiques aux fichiers du '
+                                                                                 'jeu).',
+ 'Page for the team (HTML)…': "Page pour l'équipe (HTML)…",
+ 'Ready, with warnings to look at.': 'Prêt, avec des avertissements à voir.',
+ 'Ready.': 'Prêt.',
+ 'Stands nowhere': "N'est placé nulle part",
+ 'Text too long': 'Texte trop long',
+ 'The data and text files of the game are kept after every update (and when you press Keep). Compare any two: what the update added, changed or took away, and where it touched something you changed yourself.': 'Les '
+                                                                                                                                                                                                                  'fichiers '
+                                                                                                                                                                                                                  'de '
+                                                                                                                                                                                                                  'données '
+                                                                                                                                                                                                                  'et '
+                                                                                                                                                                                                                  'de '
+                                                                                                                                                                                                                  'textes '
+                                                                                                                                                                                                                  'du '
+                                                                                                                                                                                                                  'jeu '
+                                                                                                                                                                                                                  'sont '
+                                                                                                                                                                                                                  'gardés '
+                                                                                                                                                                                                                  'après '
+                                                                                                                                                                                                                  'chaque '
+                                                                                                                                                                                                                  'mise '
+                                                                                                                                                                                                                  'à '
+                                                                                                                                                                                                                  'jour '
+                                                                                                                                                                                                                  '(et '
+                                                                                                                                                                                                                  'quand '
+                                                                                                                                                                                                                  'vous '
+                                                                                                                                                                                                                  'appuyez '
+                                                                                                                                                                                                                  'sur '
+                                                                                                                                                                                                                  'Garder). '
+                                                                                                                                                                                                                  'Comparez-en '
+                                                                                                                                                                                                                  'deux '
+                                                                                                                                                                                                                  ': '
+                                                                                                                                                                                                                  'ce '
+                                                                                                                                                                                                                  'que '
+                                                                                                                                                                                                                  'la '
+                                                                                                                                                                                                                  'mise '
+                                                                                                                                                                                                                  'à '
+                                                                                                                                                                                                                  'jour '
+                                                                                                                                                                                                                  'a '
+                                                                                                                                                                                                                  'ajouté, '
+                                                                                                                                                                                                                  'changé '
+                                                                                                                                                                                                                  'ou '
+                                                                                                                                                                                                                  'retiré, '
+                                                                                                                                                                                                                  'et '
+                                                                                                                                                                                                                  'où '
+                                                                                                                                                                                                                  'elle '
+                                                                                                                                                                                                                  'touche '
+                                                                                                                                                                                                                  'ce '
+                                                                                                                                                                                                                  'que '
+                                                                                                                                                                                                                  'vous '
+                                                                                                                                                                                                                  'avez '
+                                                                                                                                                                                                                  'modifié.',
+ 'This version is kept already.': 'Cette version est déjà gardée.',
+ 'Wrong goal': 'Mauvais objectif',
+ 'added': 'ajouté',
+ 'can be fixed': 'réparable',
+ 'drops nothing': 'ne lâche rien',
+ 'every cell is blocked': 'chaque case est bloquée',
+ 'first start': 'premier démarrage',
+ 'gives no prize': 'ne donne pas de récompense',
+ 'kept by hand': 'gardée à la main',
+ 'modified': 'modifié',
+ 'newer': 'plus récente',
+ 'no map of the server world uses it': "aucune carte du monde serveur ne l'utilise",
+ 'no name': 'pas de nom',
+ 'no portal of the server world leads here': 'aucun portail du monde serveur ne mène ici',
+ 'older': 'plus ancienne',
+ 'taken away': 'retiré',
+ 'the INDEX or VNUM line is damaged': 'la ligne INDEX ou VNUM est abîmée',
+ 'the game files now': 'les fichiers du jeu maintenant',
+ 'you changed it too': "vous l'avez aussi changé"})
+MSG.update({'Game version kept ({})': 'Version du jeu gardée ({})',
+ 'Game version kept for later comparisons ({})': 'Version du jeu gardée pour comparer plus tard ({})',
+ 'drop chance {} %': 'chance de butin {} %',
+ 'drops item {}, which does not exist': "lâche l'objet {}, qui n'existe pas",
+ 'hunts monster {}, which does not exist': "chasse le monstre {}, qui n'existe pas",
+ 'icon {} is not in NSipData': "l'icône {} n'est pas dans NSipData",
+ 'level {} to {}': 'niveau {} à {}',
+ 'next quest {} does not exist': "la quête suivante {} n'existe pas",
+ 'no description in {}': 'pas de description en {}',
+ 'no name in {}': 'pas de nom en {}',
+ 'price {} - shops give it away or cannot sell it': 'prix {} - les boutiques le donnent ou ne peuvent pas le '
+                                                    'vendre',
+ 'the name has {} letters (more than {} may not fit)': 'le nom a {} lettres (plus de {} risque de ne pas '
+                                                       'tenir)',
+ 'the {} description has {} letters': 'la description {} a {} lettres',
+ 'the {} name is still “{}”': 'le nom {} est encore « {} »',
+ 'wants item {}, which does not exist': "veut l'objet {}, qui n'existe pas",
+ '{} new, {} changed, {} taken away': '{} nouveaux, {} modifiés, {} retirés',
+ '{} problems fixed - press Save to write the files': '{} problèmes corrigés - Enregistrer pour écrire les '
+                                                      'fichiers',
+ '{}: {} new, {} changed': '{} : {} nouveaux, {} modifiés'})
+
+UI.update({'Game versions: the game files are kept after every update; compare any two and see where an update touched your own changes.': 'Versions '
+                                                                                                                                 'du '
+                                                                                                                                 'jeu '
+                                                                                                                                 ': '
+                                                                                                                                 'les '
+                                                                                                                                 'fichiers '
+                                                                                                                                 'sont '
+                                                                                                                                 'gardés '
+                                                                                                                                 'après '
+                                                                                                                                 'chaque '
+                                                                                                                                 'mise '
+                                                                                                                                 'à '
+                                                                                                                                 'jour '
+                                                                                                                                 '; '
+                                                                                                                                 'comparez-en '
+                                                                                                                                 'deux '
+                                                                                                                                 'et '
+                                                                                                                                 'voyez '
+                                                                                                                                 'où '
+                                                                                                                                 'une '
+                                                                                                                                 'mise '
+                                                                                                                                 'à '
+                                                                                                                                 'jour '
+                                                                                                                                 'touche '
+                                                                                                                                 'vos '
+                                                                                                                                 'changements.',
+ 'Is my mod ready?: everything you changed is checked like a player meets it (names in every language, icons, prices, drops, prizes, monsters, maps), with fixes and a page for the team.': 'Mon '
+                                                                                                                                                                                            'mod '
+                                                                                                                                                                                            'est-il '
+                                                                                                                                                                                            'prêt '
+                                                                                                                                                                                            '? '
+                                                                                                                                                                                            ': '
+                                                                                                                                                                                            'tout '
+                                                                                                                                                                                            'ce '
+                                                                                                                                                                                            'que '
+                                                                                                                                                                                            'vous '
+                                                                                                                                                                                            'avez '
+                                                                                                                                                                                            'changé '
+                                                                                                                                                                                            'est '
+                                                                                                                                                                                            'vérifié '
+                                                                                                                                                                                            'comme '
+                                                                                                                                                                                            'un '
+                                                                                                                                                                                            'joueur '
+                                                                                                                                                                                            'le '
+                                                                                                                                                                                            'voit '
+                                                                                                                                                                                            '(noms '
+                                                                                                                                                                                            'dans '
+                                                                                                                                                                                            'chaque '
+                                                                                                                                                                                            'langue, '
+                                                                                                                                                                                            'icônes, '
+                                                                                                                                                                                            'prix, '
+                                                                                                                                                                                            'butins, '
+                                                                                                                                                                                            'récompenses, '
+                                                                                                                                                                                            'monstres, '
+                                                                                                                                                                                            'cartes), '
+                                                                                                                                                                                            'avec '
+                                                                                                                                                                                            'corrections '
+                                                                                                                                                                                            'et '
+                                                                                                                                                                                            'page '
+                                                                                                                                                                                            'pour '
+                                                                                                                                                                                            "l'équipe.",
+ 'List of your changes for players, made by itself.': 'Liste de vos changements pour les joueurs, faite '
+                                                      'toute seule.'})
+MSG.update({})

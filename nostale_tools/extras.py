@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.17.0": ['Is my mod ready?: everything you changed is checked like a player meets it (names in every language, icons, prices, drops, prizes, monsters, maps), with fixes and a page for the team.',
+               'List of your changes for players, made by itself.',
+               'Game versions: the game files are kept after every update; compare any two and see where an update touched your own changes.'],
     "3.16.0": ['New quest and new monster step by step, records saved to a file to give to somebody (text numbers fit themselves in).',
                'A skill against monsters, prices that stand out with a suggested price, NPC dialogs as a tree.',
                'Maps: brush up to 30 cells, rectangle, circle and line, and the cell under the mouse always shown.',

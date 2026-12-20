@@ -45,7 +45,8 @@ class Edit2Mixin:
     def tool_items(self) -> list[tuple[str, object]]:
         out = []
         for group in (self.TOOLS, self.MORE_TOOLS, self.DB_TOOLS, self.EXTRA_TOOLS, self.REPORT_TOOLS,
-                      self.REPORT2_TOOLS, self.CLIENT_TOOLS, self.FONT_TOOLS, self.EDIT2_TOOLS, self.PROGRAM_TOOLS):
+                      self.REPORT2_TOOLS, self.CLIENT_TOOLS, self.FONT_TOOLS, self.EDIT2_TOOLS, self.PROGRAM_TOOLS,
+                      getattr(self, "STAGE2_TOOLS", [])):
             for t in group:
                 if t is not None and hasattr(self, t[1]):
                     out.append((t[0], getattr(self, t[1])))

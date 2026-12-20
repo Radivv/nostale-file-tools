@@ -1,5 +1,17 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.17.0 (road map stages 2 and 3):
+
+- **Is my mod ready?** Everything you changed or added (against the `.bak` files) is checked the way a player
+  meets it: a name and description in every language, still-English names, too long texts, icons, prices,
+  drops of missing items, monsters nobody places, quests without prizes or with a wrong goal, new maps without
+  a name, a way in or walkable cells. Red / yellow / green verdict, double-click opens the record,
+  **Fix what can be fixed** (missing translations get the English text), a **page for the team** (HTML).
+- **List of my changes** for players (Markdown), new and changed records with their names.
+- **Game versions**: the data and text files are kept at the first start and after every game update (or
+  by hand); compare any two - what was added, changed or taken away - with the places where you changed the
+  same record yourself in red.
+
 New in 3.16.0:
 
 - **New quest step by step** (hunting or bringing: target, amount, levels, title and task text, prizes) and

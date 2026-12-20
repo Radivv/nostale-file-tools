@@ -36,6 +36,7 @@ from .gui_reports2 import Report2Mixin
 from .gui_program import ProgramMixin
 from .gui_clienttext import ClientTextMixin, FontsMixin
 from .gui_edit2 import Edit2Mixin
+from .gui_stage2 import Stage2Mixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_reports import ReportMixin
@@ -159,7 +160,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(ProgramMixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -218,6 +219,7 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         self.after(100, self._poll)
         self.after(300, self.load_plugins)
         self.after(900, self.update_notice)
+        self.after(4000, self.versions_auto)
 
     # ======================================================== look
     def _icons(self) -> None:

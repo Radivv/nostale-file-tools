@@ -1729,3 +1729,44 @@ def test_npctalk_graph():
     assert pages[0]["texts"] == ["zts2e"] and pages[1]["tags"] == ["<img=5004>"]
     assert (0, "zts3e", "n_talk", 1) in edges and (0, "zts4e", "shopping", None) in edges
     assert npctalk.layers(pages, edges) == [[0], [1], [2]]
+
+
+def test_modready():
+    from nostale_tools import modready, datedit
+    old = datedit.DatFile(ITEM_DAT)
+    new = datedit.DatFile(ITEM_DAT)
+    new.set(1, "VNUM", 3, 0)
+    new.duplicate(2, 77)
+    added, changed = modready.changed_records(old, new)
+    assert added == ["77"] and changed == ["1"]
+    uk = datedit.LangFile(b"zts3e\tStick\rzts5e\tClub\r")
+    pl = datedit.LangFile(b"zts3e\tStick\r")
+    rows = modready.check("item", new, ["1", "2"], {"uk": uk, "pl": pl}, icon_ids=set())
+    groups = {(r["vnum"], r["group"]) for r in rows}
+    assert ("1", "No price") in groups and ("1", "Not translated") in groups
+    assert ("2", "Missing translation") in groups and any(r["fix"] for r in rows)
+    assert modready.score(rows) in ("error", "warning")
+    log = modready.changelog([("Items", [("77", "Iron Stick")], [("1", "Stick")])], "My mod 1.0")
+    assert "- new: 77 Iron Stick" in log and "## Items" in log
+    assert "Ready" in modready.page(rows, "t", {"a": 1}) or "Not ready" in modready.page(rows, "t", {})
+    m = modready.check_maps([5, 6], {5: "Cave"}, {"portals": [{"to_map": 5}]}, {6: 0})
+    assert {r["group"] for r in m} == {"No name", "No way in", "No walkable cells"}
+
+
+def test_versions(tmp_path):
+    from nostale_tools import versions, nos
+    game = tmp_path / "NostaleData"
+    game.mkdir()
+    def write(text):
+        nos.write_archive(str(game / "NSlangData_UK.NOS"), [nos.Entry(0, "_code_uk_Item.txt", True,
+                                                                     nos.encode_dat(text))])
+    write(b"zts1e\tSword\r")
+    store = tmp_path / "v"
+    a = versions.take(str(game), str(store), "first")
+    assert a and versions.take(str(game), str(store)) is None          # same files: nothing new
+    write(b"zts1e\tBig Sword\rzts2e\tShield\r")
+    import time; time.sleep(1.1)
+    b = versions.take(str(game), str(store), "update")
+    assert b and [v["note"] for v in versions.listing(str(store))] == ["update", "first"]
+    rows = versions.diff(a["path"], b["path"])
+    assert {(r["key"], r["old"] is None) for r in rows} == {("zts1e", False), ("zts2e", True)}
