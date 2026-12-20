@@ -1,174 +1,293 @@
-# NosTale File Tools - plan dalszej pracy (road mapa)
+# NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 20 grudnia 2026, wersja 3.16.0. Plan jest długi - robię go po kolei, etapami. Po każdym etapie:
-testy, tłumaczenia (PL, DE, FR), nowa wersja na GitHubie i program skopiowany na komputer.
+Stan na 20 grudnia 2026, wersja 3.16.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
-Oznaczenia: ⭐ = duża korzyść, 🟢 = łatwe, 🟡 = średnie, 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
+Oznaczenia: ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
 
 ---
 
-## Etap 1 - pewność, że wszystko działa (najpierw)
+## Etap 1 - pewność, że wszystko działa
 
-1. ⭐🟢 Test .exe na Twoim Windowsie (kiedy nie siedzisz przy komputerze): wszystkie strony, zapis, `.bak`,
-   zrzuty ekranu. *Potrzebna Twoja zgoda.*
-2. ⭐🟢 Test instalatora, aktualizacji jednym kliknięciem i przełączania kolorów na Windowsie.
-3. ⭐🟡 Test zmian w samej grze na kliencie bez launchera Gameforge (prywatny serwer).
-4. 🟢 Automatyczny test „klikacz” całego programu po każdej wersji (na serwerze GitHuba, bez Twojego komputera).
-5. 🟢 Zestaw testowych plików gry zrobionych od zera (bez plików Gameforge), żeby testy mogły działać publicznie.
-6. 🟡 Sprawdzenie programu na dużych klientach (wszystkie 32 pliki sprite'ów, wszystkie mapy) - czas i pamięć.
-7. 🟢 Raport „co się zmieniło między wersjami programu” w samym programie (już jest „Co nowego”, dopracować).
+1. ⭐🟢 Test .exe na Twoim Windowsie, kiedy nie siedzisz przy komputerze: wszystkie strony, zapis, `.bak`, zrzuty ekranu (*potrzebna Twoja zgoda*).
+2. ⭐🟢 Test instalatora, odinstalowania i skrótów w menu Start.
+3. ⭐🟢 Test aktualizacji jednym kliknięciem (przy następnej wersji).
+4. 🟢 Test przełączania jasnych / ciemnych kolorów z ponownym uruchomieniem.
+5. ⭐🟡 Test zmian w samej grze na kliencie bez launchera Gameforge (prywatny serwer).
+6. 🟢 Automatyczny „klikacz” całego programu na serwerze GitHuba po każdej wersji.
+7. 🟢 Własne testowe pliki gry zrobione od zera (bez plików Gameforge), żeby testy mogły działać publicznie.
+8. 🟡 Test na pełnym kliencie: wszystkie 32 pliki sprite'ów, wszystkie mapy, wszystkie tekstury - czas i pamięć.
+9. 🟢 Test na starszym komputerze (słaby procesor, mało pamięci) - co trzeba przyspieszyć.
+10. 🟢 Test na Windows 10 i Windows 11, różne skalowania ekranu (100 %, 125 %, 150 %).
+11. 🟢 Test z polskimi literami w ścieżce folderu gry (np. „Pulpit\Gry\NosTale ś”).
+12. 🟢 Test z folderem gry tylko do odczytu (Program Files) - jasny komunikat, co zrobić.
+13. 🟢 Sprawdzenie wszystkich tłumaczeń (PL, DE, FR) - brakujące napisy w oknach.
+14. 🟡 Test wersji na Linuxa na kilku systemach (Ubuntu, Mint, Fedora).
+15. 🟢 Lista znanych problemów na stronie projektu.
+
+---
 
 ## Etap 2 - sprawdzanie moda przed wydaniem
 
-8. ⭐🟢 Jeden raport „Czy mój mod jest gotowy”: brakujące nazwy, złe numery, questy bez nagród, dropy
-   nieistniejących przedmiotów, sklepy z błędami, mapy bez portali - wszystko w jednym oknie z „Pokaż”.
-9. 🟢 Ocena czerwony / żółty / zielony przy każdym problemie (błąd, ostrzeżenie, w porządku).
-10. 🟢 Naprawa jednym kliknięciem tam, gdzie się da (np. brakująca nazwa = skopiuj z angielskiego).
-11. 🟡 Sprawdzenie zgodności z serwerem: porównanie z bazą serwera (SQL) przed wydaniem.
-12. 🟢 Raport do pliku HTML - do pokazania komuś z ekipy.
+16. ⭐🟢 Jeden raport „Czy mój mod jest gotowy”: brakujące nazwy, złe numery, questy bez nagród, dropy nieistniejących przedmiotów, sklepy z błędami, mapy bez portali.
+17. 🟢 Ocena czerwony / żółty / zielony przy każdym problemie.
+18. 🟢 Przycisk „Pokaż” przy każdym problemie - skok do rekordu, mapy albo tekstu.
+19. 🟢 Naprawa jednym kliknięciem tam, gdzie się da (np. brakująca nazwa = kopia z angielskiego).
+20. 🟢 Sprawdzanie tylko tego, co zmieniłeś (szybko), albo całej gry (dokładnie).
+21. 🟡 Zgodność z serwerem: porównanie z bazą serwera (SQL) przed wydaniem.
+22. 🟢 Raport do pliku HTML - do pokazania komuś z ekipy.
+23. 🟢 Sprawdzenie, czy każdy nowy przedmiot ma ikonę, nazwę i opis we wszystkich językach.
+24. 🟢 Sprawdzenie, czy każdy nowy potwór gdzieś stoi i coś dropi.
+25. 🟢 Sprawdzenie, czy każda nowa mapa ma nazwę, portale i pola do chodzenia.
+26. 🟡 Sprawdzenie długości tekstów - czy zmieszczą się w oknie gry.
+27. 🟢 Lista zmian moda (changelog) wygenerowana sama z historii zmian.
 
-## Etap 3 - porównanie z nową wersją gry
+---
 
-13. ⭐🟡 Po aktualizacji Gameforge: co zmienili w przedmiotach, potworach, umiejętnościach, questach, tekstach
-    (lista „było → jest”).
-14. 🟡 Które Twoje zmiany zderzają się z ich zmianami (ten sam przedmiot zmieniony przez Ciebie i przez nich).
-15. 🟡 Przeniesienie Twoich zmian na nową wersję jednym przyciskiem (tam, gdzie nie ma zderzeń).
-16. 🟢 Archiwum wersji klienta: zapis „zdjęcia” danych po każdej aktualizacji, do porównań później.
+## Etap 3 - nowa wersja gry od Gameforge
+
+28. ⭐🟡 Po aktualizacji: co zmienili w przedmiotach, potworach, umiejętnościach, questach, tekstach - lista „było → jest”.
+29. 🟡 Które Twoje zmiany zderzają się z ich zmianami.
+30. 🟡 Przeniesienie Twoich zmian na nową wersję jednym przyciskiem (tam, gdzie nie ma zderzeń).
+31. 🟢 Archiwum wersji klienta: zapis danych po każdej aktualizacji.
+32. 🟢 Nowe ikony, mapy i potwory z aktualizacji w osobnej liście „nowości w grze”.
+33. 🟡 Porównanie dwóch dowolnych wersji z archiwum.
+34. 🟢 Ostrzeżenie na starcie: „gra została zaktualizowana - sprawdź mod”.
+35. 🟡 Porównanie klientów różnych krajów (np. PL i DE): co jest tylko w jednym.
+
+---
 
 ## Etap 4 - przedmioty i ekwipunek
 
-17. ⭐🟡 Edytor skrzynek z losowymi nagrodami (co wypada, z jaką szansą, ile sztuk).
-18. 🟡 Edytor zestawów (bonus za cały set, jeśli dane są w plikach klienta).
-19. 🟢 Podgląd przedmiotu w wielu wersjach ulepszenia (+0 do +10) obok siebie.
-20. 🟢 Generator serii przedmiotów: np. 10 broni na poziomy 10-100 z rosnącymi statystykami.
-21. 🟡 Podgląd wyglądu przedmiotu na postaci (broń, zbroja, kapelusz) przy edycji.
-22. 🟢 Kopiowanie statystyk z jednego przedmiotu na wiele (już są szablony - dodać „na zaznaczone”).
-23. 🟢 Wyszukiwarka przedmiotów po statystykach („broń, poziom 40-50, obrażenia powyżej 300”).
+36. ⭐🟡 Edytor skrzynek z losowymi nagrodami (co wypada, z jaką szansą, ile sztuk).
+37. 🟡 Edytor zestawów (bonus za cały set, jeśli dane są w plikach klienta).
+38. 🟢 Podgląd przedmiotu w wersjach ulepszenia +0 do +10 obok siebie.
+39. 🟢 Generator serii: np. 10 broni na poziomy 10-100 z rosnącymi statystykami.
+40. 🟡 Podgląd wyglądu przedmiotu na postaci przy edycji.
+41. 🟢 Kopiowanie statystyk z jednego przedmiotu na wiele zaznaczonych.
+42. 🟢 Wyszukiwarka po statystykach („broń, poziom 40-50, obrażenia powyżej 300”).
+43. 🟢 Edytor kostiumów i ich czasu ważności (7 dni, 30 dni, na stałe).
+44. 🟡 Edytor run i kamieni ulepszeń (szanse, koszty) - jeśli dane są w kliencie.
+45. 🟢 Edytor jedzenia i mikstur: ile leczy, jak szybko, ograniczenia.
+46. 🟢 Lista przedmiotów bez ikony, bez opisu, bez ceny.
+47. 🟡 Edytor przedmiotów sklepu za monety (item mall) z podglądem kategorii.
+48. 🟢 Edytor wędek, ryb i nagród z łowienia (jest częściowo - dopracować).
+49. 🟢 Grupowa zmiana poziomu wymaganego dla przedmiotów.
+50. 🟡 Kreator nowej broni krok po kroku (wygląd, statystyki, ikona, nazwa, cena).
+51. 🟡 Kreator nowego kostiumu krok po kroku.
+52. 🟢 Eksport karty przedmiotu jako obrazek PNG (do pokazania na Discordzie / Facebooku).
+
+---
 
 ## Etap 5 - potwory i walka
 
-24. ⭐🟡 Edytor efektów potwora (BCard) z opisem po polsku, co robi każdy efekt.
-25. 🟢 Szybki balans całej mapy: wszystkie potwory z mapy na poziom X jednym ruchem.
-26. 🟡 Symulacja walki: gracz klasy X z bronią Y przeciw potworowi - ile trwa walka, ile obrażeń dostaje gracz.
-27. 🟢 Lista „potwory za mocne / za słabe jak na swój poziom”.
-28. 🟡 Edytor umiejętności potworów (które używa, jak często).
-29. 🟢 Wykres XP i złota na godzinę na każdej mapie.
+53. ⭐🟡 Edytor efektów potwora z opisem po polsku, co robi każdy efekt.
+54. 🟢 Balans całej mapy: wszystkie potwory z mapy na poziom X jednym ruchem.
+55. 🟡 Symulacja walki: gracz klasy X z bronią Y przeciw potworowi - czas walki, obrażenia gracza.
+56. 🟢 Lista „potwory za mocne / za słabe jak na swój poziom”.
+57. 🟡 Edytor umiejętności potworów (które używa, jak często).
+58. 🟢 Wykres XP i złota na godzinę na każdej mapie.
+59. 🟡 Kreator bossa: mocniejsza wersja potwora z większym HP, dropem i nazwą.
+60. 🟢 Grupowa zmiana szans dropu jednego przedmiotu u wszystkich potworów.
+61. 🟢 Lista „co dropi ten potwór i ile to warte” z sortowaniem.
+62. 🟡 Edytor zachowania: zasięg wykrywania, agresja, szybkość, odradzanie.
+63. 🟢 Porównanie potworów jednej rodziny (np. wszystkie lisy) w tabeli.
+64. 🟡 Odporności na żywioły dla całej grupy potworów naraz.
+65. 🟢 Mapa „gdzie farmić przedmiot X” (który potwór, na której mapie).
 
-## Etap 6 - umiejętności i efekty
+---
 
-30. 🔴 Podgląd efektów umiejętności (animacje z NSeffData) - wymaga rozszyfrowania formatu.
-31. 🔴 Podmiana efektu umiejętności na inny / własny.
-32. 🟡 Edytor drzewka umiejętności klasy (co odblokowuje co).
-33. 🟢 Porównanie umiejętności dwóch klas / kart specjalisty obok siebie.
-34. 🟡 Edytor kart specjalisty (SP): umiejętności, przemiana, punkty.
+## Etap 6 - umiejętności, efekty, buffy
 
-## Etap 7 - questy i fabuła
+66. 🔴 Podgląd efektów umiejętności (animacje z NSeffData).
+67. 🔴 Podmiana efektu umiejętności na inny lub własny.
+68. 🟡 Edytor drzewka umiejętności klasy (co odblokowuje co).
+69. 🟢 Porównanie umiejętności dwóch klas / kart specjalisty obok siebie.
+70. 🟡 Edytor kart specjalisty: umiejętności, przemiana, punkty.
+71. 🟢 Edytor buffów z opisem efektów po polsku.
+72. 🟢 Lista buffów nieużywanych przez żadną umiejętność ani przedmiot.
+73. 🟡 Kreator nowej umiejętności krok po kroku (z istniejącej).
+74. 🟢 Zmiana czasu odnowienia / kosztu MP wielu umiejętności naraz.
+75. 🟡 Podgląd ikony umiejętności w pasku gry.
 
-35. ⭐🟡 Edytor linii questów jako drzewko (kolejność questów, rozgałęzienia) - jak dialogi.
-36. 🟡 Kreator questów rozmowy i „idź do miejsca” (obecnie: polowanie i przyniesienie).
-37. 🟢 Edytor nagród questów (qstprize) z nazwami przedmiotów.
-38. 🟡 Kreator dialogu NPC od zera (strony, przyciski) prosto z drzewka.
-39. 🟢 Sprawdzenie dialogów: przyciski prowadzące donikąd, puste strony.
-40. 🟡 Edytor aktów i scenariusza (tutorial) z podglądem.
+---
+
+## Etap 7 - questy, dialogi, fabuła
+
+76. ⭐🟡 Linie questów jako drzewko (kolejność, rozgałęzienia).
+77. 🟡 Kreator questów rozmowy i „idź do miejsca” (są: polowanie i przyniesienie).
+78. 🟢 Edytor nagród questów z nazwami przedmiotów.
+79. 🟡 Kreator dialogu NPC od zera prosto z drzewka.
+80. 🟢 Sprawdzenie dialogów: przyciski prowadzące donikąd, puste strony.
+81. 🟡 Edytor aktów i scenariusza (tutorial) z podglądem.
+82. 🟢 Kopiowanie całej linii questów pod nowe numery.
+83. 🟢 Lista questów według poziomu - czy każdy poziom ma questy.
+84. 🟡 Edytor questów dziennych i tygodniowych.
+85. 🟢 Podgląd okna questa tak, jak w grze (tytuł, zadanie, nagroda).
+86. 🟡 Podpinanie questa do NPC w świecie serwera jednym kliknięciem.
+
+---
 
 ## Etap 8 - mapy
 
-41. ⭐🟡 Minimapa: generowanie obrazka minimapy z mapy i wstawienie do klienta (jeśli format pozwoli).
-42. 🟡 Zaznaczanie wielu obiektów prostokątem i przesuwanie / obracanie grupy.
-43. 🟢 Lista obiektów mapy z wyszukiwarką (po numerze modelu, po nazwie).
-44. 🟡 Malowanie obiektami: pędzel, który rozsiewa drzewa / kamienie losowo w obszarze.
-45. 🟡 Warstwy: pokaż tylko drzewa / tylko budynki / tylko teren.
-46. 🔴 Podgląd mapy w 3D (obracanie kamerą) w programie.
-47. 🟢 Eksport mapy do dużego PNG z opisami portali i NPC (do instrukcji dla graczy).
-48. 🟡 Kopiowanie całej mapy z obiektami pod nowym numerem między klientami.
-49. 🟡 Mapa świata: edycja punktów na mapie świata i połączeń.
+87. ⭐🟡 Minimapa: obrazek minimapy z mapy i wstawienie do klienta (jeśli format pozwoli).
+88. 🟡 Zaznaczanie wielu obiektów prostokątem, przesuwanie i obracanie grupy.
+89. 🟢 Lista obiektów mapy z wyszukiwarką.
+90. 🟡 Pędzel obiektów: rozsiewa drzewa / kamienie losowo w obszarze.
+91. 🟡 Warstwy: tylko drzewa / tylko budynki / tylko teren.
+92. 🔴 Podgląd mapy w 3D z kamerą.
+93. 🟢 Duży PNG mapy z opisami portali i NPC (do instrukcji dla graczy).
+94. 🟡 Kopiowanie całej mapy z obiektami między klientami.
+95. 🟡 Mapa świata: punkty i połączenia.
+96. 🟢 Lustrzane kopie fragmentów pól do chodzenia (bez obiektów).
+97. 🟡 Wyrównanie obiektów do siatki i do siebie (równe rzędy płotów, drzew).
+98. 🟢 Ulubione obiekty: własna paleta najczęściej wstawianych modeli.
+99. 🟡 Światło i mgła: gotowe ustawienia (dzień, noc, zima, burza).
+100. 🟢 Statystyki mapy: ile obiektów, ile modeli, ile pól do chodzenia.
+101. 🟡 Automatyczne pola do chodzenia z obiektów (dla nowej mapy od zera).
+102. 🔴 Własny teren mapy (nie tylko obiekty) - zależy od formatu.
+
+---
 
 ## Etap 9 - grafika, ikony, interfejs
 
-50. 🟡 Podgląd okien interfejsu gry (z tekstur NStpuData) z tekstami z „Teksty okna gry”.
-51. 🟡 Podmiana ekranu ładowania i ekranu logowania w kilku krokach.
-52. 🟢 Paczki ikon: eksport / import całej grupy ikon z opisem.
-53. 🟢 Edytor obrazków: zaznaczanie, kopiuj / wklej fragment, lustro, powiększenie.
-54. 🟡 Kursor myszy gry - podgląd i podmiana (jeśli w plikach klienta).
-55. 🟢 Ikona dla nowego przedmiotu „z niczego”: szablon ramki + Twój obrazek.
+103. 🟡 Podgląd okien interfejsu gry z tekstami.
+104. 🟡 Podmiana ekranu ładowania i logowania w kilku krokach.
+105. 🟢 Paczki ikon: eksport / import grupy ikon z opisem.
+106. 🟢 Edytor obrazków: zaznaczanie, kopiuj / wklej fragment, lustro, powiększenie.
+107. 🟡 Kursor myszy gry - podgląd i podmiana (jeśli w plikach klienta).
+108. 🟢 Ikona nowego przedmiotu z szablonu ramki + Twój obrazek.
+109. 🟢 Wyszukiwanie podobnych ikon (te same kolory / kształt).
+110. 🟢 Eksport wszystkich ikon jednej kategorii do folderu z nazwami przedmiotów.
+111. 🟡 Tekstury modeli: podgląd na modelu 3D po podmianie.
+112. 🟢 Porównanie dwóch obrazków (stary / nowy) suwakiem.
+113. 🟡 Skalowanie obrazków w lepszej jakości (wygładzanie).
+
+---
 
 ## Etap 10 - postacie i sprite'y
 
-56. 🟡 Kreator nowego wyglądu potwora: przefarbowanie + nowy numer wyglądu w plikach klienta.
-57. 🟡 Edytor kolejności klatek animacji na osi czasu (przeciąganie klatek).
-58. 🟢 Eksport wszystkich animacji potwora jako GIF / arkusz PNG jednym kliknięciem.
-59. 🟡 Zwierzaki i partnerzy: osobna lista z podglądem.
-60. 🟡 Wierzchowce: lista z podglądem przemiany.
+114. 🟡 Kreator nowego wyglądu potwora: przefarbowanie + nowy numer wyglądu w kliencie.
+115. 🟡 Oś czasu animacji: przeciąganie klatek.
+116. 🟢 Eksport wszystkich animacji potwora jako GIF / arkusz PNG jednym kliknięciem.
+117. 🟡 Zwierzaki i partnerzy: osobna lista z podglądem.
+118. 🟡 Wierzchowce: lista z podglądem przemiany.
+119. 🟢 Podgląd postaci w różnych strojach obok siebie (moda).
+120. 🟡 Fryzury i kolory włosów: podgląd i edycja listy.
+121. 🟢 Przesunięcie punktu zaczepienia klatek (gdy postać „skacze” w animacji).
+122. 🟡 Import arkusza klatek (jeden duży PNG) jako animacji.
+
+---
 
 ## Etap 11 - dźwięki i muzyka
 
-61. 🟢 Lista „gdzie używany jest ten dźwięk” (umiejętności, potwory).
-62. 🟢 Zmiana głośności wielu dźwięków naraz.
-63. 🟡 Podmiana muzyki mapy (który utwór gra na której mapie).
-64. 🟢 Odtwarzanie muzyki MP3 w programie.
+123. 🟢 Gdzie używany jest dźwięk (umiejętności, potwory).
+124. 🟢 Zmiana głośności wielu dźwięków naraz.
+125. 🟡 Muzyka map: który utwór gra na której mapie.
+126. 🟢 Odtwarzanie MP3 w programie.
+127. 🟢 Podmiana dźwięku z pliku MP3 (przeliczenie na WAV samo).
+128. 🟢 Wyciszenie / skrócenie wielu dźwięków naraz.
+
+---
 
 ## Etap 12 - serwer
 
-65. ⭐🟡 Pełny eksport do serwera NosCore jednym przyciskiem (dane + świat + sklepy + dialogi) w formacie,
-    który serwer czyta od razu.
-66. 🟡 Eksport do innych serwerów open source (jeśli formaty są publiczne i licencje pozwalają).
-67. 🟡 Trasy NPC: rysowanie ścieżki, po której chodzi NPC.
-68. 🟡 Planer eventów: kalendarz wydarzeń serwera (bossy, mnożniki) z eksportem.
-69. 🟢 Strefy potworów zapisane jako strefy (do edycji później), nie tylko pojedyncze potwory.
-70. 🟡 Import świata z bazy serwera (SQL) z powrotem do programu - już częściowo jest, dopracować.
+129. ⭐🟡 Pełny eksport do NosCore jednym przyciskiem (dane, świat, sklepy, dialogi).
+130. 🟡 Eksport do innych serwerów open source (gdy formaty publiczne, licencje pozwalają).
+131. 🟡 Trasy NPC: rysowanie ścieżki chodzenia.
+132. 🟡 Planer eventów: kalendarz bossów i mnożników z eksportem.
+133. 🟢 Strefy potworów zapisane jako strefy (do edycji później).
+134. 🟡 Import świata z bazy serwera z powrotem do programu (dopracować).
+135. 🟢 Portale w obie strony jednym kliknięciem.
+136. 🟢 Szablony NPC (sklepikarz, nauczyciel, strażnik) do wstawiania na mapę.
+137. 🟡 Podgląd świata serwera na mapie świata (wszystkie mapy z portalami).
+138. 🟢 Eksport listy dropów i sklepów jako strona dla graczy (wiki).
+139. 🟡 Tabela ekonomii serwera: ile złota wchodzi i wychodzi na godzinę gry.
+
+---
 
 ## Etap 13 - paczki modów i dzielenie się
 
-71. 🟢 Strona-galeria paczek gotowa do wrzucenia na GitHub Pages jednym kliknięciem.
-72. 🟡 Paczki zależne: paczka B wymaga paczki A (kolejność nakładania).
-73. 🟢 Podpis autora w paczce (kto zrobił, wersja, data) widoczny przed nałożeniem.
-74. 🟡 Aktualizacja paczki u graczy: gracz nakłada tylko różnicę.
-75. 🟢 Instalator paczki dla graczy z polskim i angielskim opisem.
+140. 🟢 Galeria paczek gotowa na GitHub Pages jednym kliknięciem.
+141. 🟡 Paczki zależne: paczka B wymaga A.
+142. 🟢 Podpis autora w paczce widoczny przed nałożeniem.
+143. 🟡 Aktualizacja paczki u graczy: tylko różnica.
+144. 🟢 Instalator paczki dla graczy z opisem PL / EN.
+145. 🟢 Podgląd zrzutów ekranu w paczce (galeria obrazków moda).
+146. 🟡 Łączenie dwóch paczek w jedną (z rozwiązaniem zderzeń).
+147. 🟢 Wersjonowanie paczek (1.0, 1.1 ...) z listą zmian.
+
+---
 
 ## Etap 14 - wygoda pracy
 
-76. ⭐🟢 Zakładki w Bazie danych (kilka list otwartych naraz).
-77. 🟢 Ostatnio edytowane rekordy na stronie Start.
-78. 🟢 Własne skróty klawiszowe.
-79. 🟢 Większe czcionki / tryb dla słabszego wzroku.
-80. 🟡 Cofanie zmian w całym programie jedną historią (Ctrl + Z wszędzie, nie tylko w mapach i rekordach).
-81. 🟢 Autozapis kopii roboczej co kilka minut (bez zapisu do plików gry).
-82. 🟢 Przeciągnij i upuść pliki PNG / paczki na okno programu.
-83. 🟡 Szybsze rysowanie obrazu mapy (jeszcze kilka razy).
-84. 🟢 Ciemny / jasny wygląd przełączany bez restartu.
+148. ⭐🟢 Zakładki w Bazie danych (kilka list naraz).
+149. 🟢 Ostatnio edytowane rekordy na stronie Start.
+150. 🟢 Własne skróty klawiszowe.
+151. 🟢 Większe czcionki / tryb dla słabszego wzroku.
+152. 🟡 Cofanie zmian w całym programie jedną historią.
+153. 🟢 Autozapis kopii roboczej co kilka minut.
+154. 🟢 Przeciągnij i upuść pliki na okno programu.
+155. 🟡 Jeszcze szybszy obraz mapy.
+156. 🟢 Kolory bez restartu.
+157. 🟢 Notatki do projektu (lista zadań moda) w programie.
+158. 🟢 Kilka folderów gry (klienci) i szybkie przełączanie.
+159. 🟢 Ostrzeżenie przed zamknięciem gry, gdy ma otwarte pliki.
+160. 🟡 Praca na dwóch monitorach: okna edytorów w osobnych oknach systemu.
+161. 🟢 Kopiuj / wklej rekordy między dwoma klientami.
+
+---
 
 ## Etap 15 - pomoc i nauka
 
-85. 🟢 Podpowiedzi po najechaniu myszką na każde pole edytora (co to pole robi w grze).
-86. 🟢 Filmy krótkie (GIF) w instrukcji przy każdym zadaniu.
-87. 🟢 Instrukcja po niemiecku i francusku (jest polska).
-88. 🟢 Przykładowy mod „od zera do serwera” jako gotowa paczka do nauki (bez plików gry).
-89. 🟢 Strona z najczęstszymi pytaniami (FAQ).
+162. 🟢 Podpowiedź przy każdym polu edytora: co to robi w grze.
+163. 🟢 Krótkie GIF-y w instrukcji przy każdym zadaniu.
+164. 🟢 Instrukcja po niemiecku i francusku.
+165. 🟢 Przykładowy mod „od zera do serwera” jako paczka do nauki (bez plików gry).
+166. 🟢 FAQ - najczęstsze pytania.
+167. 🟢 Przewodnik w programie: „pokaż mi, jak zrobić nowy przedmiot” krok po kroku na żywo.
+168. 🟢 Słownik pojęć (vnum, BCard, sprite, NStu ...) prostymi słowami.
+
+---
 
 ## Etap 16 - jakość kodu i projektu
 
-90. 🟢 Więcej testów automatycznych (każde nowe narzędzie z testem).
-91. 🟡 Podział dużych plików programu na mniejsze (łatwiejsze dalsze dodawanie).
-92. 🟢 Sprawdzanie stylu i błędów kodu na GitHubie przy każdej zmianie.
-93. 🟢 Podpisany cyfrowo .exe (mniej ostrzeżeń Windowsa) - *płatne, Twoja decyzja*.
-94. 🟢 Strona projektu: zrzuty ekranu nowych narzędzi, krótki film.
+169. 🟢 Test przy każdym nowym narzędziu.
+170. 🟡 Podział dużych plików programu na mniejsze.
+171. 🟢 Sprawdzanie stylu i błędów kodu na GitHubie.
+172. 🟢 Podpisany .exe (mniej ostrzeżeń Windowsa) - *płatne, Twoja decyzja*.
+173. 🟢 Strona projektu ze zrzutami i filmem.
+174. 🟢 Lista licencji wszystkich użytych fragmentów (jest - pilnować przy nowych).
+175. 🟡 Wersja programu w jednym pliku dla Linuxa (AppImage).
+176. 🟢 Zgłaszanie błędów z programu z dołączonym zrzutem ekranu (za zgodą).
 
-## Etap 17 - pomysły na później (do decyzji)
+---
 
-95. 🔴 Własny model 3D do gry (import OBJ do NStgData) - trudne, format modeli trzeba dopracować.
-96. 🔴 Nowa mapa z własnym terenem (nie tylko obiekty) - zależy od formatu.
-97. 🔴 Edytor plików wideo NAM.
-98. 🟡 Wtyczki od innych ludzi: katalog wtyczek w programie.
-99. 🟡 Tryb dla serwera: program jako narzędzie online (przeglądarka) dla ekipy serwera.
-100. 🟡 Integracja z Twoim projektem bota / Client Studio (wspólne tabele i nazwy).
+## Etap 17 - Client Studio i bot (Twoje inne projekty)
+
+177. 🟡 Wspólne tabele nazw i numerów z NosTale Client Studio (jeden eksport dla obu).
+178. 🟢 Przycisk „otwórz ten przedmiot w Client Studio”.
+179. 🟡 Eksport danych map (pola do chodzenia, portale) w formacie dla bota (prywatnie, bez publikacji).
+
+---
+
+## Etap 18 - pomysły na później (do Twojej decyzji)
+
+180. 🔴 Własny model 3D do gry (import OBJ do NStgData).
+181. 🔴 Edytor plików wideo NAM.
+182. 🟡 Katalog wtyczek od innych ludzi w programie.
+183. 🟡 Wersja online (przeglądarka) dla ekipy serwera.
+184. 🟡 Wspólna praca kilku osób nad jednym modem (synchronizacja zmian).
+185. 🔴 Podgląd gry na żywo: zmiana w programie → od razu widać w uruchomionej grze (prywatny serwer).
+186. 🟡 Asystent AI w programie: „zrób mi zestaw broni na poziom 50” (z Twoim kluczem).
 
 ---
 
 ## Kolejność, którą proponuję
 
-1. Etap 1 (testy) - bo bez tego reszta może mieć ukryte błędy.
-2. Etap 2 (raport „czy mod gotowy”) i Etap 3 (porównanie z nową wersją gry) - największa korzyść na co dzień.
-3. Etapy 4, 5, 7 i 8 (edycja) - po trochu z każdego, najpierw rzeczy ⭐ i 🟢.
-4. Etapy 9-16 w miarę czasu, Etap 17 tylko jeśli zdecydujesz.
+1. Etap 1 (testy) - bez tego reszta może mieć ukryte błędy.
+2. Etap 2 (raport „czy mod gotowy”) i Etap 3 (nowa wersja gry) - największa korzyść na co dzień.
+3. Etapy 4, 5, 7 i 8 (edycja) - po trochu z każdego, najpierw ⭐ i 🟢.
+4. Etapy 9-17 w miarę czasu, Etap 18 tylko po Twojej decyzji.
 
 Wersja na Maca: **nie robię** (Twoja decyzja).
