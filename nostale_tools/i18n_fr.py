@@ -4556,3 +4556,412 @@ MSG.update({'The page is written.\n\nCheck code of this pack:\n{}\n\nPublish the
                                                                                                                              'joueurs '
                                                                                                                              'puissent '
                                                                                                                              'comparer.'})
+
+UI.update({'A skill against monsters': 'Une compétence contre les monstres',
+ 'A skill against monsters…': 'Une compétence contre les monstres…',
+ 'Bringing': 'Apporter',
+ 'Bringing: monster that drops the item': "Apporter : monstre qui lâche l'objet",
+ 'Circle': 'Cercle',
+ 'Dialog number:': 'Numéro du dialogue :',
+ 'Download the new version and put it in place now? The program closes and starts again by itself (unsaved changes: save them first).': 'Télécharger '
+                                                                                                                                        'la '
+                                                                                                                                        'nouvelle '
+                                                                                                                                        'version '
+                                                                                                                                        'et '
+                                                                                                                                        "l'installer "
+                                                                                                                                        'maintenant '
+                                                                                                                                        '? '
+                                                                                                                                        'Le '
+                                                                                                                                        'programme '
+                                                                                                                                        'se '
+                                                                                                                                        'ferme '
+                                                                                                                                        'et '
+                                                                                                                                        'redémarre '
+                                                                                                                                        'tout '
+                                                                                                                                        'seul '
+                                                                                                                                        '(enregistrez '
+                                                                                                                                        "d'abord "
+                                                                                                                                        'vos '
+                                                                                                                                        'modifications).',
+ 'Every box is a page of the dialog; arrows are buttons that open another page. Other buttons (shop, server action) are listed in the box. Scroll with the wheel, drag with the right button.': 'Chaque '
+                                                                                                                                                                                                'case '
+                                                                                                                                                                                                'est '
+                                                                                                                                                                                                'une '
+                                                                                                                                                                                                'page '
+                                                                                                                                                                                                'du '
+                                                                                                                                                                                                'dialogue '
+                                                                                                                                                                                                '; '
+                                                                                                                                                                                                'les '
+                                                                                                                                                                                                'flèches '
+                                                                                                                                                                                                'sont '
+                                                                                                                                                                                                'des '
+                                                                                                                                                                                                'boutons '
+                                                                                                                                                                                                'qui '
+                                                                                                                                                                                                'ouvrent '
+                                                                                                                                                                                                'une '
+                                                                                                                                                                                                'autre '
+                                                                                                                                                                                                'page. '
+                                                                                                                                                                                                'Les '
+                                                                                                                                                                                                'autres '
+                                                                                                                                                                                                'boutons '
+                                                                                                                                                                                                '(boutique, '
+                                                                                                                                                                                                'action '
+                                                                                                                                                                                                'serveur) '
+                                                                                                                                                                                                'sont '
+                                                                                                                                                                                                'listés '
+                                                                                                                                                                                                'dans '
+                                                                                                                                                                                                'la '
+                                                                                                                                                                                                'case. '
+                                                                                                                                                                                                'Molette '
+                                                                                                                                                                                                'pour '
+                                                                                                                                                                                                'défiler, '
+                                                                                                                                                                                                'bouton '
+                                                                                                                                                                                                'droit '
+                                                                                                                                                                                                'pour '
+                                                                                                                                                                                                'déplacer.',
+ 'Frames from a GIF animation…': "Images d'une animation GIF…",
+ 'Free': 'Libre',
+ 'How many': 'Combien',
+ 'How many hits a character needs with a normal attack and with the skill, for the monsters around its level. The skill counts with its extra attack (effect “Changes attack power”); upgrades, buffs, elements and critical hits are left out - a rough comparison, not the exact number of your server.': 'Combien '
+                                                                                                                                                                                                                                                                                                            'de '
+                                                                                                                                                                                                                                                                                                            'coups '
+                                                                                                                                                                                                                                                                                                            'il '
+                                                                                                                                                                                                                                                                                                            'faut '
+                                                                                                                                                                                                                                                                                                            'avec '
+                                                                                                                                                                                                                                                                                                            'une '
+                                                                                                                                                                                                                                                                                                            'attaque '
+                                                                                                                                                                                                                                                                                                            'normale '
+                                                                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                                                                            'avec '
+                                                                                                                                                                                                                                                                                                            'la '
+                                                                                                                                                                                                                                                                                                            'compétence '
+                                                                                                                                                                                                                                                                                                            'contre '
+                                                                                                                                                                                                                                                                                                            'les '
+                                                                                                                                                                                                                                                                                                            'monstres '
+                                                                                                                                                                                                                                                                                                            'proches '
+                                                                                                                                                                                                                                                                                                            'de '
+                                                                                                                                                                                                                                                                                                            'son '
+                                                                                                                                                                                                                                                                                                            'niveau. '
+                                                                                                                                                                                                                                                                                                            'La '
+                                                                                                                                                                                                                                                                                                            'compétence '
+                                                                                                                                                                                                                                                                                                            'compte '
+                                                                                                                                                                                                                                                                                                            'avec '
+                                                                                                                                                                                                                                                                                                            'son '
+                                                                                                                                                                                                                                                                                                            'attaque '
+                                                                                                                                                                                                                                                                                                            'en '
+                                                                                                                                                                                                                                                                                                            'plus '
+                                                                                                                                                                                                                                                                                                            '(effet '
+                                                                                                                                                                                                                                                                                                            '« '
+                                                                                                                                                                                                                                                                                                            'Change '
+                                                                                                                                                                                                                                                                                                            'la '
+                                                                                                                                                                                                                                                                                                            'puissance '
+                                                                                                                                                                                                                                                                                                            "d'attaque "
+                                                                                                                                                                                                                                                                                                            '») '
+                                                                                                                                                                                                                                                                                                            '; '
+                                                                                                                                                                                                                                                                                                            'améliorations, '
+                                                                                                                                                                                                                                                                                                            'buffs, '
+                                                                                                                                                                                                                                                                                                            'éléments '
+                                                                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                                                                            'coups '
+                                                                                                                                                                                                                                                                                                            'critiques '
+                                                                                                                                                                                                                                                                                                            'sont '
+                                                                                                                                                                                                                                                                                                            'ignorés '
+                                                                                                                                                                                                                                                                                                            '- '
+                                                                                                                                                                                                                                                                                                            'une '
+                                                                                                                                                                                                                                                                                                            'comparaison '
+                                                                                                                                                                                                                                                                                                            'grossière, '
+                                                                                                                                                                                                                                                                                                            'pas '
+                                                                                                                                                                                                                                                                                                            'le '
+                                                                                                                                                                                                                                                                                                            'chiffre '
+                                                                                                                                                                                                                                                                                                            'exact '
+                                                                                                                                                                                                                                                                                                            'de '
+                                                                                                                                                                                                                                                                                                            'votre '
+                                                                                                                                                                                                                                                                                                            'serveur.',
+ 'Hunting': 'Chasse',
+ 'Hunting: kill a number of one monster. Bringing: bring a number of an item (that a monster drops). The quest is copied from one of the same kind in the game, so the client shows it right. Your server must know the new quest too.': 'Chasse '
+                                                                                                                                                                                                                                         ': '
+                                                                                                                                                                                                                                         'tuer '
+                                                                                                                                                                                                                                         'un '
+                                                                                                                                                                                                                                         'nombre '
+                                                                                                                                                                                                                                         "d'un "
+                                                                                                                                                                                                                                         'monstre. '
+                                                                                                                                                                                                                                         'Apporter '
+                                                                                                                                                                                                                                         ': '
+                                                                                                                                                                                                                                         'apporter '
+                                                                                                                                                                                                                                         'un '
+                                                                                                                                                                                                                                         'nombre '
+                                                                                                                                                                                                                                         "d'un "
+                                                                                                                                                                                                                                         'objet '
+                                                                                                                                                                                                                                         '(lâché '
+                                                                                                                                                                                                                                         'par '
+                                                                                                                                                                                                                                         'un '
+                                                                                                                                                                                                                                         'monstre). '
+                                                                                                                                                                                                                                         'La '
+                                                                                                                                                                                                                                         'quête '
+                                                                                                                                                                                                                                         'est '
+                                                                                                                                                                                                                                         'copiée '
+                                                                                                                                                                                                                                         "d'une "
+                                                                                                                                                                                                                                         'quête '
+                                                                                                                                                                                                                                         'du '
+                                                                                                                                                                                                                                         'même '
+                                                                                                                                                                                                                                         'genre '
+                                                                                                                                                                                                                                         'du '
+                                                                                                                                                                                                                                         'jeu, '
+                                                                                                                                                                                                                                         'donc '
+                                                                                                                                                                                                                                         'le '
+                                                                                                                                                                                                                                         'client '
+                                                                                                                                                                                                                                         "l'affiche "
+                                                                                                                                                                                                                                         'bien. '
+                                                                                                                                                                                                                                         'Votre '
+                                                                                                                                                                                                                                         'serveur '
+                                                                                                                                                                                                                                         'doit '
+                                                                                                                                                                                                                                         'aussi '
+                                                                                                                                                                                                                                         'connaître '
+                                                                                                                                                                                                                                         'la '
+                                                                                                                                                                                                                                         'nouvelle '
+                                                                                                                                                                                                                                         'quête.',
+ 'Items whose shop price is more than 5 times above or below the usual price of the same kind and level. Pick the rows you agree with and press “Use the suggested price”.': 'Objets '
+                                                                                                                                                                             'dont '
+                                                                                                                                                                             'le '
+                                                                                                                                                                             'prix '
+                                                                                                                                                                             'est '
+                                                                                                                                                                             'plus '
+                                                                                                                                                                             'de '
+                                                                                                                                                                             '5 '
+                                                                                                                                                                             'fois '
+                                                                                                                                                                             'au-dessus '
+                                                                                                                                                                             'ou '
+                                                                                                                                                                             'en '
+                                                                                                                                                                             'dessous '
+                                                                                                                                                                             'du '
+                                                                                                                                                                             'prix '
+                                                                                                                                                                             'habituel '
+                                                                                                                                                                             'du '
+                                                                                                                                                                             'même '
+                                                                                                                                                                             'genre '
+                                                                                                                                                                             'et '
+                                                                                                                                                                             'niveau. '
+                                                                                                                                                                             'Choisissez '
+                                                                                                                                                                             'les '
+                                                                                                                                                                             'lignes '
+                                                                                                                                                                             'acceptées '
+                                                                                                                                                                             'et '
+                                                                                                                                                                             'appuyez '
+                                                                                                                                                                             'sur '
+                                                                                                                                                                             '« '
+                                                                                                                                                                             'Utiliser '
+                                                                                                                                                                             'le '
+                                                                                                                                                                             'prix '
+                                                                                                                                                                             'proposé '
+                                                                                                                                                                             '».',
+ 'Line': 'Ligne',
+ 'Looks like monster number': 'Ressemble au monstre numéro',
+ 'Make the monster': 'Créer le monstre',
+ 'Make the quest': 'Créer la quête',
+ 'Monster number (empty = next free)': 'Numéro du monstre (vide = prochain libre)',
+ 'Monster number (hunting) or item number (bringing)': "Numéro du monstre (chasse) ou de l'objet (apporter)",
+ 'NPC dialog as a tree': 'Dialogue PNJ en arbre',
+ 'NPC dialog as a tree…': 'Dialogue PNJ en arbre…',
+ 'New monster': 'Nouveau monstre',
+ 'New monster step by step': 'Nouveau monstre pas à pas',
+ 'New monster step by step…': 'Nouveau monstre pas à pas…',
+ 'New quest': 'Nouvelle quête',
+ 'New quest step by step': 'Nouvelle quête pas à pas',
+ 'New quest step by step…': 'Nouvelle quête pas à pas…',
+ 'Pick one or more items, monsters, skills, buffs or quests in the Database list first.': 'Choisissez '
+                                                                                          "d'abord un ou "
+                                                                                          'plusieurs objets, '
+                                                                                          'monstres, '
+                                                                                          'compétences, '
+                                                                                          'buffs ou quêtes '
+                                                                                          'dans la base.',
+ 'Prices': 'Prix',
+ 'Prices that stand out': 'Prix qui détonnent',
+ 'Prices that stand out (with suggestions)…': 'Prix qui détonnent (avec suggestions)…',
+ 'Prize numbers (empty = as the model quest)': 'Numéros des récompenses (vide = comme le modèle)',
+ 'Quest number (empty = next free)': 'Numéro de la quête (vide = prochain libre)',
+ 'Record file': "Fichier d'enregistrements",
+ 'Rectangle': 'Rectangle',
+ 'Save the picked records to a file (to give away)…': 'Enregistrer les éléments choisis dans un fichier (à '
+                                                      'donner)…',
+ 'Shape': 'Forme',
+ 'Simple mode on / off…': 'Mode simple oui / non…',
+ 'Skill number': 'Numéro de compétence',
+ 'Take records in from a file…': 'Importer des enregistrements depuis un fichier…',
+ 'Task (what the player reads, e.g. Hunt 12 foxes!)': 'Tâche (ce que lit le joueur, ex. Chasse 12 renards !)',
+ 'The new monster looks and moves like the one you pick, gets its strength for the level you give (like the usual monster of that level) and its own name in every language. Drops: one per line - item number, chance in %, amount.': 'Le '
+                                                                                                                                                                                                                                       'nouveau '
+                                                                                                                                                                                                                                       'monstre '
+                                                                                                                                                                                                                                       'ressemble '
+                                                                                                                                                                                                                                       'et '
+                                                                                                                                                                                                                                       'bouge '
+                                                                                                                                                                                                                                       'comme '
+                                                                                                                                                                                                                                       'celui '
+                                                                                                                                                                                                                                       'choisi, '
+                                                                                                                                                                                                                                       'reçoit '
+                                                                                                                                                                                                                                       'la '
+                                                                                                                                                                                                                                       'force '
+                                                                                                                                                                                                                                       'du '
+                                                                                                                                                                                                                                       'niveau '
+                                                                                                                                                                                                                                       'donné '
+                                                                                                                                                                                                                                       '(comme '
+                                                                                                                                                                                                                                       'le '
+                                                                                                                                                                                                                                       'monstre '
+                                                                                                                                                                                                                                       'habituel '
+                                                                                                                                                                                                                                       'de '
+                                                                                                                                                                                                                                       'ce '
+                                                                                                                                                                                                                                       'niveau) '
+                                                                                                                                                                                                                                       'et '
+                                                                                                                                                                                                                                       'son '
+                                                                                                                                                                                                                                       'nom '
+                                                                                                                                                                                                                                       'dans '
+                                                                                                                                                                                                                                       'chaque '
+                                                                                                                                                                                                                                       'langue. '
+                                                                                                                                                                                                                                       'Butins '
+                                                                                                                                                                                                                                       ': '
+                                                                                                                                                                                                                                       'un '
+                                                                                                                                                                                                                                       'par '
+                                                                                                                                                                                                                                       'ligne '
+                                                                                                                                                                                                                                       '- '
+                                                                                                                                                                                                                                       'numéro '
+                                                                                                                                                                                                                                       "d'objet, "
+                                                                                                                                                                                                                                       'chance '
+                                                                                                                                                                                                                                       'en '
+                                                                                                                                                                                                                                       '%, '
+                                                                                                                                                                                                                                       'quantité.',
+ 'Title (the quest line, above the task)': 'Titre (la série de quêtes, au-dessus de la tâche)',
+ 'Type a skill number (or pick a skill in the Database first).': 'Tapez un numéro de compétence (ou '
+                                                                 "choisissez-la d'abord dans la base).",
+ 'Update': 'Mise à jour',
+ 'Use the suggested price': 'Utiliser le prix proposé',
+ 'What to do': 'Quoi faire',
+ 'You have unsaved changes - they are lost. Go on?': 'Vous avez des modifications non enregistrées - elles '
+                                                     'seront perdues. Continuer ?',
+ 'Your animation (GIF)': 'Votre animation (GIF)',
+ 'hits with the skill': 'coups avec la compétence',
+ 'normal hits': 'coups normaux',
+ 'server action': 'action serveur',
+ 'suggested': 'proposé'})
+MSG.update({'Check the numbers.\n\n{}': 'Vérifiez les nombres.\n\n{}',
+ 'Dialog {} does not exist.': "Le dialogue {} n'existe pas.",
+ 'Saved {}: {} records with their texts': '{} enregistré : {} enregistrements avec leurs textes',
+ 'Simple mode is off: every page and tool is back.': 'Mode simple désactivé : toutes les pages et outils '
+                                                     'sont de retour.',
+ 'Simple mode is on: fewer pages and a short Tools menu (Find a tool still finds everything).': 'Mode simple '
+                                                                                                'activé : '
+                                                                                                'moins de '
+                                                                                                'pages et un '
+                                                                                                'menu court '
+                                                                                                '(« Trouver '
+                                                                                                'un outil » '
+                                                                                                'trouve '
+                                                                                                'toujours '
+                                                                                                'tout).',
+ 'The new version could not be downloaded.\n\n{}': "La nouvelle version n'a pas pu être téléchargée.\n\n{}",
+ 'cell {}, {}': 'case {}, {}',
+ 'page {}': 'page {}',
+ '{} has number {}, which is taken in this client. Give it the free number {}? (No = replace yours)': '{} a '
+                                                                                                      'le '
+                                                                                                      'numéro '
+                                                                                                      '{}, '
+                                                                                                      'déjà '
+                                                                                                      'pris '
+                                                                                                      'dans '
+                                                                                                      'ce '
+                                                                                                      'client. '
+                                                                                                      'Lui '
+                                                                                                      'donner '
+                                                                                                      'le '
+                                                                                                      'numéro '
+                                                                                                      'libre '
+                                                                                                      '{} ? '
+                                                                                                      '(Non '
+                                                                                                      '= '
+                                                                                                      'remplacer '
+                                                                                                      'le '
+                                                                                                      'vôtre)',
+ '{} prices changed - press Save to write the file': '{} prix changés - Enregistrer pour écrire le fichier',
+ '{} records taken in - press Save to write the files': '{} enregistrements importés - Enregistrer pour '
+                                                        'écrire les fichiers',
+ '{}: extra attack {}, MP {}, cooldown {} s': '{} : attaque en plus {}, PM {}, recharge {} s'})
+
+UI.update({'A skill against monsters, prices that stand out with a suggested price, NPC dialogs as a tree.': 'Compétence '
+                                                                                                   'contre '
+                                                                                                   'les '
+                                                                                                   'monstres, '
+                                                                                                   'prix qui '
+                                                                                                   'détonnent '
+                                                                                                   'avec un '
+                                                                                                   'prix '
+                                                                                                   'proposé, '
+                                                                                                   'dialogues '
+                                                                                                   'PNJ en '
+                                                                                                   'arbre.',
+ 'Animation from a GIF, a Windows installer, update with one click, the database builds twice as fast, the map picture three times.': 'Animation '
+                                                                                                                                      'depuis '
+                                                                                                                                      'un '
+                                                                                                                                      'GIF, '
+                                                                                                                                      'un '
+                                                                                                                                      'installateur '
+                                                                                                                                      'Windows, '
+                                                                                                                                      'mise '
+                                                                                                                                      'à '
+                                                                                                                                      'jour '
+                                                                                                                                      'en '
+                                                                                                                                      'un '
+                                                                                                                                      'clic, '
+                                                                                                                                      'la '
+                                                                                                                                      'base '
+                                                                                                                                      'se '
+                                                                                                                                      'construit '
+                                                                                                                                      'deux '
+                                                                                                                                      'fois '
+                                                                                                                                      'plus '
+                                                                                                                                      'vite, '
+                                                                                                                                      "l'image "
+                                                                                                                                      'de '
+                                                                                                                                      'carte '
+                                                                                                                                      'trois '
+                                                                                                                                      'fois.',
+ 'Maps: brush up to 30 cells, rectangle, circle and line, and the cell under the mouse always shown.': 'Cartes '
+                                                                                                       ': '
+                                                                                                       'pinceau '
+                                                                                                       "jusqu'à "
+                                                                                                       '30 '
+                                                                                                       'cases, '
+                                                                                                       'rectangle, '
+                                                                                                       'cercle '
+                                                                                                       'et '
+                                                                                                       'ligne, '
+                                                                                                       'et '
+                                                                                                       'la '
+                                                                                                       'case '
+                                                                                                       'sous '
+                                                                                                       'la '
+                                                                                                       'souris '
+                                                                                                       'toujours '
+                                                                                                       'affichée.',
+ 'New quest and new monster step by step, records saved to a file to give to somebody (text numbers fit themselves in).': 'Nouvelle '
+                                                                                                                          'quête '
+                                                                                                                          'et '
+                                                                                                                          'nouveau '
+                                                                                                                          'monstre '
+                                                                                                                          'pas '
+                                                                                                                          'à '
+                                                                                                                          'pas, '
+                                                                                                                          'enregistrements '
+                                                                                                                          'dans '
+                                                                                                                          'un '
+                                                                                                                          'fichier '
+                                                                                                                          'à '
+                                                                                                                          'donner '
+                                                                                                                          '(les '
+                                                                                                                          'numéros '
+                                                                                                                          'de '
+                                                                                                                          'texte '
+                                                                                                                          "s'adaptent).",
+ 'Simple mode with fewer buttons, and a guide in Polish on the project page.': 'Mode simple avec moins de '
+                                                                               'boutons, et un guide en '
+                                                                               'polonais sur la page du '
+                                                                               'projet.'})
+MSG.update({})

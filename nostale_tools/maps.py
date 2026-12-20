@@ -669,3 +669,37 @@ def cells_put(cells: "Cells", piece: tuple[int, int, bytes], x: int, y: int) -> 
     if n:
         cells.changed = True
     return n
+
+
+def shape_cells(shape: str, x0: int, y0: int, x1: int, y1: int) -> list[tuple[int, int]]:
+    """Cells of a rectangle, filled circle (ellipse in the box) or line between two cells."""
+    if shape == "line":
+        out, dx, dy = [], abs(x1 - x0), -abs(y1 - y0)
+        sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
+        err, x, y = dx + dy, x0, y0
+        while True:
+            out.append((x, y))
+            if x == x1 and y == y1:
+                return out
+            e2 = 2 * err
+            if e2 >= dy:
+                err += dy
+                x += sx
+            if e2 <= dx:
+                err += dx
+                y += sy
+    ax, bx = sorted((x0, x1))
+    ay, by = sorted((y0, y1))
+    if shape == "rect":
+        return [(x, y) for y in range(ay, by + 1) for x in range(ax, bx + 1)]
+    cx, cy = (ax + bx) / 2, (ay + by) / 2
+    rx, ry = max((bx - ax) / 2, 0.5), max((by - ay) / 2, 0.5)
+    return [(x, y) for y in range(ay, by + 1) for x in range(ax, bx + 1)
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0001]
+
+
+def paint_shape(cells: "Cells", shape: str, x0: int, y0: int, x1: int, y1: int, mode: str, radius: int = 0) -> int:
+    n = 0
+    for x, y in shape_cells(shape, x0, y0, x1, y1):
+        n += cells.paint(x, y, radius if shape == "line" else 0, mode)
+    return n

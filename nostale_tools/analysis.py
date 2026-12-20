@@ -312,3 +312,30 @@ def relevel(shown: dict, old_level: int, new_level: int, medians: dict) -> dict:
     if out.get("damage_min", 0) > out.get("damage_max", 1 << 30):
         out["damage_min"] = out["damage_max"]
     return out
+
+
+# ---------------------------------------------------------------- prices that stand out
+def price_outliers(items: dict, factor: float = 5.0, band: int = 5, min_group: int = 5) -> list[tuple]:
+    """(vnum, type, level, price, suggested) of items whose shop price is far (factor x) from the middle price
+    of the same type and level band; suggested = that middle price, rounded."""
+    groups: dict[tuple, list[int]] = {}
+    for v, it in items.items():
+        p = int(it.get("price") or 0)
+        lv = int(it.get("level") or 0)
+        if p > 0 and it.get("type") in ("Weapon", "Armor", "Jewellery", "Fashion", "Potion", "Food", "Snack"):
+            groups.setdefault((it["type"], lv // band), []).append(p)
+    mid = {}
+    for k, ps in groups.items():
+        if len(ps) >= min_group:
+            s = sorted(ps)
+            mid[k] = s[len(s) // 2]
+    out = []
+    for v, it in items.items():
+        p = int(it.get("price") or 0)
+        k = (it.get("type"), int(it.get("level") or 0) // band)
+        if p > 0 and k in mid and (p > mid[k] * factor or p * factor < mid[k]):
+            m = mid[k]
+            r = 10 ** max(0, len(str(m)) - 2)
+            out.append((int(v), it.get("type"), int(it.get("level") or 0), p, max(1, round(m / r) * r)))
+    out.sort(key=lambda t: -max(t[3] / t[4], t[4] / t[3]))
+    return out

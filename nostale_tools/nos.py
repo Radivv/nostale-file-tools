@@ -37,30 +37,44 @@ class Entry:
     data: bytes          # raw (still encoded) bytes
 
 
+_XOR33 = bytes(b ^ 0x33 for b in range(256))
+_XOR01 = bytes(b ^ 0x01 for b in range(256))
+_HI = bytes(NIBBLE_TABLE[b >> 4] for b in range(256))
+_LO = bytes(NIBBLE_TABLE[b & 0x0F] for b in range(256))
+
+
 def decode_dat(raw: bytes) -> bytes:
     """Decode packed .dat text."""
+    hi_t, lo_t = _HI, _LO
     out = bytearray()
     i, n = 0, len(raw)
     while i < n:
-        c = raw[i]; i += 1
+        c = raw[i]
+        i += 1
         if c == 0xFF:
             out.append(0x0D)
             continue
         count = c & 0x7F
-        if c & 0x80:                       # packed 4-bit characters
-            while count > 0 and i < n:
-                c = raw[i]; i += 1
-                out.append(NIBBLE_TABLE[c >> 4])
-                if count <= 1:
-                    break
-                low = NIBBLE_TABLE[c & 0x0F]
-                if not low:
-                    break
-                out.append(low)
-                count -= 2
+        if c & 0x80:                       # packed 4-bit characters, two per byte
+            if count <= 0:
+                continue
+            k = min((count + 1) // 2, n - i)
+            chunk = raw[i:i + k]
+            hi, lo = chunk.translate(hi_t), chunk.translate(lo_t)
+            # a zero low nibble ends the run early (that byte is still used up)
+            stop = lo.find(0)
+            pairs = bytearray(2 * k)
+            pairs[0::2] = hi
+            pairs[1::2] = lo
+            if stop != -1 and 2 * stop + 1 < count:
+                out += pairs[:2 * stop + 1]
+                i += stop + 1
+            else:
+                out += pairs[:min(count, 2 * k)]
+                i += k
         else:                              # plain bytes XOR 0x33
             end = min(i + count, n)
-            out.extend(b ^ 0x33 for b in raw[i:end])
+            out += raw[i:end].translate(_XOR33)
             i = end
     return bytes(out)
 
@@ -73,7 +87,7 @@ def decode_lst(raw: bytes) -> bytes:
     pos, lines = 4, []
     for _ in range(count):
         length = struct.unpack_from("<i", raw, pos)[0]; pos += 4
-        lines.append(bytes(b ^ 0x01 for b in raw[pos:pos + length])); pos += length
+        lines.append(raw[pos:pos + length].translate(_XOR01)); pos += length
     return b"\n".join(lines)
 
 

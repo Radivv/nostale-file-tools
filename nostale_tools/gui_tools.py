@@ -1991,7 +1991,7 @@ class ToolsMixin:
         def pick_dialog(e=None):
             sel = dlist.selection()
             if sel:
-                st["dialog"] = int(sel[0])
+                st["dialog"] = self._last_dialog = int(sel[0])
                 show()
 
         def pick_line(e=None):

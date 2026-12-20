@@ -72,6 +72,18 @@ def rotate(quat, v):
     return (vx + w * tx + y * tz - z * ty, vy + w * ty + z * tx - x * tz, vz + w * tz + x * ty - y * tx)
 
 
+def quat_matrix(quat) -> tuple:
+    """3 x 3 rotation of a quaternion given as 4 i16 (same turn as rotate())."""
+    x, y, z, w = (q / 32767.0 for q in quat)
+    return ((1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)),
+            (2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)),
+            (2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)))
+
+
+def _mul(a, b) -> tuple:
+    return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+
+
 def top_view(scene, model_of, texture_of=None, ppu: float = 4.0, bounds=None, progress=None):
     """A map scene drawn straight from above: (width, height, RGBA, (x0, z0)).
 
@@ -105,14 +117,22 @@ def top_view(scene, model_of, texture_of=None, ppu: float = 4.0, bounds=None, pr
         if m is None or not m.objects:
             continue
         npos, nquat, ns = node.pos, node.quat, node.scale
+        rn = quat_matrix(nquat)
         for obj in m.objects:
             sx, sy, sz = obj["scale"]
             ox, oy, oz = obj["pos"]
-            world = []
-            for vx, vy, vz in m.pos:
-                a, b, c = rotate(obj["quat"], (vx * sx, vy * sy, vz * sz))
-                a, b, c = rotate(nquat, ((a + ox) * ns, (b + oy) * ns, (c + oz) * ns))
-                world.append(((a + npos[0] - x0) * ppu, b + npos[1], (c + npos[2] - z0) * ppu))
+            # one matrix for both turns: world = ns * Rn * (Ro * S * v + o) + npos, then into pixels
+            ro = quat_matrix(obj["quat"])
+            a_ = _mul(rn, ro)
+            (m00, m01, m02), (m10, m11, m12), (m20, m21, m22) = (
+                tuple(a_[i][j] * ns * (sx, sy, sz)[j] for j in range(3)) for i in range(3))
+            tx = ns * (rn[0][0] * ox + rn[0][1] * oy + rn[0][2] * oz) + npos[0] - x0
+            ty = ns * (rn[1][0] * ox + rn[1][1] * oy + rn[1][2] * oz) + npos[1]
+            tz = ns * (rn[2][0] * ox + rn[2][1] * oy + rn[2][2] * oz) + npos[2] - z0
+            m00, m01, m02, m20, m21, m22, tx, tz = (m00 * ppu, m01 * ppu, m02 * ppu, m20 * ppu, m21 * ppu,
+                                                    m22 * ppu, tx * ppu, tz * ppu)
+            world = [(m00 * vx + m01 * vy + m02 * vz + tx, m10 * vx + m11 * vy + m12 * vz + ty,
+                      m20 * vx + m21 * vy + m22 * vz + tz) for vx, vy, vz in m.pos]
             for tex, _flag, group in obj["parts"]:
                 if group >= len(m.groups):
                     continue

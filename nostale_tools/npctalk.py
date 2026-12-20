@@ -118,3 +118,54 @@ class TalkFile:
         a, b = self.span(number)
         del self.lines[a:b]
         self.changed = True
+
+
+def graph(lines: list[str]) -> tuple[dict[int, dict], list[tuple[int, str, str, int | None]]]:
+    """Pages of one dialog and where its buttons lead.
+    Returns ({page: {"texts": [keys], "tags": [..]}}, [(page, button key, action word, target page or None)])."""
+    pages: dict[int, dict] = {}
+    edges = []
+    cur = None
+    for raw in lines:
+        p = parse(raw)
+        if p["kind"] == "page":
+            try:
+                cur = int(p["rest"].split()[0])
+            except (ValueError, IndexError):
+                cur = len(pages)
+            pages.setdefault(cur, {"texts": [], "tags": []})
+        elif cur is None:
+            continue
+        elif p["kind"] == "text":
+            pages[cur]["texts"].append(p["key"])
+        elif p["kind"] == "tag":
+            pages[cur]["tags"].append(p["rest"])
+        elif p["kind"] == "button":
+            words = p["rest"].lstrip(". ").split()
+            act = words[0] if words else ""
+            target = None
+            if act == "n_talk" and len(words) > 1:
+                try:
+                    target = int(words[1].split("&")[0])
+                except ValueError:
+                    target = None
+            edges.append((cur, p["key"], act, target))
+    return pages, edges
+
+
+def layers(pages: dict, edges: list, start: int = 0) -> list[list[int]]:
+    """Pages in columns: the first page, then the pages its buttons open, and so on; pages nobody reaches last."""
+    seen, out, now = set(), [], [start] if start in pages else sorted(pages)[:1]
+    while now:
+        out.append(now)
+        seen.update(now)
+        nxt = []
+        for pg in now:
+            for a, _k, _act, t in edges:
+                if a == pg and t in pages and t not in seen and t not in nxt:
+                    nxt.append(t)
+        now = nxt
+    rest = [p for p in sorted(pages) if p not in seen]
+    if rest:
+        out.append(rest)
+    return out

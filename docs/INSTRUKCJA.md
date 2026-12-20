@@ -1,0 +1,98 @@
+# NosTale File Tools - instrukcja po polsku
+
+Krótko i po kolei: jak zainstalować program i jak zrobić w nim najczęstsze rzeczy.
+Wszystkie zmiany najpierw czekają w programie - do plików gry trafiają dopiero po kliknięciu **Zapisz**,
+a stary plik zostaje obok jako `.bak`.
+
+![Strona startowa](home.png)
+
+## 1. Instalacja
+
+1. Wejdź na stronę [Releases](https://github.com/Radivv/nostale-file-tools/releases/latest).
+2. Pobierz **NosTaleFileTools-Setup.exe** (instalator: skrót w menu Start i na pulpicie, odinstalowanie
+   w Panelu sterowania) albo samo **NosTaleFileTools.exe** (bez instalacji - po prostu uruchamiasz).
+3. Przy pierwszym starcie program pokaże cztery kroki na start.
+
+Nowa wersja: na stronie **O programie** pojawi się przycisk z numerem wersji. Jedno kliknięcie pobiera ją
+i podmienia program sam (przed tym zapisz zmiany).
+
+## 2. Pierwsze kroki
+
+1. **Start → Wybierz…** - wskaż folder `NostaleData` swojego klienta.
+2. **Baza danych → Zbuduj** - program czyta przedmioty, potwory, umiejętności, questy i nazwy (kilka sekund).
+3. Szukasz narzędzia? **Ctrl + K** (albo „Znajdź narzędzie” na stronie Start) i wpisz słowo, np. *ikona*,
+   *mapa*, *potwór*. Gwiazdka przypina narzędzie do strony Start.
+4. Za dużo przycisków? **Więcej narzędzi → Tryb prosty (włącz / wyłącz)** zostawia tylko najważniejsze.
+
+> Przed dużą zmianą: **Kopie plików gry → Zrób kopię teraz**. Jeśli coś pójdzie źle, przywracasz ją
+> jednym kliknięciem.
+
+## 3. Zmiana przedmiotu, potwora, umiejętności
+
+![Baza danych](db_monster.png)
+
+1. **Baza danych**, wybierz kategorię po lewej i kliknij rekord.
+2. **Edytuj…** - zmieniasz liczby i nazwę, **Zastosuj**, potem **Zapisz** na dole.
+3. Wiele rekordów naraz: **Edytuj wiele rekordów w tabeli** - kliknij dwa razy liczbę i wpisz nową.
+4. Potwór na inny poziom: **Przenieś potwora na inny poziom** - reszta przelicza się sama.
+
+## 4. Nowe rzeczy
+
+- **Nowy przedmiot / potwór z istniejącego:** zaznacz go i **Nowy z tego…**.
+- **Cały zestaw naraz** (np. hełm, zbroja, rękawice, buty): **Kopiuj cały zestaw rekordów**, wpisz numery
+  `4, 5, 10-12`, słowo do zamiany w nazwach i gotowe - nowe numery i nazwy we wszystkich językach.
+- **Nowy quest krok po kroku:** polowanie (zabij X potworów) albo przyniesienie (przynieś X przedmiotów).
+- **Nowy potwór krok po kroku:** wygląd od innego potwora, poziom, nazwa i dropy.
+- **Daj komuś jeden przedmiot:** zaznacz go i **Zapisz wybrane rekordy do pliku**. Druga osoba robi
+  **Wczytaj rekordy z pliku** - numery tekstów dopasują się same.
+
+Pamiętaj: nowe numery musi znać też Twój serwer.
+
+## 5. Teksty i tłumaczenia
+
+![Edycja tekstu](edit_text.png)
+
+- **Teksty okna gry** - przyciski, menu i komunikaty samego klienta, z drugim językiem obok.
+- **Znajdź i zamień** w tekstach, **Możliwe literówki**, **sprawdzenie słowniczkiem**.
+- **Tłumacz automatycznie** - DeepL albo LibreTranslate, potrzebny własny klucz. Znaczniki `[n]`, `%s`,
+  `<pname>` zostają na miejscu. Sprawdź wynik przed publikacją.
+- **Czcionki gry** - możesz wstawić własną czcionkę `.ttf` (i wrócić do oryginału).
+
+## 6. Ikony i obrazki
+
+![Galeria](gallery_maps.png)
+
+- **Galeria** - kliknij obrazek, **Podmień…** i wybierz swój PNG (rozmiar dopasuje się sam).
+- **Kolor, własne klatki ▾**: rysowanie po obrazku, podmiana wielu ikon z folderu (pliki nazwane numerem),
+  zmiana koloru wielu obrazków naraz, animacja z plików PNG albo z jednego GIF-a.
+
+## 7. Mapy
+
+![Edytor map](maps_edit.png)
+
+- **Mapy → Wczytaj mapy**, wybierz mapę z listy.
+- **Obiekty**: kliknij i przeciągnij, Kopiuj / Wklej (także na inną mapę), obrót, rozmiar.
+- **Pola do chodzenia**: pędzel (do 30 pól), kształty: prostokąt, koło, linia. Na dole widać numer pola pod
+  myszką.
+- **Więcej ▾**: zablokuj pola pod obiektami, gdzie gracze nie dojdą, obróć całą mapę, nowa pusta mapa,
+  kopiowanie pól między mapami, duży obraz z siatką do druku.
+
+![Test ścieżki](maps_path.png)
+
+## 8. Paczki modów
+
+- **Utwórz paczkę modów…** - wszystkie Twoje zmiany w jednym małym pliku `.ntmod`.
+- **Paczki ▾**: obejrzyj paczkę przed nałożeniem, przetestuj ją na kopii klienta, zrób mniejszą paczkę
+  (tylko teksty, tylko dane, tylko obrazki), stronę-galerię paczek albo zdejmij paczkę z powrotem.
+- **Nałóż paczkę modów…** - przed nałożeniem widzisz każdą zmianę; oryginały zostają jako `.bak`.
+
+## 9. Gdy coś nie działa
+
+- **Launcher Gameforge przywrócił pliki?** Program to zauważy przy starcie: **Po aktualizacji gry** wstawi
+  Twoje zmiany jeszcze raz.
+- **Błąd programu?** Okno z błędem zapisze raport do pliku i może otworzyć zgłoszenie na GitHubie (Twoja nazwa
+  użytkownika jest z niego usuwana).
+- **Cofnięcie zmian:** Ctrl + Z w mapach i rekordach, **Historia zmian** (także jednego rekordu), kopie plików
+  gry albo pliki `.bak`.
+
+Program nie zawiera żadnych plików gry. Używaj go do swoich modów i serwerów tam, gdzie to dozwolone.

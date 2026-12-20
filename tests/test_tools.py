@@ -1644,3 +1644,88 @@ def test_mt_marks(monkeypatch):
         return {"translations": [{"text": x.upper()} for x in q["text"]]}
     monkeypatch.setattr(mt, "_post", fake)
     assert mt.translate(["sword %d"], "uk", "pl", "deepl", "k:fx") == ["SWORD %d"]
+
+
+def test_paint_shapes():
+    from nostale_tools import maps
+    assert maps.shape_cells("line", 0, 0, 3, 0) == [(0, 0), (1, 0), (2, 0), (3, 0)]
+    assert len(maps.shape_cells("rect", 2, 2, 0, 0)) == 9
+    circ = maps.shape_cells("circle", 0, 0, 4, 4)
+    assert (2, 2) in circ and (0, 0) not in circ
+    c = maps.empty_cells(5, 5)
+    assert maps.paint_shape(c, "rect", 1, 1, 2, 2, "block") == 4 and c.cells[6] & maps.BLOCKED
+
+
+def test_selfupdate(tmp_path):
+    import io
+    from nostale_tools import selfupdate
+
+    class R(io.BytesIO):
+        headers = {"Content-Length": "1200000"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    dest = tmp_path / "new.exe"
+    seen = []
+    n = selfupdate.download(str(dest), opener=lambda req, timeout: R(b"MZ" + b"x" * 1_199_998),
+                            progress=lambda a, b: seen.append(a))
+    assert n == 1_200_000 and dest.read_bytes()[:2] == b"MZ" and seen[-1] == n
+    try:
+        selfupdate.download(str(tmp_path / "bad.exe"), opener=lambda req, timeout: R(b"<html>"))
+        assert False
+    except ValueError:
+        assert not (tmp_path / "bad.exe").exists()
+    s = selfupdate.swap_script(r"C:\T\N.exe", r"C:\T\N.new.exe", 42)
+    assert 'PID eq 42' in s and r'move /y "C:\T\N.new.exe" "C:\T\N.exe"' in s and s.endswith("\r\n")
+
+
+def test_recordfile():
+    from nostale_tools import recordfile
+    block = "#========\r\tVNUM\t77\t100\r\tNAME\tzts5e\r\tDESC\tzts6e\tzts5e\r#========"
+    assert recordfile.text_keys(block) == ["zts5e", "zts6e"]
+    out = recordfile.remap(block, {"zts5e": "zts900e", "zts6e": "zts901e"}, 1234)
+    assert "VNUM\t1234\t100" in out and "zts900e" in out and "zts5e" not in out
+    rec = {"kind": "item", "file": "Item.dat", "vnum": 77, "block": block, "texts": {"uk": {"zts5e": "Sword"}}}
+    assert recordfile.read(recordfile.make([rec]))[0]["texts"]["uk"]["zts5e"] == "Sword"
+
+
+def test_skill_bonus():
+    from nostale_tools import calc
+    eff = [[3, 1, 120, 0, 0], [3, 0, 30, 0, 0], [3, 3, 500, 0, 0], [7, 0, 50, 0, 0]]
+    assert calc.skill_bonus(eff, "melee") == 150 and calc.skill_bonus(eff, "magic") == 530
+    rows = calc.skill_table(1, 30, 50, 60, 150, [{"hp": 1000, "close_defence": 10}])
+    assert rows[0][2] < rows[0][1]
+
+
+def test_price_outliers():
+    from nostale_tools import analysis
+    items = {str(i): {"type": "Weapon", "level": 10, "price": 1000 + i} for i in range(6)}
+    items["99"] = {"type": "Weapon", "level": 11, "price": 90000}
+    items["98"] = {"type": "Weapon", "level": 12, "price": 50}
+    got = analysis.price_outliers(items)
+    assert [g[0] for g in got] == [99, 98] and got[0][4] == 1000
+
+
+def test_gif_roundtrip():
+    from nostale_tools import gif
+    w, h = 5, 4
+    f1 = bytes([255, 0, 0, 255] * 10 + [0, 0, 0, 0] * 10)
+    f2 = bytes([0, 255, 0, 255] * 20)
+    data = gif.encode(w, h, [f1, f2], 10)
+    W, H, frames = gif.decode(data)
+    assert (W, H, len(frames)) == (5, 4, 2)
+    assert frames[0][:4] == bytes([255, 0, 0, 255]) and frames[0][-4:][3] == 0
+    assert frames[1] == f2
+
+
+def test_npctalk_graph():
+    from nostale_tools import npctalk
+    lines = ["% 6", "t zts1e", "s 0", "c zts2e", "b zts3e  . n_talk 1 0&@", "b zts4e  . shopping 7 0",
+             "s 1", "c <img=5004>", "c zts5e", "b zts6e  . n_talk 100 0", "s 2", "c zts7e"]
+    pages, edges = npctalk.graph(lines)
+    assert pages[0]["texts"] == ["zts2e"] and pages[1]["tags"] == ["<img=5004>"]
+    assert (0, "zts3e", "n_talk", 1) in edges and (0, "zts4e", "shopping", None) in edges
+    assert npctalk.layers(pages, edges) == [[0], [1], [2]]

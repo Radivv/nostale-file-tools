@@ -1,5 +1,21 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.16.0:
+
+- **New quest step by step** (hunting or bringing: target, amount, levels, title and task text, prizes) and
+  **new monster step by step** (looks like another monster, strength for the level you give, name, drops).
+- **Records to a file** (`.ntrec`) to give to somebody, and **take records in from a file** - the text numbers
+  get free numbers in the other client, so nothing of theirs is overwritten.
+- **A skill against monsters**: hits with a normal attack and with the skill (its extra attack) for the
+  monsters around a level. **Prices that stand out**, with a suggested price you can take over.
+- **NPC dialog as a tree**: pages as boxes, buttons as arrows.
+- **Maps**: brush up to 30 cells, **rectangle, circle and line**, and the **cell under the mouse** is always shown.
+- **Animation from a GIF** for a sprite.
+- **Windows installer** (`NosTaleFileTools-Setup.exe`: Start menu, desktop shortcut, uninstall), and the
+  **update button installs the new version by itself**.
+- Faster: the database builds about twice as fast, the map picture three times as fast.
+- **Simple mode** (fewer pages and a short Tools menu) and a **guide in Polish** (`docs/INSTRUKCJA.md`).
+
 New in 3.15.0 (more editing):
 
 - **Edit many records in a table**: pick the columns, double-click a number, type - items, monsters, skills,

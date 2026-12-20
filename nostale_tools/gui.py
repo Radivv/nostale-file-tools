@@ -1541,19 +1541,25 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         self.mp_btn_cell = self.button(tools, "Walkable cells", lambda: self.map_mode("cells"), "maps")
         self.mp_btn_cell.pack(side="left", padx=6)
         self.button(tools, "Fit", self.map_fit, None, "Small.TButton").pack(side="left", padx=6)
-        self.mp_brushbox = tk.Frame(tools, bg=BG)
-        tk.Label(self.mp_brushbox, text=T("Brush"), bg=BG, fg=DIM).pack(side="left", padx=(8, 4))
-        self.mp_brush = ttk.Combobox(self.mp_brushbox, state="readonly", width=16,
+        self.mp_tools = tools
+        self.mp_brushbox = tk.Frame(mid, bg=BG)
+        tk.Label(self.mp_brushbox, text=T("Brush"), bg=BG, fg=DIM).pack(side="left", padx=(0, 2))
+        self.mp_brush = ttk.Combobox(self.mp_brushbox, state="readonly", width=11,
                                      values=["Block", "Walkable", "Safe zone (no aggro)", "Remove safe zone",
                                              "Path test"])
         self.mp_brush.current(0)
         self.mp_brush.pack(side="left")
-        tk.Label(self.mp_brushbox, text=T("Size"), bg=BG, fg=DIM).pack(side="left", padx=(10, 4))
-        self.mp_bsize = tk.Spinbox(self.mp_brushbox, from_=0, to=8, width=3, bg=FIELD, fg=TEXT,
+        tk.Label(self.mp_brushbox, text=T("Size"), bg=BG, fg=DIM).pack(side="left", padx=(6, 2))
+        self.mp_bsize = tk.Spinbox(self.mp_brushbox, from_=0, to=30, width=3, bg=FIELD, fg=TEXT,
                                    buttonbackground=FIELD, relief="flat", insertbackground=TEXT)
         self.mp_bsize.delete(0, "end")
         self.mp_bsize.insert(0, "1")
         self.mp_bsize.pack(side="left")
+        tk.Label(self.mp_brushbox, text=T("Shape"), bg=BG, fg=DIM).pack(side="left", padx=(6, 2))
+        self.mp_shape = ttk.Combobox(self.mp_brushbox, state="readonly", width=8,
+                                     values=[T("Free"), T("Rectangle"), T("Circle"), T("Line")])
+        self.mp_shape.current(0)
+        self.mp_shape.pack(side="left")
         self.mp_legend = tk.Frame(tools, bg=BG)
         self.mp_legend.pack(side="right")
 
@@ -1573,12 +1579,17 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         c.bind("<Button-4>", lambda e: self._map_zoom(e, 1))
         c.bind("<Button-5>", lambda e: self._map_zoom(e, -1))
         c.bind("<Configure>", lambda e: self.map_draw())
+        c.bind("<Motion>", self._map_coords)
         self.bind_all("<Control-z>", lambda e: self.map_undo() if self.current == "maps" else (
             self.undo_record() if self.current == "database" and not isinstance(e.widget, (tk.Text, tk.Entry)) else None))
         self.bind_all("<Control-y>", lambda e: self.redo_record() if self.current == "database" and not isinstance(
             e.widget, (tk.Text, tk.Entry)) else None)
-        self.mp_hint = tk.Label(mid, text="", bg=BG, fg=FAINT, font=(UI, 9), anchor="w")
-        self.mp_hint.pack(fill="x", pady=(6, 0))
+        hint_row = tk.Frame(mid, bg=BG)
+        hint_row.pack(fill="x", pady=(6, 0))
+        self.mp_coord = tk.Label(hint_row, text="", bg=BG, fg=ACCENT, font=(UI, 9, "bold"))
+        self.mp_coord.pack(side="right", padx=(8, 0))
+        self.mp_hint = tk.Label(hint_row, text="", bg=BG, fg=FAINT, font=(UI, 9), anchor="w")
+        self.mp_hint.pack(side="left", fill="x", expand=True)
 
         # side panel: map + scene
         self.mp_title = tk.Label(side, text=T("No map"), bg=PANEL, fg=TEXT, font=(UI, 13, "bold"), anchor="w",
@@ -1762,7 +1773,7 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         for w in self.mp_legend.winfo_children():
             w.destroy()
         if mode == "cells":
-            self.mp_brushbox.pack(side="left", padx=8)
+            self.mp_brushbox.pack(fill="x", pady=(0, 8), after=self.mp_tools)
             items = (("walkable", "#ded6be"), ("blocked", "#343842"), ("safe zone", "#96d6a0"))
             self.mp_hint.configure(text=T("Left drag: paint · right drag: pan · wheel: zoom · Ctrl+Z: undo"))
         else:
@@ -1957,6 +1968,9 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
             if self.mp_cells:
                 self._map_push_undo()
                 self._mp_painted = 0
+                if self._map_shape() != "free":
+                    self._mp_shape_start = self._map_cell_at(e)
+                    return
                 self._map_paint(e)
             return
         if self.map_ruler(e, "down"):
@@ -2027,7 +2041,9 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         if self.mp_mode.get() == "cells" and self.mp_brush.get() == "Path test":
             return
         if self.mp_mode.get() == "cells":
-            if self.mp_cells:
+            if self.mp_cells and getattr(self, "_mp_shape_start", None):
+                self._map_shape_preview(e)
+            elif self.mp_cells:
                 self._map_paint(e)
             return
         if self.map_ruler(e, "drag"):
@@ -2048,6 +2064,18 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         if self.mp_mode.get() == "cells" and self.mp_brush.get() == "Path test":
             return
         if self.mp_mode.get() == "cells":
+            start = getattr(self, "_mp_shape_start", None)
+            if self.mp_cells and start:
+                self._mp_shape_start = None
+                self.mp_canvas.delete("shape")
+                x1, y1 = self._map_cell_at(e)
+                mode = {"Block": "block", "Walkable": "walk", "Safe zone (no aggro)": "safe",
+                        "Remove safe zone": "unsafe"}[self.mp_brush.get()]
+                try:
+                    r = int(self.mp_bsize.get())
+                except ValueError:
+                    r = 1
+                self._mp_painted = maps.paint_shape(self.mp_cells, self._map_shape(), *start, x1, y1, mode, r)
             if self.mp_cells and getattr(self, "_mp_painted", 0):
                 self._map_commit_cells()
             return
@@ -2063,6 +2091,41 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
         s = self.mp_view[2]
         self.map_move_selected((e.x - sx) / s, (e.y - sy) / s)
         self._map_obj_to_panel()
+
+    def _map_shape(self) -> str:
+        return {T("Rectangle"): "rect", T("Circle"): "circle", T("Line"): "line"}.get(
+            getattr(self, "mp_shape", None) and self.mp_shape.get(), "free")
+
+    def _map_shape_preview(self, e) -> None:
+        c, z = self.mp_canvas, self.mp_cell_zoom
+        ox, oy = self.mp_cell_off
+        (a, b), (x, y) = self._mp_shape_start, self._map_cell_at(e)
+        c.delete("shape")
+        shape = self._map_shape()
+        if shape == "line":
+            c.create_line(ox + a * z + z / 2, oy + b * z + z / 2, ox + x * z + z / 2, oy + y * z + z / 2,
+                          fill=ACCENT, width=2, tags="shape")
+        else:
+            box = (ox + min(a, x) * z, oy + min(b, y) * z, ox + (max(a, x) + 1) * z, oy + (max(b, y) + 1) * z)
+            (c.create_oval if shape == "circle" else c.create_rectangle)(*box, outline=ACCENT, width=2,
+                                                                         dash=(4, 3), tags="shape")
+        self._map_coords(e)
+
+    def _map_coords(self, e) -> None:
+        """The cell under the mouse, in both modes - for copying boxes, portals and spawns."""
+        if not self.mp_scene:
+            return
+        try:
+            if self.mp_mode.get() == "cells" and self.mp_cells:
+                x, y = self._map_cell_at(e)
+            else:
+                wx, wz = self._s2w(e.x, e.y)
+                x, y = int(wx * maps.CELLS_PER_UNIT), int(wz * maps.CELLS_PER_UNIT)
+        except Exception:  # noqa: BLE001
+            return
+        start = getattr(self, "_mp_shape_start", None)
+        extra = f"   ·   {abs(x - start[0]) + 1} × {abs(y - start[1]) + 1}" if start else ""
+        self.mp_coord.configure(text=M(f"cell {x}, {y}") + extra)
 
     def _map_paint(self, e) -> None:
         x, y = self._map_cell_at(e)
@@ -2361,7 +2424,7 @@ class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharM
                 nos.unpack(lng, os.path.join(tmp, "lang"))
                 names.build(os.path.join(tmp, "gtd"), os.path.join(tmp, "lang"), out, lang)
                 gamedata.save(gamedata.build(os.path.join(tmp, "gtd"), os.path.join(tmp, "lang"), lang),
-                              os.path.join(out, "gamedata.json"))
+                              os.path.join(out, "gamedata.json"), pretty=False)
             return out, lang
         self.run_bg("build", work)
 

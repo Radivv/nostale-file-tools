@@ -226,7 +226,41 @@ class AppMixin:
             self.status.set("You have the newest version." if tag else "Could not reach GitHub to check for a new version.")
 
     def open_download(self) -> None:
-        webbrowser.open(DOWNLOAD)
+        """On Windows (the .exe): download the new version and put it in place by itself; else open the page."""
+        if not (getattr(sys, "frozen", False) and sys.platform == "win32"):
+            webbrowser.open(DOWNLOAD)
+            return
+        if not messagebox.askyesno("Update", "Download the new version and put it in place now? The program "
+                                   "closes and starts again by itself (unsaved changes: save them first)."):
+            return
+        if self.dirty and not messagebox.askyesno("Update", "You have unsaved changes - they are lost. Go on?"):
+            return
+        from . import selfupdate
+        new = os.path.splitext(sys.executable)[0] + ".new.exe"
+        self.busy(True, "Downloading the new version…")
+        self.run_bg("selfupdate", lambda: (selfupdate.download(new), new)[1])
+
+    def _done_selfupdate(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Update", f"The new version could not be downloaded.\n\n{err}")
+            return
+        import subprocess
+        import tempfile
+        from . import selfupdate
+        bat = os.path.join(tempfile.gettempdir(), "nostale_file_tools_update.bat")
+        with open(bat, "w", encoding="mbcs" if sys.platform == "win32" else "ascii", errors="replace") as f:
+            f.write(selfupdate.swap_script(sys.executable, result, os.getpid()))
+        try:
+            subprocess.Popen(["cmd", "/c", bat], creationflags=0x00000008 | 0x08000000, close_fds=True)
+        except OSError as e:
+            messagebox.showerror("Update", str(e))
+            return
+        try:
+            self.layout_save()
+        except Exception:  # noqa: BLE001
+            pass
+        self.destroy()
 
     def about_extras(self, parent) -> None:
         """Switches on the About page."""

@@ -37,8 +37,38 @@ class _Theme:
 G = _Theme()
 
 
+SIMPLE_HIDE = ("explorer", "search", "splash")
+SIMPLE_TOOLS = ["New quest step by step…", "New monster step by step…", "Copy a whole set of records…",
+                "Edit many records in a table…", "Texts of the game window (buttons, menus, messages)…",
+                "Copies of the game files (before big changes)…", "Find a tool…", "What is new…"]
+
+
 class ProgramMixin:
-    PROGRAM_TOOLS = [("What is new…", "open_whats_new"), ("Four steps to start…", "open_guide")]
+    PROGRAM_TOOLS = [("What is new…", "open_whats_new"), ("Four steps to start…", "open_guide"),
+                     ("Simple mode on / off…", "simple_toggle")]
+
+    def simple(self) -> bool:
+        return bool(self.settings().get("simple"))
+
+    def simple_apply(self) -> None:
+        """Simple mode: fewer pages in the side bar and a short Tools menu (everything stays in Find a tool)."""
+        nav = getattr(self, "nav", {})
+        for key, (row, _lab, _mark) in nav.items():
+            row.pack_forget()
+        for key, (row, _lab, _mark) in nav.items():
+            if not (self.simple() and key in SIMPLE_HIDE):
+                row.pack(fill="x", pady=1)
+        if self.simple() and getattr(self, "current", "") in SIMPLE_HIDE:
+            self.show("home")
+
+    def simple_toggle(self, on: bool | None = None) -> bool:
+        s = self.settings()
+        s["simple"] = (not s.get("simple")) if on is None else bool(on)
+        self.settings_save()
+        self.simple_apply()
+        self.status.set("Simple mode is on: fewer pages and a short Tools menu (Find a tool still finds everything)."
+                        if s["simple"] else "Simple mode is off: every page and tool is back.")
+        return s["simple"]
     # ------------------------------------------------------------------ start and close
     def program_start(self) -> None:
         s = self.settings()
@@ -55,6 +85,8 @@ class ProgramMixin:
             except Exception:  # noqa: BLE001
                 pass
         self.protocol("WM_DELETE_WINDOW", self.on_close)
+        if self.simple():
+            self.simple_apply()
         if getattr(self, "_testing", False):
             return
         seen = s.get("seen_version")

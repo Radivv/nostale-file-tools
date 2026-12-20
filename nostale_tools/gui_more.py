@@ -34,6 +34,12 @@ class MoreMixin:
 
     # ------------------------------------------------------------------ menu, plugins
     def tools_menu(self, widget) -> None:
+        if getattr(self, "simple", None) and self.simple():
+            from .gui_program import SIMPLE_TOOLS
+            tools = dict(self.tool_items())
+            self._menu(widget, [(label, tools[label]) for label in SIMPLE_TOOLS if label in tools]
+                       + [None, ("Simple mode on / off…", self.simple_toggle)])
+            return
         items = [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS]
         items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.MORE_TOOLS]
         items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.DB_TOOLS]

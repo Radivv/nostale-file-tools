@@ -19,12 +19,21 @@ jobs:
           python-version: "3.12"
       - run: pip install pyinstaller
       - run: pyinstaller --onefile --windowed --name NosTaleFileTools NosTaleFileTools.pyw
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $ver = python -c "import nostale_tools; print(nostale_tools.__version__)"
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc "/DAppVersion=$ver" installer.iss
       - uses: actions/upload-artifact@v4
         with:
           name: NosTaleFileTools
-          path: dist/NosTaleFileTools.exe
+          path: |
+            dist/NosTaleFileTools.exe
+            dist/NosTaleFileTools-Setup.exe
       - if: github.event_name == 'release'
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/NosTaleFileTools.exe --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/NosTaleFileTools.exe dist/NosTaleFileTools-Setup.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}
       - if: github.event_name != 'release'
@@ -34,9 +43,9 @@ jobs:
         run: |
           ver=$(python -c "import nostale_tools; print(nostale_tools.__version__)")
           if gh release view "v$ver" >/dev/null 2>&1; then
-            gh release upload "v$ver" dist/NosTaleFileTools.exe --clobber
+            gh release upload "v$ver" dist/NosTaleFileTools.exe dist/NosTaleFileTools-Setup.exe --clobber
           else
-            gh release create "v$ver" dist/NosTaleFileTools.exe --title "NosTale File Tools $ver" \
+            gh release create "v$ver" dist/NosTaleFileTools.exe dist/NosTaleFileTools-Setup.exe --title "NosTale File Tools $ver" \
               --notes-file RELEASE_NOTES.md --target "$GITHUB_SHA"
           fi
   linux:

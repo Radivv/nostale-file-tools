@@ -238,6 +238,11 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.16.0": ['New quest and new monster step by step, records saved to a file to give to somebody (text numbers fit themselves in).',
+               'A skill against monsters, prices that stand out with a suggested price, NPC dialogs as a tree.',
+               'Maps: brush up to 30 cells, rectangle, circle and line, and the cell under the mouse always shown.',
+               'Animation from a GIF, a Windows installer, update with one click, the database builds twice as fast, the map picture three times.',
+               'Simple mode with fewer buttons, and a guide in Polish on the project page.'],
     "3.15.0": ['Edit many records in a table, copy a whole set of records at once (new numbers and names in every language), move a monster to another level, history of one record.',
                'Possible typos in the texts, automatic translation with DeepL or LibreTranslate (your own key), texts of the game window in the glossary checks.',
                'Pictures: draw on a picture, replace many pictures from a folder, change the colour of many pictures at once.',

@@ -90,3 +90,24 @@ def kills_per_level(monster_xp: int, monster_level: int, levels=range(1, MAX_LEV
         need = XP[lv - 1]
         out.append((lv, need, -(-need // int(gain)) if gain >= 1 else 0))
     return out
+
+
+# ---------------------------------------------------------------- skills (effect type 3 = attack power)
+ATTACK_VARIANT = {"melee": 1, "ranged": 2, "magic": 3}
+
+
+def skill_bonus(effects: list[list[int]], kind: str) -> int:
+    """Extra attack of a skill: effect type 3, variant 0 (all attacks) or the variant of the attack kind;
+    effects: [type, variant, first value, ...] of every effect slot."""
+    want = ATTACK_VARIANT.get(kind, 1)
+    return sum(int(e[2]) for e in effects if len(e) > 2 and e[0] == 3 and e[1] in (0, want))
+
+
+def skill_table(cls: int, level: int, weapon_min: int, weapon_max: int, bonus: int, monsters: list[dict]) -> list:
+    """(monster, hits with a normal attack, hits with the skill) - a rough comparison, like estimate()."""
+    out = []
+    for m in monsters:
+        a = estimate(cls, level, weapon_min, weapon_max, m)
+        b = estimate(cls, level, weapon_min + bonus, weapon_max + bonus, m)
+        out.append((m, a["hits"], b["hits"], b["hit_min"], b["hit_max"]))
+    return out

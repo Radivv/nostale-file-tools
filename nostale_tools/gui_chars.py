@@ -292,7 +292,8 @@ class CharMixin:
                             ("Replace many pictures from a folder…", self.gallery_replace_folder),
                             ("Change the colour…", self.gallery_recolor),
                             ("Change the colour of all pictures in the list…", self.gallery_recolor_all),
-                            ("Frames from my PNG files…", self.gallery_frames_from_files)])
+                            ("Frames from my PNG files…", self.gallery_frames_from_files),
+                            ("Frames from a GIF animation…", self.gallery_frames_from_gif)])
 
     def gallery_recolor(self, hue: float | None = None, saturation: float = 1.0, brightness: float = 1.0) -> bool:
         """Turn the colours of the picked picture (every frame of a sprite). The size stays the same."""
@@ -326,16 +327,37 @@ class CharMixin:
         self.status.set(f"Colour of #{e.id} changed - press Save to write the file.")
         return True
 
-    def gallery_frames_from_files(self, paths: list[str] | None = None) -> int:
+    def gallery_frames_from_gif(self, path: str | None = None) -> int:
+        """Own animation from one GIF: its frames become the frames of the picked sprite."""
+        sel = getattr(self, "ga_sel_entry", None)
+        if not sel or self.ga_kind not in zlibnos.SPRITE_KINDS:
+            messagebox.showinfo("Frames", "Open a sprite archive (NSmpData, NSppData) and click a sprite first.")
+            return 0
+        path = path or filedialog.askopenfilename(title=T("Your animation (GIF)"), filetypes=[("GIF", "*.gif")])
+        if not path:
+            return 0
+        try:
+            with open(path, "rb") as f:
+                w, h, frames = gif.decode(f.read())
+        except Exception as ex:  # noqa: BLE001
+            messagebox.showerror("Frames", str(ex))
+            return 0
+        if not frames:
+            return 0
+        if len(frames) > 64:
+            frames = frames[:64]
+        return self.gallery_frames_from_files(pictures=[(w, h, px) for px in frames], label="GIF")
+
+    def gallery_frames_from_files(self, paths: list[str] | None = None, pictures=None, label: str = "") -> int:
         """Own animation: every frame of the picked sprite is replaced by your PNG files (sorted by name)."""
         sel = getattr(self, "ga_sel_entry", None)
         if not sel or self.ga_kind not in zlibnos.SPRITE_KINDS:
             messagebox.showinfo("Frames", "Open a sprite archive (NSmpData, NSppData) and click a sprite first.")
             return 0
-        if paths is None:
+        if pictures is None and paths is None:
             paths = list(filedialog.askopenfilenames(title=T("PNG files of the frames, in order"),
                                                      filetypes=[("PNG", "*.png")]))
-        if not paths:
+        if pictures is None and not paths:
             return 0
         e, k = sel
         old = zlibnos.frames(e.data())
@@ -345,9 +367,12 @@ class CharMixin:
         foot_y = (real[0][1] - real[0][3]) if real else 0
         new = []
         try:
-            for p in sorted(paths):
-                with open(p, "rb") as f:
-                    w, h, px = zlibnos.read_png(f.read())
+            if pictures is None:
+                pictures = []
+                for p in sorted(paths):
+                    with open(p, "rb") as f:
+                        pictures.append(zlibnos.read_png(f.read()))
+            for w, h, px in pictures:
                 new.append((w, h, w // 2 - foot_x, h - foot_y, px))
             zlibnos.set_data(e, zlibnos.encode_frames(new))
         except Exception as ex:  # noqa: BLE001

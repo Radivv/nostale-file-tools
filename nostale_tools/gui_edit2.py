@@ -28,9 +28,15 @@ G = _Theme()
 
 
 class Edit2Mixin:
-    EDIT2_TOOLS = [("Edit many records in a table…", "open_table_editor"), ("Copy a whole set of records…",
+    EDIT2_TOOLS = [("New quest step by step…", "open_quest_wizard"), ("New monster step by step…",
+                   "open_monster_wizard"), ("Edit many records in a table…", "open_table_editor"), ("Copy a whole set of records…",
                    "open_set_copy"), ("Move a monster to another level…", "open_monster_level"),
-                   ("History of the picked record…", "open_record_history"), ("Possible typos in the texts…",
+                   ("A skill against monsters…", "open_skill_preview"),
+                   ("Prices that stand out (with suggestions)…", "open_price_check"),
+                   ("NPC dialog as a tree…", "open_dialog_tree"),
+                   ("History of the picked record…", "open_record_history"),
+                   ("Save the picked records to a file (to give away)…", "export_records"),
+                   ("Take records in from a file…", "import_records"), ("Possible typos in the texts…",
                    "open_typos"), ("Translate automatically (DeepL / LibreTranslate)…", "open_auto_translate"), None,
                    ("Copies of the game files (before big changes)…", "open_snapshots"),
                    ("Find a tool…", "open_tool_search")]
@@ -849,3 +855,469 @@ class Edit2Mixin:
         if out is not None and out.winfo_exists():
             out.configure(text=text)
         self.status.set(text)
+
+    # ------------------------------------------------------------------ 8: one record as a file
+    def _picked_records(self):
+        if not self.db or self.db_cat not in gameedit.CAT_KIND:
+            return None, []
+        kind = gameedit.CAT_KIND[self.db_cat]
+        rows = self.db[self.db_cat][1]
+        out = []
+        for iid in self.db_tree.selection():
+            r = rows[int(iid)]
+            out.append(int(r[1] if self.db_cat == "looks" else r[0]))
+        return kind, out
+
+    def export_records(self, kind: str | None = None, vnums: list[int] | None = None, out: str | None = None):
+        from . import __version__, recordfile
+        if kind is None:
+            kind, vnums = self._picked_records()
+        if not kind or not vnums:
+            messagebox.showinfo("Record file", "Pick one or more items, monsters, skills, buffs or quests in the "
+                                "Database list first.")
+            return None
+        file, table = self.kind_file(kind), gameedit.KINDS[kind]["table"]
+        _, dat = self.dat_file(file)
+        lfs = [(lc, *self.lang_file(lc, table)) for lc, _ in G.LANGS] if table else []
+        recs = []
+        for v in vnums:
+            block = dat.block(v)
+            texts = {lc: {k: lf.get(k) for k in recordfile.text_keys(block) if k in lf.index}
+                     for lc, _lp, lf in lfs if lf is not None}
+            recs.append({"kind": kind, "file": gameedit.KINDS[kind]["file"], "vnum": v, "block": block,
+                         "name": self.name_fn(kind)(str(v)) or "", "texts": texts})
+        out = out or filedialog.asksaveasfilename(defaultextension=recordfile.EXT,
+                                                  initialfile=f"{kind}_{vnums[0]}{recordfile.EXT}",
+                                                  filetypes=[("NosTale record", "*" + recordfile.EXT)])
+        if not out:
+            return None
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(recordfile.make(recs, f"nostale-file-tools {__version__}"))
+        self.status.set(M(f"Saved {os.path.basename(out)}: {len(recs)} records with their texts"))
+        return out
+
+    def import_records(self, path: str | None = None, on_taken=None) -> list[tuple[int, int]]:
+        """Put records from a file into this client. on_taken(kind, vnum, free) -> new number, None = replace."""
+        from . import recordfile
+        path = path or filedialog.askopenfilename(filetypes=[("NosTale record", "*" + recordfile.EXT),
+                                                            ("All files", "*.*")])
+        if not path:
+            return []
+        try:
+            with open(path, encoding="utf-8") as f:
+                recs = recordfile.read(f.read())
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Record file", f"This file cannot be read.\n\n{e}")
+            return []
+        done = []
+        for rec in recs:
+            kind = rec["kind"]
+            info = gameedit.KINDS[kind]
+            path_d, dat = self.dat_file(self.kind_file(kind))
+            vnum = int(rec["vnum"])
+            new_vnum = vnum
+            if str(vnum) in dat.index:
+                free = max(int(x) for x in dat.index if str(x).lstrip("-").isdigit()) + 1
+                if on_taken is not None:
+                    new_vnum = on_taken(kind, vnum, free)
+                else:
+                    new_vnum = free if messagebox.askyesno(
+                        "Record file", M(f"{rec.get('name') or kind} has number {vnum}, which is taken in this "
+                                         f"client. Give it the free number {free}? (No = replace yours)")) else None
+                new_vnum = vnum if new_vnum is None else new_vnum
+            lfs = [(lc, *self.lang_file(lc, info["table"])) for lc, _ in G.LANGS] if info["table"] else []
+            lfs = [x for x in lfs if x[2] is not None]
+            keys = recordfile.text_keys(rec["block"])
+            k0 = max((x[2].next_key() for x in lfs), default=1)
+            keymap = {k: f"zts{k0 + i}e" for i, k in enumerate(k for k in keys if any(k in t for t in
+                                                                                     rec["texts"].values()))}
+            for lc, lp, lf in lfs:
+                texts = rec["texts"].get(lc) or rec["texts"].get("uk") or next(iter(rec["texts"].values()), {})
+                for old, new in keymap.items():
+                    try:
+                        lf.set(new, texts.get(old, ""))
+                    except UnicodeEncodeError:
+                        lf.set(new, texts.get(old, "").encode("ascii", "replace").decode())
+                if keymap:
+                    self.mark_dirty(lp, f"texts of {kind} {new_vnum}")
+            dat.put_block(new_vnum, recordfile.remap(rec["block"], keymap, new_vnum if new_vnum != vnum else None))
+            self.mark_dirty(path_d, f"{kind} {new_vnum} from {os.path.basename(path)}")
+            done.append((vnum, new_vnum))
+        self.status.set(M(f"{len(done)} records taken in - press Save to write the files"))
+        return done
+
+    # ------------------------------------------------------------------ 3: quest wizard
+    QUEST_KINDS = {"hunt": 1, "bring": 4}
+
+    def make_quest(self, kind: str, target: int, amount: int, level_from: int, level_to: int, name: str,
+                   description: str, dropper: int = -1, next_quest: int = -1, prizes: list[int] | None = None,
+                   number: int | None = None) -> int:
+        """A new quest from an existing one of the same type; returns its number."""
+        qtype = self.QUEST_KINDS[kind]
+        path, dat = self.dat_file(self.kind_file("quest"))
+        template = None
+        for v in dat.vnums():
+            try:
+                _, s = gameedit.values("quest", dat, v)
+            except Exception:  # noqa: BLE001
+                continue
+            if s.get("quest_type") == qtype:
+                template = v
+                break
+        if template is None:
+            raise ValueError("no quest of this type to start from")
+        taken = {int(x) for x in dat.index if str(x).lstrip("-").isdigit()}
+        new = number if number is not None and number not in taken else max(taken) + 1
+        self.copy_record("quest", template, new, rename=lambda _lc, _old: name)
+        rec = dat.record(new)
+        _, desc_key = gameedit.text_keys("quest", rec)
+        if desc_key:
+            for lc, _ in G.LANGS:
+                lp, lf = self.lang_file(lc, gameedit.KINDS["quest"]["table"])
+                if lf is not None:
+                    try:
+                        lf.set(desc_key, description)
+                    except UnicodeEncodeError:
+                        lf.set(desc_key, description.encode("ascii", "replace").decode())
+        fields, old = gameedit.values("quest", dat, new)
+        want = {"level_min": level_from, "level_max": level_to, "next_quest": next_quest, "goal_1": target}
+        if kind == "hunt":
+            want.update(goal_2=amount, goal_3=amount, goal_4=-1)
+        else:
+            want.update(goal_2=dropper, goal_3=amount, goal_4=amount)
+        if prizes is not None:
+            for i in range(4):
+                want[f"prize_{i + 1}"] = prizes[i] if i < len(prizes) else -1
+        gameedit.apply(dat, new, fields, old, want, gameedit.KINDS["quest"]["fn"])
+        dat.changed = True
+        self.mark_dirty(path, f"new quest {new}")
+        return new
+
+    def open_quest_wizard(self):
+        if not self._need_db():
+            return None
+        win = self.tool_window("New quest step by step", "620x560")
+        tk.Label(win, text=T("New quest step by step"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("Hunting: kill a number of one monster. Bringing: bring a number of an item (that a "
+                             "monster drops). The quest is copied from one of the same kind in the game, so the "
+                             "client shows it right. Your server must know the new quest too."), bg=G.BG, fg=G.DIM,
+                 font=(G.UI, 9), wraplength=580, justify="left").pack(anchor="w", padx=16)
+        form = self.card(win)
+        form.pack(fill="x", padx=16, pady=10)
+        kinds = {T("Hunting"): "hunt", T("Bringing"): "bring"}
+        v = {k: tk.StringVar() for k in ("kind", "target", "dropper", "amount", "lo", "hi", "name", "desc",
+                                          "next", "prizes", "number")}
+        v["kind"].set(T("Hunting"))
+        v["amount"].set("10")
+        v["lo"].set("1")
+        v["hi"].set("99")
+        v["next"].set("-1")
+        rows = (("kind", "What to do"), ("target", "Monster number (hunting) or item number (bringing)"),
+                ("dropper", "Bringing: monster that drops the item"), ("amount", "How many"),
+                ("lo", "Level from"), ("hi", "Level to"), ("name", "Title (the quest line, above the task)"),
+                ("desc", "Task (what the player reads, e.g. Hunt 12 foxes!)"),
+                ("next", "Next quest (-1 = none)"), ("prizes", "Prize numbers (empty = as the model quest)"),
+                ("number", "Quest number (empty = next free)"))
+        for r, (key, label) in enumerate(rows):
+            tk.Label(form, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w",
+                                                                                   padx=12, pady=3)
+            if key == "kind":
+                ttk.Combobox(form, textvariable=v[key], values=list(kinds), state="readonly", width=14).grid(
+                    row=r, column=1, sticky="w")
+            else:
+                ttk.Entry(form, textvariable=v[key], width=36).grid(row=r, column=1, sticky="w")
+        hint = tk.Label(win, text="", bg=G.BG, fg=G.ACCENT, font=(G.UI, 9), anchor="w")
+        hint.pack(fill="x", padx=16)
+
+        def show_target(*_):
+            try:
+                n = int(v["target"].get())
+            except ValueError:
+                hint.configure(text="")
+                return
+            name = self._mname(n) if kinds.get(v["kind"].get()) == "hunt" else self._iname(n)
+            hint.configure(text=f"→ {name}")
+
+        def go():
+            try:
+                num = lambda k, d=None: int(v[k].get()) if v[k].get().strip() else d  # noqa: E731
+                prizes = parse_numbers(v["prizes"].get()) if v["prizes"].get().strip() else None
+                new = self.make_quest(kinds.get(v["kind"].get(), "hunt"), num("target"), num("amount", 1),
+                                      num("lo", 1), num("hi", 99), v["name"].get().strip() or T("New quest"),
+                                      v["desc"].get().strip(), num("dropper", -1), num("next", -1), prizes,
+                                      num("number"))
+            except (ValueError, TypeError) as e:
+                messagebox.showerror("Quest", M(f"Check the numbers.\n\n{e}"), parent=win)
+                return None
+            win.destroy()
+            self.jump("quests", str(new))
+            return new
+        v["target"].trace_add("write", show_target)
+        v["kind"].trace_add("write", show_target)
+        self.button(win, "Make the quest", go, "ok", "Accent.TButton").pack(anchor="e", padx=16, pady=10)
+        win.go, win.v = go, v
+        return win
+
+    # ------------------------------------------------------------------ 4: monster wizard
+    def make_monster(self, like: int, level: int, name: str, drops: list[tuple[int, float, int]] | None = None,
+                     aggressive: bool | None = None, number: int | None = None) -> int:
+        path, dat = self.dat_file(self.kind_file("monster"))
+        taken = {int(x) for x in dat.index if str(x).lstrip("-").isdigit()}
+        new = number if number is not None and number not in taken else max(taken) + 1
+        if not self.copy_record("monster", like, new, rename=lambda _lc, _old: name):
+            raise ValueError(f"monster {like} does not exist")
+        if self.gd.get("monsters"):
+            self.monster_relevel(new, level)
+        else:
+            fields, old = gameedit.values("monster", dat, new)
+            gameedit.apply(dat, new, fields, old, {"level": level}, gameedit.KINDS["monster"]["fn"])
+        if drops is not None:
+            gameedit.set_drops(dat, new, drops)
+        if aggressive is not None:
+            fields, old = gameedit.values("monster", dat, new)
+            gameedit.apply(dat, new, fields, old, {"aggressive": aggressive}, gameedit.KINDS["monster"]["fn"])
+        dat.changed = True
+        self.mark_dirty(path, f"new monster {new}")
+        return new
+
+    def open_monster_wizard(self):
+        if not self._need_db():
+            return None
+        win = self.tool_window("New monster step by step", "620x560")
+        tk.Label(win, text=T("New monster step by step"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("The new monster looks and moves like the one you pick, gets its strength for the "
+                             "level you give (like the usual monster of that level) and its own name in every "
+                             "language. Drops: one per line - item number, chance in %, amount."), bg=G.BG,
+                 fg=G.DIM, font=(G.UI, 9), wraplength=580, justify="left").pack(anchor="w", padx=16)
+        form = self.card(win)
+        form.pack(fill="x", padx=16, pady=10)
+        v = {k: tk.StringVar() for k in ("like", "level", "name", "number")}
+        v["level"].set("10")
+        v_aggr = tk.BooleanVar(value=False)
+        for r, (key, label) in enumerate((("like", "Looks like monster number"), ("level", "Level"),
+                                          ("name", "Name"), ("number", "Monster number (empty = next free)"))):
+            tk.Label(form, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w",
+                                                                                   padx=12, pady=3)
+            ttk.Entry(form, textvariable=v[key], width=30).grid(row=r, column=1, sticky="w")
+        ttk.Checkbutton(form, text=T("Attacks first"), variable=v_aggr).grid(row=4, column=1, sticky="w", pady=3)
+        hint = tk.Label(form, text="", bg=G.PANEL, fg=G.ACCENT, font=(G.UI, 9))
+        hint.grid(row=0, column=2, sticky="w", padx=8)
+        tk.Label(win, text=T("Drops"), bg=G.BG, fg=G.DIM, font=(G.UI, 9, "bold")).pack(anchor="w", padx=16)
+        drops = tk.Text(win, height=7, bg=G.FIELD, fg=G.TEXT, insertbackground=G.TEXT, relief="flat",
+                        font=(G.MONO, 10))
+        drops.pack(fill="x", padx=16)
+
+        def like_changed(*_):
+            try:
+                n = int(v["like"].get())
+            except ValueError:
+                hint.configure(text="")
+                return
+            hint.configure(text=f"→ {self._mname(n)}")
+            try:
+                _, dat = self.dat_file(self.kind_file("monster"))
+                if not drops.get("1.0", "end").strip() and str(n) in dat.index:
+                    drops.insert("1.0", "\n".join(f"{i} {c:g} {a}" for i, c, a in gameedit.get_drops(dat, n)))
+            except Exception:  # noqa: BLE001
+                pass
+
+        def go():
+            try:
+                text = drops.get("1.0", "end").strip()
+                new = self.make_monster(int(v["like"].get()), int(v["level"].get()),
+                                        v["name"].get().strip() or T("New monster"),
+                                        gameedit.parse_drops(text) if text else [], v_aggr.get(),
+                                        int(v["number"].get()) if v["number"].get().strip() else None)
+            except (ValueError, TypeError) as e:
+                messagebox.showerror("Monster", M(f"Check the numbers.\n\n{e}"), parent=win)
+                return None
+            win.destroy()
+            self.jump("monsters", str(new))
+            return new
+        v["like"].trace_add("write", like_changed)
+        self.button(win, "Make the monster", go, "ok", "Accent.TButton").pack(anchor="e", padx=16, pady=10)
+        win.go, win.v, win.drops, win.v_aggr = go, v, drops, v_aggr
+        return win
+
+    # ------------------------------------------------------------------ 6: a skill against monsters
+    def open_skill_preview(self, skill: int | None = None):
+        from . import calc, effects
+        if not self._need_db():
+            return None
+        if not self.gd.get("monsters"):
+            messagebox.showinfo("Database", "These numbers come from gamedata.json - build the database again "
+                                "(Database → Build) to make it.")
+            return None
+        if skill is None:
+            got = self._selected_game_object()
+            skill = int(got[1]) if got and got[0] == "skill" else None
+        win = self.tool_window("A skill against monsters", "900x640")
+        tk.Label(win, text=T("A skill against monsters"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("How many hits a character needs with a normal attack and with the skill, for the "
+                             "monsters around its level. The skill counts with its extra attack (effect "
+                             "“Changes attack power”); upgrades, buffs, elements and critical hits are left out - "
+                             "a rough comparison, not the exact number of your server."), bg=G.BG, fg=G.DIM,
+                 font=(G.UI, 9), wraplength=860, justify="left").pack(anchor="w", padx=16)
+        form = tk.Frame(win, bg=G.BG)
+        form.pack(fill="x", padx=16, pady=8)
+        classes = [T(x) for x in calc.CLASSES.values()]
+        v = {"skill": tk.StringVar(value=str(skill or "")), "cls": tk.StringVar(value=classes[1]),
+             "level": tk.StringVar(value="30"), "weapon": tk.StringVar(value="")}
+        for key, label, w in (("skill", "Skill number", 8), ("cls", "Class", 14), ("level", "Level", 5),
+                              ("weapon", "Weapon (item number)", 8)):
+            tk.Label(form, text=T(label), bg=G.BG, fg=G.DIM).pack(side="left", padx=(8, 4))
+            if key == "cls":
+                ttk.Combobox(form, textvariable=v[key], values=classes, state="readonly", width=w).pack(side="left")
+            else:
+                ttk.Entry(form, textvariable=v[key], width=w).pack(side="left")
+        info = tk.Label(win, text="", bg=G.BG, fg=G.TEXT, font=(G.UI, 10), anchor="w", justify="left")
+        info.pack(fill="x", padx=16)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16, pady=8)
+        tree = self.tree(box, ("monster", "name", "level", "HP", "normal hits", "hits with the skill", "damage"),
+                         (70, 230, 60, 90, 100, 130, 120), icon_col=False)
+
+        def num(k, d=0):
+            try:
+                return int(v[k].get())
+            except ValueError:
+                return d
+
+        def fill(*_):
+            tree.delete(*tree.get_children())
+            cls = classes.index(v["cls"].get()) if v["cls"].get() in classes else 1
+            lv = max(1, min(99, num("level", 30)))
+            wmin = wmax = 0
+            it = self.gd["items"].get(str(num("weapon", -1)))
+            if it:
+                wmin, wmax = int(it.get("damage_min") or 0), int(it.get("damage_max") or 0)
+            bonus, text = 0, ""
+            try:
+                _, sk = self.dat_file(self.kind_file("skill"))
+                if str(num("skill", -1)) in sk.index:
+                    eff = [r["values"] for r in effects.read(sk, "skill", num("skill")) if
+                           not effects.is_empty(r["values"])]
+                    bonus = calc.skill_bonus(eff, calc.ATTACK[cls])
+                    s = self.gd.get("skills", {}).get(str(num("skill")), {})
+                    text = M(f"{self.name_fn('skill')(str(num('skill')))}: extra attack {bonus}, MP {s.get('mp_cost', '?')}, "
+                             f"cooldown {s.get('cooldown_seconds', '?')} s")
+            except Exception:  # noqa: BLE001
+                pass
+            info.configure(text=text or T("Type a skill number (or pick a skill in the Database first)."))
+            mons = [m for m in self.gd["monsters"].values() if abs(int(m.get("level") or 0) - lv) <= 5
+                    and int(m.get("hp") or 0) > 0 and not m.get("boss")]
+            mons.sort(key=lambda m: (int(m.get("level") or 0), int(m["vnum"])))
+            for i, (m, a, b, lo, hi) in enumerate(calc.skill_table(cls, lv, wmin, wmax, bonus, mons[:400])):
+                tree.insert("", "end", values=(m["vnum"], self._mname(m["vnum"]), m.get("level"), m.get("hp"), a, b,
+                                               f"{lo}-{hi}"), tags=("odd",) if i % 2 else ())
+            win.rows = tree.get_children()
+        for x in v.values():
+            x.trace_add("write", fill)
+        fill()
+        win.v, win.tree, win.info = v, tree, info
+        return win
+
+    # ------------------------------------------------------------------ 7: prices that stand out
+    def open_price_check(self):
+        if not self._need_db():
+            return None
+        if not self.gd.get("items"):
+            messagebox.showinfo("Database", "These numbers come from gamedata.json - build the database again "
+                                "(Database → Build) to make it.")
+            return None
+        found = analysis.price_outliers(self.gd["items"])
+        rows = [(v, self._iname(v), T(t), lv, p, s) for v, t, lv, p, s in found]
+        win = self._list_window("Prices that stand out", "Items whose shop price is more than 5 times above or "
+                                "below the usual price of the same kind and level. Pick the rows you agree with "
+                                "and press “Use the suggested price”.",
+                                ("vnum", "name", "type", "level", "price", "suggested"), (70, 260, 100, 60, 100, 100),
+                                rows, "items")
+
+        def use():
+            sel = [rows[int(i)] for i in win.tree.selection()]
+            if not sel:
+                messagebox.showinfo("Prices", "Pick one or more rows first.")
+                return 0
+            path, dat = self.dat_file(self.kind_file("item"))
+            n = 0
+            for v, _nm, _t, _lv, _p, s in sel:
+                n += len(bulk.change("item", dat, [v], "price", "set", s))
+            if n:
+                dat.changed = True
+                self.mark_dirty(path, f"{n} prices")
+            for i in win.tree.selection():
+                win.tree.delete(i)
+            self.status.set(M(f"{n} prices changed - press Save to write the file"))
+            return n
+        self.button(win.bar, "Use the suggested price", use, "ok", "Accent.TButton").pack(side="right", padx=8)
+        win.use = use
+        return win
+
+    # ------------------------------------------------------------------ 5: a dialog as a tree
+    def open_dialog_tree(self, number: int | None = None):
+        from . import npctalk
+        if not self._need_db():
+            return None
+        try:
+            _p, talk = self.talk_file()
+            _lp, lf = self.lang_file(self.db_lang or "uk", "npctalk")
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("NPC dialogs", str(e))
+            return None
+        if number is None:
+            number = simpledialog.askinteger(T("NPC dialog as a tree"), T("Dialog number:"),
+                                             initialvalue=getattr(self, "_last_dialog", None) or 1, parent=self)
+            if number is None:
+                return None
+        try:
+            a, b = talk.span(number)
+        except KeyError:
+            messagebox.showerror("NPC dialogs", M(f"Dialog {number} does not exist."))
+            return None
+        pages, edges = npctalk.graph(talk.lines[a:b])
+        cols = npctalk.layers(pages, edges)
+        text = (lambda k: (lf.get(k) if lf and k else "").replace("[n]", " ").strip())
+        win = self.tool_window("NPC dialog as a tree", "1100x700")
+        title = text(talk.title_key(number))
+        tk.Label(win, text=T("NPC dialog as a tree") + f"  ·  {number}  {title}", bg=G.BG, fg=G.ACCENT,
+                 font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("Every box is a page of the dialog; arrows are buttons that open another page. "
+                             "Other buttons (shop, server action) are listed in the box. Scroll with the wheel, "
+                             "drag with the right button."), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
+        cv = tk.Canvas(win, bg=G.FIELD, highlightthickness=0)
+        cv.pack(fill="both", expand=True, padx=16, pady=10)
+        BW, BH, GX, GY = 250, 120, 70, 24
+        where = {}
+        for ci, col in enumerate(cols):
+            for ri, pg in enumerate(col):
+                where[pg] = (20 + ci * (BW + GX), 20 + ri * (BH + GY))
+        acts = {"shopping": "shop", "n_run": "server action", "n_talk": "page"}
+        for pg, (x, y) in where.items():
+            words = " ".join(text(k) for k in pages[pg]["texts"])[:150]
+            cv.create_rectangle(x, y, x + BW, y + BH, fill=G.PANEL, outline=G.LINE, width=1)
+            cv.create_text(x + 8, y + 6, anchor="nw", text=M(f"page {pg}"), fill=G.ACCENT, font=(G.UI, 9, "bold"))
+            cv.create_text(x + 8, y + 24, anchor="nw", text=words or "-", fill=G.TEXT, font=(G.UI, 8),
+                           width=BW - 16)
+            other = [(k, act, t) for a0, k, act, t in edges if a0 == pg and (t is None or t not in pages)]
+            line = "  ·  ".join(f"{text(k)[:18]} → {T(acts.get(act, act))}" for k, act, _t in other[:3])
+            if line:
+                cv.create_text(x + 8, y + BH - 8, anchor="sw", text=line, fill=G.DIM, font=(G.UI, 7), width=BW - 16)
+        for a0, k, act, t in edges:
+            if t in where and a0 in where:
+                x0, y0 = where[a0]
+                x1, y1 = where[t]
+                sx, sy = x0 + BW, y0 + BH / 2
+                ex, ey = (x1, y1 + BH / 2) if x1 > x0 else (x1 + BW / 2, y1 + (BH if y1 < y0 else 0))
+                cv.create_line(sx, sy, ex, ey, fill=G.BLUE, arrow="last", width=1.5, smooth=True)
+                cv.create_text((sx + ex) / 2, (sy + ey) / 2 - 7, text=text(k)[:22], fill=G.BLUE, font=(G.UI, 7))
+        cv.configure(scrollregion=cv.bbox("all") or (0, 0, 10, 10))
+        cv.bind("<ButtonPress-3>", lambda e: cv.scan_mark(e.x, e.y))
+        cv.bind("<B3-Motion>", lambda e: cv.scan_dragto(e.x, e.y, gain=1))
+        cv.bind("<MouseWheel>", lambda e: cv.yview_scroll(-1 if e.delta > 0 else 1, "units"))
+        cv.bind("<Button-4>", lambda e: cv.yview_scroll(-1, "units"))
+        cv.bind("<Button-5>", lambda e: cv.yview_scroll(1, "units"))
+        win.pages, win.edges, win.cols = pages, edges, cols
+        return win

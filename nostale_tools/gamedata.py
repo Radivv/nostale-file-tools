@@ -351,6 +351,10 @@ def build(gtd_dir: str, lang_dir: str, lang: str = "uk") -> dict:
     return out
 
 
-def save(data: dict, path: str) -> None:
+def save(data: dict, path: str, pretty: bool = True) -> None:
+    """pretty: one value per line (for people); off = one long line, written several times faster."""
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+        if pretty:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        else:
+            f.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

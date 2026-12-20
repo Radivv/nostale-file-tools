@@ -159,6 +159,8 @@ the terms of service.
 - **Four languages**: the interface, its messages and the demo in English, Polish, German and French
   (About → Language).
 
+**Po polsku: [instrukcja krok po kroku](docs/INSTRUKCJA.md).**
+
 **New here? Follow [Your own item, from nothing to the server](docs/TUTORIAL.md)**
 ([Polski](docs/TUTORIAL.pl.md) · [Deutsch](docs/TUTORIAL.de.md) · [Français](docs/TUTORIAL.fr.md)).
 
@@ -207,7 +209,9 @@ Good to know:
 
 ## Start
 
-- **Windows:** download `NosTaleFileTools.exe` from [Releases](https://github.com/Radivv/nostale-file-tools/releases) and run it.
+- **Windows:** download `NosTaleFileTools-Setup.exe` (installer with Start menu shortcut and uninstaller) or just
+  `NosTaleFileTools.exe` from [Releases](https://github.com/Radivv/nostale-file-tools/releases) and run it. New
+  versions install themselves with one click on the About page.
 - **Linux:** download `NosTaleFileTools-linux` from the same page, `chmod +x` it and run it.
 - **With Python:** `git clone https://github.com/Radivv/nostale-file-tools`, then double-click **`NosTaleFileTools.pyw`** or run `python -m nostale_tools`.
 
