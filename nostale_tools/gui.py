@@ -33,6 +33,7 @@ from .gui_extra import ExtraMixin
 from .gui_maps import MapMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
+from .gui_reports import ReportMixin
 from .gui_tools import ToolsMixin
 from .i18n import M, T
 
@@ -152,7 +153,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(AppMixin, CharMixin, DbMixin, ExtraMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")

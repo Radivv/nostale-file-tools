@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.9.0 (reports):
+
+- **Items nobody can get**, **monsters that stand nowhere**, **quest chains** (and links to missing quests),
+  **map network** of the portals with maps you cannot reach and one-way portals.
+- **Upgrading: chances and costs** (values of NosCore, MIT): tries and gold on average, chance to reach a level.
+- **Texts in two languages side by side**, texts left in English, and a **glossary check** of a translation.
+- **Whole database to Excel** (.xlsx, one sheet per kind) and **changes from Excel** back into the game files.
+
 New in 3.8.0:
 
 - **Experience: kills per level** - XP needed for every level (table ported from NosCore.Algorithm, MIT) and

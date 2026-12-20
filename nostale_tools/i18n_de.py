@@ -2542,3 +2542,224 @@ MSG.update({'NPC {}': 'NPC {}',
                                                                          'Änderungen in {} Dateien ({} kB '
                                                                          'statt {} kB)',
  'level {}, {} XP per kill': 'Stufe {}, {} EP pro Kill'})
+
+UI.update({'Changes from Excel…': 'Änderungen aus Excel…',
+ 'Complete soul gem': 'Vollständiger Seelenstein',
+ 'Dimensional force': 'Dimensionskraft',
+ 'Excel': 'Excel',
+ 'Glossary': 'Glossar',
+ 'Glossary check': 'Glossar-Prüfung',
+ 'Glossary check of a translation…': 'Übersetzung mit Glossar prüfen…',
+ 'Glossary: a text file with lines like  Act 4 = Akt 4': 'Glossar: Textdatei mit Zeilen wie  Act 4 = Akt 4',
+ 'Items nobody can get': 'Unerreichbare Gegenstände',
+ 'Items nobody can get…': 'Unerreichbare Gegenstände…',
+ 'Language to check (for example pl, de, fr):': 'Zu prüfende Sprache (z. B. pl, de, fr):',
+ 'Map network (portals)': 'Kartennetz (Portale)',
+ 'Map network (portals)…': 'Kartennetz (Portale)…',
+ 'Monsters and NPCs of the client that no map of the server world uses. Bosses that appear in events or raids are placed by the server.': 'Monster '
+                                                                                                                                          'und '
+                                                                                                                                          'NPCs '
+                                                                                                                                          'des '
+                                                                                                                                          'Clients, '
+                                                                                                                                          'die '
+                                                                                                                                          'keine '
+                                                                                                                                          'Karte '
+                                                                                                                                          'der '
+                                                                                                                                          'Serverwelt '
+                                                                                                                                          'nutzt. '
+                                                                                                                                          'Bosse '
+                                                                                                                                          'aus '
+                                                                                                                                          'Events '
+                                                                                                                                          'oder '
+                                                                                                                                          'Raids '
+                                                                                                                                          'setzt '
+                                                                                                                                          'der '
+                                                                                                                                          'Server.',
+ 'Monsters that stand nowhere': 'Monster, die nirgends stehen',
+ 'Monsters that stand nowhere…': 'Monster, die nirgends stehen…',
+ 'No sheet named item, monster, skill, buff or quest was found.': 'Kein Blatt namens item, monster, skill, '
+                                                                  'buff oder quest gefunden.',
+ 'Only texts left as in English': 'Nur Texte, die wie auf Englisch geblieben sind',
+ 'Quest chains': 'Questketten',
+ 'Quest chains…': 'Questketten…',
+ 'Quests that lead into each other (the field “Next quest”), longest first. Rows with ! point to a quest that does not exist.': 'Quests, '
+                                                                                                                                'die '
+                                                                                                                                'ineinander '
+                                                                                                                                'führen '
+                                                                                                                                '(Feld '
+                                                                                                                                '„Nächste '
+                                                                                                                                'Quest“), '
+                                                                                                                                'die '
+                                                                                                                                'längsten '
+                                                                                                                                'zuerst. '
+                                                                                                                                'Zeilen '
+                                                                                                                                'mit '
+                                                                                                                                '! '
+                                                                                                                                'zeigen '
+                                                                                                                                'auf '
+                                                                                                                                'eine '
+                                                                                                                                'Quest, '
+                                                                                                                                'die '
+                                                                                                                                'es '
+                                                                                                                                'nicht '
+                                                                                                                                'gibt.',
+ 'Red: cannot be reached. Dashed: one way.': 'Rot: nicht erreichbar. Gestrichelt: nur in eine Richtung.',
+ 'Save as table…': 'Als Tabelle speichern…',
+ 'Soul gem': 'Seelenstein',
+ 'Texts': 'Texte',
+ 'Texts in two languages side by side': 'Texte in zwei Sprachen nebeneinander',
+ 'Texts in two languages side by side…': 'Texte in zwei Sprachen nebeneinander…',
+ 'Texts whose English version has a term of your glossary, but the translation does not have the agreed word.': 'Texte, '
+                                                                                                                'deren '
+                                                                                                                'englische '
+                                                                                                                'Fassung '
+                                                                                                                'einen '
+                                                                                                                'Begriff '
+                                                                                                                'deines '
+                                                                                                                'Glossars '
+                                                                                                                'hat, '
+                                                                                                                'die '
+                                                                                                                'Übersetzung '
+                                                                                                                'aber '
+                                                                                                                'nicht '
+                                                                                                                'das '
+                                                                                                                'vereinbarte '
+                                                                                                                'Wort.',
+ 'The client has only one language.': 'Der Client hat nur eine Sprache.',
+ 'The server world has no portals yet (Tools - Server world).': 'Die Serverwelt hat noch keine Portale '
+                                                                '(Werkzeuge - Serverwelt).',
+ 'Upgrading: chances and costs': 'Aufwerten: Chancen und Kosten',
+ 'Upgrading: chances and costs…': 'Aufwerten: Chancen und Kosten…',
+ 'Values of the NosCore server (they can differ on your server). A failed try keeps the level, “fixed” ends upgrading. Tries = average tries for this step; Reach = chance to get there from +0 at all.': 'Werte '
+                                                                                                                                                                                                          'des '
+                                                                                                                                                                                                          'NosCore-Servers '
+                                                                                                                                                                                                          '(auf '
+                                                                                                                                                                                                          'deinem '
+                                                                                                                                                                                                          'Server '
+                                                                                                                                                                                                          'können '
+                                                                                                                                                                                                          'sie '
+                                                                                                                                                                                                          'anders '
+                                                                                                                                                                                                          'sein). '
+                                                                                                                                                                                                          'Ein '
+                                                                                                                                                                                                          'Fehlversuch '
+                                                                                                                                                                                                          'behält '
+                                                                                                                                                                                                          'die '
+                                                                                                                                                                                                          'Stufe, '
+                                                                                                                                                                                                          '„fixiert“ '
+                                                                                                                                                                                                          'beendet '
+                                                                                                                                                                                                          'das '
+                                                                                                                                                                                                          'Aufwerten. '
+                                                                                                                                                                                                          'Versuche '
+                                                                                                                                                                                                          '= '
+                                                                                                                                                                                                          'Durchschnitt '
+                                                                                                                                                                                                          'für '
+                                                                                                                                                                                                          'diesen '
+                                                                                                                                                                                                          'Schritt; '
+                                                                                                                                                                                                          'Erreichen '
+                                                                                                                                                                                                          '= '
+                                                                                                                                                                                                          'Chance, '
+                                                                                                                                                                                                          'von '
+                                                                                                                                                                                                          '+0 '
+                                                                                                                                                                                                          'überhaupt '
+                                                                                                                                                                                                          'dorthin '
+                                                                                                                                                                                                          'zu '
+                                                                                                                                                                                                          'kommen.',
+ 'Weapons, armour, costumes, jewellery and specialist cards that no monster drops and no shop or recipe of the server world gives. Quest prizes, boxes and the item mall come from the server and are not seen here - so this is a list to look through, not a list of mistakes.': 'Waffen, '
+                                                                                                                                                                                                                                                                                   'Rüstungen, '
+                                                                                                                                                                                                                                                                                   'Kostüme, '
+                                                                                                                                                                                                                                                                                   'Schmuck '
+                                                                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                                                                   'Spezialistenkarten, '
+                                                                                                                                                                                                                                                                                   'die '
+                                                                                                                                                                                                                                                                                   'kein '
+                                                                                                                                                                                                                                                                                   'Monster '
+                                                                                                                                                                                                                                                                                   'fallen '
+                                                                                                                                                                                                                                                                                   'lässt '
+                                                                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                                                                   'kein '
+                                                                                                                                                                                                                                                                                   'Laden '
+                                                                                                                                                                                                                                                                                   'oder '
+                                                                                                                                                                                                                                                                                   'Rezept '
+                                                                                                                                                                                                                                                                                   'der '
+                                                                                                                                                                                                                                                                                   'Serverwelt '
+                                                                                                                                                                                                                                                                                   'gibt. '
+                                                                                                                                                                                                                                                                                   'Questbelohnungen, '
+                                                                                                                                                                                                                                                                                   'Kisten '
+                                                                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                                                                   'der '
+                                                                                                                                                                                                                                                                                   'Itemshop '
+                                                                                                                                                                                                                                                                                   'kommen '
+                                                                                                                                                                                                                                                                                   'vom '
+                                                                                                                                                                                                                                                                                   'Server '
+                                                                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                                                                   'sind '
+                                                                                                                                                                                                                                                                                   'hier '
+                                                                                                                                                                                                                                                                                   'nicht '
+                                                                                                                                                                                                                                                                                   'sichtbar '
+                                                                                                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                                                                                                   'eine '
+                                                                                                                                                                                                                                                                                   'Liste '
+                                                                                                                                                                                                                                                                                   'zum '
+                                                                                                                                                                                                                                                                                   'Durchsehen, '
+                                                                                                                                                                                                                                                                                   'keine '
+                                                                                                                                                                                                                                                                                   'Fehlerliste.',
+ 'Weapons, armour, costumes, jewellery and specialist cards that no monster drops. Quest prizes, boxes and the item mall come from the server and are not seen here - so this is a list to look through, not a list of mistakes.': 'Waffen, '
+                                                                                                                                                                                                                                   'Rüstungen, '
+                                                                                                                                                                                                                                   'Kostüme, '
+                                                                                                                                                                                                                                   'Schmuck '
+                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                   'Spezialistenkarten, '
+                                                                                                                                                                                                                                   'die '
+                                                                                                                                                                                                                                   'kein '
+                                                                                                                                                                                                                                   'Monster '
+                                                                                                                                                                                                                                   'fallen '
+                                                                                                                                                                                                                                   'lässt. '
+                                                                                                                                                                                                                                   'Questbelohnungen, '
+                                                                                                                                                                                                                                   'Kisten '
+                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                   'der '
+                                                                                                                                                                                                                                   'Itemshop '
+                                                                                                                                                                                                                                   'kommen '
+                                                                                                                                                                                                                                   'vom '
+                                                                                                                                                                                                                                   'Server '
+                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                   'sind '
+                                                                                                                                                                                                                                   'hier '
+                                                                                                                                                                                                                                   'nicht '
+                                                                                                                                                                                                                                   'sichtbar '
+                                                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                                                   'eine '
+                                                                                                                                                                                                                                   'Liste '
+                                                                                                                                                                                                                                   'zum '
+                                                                                                                                                                                                                                   'Durchsehen, '
+                                                                                                                                                                                                                                   'keine '
+                                                                                                                                                                                                                                   'Fehlerliste.',
+ 'Whole database to Excel…': 'Ganze Datenbank nach Excel…',
+ 'cella': 'Cella',
+ 'chain': 'Kette',
+ 'fail': 'Fehlschlag',
+ 'first quest': 'erste Quest',
+ 'fixed': 'fixiert',
+ 'gems': 'Steine',
+ 'gold': 'Gold',
+ 'gold on average': 'Gold im Schnitt',
+ 'reach': 'Erreichen',
+ 'second': 'zweite',
+ 'shard': 'Splitter',
+ 'should be': 'sollte sein',
+ 'steps': 'Schritte',
+ 'success': 'Erfolg',
+ 'term': 'Begriff',
+ 'tries': 'Versuche'})
+MSG.update({'Saved {}: {} sheets': '{} gespeichert: {} Blätter',
+ 'This file cannot be read.\n\n{}': 'Diese Datei ist nicht lesbar.\n\n{}',
+ 'points to quest {}, which is not in the file': 'zeigt auf Quest {}, die nicht in der Datei ist',
+ '{} maps, {} portals. From map {} you cannot reach {} maps; {} portals have no way back.': '{} Karten, {} '
+                                                                                            'Portale. Von '
+                                                                                            'Karte {} aus '
+                                                                                            'sind {} Karten '
+                                                                                            'nicht '
+                                                                                            'erreichbar; {} '
+                                                                                            'Portale haben '
+                                                                                            'keinen Rückweg.',
+ '{} texts': '{} Texte'})

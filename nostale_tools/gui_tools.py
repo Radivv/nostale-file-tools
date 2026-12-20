@@ -361,10 +361,10 @@ class ToolsMixin:
         self.status.set(f"Saved {len(vnums):,} {kind}s to {path}")
         return path
 
-    def csv_import(self, path: str | None = None, confirm: bool = True) -> dict | None:
+    def csv_import(self, path: str | None = None, confirm: bool = True, kind: str | None = None) -> dict | None:
         if not self._need_db():
             return None
-        kind = self._ask_kind()
+        kind = kind or self._ask_kind()
         if not kind:
             return None
         if not path:

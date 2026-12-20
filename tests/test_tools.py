@@ -1415,3 +1415,29 @@ def test_xp_table_server_compare_and_pack_update(tmp_path):
     modpack.apply(str(tmp_path / "up.zip"), str(game))
     text = nos.decode(list(nos.read_archive(str(arc)))[0]).decode("cp1252")
     assert "Big Stick" in text and "Long Bow" in text
+
+
+def test_analysis_and_xlsx(tmp_path):
+    from nostale_tools import analysis, xlsx
+    t = analysis.upgrade_table()
+    assert len(t) == 13 and t[0]["attempts"] == 1 and t[2]["reach"] == 0.9 and t[12]["gem"] == "Dimensional force"
+    assert abs(t[7]["attempts"] - 12.5) < 1e-9 and t[7]["fail"] == 92
+    items = {"1": {"type": "Weapon"}, "2": {"type": "Armor"}, "3": {"type": "Weapon"}, "4": {"type": "Potion"}}
+    world = {"npcs": [{"vnum": 9, "shop": {"items": [2]}}], "recipes": [], "monsters": [{"vnum": 7}]}
+    assert analysis.unobtainable(items, {7: [1]}, world) == [3]
+    assert analysis.monsters_not_placed({"7": {}, "8": {}, "9": {}}, world) == [8]
+    chains, broken = analysis.quest_chains({1: 2, 2: 3, 3: -1, 5: 6, 6: 99, 7: -1})
+    assert chains == [[1, 2, 3], [5, 6]] and broken == [(6, 99)]
+    g = analysis.portal_graph({"portals": [{"map": 1, "to_map": 2}, {"map": 2, "to_map": 1}, {"map": 2, "to_map": 3},
+                                           {"map": 4, "to_map": 1}]})
+    assert analysis.unreachable(g, 1) == [4] and analysis.one_way(g) == [(2, 3), (4, 1)]
+    assert len(analysis.layout(list(g), 100, 100)) == 4
+    assert analysis.same_as_english({"a": "Sword", "b": "Bow", "c": "123"}, {"a": "Sword", "b": "Łuk", "c": "123"}) == ["a"]
+    gl = analysis.parse_glossary("Act 4 = Akt 4\nbad line\nNosVille ; NosVille")
+    assert gl == {"Act 4": "Akt 4", "NosVille": "NosVille"}
+    assert analysis.glossary_misses(gl, {"k": "Go to Act 4"}, {"k": "Idź do Aktu 4"}) == [("k", "Act 4", "Akt 4")]
+    assert analysis.glossary_misses({"Act": "Akt"}, {"k": "No impact", "j": "Act now"}, {"k": "x", "j": "y"}) == [("j", "Act", "Akt")]
+    p = str(tmp_path / "t.xlsx")
+    xlsx.write(p, [("Items", ["vnum", "name"], [[1, "Wooden <Stick> & co"], ["2", "Łuk"]]), ("Mon/sters", ["a"], [])])
+    back = xlsx.read(p)
+    assert back == {"Items": [["vnum", "name"], ["1", "Wooden <Stick> & co"], ["2", "Łuk"]], "Mon_sters": [["a"]]}

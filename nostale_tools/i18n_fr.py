@@ -2745,3 +2745,249 @@ MSG.update({'NPC {}': 'PNJ {}',
                                                                          'changements dans {} fichiers ({} '
                                                                          'ko au lieu de {} ko)',
  'level {}, {} XP per kill': 'niveau {}, {} XP par victoire'})
+
+UI.update({'Changes from Excel…': 'Modifications depuis Excel…',
+ 'Complete soul gem': "Gemme d'âme complète",
+ 'Dimensional force': 'Force dimensionnelle',
+ 'Excel': 'Excel',
+ 'Glossary': 'Glossaire',
+ 'Glossary check': 'Vérification par glossaire',
+ 'Glossary check of a translation…': 'Vérifier une traduction avec un glossaire…',
+ 'Glossary: a text file with lines like  Act 4 = Akt 4': 'Glossaire : fichier texte avec des lignes comme  '
+                                                         'Act 4 = Akt 4',
+ 'Items nobody can get': 'Objets impossibles à obtenir',
+ 'Items nobody can get…': 'Objets impossibles à obtenir…',
+ 'Language to check (for example pl, de, fr):': 'Langue à vérifier (par exemple pl, de, fr) :',
+ 'Map network (portals)': 'Réseau des cartes (portails)',
+ 'Map network (portals)…': 'Réseau des cartes (portails)…',
+ 'Monsters and NPCs of the client that no map of the server world uses. Bosses that appear in events or raids are placed by the server.': 'Monstres '
+                                                                                                                                          'et '
+                                                                                                                                          'PNJ '
+                                                                                                                                          'du '
+                                                                                                                                          'client '
+                                                                                                                                          "qu'aucune "
+                                                                                                                                          'carte '
+                                                                                                                                          'du '
+                                                                                                                                          'monde '
+                                                                                                                                          'serveur '
+                                                                                                                                          "n'utilise. "
+                                                                                                                                          'Les '
+                                                                                                                                          'boss '
+                                                                                                                                          "d'événements "
+                                                                                                                                          'ou '
+                                                                                                                                          'de '
+                                                                                                                                          'raids '
+                                                                                                                                          'sont '
+                                                                                                                                          'placés '
+                                                                                                                                          'par '
+                                                                                                                                          'le '
+                                                                                                                                          'serveur.',
+ 'Monsters that stand nowhere': 'Monstres placés nulle part',
+ 'Monsters that stand nowhere…': 'Monstres placés nulle part…',
+ 'No sheet named item, monster, skill, buff or quest was found.': 'Aucune feuille nommée item, monster, '
+                                                                  'skill, buff ou quest.',
+ 'Only texts left as in English': 'Seulement les textes restés en anglais',
+ 'Quest chains': 'Chaînes de quêtes',
+ 'Quest chains…': 'Chaînes de quêtes…',
+ 'Quests that lead into each other (the field “Next quest”), longest first. Rows with ! point to a quest that does not exist.': 'Quêtes '
+                                                                                                                                'qui '
+                                                                                                                                'mènent '
+                                                                                                                                "l'une "
+                                                                                                                                'à '
+                                                                                                                                "l'autre "
+                                                                                                                                '(champ '
+                                                                                                                                '« '
+                                                                                                                                'Quête '
+                                                                                                                                'suivante '
+                                                                                                                                '»), '
+                                                                                                                                'les '
+                                                                                                                                'plus '
+                                                                                                                                'longues '
+                                                                                                                                "d'abord. "
+                                                                                                                                'Les '
+                                                                                                                                'lignes '
+                                                                                                                                'avec '
+                                                                                                                                '! '
+                                                                                                                                'pointent '
+                                                                                                                                'vers '
+                                                                                                                                'une '
+                                                                                                                                'quête '
+                                                                                                                                'inexistante.',
+ 'Red: cannot be reached. Dashed: one way.': 'Rouge : inaccessible. Pointillé : sens unique.',
+ 'Save as table…': 'Enregistrer en tableau…',
+ 'Soul gem': "Gemme d'âme",
+ 'Texts': 'Textes',
+ 'Texts in two languages side by side': 'Textes en deux langues côte à côte',
+ 'Texts in two languages side by side…': 'Textes en deux langues côte à côte…',
+ 'Texts whose English version has a term of your glossary, but the translation does not have the agreed word.': 'Textes '
+                                                                                                                'dont '
+                                                                                                                'la '
+                                                                                                                'version '
+                                                                                                                'anglaise '
+                                                                                                                'contient '
+                                                                                                                'un '
+                                                                                                                'terme '
+                                                                                                                'du '
+                                                                                                                'glossaire, '
+                                                                                                                'mais '
+                                                                                                                'dont '
+                                                                                                                'la '
+                                                                                                                'traduction '
+                                                                                                                "n'a "
+                                                                                                                'pas '
+                                                                                                                'le '
+                                                                                                                'mot '
+                                                                                                                'convenu.',
+ 'The client has only one language.': "Le client n'a qu'une langue.",
+ 'The server world has no portals yet (Tools - Server world).': "Le monde serveur n'a pas encore de portails "
+                                                                '(Outils - Monde serveur).',
+ 'Upgrading: chances and costs': 'Amélioration : chances et coûts',
+ 'Upgrading: chances and costs…': 'Amélioration : chances et coûts…',
+ 'Values of the NosCore server (they can differ on your server). A failed try keeps the level, “fixed” ends upgrading. Tries = average tries for this step; Reach = chance to get there from +0 at all.': 'Valeurs '
+                                                                                                                                                                                                          'du '
+                                                                                                                                                                                                          'serveur '
+                                                                                                                                                                                                          'NosCore '
+                                                                                                                                                                                                          '(elles '
+                                                                                                                                                                                                          'peuvent '
+                                                                                                                                                                                                          'différer '
+                                                                                                                                                                                                          'sur '
+                                                                                                                                                                                                          'votre '
+                                                                                                                                                                                                          'serveur). '
+                                                                                                                                                                                                          'Un '
+                                                                                                                                                                                                          'échec '
+                                                                                                                                                                                                          'garde '
+                                                                                                                                                                                                          'le '
+                                                                                                                                                                                                          'niveau, '
+                                                                                                                                                                                                          '« '
+                                                                                                                                                                                                          'fixé '
+                                                                                                                                                                                                          '» '
+                                                                                                                                                                                                          'termine '
+                                                                                                                                                                                                          "l'amélioration. "
+                                                                                                                                                                                                          'Essais '
+                                                                                                                                                                                                          '= '
+                                                                                                                                                                                                          'moyenne '
+                                                                                                                                                                                                          'pour '
+                                                                                                                                                                                                          'cette '
+                                                                                                                                                                                                          'étape '
+                                                                                                                                                                                                          '; '
+                                                                                                                                                                                                          'Atteinte '
+                                                                                                                                                                                                          '= '
+                                                                                                                                                                                                          'chance '
+                                                                                                                                                                                                          "d'y "
+                                                                                                                                                                                                          'arriver '
+                                                                                                                                                                                                          'depuis '
+                                                                                                                                                                                                          '+0.',
+ 'Weapons, armour, costumes, jewellery and specialist cards that no monster drops and no shop or recipe of the server world gives. Quest prizes, boxes and the item mall come from the server and are not seen here - so this is a list to look through, not a list of mistakes.': 'Armes, '
+                                                                                                                                                                                                                                                                                   'armures, '
+                                                                                                                                                                                                                                                                                   'costumes, '
+                                                                                                                                                                                                                                                                                   'bijoux '
+                                                                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                                                                   'cartes '
+                                                                                                                                                                                                                                                                                   'de '
+                                                                                                                                                                                                                                                                                   'spécialiste '
+                                                                                                                                                                                                                                                                                   "qu'aucun "
+                                                                                                                                                                                                                                                                                   'monstre '
+                                                                                                                                                                                                                                                                                   'ne '
+                                                                                                                                                                                                                                                                                   'lâche '
+                                                                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                                                                   "qu'aucune "
+                                                                                                                                                                                                                                                                                   'boutique '
+                                                                                                                                                                                                                                                                                   'ni '
+                                                                                                                                                                                                                                                                                   'recette '
+                                                                                                                                                                                                                                                                                   'du '
+                                                                                                                                                                                                                                                                                   'monde '
+                                                                                                                                                                                                                                                                                   'serveur '
+                                                                                                                                                                                                                                                                                   'ne '
+                                                                                                                                                                                                                                                                                   'donne. '
+                                                                                                                                                                                                                                                                                   'Récompenses '
+                                                                                                                                                                                                                                                                                   'de '
+                                                                                                                                                                                                                                                                                   'quêtes, '
+                                                                                                                                                                                                                                                                                   'coffres '
+                                                                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                                                                   'boutique '
+                                                                                                                                                                                                                                                                                   'viennent '
+                                                                                                                                                                                                                                                                                   'du '
+                                                                                                                                                                                                                                                                                   'serveur '
+                                                                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                                                                   'ne '
+                                                                                                                                                                                                                                                                                   'sont '
+                                                                                                                                                                                                                                                                                   'pas '
+                                                                                                                                                                                                                                                                                   'vus '
+                                                                                                                                                                                                                                                                                   'ici '
+                                                                                                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                                                                                                   "c'est "
+                                                                                                                                                                                                                                                                                   'une '
+                                                                                                                                                                                                                                                                                   'liste '
+                                                                                                                                                                                                                                                                                   'à '
+                                                                                                                                                                                                                                                                                   'parcourir, '
+                                                                                                                                                                                                                                                                                   'pas '
+                                                                                                                                                                                                                                                                                   'une '
+                                                                                                                                                                                                                                                                                   'liste '
+                                                                                                                                                                                                                                                                                   "d'erreurs.",
+ 'Weapons, armour, costumes, jewellery and specialist cards that no monster drops. Quest prizes, boxes and the item mall come from the server and are not seen here - so this is a list to look through, not a list of mistakes.': 'Armes, '
+                                                                                                                                                                                                                                   'armures, '
+                                                                                                                                                                                                                                   'costumes, '
+                                                                                                                                                                                                                                   'bijoux '
+                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                   'cartes '
+                                                                                                                                                                                                                                   'de '
+                                                                                                                                                                                                                                   'spécialiste '
+                                                                                                                                                                                                                                   "qu'aucun "
+                                                                                                                                                                                                                                   'monstre '
+                                                                                                                                                                                                                                   'ne '
+                                                                                                                                                                                                                                   'lâche. '
+                                                                                                                                                                                                                                   'Récompenses '
+                                                                                                                                                                                                                                   'de '
+                                                                                                                                                                                                                                   'quêtes, '
+                                                                                                                                                                                                                                   'coffres '
+                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                   'boutique '
+                                                                                                                                                                                                                                   'viennent '
+                                                                                                                                                                                                                                   'du '
+                                                                                                                                                                                                                                   'serveur '
+                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                   'ne '
+                                                                                                                                                                                                                                   'sont '
+                                                                                                                                                                                                                                   'pas '
+                                                                                                                                                                                                                                   'vus '
+                                                                                                                                                                                                                                   'ici '
+                                                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                                                   "c'est "
+                                                                                                                                                                                                                                   'une '
+                                                                                                                                                                                                                                   'liste '
+                                                                                                                                                                                                                                   'à '
+                                                                                                                                                                                                                                   'parcourir, '
+                                                                                                                                                                                                                                   'pas '
+                                                                                                                                                                                                                                   'une '
+                                                                                                                                                                                                                                   'liste '
+                                                                                                                                                                                                                                   "d'erreurs.",
+ 'Whole database to Excel…': 'Toute la base vers Excel…',
+ 'cella': 'cella',
+ 'chain': 'chaîne',
+ 'fail': 'échec',
+ 'first quest': 'première quête',
+ 'fixed': 'fixé',
+ 'gems': 'gemmes',
+ 'gold': 'or',
+ 'gold on average': 'or en moyenne',
+ 'reach': 'atteinte',
+ 'second': 'second',
+ 'shard': 'éclat',
+ 'should be': 'devrait être',
+ 'steps': 'étapes',
+ 'success': 'succès',
+ 'term': 'terme',
+ 'tries': 'essais'})
+MSG.update({'Saved {}: {} sheets': '{} enregistré : {} feuilles',
+ 'This file cannot be read.\n\n{}': 'Ce fichier est illisible.\n\n{}',
+ 'points to quest {}, which is not in the file': 'pointe vers la quête {}, absente du fichier',
+ '{} maps, {} portals. From map {} you cannot reach {} maps; {} portals have no way back.': '{} cartes, {} '
+                                                                                            'portails. '
+                                                                                            'Depuis la carte '
+                                                                                            '{}, {} cartes '
+                                                                                            'sont '
+                                                                                            'inaccessibles ; '
+                                                                                            '{} portails '
+                                                                                            "n'ont pas de "
+                                                                                            'retour.',
+ '{} texts': '{} textes'})
