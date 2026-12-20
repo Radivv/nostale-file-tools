@@ -39,6 +39,8 @@ class MoreMixin:
         items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.DB_TOOLS]
         items += [None] + [(t[0], getattr(self, t[1])) for t in self.EXTRA_TOOLS]
         items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.REPORT_TOOLS]
+        items += [None] + [None if t is None else (t[0], getattr(self, t[1])) for t in self.REPORT2_TOOLS]
+        items += [None] + [(t[0], getattr(self, t[1])) for t in self.PROGRAM_TOOLS]
         extra = getattr(self, "plugin_tools", [])
         if extra:
             items += [None] + list(extra)

@@ -1,5 +1,17 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.10.0 (maps, models, reports, program):
+
+- **Maps**: block the walkable cells under trees, houses and rocks in one go (Ctrl + Z takes it back),
+  **monster heat map** of the server world, **big picture with a grid** (a line every 10 cells) for printing.
+- **3D models**: models no map uses, **two models side by side** (triangles, size, textures).
+- **Reports**: **difficulty by level** with a chart (HP, damage, kills per level), **quests with a wrong goal**,
+  **loot by level**, **shop check** (missing items, price 0, items twice), **bestiary web page** with search.
+- **Program**: a four-step guide on the first start, "What is new" after an update, an **error report** that
+  is saved to a file and can be sent to GitHub (your user name is taken out), the window keeps its size and page,
+  and it asks before closing with unsaved changes.
+- **Command line**: `sounds` (every sound as .wav) and `report` (difficulty, loot, unobtainable as CSV).
+
 New in 3.9.0 (reports):
 
 - **Items nobody can get**, **monsters that stand nowhere**, **quest chains** (and links to missing quests),

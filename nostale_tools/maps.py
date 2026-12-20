@@ -480,3 +480,54 @@ def map_ids_in(mapid_text: str) -> set[int]:
         if len(f) >= 5 and f[0].isdigit() and f[1].isdigit() and int(f[1]) - int(f[0]) < 5000:
             out.update(range(int(f[0]), int(f[1]) + 1))
     return out
+
+
+# ---------- cells under objects ----------
+KEEP = {"tall": 0.3, "large": 0.7, "small": 0.6}       # share of the box that really stands on the ground
+MAX_BLOCK = 8.0                                          # world units; larger objects are ground, not obstacles
+
+
+def cells_under(objects, shape_of, w: int, h: int) -> set[tuple[int, int]]:
+    """Cells that objects stand on: [(bounds, shape)] -> {(x, y)}. Flat things (ground, water, paths) are skipped;
+    trees only block their trunk, houses most of their box."""
+    out = set()
+    for b, shape in objects:
+        keep = KEEP.get(shape)
+        if keep is None:
+            continue
+        x0, z0, x1, z1 = b[0], b[2], b[3], b[5]
+        if max(x1 - x0, z1 - z0) > MAX_BLOCK:             # hills, cliffs and big ground pieces: players walk on them
+            continue
+        cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+        hw, hd = (x1 - x0) / 2 * keep, (z1 - z0) / 2 * keep
+        a, c = int((cx - hw) * CELLS_PER_UNIT + 0.5), int((cx + hw) * CELLS_PER_UNIT - 0.5)
+        bb, d = int((cz - hd) * CELLS_PER_UNIT + 0.5), int((cz + hd) * CELLS_PER_UNIT - 0.5)
+        c, d = max(c, a), max(d, bb)                       # a thin trunk still blocks its own cell
+        for yy in range(max(bb, 0), min(d, h - 1) + 1):
+            for xx in range(max(a, 0), min(c, w - 1) + 1):
+                out.add((xx, yy))
+    return out
+
+
+def block_cells(cells: "Cells", where: set[tuple[int, int]], dry: bool = False) -> int:
+    n = 0
+    for x, y in where:
+        i = y * cells.w + x
+        if not cells.cells[i] & BLOCKED:
+            n += 1
+            if not dry:
+                cells.cells[i] |= BLOCKED
+    if n and not dry:
+        cells.changed = True
+    return n
+
+
+def heat(points: list[tuple[float, float]], w: int, h: int, cell: int = 8) -> list[list[int]]:
+    """How many points fall into each square of cell x cell map cells."""
+    gw, gh = -(-w // cell), -(-h // cell)
+    grid = [[0] * gw for _ in range(gh)]
+    for x, y in points:
+        gx, gy = int(x) // cell, int(y) // cell
+        if 0 <= gx < gw and 0 <= gy < gh:
+            grid[gy][gx] += 1
+    return grid

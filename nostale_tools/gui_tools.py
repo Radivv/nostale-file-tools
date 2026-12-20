@@ -123,7 +123,11 @@ class ToolsMixin:
                             ("3D models…", self.open_model_catalogue),
                             ("Objects of the map…", self.open_map_objects),
                             ("Scatter copies of the object…", self.map_scatter),
-                            ("Compare with another version…", self.map_compare), None,
+                            ("Compare with another version…", self.map_compare),
+                            ("Block the cells under objects…", self.map_block_under),
+                            ("Monster heat map…", self.map_heat), ("Big picture with grid and labels…", self.map_print),
+                            ("Models no map uses…", self.open_unused_models),
+                            ("Two models side by side…", self.open_models_side), None,
                             ("New map from this one…", self.map_new_from_copy),
                             ("Server world: portals, monsters, shops…", self.open_world)])
 

@@ -1441,3 +1441,52 @@ def test_analysis_and_xlsx(tmp_path):
     xlsx.write(p, [("Items", ["vnum", "name"], [[1, "Wooden <Stick> & co"], ["2", "Łuk"]]), ("Mon/sters", ["a"], [])])
     back = xlsx.read(p)
     assert back == {"Items": [["vnum", "name"], ["1", "Wooden <Stick> & co"], ["2", "Łuk"]], "Mon_sters": [["a"]]}
+
+
+def test_cells_under_objects_and_heat():
+    from nostale_tools import maps
+    import struct
+    cells = maps.Cells(struct.pack("<hh", 10, 10) + bytes(100))
+    objs = [((0, 0, 0, 2, 3, 2), "large"), ((3, 0, 3, 4, 5, 4), "tall"), ((0, 0, 0, 5, 0.1, 5), "flat")]
+    where = maps.cells_under(objs, None, 10, 10)
+    assert (2, 2) in where and (7, 7) in where and (0, 0) not in where and (9, 9) not in where
+    n = maps.block_cells(cells, where, dry=True)
+    assert n == len(where) and not cells.changed
+    assert maps.block_cells(cells, where) == n and cells.changed and maps.block_cells(cells, where) == 0
+    g = maps.heat([(1, 1), (2, 2), (9, 9)], 16, 16, 8)
+    assert g == [[2, 0], [0, 1]]
+
+
+def test_difficulty_quests_economy_shops_bestiary():
+    from nostale_tools import analysis
+    mons = {"1": {"vnum": 1, "level": 1, "hp": 100, "xp": 60, "damage_min": 5, "damage_max": 7, "close_defence": 3,
+                  "drops": [{"item": 1046, "chance_percent": 50, "amount": 10}, {"item": 2, "chance_percent": 10, "amount": 1}]},
+            "2": {"vnum": 2, "level": 1, "hp": 300, "xp": 60, "boss": True}}
+    items = {"2": {"price": 100}, "3": {"price": 0}}
+    d = analysis.difficulty(mons)
+    assert d == [{"level": 1, "monsters": 1, "hp": 100, "damage": 6, "defence": 3, "xp": 60, "kills": 5}]
+    assert analysis.quest_goal_problems({5: (1, 1), 6: (1, 9), 7: (4, 3), 8: (4, 8), 9: (12, 77)}, {1}, {3}) == \
+        [(6, 1, 9, "monster"), (8, 4, 8, "item")]
+    assert analysis.gold_per_kill(mons["1"]) == 5
+    assert analysis.economy(mons, items) == [{"levels": "1-10", "monsters": 1, "gold": 5.0, "items_worth": 10.0}]
+    w = {"npcs": [{"map": 1, "shop": {"items": [2, 3, 3, 9]}}]}
+    assert analysis.shop_problems(w, items) == [(1, 1, 3, "price 0"), (1, 1, 3, "price 0"), (1, 1, 3, "twice"),
+                                                (1, 1, 9, "missing")]
+    page = analysis.bestiary_html([mons["1"]], lambda v: "Kliff", lambda v: "Gold" if v == 1046 else "Wood", {1: [1, 2]})
+    assert "Kliff" in page and "<b>Maps</b> 1, 2" in page and "50 %" in page
+
+
+def test_program_news_and_private_paths():
+    import os
+    from nostale_tools import extras as gp
+    old = dict(gp.WHATS_NEW)
+    gp.WHATS_NEW.clear()
+    gp.WHATS_NEW.update({"3.10.0": ["a"], "3.9.0": ["b"], "3.11.0": ["c"]})
+    try:
+        assert [v for v, _ in gp.news_since("3.9.0")] == ["3.11.0", "3.10.0"]
+        assert gp.news_since("3.11.0") == []
+    finally:
+        gp.WHATS_NEW.clear()
+        gp.WHATS_NEW.update(old)
+    home = os.path.expanduser("~")
+    assert home not in gp.private(f"File {home}/x.py, line 3") and "~/x.py" in gp.private(f"{home}/x.py")

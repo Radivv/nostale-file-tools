@@ -2157,6 +2157,394 @@ MSG_PL.update({'Saved {}: {} sheets': 'Zapisano {}: arkuszy {}',
                                                                                             'powrotnej.',
  '{} texts': 'tekstów: {}'})
 
+PL.update({'3D models in the client that no map places. Some are used by the server or by events; the rest can be reused for your own maps.': 'Modele '
+                                                                                                                                    '3D '
+                                                                                                                                    'z '
+                                                                                                                                    'klienta, '
+                                                                                                                                    'których '
+                                                                                                                                    'nie '
+                                                                                                                                    'stawia '
+                                                                                                                                    'żadna '
+                                                                                                                                    'mapa. '
+                                                                                                                                    'Część '
+                                                                                                                                    'używa '
+                                                                                                                                    'serwer '
+                                                                                                                                    'albo '
+                                                                                                                                    'eventy; '
+                                                                                                                                    'resztę '
+                                                                                                                                    'możesz '
+                                                                                                                                    'wykorzystać '
+                                                                                                                                    'na '
+                                                                                                                                    'własnych '
+                                                                                                                                    'mapach.',
+ 'Big picture with grid and labels…': 'Duży obraz z siatką i oznaczeniami…',
+ 'Block the cells under objects…': 'Zablokuj pola pod obiektami…',
+ 'Cells': 'Pola',
+ 'First model number:': 'Numer pierwszego modelu:',
+ 'Models no map uses': 'Modele nieużyte na żadnej mapie',
+ 'Models no map uses…': 'Modele nieużyte na żadnej mapie…',
+ 'Monster heat map…': 'Mapa skupisk potworów…',
+ 'Second model number:': 'Numer drugiego modelu:',
+ 'Two models side by side': 'Dwa modele obok siebie',
+ 'Two models side by side…': 'Dwa modele obok siebie…',
+ 'shape': 'kształt'})
+MSG_PL.update({'All cells under objects are blocked already.': 'Wszystkie pola pod obiektami są już zablokowane.',
+ 'Blocked {} cells under objects - press Save to write the file.': 'Zablokowano {} pól pod obiektami - '
+                                                                   'naciśnij Zapisz, aby zapisać plik.',
+ 'Draw the picture of the map first (tick “Picture of the map under objects”).': 'Najpierw narysuj obraz '
+                                                                                 'mapy (zaznacz „Obraz mapy '
+                                                                                 'pod obiektami”).',
+ 'Load the maps and open a map first.': 'Najpierw wczytaj mapy i otwórz mapę.',
+ 'No monsters of the server world stand on this map.': 'Na tej mapie nie stoją żadne potwory świata serwera.',
+ 'One of the two models is not in the game files.': 'Jednego z dwóch modeli nie ma w plikach gry.',
+ 'Press Load maps on the Maps page first.': 'Najpierw naciśnij Wczytaj mapy na stronie Mapy.',
+ 'Saved {}: {} monsters, at most {} in one place': 'Zapisano {}: potworów {}, najwięcej {} w jednym miejscu',
+ 'Saved {}: {} × {} px, a line every 10 cells (bright every 50)': 'Zapisano {}: {} × {} px, linia co 10 pól '
+                                                                  '(jasna co 50)',
+ '{} walkable cells lie under trees, houses, rocks and other objects. Block them?\n\nCheck the result on the map - an object players should walk through (a bridge, a gate) has to be painted walkable again by hand. Ctrl + Z takes it back.': '{} '
+                                                                                                                                                                                                                                                'pól '
+                                                                                                                                                                                                                                                'do '
+                                                                                                                                                                                                                                                'chodzenia '
+                                                                                                                                                                                                                                                'leży '
+                                                                                                                                                                                                                                                'pod '
+                                                                                                                                                                                                                                                'drzewami, '
+                                                                                                                                                                                                                                                'domami, '
+                                                                                                                                                                                                                                                'skałami '
+                                                                                                                                                                                                                                                'i '
+                                                                                                                                                                                                                                                'innymi '
+                                                                                                                                                                                                                                                'obiektami. '
+                                                                                                                                                                                                                                                'Zablokować '
+                                                                                                                                                                                                                                                'je?\n'
+                                                                                                                                                                                                                                                '\n'
+                                                                                                                                                                                                                                                'Sprawdź '
+                                                                                                                                                                                                                                                'wynik '
+                                                                                                                                                                                                                                                'na '
+                                                                                                                                                                                                                                                'mapie '
+                                                                                                                                                                                                                                                '- '
+                                                                                                                                                                                                                                                'obiekt, '
+                                                                                                                                                                                                                                                'przez '
+                                                                                                                                                                                                                                                'który '
+                                                                                                                                                                                                                                                'gracze '
+                                                                                                                                                                                                                                                'mają '
+                                                                                                                                                                                                                                                'przechodzić '
+                                                                                                                                                                                                                                                '(most, '
+                                                                                                                                                                                                                                                'brama), '
+                                                                                                                                                                                                                                                'trzeba '
+                                                                                                                                                                                                                                                'ręcznie '
+                                                                                                                                                                                                                                                'z '
+                                                                                                                                                                                                                                                'powrotem '
+                                                                                                                                                                                                                                                'pomalować '
+                                                                                                                                                                                                                                                'jako '
+                                                                                                                                                                                                                                                'chodzony. '
+                                                                                                                                                                                                                                                'Ctrl '
+                                                                                                                                                                                                                                                '+ '
+                                                                                                                                                                                                                                                'Z '
+                                                                                                                                                                                                                                                'cofa.'})
+
+PL.update({'3D models: models no map uses, two models side by side.': 'Modele 3D: modele nieużyte na żadnej mapie, dwa '
+                                                            'modele obok siebie.',
+ 'A short guide on the first start, this window after an update, an error report you can send, and the window keeps its size and page.': 'Krótki '
+                                                                                                                                         'przewodnik '
+                                                                                                                                         'przy '
+                                                                                                                                         'pierwszym '
+                                                                                                                                         'starcie, '
+                                                                                                                                         'to '
+                                                                                                                                         'okno '
+                                                                                                                                         'po '
+                                                                                                                                         'aktualizacji, '
+                                                                                                                                         'raport '
+                                                                                                                                         'błędu '
+                                                                                                                                         'do '
+                                                                                                                                         'wysłania, '
+                                                                                                                                         'a '
+                                                                                                                                         'okno '
+                                                                                                                                         'pamięta '
+                                                                                                                                         'swój '
+                                                                                                                                         'rozmiar '
+                                                                                                                                         'i '
+                                                                                                                                         'stronę.',
+ 'Average normal monster (no bosses) of each level. Kills = how many such monsters a player kills for one level, with the XP of NosCore and no level penalty. Jumps in the lines show levels where the game suddenly gets harder.': 'Przeciętny '
+                                                                                                                                                                                                                                    'zwykły '
+                                                                                                                                                                                                                                    'potwór '
+                                                                                                                                                                                                                                    '(bez '
+                                                                                                                                                                                                                                    'bossów) '
+                                                                                                                                                                                                                                    'każdego '
+                                                                                                                                                                                                                                    'poziomu '
+                                                                                                                                                                                                                                    '(wartość '
+                                                                                                                                                                                                                                    'środkowa). '
+                                                                                                                                                                                                                                    'Zabicia '
+                                                                                                                                                                                                                                    '= '
+                                                                                                                                                                                                                                    'ile '
+                                                                                                                                                                                                                                    'takich '
+                                                                                                                                                                                                                                    'potworów '
+                                                                                                                                                                                                                                    'gracz '
+                                                                                                                                                                                                                                    'zabija '
+                                                                                                                                                                                                                                    'na '
+                                                                                                                                                                                                                                    'jeden '
+                                                                                                                                                                                                                                    'poziom, '
+                                                                                                                                                                                                                                    'przy '
+                                                                                                                                                                                                                                    'XP '
+                                                                                                                                                                                                                                    'z '
+                                                                                                                                                                                                                                    'NosCore '
+                                                                                                                                                                                                                                    'i '
+                                                                                                                                                                                                                                    'bez '
+                                                                                                                                                                                                                                    'kary '
+                                                                                                                                                                                                                                    'za '
+                                                                                                                                                                                                                                    'poziom. '
+                                                                                                                                                                                                                                    'Skoki '
+                                                                                                                                                                                                                                    'na '
+                                                                                                                                                                                                                                    'liniach '
+                                                                                                                                                                                                                                    'pokazują '
+                                                                                                                                                                                                                                    'poziomy, '
+                                                                                                                                                                                                                                    'na '
+                                                                                                                                                                                                                                    'których '
+                                                                                                                                                                                                                                    'gra '
+                                                                                                                                                                                                                                    'nagle '
+                                                                                                                                                                                                                                    'robi '
+                                                                                                                                                                                                                                    'się '
+                                                                                                                                                                                                                                    'trudniejsza.',
+ 'Bestiary': 'Bestiariusz',
+ 'Bestiary page (HTML)…': 'Strona bestiariusza (HTML)…',
+ 'Change something': 'Zmień coś',
+ 'Check the shops': 'Sprawdzenie sklepów',
+ 'Check the shops…': 'Sprawdź sklepy…',
+ 'Database page - Build. Names, icons and numbers of everything in the game.': 'Strona Baza danych - Zbuduj. '
+                                                                               'Nazwy, ikony i liczby '
+                                                                               'wszystkiego w grze.',
+ 'Difficulty by level': 'Trudność według poziomu',
+ 'Difficulty by level…': 'Trudność według poziomu…',
+ 'Edit an item, a text or a map. Nothing is written until you press Save; the old file is kept as .bak next to it.': 'Edytuj '
+                                                                                                                     'przedmiot, '
+                                                                                                                     'tekst '
+                                                                                                                     'albo '
+                                                                                                                     'mapę. '
+                                                                                                                     'Nic '
+                                                                                                                     'nie '
+                                                                                                                     'jest '
+                                                                                                                     'zapisywane, '
+                                                                                                                     'dopóki '
+                                                                                                                     'nie '
+                                                                                                                     'naciśniesz '
+                                                                                                                     'Zapisz; '
+                                                                                                                     'stary '
+                                                                                                                     'plik '
+                                                                                                                     'zostaje '
+                                                                                                                     'obok '
+                                                                                                                     'jako '
+                                                                                                                     '.bak.',
+ 'Error': 'Błąd',
+ 'Four steps to start': 'Cztery kroki na start',
+ 'Four steps to start…': 'Cztery kroki na start…',
+ 'Home page - Browse… - the NostaleData folder of your client.': 'Strona Start - Przeglądaj… - folder '
+                                                                 'NostaleData Twojego klienta.',
+ 'Hunting quests whose monster and bringing quests whose item is not in the game files - players could never finish them. Other quest types are not checked.': 'Questy '
+                                                                                                                                                               'polowania, '
+                                                                                                                                                               'których '
+                                                                                                                                                               'potwora, '
+                                                                                                                                                               'i '
+                                                                                                                                                               'questy '
+                                                                                                                                                               'przyniesienia, '
+                                                                                                                                                               'których '
+                                                                                                                                                               'przedmiotu '
+                                                                                                                                                               'nie '
+                                                                                                                                                               'ma '
+                                                                                                                                                               'w '
+                                                                                                                                                               'plikach '
+                                                                                                                                                               'gry '
+                                                                                                                                                               '- '
+                                                                                                                                                               'gracze '
+                                                                                                                                                               'nigdy '
+                                                                                                                                                               'by '
+                                                                                                                                                               'ich '
+                                                                                                                                                               'nie '
+                                                                                                                                                               'skończyli. '
+                                                                                                                                                               'Inne '
+                                                                                                                                                               'rodzaje '
+                                                                                                                                                               'questów '
+                                                                                                                                                               'nie '
+                                                                                                                                                               'są '
+                                                                                                                                                               'sprawdzane.',
+ 'Loot by level': 'Łup według poziomu',
+ 'Loot by level…': 'Łup według poziomu…',
+ 'Maps: block the walkable cells under trees and houses in one go, monster heat map, big picture with a grid for printing.': 'Mapy: '
+                                                                                                                             'zablokowanie '
+                                                                                                                             'pól '
+                                                                                                                             'pod '
+                                                                                                                             'drzewami '
+                                                                                                                             'i '
+                                                                                                                             'domami '
+                                                                                                                             'jednym '
+                                                                                                                             'ruchem, '
+                                                                                                                             'mapa '
+                                                                                                                             'skupisk '
+                                                                                                                             'potworów, '
+                                                                                                                             'duży '
+                                                                                                                             'obraz '
+                                                                                                                             'z '
+                                                                                                                             'siatką '
+                                                                                                                             'do '
+                                                                                                                             'druku.',
+ 'Pick the game folder': 'Wybierz folder gry',
+ 'Quests with a wrong goal': 'Questy z błędnym celem',
+ 'Quests with a wrong goal…': 'Questy z błędnym celem…',
+ 'Reports: difficulty by level (with a chart), quests with a wrong goal, loot by level, shop check, a bestiary web page.': 'Raporty: '
+                                                                                                                           'trudność '
+                                                                                                                           'według '
+                                                                                                                           'poziomu '
+                                                                                                                           '(z '
+                                                                                                                           'wykresem), '
+                                                                                                                           'questy '
+                                                                                                                           'z '
+                                                                                                                           'błędnym '
+                                                                                                                           'celem, '
+                                                                                                                           'łup '
+                                                                                                                           'według '
+                                                                                                                           'poziomu, '
+                                                                                                                           'sprawdzenie '
+                                                                                                                           'sklepów, '
+                                                                                                                           'strona '
+                                                                                                                           'bestiariusza.',
+ 'Shops of the server world: items that do not exist, items that cost nothing and items listed twice in one shop.': 'Sklepy '
+                                                                                                                    'świata '
+                                                                                                                    'serwera: '
+                                                                                                                    'przedmioty, '
+                                                                                                                    'których '
+                                                                                                                    'nie '
+                                                                                                                    'ma, '
+                                                                                                                    'przedmioty '
+                                                                                                                    'za '
+                                                                                                                    'darmo '
+                                                                                                                    'i '
+                                                                                                                    'przedmioty '
+                                                                                                                    'wpisane '
+                                                                                                                    'dwa '
+                                                                                                                    'razy '
+                                                                                                                    'w '
+                                                                                                                    'jednym '
+                                                                                                                    'sklepie.',
+ 'Start': 'Start',
+ 'The Gameforge launcher puts its own files back. The tool notices it and can put your changes in again (Tools - After a game update).': 'Launcher '
+                                                                                                                                         'Gameforge '
+                                                                                                                                         'przywraca '
+                                                                                                                                         'swoje '
+                                                                                                                                         'pliki. '
+                                                                                                                                         'Program '
+                                                                                                                                         'to '
+                                                                                                                                         'zauważa '
+                                                                                                                                         'i '
+                                                                                                                                         'może '
+                                                                                                                                         'z '
+                                                                                                                                         'powrotem '
+                                                                                                                                         'wstawić '
+                                                                                                                                         'Twoje '
+                                                                                                                                         'zmiany '
+                                                                                                                                         '(Narzędzia '
+                                                                                                                                         '- '
+                                                                                                                                         'Po '
+                                                                                                                                         'aktualizacji '
+                                                                                                                                         'gry).',
+ 'The server world has no shops yet (Tools - Server world).': 'Świat serwera nie ma jeszcze sklepów '
+                                                              '(Narzędzia - Świat serwera).',
+ 'These numbers come from gamedata.json - build the database again (Database → Build) to make it.': 'Te '
+                                                                                                    'liczby '
+                                                                                                    'pochodzą '
+                                                                                                    'z '
+                                                                                                    'gamedata.json '
+                                                                                                    '- '
+                                                                                                    'zbuduj '
+                                                                                                    'bazę '
+                                                                                                    'jeszcze '
+                                                                                                    'raz '
+                                                                                                    '(Baza '
+                                                                                                    'danych '
+                                                                                                    '→ '
+                                                                                                    'Zbuduj), '
+                                                                                                    'aby go '
+                                                                                                    'utworzyć.',
+ 'Watch the launcher': 'Uważaj na launcher',
+ 'What is new': 'Co nowego',
+ 'What is new…': 'Co nowego…',
+ 'What the items one kill of a normal monster drops are worth on average, at shop price (a shop buys them back for less). The gold on the ground is given by the server, not by the game files. Compare it with the prices in your shops.': 'Ile '
+                                                                                                                                                                                                                                            'średnio '
+                                                                                                                                                                                                                                            'są '
+                                                                                                                                                                                                                                            'warte '
+                                                                                                                                                                                                                                            'przedmioty '
+                                                                                                                                                                                                                                            'z '
+                                                                                                                                                                                                                                            'jednego '
+                                                                                                                                                                                                                                            'zabicia '
+                                                                                                                                                                                                                                            'zwykłego '
+                                                                                                                                                                                                                                            'potwora, '
+                                                                                                                                                                                                                                            'po '
+                                                                                                                                                                                                                                            'cenie '
+                                                                                                                                                                                                                                            'sklepowej '
+                                                                                                                                                                                                                                            '(sklep '
+                                                                                                                                                                                                                                            'odkupuje '
+                                                                                                                                                                                                                                            'taniej). '
+                                                                                                                                                                                                                                            'Złoto '
+                                                                                                                                                                                                                                            'na '
+                                                                                                                                                                                                                                            'ziemi '
+                                                                                                                                                                                                                                            'daje '
+                                                                                                                                                                                                                                            'serwer, '
+                                                                                                                                                                                                                                            'nie '
+                                                                                                                                                                                                                                            'pliki '
+                                                                                                                                                                                                                                            'gry. '
+                                                                                                                                                                                                                                            'Porównaj '
+                                                                                                                                                                                                                                            'z '
+                                                                                                                                                                                                                                            'cenami '
+                                                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                                                            'swoich '
+                                                                                                                                                                                                                                            'sklepach.',
+ 'bring': 'przynieś',
+ 'damage': 'obrażenia',
+ 'defence': 'obrona',
+ 'goal': 'cel',
+ 'hunt': 'polowanie',
+ 'item does not exist': 'przedmiot nie istnieje',
+ 'items worth': 'wartość przedmiotów',
+ 'levels': 'poziomy',
+ 'price is 0': 'cena wynosi 0',
+ 'sold twice in one shop': 'sprzedawany dwa razy w jednym sklepie'})
+MSG_PL.update({'Saved {}: {} monsters': 'Zapisano {}: potworów {}',
+ 'Saved {}: {} monsters of the server world': 'Zapisano {}: potworów świata serwera: {}',
+ 'Something went wrong:\n\n{}\n\nThe details are saved in {}.\n\nOpen a page to report it on GitHub? You see the whole report there before anything is sent - your user name is taken out of it.': 'Coś '
+                                                                                                                                                                                                   'poszło '
+                                                                                                                                                                                                   'nie '
+                                                                                                                                                                                                   'tak:\n'
+                                                                                                                                                                                                   '\n'
+                                                                                                                                                                                                   '{}\n'
+                                                                                                                                                                                                   '\n'
+                                                                                                                                                                                                   'Szczegóły '
+                                                                                                                                                                                                   'zapisano '
+                                                                                                                                                                                                   'w '
+                                                                                                                                                                                                   '{}.\n'
+                                                                                                                                                                                                   '\n'
+                                                                                                                                                                                                   'Otworzyć '
+                                                                                                                                                                                                   'stronę '
+                                                                                                                                                                                                   'zgłoszenia '
+                                                                                                                                                                                                   'na '
+                                                                                                                                                                                                   'GitHubie? '
+                                                                                                                                                                                                   'Zobaczysz '
+                                                                                                                                                                                                   'tam '
+                                                                                                                                                                                                   'cały '
+                                                                                                                                                                                                   'raport, '
+                                                                                                                                                                                                   'zanim '
+                                                                                                                                                                                                   'cokolwiek '
+                                                                                                                                                                                                   'zostanie '
+                                                                                                                                                                                                   'wysłane '
+                                                                                                                                                                                                   '- '
+                                                                                                                                                                                                   'Twoja '
+                                                                                                                                                                                                   'nazwa '
+                                                                                                                                                                                                   'użytkownika '
+                                                                                                                                                                                                   'jest '
+                                                                                                                                                                                                   'z '
+                                                                                                                                                                                                   'niego '
+                                                                                                                                                                                                   'usunięta.',
+ 'Something went wrong: {}': 'Coś poszło nie tak: {}',
+ 'no item {}': 'brak przedmiotu {}',
+ 'no monster {}': 'brak potwora {}',
+ '{} files have changes that are not saved. Close anyway?': 'Plików z niezapisanymi zmianami: {}. Zamknąć '
+                                                            'mimo to?'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -143,6 +143,10 @@ the terms of service.
   for record edits, several forms open side by side.
 - **Tutorial script and acts** editor; **missing translations**: fill with the original, or export a table for
   a translator and import it back (nothing is sent anywhere).
+- **Reports**: difficulty by level (chart), quests with a wrong goal, loot by level, shop check, a bestiary
+  web page with search - besides items nobody can get, quest chains, map network and the upgrade table.
+- **Error reports**: when something breaks, the details go to a file and can be sent as a GitHub issue (you see
+  it first; your user name is taken out). The window keeps its size and page between starts.
 - **Plugins**: add your own tools with a small Python file - see [docs/PLUGINS.md](docs/PLUGINS.md).
 - **Four languages**: the interface, its messages and the demo in English, Polish, German and French
   (About → Language).
@@ -174,6 +178,9 @@ The **Maps** page reads `NStuData` (what stands on each map) and `NStcData` (whe
 - **Walkable cells** - paint with a brush: *Block*, *Walkable*, *Safe zone* (monsters do not attack) or
   remove a safe zone. Other bits of each cell are kept. **Path test**: click two cells and see the
   shortest walk between them, to check that a path you painted really connects.
+- **Block the cells under objects** in one go (trees only at the trunk, houses most of their ground; big ground
+  pieces are left walkable), a **monster heat map** of your server world and a **big picture with a grid**
+  for printing. **Models no map uses** and **two models side by side** are in the same menu.
 - Saving works like everywhere else: changes wait until **Save**, the original is kept as `.bak`.
   Unchanged maps are written back byte for byte.
 
@@ -241,6 +248,10 @@ python -m nostale_tools modpack-apply  my-mod.ntmod "D:/CleanClient"
 
 # start-up pictures
 python -m nostale_tools splash "C:/Nostale/EWSF.EWS" out/splash
+
+# every sound as .wav, and reports as tables (from the gamedata.json made above)
+python -m nostale_tools sounds "C:/Nostale/NostaleData/wave/snd.pck" out/sounds
+python -m nostale_tools report out/gamedata.json difficulty out/difficulty.csv   # also: loot, unobtainable
 ```
 
 ![Command line](docs/terminal.png)

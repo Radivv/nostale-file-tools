@@ -8,6 +8,8 @@
   server-export <NostaleData> <out_dir> [lang]   decoded data, language files and map grids for a server
   modpack-create <game_folder> <out.ntmod> [name]  pack every change (files that have a .bak) into one file
   modpack-apply  <pack.ntmod> <game_folder>        put a pack on a client (originals kept as .bak)
+  sounds <snd.pck> <out_dir>                     save every sound of the client as .wav
+  report <gamedata.json> <kind> <out.csv>        difficulty | loot | unobtainable  (gamedata.json from "gamedata")
   gui    [archive.NOS]                          open the window (also when started with no command)
 """
 import argparse
@@ -68,7 +70,23 @@ def main(argv=None) -> int:
     a.add_argument("lang", nargs="?", default="uk")
     a.add_argument("--warnings", action="store_true", help="also print the warnings")
 
+    a = sub.add_parser("sounds", help="save every sound of snd.pck as .wav")
+    a.add_argument("pck")
+    a.add_argument("out_dir")
+
+    a = sub.add_parser("report", help="a report as a table: difficulty, loot or unobtainable")
+    a.add_argument("gamedata_json", help="made by the gamedata command")
+    a.add_argument("kind", choices=("difficulty", "loot", "unobtainable"))
+    a.add_argument("out_csv")
+
     args = p.parse_args(argv)
+    if args.cmd == "sounds":
+        from . import sounds
+        n = sounds.Pack(args.pck).extract_all(args.out_dir)
+        print(f"{n} sounds -> {args.out_dir}")
+        return 0
+    if args.cmd == "report":
+        return report(args.gamedata_json, args.kind, args.out_csv)
     if args.cmd == "check":
         from . import checks
         found = checks.run_folder(args.data_dir, args.lang)
@@ -113,6 +131,32 @@ def main(argv=None) -> int:
     elif args.cmd == "names":
         for name, rows in names.build(args.gtd_dir, args.lang_dir, args.out_dir, args.lang).items():
             print(f"{name:18} {rows:6} rows")
+    return 0
+
+
+def report(gd_path: str, kind: str, out: str) -> int:
+    import csv
+    import json
+    from . import analysis
+    with open(gd_path, encoding="utf-8") as f:
+        raw = json.load(f)
+    gd = {k: {str(x.get("vnum")): x for x in raw.get(k, [])} for k in ("items", "monsters")}
+    if kind == "difficulty":
+        rows = analysis.difficulty(gd["monsters"])
+    elif kind == "loot":
+        rows = analysis.economy(gd["monsters"], gd["items"])
+    else:
+        drops: dict[int, list[int]] = {}
+        for m in gd["monsters"].values():
+            drops[int(m["vnum"])] = [int(d["item"]) for d in m.get("drops", [])]
+        rows = [{"vnum": v, "name": gd["items"][str(v)].get("name", ""), "type": gd["items"][str(v)].get("type", "")}
+                for v in analysis.unobtainable(gd["items"], drops, None)]
+    with open(out, "w", encoding="utf-8-sig", newline="") as f:
+        if rows:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter=";")
+            w.writeheader()
+            w.writerows(rows)
+    print(f"{len(rows)} rows -> {out}")
     return 0
 
 

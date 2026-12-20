@@ -31,6 +31,9 @@ from .gui_chars import CharMixin
 from .gui_db import DbMixin
 from .gui_extra import ExtraMixin
 from .gui_maps import MapMixin
+from .gui_maps2 import Map2Mixin
+from .gui_reports2 import Report2Mixin
+from .gui_program import ProgramMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_reports import ReportMixin
@@ -153,7 +156,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -435,6 +438,7 @@ class App(AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, MapMixin, Model
         if self.game_dir.get():
             self.recent_add(self.game_dir.get())
         self.bind_shortcuts()
+        self.program_start()
         self.after(1500, self.update_check)
         self.refresh_home()
         self.refresh_gallery_list()

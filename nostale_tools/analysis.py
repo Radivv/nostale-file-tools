@@ -156,3 +156,114 @@ def parse_glossary(text: str) -> dict[str, str]:
         if len(parts) == 2 and parts[0] and parts[1]:
             out[parts[0]] = parts[1]
     return out
+
+
+# ---------------------------------------------------------------- difficulty, quests, gold, shops
+GOLD = 1046                                       # the item number of gold in drops
+
+
+def difficulty(monsters: dict, max_level: int = 99) -> list[dict]:
+    """Average HP, damage, defence and XP of normal (not boss) monsters per level, and kills to level up."""
+    from .calc import XP
+    by: dict[int, list[dict]] = {}
+    for m in monsters.values():
+        lv = int(m.get("level") or 0)
+        if 1 <= lv <= max_level and not m.get("boss") and int(m.get("hp") or 0) > 0:
+            by.setdefault(lv, []).append(m)
+    out = []
+    for lv in sorted(by):
+        ms = by[lv]
+
+        def avg(k):                                # the middle value: NPCs and odd monsters do not pull it away
+            v = sorted(float(m.get(k) or 0) for m in ms)
+            return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+        xp = avg("xp")
+        need = XP[lv - 1] if lv - 1 < len(XP) else 0
+        out.append({"level": lv, "monsters": len(ms), "hp": round(avg("hp")),
+                    "damage": round((avg("damage_min") + avg("damage_max")) / 2),
+                    "defence": round(avg("close_defence")), "xp": round(xp),
+                    "kills": round(need / xp) if xp and need else 0})
+    return out
+
+
+HUNT, BRING = 1, 4                               # quest types whose first goal number is a monster / an item
+
+
+def quest_goal_problems(goals: dict[int, tuple[int, int]], monsters: set[int], items: set[int]) -> list[tuple]:
+    """goals: quest -> (type, first goal number). Hunting quests must name a monster, bringing quests an item."""
+    out = []
+    for q, (t, g) in sorted(goals.items()):
+        if t == HUNT and g > 0 and g not in monsters:
+            out.append((q, t, g, "monster"))
+        elif t == BRING and g > 0 and g not in items:
+            out.append((q, t, g, "item"))
+    return out
+
+
+def gold_per_kill(m: dict) -> float:
+    return sum(d.get("chance_percent", 0) / 100 * d.get("amount", 0) for d in m.get("drops", [])
+               if d.get("item") == GOLD)
+
+
+def economy(monsters: dict, items: dict, band: int = 10) -> list[dict]:
+    """Per band of levels: what the dropped items of one kill are worth in shops (gold is mostly given by the server;
+    "gold" counts only gold that monster.dat itself drops)."""
+    rows: dict[int, list] = {}
+    for m in monsters.values():
+        lv = int(m.get("level") or 0)
+        if lv < 1 or m.get("boss"):
+            continue
+        worth = sum(d.get("chance_percent", 0) / 100 * d.get("amount", 0)
+                    * int((items.get(str(d.get("item"))) or {}).get("price") or 0)
+                    for d in m.get("drops", []) if d.get("item") != GOLD)
+        rows.setdefault((lv - 1) // band, []).append((gold_per_kill(m), worth))
+    out = []
+    for b in sorted(rows):
+        g = rows[b]
+        out.append({"levels": f"{b * band + 1}-{b * band + band}", "monsters": len(g),
+                    "gold": round(sum(x for x, _ in g) / len(g), 1), "items_worth": round(sum(y for _, y in g) / len(g), 1)})
+    return out
+
+
+def shop_problems(world: dict, items: dict) -> list[tuple]:
+    """(npc number, map, item, what is wrong) for the shops of the server world."""
+    out = []
+    for i, n in enumerate(world.get("npcs", [])):
+        seen = set()
+        for v in (n.get("shop") or {}).get("items", []):
+            it = items.get(str(v))
+            if it is None:
+                out.append((i + 1, n["map"], v, "missing"))
+            elif not int(it.get("price") or 0):
+                out.append((i + 1, n["map"], v, "price 0"))
+            if v in seen:
+                out.append((i + 1, n["map"], v, "twice"))
+            seen.add(v)
+    return out
+
+
+def bestiary_html(monsters: list[dict], name, item_name, places: dict[int, list[int]], title: str = "Bestiary") -> str:
+    """A page with one card per monster: level, HP, XP, element, drops and the maps it stands on."""
+    import html
+    e = html.escape
+    cards = []
+    for m in monsters:
+        v = int(m["vnum"])
+        drops = "".join(f"<li>{e(item_name(d['item']))} <i>{d['chance_percent']:g} %</i>"
+                        + (f" ×{d['amount']}" if d.get("amount", 1) > 1 else "") + "</li>"
+                        for d in sorted(m.get("drops", []), key=lambda d: -d.get("chance_percent", 0)))
+        maps = ", ".join(str(x) for x in sorted(places.get(v, [])))
+        cards.append(
+            f"<section id='m{v}'><h2>{e(name(v))} <small>#{v} · lv {m.get('level', '')}</small></h2>"
+            f"<p><b>HP</b> {m.get('hp', '')} · <b>XP</b> {m.get('xp', '')} · <b>{e(str(m.get('element') or '-'))}</b>"
+            + (" · boss" if m.get("boss") else "") + (" · aggressive" if m.get("aggressive") else "")
+            + f" · damage {m.get('damage_min', '')}-{m.get('damage_max', '')}</p>"
+            + (f"<p><b>Maps</b> {maps}</p>" if maps else "") + (f"<ul>{drops}</ul>" if drops else "") + "</section>")
+    return ("<!DOCTYPE html><meta charset='utf-8'><title>" + e(title) + "</title><style>body{font:14px system-ui;"
+            "background:#15171c;color:#e8e8e8;max-width:1100px;margin:auto;padding:20px}input{width:100%;padding:8px;"
+            "font-size:15px;margin-bottom:14px}section{background:#1f232b;border-radius:8px;padding:10px 14px;"
+            "margin:8px 0}h2{margin:0;font-size:16px;color:#e7b549}small{color:#888;font-weight:normal}"
+            "ul{columns:2;margin:6px 0}i{color:#8ab4f8;font-style:normal}</style><h1>" + e(title) + "</h1>"
+            "<input placeholder='Search…' oninput=\"for(const s of document.querySelectorAll('section'))"
+            "s.style.display=s.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'\">"
+            + "".join(cards))

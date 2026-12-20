@@ -233,3 +233,36 @@ def newer(latest: str, current: str) -> bool:
             out.append(int("".join(c for c in x if c.isdigit()) or 0))
         return out
     return parts(latest) > parts(current)
+
+
+# Short news of each version, shown once after the program was updated (newest first).
+WHATS_NEW = {
+    "3.10.0": ["Maps: block the walkable cells under trees and houses in one go, monster heat map, big picture "
+               "with a grid for printing.",
+               "3D models: models no map uses, two models side by side.",
+               "Reports: difficulty by level (with a chart), quests with a wrong goal, loot by level, shop check, "
+               "a bestiary web page.",
+               "A short guide on the first start, this window after an update, an error report you can send, "
+               "and the window keeps its size and page."],
+}
+
+
+def private(text: str) -> str:
+    """Take the user's name out of paths before a report leaves the computer."""
+    home = os.path.expanduser("~")
+    for h in {home, home.replace("\\", "/")}:
+        if h and len(h) > 3:
+            text = text.replace(h, "~")
+    return text
+
+
+
+def news_since(seen: str) -> list[tuple[str, list[str]]]:
+    def key(v):
+        return tuple(int(x) for x in v.split(".") if x.isdigit())
+    try:
+        old = key(seen)
+    except ValueError:
+        old = ()
+    return [(v, WHATS_NEW[v]) for v in sorted(WHATS_NEW, key=key, reverse=True) if key(v) > old]
+
