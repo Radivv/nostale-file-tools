@@ -191,8 +191,13 @@ class Map2Mixin:
         out = os.path.join(out_dir, f"NosTaleMap{mid}")
         self.busy(True, M(f"Writing map {mid} for Unity…"))
 
+        w = self._world() if hasattr(self, "_world") else None
+        marks = []
+        for kind, key, num in (("portals", "portal", "to_map"), ("monsters", "monster", "vnum"), ("npcs", "npc", "vnum")):
+            marks += [(key, o[num], o["x"], o["y"]) for o in (w or {}).get(kind, []) if o["map"] == mid]
+
         def work():
-            return out, write_unity(out, mid, scene, self.model_get, self.model_texture)
+            return out, write_unity(out, mid, scene, self.model_get, self.model_texture, self.mp_cells, marks)
         self.run_bg("map_unity", work)
         return out
 

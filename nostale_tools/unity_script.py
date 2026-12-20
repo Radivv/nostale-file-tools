@@ -16,7 +16,9 @@ using UnityEngine;
 public static class NosTaleMapImport
 {
     [System.Serializable] public class Obj { public int model; public float[] pos; public float[] rot; public float scale; public float[] color; }
-    [System.Serializable] public class Scene { public int map; public Obj[] objects; }
+    [System.Serializable] public class Walk { public int w; public int h; public int cells_per_unit; public string flags; }
+    [System.Serializable] public class Mark { public string kind; public int number; public float x; public float z; }
+    [System.Serializable] public class Scene { public int map; public Obj[] objects; public Walk walk; public Mark[] marks; }
 
     [MenuItem("NosTale/Import map scene")]
     public static void Import()
@@ -41,6 +43,43 @@ public static class NosTaleMapImport
             go.transform.localScale = Vector3.one * o.scale;
             done++;
         }
+        if (scene.walk != null && scene.walk.w > 0)
+        {
+            // the walk grid as a flat picture on the ground (switched off; tick it to check walkable cells)
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetFolder + "/walk.png");
+            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            quad.name = "Walk grid (" + scene.walk.w + " x " + scene.walk.h + " cells)";
+            quad.transform.SetParent(root.transform, false);
+            float uw = scene.walk.w / (float)scene.walk.cells_per_unit, uh = scene.walk.h / (float)scene.walk.cells_per_unit;
+            quad.transform.localPosition = new Vector3(uw / 2f, 0.05f, uh / 2f);
+            quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            quad.transform.localScale = new Vector3(uw, -uh, 1f);
+            Object.DestroyImmediate(quad.GetComponent<Collider>());
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Texture");
+                if (shader != null)
+                {
+                    var mat = new Material(shader);
+                    mat.mainTexture = tex;
+                    quad.GetComponent<Renderer>().sharedMaterial = mat;
+                }
+            }
+            quad.SetActive(false);
+        }
+        if (scene.marks != null && scene.marks.Length > 0)
+        {
+            // portals, monsters and NPCs of the server world: empty objects to put your own prefabs on
+            var marks = new GameObject("Server world");
+            marks.transform.SetParent(root.transform, false);
+            foreach (Mark m in scene.marks)
+            {
+                var g = new GameObject(m.kind + " " + m.number);
+                g.transform.SetParent(marks.transform, false);
+                g.transform.localPosition = new Vector3(m.x, 0f, m.z);
+            }
+        }
         Debug.Log("NosTale map " + scene.map + ": " + done + " objects placed, " + missing + " models missing.");
     }
 }
@@ -48,7 +87,9 @@ public static class NosTaleMapImport
 """
 
 
-def write_unity(out: str, mid: int, scene, model_get, texture_of) -> dict:
+def write_unity(out: str, mid: int, scene, model_get, texture_of, cells=None, marks=None) -> dict:
+    """marks: [(kind, vnum or target map, cell x, cell y)] of the server world on this map (portals, monsters, NPCs)."""
+    import base64
     import json
     os.makedirs(os.path.join(out, "models"), exist_ok=True)
     objs, done, missing = [], set(), set()
@@ -67,8 +108,15 @@ def write_unity(out: str, mid: int, scene, model_get, texture_of) -> dict:
             b, g, r, a = n.color
             objs.append({"model": key, "pos": [round(v, 4) for v in n.pos], "rot": [round(v, 5) for v in q],
                          "scale": round(n.scale, 4), "color": [r / 255, g / 255, b / 255, a / 255]})
+    data = {"map": mid, "objects": objs,
+            "marks": [{"kind": k, "number": int(n), "x": x / 2, "z": y / 2} for k, n, x, y in (marks or [])]}
+    if cells is not None:                          # the walk grid: 2 cells per unit, same origin as the objects
+        data["walk"] = {"w": cells.w, "h": cells.h, "cells_per_unit": 2,
+                        "flags": base64.b64encode(bytes(cells.cells)).decode()}
+        with open(os.path.join(out, "walk.png"), "wb") as f:
+            f.write(zlibnos.png(cells.w, cells.h, cells.rgba()))
     with open(os.path.join(out, "scene.json"), "w", encoding="utf-8") as f:
-        json.dump({"map": mid, "objects": objs}, f)
+        json.dump(data, f)
     os.makedirs(os.path.join(out, "Editor"), exist_ok=True)
     with open(os.path.join(out, "Editor", "NosTaleMapImport.cs"), "w", encoding="utf-8") as g:
         g.write(CS)

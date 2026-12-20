@@ -1529,11 +1529,16 @@ def test_unity_export(tmp_path):
              SimpleNamespace(key=5, pos=[4, 5, 6], quat=[0, 32767, 0, 0], scale=1.0, color=bytes([255] * 4)),
              SimpleNamespace(key=9, pos=[0, 0, 0], quat=[0, 0, 0, 32767], scale=1.0, color=bytes([255] * 4))]
     scene = SimpleNamespace(objects=lambda: [(n, [], None) for n in nodes], model_key=lambda n: n.key)
-    res = unity_script.write_unity(str(tmp_path / "u"), 7, scene, lambda k: m if k == 5 else None, None)
+    import struct
+    from nostale_tools import maps
+    cells = maps.Cells(struct.pack("<hh", 2, 1) + bytes([0, 1]))
+    res = unity_script.write_unity(str(tmp_path / "u"), 7, scene, lambda k: m if k == 5 else None, None, cells, [("monster", 24, 4, 6)])
     assert res == {"objects": 2, "models": 1, "missing": 1}
     sc = json.load(open(tmp_path / "u" / "scene.json"))
     assert sc["map"] == 7 and sc["objects"][0]["pos"] == [1, 2, 3] and sc["objects"][1]["rot"] == [0, 1.0, 0, 0]
     assert abs(sc["objects"][0]["color"][0] - 30 / 255) < 1e-9
+    assert sc["marks"] == [{"kind": "monster", "number": 24, "x": 2.0, "z": 3.0}]
+    assert sc["walk"]["w"] == 2 and sc["walk"]["flags"] == "AAE=" and (tmp_path / "u" / "walk.png").exists()
     assert (tmp_path / "u" / "models" / "model_5.obj").exists()
     assert "MenuItem" in (tmp_path / "u" / "Editor" / "NosTaleMapImport.cs").read_text()
 
