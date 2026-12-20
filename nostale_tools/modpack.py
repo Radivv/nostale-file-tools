@@ -578,3 +578,36 @@ def keep_only(pack_path: str, out_path: str, what: str = "texts") -> dict:
                 o.writestr(a, z.read(a))
             o.writestr("manifest.json", json.dumps(out_man, ensure_ascii=True, indent=1))
     return summary
+
+
+def gallery(pack_paths: list[str], title: str = "Mod packs") -> str:
+    """One web page with a card for every pack: picture, name, author, description, what it changes, check code.
+    Pictures are put into the page itself, so the page is one file."""
+    import base64
+    import html
+    e = html.escape
+    cards = []
+    for path in pack_paths:
+        try:
+            man = describe(path)
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+            continue
+        pic = ""
+        if man.get("picture"):
+            with zipfile.ZipFile(path) as z:
+                data = z.read(man["picture"])
+            kind = "png" if man["picture"].endswith(".png") else "jpeg"
+            pic = f'<img src="data:image/{kind};base64,{base64.b64encode(data).decode()}" alt="">'
+        changes = sum(len(k) for k in touched(path).values())
+        cards.append(f'<article>{pic}<h2>{e(man.get("name", "Mod pack"))}</h2><p class="by">'
+                     f'{e(man.get("author", "") or "-")} · {e(man.get("created", "")[:10])} · {changes} changes · '
+                     f'{len(man["files"])} files</p><p>{e(man.get("description", "")).replace(chr(10), "<br>")}</p>'
+                     f'<p class="by"><b>{e(os.path.basename(path))}</b><br>check code <code>{fingerprint(path)[:16]}…'
+                     f'</code></p></article>')
+    return ("<!doctype html><html><head><meta charset='utf-8'><title>" + e(title) + "</title><style>body{font:15px/1.5 "
+            "system-ui,sans-serif;background:#14161b;color:#e8eaee;max-width:1100px;margin:30px auto;padding:0 16px}"
+            "h1{color:#d6aa4c}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}"
+            "article{background:#1d2027;border-radius:10px;padding:14px}article img{width:100%;border-radius:8px}"
+            "h2{margin:6px 0;font-size:18px}.by{color:#9aa1ad;font-size:13px}code{background:#262a33;padding:1px 5px;"
+            "border-radius:4px}</style></head><body><h1>" + e(title) + "</h1><main>" + "".join(cards)
+            + "</main></body></html>")

@@ -360,6 +360,7 @@ class AppMixin:
                             ("Web page and check code of a pack…", self.modpack_page),
                             ("Update pack (only what changed since an old version)…", self.modpack_make_update),
                             ("Look at a pack before applying it…", self.modpack_preview),
+                            ("Gallery page of several packs…", self.modpack_gallery),
                             ("Smaller pack: only texts…", lambda: self.modpack_keep("texts")),
                             ("Smaller pack: only game data…", lambda: self.modpack_keep("data")),
                             ("Smaller pack: only pictures, maps and models…", lambda: self.modpack_keep("graphics"))])
@@ -393,6 +394,20 @@ class AppMixin:
             self.button(win.bar, "Apply", go, None, "Accent.TButton").pack(side="right", padx=8)
         win.preview = rows
         return win
+
+    def modpack_gallery(self, paths: list[str] | None = None, out: str | None = None):
+        paths = paths or list(filedialog.askopenfilenames(title=T("Open a mod pack"), filetypes=[
+            ("NosTale mod pack", "*" + modpack.EXT), ("All files", "*.*")]))
+        if not paths:
+            return None
+        out = out or filedialog.asksaveasfilename(defaultextension=".html", initialfile="mod_packs.html",
+                                                  filetypes=[("HTML", "*.html")])
+        if not out:
+            return None
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(modpack.gallery(paths, T("Mod packs")))
+        self.status.set(M(f"Saved {os.path.basename(out)}: {len(paths)} packs"))
+        return out
 
     def modpack_keep(self, what: str, src: str | None = None, out: str | None = None):
         src = src or filedialog.askopenfilename(title=T("Open a mod pack"), filetypes=[

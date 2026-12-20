@@ -2733,6 +2733,9 @@ MSG_PL.update({'How many monsters {} in this box?': 'Ile potworów {} w tym pros
  '{} monsters placed on walkable cells of the box': 'Postawiono {} potworów na polach do chodzenia w '
                                                     'prostokącie'})
 
+PL.update({'Gallery page of several packs…': 'Strona-galeria kilku paczek…', 'Mod packs': 'Paczki modów'})
+MSG_PL.update({'Saved {}: {} packs': 'Zapisano {}: paczek {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

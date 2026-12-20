@@ -457,6 +457,9 @@ class PackTest(unittest.TestCase):
             self.assertEqual(list(modpack.describe(tp)["files"]), ["NostaleData/NSlangData_UK.NOS"])
             self.assertEqual(list(modpack.keep_only(pack, os.path.join(d, "g.ntmod"), "graphics")),
                              ["NostaleData/NSipData.NOS"])
+            gal = modpack.gallery([pack, tp, os.path.join(d, "nothing.ntmod")], "My packs")
+            self.assertEqual(gal.count("<article>"), 2)
+            self.assertIn("My packs", gal)
             res = modpack.apply(pack, b)
             self.assertTrue(all("applied" in v for v in res.values()), res)
             self.assertEqual(compare.diff(da, db), [])

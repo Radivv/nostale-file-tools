@@ -3635,3 +3635,6 @@ UI.update({'+ Zone of monsters': '+ Zone de monstres',
 MSG.update({'How many monsters {} in this box?': 'Combien de monstres {} dans ce rectangle ?',
  '{} monsters placed on walkable cells of the box': '{} monstres placés sur les cases praticables du '
                                                     'rectangle'})
+
+UI.update({'Gallery page of several packs…': 'Page galerie de plusieurs packs…', 'Mod packs': 'Packs de mods'})
+MSG.update({'Saved {}: {} packs': '{} enregistré : {} packs'})
