@@ -1374,3 +1374,44 @@ def test_version_compare():
     from nostale_tools.extras import newer
     assert newer("v3.10.0", "3.9.2") and newer("3.6.1", "3.6.0") and not newer("v3.6.0", "3.6.0")
     assert not newer("", "3.6.0") and not newer("v3.5.9", "3.6.0")
+
+
+def test_xp_table_server_compare_and_pack_update(tmp_path):
+    import shutil
+    from nostale_tools import calc, modpack, nos, server
+    assert calc.XP[:3] == [300, 840, 1800] and len(calc.XP) == 99 and calc.XP[-1] > calc.XP[-2]
+    assert calc.xp_penalty(30, 28) == 1.0 and calc.xp_penalty(30, 23) == 0.7 and calc.xp_penalty(50, 1) == 0.1
+    assert calc.kills_per_level(100, 5, [1, 2]) == [(1, 300, 3), (2, 840, 9)]
+    dump = ('INSERT INTO "Item" ("ItemId","VNum","Price") VALUES (1,1,70),(2,2,400),(3,99999,1);\n'
+            'INSERT INTO [NpcMonster] ([NpcMonsterVNum],[Name]) VALUES (1,\'a\'),(2,\'b\');\n')
+    got = server.sql_numbers(dump)
+    assert got["items"] == {1, 2, 99999} and got["monsters"] == {1, 2} and not got["maps"]
+    res = server.compare({"items": {1, 2, 3}, "monsters": {1, 2}, "maps": {1}}, got)
+    assert res["items"] == {"only_client": [3], "only_server": [99999], "both": 2} and "maps" not in res
+
+    def client(root, text):
+        d = root / "NostaleData"
+        d.mkdir(parents=True, exist_ok=True)
+        nos.write_archive(str(d / "NSlangData_UK.NOS"), [nos.Entry(0, "_code_uk_Item.txt", True,
+                                                                  nos.encode(True, text.encode("cp1252")))], b"")
+        return d / "NSlangData_UK.NOS"
+    base = "zts1e\tStick\rzts2e\tSword\rzts3e\tBow\r"
+
+    def make(name, text):
+        root = tmp_path / name
+        arc = client(root, base)
+        shutil.copy2(arc, str(arc) + ".bak")
+        client(root, text)
+        modpack.create(modpack.find_pairs(str(root)), str(tmp_path / f"{name}.zip"), name=name)
+        return str(tmp_path / f"{name}.zip")
+    v1 = make("v1", base.replace("Stick", "Big Stick"))
+    v2 = make("v2", base.replace("Stick", "Big Stick").replace("Bow", "Long Bow"))
+    assert modpack.make_update(v1, v2, str(tmp_path / "up.zip")) == {"NostaleData/NSlangData_UK.NOS": 1}
+    assert modpack.touched(str(tmp_path / "up.zip")) == {"NostaleData/NSlangData_UK.NOS": {("line", "_code_uk_Item.txt", "zts3e")}}
+    assert modpack.make_update(v1, v1, str(tmp_path / "none.zip")) == {}
+    game = tmp_path / "game"
+    arc = client(game, base)
+    modpack.apply(v1, str(game))
+    modpack.apply(str(tmp_path / "up.zip"), str(game))
+    text = nos.decode(list(nos.read_archive(str(arc)))[0]).decode("cp1252")
+    assert "Big Stick" in text and "Long Bow" in text

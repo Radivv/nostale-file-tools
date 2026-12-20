@@ -29,6 +29,7 @@ from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguar
 from .gui_app import AppMixin
 from .gui_chars import CharMixin
 from .gui_db import DbMixin
+from .gui_extra import ExtraMixin
 from .gui_maps import MapMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
@@ -40,6 +41,32 @@ messagebox = i18n.Boxes(messagebox)
 UI, MONO = ("Segoe UI", "Consolas") if sys.platform == "win32" else ("DejaVu Sans", "DejaVu Sans Mono")
 BG, SIDE, PANEL, FIELD, LINE = "#121419", "#0d0f13", "#1b1e25", "#232731", "#2f3440"
 TEXT, DIM, FAINT, ACCENT, BLUE, GREEN, RED = "#e8eaee", "#9aa1ad", "#5f6672", "#d6aa4c", "#7cc4ff", "#5fd38a", "#ff6b6b"
+
+
+def _read_theme() -> str:
+    try:
+        with open(os.path.join(os.path.expanduser("~"), ".nostale_file_tools", "settings.json"), encoding="utf-8") as f:
+            return json.load(f).get("theme", "dark")
+    except (OSError, ValueError):
+        return "dark"
+
+
+THEME = _read_theme()
+LIGHT = {"#121419": "#f3f4f7", "#0d0f13": "#e6e8ec", "#1b1e25": "#ffffff", "#232731": "#eceef2",
+         "#2f3440": "#d3d7de", "#e8eaee": "#1d2128", "#9aa1ad": "#555c69", "#5f6672": "#8a919d",
+         "#d6aa4c": "#a8730f", "#7cc4ff": "#1f6fbf", "#5fd38a": "#1e8f4e", "#ff6b6b": "#c93a3a",
+         "#2a2618": "#f6ecd2", "#3a3220": "#f0dfb4", "#1f232b": "#f6f7f9", "#171a20": "#dde0e6",
+         "#20242c": "#e7e9ee", "#16181d": "#e9ebef"}
+
+
+def _c(color: str) -> str:
+    """A colour of the dark theme, or its counterpart when the light theme is chosen."""
+    return LIGHT.get(color.lower(), color) if THEME == "light" else color
+
+
+if THEME == "light":
+    BG, SIDE, PANEL, FIELD, LINE = (_c(x) for x in (BG, SIDE, PANEL, FIELD, LINE))
+    TEXT, DIM, FAINT, ACCENT, BLUE, GREEN, RED = (_c(x) for x in (TEXT, DIM, FAINT, ACCENT, BLUE, GREEN, RED))
 
 LANGS = [("uk", "English"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"),
          ("it", "Italiano"), ("pl", "Polski"), ("cz", "Čeština"), ("tr", "Türkçe")]
@@ -125,7 +152,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(AppMixin, CharMixin, DbMixin, ExtraMixin, MapMixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -153,8 +180,8 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
                                    padx=14, pady=5)
         self.status_lbl.pack(side="left", fill="x", expand=True)
         self.prog = ttk.Progressbar(bar, mode="indeterminate", length=140)
-        self.dirty_bar = tk.Frame(bar, bg="#2a2618")
-        self.dirty_lbl = tk.Label(self.dirty_bar, bg="#2a2618", fg=ACCENT, font=(UI, 9, "bold"), padx=10)
+        self.dirty_bar = tk.Frame(bar, bg=_c("#2a2618"))
+        self.dirty_lbl = tk.Label(self.dirty_bar, bg=_c("#2a2618"), fg=ACCENT, font=(UI, 9, "bold"), padx=10)
         self.dirty_lbl.pack(side="left")
         self.button(self.dirty_bar, "Discard", self.discard_all, None, "Ghost.TButton").pack(side="right", padx=4, pady=3)
         self.btn_save_as = self.button(self.dirty_bar, "Save as…", self.save_as, None, "Ghost.TButton")
@@ -223,10 +250,10 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
               selectbackground=[("readonly", FIELD)], selectforeground=[("readonly", TEXT)])
         self.option_add("*TCombobox*Listbox.background", FIELD)
         self.option_add("*TCombobox*Listbox.foreground", TEXT)
-        self.option_add("*TCombobox*Listbox.selectBackground", "#3a3220")
+        self.option_add("*TCombobox*Listbox.selectBackground", _c("#3a3220"))
         s.configure("Treeview", background=PANEL, fieldbackground=PANEL, foreground=TEXT, rowheight=26,
                     borderwidth=0, font=(MONO, 10))
-        s.map("Treeview", background=[("selected", "#3a3220")], foreground=[("selected", ACCENT)])
+        s.map("Treeview", background=[("selected", _c("#3a3220"))], foreground=[("selected", ACCENT)])
         s.configure("Treeview.Heading", background=FIELD, foreground=BLUE, borderwidth=0,
                     font=(UI, 10, "bold"), padding=6)
         s.map("Treeview.Heading", background=[("active", LINE)])
@@ -275,7 +302,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         t.configure(yscrollcommand=bar.set)
         t.pack(side="left", fill="both", expand=True)
         bar.pack(side="right", fill="y")
-        t.tag_configure("odd", background="#1f232b")
+        t.tag_configure("odd", background=_c("#1f232b"))
         return t
 
     @staticmethod
@@ -365,7 +392,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         if key == self.current:
             return
         row, lab, _ = self.nav[key]
-        c = "#171a20" if on else SIDE
+        c = _c("#171a20") if on else SIDE
         row.configure(bg=c)
         lab.configure(bg=c, fg=TEXT if on else DIM)
 
@@ -373,8 +400,8 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         self.current = key
         for k, (row, lab, mark) in self.nav.items():
             sel = k == key
-            row.configure(bg="#1b1e25" if sel else SIDE)
-            lab.configure(bg="#1b1e25" if sel else SIDE, fg=ACCENT if sel else DIM,
+            row.configure(bg=_c("#1b1e25") if sel else SIDE)
+            lab.configure(bg=_c("#1b1e25") if sel else SIDE, fg=ACCENT if sel else DIM,
                           font=(UI, 11, "bold") if sel else (UI, 11))
             mark.configure(bg=ACCENT if sel else SIDE)
         self.pages[key].tkraise()
@@ -479,7 +506,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
                                      int(0x12 + (0x22 - 0x12) * t))
             c.create_rectangle(w * i / steps, 0, w * (i + 1) / steps + 1, h, fill=col, width=0)
         for x, y, r in ((w - 120, 30, 70), (w - 40, 120, 50), (w - 260, 140, 36)):
-            c.create_oval(x - r, y - r, x + r, y + r, outline="#3a3220", width=2)
+            c.create_oval(x - r, y - r, x + r, y + r, outline=_c("#3a3220"), width=2)
         c.create_image(48, 56, image=self.ic("app", 64))
         c.create_text(98, 32, anchor="w", text=T("NosTale File Tools"), fill=TEXT, font=(UI, 20, "bold"))
         c.create_text(100, 62, anchor="w", fill=DIM, font=(UI, 11),
@@ -594,11 +621,11 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         self.pv_body.pack(fill="both", expand=True)
         self.pv_text = tk.Text(self.pv_body, bg=PANEL, fg=TEXT, insertbackground=TEXT, relief="flat",
                                wrap="none", font=(MONO, 10), padx=12, pady=6, borderwidth=0,
-                               highlightthickness=0, selectbackground="#3a3220")
+                               highlightthickness=0, selectbackground=_c("#3a3220"))
         self.pv_text.tag_configure("dim", foreground=DIM)
         self.pv_text.bind("<<Modified>>", self._text_modified)
         self.pv_idx = -1
-        self.pv_canvas = tk.Canvas(self.pv_body, bg="#16181d", highlightthickness=0)
+        self.pv_canvas = tk.Canvas(self.pv_body, bg=_c("#16181d"), highlightthickness=0)
         self.ex_entries: list = []
         self.ex_kind = 0
         self.ex_path = ""
@@ -1092,7 +1119,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         self.ga_canvas.bind("<MouseWheel>", lambda e: self.ga_canvas.yview_scroll(-e.delta // 120, "units"))
         self.ga_canvas.bind("<Button-4>", lambda e: self.ga_canvas.yview_scroll(-2, "units"))
         self.ga_canvas.bind("<Button-5>", lambda e: self.ga_canvas.yview_scroll(2, "units"))
-        self.ga_big = tk.Canvas(side, bg="#16181d", height=260, highlightthickness=0)
+        self.ga_big = tk.Canvas(side, bg=_c("#16181d"), height=260, highlightthickness=0)
         self.ga_big.pack(fill="x", padx=12, pady=12)
         self.ga_info = tk.Label(side, text=T("Click a picture"), bg=PANEL, fg=TEXT, font=(UI, 12, "bold"),
                                 anchor="w", justify="left")
@@ -1240,7 +1267,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
                 e = items[k]
                 x, y = 6 + (k % cols) * cw, 6 + (k // cols) * chh
                 tag = f"t{k}"
-                c.create_rectangle(x + 3, y + 3, x + cw - 3, y + chh - 3, fill="#20242c", outline="#20242c",
+                c.create_rectangle(x + 3, y + 3, x + cw - 3, y + chh - 3, fill=_c("#20242c"), outline=_c("#20242c"),
                                    width=2, tags=(tag, f"bg{k}"))
                 try:
                     img = zlibnos.image(self.ga_kind, e.data())
@@ -1267,7 +1294,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
     def gallery_select(self, e, k: int) -> None:
         c = self.ga_canvas
         for item in c.find_withtag("selbox"):
-            c.itemconfigure(item, outline="#20242c")
+            c.itemconfigure(item, outline=_c("#20242c"))
             c.dtag(item, "selbox")
         for item in c.find_withtag(f"bg{k}"):
             c.itemconfigure(item, outline=ACCENT)
@@ -1458,7 +1485,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         self.mp_list.configure(yscrollcommand=bar.set)
         self.mp_list.pack(side="left", fill="both", expand=True)
         bar.pack(side="right", fill="y")
-        self.mp_list.tag_configure("odd", background="#1f232b")
+        self.mp_list.tag_configure("odd", background=_c("#1f232b"))
         self.mp_list.bind("<<TreeviewSelect>>", lambda e: self.map_open())
 
         side = self.card(body, width=350)
@@ -2231,7 +2258,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
 
         top = tk.Frame(det, bg=PANEL)
         top.pack(fill="x", padx=14, pady=14)
-        self.dt_icon = tk.Label(top, bg="#16181d", image=self.ic("database", 44), width=76, height=76)
+        self.dt_icon = tk.Label(top, bg=_c("#16181d"), image=self.ic("database", 44), width=76, height=76)
         self.dt_icon.pack(side="left")
         tt = tk.Frame(top, bg=PANEL)
         tt.pack(side="left", padx=12, fill="x", expand=True)
@@ -2359,7 +2386,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
         self.db_cat = key
         for k, (row, lab, cnt) in self.cat_rows.items():
             sel = k == key
-            bg = "#2a2618" if sel else PANEL
+            bg = _c("#2a2618") if sel else PANEL
             for w in (row, lab, cnt):
                 w.configure(bg=bg)
             lab.configure(fg=ACCENT if sel else TEXT, font=(UI, 10, "bold") if sel else (UI, 10))
@@ -3826,7 +3853,7 @@ class App(AppMixin, CharMixin, DbMixin, MapMixin, ModelMixin, MoreMixin, ToolsMi
             if dec:
                 p = self.photo(dec[0], dec[1], dec[2], 330)
                 self._sp_imgs.append(p)
-                tk.Label(c, image=p, bg="#16181d").pack(padx=12, pady=12)
+                tk.Label(c, image=p, bg=_c("#16181d")).pack(padx=12, pady=12)
                 size = f"{dec[0]} × {dec[1]} px"
             else:
                 tk.Label(c, image=self.ic("image", 44), bg=PANEL).pack(pady=(40, 6))

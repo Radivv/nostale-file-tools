@@ -56,3 +56,37 @@ def estimate(cls: int, level: int, weapon_min: int, weapon_max: int, monster: di
     avg = (lo + hi) / 2
     return {"attack_min": a, "attack_max": b, "defence": defence, "hit_min": lo, "hit_max": hi, "kind": kind,
             "hits": max(1, -(-hp // max(1, round(avg)))) if hp else 0, "hp": hp}
+
+
+# ---------------------------------------------------------------- experience (NosCore.Algorithm, MIT)
+def _xp_table() -> list[int]:
+    """XP a character needs on each level to reach the next one (index 0 = level 1).
+    Ported from NosCore.Algorithm ExperienceService (MIT, Copyright (c) NosCoreIO)."""
+    out = [0] * MAX_LEVEL
+    v = [0] * MAX_LEVEL
+    v[0], v[1], out[0], var = 540, 960, 300, 1.0
+    steps = {14: 6 / 3, 39: 19 / 3, 59: 70 / 3, 79: 5000, 82: 9000, 84: 13000, 96: 15000}
+    for i in range(1, MAX_LEVEL):
+        v[i] = v[i] if i == 1 else v[i - 1] + 420 + 120 * (i - 1)
+        var = steps.get(i, var)
+        out[i] = int(round(out[i - 1] + var * v[i - 1])) if i < 79 else int(round(out[i - 1] + var * (i + 2) * (i + 2)))
+    return out
+
+
+XP = _xp_table()
+
+
+def xp_penalty(player_level: int, monster_level: int) -> float:
+    """Share of a monster's XP you get when it is below your level (NosCore.Algorithm LevelPenaltyService)."""
+    d = player_level - monster_level
+    return 1.0 if d <= 5 else {6: 0.9, 7: 0.7, 8: 0.5, 9: 0.3}.get(d, 0.1)
+
+
+def kills_per_level(monster_xp: int, monster_level: int, levels=range(1, MAX_LEVEL)) -> list[tuple[int, int, int]]:
+    """(level, XP needed for the next level, kills of this monster) - server rates and bonuses not counted."""
+    out = []
+    for lv in levels:
+        gain = monster_xp * xp_penalty(lv, monster_level)
+        need = XP[lv - 1]
+        out.append((lv, need, -(-need // int(gain)) if gain >= 1 else 0))
+    return out

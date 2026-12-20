@@ -244,13 +244,22 @@ class AppMixin:
             tk.Checkbutton(row, text=T(text), variable=var, command=cmd, bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD,
                            activebackground=G.BG, activeforeground=G.TEXT, highlightthickness=0, bd=0,
                            font=(G.UI, 10)).pack(anchor="w")
+        v_light = tk.BooleanVar(value=self.settings().get("theme") == "light")
+
+        def set_theme():
+            self.settings()["theme"] = "light" if v_light.get() else "dark"
+            self.settings_save()
+            self.status.set("The new colours are used from the next start of the program.")
+        tk.Checkbutton(row, text=T("Light colours (from the next start)"), variable=v_light, command=set_theme,
+                       bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD, activebackground=G.BG, activeforeground=G.TEXT,
+                       highlightthickness=0, bd=0, font=(G.UI, 10)).pack(anchor="w")
         row2 = tk.Frame(parent, bg=G.BG)
         row2.pack(fill="x", pady=(8, 0))
         self.button(row2, "Keyboard shortcuts…", self.open_shortcuts, None, "Small.TButton").pack(side="left")
         self.button(row2, "Check for a new version now", lambda: self.update_check(force=True), None,
                     "Small.TButton").pack(side="left", padx=8)
         self.update_btn = self.button(row2, "Download", self.open_download, None, "Accent.TButton")
-        self.about_vars = (v_ro, v_up)
+        self.about_vars = (v_ro, v_up, v_light)
 
     # ------------------------------------------------------------------ 69, 70, 72, 73: mod packs
     def modpack_remove(self, path: str | None = None):
@@ -348,7 +357,8 @@ class AppMixin:
 
     def modpack_menu(self, widget) -> None:
         self._menu(widget, [("Apply several packs…", self.modpack_many), ("Take a pack off again…", self.modpack_remove),
-                            ("Web page and check code of a pack…", self.modpack_page)])
+                            ("Web page and check code of a pack…", self.modpack_page),
+                            ("Update pack (only what changed since an old version)…", self.modpack_make_update)])
 
     # ------------------------------------------------------------------ 62, 64: server views
     def respawn_plan(self) -> list[tuple[int, int, int, int, float]]:

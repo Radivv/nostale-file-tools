@@ -1,5 +1,15 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.8.0:
+
+- **Experience: kills per level** - XP needed for every level (table ported from NosCore.Algorithm, MIT) and
+  how many kills of a monster that is.
+- **Equipment set** - the best item of every slot a class can wear at a level.
+- **Recipes with icons** of the server world, and **client against a server database** (.sql dump): which
+  items, monsters, maps and skills only one side has.
+- **Update pack** - a small pack with only what changed since an older version of your pack.
+- **Light colours** (About page, from the next start).
+
 New in 3.7.0 (mod packs, server, program):
 
 - **Mod packs**: apply several packs at once (the tool says where two packs change the same thing), **take a

@@ -2572,3 +2572,176 @@ MSG.update({'A newer version is out: {} (you have {}) - see the About page.': 'U
                                                                       'libres.',
  'Working copy ready ({} files) - you now work in {}': 'Copie de travail prête ({} fichiers) - vous '
                                                        'travaillez maintenant dans {}'})
+
+UI.update({'Armor': 'Armure',
+ 'Boots': 'Bottes',
+ 'Bracelet': 'Bracelet',
+ 'Client against a server database': 'Client face à une base serveur',
+ 'Client against a server database…': 'Client face à une base serveur…',
+ 'Equipment set': 'Équipement',
+ 'Equipment set for a class and level…': 'Équipement pour une classe et un niveau…',
+ 'Experience: kills per level': 'Expérience : victoires par niveau',
+ 'Experience: kills per level…': 'Expérience : victoires par niveau…',
+ 'Gloves': 'Gants',
+ 'Heroic items too': 'Objets héroïques aussi',
+ 'Light colours (from the next start)': 'Couleurs claires (au prochain démarrage)',
+ 'Main weapon': 'Arme principale',
+ 'Mask': 'Masque',
+ 'Necklace': 'Collier',
+ 'No INSERT statements for items, monsters, maps or skills were found in this file.': 'Aucune instruction '
+                                                                                      'INSERT pour objets, '
+                                                                                      'monstres, cartes ou '
+                                                                                      'compétences dans ce '
+                                                                                      'fichier.',
+ 'Only the numbers are compared. “Only in the client”: the game knows it, the server does not (players never see it). “Only on the server”: the server sends it, the client has no name or picture for it.': 'Seuls '
+                                                                                                                                                                                                             'les '
+                                                                                                                                                                                                             'numéros '
+                                                                                                                                                                                                             'sont '
+                                                                                                                                                                                                             'comparés. '
+                                                                                                                                                                                                             '« '
+                                                                                                                                                                                                             'Seulement '
+                                                                                                                                                                                                             'dans '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'client '
+                                                                                                                                                                                                             '» '
+                                                                                                                                                                                                             ': '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'jeu '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'connaît, '
+                                                                                                                                                                                                             'pas '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'serveur '
+                                                                                                                                                                                                             '(les '
+                                                                                                                                                                                                             'joueurs '
+                                                                                                                                                                                                             'ne '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'voient '
+                                                                                                                                                                                                             'jamais). '
+                                                                                                                                                                                                             '« '
+                                                                                                                                                                                                             'Seulement '
+                                                                                                                                                                                                             'sur '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'serveur '
+                                                                                                                                                                                                             '» '
+                                                                                                                                                                                                             ': '
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'serveur '
+                                                                                                                                                                                                             "l'envoie, "
+                                                                                                                                                                                                             'le '
+                                                                                                                                                                                                             'client '
+                                                                                                                                                                                                             "n'a "
+                                                                                                                                                                                                             'ni '
+                                                                                                                                                                                                             'nom '
+                                                                                                                                                                                                             'ni '
+                                                                                                                                                                                                             'image '
+                                                                                                                                                                                                             'pour '
+                                                                                                                                                                                                             'lui.',
+ 'Recipes with icons': 'Recettes avec icônes',
+ 'Recipes with icons (server)…': 'Recettes avec icônes (serveur)…',
+ 'Ring': 'Anneau',
+ 'Secondary weapon': 'Arme secondaire',
+ 'Server database': 'Base serveur',
+ 'Server database dump (.sql)': 'Export de la base serveur (.sql)',
+ 'The NEW version of the pack': 'La NOUVELLE version du pack',
+ 'The OLD version of the pack (what players have)': "L'ANCIENNE version du pack (celle des joueurs)",
+ 'The best item of every slot that a class can wear at a level - handy to check that each level range has gear, or to plan a starter set for your server.': 'Le '
+                                                                                                                                                            'meilleur '
+                                                                                                                                                            'objet '
+                                                                                                                                                            'de '
+                                                                                                                                                            'chaque '
+                                                                                                                                                            'emplacement '
+                                                                                                                                                            "qu'une "
+                                                                                                                                                            'classe '
+                                                                                                                                                            'peut '
+                                                                                                                                                            'porter '
+                                                                                                                                                            'à '
+                                                                                                                                                            'un '
+                                                                                                                                                            'niveau '
+                                                                                                                                                            '- '
+                                                                                                                                                            'pour '
+                                                                                                                                                            'vérifier '
+                                                                                                                                                            'que '
+                                                                                                                                                            'chaque '
+                                                                                                                                                            'tranche '
+                                                                                                                                                            'de '
+                                                                                                                                                            'niveaux '
+                                                                                                                                                            'a '
+                                                                                                                                                            'de '
+                                                                                                                                                            "l'équipement, "
+                                                                                                                                                            'ou '
+                                                                                                                                                            'préparer '
+                                                                                                                                                            'un '
+                                                                                                                                                            'kit '
+                                                                                                                                                            'de '
+                                                                                                                                                            'départ '
+                                                                                                                                                            'pour '
+                                                                                                                                                            'votre '
+                                                                                                                                                            'serveur.',
+ 'The new colours are used from the next start of the program.': "Les nouvelles couleurs s'appliquent au "
+                                                                 'prochain démarrage.',
+ 'The server world has no recipes yet (Tools - Server world).': "Le monde serveur n'a pas encore de recettes "
+                                                                '(Outils - Monde serveur).',
+ 'Update pack (only what changed since an old version)…': 'Pack de mise à jour (seulement les changements '
+                                                          'depuis une ancienne version)…',
+ 'XP a character needs for the next level (the table of NosCore) and how many kills of the chosen monster that is - with the usual cut when the monster is far below the player. Server rates, group bonus and items are not counted.': "L'XP "
+                                                                                                                                                                                                                                        "qu'il "
+                                                                                                                                                                                                                                        'faut '
+                                                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                                        'niveau '
+                                                                                                                                                                                                                                        'suivant '
+                                                                                                                                                                                                                                        '(table '
+                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                        'NosCore) '
+                                                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                                                        'combien '
+                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                        'victoires '
+                                                                                                                                                                                                                                        'du '
+                                                                                                                                                                                                                                        'monstre '
+                                                                                                                                                                                                                                        'choisi '
+                                                                                                                                                                                                                                        'cela '
+                                                                                                                                                                                                                                        'fait '
+                                                                                                                                                                                                                                        '- '
+                                                                                                                                                                                                                                        'avec '
+                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                        'réduction '
+                                                                                                                                                                                                                                        'habituelle '
+                                                                                                                                                                                                                                        'quand '
+                                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                                        'monstre '
+                                                                                                                                                                                                                                        'est '
+                                                                                                                                                                                                                                        'bien '
+                                                                                                                                                                                                                                        'plus '
+                                                                                                                                                                                                                                        'faible. '
+                                                                                                                                                                                                                                        'Les '
+                                                                                                                                                                                                                                        'taux '
+                                                                                                                                                                                                                                        'du '
+                                                                                                                                                                                                                                        'serveur, '
+                                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                                        'bonus '
+                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                        'groupe '
+                                                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                                                        'objets '
+                                                                                                                                                                                                                                        'ne '
+                                                                                                                                                                                                                                        'comptent '
+                                                                                                                                                                                                                                        'pas.',
+ 'XP to next level': "XP jusqu'au niveau suivant",
+ 'count': 'nombre',
+ 'kills': 'victoires',
+ 'no monster with XP under this number': "aucun monstre avec de l'XP sous ce numéro",
+ 'nothing fits': 'rien ne convient',
+ 'numbers': 'numéros',
+ 'on both': 'des deux côtés',
+ 'only in the client': 'seulement dans le client',
+ 'only on the server': 'seulement sur le serveur',
+ 'slot': 'emplacement',
+ 'stats': 'stats'})
+MSG.update({'NPC {}': 'PNJ {}',
+ 'Update pack written: {} changes in {} files ({} kB instead of {} kB)': 'Pack de mise à jour écrit : {} '
+                                                                         'changements dans {} fichiers ({} '
+                                                                         'ko au lieu de {} ko)',
+ 'level {}, {} XP per kill': 'niveau {}, {} XP par victoire'})

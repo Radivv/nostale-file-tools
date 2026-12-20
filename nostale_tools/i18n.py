@@ -1782,6 +1782,151 @@ MSG_PL.update({'A newer version is out: {} (you have {}) - see the About page.':
  'Working copy ready ({} files) - you now work in {}': 'Kopia robocza gotowa (plików: {}) - teraz pracujesz '
                                                        'w {}'})
 
+PL.update({'Armor': 'Zbroja',
+ 'Boots': 'Buty',
+ 'Bracelet': 'Bransoleta',
+ 'Client against a server database': 'Klient a baza serwera',
+ 'Client against a server database…': 'Klient a baza serwera…',
+ 'Equipment set': 'Zestaw ekwipunku',
+ 'Equipment set for a class and level…': 'Zestaw ekwipunku dla klasy i poziomu…',
+ 'Experience: kills per level': 'Doświadczenie: zabicia na poziom',
+ 'Experience: kills per level…': 'Doświadczenie: zabicia na poziom…',
+ 'Gloves': 'Rękawice',
+ 'Heroic items too': 'Także przedmioty heroiczne',
+ 'Light colours (from the next start)': 'Jasne kolory (od następnego uruchomienia)',
+ 'Main weapon': 'Główna broń',
+ 'Mask': 'Maska',
+ 'Necklace': 'Naszyjnik',
+ 'No INSERT statements for items, monsters, maps or skills were found in this file.': 'W tym pliku nie ma '
+                                                                                      'poleceń INSERT dla '
+                                                                                      'przedmiotów, '
+                                                                                      'potworów, map ani '
+                                                                                      'umiejętności.',
+ 'Only the numbers are compared. “Only in the client”: the game knows it, the server does not (players never see it). “Only on the server”: the server sends it, the client has no name or picture for it.': 'Porównywane '
+                                                                                                                                                                                                             'są '
+                                                                                                                                                                                                             'tylko '
+                                                                                                                                                                                                             'numery. '
+                                                                                                                                                                                                             '„Tylko '
+                                                                                                                                                                                                             'w '
+                                                                                                                                                                                                             'kliencie”: '
+                                                                                                                                                                                                             'gra '
+                                                                                                                                                                                                             'to '
+                                                                                                                                                                                                             'zna, '
+                                                                                                                                                                                                             'serwer '
+                                                                                                                                                                                                             'nie '
+                                                                                                                                                                                                             '(gracze '
+                                                                                                                                                                                                             'nigdy '
+                                                                                                                                                                                                             'tego '
+                                                                                                                                                                                                             'nie '
+                                                                                                                                                                                                             'zobaczą). '
+                                                                                                                                                                                                             '„Tylko '
+                                                                                                                                                                                                             'na '
+                                                                                                                                                                                                             'serwerze”: '
+                                                                                                                                                                                                             'serwer '
+                                                                                                                                                                                                             'to '
+                                                                                                                                                                                                             'wysyła, '
+                                                                                                                                                                                                             'a '
+                                                                                                                                                                                                             'klient '
+                                                                                                                                                                                                             'nie '
+                                                                                                                                                                                                             'ma '
+                                                                                                                                                                                                             'dla '
+                                                                                                                                                                                                             'tego '
+                                                                                                                                                                                                             'nazwy '
+                                                                                                                                                                                                             'ani '
+                                                                                                                                                                                                             'grafiki.',
+ 'Recipes with icons': 'Przepisy z ikonami',
+ 'Recipes with icons (server)…': 'Przepisy z ikonami (serwer)…',
+ 'Ring': 'Pierścień',
+ 'Secondary weapon': 'Druga broń',
+ 'Server database': 'Baza serwera',
+ 'Server database dump (.sql)': 'Zrzut bazy serwera (.sql)',
+ 'The NEW version of the pack': 'NOWA wersja paczki',
+ 'The OLD version of the pack (what players have)': 'STARA wersja paczki (ta, którą mają gracze)',
+ 'The best item of every slot that a class can wear at a level - handy to check that each level range has gear, or to plan a starter set for your server.': 'Najlepszy '
+                                                                                                                                                            'przedmiot '
+                                                                                                                                                            'każdego '
+                                                                                                                                                            'miejsca, '
+                                                                                                                                                            'który '
+                                                                                                                                                            'klasa '
+                                                                                                                                                            'może '
+                                                                                                                                                            'założyć '
+                                                                                                                                                            'na '
+                                                                                                                                                            'danym '
+                                                                                                                                                            'poziomie '
+                                                                                                                                                            '- '
+                                                                                                                                                            'żeby '
+                                                                                                                                                            'sprawdzić, '
+                                                                                                                                                            'czy '
+                                                                                                                                                            'każdy '
+                                                                                                                                                            'przedział '
+                                                                                                                                                            'poziomów '
+                                                                                                                                                            'ma '
+                                                                                                                                                            'ekwipunek, '
+                                                                                                                                                            'albo '
+                                                                                                                                                            'zaplanować '
+                                                                                                                                                            'zestaw '
+                                                                                                                                                            'startowy '
+                                                                                                                                                            'na '
+                                                                                                                                                            'serwer.',
+ 'The new colours are used from the next start of the program.': 'Nowe kolory będą od następnego '
+                                                                 'uruchomienia programu.',
+ 'The server world has no recipes yet (Tools - Server world).': 'Świat serwera nie ma jeszcze przepisów '
+                                                                '(Narzędzia - Świat serwera).',
+ 'Update pack (only what changed since an old version)…': 'Paczka aktualizacji (tylko zmiany od starej '
+                                                          'wersji)…',
+ 'XP a character needs for the next level (the table of NosCore) and how many kills of the chosen monster that is - with the usual cut when the monster is far below the player. Server rates, group bonus and items are not counted.': 'Ile '
+                                                                                                                                                                                                                                        'XP '
+                                                                                                                                                                                                                                        'postać '
+                                                                                                                                                                                                                                        'potrzebuje '
+                                                                                                                                                                                                                                        'na '
+                                                                                                                                                                                                                                        'następny '
+                                                                                                                                                                                                                                        'poziom '
+                                                                                                                                                                                                                                        '(tabela '
+                                                                                                                                                                                                                                        'z '
+                                                                                                                                                                                                                                        'NosCore) '
+                                                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                                                        'ile '
+                                                                                                                                                                                                                                        'to '
+                                                                                                                                                                                                                                        'zabić '
+                                                                                                                                                                                                                                        'wybranego '
+                                                                                                                                                                                                                                        'potwora '
+                                                                                                                                                                                                                                        '- '
+                                                                                                                                                                                                                                        'z '
+                                                                                                                                                                                                                                        'obcięciem '
+                                                                                                                                                                                                                                        'XP, '
+                                                                                                                                                                                                                                        'gdy '
+                                                                                                                                                                                                                                        'potwór '
+                                                                                                                                                                                                                                        'jest '
+                                                                                                                                                                                                                                        'dużo '
+                                                                                                                                                                                                                                        'niżej '
+                                                                                                                                                                                                                                        'od '
+                                                                                                                                                                                                                                        'gracza. '
+                                                                                                                                                                                                                                        'Mnożniki '
+                                                                                                                                                                                                                                        'serwera, '
+                                                                                                                                                                                                                                        'bonus '
+                                                                                                                                                                                                                                        'grupy '
+                                                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                                                        'przedmioty '
+                                                                                                                                                                                                                                        'nie '
+                                                                                                                                                                                                                                        'są '
+                                                                                                                                                                                                                                        'liczone.',
+ 'XP to next level': 'XP do następnego poziomu',
+ 'count': 'ile',
+ 'kills': 'zabicia',
+ 'no monster with XP under this number': 'pod tym numerem nie ma potwora z XP',
+ 'nothing fits': 'nic nie pasuje',
+ 'numbers': 'numery',
+ 'on both': 'po obu stronach',
+ 'only in the client': 'tylko w kliencie',
+ 'only on the server': 'tylko na serwerze',
+ 'slot': 'miejsce',
+ 'stats': 'statystyki'})
+MSG_PL.update({'NPC {}': 'NPC {}',
+ 'Update pack written: {} changes in {} files ({} kB instead of {} kB)': 'Zapisano paczkę aktualizacji: {} '
+                                                                         'zmian w {} plikach ({} kB zamiast '
+                                                                         '{} kB)',
+ 'level {}, {} XP per kill': 'poziom {}, {} XP za zabicie'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -86,6 +86,10 @@ the terms of service.
 - **Sprites** (Gallery → `NSmpData` / `NSppData`): every frame of monster, NPC and player sprites. **Play**
   shows them in the order the game uses (read from `NSmnData`/`NSmcData`), **Replace…** swaps a frame for your
   own PNG of any size, and frames can be saved as PNG.
+- **Database tools**: filters by fields, compare two records, notes, value of the drops, rates of the whole game,
+  search and replace in all languages, text check, experience table, equipment set for a class and level.
+- **Mod packs**: several at once with conflict check, take a pack off again, check code and web page, update packs.
+- **Program**: recent folders, working copy of the client, read-only mode, light colours, shortcuts, update check.
 - **3D models and OBJ export**: turn the models of the maps with the mouse, browse them in a catalogue, and
   export one model or a whole map as Wavefront OBJ with textures.
 - **Map editor extras**: map picture under the objects, several objects at once, ruler, snapping, scatter,

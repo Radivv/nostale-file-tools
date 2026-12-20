@@ -252,6 +252,76 @@ def apply(pack_path: str, game_root: str, backup: bool = True) -> dict:
     return result
 
 
+def make_update(old_pack: str, new_pack: str, out_path: str) -> dict:
+    """A small pack for players who already have old_pack: only what new_pack changes beyond it.
+
+    Returns {file: number of changes kept}. Bytes patches of a program file start from the old pack's result."""
+    with zipfile.ZipFile(old_pack) as zo, zipfile.ZipFile(new_pack) as zn, \
+            zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
+        mo, mn = json.loads(zo.read("manifest.json")), json.loads(zn.read("manifest.json"))
+        old_names = set(zo.namelist())
+        same = lambda name: name in old_names and zo.read(name) == zn.read(name)
+        man = dict(mn)
+        man["files"], man["update_of"] = {}, mo.get("name", "")
+        kept = {}
+        for rel, e in mn["files"].items():
+            o = mo["files"].get(rel)
+            e = json.loads(json.dumps(e))
+            n = 0
+            if e["kind"] == "text":
+                for name, ch in list(e["entries"].items()):
+                    oc = (o or {}).get("entries", {}).get(name)
+                    if ch["mode"] == "records":
+                        old = (oc or {}).get("records", {}) if (oc or {}).get("mode") == "records" else {}
+                        ch["records"] = {k: v for k, v in ch["records"].items() if old.get(k) != v}
+                        n_here = len(ch["records"])
+                    elif ch["mode"] == "lines":
+                        old = (oc or {}).get("lines", {}) if (oc or {}).get("mode") == "lines" else {}
+                        ch["lines"] = {k: v for k, v in ch["lines"].items() if old.get(k) != v}
+                        n_here = len(ch["lines"])
+                    else:
+                        n_here = 0 if same(ch["file"]) else 1
+                        if n_here:
+                            z.writestr(ch["file"], zn.read(ch["file"]))
+                    if n_here:
+                        n += n_here
+                    else:
+                        del e["entries"][name]
+            elif e["kind"] == "binary":
+                e["ids"] = [i for i in e["ids"] if not same(f"bin/{rel}/{i[0]}")]
+                for i in e["ids"]:
+                    z.writestr(f"bin/{rel}/{i[0]}", zn.read(f"bin/{rel}/{i[0]}"))
+                n = len(e["ids"])
+            elif e["kind"] == "sounds":
+                e["sounds"] = [i for i in e["sounds"] if not same(f"snd/{i[0]}.wav")]
+                for i in e["sounds"]:
+                    z.writestr(f"snd/{i[0]}.wav", zn.read(f"snd/{i[0]}.wav"))
+                n = len(e["sounds"])
+            elif e["kind"] == "file":
+                if not same(f"file/{rel}"):
+                    z.writestr(f"file/{rel}", zn.read(f"file/{rel}"))
+                    n = 1
+            else:
+                done = {r[0]: r for r in (o or {}).get("runs", [])}
+                runs = []
+                for r in e["runs"]:
+                    prev = done.get(r[0])
+                    if prev == r:
+                        continue
+                    if prev and len(prev[2]) == len(r[1]):
+                        r = [r[0], prev[2], r[2]]          # the player has the old pack's bytes there now
+                    runs.append(r)
+                e["runs"] = runs
+                n = len(runs)
+            if n:
+                man["files"][rel] = e
+                kept[rel] = n
+        if mn.get("picture") and mn["picture"] in zn.namelist():
+            z.writestr(mn["picture"], zn.read(mn["picture"]))
+        z.writestr("manifest.json", json.dumps(man, ensure_ascii=True, indent=1))
+    return kept
+
+
 def uninstall(pack_path: str, game_root: str) -> dict:
     """Take a pack off again: every file the pack changes goes back to its .bak. Returns {file: what happened}.
 

@@ -2382,3 +2382,163 @@ MSG.update({'A newer version is out: {} (you have {}) - see the About page.': 'E
                                                                       'GB, frei sind {} GB.',
  'Working copy ready ({} files) - you now work in {}': 'Arbeitskopie fertig ({} Dateien) - du arbeitest '
                                                        'jetzt in {}'})
+
+UI.update({'Armor': 'Rüstung',
+ 'Boots': 'Stiefel',
+ 'Bracelet': 'Armband',
+ 'Client against a server database': 'Client gegen Serverdatenbank',
+ 'Client against a server database…': 'Client gegen Serverdatenbank…',
+ 'Equipment set': 'Ausrüstung',
+ 'Equipment set for a class and level…': 'Ausrüstung für Klasse und Stufe…',
+ 'Experience: kills per level': 'Erfahrung: Kills pro Stufe',
+ 'Experience: kills per level…': 'Erfahrung: Kills pro Stufe…',
+ 'Gloves': 'Handschuhe',
+ 'Heroic items too': 'Auch heroische Gegenstände',
+ 'Light colours (from the next start)': 'Helle Farben (ab dem nächsten Start)',
+ 'Main weapon': 'Hauptwaffe',
+ 'Mask': 'Maske',
+ 'Necklace': 'Halskette',
+ 'No INSERT statements for items, monsters, maps or skills were found in this file.': 'In dieser Datei gibt '
+                                                                                      'es keine '
+                                                                                      'INSERT-Befehle für '
+                                                                                      'Gegenstände, Monster, '
+                                                                                      'Karten oder '
+                                                                                      'Fähigkeiten.',
+ 'Only the numbers are compared. “Only in the client”: the game knows it, the server does not (players never see it). “Only on the server”: the server sends it, the client has no name or picture for it.': 'Nur '
+                                                                                                                                                                                                             'die '
+                                                                                                                                                                                                             'Nummern '
+                                                                                                                                                                                                             'werden '
+                                                                                                                                                                                                             'verglichen. '
+                                                                                                                                                                                                             '„Nur '
+                                                                                                                                                                                                             'im '
+                                                                                                                                                                                                             'Client“: '
+                                                                                                                                                                                                             'das '
+                                                                                                                                                                                                             'Spiel '
+                                                                                                                                                                                                             'kennt '
+                                                                                                                                                                                                             'es, '
+                                                                                                                                                                                                             'der '
+                                                                                                                                                                                                             'Server '
+                                                                                                                                                                                                             'nicht '
+                                                                                                                                                                                                             '(Spieler '
+                                                                                                                                                                                                             'sehen '
+                                                                                                                                                                                                             'es '
+                                                                                                                                                                                                             'nie). '
+                                                                                                                                                                                                             '„Nur '
+                                                                                                                                                                                                             'auf '
+                                                                                                                                                                                                             'dem '
+                                                                                                                                                                                                             'Server“: '
+                                                                                                                                                                                                             'der '
+                                                                                                                                                                                                             'Server '
+                                                                                                                                                                                                             'schickt '
+                                                                                                                                                                                                             'es, '
+                                                                                                                                                                                                             'der '
+                                                                                                                                                                                                             'Client '
+                                                                                                                                                                                                             'hat '
+                                                                                                                                                                                                             'keinen '
+                                                                                                                                                                                                             'Namen '
+                                                                                                                                                                                                             'und '
+                                                                                                                                                                                                             'kein '
+                                                                                                                                                                                                             'Bild '
+                                                                                                                                                                                                             'dafür.',
+ 'Recipes with icons': 'Rezepte mit Symbolen',
+ 'Recipes with icons (server)…': 'Rezepte mit Symbolen (Server)…',
+ 'Ring': 'Ring',
+ 'Secondary weapon': 'Zweitwaffe',
+ 'Server database': 'Serverdatenbank',
+ 'Server database dump (.sql)': 'Serverdatenbank-Export (.sql)',
+ 'The NEW version of the pack': 'Die NEUE Version des Pakets',
+ 'The OLD version of the pack (what players have)': 'Die ALTE Version des Pakets (die die Spieler haben)',
+ 'The best item of every slot that a class can wear at a level - handy to check that each level range has gear, or to plan a starter set for your server.': 'Der '
+                                                                                                                                                            'beste '
+                                                                                                                                                            'Gegenstand '
+                                                                                                                                                            'jedes '
+                                                                                                                                                            'Platzes, '
+                                                                                                                                                            'den '
+                                                                                                                                                            'eine '
+                                                                                                                                                            'Klasse '
+                                                                                                                                                            'auf '
+                                                                                                                                                            'einer '
+                                                                                                                                                            'Stufe '
+                                                                                                                                                            'tragen '
+                                                                                                                                                            'kann '
+                                                                                                                                                            '- '
+                                                                                                                                                            'um '
+                                                                                                                                                            'zu '
+                                                                                                                                                            'prüfen, '
+                                                                                                                                                            'ob '
+                                                                                                                                                            'jeder '
+                                                                                                                                                            'Stufenbereich '
+                                                                                                                                                            'Ausrüstung '
+                                                                                                                                                            'hat, '
+                                                                                                                                                            'oder '
+                                                                                                                                                            'um '
+                                                                                                                                                            'ein '
+                                                                                                                                                            'Startset '
+                                                                                                                                                            'für '
+                                                                                                                                                            'deinen '
+                                                                                                                                                            'Server '
+                                                                                                                                                            'zu '
+                                                                                                                                                            'planen.',
+ 'The new colours are used from the next start of the program.': 'Die neuen Farben gelten ab dem nächsten '
+                                                                 'Start.',
+ 'The server world has no recipes yet (Tools - Server world).': 'Die Serverwelt hat noch keine Rezepte '
+                                                                '(Werkzeuge - Serverwelt).',
+ 'Update pack (only what changed since an old version)…': 'Update-Paket (nur Änderungen seit einer alten '
+                                                          'Version)…',
+ 'XP a character needs for the next level (the table of NosCore) and how many kills of the chosen monster that is - with the usual cut when the monster is far below the player. Server rates, group bonus and items are not counted.': 'Wie '
+                                                                                                                                                                                                                                        'viele '
+                                                                                                                                                                                                                                        'EP '
+                                                                                                                                                                                                                                        'eine '
+                                                                                                                                                                                                                                        'Figur '
+                                                                                                                                                                                                                                        'für '
+                                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                                        'nächste '
+                                                                                                                                                                                                                                        'Stufe '
+                                                                                                                                                                                                                                        'braucht '
+                                                                                                                                                                                                                                        '(Tabelle '
+                                                                                                                                                                                                                                        'von '
+                                                                                                                                                                                                                                        'NosCore) '
+                                                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                                                        'wie '
+                                                                                                                                                                                                                                        'viele '
+                                                                                                                                                                                                                                        'Kills '
+                                                                                                                                                                                                                                        'des '
+                                                                                                                                                                                                                                        'gewählten '
+                                                                                                                                                                                                                                        'Monsters '
+                                                                                                                                                                                                                                        'das '
+                                                                                                                                                                                                                                        'sind '
+                                                                                                                                                                                                                                        '- '
+                                                                                                                                                                                                                                        'mit '
+                                                                                                                                                                                                                                        'dem '
+                                                                                                                                                                                                                                        'üblichen '
+                                                                                                                                                                                                                                        'Abzug, '
+                                                                                                                                                                                                                                        'wenn '
+                                                                                                                                                                                                                                        'das '
+                                                                                                                                                                                                                                        'Monster '
+                                                                                                                                                                                                                                        'weit '
+                                                                                                                                                                                                                                        'unter '
+                                                                                                                                                                                                                                        'dem '
+                                                                                                                                                                                                                                        'Spieler '
+                                                                                                                                                                                                                                        'ist. '
+                                                                                                                                                                                                                                        'Serverraten, '
+                                                                                                                                                                                                                                        'Gruppenbonus '
+                                                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                                                        'Gegenstände '
+                                                                                                                                                                                                                                        'zählen '
+                                                                                                                                                                                                                                        'nicht.',
+ 'XP to next level': 'EP bis zur nächsten Stufe',
+ 'count': 'Anzahl',
+ 'kills': 'Kills',
+ 'no monster with XP under this number': 'unter dieser Nummer gibt es kein Monster mit EP',
+ 'nothing fits': 'nichts passt',
+ 'numbers': 'Nummern',
+ 'on both': 'auf beiden Seiten',
+ 'only in the client': 'nur im Client',
+ 'only on the server': 'nur auf dem Server',
+ 'slot': 'Platz',
+ 'stats': 'Werte'})
+MSG.update({'NPC {}': 'NPC {}',
+ 'Update pack written: {} changes in {} files ({} kB instead of {} kB)': 'Update-Paket geschrieben: {} '
+                                                                         'Änderungen in {} Dateien ({} kB '
+                                                                         'statt {} kB)',
+ 'level {}, {} XP per kill': 'Stufe {}, {} EP pro Kill'})
