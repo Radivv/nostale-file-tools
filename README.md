@@ -159,7 +159,7 @@ the terms of service.
 - **Four languages**: the interface, its messages and the demo in English, Polish, German and French
   (About → Language).
 
-**Po polsku: [instrukcja krok po kroku](docs/INSTRUKCJA.md).**
+**Po polsku: [instrukcja krok po kroku](docs/INSTRUKCJA.md) · [plan dalszej pracy](docs/ROADMAP.md).**
 
 **New here? Follow [Your own item, from nothing to the server](docs/TUTORIAL.md)**
 ([Polski](docs/TUTORIAL.pl.md) · [Deutsch](docs/TUTORIAL.de.md) · [Français](docs/TUTORIAL.fr.md)).
