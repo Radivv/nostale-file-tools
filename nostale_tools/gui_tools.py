@@ -126,6 +126,8 @@ class ToolsMixin:
                             ("Compare with another version…", self.map_compare),
                             ("Block the cells under objects…", self.map_block_under),
                             ("Monster heat map…", self.map_heat), ("Big picture with grid and labels…", self.map_print),
+                            ("Where players cannot get…", self.map_reach),
+                            ("Map for Unity (models + scene)…", self.map_export_unity),
                             ("Models no map uses…", self.open_unused_models),
                             ("Two models side by side…", self.open_models_side), None,
                             ("New map from this one…", self.map_new_from_copy),

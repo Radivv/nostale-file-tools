@@ -3670,8 +3670,11 @@ class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, R
         except Exception as e:  # noqa: BLE001
             messagebox.showerror("Mod pack", f"This is not a mod pack.\n\n{e}")
             return
-        files = "\n".join(f"  • {k}" for k in man["files"])
-        if not messagebox.askyesno("Apply mod pack", f"{man.get('name', 'Mod pack')}\n\nIt changes:\n{files}\n\n"
+        self.modpack_preview(path)
+
+    def _modpack_apply_path(self, path: str) -> None:
+        man = modpack.describe(path)
+        if not messagebox.askyesno("Apply mod pack", f"{man.get('name', 'Mod pack')}\n\n"
                                    "Originals are kept as .bak. Close the game first. Apply it?"):
             return
         root = os.path.dirname(self.game_dir.get())

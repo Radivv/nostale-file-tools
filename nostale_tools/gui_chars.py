@@ -63,9 +63,23 @@ class CharMixin:
             cls, second, morph = number & 127, (number >> 7) & 1, number >> 8
             name = T(sprites.CLASSES[cls]) if cls in sprites.CLASSES else f"{T('class')} {cls}"
             if morph:
-                return f"{T('morph')} {morph}" + (f" · {name}" if cls else "") + (" · 2" if second else "")
+                sp = self.morph_names().get(morph, "")
+                return (f"{T('morph')} {morph}" + (f" · {sp}" if sp else "") + (f" · {name}" if cls else "")
+                        + (" · 2" if second else ""))
             return name + (" · 2" if second else " · 1")
         return T(POSES.get(f"p:{number}", "")) if player else ""
+
+    def morph_names(self) -> dict[int, str]:
+        """Morph number of a player look -> name of the specialist card that gives it (from the database)."""
+        items = getattr(self, "gd", {}).get("items", {})
+        if getattr(self, "_morph_src", None) is not items:
+            out: dict[int, str] = {}
+            for it in items.values():
+                m = int(it.get("morph") or 0)
+                if it.get("type") == "Specialist" and 0 < m < 256 and it.get("name") and m not in out:
+                    out[m] = it["name"]
+            self._morph_names, self._morph_src = out, items
+        return self._morph_names
 
     def look_label_set(self, kind: str, player: bool, number: int, text: str) -> None:
         d = self.look_labels()

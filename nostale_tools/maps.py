@@ -531,3 +531,42 @@ def heat(points: list[tuple[float, float]], w: int, h: int, cell: int = 8) -> li
         if 0 <= gx < gw and 0 <= gy < gh:
             grid[gy][gx] += 1
     return grid
+
+
+def reach(cells: "Cells", starts: list[tuple[int, int]]) -> bytearray:
+    """1 for every cell a player can walk to from one of the starts (same moves as find_path)."""
+    from collections import deque
+    w, h, g = cells.w, cells.h, cells.cells
+    seen = bytearray(w * h)
+
+    def free(x, y):
+        return 0 <= x < w and 0 <= y < h and not g[y * w + x] & BLOCKED
+    todo = deque()
+    for x, y in starts:
+        if free(x, y) and not seen[y * w + x]:
+            seen[y * w + x] = 1
+            todo.append((x, y))
+    while todo:
+        x, y = todo.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            nx, ny = x + dx, y + dy
+            if not free(nx, ny) or seen[ny * w + nx] or (dx and dy and not (free(x + dx, y) and free(x, y + dy))):
+                continue
+            seen[ny * w + nx] = 1
+            todo.append((nx, ny))
+    return seen
+
+
+def reach_report(cells: "Cells", portals: list[tuple[int, int]], things: list[tuple[str, int, int]]):
+    """From the portals of a map: walkable cells no one can reach, and things (monsters, NPCs, portals) that stand on
+    a blocked or a cut-off cell. Returns (mask, cut-off cell count, [(what, x, y, problem)])."""
+    mask = reach(cells, portals)
+    w, g = cells.w, cells.cells
+    lost = sum(1 for i, v in enumerate(g) if not v & BLOCKED and not mask[i])
+    bad = []
+    for what, x, y in things:
+        if not (0 <= x < cells.w and 0 <= y < cells.h) or g[y * w + x] & BLOCKED:
+            bad.append((what, x, y, "blocked"))
+        elif portals and not mask[y * w + x]:
+            bad.append((what, x, y, "cut off"))
+    return mask, lost, bad

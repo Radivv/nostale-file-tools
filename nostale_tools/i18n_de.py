@@ -3166,3 +3166,141 @@ MSG.update({'Saved {}: {} monsters': '{} gespeichert: {} Monster',
  'no monster {}': 'kein Monster {}',
  '{} files have changes that are not saved. Close anyway?': '{} Dateien haben ungespeicherte Änderungen. '
                                                             'Trotzdem schließen?'})
+
+UI.update({'Look at a pack before applying it': 'Paket vor dem Anwenden',
+ 'Look at a pack before applying it…': 'Paket vor dem Anwenden ansehen…',
+ 'Open a mod pack': 'Mod-Paket öffnen',
+ 'Smaller pack: only game data…': 'Kleineres Paket: nur Spieldaten…',
+ 'Smaller pack: only pictures, maps and models…': 'Kleineres Paket: nur Bilder, Karten und Modelle…',
+ 'Smaller pack: only texts…': 'Kleineres Paket: nur Texte…',
+ 'This pack has nothing of that kind.': 'Dieses Paket hat nichts davon.',
+ 'missing in this client': 'fehlt in diesem Client',
+ 'new file': 'neue Datei',
+ 'new record': 'neuer Datensatz',
+ 'number / key': 'Nummer / Schlüssel',
+ 'picture / map / model': 'Bild / Karte / Modell',
+ 'record': 'Datensatz',
+ 'same already': 'schon gleich',
+ 'skipped': 'übersprungen',
+ 'sound': 'Klang',
+ 'whole file': 'ganze Datei'})
+MSG.update({'Saved {}: {} files': '{} gespeichert: {} Dateien',
+ 'changed lines: {}': 'geänderte Zeilen: {}',
+ '{}\n\nOriginals are kept as .bak. Close the game first. Apply it?': '{}\n'
+                                                                      '\n'
+                                                                      'Originale bleiben als .bak. Schließe '
+                                                                      'zuerst das Spiel. Anwenden?',
+ '{}: what it changes on this client. Nothing is written yet.': '{}: was es in diesem Client ändert. Noch '
+                                                                'wird nichts geschrieben.'})
+
+UI.update({'Folder for the Unity export': 'Ordner für den Unity-Export',
+ 'Map for Unity (models + scene)…': 'Karte für Unity (Modelle + Szene)…',
+ 'NPC': 'NPC',
+ 'No portal of the server world leads to this map.': 'Kein Portal der Serverwelt führt zu dieser Karte.',
+ 'Save picture…': 'Bild speichern…',
+ 'Where players cannot get': 'Wohin Spieler nicht kommen',
+ 'Where players cannot get…': 'Wohin Spieler nicht kommen…',
+ 'blocked': 'gesperrt',
+ 'cut off': 'abgeschnitten',
+ 'portal': 'Portal'})
+MSG.update({'Map {}: {} walkable cells cannot be reached from its portals (red on the picture); things below stand on a blocked or a cut-off cell (yellow).': 'Karte '
+                                                                                                                                                   '{}: '
+                                                                                                                                                   '{} '
+                                                                                                                                                   'begehbare '
+                                                                                                                                                   'Felder '
+                                                                                                                                                   'sind '
+                                                                                                                                                   'von '
+                                                                                                                                                   'ihren '
+                                                                                                                                                   'Portalen '
+                                                                                                                                                   'aus '
+                                                                                                                                                   'nicht '
+                                                                                                                                                   'erreichbar '
+                                                                                                                                                   '(rot '
+                                                                                                                                                   'im '
+                                                                                                                                                   'Bild); '
+                                                                                                                                                   'die '
+                                                                                                                                                   'Dinge '
+                                                                                                                                                   'unten '
+                                                                                                                                                   'stehen '
+                                                                                                                                                   'auf '
+                                                                                                                                                   'einem '
+                                                                                                                                                   'gesperrten '
+                                                                                                                                                   'oder '
+                                                                                                                                                   'abgeschnittenen '
+                                                                                                                                                   'Feld '
+                                                                                                                                                   '(gelb).',
+ 'Saved {}: {} objects, {} models - copy the folder into Assets and use the menu NosTale, Import map scene': '{} '
+                                                                                                             'gespeichert: '
+                                                                                                             '{} '
+                                                                                                             'Objekte, '
+                                                                                                             '{} '
+                                                                                                             'Modelle '
+                                                                                                             '- '
+                                                                                                             'kopiere '
+                                                                                                             'den '
+                                                                                                             'Ordner '
+                                                                                                             'nach '
+                                                                                                             'Assets '
+                                                                                                             'und '
+                                                                                                             'nutze '
+                                                                                                             'das '
+                                                                                                             'Menü '
+                                                                                                             'NosTale, '
+                                                                                                             'Import '
+                                                                                                             'map '
+                                                                                                             'scene',
+ 'Writing map {} for Unity…': 'Schreibe Karte {} für Unity…'})
+
+UI.update({'Characters: specialist card names next to the morph looks.': 'Figuren: Namen der Spezialistenkarten neben '
+                                                               'den Verwandlungen.',
+ 'Command line: sounds and report.': 'Kommandozeile: sounds und report.',
+ 'Maps: where players cannot get from the portals (cut-off cells, monsters and NPCs on blocked cells), and a map for Unity: every model, the scene and an import script.': 'Karten: '
+                                                                                                                                                                           'wohin '
+                                                                                                                                                                           'Spieler '
+                                                                                                                                                                           'von '
+                                                                                                                                                                           'den '
+                                                                                                                                                                           'Portalen '
+                                                                                                                                                                           'nicht '
+                                                                                                                                                                           'kommen '
+                                                                                                                                                                           '(abgeschnittene '
+                                                                                                                                                                           'Felder, '
+                                                                                                                                                                           'Monster '
+                                                                                                                                                                           'und '
+                                                                                                                                                                           'NPCs '
+                                                                                                                                                                           'auf '
+                                                                                                                                                                           'gesperrten '
+                                                                                                                                                                           'Feldern) '
+                                                                                                                                                                           'und '
+                                                                                                                                                                           'eine '
+                                                                                                                                                                           'Karte '
+                                                                                                                                                                           'für '
+                                                                                                                                                                           'Unity: '
+                                                                                                                                                                           'jedes '
+                                                                                                                                                                           'Modell, '
+                                                                                                                                                                           'die '
+                                                                                                                                                                           'Szene '
+                                                                                                                                                                           'und '
+                                                                                                                                                                           'ein '
+                                                                                                                                                                           'Import-Skript.',
+ 'Mod packs: look at every change of a pack before applying it, and make smaller packs (only texts, only game data, only pictures and maps).': 'Mod-Pakete: '
+                                                                                                                                               'jede '
+                                                                                                                                               'Änderung '
+                                                                                                                                               'eines '
+                                                                                                                                               'Pakets '
+                                                                                                                                               'vor '
+                                                                                                                                               'dem '
+                                                                                                                                               'Anwenden '
+                                                                                                                                               'ansehen '
+                                                                                                                                               'und '
+                                                                                                                                               'kleinere '
+                                                                                                                                               'Pakete '
+                                                                                                                                               'machen '
+                                                                                                                                               '(nur '
+                                                                                                                                               'Texte, '
+                                                                                                                                               'nur '
+                                                                                                                                               'Spieldaten, '
+                                                                                                                                               'nur '
+                                                                                                                                               'Bilder '
+                                                                                                                                               'und '
+                                                                                                                                               'Karten).'})
+MSG.update({})

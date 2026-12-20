@@ -9,6 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog
 
 from . import i18n, maps, models, zlibnos
+from .unity_script import write_unity
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -24,7 +25,8 @@ G = _Theme()
 
 class Map2Mixin:
     MAP2_TOOLS = [("Block the cells under objects…", "map_block_under"), ("Monster heat map…", "map_heat"),
-                  ("Big picture with grid and labels…", "map_print")]
+                  ("Big picture with grid and labels…", "map_print"), ("Where players cannot get…", "map_reach"),
+                  ("Map for Unity (models + scene)…", "map_export_unity")]
 
     # ------------------------------------------------------------------ 12
     def map_block_under(self, confirm: bool = True) -> int:
@@ -124,6 +126,85 @@ class Map2Mixin:
             f.write(zlibnos.png(W, H, bytes(big)))
         self.status.set(f"Saved {os.path.basename(out)}: {W} × {H} px, a line every 10 cells (bright every 50)")
         return out, W, H
+
+    # ------------------------------------------------------------------ 14
+    def map_reach(self, out: str | None = None):
+        """From the portals of the server world on this map: cut-off walkable cells and things standing badly."""
+        if not getattr(self, "mp_scene", None) or not self.mp_cells:
+            messagebox.showinfo("Cells", "Load the maps and open a map first.")
+            return None
+        w = self._world() if hasattr(self, "_world") else None
+        if not w:
+            messagebox.showinfo("Server world", "The server world has no portals yet (Tools - Server world).")
+            return None
+        mid = self.mp_id
+        portals = [(p["x"], p["y"]) for p in w.get("portals", []) if p["map"] == mid]
+        portals += [(p["to_x"], p["to_y"]) for p in w.get("portals", []) if p["to_map"] == mid]
+        if not portals:
+            messagebox.showinfo("Server world", "No portal of the server world leads to this map.")
+            return None
+        things = [("portal", x, y) for x, y in portals]
+        things += [("monster", m["x"], m["y"]) for m in w.get("monsters", []) if m["map"] == mid]
+        things += [("NPC", n["x"], n["y"]) for n in w.get("npcs", []) if n["map"] == mid]
+        mask, lost, bad = maps.reach_report(self.mp_cells, portals, things)
+        cl = self.mp_cells
+        base = bytearray(cl.rgba())
+        for i, v in enumerate(cl.cells):
+            if not v & maps.BLOCKED and not mask[i]:
+                base[i * 4:i * 4 + 3] = bytes((230, 70, 60))
+        for what, x, y, _ in bad:
+            for yy in range(max(y - 1, 0), min(y + 2, cl.h)):
+                for xx in range(max(x - 1, 0), min(x + 2, cl.w)):
+                    base[(yy * cl.w + xx) * 4:(yy * cl.w + xx) * 4 + 3] = bytes((255, 220, 0))
+        rows = [(T(what), x, y, T(p)) for what, x, y, p in bad]
+        win = self._list_window("Where players cannot get", M(f"Map {mid}: {lost} walkable cells cannot be reached "
+                                f"from its portals (red on the picture); things below stand on a blocked or a "
+                                f"cut-off cell (yellow)."), ("what", "x", "y", "problem"), (120, 70, 70, 200), rows)
+        photo = self.photo(cl.w, cl.h, bytes(base), 260)
+        win.photo = photo
+        tk.Label(win, image=photo, bg=G.FIELD).pack(after=win.winfo_children()[1], pady=6)
+
+        def save_png(path=None):
+            path = path or filedialog.asksaveasfilename(defaultextension=".png", initialfile=f"map_{mid}_reach.png",
+                                                        filetypes=[("PNG", "*.png")])
+            if path:
+                with open(path, "wb") as f:
+                    f.write(zlibnos.png(cl.w, cl.h, bytes(base)))
+            return path
+        self.button(win.bar, "Save picture…", save_png, None, "Small.TButton").pack(side="right", padx=6)
+        win.lost, win.save_png = lost, save_png
+        if out:
+            save_png(out)
+        return win
+
+    # ------------------------------------------------------------------ 19
+    def map_export_unity(self, out_dir: str | None = None):
+        """Every model of the map once as OBJ, scene.json with where each object stands, and an editor script
+        that builds the map in Unity from it."""
+        if not getattr(self, "mp_scene", None):
+            messagebox.showinfo("Map", "Load the maps and open a map first.")
+            return None
+        out_dir = out_dir or filedialog.askdirectory(title=T("Folder for the Unity export"))
+        if not out_dir:
+            return None
+        mid, scene = self.mp_id, self.mp_scene
+        out = os.path.join(out_dir, f"NosTaleMap{mid}")
+        self.busy(True, M(f"Writing map {mid} for Unity…"))
+
+        def work():
+            return out, write_unity(out, mid, scene, self.model_get, self.model_texture)
+        self.run_bg("map_unity", work)
+        return out
+
+    def _done_map_unity(self, result, err) -> None:
+        self.busy(False)
+        if err:
+            messagebox.showerror("Map", str(err))
+            return
+        out, res = result
+        self.map_unity_result = res
+        self.status.set(M(f"Saved {os.path.basename(out)}: {res['objects']} objects, {res['models']} models - copy "
+                          f"the folder into Assets and use the menu NosTale, Import map scene"))
 
     # ------------------------------------------------------------------ 21
     def unused_models(self) -> list[int]:

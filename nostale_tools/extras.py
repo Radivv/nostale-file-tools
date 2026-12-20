@@ -237,6 +237,12 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.11.0": ["Mod packs: look at every change of a pack before applying it, and make smaller packs (only texts, "
+               "only game data, only pictures and maps).",
+               "Maps: where players cannot get from the portals (cut-off cells, monsters and NPCs on blocked "
+               "cells), and a map for Unity: every model, the scene and an import script.",
+               "Characters: specialist card names next to the morph looks.",
+               "Command line: sounds and report."],
     "3.10.0": ["Maps: block the walkable cells under trees and houses in one go, monster heat map, big picture "
                "with a grid for printing.",
                "3D models: models no map uses, two models side by side.",

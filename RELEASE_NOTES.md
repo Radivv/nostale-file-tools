@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.11.0 (mod packs, maps, Unity):
+
+- **Look at a mod pack before applying it**: every record, text line (now → after), picture and sound it
+  changes on your client; **Apply** right from that list.
+- **Smaller packs** from a pack: only texts (for translators), only game data, or only pictures, maps and models.
+- **Where players cannot get**: from the portals of your server world, the walkable cells nobody can reach
+  (red) and monsters, NPCs or portals standing on blocked or cut-off cells (yellow).
+- **Map for Unity**: every model of the map once as OBJ with textures, `scene.json` with every object, and an
+  editor script - copy the folder into `Assets`, menu **NosTale → Import map scene**.
+- Specialist card names next to the morph looks in the character window.
+
 New in 3.10.0 (maps, models, reports, program):
 
 - **Maps**: block the walkable cells under trees, houses and rocks in one go (Ctrl + Z takes it back),

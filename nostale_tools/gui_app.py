@@ -358,7 +358,59 @@ class AppMixin:
     def modpack_menu(self, widget) -> None:
         self._menu(widget, [("Apply several packs…", self.modpack_many), ("Take a pack off again…", self.modpack_remove),
                             ("Web page and check code of a pack…", self.modpack_page),
-                            ("Update pack (only what changed since an old version)…", self.modpack_make_update)])
+                            ("Update pack (only what changed since an old version)…", self.modpack_make_update),
+                            ("Look at a pack before applying it…", self.modpack_preview),
+                            ("Smaller pack: only texts…", lambda: self.modpack_keep("texts")),
+                            ("Smaller pack: only game data…", lambda: self.modpack_keep("data")),
+                            ("Smaller pack: only pictures, maps and models…", lambda: self.modpack_keep("graphics"))])
+
+    def modpack_preview(self, path: str | None = None, on_apply=None):
+        """Every change a pack would make on this client, before anything is written."""
+        path = path or filedialog.askopenfilename(title=T("Open a mod pack"), filetypes=[
+            ("NosTale mod pack", "*" + modpack.EXT), ("All files", "*.*")])
+        if not path:
+            return None
+        root = os.path.dirname(self.game_dir.get())
+        try:
+            man = modpack.describe(path)
+            rows = modpack.preview(path, root)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Mod pack", f"This is not a mod pack.\n\n{e}")
+            return None
+        words = {"new record": "new record", "same already": "same already", "missing in this client":
+                 "missing in this client", "whole file": "whole file", "new file": "new file"}
+        shown = [(r[0].split("/")[-1], r[1], r[2], T(words.get(r[3], r[3])) if r[3] in words or
+                  r[3].startswith("changed lines") else r[3], T(r[4]) if r[4] in ("record", "replaced", "skipped",
+                  "sound", "whole file", "picture / map / model") else r[4]) for r in rows]
+        shown = [(a, b, c, M(d) if d.startswith("changed lines") else d, e) for a, b, c, d, e in shown]
+        win = self._list_window("Look at a pack before applying it", M(f"{man.get('name', 'Mod pack')}: what it "
+                                f"changes on this client. Nothing is written yet."),
+                                ("file", "part", "number / key", "now", "after"), (130, 150, 90, 250, 250), shown)
+        if on_apply is not False:
+            def go():
+                win.destroy()
+                (on_apply or (lambda: self._modpack_apply_path(path)))()
+            self.button(win.bar, "Apply", go, None, "Accent.TButton").pack(side="right", padx=8)
+        win.preview = rows
+        return win
+
+    def modpack_keep(self, what: str, src: str | None = None, out: str | None = None):
+        src = src or filedialog.askopenfilename(title=T("Open a mod pack"), filetypes=[
+            ("NosTale mod pack", "*" + modpack.EXT), ("All files", "*.*")])
+        if not src:
+            return None
+        base = os.path.splitext(os.path.basename(src))[0]
+        out = out or filedialog.asksaveasfilename(defaultextension=modpack.EXT, initialfile=f"{base}_{what}"
+                                                  + modpack.EXT, filetypes=[("NosTale mod pack", "*" + modpack.EXT)])
+        if not out:
+            return None
+        res = modpack.keep_only(src, out, what)
+        if not res:
+            os.remove(out)
+            messagebox.showinfo("Mod pack", "This pack has nothing of that kind.")
+            return None
+        self.status.set(M(f"Saved {os.path.basename(out)}: {len(res)} files"))
+        return out, res
 
     # ------------------------------------------------------------------ 62, 64: server views
     def respawn_plan(self) -> list[tuple[int, int, int, int, float]]:

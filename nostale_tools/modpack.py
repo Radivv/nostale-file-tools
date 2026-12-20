@@ -483,3 +483,98 @@ def make_kit(pack_path: str, out_dir: str, exe_path: str | None = None) -> list[
         shutil.copy2(exe_path, os.path.join(out_dir, "NosTaleFileTools.exe"))
         files.append("NosTaleFileTools.exe")
     return files
+
+
+# ---------------------------------------------------------------- look before applying, smaller packs
+def preview(pack_path: str, game_root: str, limit: int = 5000) -> list[tuple[str, str, str, str, str]]:
+    """What the pack would change on this client, without changing anything:
+    (file, part, key, now, after). Texts show the old and the new line; records say new or changed."""
+    rows: list[tuple[str, str, str, str, str]] = []
+    with zipfile.ZipFile(pack_path) as z:
+        manifest = json.loads(z.read("manifest.json"))
+        for rel, entry in manifest["files"].items():
+            path = os.path.join(game_root, *rel.split("/"))
+            if not os.path.isfile(path):
+                rows.append((rel, "", "", "missing in this client", "skipped"))
+                continue
+            kind = entry["kind"]
+            if kind == "text":
+                by = {e.name: e for e in nos.read_archive(path)}
+                for name, ch in entry["entries"].items():
+                    e = by.get(name)
+                    if ch["mode"] == "whole":
+                        rows.append((rel, name, "", "new file" if e is None else "whole file", "replaced"))
+                    elif e is None:
+                        rows.append((rel, name, "", "missing in this client", "skipped"))
+                    elif ch["mode"] == "records":
+                        d = DatFile(nos.decode(e))
+                        for v, block in ch["records"].items():
+                            if v not in d.index:
+                                state = "new record"
+                            elif d.block(v) == block:
+                                state = "same already"
+                            else:
+                                old = d.block(v).split("\r")
+                                new = block.split("\r")
+                                diff = sum(1 for a, b in zip(old, new) if a != b) + abs(len(old) - len(new))
+                                state = f"changed lines: {diff}"
+                            rows.append((rel, name, str(v), state, "record"))
+                    else:
+                        now = _lang_lines(nos.decode(e))
+                        for k, line in ch["lines"].items():
+                            new = line.split("\t", 1)[1] if "\t" in line else line
+                            old = now.get(k)
+                            old = old.split("\t", 1)[1] if old and "\t" in old else (old or "")
+                            if old != new:
+                                rows.append((rel, name, k, old, new))
+                    if len(rows) >= limit:
+                        return rows
+            elif kind == "binary":
+                rows += [(rel, "", str(i[0]), "", "picture / map / model") for i in entry["ids"]]
+            elif kind == "sounds":
+                rows += [(rel, "", str(i[1]), "", "sound") for i in entry["sounds"]]
+            elif kind == "file":
+                rows.append((rel, "", "", "", "whole file"))
+            else:
+                rows.append((rel, "", "", "", f"{len(entry.get('runs', []))} byte runs"))
+            if len(rows) >= limit:
+                break
+    return rows
+
+
+def keep_only(pack_path: str, out_path: str, what: str = "texts") -> dict:
+    """A smaller pack from a pack: "texts" keeps only the language files (for translators), "data" only the
+    .dat records, "graphics" only pictures, maps and models."""
+    with zipfile.ZipFile(pack_path) as z:
+        man = json.loads(z.read("manifest.json"))
+        out_man = dict(man, files={}, name=f"{man.get('name', 'Mod pack')} ({what})")
+        keep_arcs: list[str] = []
+        summary = {}
+        for rel, entry in man["files"].items():
+            kind = entry["kind"]
+            if what == "graphics":
+                if kind != "binary":
+                    continue
+                out_man["files"][rel] = entry
+                keep_arcs += [f"bin/{rel}/{i[0]}" for i in entry["ids"]]
+                summary[rel] = f"{len(entry['ids'])} entries"
+                continue
+            if kind != "text":
+                continue
+            ents = {}
+            for name, ch in entry["entries"].items():
+                is_lang = name.lower().startswith("_code_")
+                if (what == "texts") == is_lang:
+                    ents[name] = ch
+                    if ch["mode"] == "whole":
+                        keep_arcs.append(ch["file"])
+            if ents:
+                out_man["files"][rel] = dict(entry, entries=ents)
+                summary[rel] = f"{len(ents)} files"
+        with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as o:
+            if man.get("picture"):
+                o.writestr(man["picture"], z.read(man["picture"]))
+            for a in keep_arcs:
+                o.writestr(a, z.read(a))
+            o.writestr("manifest.json", json.dumps(out_man, ensure_ascii=True, indent=1))
+    return summary

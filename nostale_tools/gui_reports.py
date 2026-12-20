@@ -66,7 +66,7 @@ class ReportMixin:
                 jump_cat, str(rows[int(tree.selection()[0])][0])))
         self.button(bar, "Save as table…", save, None, "Small.TButton").pack(side="right")
         self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
-        win.rows, win.tree, win.save = rows, tree, save
+        win.rows, win.tree, win.save, win.bar = rows, tree, save, bar
         return win
 
     def _world(self) -> dict | None:

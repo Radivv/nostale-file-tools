@@ -137,6 +137,8 @@ the terms of service.
 - **Patch notes**: "Rat: HP 765 → 5000, new drop…" written out from the history of saved changes.
 - **Drop table of the whole game** (with CSV export), **charts** of HP / XP / price by level with the odd ones
   marked, and a rough **damage calculator**.
+- **Look at a mod pack before applying it** (every change, old and new text side by side) and make **smaller
+  packs** from it (only texts, only game data, only pictures and maps).
 - **Mod packs with a description and a picture**, and a **folder for players**: pack + `Install mod.bat`;
   `NosTaleFileTools.exe --apply pack.ntmod` puts a pack on a game without opening the program.
 - **Favourites and recent**, **templates** (save a set of stats, put it on another record), **Ctrl+Z / Ctrl+Y**
@@ -180,7 +182,9 @@ The **Maps** page reads `NStuData` (what stands on each map) and `NStcData` (whe
   shortest walk between them, to check that a path you painted really connects.
 - **Block the cells under objects** in one go (trees only at the trunk, houses most of their ground; big ground
   pieces are left walkable), a **monster heat map** of your server world and a **big picture with a grid**
-  for printing. **Models no map uses** and **two models side by side** are in the same menu.
+  for printing, **where players cannot get** from the portals, and a **map for Unity** (every model as OBJ,
+  `scene.json` and an editor script: copy into `Assets`, menu NosTale → Import map scene).
+  **Models no map uses** and **two models side by side** are in the same menu.
 - Saving works like everywhere else: changes wait until **Save**, the original is kept as `.bak`.
   Unchanged maps are written back byte for byte.
 

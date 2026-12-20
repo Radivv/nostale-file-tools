@@ -448,6 +448,15 @@ class PackTest(unittest.TestCase):
             summary = modpack.create(modpack.find_pairs(a), pack, "t")
             self.assertEqual(len(summary), 4)
             self.assertLess(os.path.getsize(pack), 3000)
+            pv = modpack.preview(pack, b)
+            self.assertIn(("NostaleData/NSlangData_UK.NOS", "_code_uk_Item.txt", "zts8e", "", "New"), pv)
+            self.assertTrue(any(r[2] == "77" and r[3] == "new record" for r in pv), pv)
+            self.assertTrue(any(r[2] == "1" and r[3].startswith("changed lines") for r in pv), pv)
+            tp = os.path.join(d, "t.ntmod")
+            self.assertEqual(list(modpack.keep_only(pack, tp, "texts")), ["NostaleData/NSlangData_UK.NOS"])
+            self.assertEqual(list(modpack.describe(tp)["files"]), ["NostaleData/NSlangData_UK.NOS"])
+            self.assertEqual(list(modpack.keep_only(pack, os.path.join(d, "g.ntmod"), "graphics")),
+                             ["NostaleData/NSipData.NOS"])
             res = modpack.apply(pack, b)
             self.assertTrue(all("applied" in v for v in res.values()), res)
             self.assertEqual(compare.diff(da, db), [])
@@ -1490,3 +1499,37 @@ def test_program_news_and_private_paths():
         gp.WHATS_NEW.update(old)
     home = os.path.expanduser("~")
     assert home not in gp.private(f"File {home}/x.py, line 3") and "~/x.py" in gp.private(f"{home}/x.py")
+
+
+def test_reach_from_portals():
+    from nostale_tools import maps
+    import struct
+    # 5 x 3: a wall in column 2 cuts the right side off
+    g = bytes([0, 0, 1, 0, 0,
+               0, 0, 1, 0, 0,
+               0, 0, 1, 0, 0])
+    c = maps.Cells(struct.pack("<hh", 5, 3) + g)
+    mask, lost, bad = maps.reach_report(c, [(0, 0)], [("monster", 4, 1), ("npc", 2, 0), ("monster", 1, 2)])
+    assert lost == 6 and mask[0] and not mask[4]
+    assert bad == [("monster", 4, 1, "cut off"), ("npc", 2, 0, "blocked")]
+
+
+def test_unity_export(tmp_path):
+    import json
+    from types import SimpleNamespace
+    from nostale_tools import models, unity_script
+    m = models.Model.__new__(models.Model)
+    m.pos, m.uv = [(0, 0, 0), (1, 0, 0), (0, 1, 0)], [(0, 0), (1, 0), (0, 1)]
+    m.groups = [[0, 1, 2]]
+    m.objects = [{"pos": (0, 0, 0), "quat": (0, 0, 0, 32767), "scale": (1, 1, 1), "parts": [(-1, 0, 0)]}]
+    nodes = [SimpleNamespace(key=5, pos=[1, 2, 3], quat=[0, 0, 0, 32767], scale=0.5, color=bytes([10, 20, 30, 255])),
+             SimpleNamespace(key=5, pos=[4, 5, 6], quat=[0, 32767, 0, 0], scale=1.0, color=bytes([255] * 4)),
+             SimpleNamespace(key=9, pos=[0, 0, 0], quat=[0, 0, 0, 32767], scale=1.0, color=bytes([255] * 4))]
+    scene = SimpleNamespace(objects=lambda: [(n, [], None) for n in nodes], model_key=lambda n: n.key)
+    res = unity_script.write_unity(str(tmp_path / "u"), 7, scene, lambda k: m if k == 5 else None, None)
+    assert res == {"objects": 2, "models": 1, "missing": 1}
+    sc = json.load(open(tmp_path / "u" / "scene.json"))
+    assert sc["map"] == 7 and sc["objects"][0]["pos"] == [1, 2, 3] and sc["objects"][1]["rot"] == [0, 1.0, 0, 0]
+    assert abs(sc["objects"][0]["color"][0] - 30 / 255) < 1e-9
+    assert (tmp_path / "u" / "models" / "model_5.obj").exists()
+    assert "MenuItem" in (tmp_path / "u" / "Editor" / "NosTaleMapImport.cs").read_text()

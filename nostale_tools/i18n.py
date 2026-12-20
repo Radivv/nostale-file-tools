@@ -2545,6 +2545,138 @@ MSG_PL.update({'Saved {}: {} monsters': 'Zapisano {}: potworów {}',
  '{} files have changes that are not saved. Close anyway?': 'Plików z niezapisanymi zmianami: {}. Zamknąć '
                                                             'mimo to?'})
 
+PL.update({'Look at a pack before applying it': 'Paczka przed nałożeniem',
+ 'Look at a pack before applying it…': 'Obejrzyj paczkę przed nałożeniem…',
+ 'Open a mod pack': 'Otwórz paczkę modów',
+ 'Smaller pack: only game data…': 'Mniejsza paczka: tylko dane gry…',
+ 'Smaller pack: only pictures, maps and models…': 'Mniejsza paczka: tylko obrazy, mapy i modele…',
+ 'Smaller pack: only texts…': 'Mniejsza paczka: tylko teksty…',
+ 'This pack has nothing of that kind.': 'Ta paczka nie ma nic takiego.',
+ 'missing in this client': 'brak w tym kliencie',
+ 'new file': 'nowy plik',
+ 'new record': 'nowy rekord',
+ 'number / key': 'numer / klucz',
+ 'picture / map / model': 'obraz / mapa / model',
+ 'record': 'rekord',
+ 'same already': 'już takie samo',
+ 'skipped': 'pominięty',
+ 'sound': 'dźwięk',
+ 'whole file': 'cały plik'})
+MSG_PL.update({'Saved {}: {} files': 'Zapisano {}: plików {}',
+ 'changed lines: {}': 'zmienione linie: {}',
+ '{}\n\nOriginals are kept as .bak. Close the game first. Apply it?': '{}\n'
+                                                                      '\n'
+                                                                      'Oryginały zostają jako .bak. Najpierw '
+                                                                      'zamknij grę. Nałożyć?',
+ '{}: what it changes on this client. Nothing is written yet.': '{}: co zmienia w tym kliencie. Nic jeszcze '
+                                                                'nie jest zapisane.'})
+
+PL.update({'Folder for the Unity export': 'Folder na eksport do Unity',
+ 'Map for Unity (models + scene)…': 'Mapa do Unity (modele + scena)…',
+ 'No portal of the server world leads to this map.': 'Żaden portal świata serwera nie prowadzi na tę mapę.',
+ 'Save picture…': 'Zapisz obraz…',
+ 'Where players cannot get': 'Gdzie gracze nie dojdą',
+ 'Where players cannot get…': 'Gdzie gracze nie dojdą…',
+ 'blocked': 'zablokowane',
+ 'cut off': 'odcięte',
+ 'portal': 'portal'})
+MSG_PL.update({'Map {}: {} walkable cells cannot be reached from its portals (red on the picture); things below stand on a blocked or a cut-off cell (yellow).': 'Mapa '
+                                                                                                                                                   '{}: '
+                                                                                                                                                   'do '
+                                                                                                                                                   '{} '
+                                                                                                                                                   'pól '
+                                                                                                                                                   'do '
+                                                                                                                                                   'chodzenia '
+                                                                                                                                                   'nie '
+                                                                                                                                                   'da '
+                                                                                                                                                   'się '
+                                                                                                                                                   'dojść '
+                                                                                                                                                   'z '
+                                                                                                                                                   'jej '
+                                                                                                                                                   'portali '
+                                                                                                                                                   '(czerwone '
+                                                                                                                                                   'na '
+                                                                                                                                                   'obrazie); '
+                                                                                                                                                   'rzeczy '
+                                                                                                                                                   'poniżej '
+                                                                                                                                                   'stoją '
+                                                                                                                                                   'na '
+                                                                                                                                                   'zablokowanym '
+                                                                                                                                                   'albo '
+                                                                                                                                                   'odciętym '
+                                                                                                                                                   'polu '
+                                                                                                                                                   '(żółte).',
+ 'Saved {}: {} objects, {} models - copy the folder into Assets and use the menu NosTale, Import map scene': 'Zapisano '
+                                                                                                             '{}: '
+                                                                                                             'obiektów '
+                                                                                                             '{}, '
+                                                                                                             'modeli '
+                                                                                                             '{} '
+                                                                                                             '- '
+                                                                                                             'skopiuj '
+                                                                                                             'folder '
+                                                                                                             'do '
+                                                                                                             'Assets '
+                                                                                                             'i '
+                                                                                                             'użyj '
+                                                                                                             'menu '
+                                                                                                             'NosTale, '
+                                                                                                             'Import '
+                                                                                                             'map '
+                                                                                                             'scene',
+ 'Writing map {} for Unity…': 'Zapisuję mapę {} do Unity…'})
+
+PL.update({'Characters: specialist card names next to the morph looks.': 'Postacie: nazwy kart specjalisty przy '
+                                                               'wyglądach przemian.',
+ 'Command line: sounds and report.': 'Wiersz poleceń: sounds i report.',
+ 'Maps: where players cannot get from the portals (cut-off cells, monsters and NPCs on blocked cells), and a map for Unity: every model, the scene and an import script.': 'Mapy: '
+                                                                                                                                                                           'gdzie '
+                                                                                                                                                                           'gracze '
+                                                                                                                                                                           'nie '
+                                                                                                                                                                           'dojdą '
+                                                                                                                                                                           'od '
+                                                                                                                                                                           'portali '
+                                                                                                                                                                           '(odcięte '
+                                                                                                                                                                           'pola, '
+                                                                                                                                                                           'potwory '
+                                                                                                                                                                           'i '
+                                                                                                                                                                           'NPC '
+                                                                                                                                                                           'na '
+                                                                                                                                                                           'zablokowanych '
+                                                                                                                                                                           'polach) '
+                                                                                                                                                                           'oraz '
+                                                                                                                                                                           'mapa '
+                                                                                                                                                                           'do '
+                                                                                                                                                                           'Unity: '
+                                                                                                                                                                           'każdy '
+                                                                                                                                                                           'model, '
+                                                                                                                                                                           'scena '
+                                                                                                                                                                           'i '
+                                                                                                                                                                           'skrypt '
+                                                                                                                                                                           'importu.',
+ 'Mod packs: look at every change of a pack before applying it, and make smaller packs (only texts, only game data, only pictures and maps).': 'Paczki '
+                                                                                                                                               'modów: '
+                                                                                                                                               'obejrzyj '
+                                                                                                                                               'każdą '
+                                                                                                                                               'zmianę '
+                                                                                                                                               'paczki '
+                                                                                                                                               'przed '
+                                                                                                                                               'nałożeniem '
+                                                                                                                                               'i '
+                                                                                                                                               'rób '
+                                                                                                                                               'mniejsze '
+                                                                                                                                               'paczki '
+                                                                                                                                               '(tylko '
+                                                                                                                                               'teksty, '
+                                                                                                                                               'tylko '
+                                                                                                                                               'dane '
+                                                                                                                                               'gry, '
+                                                                                                                                               'tylko '
+                                                                                                                                               'obrazy '
+                                                                                                                                               'i '
+                                                                                                                                               'mapy).'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
