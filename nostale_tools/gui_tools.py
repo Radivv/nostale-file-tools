@@ -127,6 +127,9 @@ class ToolsMixin:
                             ("Block the cells under objects…", self.map_block_under),
                             ("Monster heat map…", self.map_heat), ("Big picture with grid and labels…", self.map_print),
                             ("Where players cannot get…", self.map_reach),
+                            ("Turn the whole map…", self.map_turn), ("New empty map…", self.map_new_empty),
+                            ("Copy the walk grid of a box…", self.map_cells_copy),
+                            ("Paste the walk grid…", self.map_cells_paste),
                             ("Models no map uses…", self.open_unused_models),
                             ("Two models side by side…", self.open_models_side), None,
                             ("New map from this one…", self.map_new_from_copy),
@@ -427,7 +430,7 @@ class ToolsMixin:
         return res
 
     # ------------------------------------------------------------------ 10: history
-    def open_history(self):
+    def open_history(self, key: str | None = None, file: str | None = None):
         data = history.load(self.history_path())
         win = self.tool_window("History of changes", "1000x600")
         tk.Label(win, text=T("History of changes"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
@@ -440,6 +443,14 @@ class ToolsMixin:
         bar.pack(side="bottom", fill="x", padx=16, pady=12)
         box = tk.Frame(win, bg=G.BG)
         box.pack(fill="both", expand=True, padx=16, pady=10)
+        top = tk.Frame(win, bg=G.BG)
+        top.pack(fill="x", padx=16, before=box)
+        tk.Label(top, text=T("Search"), bg=G.BG, fg=G.DIM).pack(side="left")
+        v_q = tk.StringVar()
+        ttk.Entry(top, textvariable=v_q, width=30).pack(side="left", padx=6)
+        if key is not None:
+            tk.Label(top, text=M(f"only record {key} of {file}"), bg=G.BG, fg=G.ACCENT,
+                     font=(G.UI, 9, "bold")).pack(side="left", padx=10)
         tree = self.tree(box, ("when", "file", "change", "state"), (160, 170, 480, 120), icon_col=False)
         rows = []
         arc_dir = self.game_dir.get()
@@ -450,8 +461,14 @@ class ToolsMixin:
         def fill():
             tree.delete(*tree.get_children())
             rows.clear()
+            q = v_q.get().strip().lower()
             for batch in reversed(data):
                 for ch in batch["changes"]:
+                    if key is not None and (str(ch["key"]) != key or (file and ch["file"].lower() != file.lower())):
+                        continue
+                    if q and q not in history.describe(ch).lower() and q not in ch["file"].lower() \
+                            and q not in batch["time"]:
+                        continue
                     try:
                         st = history.state(ch, obj_of(batch, ch)[1])
                     except Exception:  # noqa: BLE001
@@ -522,8 +539,9 @@ class ToolsMixin:
         if not data:
             tk.Label(bar, text=T("Nothing saved yet - the list fills as you save changes."), bg=G.BG, fg=G.DIM,
                      font=(G.UI, 10)).pack(side="left", padx=12)
+        v_q.trace_add("write", lambda *_: fill())
         fill()
-        win.tree, win.back, win.rows = tree, back, rows
+        win.tree, win.back, win.rows, win.v_q = tree, back, rows, v_q
         return win
 
     # ------------------------------------------------------------------ the map drawn from above, with textures

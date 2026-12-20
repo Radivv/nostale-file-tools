@@ -2955,6 +2955,588 @@ MSG_PL.update({'Replace “{}” with:': 'Zamień „{}” na:',
  '{} of {} texts': '{} z {} tekstów',
  '{} replaced - start the game to see it': 'Zastąpiono {} - uruchom grę, żeby zobaczyć'})
 
+PL.update({'A short note (what you are about to change):': 'Krótka notatka (co zamierzasz zmienić):',
+ 'Are the files named by ITEM number (1234.png = the icon of item 1234)?\n\nNo = they are named by picture number, as in the Gallery.': 'Czy '
+                                                                                                                                        'pliki '
+                                                                                                                                        'są '
+                                                                                                                                        'nazwane '
+                                                                                                                                        'numerem '
+                                                                                                                                        'PRZEDMIOTU '
+                                                                                                                                        '(1234.png '
+                                                                                                                                        '= '
+                                                                                                                                        'ikona '
+                                                                                                                                        'przedmiotu '
+                                                                                                                                        '1234)?\n'
+                                                                                                                                        '\n'
+                                                                                                                                        'Nie '
+                                                                                                                                        '= '
+                                                                                                                                        'są '
+                                                                                                                                        'nazwane '
+                                                                                                                                        'numerem '
+                                                                                                                                        'obrazka, '
+                                                                                                                                        'jak '
+                                                                                                                                        'w '
+                                                                                                                                        'Galerii.',
+ 'At most how many texts now': 'Ile tekstów najwyżej teraz',
+ 'Change the colour of all pictures in the list…': 'Zmień kolor wszystkich obrazków z listy…',
+ 'Click a picture in the Gallery first (icons, textures - not sprites).': 'Najpierw kliknij obrazek w '
+                                                                          'Galerii (ikony, tekstury - nie '
+                                                                          "sprite'y).",
+ 'Colours': 'Kolory',
+ 'Colour…': 'Kolor…',
+ 'Columns': 'Kolumny',
+ 'Copies': 'Kopie',
+ 'Copies of the game files': 'Kopie plików gry',
+ 'Copies of the game files (before big changes)…': 'Kopie plików gry (przed dużymi zmianami)…',
+ 'Copy a box of the walk grid first.': 'Najpierw skopiuj prostokąt pól do chodzenia.',
+ 'Copy a whole set of records': 'Kopiuj cały zestaw rekordów',
+ 'Copy a whole set of records…': 'Kopiuj cały zestaw rekordów…',
+ 'Copy the walk grid of a box': 'Kopiuj pola do chodzenia z prostokąta',
+ 'Copy the walk grid of a box…': 'Kopiuj pola do chodzenia z prostokąta…',
+ 'Corners of the box in cells: x1 y1 x2 y2 (see the cell under the mouse on the map):': 'Rogi prostokąta w '
+                                                                                        'polach: x1 y1 x2 y2 '
+                                                                                        '(pole pod myszką '
+                                                                                        'widać na mapie):',
+ 'Delete the copy': 'Usuń kopię',
+ 'Delete this copy?': 'Usunąć tę kopię?',
+ 'Draw': 'Rysuj',
+ 'Draw on the picture': 'Rysuj po obrazku',
+ 'Draw on the picture…': 'Rysuj po obrazku…',
+ 'Edit many records in a table': 'Edytuj wiele rekordów w tabeli',
+ 'Edit many records in a table…': 'Edytuj wiele rekordów w tabeli…',
+ 'Eraser': 'Gumka',
+ 'Every value keeps its distance from the usual monster of its level - a monster twice as tough as usual stays twice as tough at the new level.': 'Każda '
+                                                                                                                                                  'wartość '
+                                                                                                                                                  'zachowuje '
+                                                                                                                                                  'odległość '
+                                                                                                                                                  'od '
+                                                                                                                                                  'zwykłego '
+                                                                                                                                                  'potwora '
+                                                                                                                                                  'swojego '
+                                                                                                                                                  'poziomu '
+                                                                                                                                                  '- '
+                                                                                                                                                  'potwór '
+                                                                                                                                                  'dwa '
+                                                                                                                                                  'razy '
+                                                                                                                                                  'mocniejszy '
+                                                                                                                                                  'niż '
+                                                                                                                                                  'zwykle '
+                                                                                                                                                  'zostaje '
+                                                                                                                                                  'dwa '
+                                                                                                                                                  'razy '
+                                                                                                                                                  'mocniejszy '
+                                                                                                                                                  'na '
+                                                                                                                                                  'nowym '
+                                                                                                                                                  'poziomie.',
+ 'Fill': 'Wypełnij',
+ 'Find a tool': 'Znajdź narzędzie',
+ 'Find a tool…': 'Znajdź narzędzie…',
+ 'Find a tool…  (Ctrl + K)': 'Znajdź narzędzie…  (Ctrl + K)',
+ 'First new number': 'Pierwszy nowy numer',
+ 'Folder with your pictures (named by number)': 'Folder z Twoimi obrazkami (nazwanymi numerami)',
+ 'Fonts': 'Czcionki',
+ 'For example a new armour set: copy helmet, armour, gloves and boots at once. Every copy gets its own number and its own name in every language (the old name with a word swapped or something added). Your server must know the new numbers too.': 'Na '
+                                                                                                                                                                                                                                                     'przykład '
+                                                                                                                                                                                                                                                     'nowy '
+                                                                                                                                                                                                                                                     'zestaw '
+                                                                                                                                                                                                                                                     'zbroi: '
+                                                                                                                                                                                                                                                     'kopiujesz '
+                                                                                                                                                                                                                                                     'hełm, '
+                                                                                                                                                                                                                                                     'zbroję, '
+                                                                                                                                                                                                                                                     'rękawice '
+                                                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                                                     'buty '
+                                                                                                                                                                                                                                                     'naraz. '
+                                                                                                                                                                                                                                                     'Każda '
+                                                                                                                                                                                                                                                     'kopia '
+                                                                                                                                                                                                                                                     'dostaje '
+                                                                                                                                                                                                                                                     'własny '
+                                                                                                                                                                                                                                                     'numer '
+                                                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                                                     'własną '
+                                                                                                                                                                                                                                                     'nazwę '
+                                                                                                                                                                                                                                                     'w '
+                                                                                                                                                                                                                                                     'każdym '
+                                                                                                                                                                                                                                                     'języku '
+                                                                                                                                                                                                                                                     '(stara '
+                                                                                                                                                                                                                                                     'nazwa '
+                                                                                                                                                                                                                                                     'z '
+                                                                                                                                                                                                                                                     'zamienionym '
+                                                                                                                                                                                                                                                     'słowem '
+                                                                                                                                                                                                                                                     'albo '
+                                                                                                                                                                                                                                                     'dopiskiem). '
+                                                                                                                                                                                                                                                     'Twój '
+                                                                                                                                                                                                                                                     'serwer '
+                                                                                                                                                                                                                                                     'też '
+                                                                                                                                                                                                                                                     'musi '
+                                                                                                                                                                                                                                                     'znać '
+                                                                                                                                                                                                                                                     'nowe '
+                                                                                                                                                                                                                                                     'numery.',
+ 'History of the picked record…': 'Historia wybranego rekordu…',
+ 'In the names, swap the word': 'W nazwach zamień słowo',
+ 'Key': 'Klucz',
+ 'Left button draws, right button takes the colour under the mouse. Apply puts the picture back; Save writes the file.': 'Lewy '
+                                                                                                                         'przycisk '
+                                                                                                                         'rysuje, '
+                                                                                                                         'prawy '
+                                                                                                                         'pobiera '
+                                                                                                                         'kolor '
+                                                                                                                         'spod '
+                                                                                                                         'myszki. '
+                                                                                                                         'Zastosuj '
+                                                                                                                         'wstawia '
+                                                                                                                         'obrazek '
+                                                                                                                         'z '
+                                                                                                                         'powrotem; '
+                                                                                                                         'Zapisz '
+                                                                                                                         'zapisuje '
+                                                                                                                         'plik.',
+ 'LibreTranslate address': 'Adres LibreTranslate',
+ 'Light colours': 'Jasne kolory',
+ 'Load the maps and open a map first (its light and fog are taken over).': 'Najpierw wczytaj mapy i otwórz '
+                                                                           'mapę (jej światło i mgła zostaną '
+                                                                           'przejęte).',
+ 'Make the copies': 'Zrób kopie',
+ 'Monster number:': 'Numer potwora:',
+ 'Mouse wheel (map)': 'Kółko myszy (mapa)',
+ 'Move a monster to another level': 'Przenieś potwora na inny poziom',
+ 'Move a monster to another level…': 'Przenieś potwora na inny poziom…',
+ 'My tools': 'Moje narzędzia',
+ 'Name:': 'Nazwa:',
+ 'New empty map': 'Nowa pusta mapa',
+ 'New empty map…': 'Nowa pusta mapa…',
+ 'New level:': 'Nowy poziom:',
+ 'No language file was found in the game folder.': 'W folderze gry nie ma pliku językowego.',
+ 'Not a mistake': 'To nie błąd',
+ 'Number of the new map:': 'Numer nowej mapy:',
+ 'Numbers to copy (4, 5, 10-12)': 'Numery do skopiowania (4, 5, 10-12)',
+ 'Open': 'Otwórz',
+ 'Open an archive in the Gallery and filter the pictures you want first.': 'Najpierw otwórz archiwum w '
+                                                                           'Galerii i odfiltruj obrazki, '
+                                                                           'które chcesz.',
+ 'Open an archive with pictures in the Gallery first (not sprites).': 'Najpierw otwórz w Galerii archiwum z '
+                                                                      "obrazkami (nie sprite'y).",
+ 'Paste the walk grid': 'Wklej pola do chodzenia',
+ 'Paste the walk grid…': 'Wklej pola do chodzenia…',
+ 'Pencil': 'Ołówek',
+ 'Pick the game folder first.': 'Najpierw wybierz folder gry.',
+ 'Pick what to show, then double-click a number in the table and type the new value (Enter keeps it, Esc cancels). Nothing is written until you press Save.': 'Wybierz, '
+                                                                                                                                                              'co '
+                                                                                                                                                              'pokazać, '
+                                                                                                                                                              'potem '
+                                                                                                                                                              'kliknij '
+                                                                                                                                                              'dwa '
+                                                                                                                                                              'razy '
+                                                                                                                                                              'liczbę '
+                                                                                                                                                              'w '
+                                                                                                                                                              'tabeli '
+                                                                                                                                                              'i '
+                                                                                                                                                              'wpisz '
+                                                                                                                                                              'nową '
+                                                                                                                                                              'wartość '
+                                                                                                                                                              '(Enter '
+                                                                                                                                                              'zatwierdza, '
+                                                                                                                                                              'Esc '
+                                                                                                                                                              'anuluje). '
+                                                                                                                                                              'Nic '
+                                                                                                                                                              'nie '
+                                                                                                                                                              'jest '
+                                                                                                                                                              'zapisane, '
+                                                                                                                                                              'dopóki '
+                                                                                                                                                              'nie '
+                                                                                                                                                              'naciśniesz '
+                                                                                                                                                              'Zapisz.',
+ 'Pictures': 'Obrazki',
+ 'Possible typos in the texts': 'Możliwe literówki w tekstach',
+ 'Possible typos in the texts…': 'Możliwe literówki w tekstach…',
+ 'Put the picked copy back': 'Przywróć wybraną kopię',
+ 'Replace many pictures from a folder…': 'Podmień wiele obrazków z folderu…',
+ 'Restart the program now to switch the colours? (Your window size and page stay.)': 'Uruchomić program od '
+                                                                                     'nowa, żeby zmienić '
+                                                                                     'kolory? (Rozmiar okna '
+                                                                                     'i strona zostaną.)',
+ 'Service (deepl or libre)': 'Usługa (deepl albo libre)',
+ 'Size of the walk grid in cells (width x height):': 'Rozmiar siatki pól (szerokość x wysokość):',
+ 'Take a copy before a big change; put it back with one click if something goes wrong. Copied are the data and text files and every file you changed (the big picture and sprite files only when you changed them).': 'Zrób '
+                                                                                                                                                                                                                      'kopię '
+                                                                                                                                                                                                                      'przed '
+                                                                                                                                                                                                                      'dużą '
+                                                                                                                                                                                                                      'zmianą; '
+                                                                                                                                                                                                                      'jeśli '
+                                                                                                                                                                                                                      'coś '
+                                                                                                                                                                                                                      'pójdzie '
+                                                                                                                                                                                                                      'źle, '
+                                                                                                                                                                                                                      'przywróć '
+                                                                                                                                                                                                                      'ją '
+                                                                                                                                                                                                                      'jednym '
+                                                                                                                                                                                                                      'kliknięciem. '
+                                                                                                                                                                                                                      'Kopiowane '
+                                                                                                                                                                                                                      'są '
+                                                                                                                                                                                                                      'pliki '
+                                                                                                                                                                                                                      'danych '
+                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                      'tekstów '
+                                                                                                                                                                                                                      'oraz '
+                                                                                                                                                                                                                      'każdy '
+                                                                                                                                                                                                                      'plik, '
+                                                                                                                                                                                                                      'który '
+                                                                                                                                                                                                                      'zmieniłeś '
+                                                                                                                                                                                                                      '(duże '
+                                                                                                                                                                                                                      'pliki '
+                                                                                                                                                                                                                      'obrazków '
+                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                      "sprite'ów "
+                                                                                                                                                                                                                      'tylko '
+                                                                                                                                                                                                                      'wtedy, '
+                                                                                                                                                                                                                      'gdy '
+                                                                                                                                                                                                                      'je '
+                                                                                                                                                                                                                      'zmieniłeś).',
+ 'Take a copy now…': 'Zrób kopię teraz…',
+ 'Test a pack on a copy of this client…': 'Przetestuj paczkę na kopii tego klienta…',
+ 'Test of the pack': 'Test paczki',
+ 'Texts that are still in English in another language get a machine translation. You need your own DeepL key (free plan: deepl.com/pro-api) or the address of a LibreTranslate server. The texts are sent to that service - nothing else. Marks like [n], %s and <pname> are kept. Check the result before you publish it.': 'Teksty, '
+                                                                                                                                                                                                                                                                                                                             'które '
+                                                                                                                                                                                                                                                                                                                             'w '
+                                                                                                                                                                                                                                                                                                                             'innym '
+                                                                                                                                                                                                                                                                                                                             'języku '
+                                                                                                                                                                                                                                                                                                                             'są '
+                                                                                                                                                                                                                                                                                                                             'wciąż '
+                                                                                                                                                                                                                                                                                                                             'po '
+                                                                                                                                                                                                                                                                                                                             'angielsku, '
+                                                                                                                                                                                                                                                                                                                             'dostają '
+                                                                                                                                                                                                                                                                                                                             'tłumaczenie '
+                                                                                                                                                                                                                                                                                                                             'maszynowe. '
+                                                                                                                                                                                                                                                                                                                             'Potrzebujesz '
+                                                                                                                                                                                                                                                                                                                             'własnego '
+                                                                                                                                                                                                                                                                                                                             'klucza '
+                                                                                                                                                                                                                                                                                                                             'DeepL '
+                                                                                                                                                                                                                                                                                                                             '(darmowy '
+                                                                                                                                                                                                                                                                                                                             'plan: '
+                                                                                                                                                                                                                                                                                                                             'deepl.com/pro-api) '
+                                                                                                                                                                                                                                                                                                                             'albo '
+                                                                                                                                                                                                                                                                                                                             'adresu '
+                                                                                                                                                                                                                                                                                                                             'serwera '
+                                                                                                                                                                                                                                                                                                                             'LibreTranslate. '
+                                                                                                                                                                                                                                                                                                                             'Do '
+                                                                                                                                                                                                                                                                                                                             'tej '
+                                                                                                                                                                                                                                                                                                                             'usługi '
+                                                                                                                                                                                                                                                                                                                             'wysyłane '
+                                                                                                                                                                                                                                                                                                                             'są '
+                                                                                                                                                                                                                                                                                                                             'same '
+                                                                                                                                                                                                                                                                                                                             'teksty '
+                                                                                                                                                                                                                                                                                                                             '- '
+                                                                                                                                                                                                                                                                                                                             'nic '
+                                                                                                                                                                                                                                                                                                                             'więcej. '
+                                                                                                                                                                                                                                                                                                                             'Znaczniki '
+                                                                                                                                                                                                                                                                                                                             'takie '
+                                                                                                                                                                                                                                                                                                                             'jak '
+                                                                                                                                                                                                                                                                                                                             '[n], '
+                                                                                                                                                                                                                                                                                                                             '%s '
+                                                                                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                                                                                             '<pname> '
+                                                                                                                                                                                                                                                                                                                             'zostają. '
+                                                                                                                                                                                                                                                                                                                             'Sprawdź '
+                                                                                                                                                                                                                                                                                                                             'wynik, '
+                                                                                                                                                                                                                                                                                                                             'zanim '
+                                                                                                                                                                                                                                                                                                                             'go '
+                                                                                                                                                                                                                                                                                                                             'opublikujesz.',
+ 'This monster number does not exist.': 'Nie ma potwora o tym numerze.',
+ 'Top left corner on this map: x y': 'Lewy górny róg na tej mapie: x y',
+ 'Translate': 'Tłumacz',
+ 'Translate automatically': 'Tłumacz automatycznie',
+ 'Translate automatically (DeepL / LibreTranslate)…': 'Tłumacz automatycznie (DeepL / LibreTranslate)…',
+ 'Turn clockwise by how many degrees? (90, 180 or 270) - objects, walk grid and all; a mirror image is not possible, the 3D models would be back to front.': 'O '
+                                                                                                                                                             'ile '
+                                                                                                                                                             'stopni '
+                                                                                                                                                             'obrócić '
+                                                                                                                                                             'w '
+                                                                                                                                                             'prawo? '
+                                                                                                                                                             '(90, '
+                                                                                                                                                             '180 '
+                                                                                                                                                             'albo '
+                                                                                                                                                             '270) '
+                                                                                                                                                             '- '
+                                                                                                                                                             'obiekty, '
+                                                                                                                                                             'pola '
+                                                                                                                                                             'do '
+                                                                                                                                                             'chodzenia, '
+                                                                                                                                                             'wszystko; '
+                                                                                                                                                             'lustrzane '
+                                                                                                                                                             'odbicie '
+                                                                                                                                                             'nie '
+                                                                                                                                                             'jest '
+                                                                                                                                                             'możliwe, '
+                                                                                                                                                             'modele '
+                                                                                                                                                             '3D '
+                                                                                                                                                             'byłyby '
+                                                                                                                                                             'odwrócone.',
+ 'Turn the whole map': 'Obróć całą mapę',
+ 'Turn the whole map…': 'Obróć całą mapę…',
+ 'Type a number.': 'Wpisz liczbę.',
+ 'Type a word (icon, map, text, monster…). Enter or a double click opens the tool; ★ pins it to the Start page.': 'Wpisz '
+                                                                                                                  'słowo '
+                                                                                                                  '(ikona, '
+                                                                                                                  'mapa, '
+                                                                                                                  'tekst, '
+                                                                                                                  'potwór…). '
+                                                                                                                  'Enter '
+                                                                                                                  'albo '
+                                                                                                                  'podwójne '
+                                                                                                                  'kliknięcie '
+                                                                                                                  'otwiera '
+                                                                                                                  'narzędzie; '
+                                                                                                                  '★ '
+                                                                                                                  'przypina '
+                                                                                                                  'je '
+                                                                                                                  'do '
+                                                                                                                  'strony '
+                                                                                                                  'Start.',
+ 'Type the numbers to copy, for example 4, 5, 10-12.': 'Wpisz numery do skopiowania, np. 4, 5, 10-12.',
+ 'Use a free map number and a size from 4 to 2000 cells.': 'Użyj wolnego numeru mapy i rozmiaru od 4 do 2000 '
+                                                           'pól.',
+ 'You have unsaved changes - they are lost when the copy is put back. Go on?': 'Masz niezapisane zmiany - '
+                                                                               'przepadną po przywróceniu '
+                                                                               'kopii. Kontynuować?',
+ 'and add at the end': 'i dopisz na końcu',
+ 'files': 'pliki',
+ 'for': 'na',
+ 'how often that one is': 'ile razy to drugie',
+ 'maybe meant': 'może chodziło o',
+ 'note': 'notatka',
+ 'only the first 3000': 'tylko pierwsze 3000',
+ 'record not taken over': 'rekord nie wszedł',
+ 'text not taken over': 'tekst nie wszedł',
+ 'value': 'wartość',
+ 'word': 'słowo',
+ '★ Pin to Start / unpin': '★ Przypnij do Start / odepnij'})
+MSG_PL.update({'All {} changes of the pack got into a copy of this client ({} files). Your own files were not touched.': 'Wszystkie '
+                                                                                                           'zmiany '
+                                                                                                           'paczki '
+                                                                                                           '({}) '
+                                                                                                           'weszły '
+                                                                                                           'do '
+                                                                                                           'kopii '
+                                                                                                           'tego '
+                                                                                                           'klienta '
+                                                                                                           '(plików: '
+                                                                                                           '{}). '
+                                                                                                           'Twoje '
+                                                                                                           'pliki '
+                                                                                                           'nie '
+                                                                                                           'zostały '
+                                                                                                           'ruszone.',
+ 'Change the colour of all {} pictures now in the list? (Narrow the list with the filter box first.)': 'Zmienić '
+                                                                                                       'kolor '
+                                                                                                       'wszystkich '
+                                                                                                       '{} '
+                                                                                                       'obrazków '
+                                                                                                       'z '
+                                                                                                       'listy? '
+                                                                                                       '(Najpierw '
+                                                                                                       'zawęź '
+                                                                                                       'listę '
+                                                                                                       'filtrem.)',
+ 'Colour of {} pictures changed - press Save to write the file.': 'Zmieniono kolor {} obrazków - naciśnij '
+                                                                  'Zapisz, aby zapisać plik.',
+ 'Copied {} x {} cells - open any map and paste them (objects: Copy / Paste)': 'Skopiowano {} x {} pól - '
+                                                                               'otwórz dowolną mapę i wklej '
+                                                                               '(obiekty: Kopiuj / Wklej)',
+ 'Copy taken: {} files': 'Kopia zrobiona: plików {}',
+ 'Empty map {} made ({} x {} cells, every cell walkable) - paste ground and objects from other maps, then Save': 'Zrobiono '
+                                                                                                                 'pustą '
+                                                                                                                 'mapę '
+                                                                                                                 '{} '
+                                                                                                                 '({} '
+                                                                                                                 'x '
+                                                                                                                 '{} '
+                                                                                                                 'pól, '
+                                                                                                                 'wszystkie '
+                                                                                                                 'do '
+                                                                                                                 'chodzenia) '
+                                                                                                                 '- '
+                                                                                                                 'wklej '
+                                                                                                                 'teren '
+                                                                                                                 'i '
+                                                                                                                 'obiekty '
+                                                                                                                 'z '
+                                                                                                                 'innych '
+                                                                                                                 'map, '
+                                                                                                                 'potem '
+                                                                                                                 'Zapisz',
+ 'Language {}: words that appear only once while a word one letter away appears many times. Many are real words (look through the list); “Not a mistake” hides a word for good.': 'Język '
+                                                                                                                                                                                  '{}: '
+                                                                                                                                                                                  'słowa, '
+                                                                                                                                                                                  'które '
+                                                                                                                                                                                  'występują '
+                                                                                                                                                                                  'tylko '
+                                                                                                                                                                                  'raz, '
+                                                                                                                                                                                  'gdy '
+                                                                                                                                                                                  'słowo '
+                                                                                                                                                                                  'różniące '
+                                                                                                                                                                                  'się '
+                                                                                                                                                                                  'jedną '
+                                                                                                                                                                                  'literą '
+                                                                                                                                                                                  'występuje '
+                                                                                                                                                                                  'wiele '
+                                                                                                                                                                                  'razy. '
+                                                                                                                                                                                  'Wiele '
+                                                                                                                                                                                  'to '
+                                                                                                                                                                                  'prawdziwe '
+                                                                                                                                                                                  'słowa '
+                                                                                                                                                                                  '(przejrzyj '
+                                                                                                                                                                                  'listę); '
+                                                                                                                                                                                  '„To '
+                                                                                                                                                                                  'nie '
+                                                                                                                                                                                  'błąd” '
+                                                                                                                                                                                  'ukrywa '
+                                                                                                                                                                                  'słowo '
+                                                                                                                                                                                  'na '
+                                                                                                                                                                                  'stałe.',
+ 'Map turned by {}°: {} objects and the walk grid - portals and monsters of your server must move too': 'Mapa '
+                                                                                                        'obrócona '
+                                                                                                        'o '
+                                                                                                        '{}°: '
+                                                                                                        'obiektów '
+                                                                                                        '{} '
+                                                                                                        'i '
+                                                                                                        'pola '
+                                                                                                        'do '
+                                                                                                        'chodzenia '
+                                                                                                        '- '
+                                                                                                        'portale '
+                                                                                                        'i '
+                                                                                                        'potwory '
+                                                                                                        'Twojego '
+                                                                                                        'serwera '
+                                                                                                        'też '
+                                                                                                        'muszą '
+                                                                                                        'się '
+                                                                                                        'przesunąć',
+ 'Map {} moved': 'Mapa {} przesunięta',
+ 'Put back {} files - build the database again if you use it': 'Przywrócono plików: {} - zbuduj bazę jeszcze '
+                                                               'raz, jeśli jej używasz',
+ 'Put back {} files from {}? Close the game first.': 'Przywrócić {} plików z {}? Najpierw zamknij grę.',
+ 'The service answered with an error.\n\n{}': 'Usługa odpowiedziała błędem.\n\n{}',
+ 'The test failed.\n\n{}': 'Test się nie udał.\n\n{}',
+ 'These numbers do not exist: {}': 'Te numery nie istnieją: {}',
+ 'only record {} of {}': 'tylko rekord {} z {}',
+ '{} cells pasted - Ctrl + Z takes it back': 'Wklejono pól: {} - Ctrl + Z cofa',
+ '{} copies made: ': 'Zrobiono kopii: {}: ',
+ '{} of {} changes did not get into a copy of this client.': '{} z {} zmian nie weszło do kopii tego '
+                                                             'klienta.',
+ '{} of {} records shown': 'Pokazano {} z {} rekordów',
+ '{} pictures replaced, {} files skipped': 'Podmieniono obrazków: {}, pominięto plików: {}',
+ '{} texts translated - check them, then Save': 'Przetłumaczono tekstów: {} - sprawdź je, potem Zapisz'})
+
+PL.update({'Copies of the game files before big changes, test a mod pack on a copy of your client, find a tool (Ctrl + K) and pin your tools to the Start page, light colours without closing the program yourself.': 'Kopie '
+                                                                                                                                                                                                            'plików '
+                                                                                                                                                                                                            'gry '
+                                                                                                                                                                                                            'przed '
+                                                                                                                                                                                                            'dużymi '
+                                                                                                                                                                                                            'zmianami, '
+                                                                                                                                                                                                            'test '
+                                                                                                                                                                                                            'paczki '
+                                                                                                                                                                                                            'modów '
+                                                                                                                                                                                                            'na '
+                                                                                                                                                                                                            'kopii '
+                                                                                                                                                                                                            'klienta, '
+                                                                                                                                                                                                            'wyszukiwarka '
+                                                                                                                                                                                                            'narzędzi '
+                                                                                                                                                                                                            '(Ctrl '
+                                                                                                                                                                                                            '+ '
+                                                                                                                                                                                                            'K) '
+                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                            'przypinanie '
+                                                                                                                                                                                                            'narzędzi '
+                                                                                                                                                                                                            'do '
+                                                                                                                                                                                                            'strony '
+                                                                                                                                                                                                            'Start, '
+                                                                                                                                                                                                            'jasne '
+                                                                                                                                                                                                            'kolory '
+                                                                                                                                                                                                            'bez '
+                                                                                                                                                                                                            'ręcznego '
+                                                                                                                                                                                                            'zamykania '
+                                                                                                                                                                                                            'programu.',
+ 'Edit many records in a table, copy a whole set of records at once (new numbers and names in every language), move a monster to another level, history of one record.': 'Edycja '
+                                                                                                                                                                         'wielu '
+                                                                                                                                                                         'rekordów '
+                                                                                                                                                                         'w '
+                                                                                                                                                                         'tabeli, '
+                                                                                                                                                                         'kopiowanie '
+                                                                                                                                                                         'całego '
+                                                                                                                                                                         'zestawu '
+                                                                                                                                                                         'rekordów '
+                                                                                                                                                                         'naraz '
+                                                                                                                                                                         '(nowe '
+                                                                                                                                                                         'numery '
+                                                                                                                                                                         'i '
+                                                                                                                                                                         'nazwy '
+                                                                                                                                                                         'w '
+                                                                                                                                                                         'każdym '
+                                                                                                                                                                         'języku), '
+                                                                                                                                                                         'przeniesienie '
+                                                                                                                                                                         'potwora '
+                                                                                                                                                                         'na '
+                                                                                                                                                                         'inny '
+                                                                                                                                                                         'poziom, '
+                                                                                                                                                                         'historia '
+                                                                                                                                                                         'jednego '
+                                                                                                                                                                         'rekordu.',
+ 'Maps: turn a whole map, a new empty map, copy the walk grid between maps.': 'Mapy: obrót całej mapy, nowa '
+                                                                              'pusta mapa, kopiowanie pól do '
+                                                                              'chodzenia między mapami.',
+ 'Pictures: draw on a picture, replace many pictures from a folder, change the colour of many pictures at once.': 'Obrazki: '
+                                                                                                                  'rysowanie '
+                                                                                                                  'po '
+                                                                                                                  'obrazku, '
+                                                                                                                  'podmiana '
+                                                                                                                  'wielu '
+                                                                                                                  'obrazków '
+                                                                                                                  'z '
+                                                                                                                  'folderu, '
+                                                                                                                  'zmiana '
+                                                                                                                  'koloru '
+                                                                                                                  'wielu '
+                                                                                                                  'obrazków '
+                                                                                                                  'naraz.',
+ 'Possible typos in the texts, automatic translation with DeepL or LibreTranslate (your own key), texts of the game window in the glossary checks.': 'Możliwe '
+                                                                                                                                                     'literówki '
+                                                                                                                                                     'w '
+                                                                                                                                                     'tekstach, '
+                                                                                                                                                     'automatyczne '
+                                                                                                                                                     'tłumaczenie '
+                                                                                                                                                     'przez '
+                                                                                                                                                     'DeepL '
+                                                                                                                                                     'albo '
+                                                                                                                                                     'LibreTranslate '
+                                                                                                                                                     '(własny '
+                                                                                                                                                     'klucz), '
+                                                                                                                                                     'teksty '
+                                                                                                                                                     'okna '
+                                                                                                                                                     'gry '
+                                                                                                                                                     'w '
+                                                                                                                                                     'sprawdzaniu '
+                                                                                                                                                     'słowniczkiem.'})
+MSG_PL.update({'The page is written.\n\nCheck code of this pack:\n{}\n\nPublish the code next to the download so players can compare it.': 'Strona '
+                                                                                                                             'zapisana.\n'
+                                                                                                                             '\n'
+                                                                                                                             'Kod '
+                                                                                                                             'sprawdzający '
+                                                                                                                             'tej '
+                                                                                                                             'paczki:\n'
+                                                                                                                             '{}\n'
+                                                                                                                             '\n'
+                                                                                                                             'Opublikuj '
+                                                                                                                             'go '
+                                                                                                                             'obok '
+                                                                                                                             'pliku '
+                                                                                                                             'do '
+                                                                                                                             'pobrania, '
+                                                                                                                             'żeby '
+                                                                                                                             'gracze '
+                                                                                                                             'mogli '
+                                                                                                                             'porównać.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

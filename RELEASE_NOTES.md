@@ -1,5 +1,26 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.15.0 (more editing):
+
+- **Edit many records in a table**: pick the columns, double-click a number, type - items, monsters, skills,
+  buffs, quests.
+- **Copy a whole set of records** at once (for example helmet, armour, gloves and boots): new numbers, and names
+  in every language with a word swapped or something added.
+- **Move a monster to another level**: every value keeps its distance from the usual monster of that level.
+- **History of the picked record**, and a search box in the history.
+- **Possible typos in the texts** (no dictionary needed: rare words one letter away from common ones), with
+  "Not a mistake" to hide real words.
+- **Translate automatically** with DeepL or LibreTranslate (your own key or server; the marks `[n]`, `%s`,
+  `<pname>` are kept). The texts of the game window now count in the glossary check and the side-by-side view.
+- **Pictures**: draw on a picture (pencil, eraser, fill, colour picker, undo), replace many pictures from a
+  folder (named by picture or item number), change the colour of every picture in the filtered list.
+- **Maps**: turn a whole map by 90 / 180 / 270 degrees (objects and walk grid), a new empty map of any size,
+  copy and paste the walk grid of a box between maps.
+- **Copies of the game files** before big changes, put back with one click.
+- **Test a mod pack** on a throw-away copy of your client.
+- **Find a tool** (Ctrl + K) and **pin** your favourite tools to the Start page.
+- Light colours: the program restarts by itself when you switch.
+
 New in 3.14.0 (editing the client):
 
 - **Texts of the game window** (More tools): every button, menu, window title and message of the client

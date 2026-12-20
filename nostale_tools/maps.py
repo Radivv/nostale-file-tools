@@ -570,3 +570,102 @@ def reach_report(cells: "Cells", portals: list[tuple[int, int]], things: list[tu
         elif portals and not mask[y * w + x]:
             bad.append((what, x, y, "cut off"))
     return mask, lost, bad
+
+
+# ---------- turning a whole map, an empty map ----------
+def rotate_cells(cells: "Cells", quarter_turns: int) -> "Cells":
+    """The walk grid turned clockwise (seen from above, y downwards) by 90 degrees per quarter turn."""
+    q = quarter_turns % 4
+    w, h, g = cells.w, cells.h, cells.cells
+    if q == 0:
+        nw, nh, out = w, h, bytearray(g)
+    elif q == 2:
+        nw, nh, out = w, h, bytearray(reversed(g))
+    else:
+        nw, nh = h, w
+        out = bytearray(w * h)
+        for y in range(h):
+            row = g[y * w:(y + 1) * w]
+            for x in range(w):
+                if q == 1:
+                    nx, ny = h - 1 - y, x
+                else:
+                    nx, ny = y, w - 1 - x
+                out[ny * nw + nx] = row[x]
+    c = Cells(struct.pack("<hh", nw, nh) + bytes(out) + cells.tail)
+    c.changed = True
+    return c
+
+
+def turn_point(x: float, z: float, width: float, height: float, quarter_turns: int) -> tuple[float, float]:
+    """A world point (x right, z down) of a width x height map after the same turn as rotate_cells."""
+    q = quarter_turns % 4
+    if q == 1:
+        return height - z, x
+    if q == 2:
+        return width - x, height - z
+    if q == 3:
+        return z, width - x
+    return x, z
+
+
+def rotate_scene(scene: "Scene", width: float, height: float, quarter_turns: int, yaw_sign: int = -1) -> int:
+    """Every object moved and turned with the map (width x height world units = the walk grid / 2)."""
+    q = quarter_turns % 4
+    if not q:
+        return 0
+    n = 0
+    for node, _sib, chain in scene.objects():
+        x, y, z = node.pos
+        nx, nz = turn_point(x, z, width, height, q)
+        scene.set_pos(node, chain, nx, y, nz)
+        scene.rotate_y(node, chain, yaw_sign * 90 * q)
+        n += 1
+    for node, _sib, _chain in scene.walk():               # group spheres follow their middle point
+        if node.kind == 0 and node.sphere:
+            node.sphere[0], node.sphere[2] = turn_point(node.sphere[0], node.sphere[2], width, height, q)
+    b = scene.scene_bounds
+    corners = [turn_point(x, z, width, height, q) for x in (b[0], b[3]) for z in (b[2], b[5])]
+    scene._set("<6f", 0x1F, min(c[0] for c in corners), b[1], min(c[1] for c in corners),
+               max(c[0] for c in corners), b[4], max(c[1] for c in corners))
+    scene.changed = True
+    return n
+
+
+def empty_scene(scene: "Scene", width: float, height: float) -> None:
+    """No objects at all (light, fog and camera of the scene stay); bounds = the walk grid."""
+    scene.roots = []
+    scene.keys = []
+    scene._set("<6f", 0x1F, 0.0, -1.0, 0.0, float(width), 1.0, float(height))
+    scene.changed = True
+
+
+def empty_cells(w: int, h: int) -> "Cells":
+    c = Cells(struct.pack("<hh", w, h) + bytes(w * h))
+    c.changed = True
+    return c
+
+
+def cells_cut(cells: "Cells", x0: int, y0: int, x1: int, y1: int) -> tuple[int, int, bytes]:
+    x0, x1 = sorted((max(0, x0), min(cells.w - 1, x1)))
+    y0, y1 = sorted((max(0, y0), min(cells.h - 1, y1)))
+    w, h = x1 - x0 + 1, y1 - y0 + 1
+    return w, h, b"".join(bytes(cells.cells[y * cells.w + x0:y * cells.w + x0 + w]) for y in range(y0, y1 + 1))
+
+
+def cells_put(cells: "Cells", piece: tuple[int, int, bytes], x: int, y: int) -> int:
+    """Lay a piece of walk grid onto a map at x, y (parts outside the map are dropped). Returns cells written."""
+    w, h, data = piece
+    n = 0
+    for dy in range(h):
+        ty = y + dy
+        if not 0 <= ty < cells.h:
+            continue
+        for dx in range(w):
+            tx = x + dx
+            if 0 <= tx < cells.w:
+                cells.cells[ty * cells.w + tx] = data[dy * w + dx]
+                n += 1
+    if n:
+        cells.changed = True
+    return n

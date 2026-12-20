@@ -7,6 +7,7 @@ import os
 import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog
+import re
 
 from . import i18n, maps, models, zlibnos
 from .i18n import M, T
@@ -24,7 +25,9 @@ G = _Theme()
 
 class Map2Mixin:
     MAP2_TOOLS = [("Block the cells under objects…", "map_block_under"), ("Monster heat map…", "map_heat"),
-                  ("Big picture with grid and labels…", "map_print"), ("Where players cannot get…", "map_reach")]
+                  ("Big picture with grid and labels…", "map_print"), ("Where players cannot get…", "map_reach"),
+                  ("Turn the whole map…", "map_turn"), ("New empty map…", "map_new_empty"),
+                  ("Copy the walk grid of a box…", "map_cells_copy"), ("Paste the walk grid…", "map_cells_paste")]
 
     # ------------------------------------------------------------------ 12
     def map_block_under(self, confirm: bool = True) -> int:
@@ -174,6 +177,101 @@ class Map2Mixin:
         if out:
             save_png(out)
         return win
+
+    # ------------------------------------------------------------------ 14 (new list): turn a whole map
+    def map_turn(self, quarter_turns: int | None = None) -> int:
+        if not getattr(self, "mp_scene", None) or not self.mp_cells:
+            messagebox.showinfo("Map", "Load the maps and open a map first.")
+            return 0
+        if quarter_turns is None:
+            deg = simpledialog.askinteger(T("Turn the whole map"), T("Turn clockwise by how many degrees? "
+                                          "(90, 180 or 270) - objects, walk grid and all; a mirror image is not "
+                                          "possible, the 3D models would be back to front."), initialvalue=90,
+                                          parent=self)
+            if deg is None or deg % 90:
+                return 0
+            quarter_turns = deg // 90
+        q = quarter_turns % 4
+        if not q:
+            return 0
+        self._map_push_undo()
+        W, H = self.mp_cells.w / maps.CELLS_PER_UNIT, self.mp_cells.h / maps.CELLS_PER_UNIT
+        n = maps.rotate_scene(self.mp_scene, W, H, q)
+        self.mp_cells = maps.rotate_cells(self.mp_cells, q)
+        self._map_commit(f"turned by {q * 90} degrees")
+        self._map_commit_cells()
+        self.map_open(self.mp_id)
+        self.status.set(M(f"Map turned by {q * 90}°: {n} objects and the walk grid - portals and monsters of "
+                          f"your server must move too"))
+        return n
+
+    # ------------------------------------------------------------------ 15 (new list): an empty map
+    def map_new_empty(self, new: int | None = None, name: str | None = None, w: int | None = None,
+                      h: int | None = None) -> bool:
+        if not getattr(self, "mp_scene", None):
+            messagebox.showinfo("Map", "Load the maps and open a map first (its light and fog are taken over).")
+            return False
+        if new is None:
+            new = simpledialog.askinteger(T("New empty map"), T("Number of the new map:"),
+                                          initialvalue=max(self.mp_entries_stu) + 1, parent=self)
+            if new is None:
+                return False
+            name = simpledialog.askstring(T("New empty map"), T("Name:"), initialvalue=f"Map {new}", parent=self)
+            if name is None:
+                return False
+            size = simpledialog.askstring(T("New empty map"), T("Size of the walk grid in cells (width x height):"),
+                                          initialvalue="100 x 100", parent=self)
+            if not size:
+                return False
+            nums = [int(x) for x in re.findall(r"\d+", size)]
+            if len(nums) < 2:
+                return False
+            w, h = nums[0], nums[1]
+        if new in self.mp_entries_stu or new in self.mp_entries_tc or not (4 <= w <= 2000 and 4 <= h <= 2000):
+            messagebox.showerror("Map", "Use a free map number and a size from 4 to 2000 cells.")
+            return False
+        src = self.mp_id
+        self.new_map(src, new, name or f"Map {new}")
+        scene = maps.Scene(self.mp_entries_stu[new].data())
+        maps.empty_scene(scene, w / maps.CELLS_PER_UNIT, h / maps.CELLS_PER_UNIT)
+        zlibnos.set_data(self.mp_entries_stu[new], scene.to_bytes())
+        if new in self.mp_entries_tc:
+            zlibnos.set_data(self.mp_entries_tc[new], maps.empty_cells(w, h).to_bytes())
+        self.map_open(new)
+        self.status.set(M(f"Empty map {new} made ({w} x {h} cells, every cell walkable) - paste ground and objects "
+                          f"from other maps, then Save"))
+        return True
+
+    # ------------------------------------------------------------------ 13 (new list): walk grid between maps
+    def map_cells_copy(self, box: str | None = None):
+        if not getattr(self, "mp_cells", None):
+            messagebox.showinfo("Cells", "Load the maps and open a map first.")
+            return None
+        box = box or simpledialog.askstring(T("Copy the walk grid of a box"), T("Corners of the box in cells: "
+                                            "x1 y1 x2 y2 (see the cell under the mouse on the map):"), parent=self)
+        nums = [int(v) for v in re.findall(r"\d+", box or "")]
+        if len(nums) < 4:
+            return None
+        self.mp_cells_clip = maps.cells_cut(self.mp_cells, *nums[:4])
+        w, h, _ = self.mp_cells_clip
+        self.status.set(M(f"Copied {w} x {h} cells - open any map and paste them (objects: Copy / Paste)"))
+        return self.mp_cells_clip
+
+    def map_cells_paste(self, where: str | None = None) -> int:
+        piece = getattr(self, "mp_cells_clip", None)
+        if not piece or not getattr(self, "mp_cells", None):
+            messagebox.showinfo("Cells", "Copy a box of the walk grid first.")
+            return 0
+        where = where or simpledialog.askstring(T("Paste the walk grid"), T("Top left corner on this map: x y"),
+                                                parent=self)
+        nums = [int(v) for v in re.findall(r"\d+", where or "")]
+        if len(nums) < 2:
+            return 0
+        self._map_push_undo()
+        n = maps.cells_put(self.mp_cells, piece, nums[0], nums[1])
+        self._map_commit_cells()
+        self.status.set(M(f"{n} cells pasted - Ctrl + Z takes it back"))
+        return n
 
     # ------------------------------------------------------------------ 21
     def unused_models(self) -> list[int]:

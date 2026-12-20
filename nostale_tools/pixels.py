@@ -50,3 +50,24 @@ def scale2x(w: int, h: int, rgba: bytes) -> tuple[int, int, bytes]:
             o = 2 * y * W + 2 * x
             out[o], out[o + 1], out[o + W], out[o + W + 1] = e0, e1, e2, e3
     return W, 2 * h, b"".join(out)
+
+
+def flood(rgba: bytearray, w: int, h: int, x: int, y: int, color: tuple[int, int, int, int]) -> int:
+    """Fill the area of the same colour around x, y. Returns how many pixels changed."""
+    i0 = (y * w + x) * 4
+    old = bytes(rgba[i0:i0 + 4])
+    new = bytes(color)
+    if old == new:
+        return 0
+    todo, n = [(x, y)], 0
+    while todo:
+        cx, cy = todo.pop()
+        if not (0 <= cx < w and 0 <= cy < h):
+            continue
+        i = (cy * w + cx) * 4
+        if rgba[i:i + 4] != old:
+            continue
+        rgba[i:i + 4] = new
+        n += 1
+        todo += [(cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)]
+    return n

@@ -457,6 +457,9 @@ class PackTest(unittest.TestCase):
             self.assertEqual(list(modpack.describe(tp)["files"]), ["NostaleData/NSlangData_UK.NOS"])
             self.assertEqual(list(modpack.keep_only(pack, os.path.join(d, "g.ntmod"), "graphics")),
                              ["NostaleData/NSipData.NOS"])
+            st = modpack.selftest(pack, b, os.path.join(d, "work"))
+            self.assertEqual(st["problems"], [])
+            self.assertEqual(st["files"], 4)
             gal = modpack.gallery([pack, tp, os.path.join(d, "nothing.ntmod")], "My packs")
             self.assertEqual(gal.count("<article>"), 2)
             self.assertIn("My packs", gal)
@@ -1545,3 +1548,99 @@ def test_client_text_marks():
     from nostale_tools.clienttext import marks_ok
     assert marks_ok("Gold: %d (%s)", "Złoto: %s (%d)") and marks_ok("{0} won", "{0} wygrał")
     assert not marks_ok("Gold: %d", "Złoto") and not marks_ok("{0}", "{1}")
+
+
+def test_relevel_and_snapshot(tmp_path):
+    from nostale_tools import analysis, snapshot
+    mons = {"1": {"level": 10, "hp": 100, "xp": 600}, "2": {"level": 10, "hp": 300, "xp": 600},
+            "3": {"level": 20, "hp": 400, "xp": 1400}, "4": {"level": 20, "hp": 400, "xp": 1400, "boss": True}}
+    med = analysis.level_medians(mons, ("hp", "xp"))
+    assert med == {10: {"hp": 200, "xp": 600}, 20: {"hp": 400, "xp": 1400}}
+    new = analysis.relevel({"hp": 300, "xp": 600, "damage_min": 9, "damage_max": 5}, 10, 19, med)
+    assert new["level"] == 19 and new["hp"] == 600 and new["xp"] == 1400 and new["damage_min"] == 5
+    game = tmp_path / "NostaleData"
+    game.mkdir()
+    (game / "NSgtdData.NOS").write_bytes(b"one")
+    (game / "Big.NOS").write_bytes(b"x")
+    (game / "notes.txt").write_text("no")
+    store = tmp_path / "snaps"
+    old, snapshot.SMALL = snapshot.SMALL, 2
+    try:
+        info = snapshot.take(str(game), str(store), "before test")
+    finally:
+        snapshot.SMALL = old
+    assert list(info["files"]) == ["Big.NOS"]                       # 3 bytes is "too big" here
+    (game / "NSgtdData.NOS.bak").write_bytes(b"one")
+    info = snapshot.take(str(game), str(store), "second")
+    assert set(info["files"]) == {"Big.NOS", "NSgtdData.NOS"}
+    (game / "NSgtdData.NOS").write_bytes(b"changed")
+    got = snapshot.listing(str(store))
+    assert len(got) >= 1 and got[0]["note"] in ("second", "before test")
+    snap = next(s for s in got if s["note"] == "second")
+    assert snapshot.restore(snap, str(game)) and (game / "NSgtdData.NOS").read_bytes() == b"one"
+    snapshot.remove(snap)
+    assert all(s["note"] != "second" for s in snapshot.listing(str(store)))
+
+
+def test_edit2_helpers():
+    from nostale_tools.extras import parse_numbers, picture_number
+    assert parse_numbers("4, 5 10-12;5") == [4, 5, 10, 11, 12]
+    assert picture_number("icon_1234.png") == 1234 and picture_number("1234 - sword.png") == 1234
+    assert picture_number("sword.png") is None
+
+
+def test_typos():
+    from nostale_tools import typos
+    assert typos.distance1("swrod", "sword") and typos.distance1("swords", "sword") and not typos.distance1("abc", "abc")
+    texts = {f"k{i}": "A long Sword of power" for i in range(10)}
+    texts["bad"] = "A long Swrod of power"
+    texts["plural"] = "Two Swords"
+    got = typos.find(texts)
+    assert ("swrod", "sword", "bad", 10) in got and all(r[0] != "swords" for r in got)
+
+
+def test_rotate_cells_and_points():
+    from nostale_tools import maps
+    import struct
+    c = maps.Cells(struct.pack("<hh", 3, 2) + bytes([1, 2, 3, 4, 5, 6]))
+    r1 = maps.rotate_cells(c, 1)
+    assert (r1.w, r1.h) == (2, 3) and bytes(r1.cells) == bytes([4, 1, 5, 2, 6, 3])
+    assert bytes(maps.rotate_cells(c, 2).cells) == bytes([6, 5, 4, 3, 2, 1])
+    assert bytes(maps.rotate_cells(maps.rotate_cells(c, 1), 3).cells) == bytes(c.cells)
+    # cell (0,0) top-left goes to the top-right after a clockwise turn: same rule for world points
+    assert maps.turn_point(0.5, 0.5, 1.5, 1.0, 1) == (0.5, 0.5) and maps.turn_point(1.5, 0, 1.5, 1.0, 1) == (1.0, 1.5)
+    e = maps.empty_cells(4, 2)
+    assert e.to_bytes() == struct.pack("<hh", 4, 2) + bytes(8)
+
+
+def test_cells_cut_put():
+    from nostale_tools import maps
+    import struct
+    a = maps.Cells(struct.pack("<hh", 3, 3) + bytes(range(9)))
+    piece = maps.cells_cut(a, 2, 2, 1, 1)
+    assert piece == (2, 2, bytes([4, 5, 7, 8]))
+    b = maps.empty_cells(3, 3)
+    assert maps.cells_put(b, piece, 2, 0) == 2 and bytes(b.cells) == bytes([0, 0, 4, 0, 0, 7, 0, 0, 0])
+
+
+def test_flood():
+    from nostale_tools import pixels
+    px = bytearray([0, 0, 0, 255] * 4 + [9, 9, 9, 255] * 0)
+    px[4:8] = bytes([1, 1, 1, 255])            # 2 x 2: one odd pixel
+    assert pixels.flood(px, 2, 2, 0, 0, (255, 0, 0, 255)) == 3
+    assert px[4:8] == bytes([1, 1, 1, 255]) and px[0:4] == bytes([255, 0, 0, 255])
+
+
+def test_mt_marks(monkeypatch):
+    from nostale_tools import mt
+    t, found = mt.protect("Gold: %d[n]<pname> wins ^S{0}")
+    assert found == ["%d", "[n]", "<pname>", "^S", "{0}"] and "%d" not in t
+    assert mt.restore(t.replace("Gold", "Złoto"), found) == "Złoto: %d[n]<pname> wins ^S{0}"
+
+    def fake(url, data, headers, timeout=60):
+        import urllib.parse
+        q = urllib.parse.parse_qs(data.decode())
+        assert q["target_lang"] == ["PL"] and headers["Authorization"].endswith("k:fx")
+        return {"translations": [{"text": x.upper()} for x in q["text"]]}
+    monkeypatch.setattr(mt, "_post", fake)
+    assert mt.translate(["sword %d"], "uk", "pl", "deepl", "k:fx") == ["SWORD %d"]

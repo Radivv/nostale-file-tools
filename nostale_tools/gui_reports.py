@@ -194,6 +194,12 @@ class ReportMixin:
             kind = name.lower().split("_", 3)[-1]               # _code_uk_Item.txt -> item.txt
             for k in obj.index:
                 out[f"{kind}/{k}"] = obj.get(k) or ""
+        try:                                        # the texts of the game window too (NScliData)
+            _, cs = self.client_strings(lang.upper())
+            for k, t in cs.items():
+                out[f"window/{k}"] = t
+        except Exception:  # noqa: BLE001
+            pass
         return out
 
     def open_text_side(self, a: str = "uk", b: str | None = None, only_same: bool = False):

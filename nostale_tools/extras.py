@@ -8,6 +8,7 @@ import csv
 import io
 import json
 import os
+import re
 import statistics
 
 from . import gameedit
@@ -237,6 +238,11 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.15.0": ['Edit many records in a table, copy a whole set of records at once (new numbers and names in every language), move a monster to another level, history of one record.',
+               'Possible typos in the texts, automatic translation with DeepL or LibreTranslate (your own key), texts of the game window in the glossary checks.',
+               'Pictures: draw on a picture, replace many pictures from a folder, change the colour of many pictures at once.',
+               'Maps: turn a whole map, a new empty map, copy the walk grid between maps.',
+               'Copies of the game files before big changes, test a mod pack on a copy of your client, find a tool (Ctrl + K) and pin your tools to the Start page, light colours without closing the program yourself.'],
     "3.14.0": ["Texts of the game window: every button, menu and message of the client, with a second language "
                "beside it, search, find and replace, and a check of the %d / %s marks.",
                "Fonts of the game: put your own font in place of the game's (and back)."],
@@ -279,3 +285,23 @@ def news_since(seen: str) -> list[tuple[str, list[str]]]:
         old = ()
     return [(v, WHATS_NEW[v]) for v in sorted(WHATS_NEW, key=key, reverse=True) if key(v) > old]
 
+
+
+def parse_numbers(text: str) -> list[int]:
+    """"4, 5, 10-12" -> [4, 5, 10, 11, 12] (order kept, no doubles)."""
+    out: list[int] = []
+    for part in re.split(r"[,\s;]+", text.strip()):
+        if not part:
+            continue
+        m = re.fullmatch(r"(\d+)\s*-\s*(\d+)", part)
+        nums = range(int(m.group(1)), int(m.group(2)) + 1) if m else ([int(part)] if part.isdigit() else [])
+        for n in nums:
+            if n not in out:
+                out.append(n)
+    return out
+
+
+def picture_number(file_name: str) -> int | None:
+    """Number a picture file stands for: "1234.png", "icon_1234.png", "1234 - sword.png" -> 1234."""
+    m = re.search(r"(\d+)", os.path.splitext(os.path.basename(file_name))[0])
+    return int(m.group(1)) if m else None

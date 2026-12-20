@@ -288,7 +288,10 @@ class CharMixin:
 
     # ------------------------------------------------------------------ 32, 35: gallery tools
     def gallery_more_menu(self, widget) -> None:
-        self._menu(widget, [("Change the colour…", self.gallery_recolor),
+        self._menu(widget, [("Draw on the picture…", self.open_paint),
+                            ("Replace many pictures from a folder…", self.gallery_replace_folder),
+                            ("Change the colour…", self.gallery_recolor),
+                            ("Change the colour of all pictures in the list…", self.gallery_recolor_all),
                             ("Frames from my PNG files…", self.gallery_frames_from_files)])
 
     def gallery_recolor(self, hue: float | None = None, saturation: float = 1.0, brightness: float = 1.0) -> bool:

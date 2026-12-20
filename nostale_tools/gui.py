@@ -35,6 +35,7 @@ from .gui_maps2 import Map2Mixin
 from .gui_reports2 import Report2Mixin
 from .gui_program import ProgramMixin
 from .gui_clienttext import ClientTextMixin, FontsMixin
+from .gui_edit2 import Edit2Mixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_reports import ReportMixin
@@ -158,7 +159,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(ProgramMixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(ProgramMixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -441,6 +442,8 @@ class App(ProgramMixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixi
             self.recent_add(self.game_dir.get())
         self.bind_shortcuts()
         self.program_start()
+        self.pins_refresh()
+        self.bind_all("<Control-k>", lambda e: self.open_tool_search())
         self.after(1500, self.update_check)
         self.refresh_home()
         self.refresh_gallery_list()
@@ -475,7 +478,13 @@ class App(ProgramMixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixi
 
         qa = tk.Frame(page, bg=BG)
         qa.pack(fill="x", padx=26, pady=(14, 0))
-        tk.Label(qa, text=T("Quick actions"), bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(anchor="w", pady=(0, 8))
+        head = tk.Frame(qa, bg=BG)
+        head.pack(fill="x", pady=(0, 8))
+        tk.Label(head, text=T("Quick actions"), bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(side="left")
+        self.button(head, "Find a tool…  (Ctrl + K)", self.open_tool_search, "search", "Ghost.TButton").pack(
+            side="left", padx=14)
+        self.pin_box = tk.Frame(qa, bg=BG)
+        self.pin_box.pack(anchor="w", pady=(0, 8))
         row = tk.Frame(qa, bg=BG)
         row.pack(anchor="w")
         self.button(row, "Build the database", lambda: (self.show("database"), self.build_db()), "build",
@@ -501,6 +510,7 @@ class App(ProgramMixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixi
         b = self.button(row3, "More tools ▾", None, "build")
         b.configure(command=lambda b=b: self.tools_menu(b))
         b.pack(side="left", padx=8)
+
 
     def _draw_hero(self) -> None:
         c = self.hero

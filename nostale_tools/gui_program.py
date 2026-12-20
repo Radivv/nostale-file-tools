@@ -85,6 +85,24 @@ class ProgramMixin:
             pass
         self.destroy()
 
+    def restart_program(self) -> bool:
+        """Close and start the program again (new colours). Asks about unsaved changes first."""
+        import subprocess
+        n = len(getattr(self, "dirty", {}))
+        if n and not messagebox.askyesno("Close", f"{n} files have changes that are not saved. Close anyway?"):
+            return False
+        try:
+            self.layout_save()
+        except Exception:  # noqa: BLE001
+            pass
+        cmd = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, "-m", "nostale_tools"]
+        try:
+            subprocess.Popen(cmd, close_fds=True)
+        except OSError:
+            return False
+        self.destroy()
+        return True
+
     # ------------------------------------------------------------------ guide and news
     news_since = staticmethod(extras.news_since)
 

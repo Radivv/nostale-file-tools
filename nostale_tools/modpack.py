@@ -611,3 +611,27 @@ def gallery(pack_paths: list[str], title: str = "Mod packs") -> str:
             "h2{margin:6px 0;font-size:18px}.by{color:#9aa1ad;font-size:13px}code{background:#262a33;padding:1px 5px;"
             "border-radius:4px}</style></head><body><h1>" + e(title) + "</h1><main>" + "".join(cards)
             + "</main></body></html>")
+
+
+def selftest(pack_path: str, game_root: str, work: str) -> dict:
+    """Put the pack on a throw-away copy of the files it touches and look whether every change got in.
+    Returns {"files": n, "changes": n, "problems": [(file, part, key, what)]}. The real client is not touched."""
+    man = describe(pack_path)
+    for rel in man["files"]:
+        src = os.path.join(game_root, *rel.split("/"))
+        dst = os.path.join(work, *rel.split("/"))
+        if os.path.isfile(src):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+    apply(pack_path, work, backup=False)
+    rows = preview(pack_path, work)
+    problems = []
+    for rel, part, key, now, after in rows:
+        if now == "missing in this client":
+            problems.append((rel, part, key, "missing in this client"))
+        elif after == "record" and now != "same already":
+            problems.append((rel, part, key, "record not taken over"))
+        elif part.lower().startswith("_code_") and after not in ("record", "replaced", "skipped"):
+            problems.append((rel, part, key, "text not taken over"))
+    return {"files": len(man["files"]), "changes": sum(len(k) for k in touched(pack_path).values()),
+            "problems": problems}

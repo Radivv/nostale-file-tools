@@ -137,6 +137,10 @@ the terms of service.
 - **Patch notes**: "Rat: HP 765 → 5000, new drop…" written out from the history of saved changes.
 - **Drop table of the whole game** (with CSV export), **charts** of HP / XP / price by level with the odd ones
   marked, and a rough **damage calculator**.
+- **Edit many records in a table**, **copy a whole set** (armour sets with new names in every language),
+  **move a monster to another level**, **possible typos**, **automatic translation** (DeepL / LibreTranslate,
+  your own key), **draw on a picture**, pictures from a folder, **turn a whole map**, **new empty map**,
+  **copies of the game files**, **find a tool** (Ctrl + K) with pinned tools on the Start page.
 - **Texts of the game window**: every button, menu and message of the client, two languages side by side,
   find and replace, with a check that `%d` / `%s` marks stay. **Fonts of the game** can be swapped for your own.
 - **Look at a mod pack before applying it** (every change, old and new text side by side) and make **smaller

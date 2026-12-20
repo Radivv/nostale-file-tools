@@ -267,3 +267,48 @@ def bestiary_html(monsters: list[dict], name, item_name, places: dict[int, list[
             "<input placeholder='Search…' oninput=\"for(const s of document.querySelectorAll('section'))"
             "s.style.display=s.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'\">"
             + "".join(cards))
+
+
+# ---------------------------------------------------------------- a monster for another level
+RELEVEL_FIELDS = ("hp", "xp", "damage_min", "damage_max", "hit_rate", "close_defence", "distance_defence",
+                  "magic_defence", "dodge")
+
+
+def level_medians(monsters: dict, fields=RELEVEL_FIELDS) -> dict[int, dict[str, float]]:
+    """{level: {field: middle value}} of the normal (not boss) monsters of every level."""
+    by: dict[int, list[dict]] = {}
+    for m in monsters.values():
+        lv = int(m.get("level") or 0)
+        if lv >= 1 and not m.get("boss") and int(m.get("hp") or 0) > 0:
+            by.setdefault(lv, []).append(m)
+    out = {}
+    for lv, ms in by.items():
+        row = {}
+        for f in fields:
+            v = sorted(float(m.get(f) or 0) for m in ms)
+            row[f] = v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+        out[lv] = row
+    return out
+
+
+def nearest_level(medians: dict, level: int) -> int:
+    return min(medians, key=lambda lv: (abs(lv - level), lv)) if medians else level
+
+
+def relevel(shown: dict, old_level: int, new_level: int, medians: dict) -> dict:
+    """New values for a monster moved to another level: every stat keeps its distance from the middle monster
+    of its level (a monster twice as tough as usual stays twice as tough)."""
+    a, b = medians.get(nearest_level(medians, old_level), {}), medians.get(nearest_level(medians, new_level), {})
+    out = {"level": int(new_level)}
+    for f in RELEVEL_FIELDS:
+        if f not in shown:
+            continue
+        old = float(shown[f])
+        base_a, base_b = a.get(f), b.get(f)
+        if base_a and base_b:
+            out[f] = max(0, int(round(old * base_b / base_a)))
+        else:
+            out[f] = int(round(old))
+    if out.get("damage_min", 0) > out.get("damage_max", 1 << 30):
+        out["damage_min"] = out["damage_max"]
+    return out

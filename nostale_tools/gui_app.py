@@ -249,8 +249,14 @@ class AppMixin:
         def set_theme():
             self.settings()["theme"] = "light" if v_light.get() else "dark"
             self.settings_save()
-            self.status.set("The new colours are used from the next start of the program.")
-        tk.Checkbutton(row, text=T("Light colours (from the next start)"), variable=v_light, command=set_theme,
+            if getattr(self, "_testing", False):
+                return
+            if messagebox.askyesno("Colours", "Restart the program now to switch the colours? (Your window size "
+                                   "and page stay.)"):
+                self.restart_program()
+            else:
+                self.status.set("The new colours are used from the next start of the program.")
+        tk.Checkbutton(row, text=T("Light colours"), variable=v_light, command=set_theme,
                        bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD, activebackground=G.BG, activeforeground=G.TEXT,
                        highlightthickness=0, bd=0, font=(G.UI, 10)).pack(anchor="w")
         row2 = tk.Frame(parent, bg=G.BG)
@@ -361,6 +367,7 @@ class AppMixin:
                             ("Update pack (only what changed since an old version)…", self.modpack_make_update),
                             ("Look at a pack before applying it…", self.modpack_preview),
                             ("Gallery page of several packs…", self.modpack_gallery),
+                            ("Test a pack on a copy of this client…", self.modpack_selftest),
                             ("Smaller pack: only texts…", lambda: self.modpack_keep("texts")),
                             ("Smaller pack: only game data…", lambda: self.modpack_keep("data")),
                             ("Smaller pack: only pictures, maps and models…", lambda: self.modpack_keep("graphics"))])
@@ -394,6 +401,29 @@ class AppMixin:
             self.button(win.bar, "Apply", go, None, "Accent.TButton").pack(side="right", padx=8)
         win.preview = rows
         return win
+
+    def modpack_selftest(self, path: str | None = None):
+        import tempfile
+        path = path or filedialog.askopenfilename(title=T("Open a mod pack"), filetypes=[
+            ("NosTale mod pack", "*" + modpack.EXT), ("All files", "*.*")])
+        if not path:
+            return None
+        root = os.path.dirname(self.game_dir.get())
+        with tempfile.TemporaryDirectory() as work:
+            try:
+                res = modpack.selftest(path, root, work)
+            except Exception as e:  # noqa: BLE001
+                messagebox.showerror("Mod pack", f"The test failed.\n\n{e}")
+                return None
+        if res["problems"]:
+            rows = [(r[0].split("/")[-1], r[1], r[2], T(r[3])) for r in res["problems"]]
+            self._list_window("Test of the pack", M(f"{len(rows)} of {res['changes']} changes did not get into a "
+                              f"copy of this client."), ("file", "part", "number / key", "problem"),
+                              (150, 170, 120, 260), rows)
+        else:
+            messagebox.showinfo("Mod pack", M(f"All {res['changes']} changes of the pack got into a copy of this "
+                                              f"client ({res['files']} files). Your own files were not touched."))
+        return res
 
     def modpack_gallery(self, paths: list[str] | None = None, out: str | None = None):
         paths = paths or list(filedialog.askopenfilenames(title=T("Open a mod pack"), filetypes=[
