@@ -885,6 +885,9 @@ class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, R
             self.chip(self.ex_chips, "text archive", GREEN).pack(side="left", padx=3)
         self.chip(self.ex_chips, f"{len(self.ex_entries)} files").pack(side="left", padx=3)
         self.chip(self.ex_chips, human(size)).pack(side="left", padx=3)
+        self.ex_changed = self.changed_since_backup(self.ex_path, self.ex_kind, self.ex_entries)
+        if self.ex_changed:
+            self.chip(self.ex_chips, M(f"{len(self.ex_changed)} changed by you"), ACCENT).pack(side="left", padx=3)
         self.ex_name.configure(text=f"  {name}", fg=TEXT, image=self.ic("archive", 24), compound="left")
         self.fill_explorer()
         self.status.set(f"Opened {self.ex_path}")
@@ -902,8 +905,24 @@ class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, R
                     self.after(400, mark)
                     break
 
+    def changed_since_backup(self, path: str, kind: int, entries) -> set:
+        """Entries (names or ids) that differ from the .bak next to the archive: what you changed in it."""
+        bak = path + ".bak"
+        if not os.path.isfile(bak):
+            return set()
+        try:
+            if kind:
+                _, old = zlibnos.read_archive(bak)
+                before = {e.id: e.raw for e in old}
+                return {e.id for e in entries if before.get(e.id) != e.raw}
+            before = {e.name: e.data for e in nos.read_archive(bak)}
+            return {e.name for e in entries if before.get(e.name) != e.data}
+        except Exception:  # noqa: BLE001
+            return set()
+
     def fill_explorer(self) -> None:
         t = self.ex_tree
+        t.tag_configure("mine", foreground=ACCENT)
         t.delete(*t.get_children())
         q = self.ex_filter.get().lower()
         n = 0
@@ -917,8 +936,11 @@ class App(ProgramMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, R
                 icon = typ
             if q and q not in label.lower():
                 continue
-            t.insert("", "end", iid=str(i), image=self.ic(icon, 18), tags=("odd",) if n % 2 else (),
-                     values=(e.id if self.ex_kind else e.number, typ, human(size), label))
+            key = e.id if self.ex_kind else e.name
+            mine = key in getattr(self, "ex_changed", set())
+            tags = (("odd",) if n % 2 else ()) + (("mine",) if mine else ())
+            t.insert("", "end", iid=str(i), image=self.ic(icon, 18), tags=tags,
+                     values=(e.id if self.ex_kind else e.number, typ + (" ✎" if mine else ""), human(size), label))
             n += 1
             if n >= 20000:
                 break

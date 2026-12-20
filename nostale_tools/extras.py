@@ -237,6 +237,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.13.0": ["Map for Unity now also brings the walk grid (a flat picture you can switch on) and empty objects "
+               "where portals, monsters and NPCs of your server world stand.",
+               "Explorer: files you changed are marked with ✎ (compared with the .bak), and a gallery page for "
+               "several mod packs."],
     "3.12.0": ["Server: fill a box with monsters in one go (only on walkable cells), and a list of all bosses with "
                "the maps where they stand."],
     "3.11.0": ["Mod packs: look at every change of a pack before applying it, and make smaller packs (only texts, "

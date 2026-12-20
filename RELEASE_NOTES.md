@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.13.0:
+
+- **Map for Unity** also writes the **walk grid** (`walk.png`, a flat picture under the map, switched off at
+  first) and **empty objects for portals, monsters and NPCs** of your server world - places for your own prefabs.
+- **Explorer** marks the files you changed (compared with the `.bak`) with ✎ and an accent colour.
+- **Gallery page of several mod packs** - one web page with a card for every pack (picture, author,
+  description, changes, check code).
+
 New in 3.12.0 (server, Linux):
 
 - **Zone of monsters** in the server world: drag a box on the map, say how many - they are put on random

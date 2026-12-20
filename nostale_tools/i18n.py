@@ -2736,6 +2736,52 @@ MSG_PL.update({'How many monsters {} in this box?': 'Ile potworów {} w tym pros
 PL.update({'Gallery page of several packs…': 'Strona-galeria kilku paczek…', 'Mod packs': 'Paczki modów'})
 MSG_PL.update({'Saved {}: {} packs': 'Zapisano {}: paczek {}'})
 
+PL.update({'Explorer: files you changed are marked with ✎ (compared with the .bak), and a gallery page for several mod packs.': 'Eksplorator: '
+                                                                                                                      'pliki '
+                                                                                                                      'zmienione '
+                                                                                                                      'przez '
+                                                                                                                      'Ciebie '
+                                                                                                                      'są '
+                                                                                                                      'oznaczone '
+                                                                                                                      '✎ '
+                                                                                                                      '(w '
+                                                                                                                      'porównaniu '
+                                                                                                                      'z '
+                                                                                                                      '.bak), '
+                                                                                                                      'oraz '
+                                                                                                                      'strona-galeria '
+                                                                                                                      'kilku '
+                                                                                                                      'paczek '
+                                                                                                                      'modów.',
+ 'Map for Unity now also brings the walk grid (a flat picture you can switch on) and empty objects where portals, monsters and NPCs of your server world stand.': 'Mapa '
+                                                                                                                                                                  'do '
+                                                                                                                                                                  'Unity '
+                                                                                                                                                                  'ma '
+                                                                                                                                                                  'teraz '
+                                                                                                                                                                  'też '
+                                                                                                                                                                  'siatkę '
+                                                                                                                                                                  'pól '
+                                                                                                                                                                  'do '
+                                                                                                                                                                  'chodzenia '
+                                                                                                                                                                  '(płaski '
+                                                                                                                                                                  'obraz '
+                                                                                                                                                                  'do '
+                                                                                                                                                                  'włączenia) '
+                                                                                                                                                                  'i '
+                                                                                                                                                                  'puste '
+                                                                                                                                                                  'obiekty '
+                                                                                                                                                                  'tam, '
+                                                                                                                                                                  'gdzie '
+                                                                                                                                                                  'stoją '
+                                                                                                                                                                  'portale, '
+                                                                                                                                                                  'potwory '
+                                                                                                                                                                  'i '
+                                                                                                                                                                  'NPC '
+                                                                                                                                                                  'Twojego '
+                                                                                                                                                                  'świata '
+                                                                                                                                                                  'serwera.'})
+MSG_PL.update({'{} changed by you': 'zmienionych przez Ciebie: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
