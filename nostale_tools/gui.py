@@ -25,7 +25,7 @@ from tkinter import filedialog, messagebox, ttk, simpledialog
 from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
 
-from . import backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
+from . import safety, backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
 from .gui_app import AppMixin
 from .gui_chars import CharMixin
 from .gui_db import DbMixin
@@ -36,6 +36,7 @@ from .gui_reports2 import Report2Mixin
 from .gui_program import ProgramMixin
 from .gui_clienttext import ClientTextMixin, FontsMixin
 from .gui_edit2 import Edit2Mixin
+from .gui_safety import SafetyMixin
 from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_stage7 import Stage7Mixin
@@ -163,7 +164,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -201,6 +202,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.dirty: dict[str, dict] = {}
         self.cache: dict[str, tuple] = {}
         self.cache_lock = threading.RLock()
+        self.file_sigs: dict[str, list] = {}
         self.raw_files: dict[str, bytes] = {}
         self.pending: dict[tuple, tuple] = {}
         self.gd: dict = {"items": {}, "monsters": {}, "skills": {}, "buffs": {}}
@@ -224,6 +226,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.after(300, self.load_plugins)
         self.after(900, self.update_notice)
         self.after(4000, self.versions_auto)
+        self.safety_start()
 
     # ======================================================== look
     def _icons(self) -> None:
@@ -670,6 +673,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
 
     def _read_locked(self, path: str):
         if path not in self.cache:
+            self.file_sigs[path] = safety.signature(path)
             if zlibnos.is_zlib_archive(path):
                 kind, entries = zlibnos.read_archive(path)
             else:
@@ -713,13 +717,23 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
                 zlibnos.write_archive(tmp, zlibnos.header_of(path), entries)
             else:
                 nos.write_archive(tmp, entries, nos.trailer(path))
+            try:
+                safety.verify(tmp, kind, entries)
+            except Exception:
+                os.remove(tmp)
+                raise
         os.replace(tmp, target)
 
-    def save_all(self) -> None:
+    def save_all(self, rebuild_db: bool = True) -> None:
         done, rebuild = [], False
         if self.dirty and self.read_only_stop():
             return
         if self.dirty and not self.launcher_warning():
+            return
+        outside = [os.path.basename(p) for p in self.dirty if self.changed_outside(p)]
+        if outside and not messagebox.askyesno("Changed by something else", M(
+                f"Since it was read here, something else (a game update, the launcher, another program) has written:"
+                f"\n\n{', '.join(outside)}\n\nSaving replaces that with your version. Save anyway?")):
             return
         for path in list(self.dirty):
             try:
@@ -739,13 +753,18 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
             except Exception as e:  # noqa: BLE001
                 messagebox.showerror("Cannot save", f"{os.path.basename(path)}:\n\n{e}")
                 break
+            self.file_sigs[path] = safety.signature(path)
             done.append(os.path.basename(path))
             rebuild |= bool(re.match(r"NS(gtd|lang)Data", os.path.basename(path)))
             del self.dirty[path]
         self.update_dirty_bar()
         if done:
+            if not self.dirty:
+                self.unsaved_drop()
             self.status.set(f"Saved {', '.join(done)} (the original is kept as .bak)")
-            if rebuild and self.db and not self.dirty:
+            if safety.game_running():
+                self.status.set(T("Saved. The game is running now - it shows the changes after you start it again."))
+            if rebuild_db and rebuild and self.db and not self.dirty:
                 self.build_db()
 
     def launcher_warning(self) -> bool:
@@ -809,15 +828,8 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
                 del self.pending[k]
             del self.dirty[path]
         self.update_dirty_bar()
-        self.maps_refresh()
-        if self.ex_path:
-            self.open_archive(self.ex_path)
-        if getattr(self, "ga_path", ""):
-            self.gallery_open(self.ga_path)
-        if getattr(self, "sp_path", ""):
-            self.splash_load(self.sp_path)
-        if getattr(self, "gm_path", ""):
-            self.gm_load(self.gm_path)
+        self.unsaved_drop()
+        self.files_changed()
         if self.db:
             self.load_db(self.db_dir, self.db_lang)
         self.status.set("Changes discarded.")
@@ -976,6 +988,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.pv_rgba = None
         if not self.ex_kind:
             raw = nos.decode(e)
+            self._pv_data = e.data
             self.pv_nl = "\r\n" if b"\r\n" in raw else "\r" if b"\r" in raw else "\n"
             text = raw.decode(text_encoding(e.name, self.ex_path), "replace").replace("\r\n", "\n").replace("\r", "\n")
             self.pv_title.configure(text=f"{e.name}   ·   {text.count(chr(10)) + 1:,} lines   ·   editable")
@@ -1022,7 +1035,13 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
             messagebox.showerror("Character not allowed", f"The game file uses the {enc} code page and "
                                  f"cannot store “{bad}”. Use another character.")
             return
-        e.data = nos.encode(e.is_dat, plain)
+        self.flush_pending(self.ex_path)
+        if getattr(self, "_pv_data", e.data) != e.data and not messagebox.askyesno(
+                "File changed", "This file was changed in another part of the program after you opened it here. "
+                "Your text here does not have those changes. Replace them?"):
+            return
+        e.data = self._pv_data = nos.encode(e.is_dat, plain)
+        self.raw_edit(self.ex_path, e.name)
         self.pv_text.edit_modified(False)
         self.pv_apply.state(["disabled"])
         self.ex_tree.set(str(self.pv_idx), "size", human(len(e.data)))
@@ -1041,6 +1060,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
             zlibnos.set_data(e, data)
         else:
             e.data = nos.encode(e.is_dat, data)
+            self.raw_edit(self.ex_path, e.name)
         self.mark_dirty(self.ex_path, name)
         self.fill_explorer()
         self.ex_tree.selection_set(str(self.pv_idx))
@@ -3817,7 +3837,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.cache.clear()
         self.pending.clear()
         self.raw_files.clear()
-        self.maps_refresh()
+        self.files_changed()
         self.status.set("Mod pack applied: " + ", ".join(f"{k.split('/')[-1]} - {v}" for k, v in result.items()))
         if self.db:
             self.build_db()

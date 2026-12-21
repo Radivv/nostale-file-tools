@@ -1,0 +1,247 @@
+"""Clicks through the whole program on the made-up game of fakegame.py: every page, every tool, the ways to save, lose and
+get back changes.  Needs a screen (on Linux: xvfb-run).  Ends with an error when anything throws.
+
+    python -m tests.gui_tour [pl|de|fr|en] [game folder with NostaleData]
+"""
+from __future__ import annotations
+
+import faulthandler
+import os
+import sys
+import tempfile
+import time
+import traceback
+
+faulthandler.dump_traceback_later(900, exit=True)
+LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
+os.environ["NOSTALE_TOOLS_LANG"] = LANG
+HOME = tempfile.mkdtemp()
+os.environ["HOME"] = os.environ["USERPROFILE"] = HOME
+
+import tkinter as tk  # noqa: E402
+import webbrowser  # noqa: E402
+from tkinter import colorchooser, filedialog, messagebox, simpledialog  # noqa: E402
+
+from nostale_tools import datedit, gui, maps, nos, safety, zlibnos  # noqa: E402
+from tests import fakegame  # noqa: E402
+
+ROOT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HOME, "game")
+DATA = os.path.join(ROOT, "NostaleData") if len(sys.argv) > 2 else fakegame.make(ROOT)
+OUT = os.path.join(HOME, "out")
+os.makedirs(OUT)
+errors: list[str] = []
+boxes: list[tuple] = []
+answers = {"askyesno": False, "askokcancel": False, "askyesnocancel": None}
+n_out = [0]
+
+
+def saveas(**kw):
+    n_out[0] += 1
+    return os.path.join(OUT, f"{n_out[0]}_{kw.get('initialfile') or 'file' + (kw.get('defaultextension') or '')}")
+
+
+filedialog.askopenfilename = lambda *a, **k: ""
+filedialog.askopenfilenames = lambda *a, **k: ()
+filedialog.asksaveasfilename = lambda *a, **k: saveas(**k)
+filedialog.askdirectory = lambda *a, **k: OUT
+simpledialog.askinteger = lambda *a, **k: k.get("initialvalue") or 1
+simpledialog.askfloat = lambda *a, **k: k.get("initialvalue") or 1.0
+simpledialog.askstring = lambda *a, **k: k.get("initialvalue")
+colorchooser.askcolor = lambda *a, **k: (None, None)
+webbrowser.open = lambda *a, **k: True
+for box in ("showinfo", "showerror", "showwarning", "askyesno", "askokcancel", "askyesnocancel"):
+    setattr(messagebox, box, lambda t=None, m=None, box=box, **k: (boxes.append((box, t, m)), answers.get(box, True))[1])
+
+gui.CACHE = os.path.join(HOME, "cache")
+gui.DEFAULT_DIRS = [DATA]
+
+
+class App(gui.App):
+    def report_callback_exception(self, *a):
+        errors.append("callback: " + "".join(traceback.format_exception(*a)))
+
+
+app = App()
+app._testing = True
+app.geometry("1280x780+0+0")
+app.game_dir.set(DATA)
+
+
+def spin(cond=None, seconds: float = 0.15) -> bool:
+    end = time.time() + (90 if cond else seconds)
+    while time.time() < end:
+        app.update()
+        if cond and cond():
+            return True
+        time.sleep(0.01)
+    return cond is None
+
+
+def step(name: str, fn):
+    try:
+        res = fn()
+        spin()
+        return res
+    except Exception:  # noqa: BLE001
+        errors.append(f"{name}: {traceback.format_exc()}")
+        return None
+
+
+def check(name: str, ok) -> None:
+    print(("ok    " if ok else "WRONG ") + name)
+    if not ok:
+        errors.append("wrong: " + name)
+
+
+def close_all():
+    for w in app.winfo_children():
+        if isinstance(w, tk.Toplevel) or isinstance(w, tk.Menu):
+            try:
+                w.destroy()
+            except tk.TclError:
+                pass
+
+
+def item_dat(path=None):
+    es = nos.read_archive(path or os.path.join(DATA, "NSgtdData.NOS"))
+    return datedit.DatFile(nos.decode(next(e for e in es if e.name == "Item.dat")))
+
+
+def tour():
+    spin(seconds=1)
+    for page in list(app.pages):
+        step(f"page {page}", lambda p=page: app.show(p))
+    app.show("database")
+    app.build_db()
+    check("database built", spin(lambda: bool(app.db) and bool(app.gd.get("monsters"))))
+    app.show("maps")
+    app.maps_load()
+    check("maps loaded", spin(lambda: bool(app.mp_entries_stu)))
+    app.map_open(1)
+    app.show("database")
+    for cat in list(app.cat_rows):
+        step(f"list {cat}", lambda c=cat: app.db_show(c))
+        kids = app.db_tree.get_children()
+        if kids:
+            step(f"details {cat}", lambda: app.db_tree.selection_set(kids[0]))
+    app.jump("items", "2")
+    n = 0
+    skip = ("simple_toggle", "restart_program", "open_updates", "modpack_many")
+    for label, fn in app.tool_items():
+        if getattr(fn, "__name__", "") in skip:
+            continue
+        before = len(errors)
+        app.show("database")
+        app.jump("items", "2")
+        step(f"tool {label}", fn)
+        spin(lambda: not str(app.prog.winfo_manager())) if app.prog.winfo_manager() else None
+        close_all()
+        n += 1
+        if len(errors) > before:
+            print("FAILED", label)
+    print(n, "tools opened")
+    app.show("maps")
+    entries = []
+    real = app._menu
+    app._menu = lambda widget, items: entries.append(items)
+    app.maps_menu(app.mp_tools)
+    app.tools_menu(app.mp_tools)
+    app._menu = real
+
+    def walk(items):
+        for it in items:
+            if it is not None:
+                yield from (walk(it[1]) if isinstance(it[1], list) else [it])
+    obj = next(t for t in app.mp_scene.objects())
+    for label, fn in walk(entries[0]):
+        app.mp_sel = obj if app.mp_scene and obj in app.mp_scene.objects() else (app.mp_scene.objects() or [None])[0]
+        step(f"map tool {label}", fn)
+        spin(lambda: not app.prog.winfo_manager()) if app.prog.winfo_manager() else None
+        close_all()
+    for kind, v in (("item", "2"), ("monster", "1"), ("skill", "1"), ("buff", "1"), ("quest", "1"), ("prize", "1")):
+        step(f"editor {kind}", lambda: app.open_editor(kind, v))
+        close_all()
+
+
+def safety_tests():
+    """The ways changes could get lost."""
+    answers.update(askyesno=True)
+    if app.dirty:
+        app.discard_all()
+        spin(seconds=0.5)
+    check("discard leaves nothing", not app.dirty and not app.pending)
+    # a change in the database and a hand edit of the same file do not overwrite each other
+    path, dat = app.dat_file("Item.dat")
+    dat.set(2, "VNUM", 3, 4321)
+    app.mark_dirty(path, "item 2")
+    app.show("explorer")
+    app.open_archive(path)
+    spin(lambda: app.ex_path == path)
+    i = next(k for k, e in enumerate(app.ex_entries) if e.name == "Item.dat")
+    app.ex_tree.selection_set(str(i))
+    spin(seconds=0.3)
+    text = app.pv_text.get("1.0", "end-1c")
+    check("explorer shows the unsaved change", "4321" in text)
+    app.pv_text.delete("1.0", "end")
+    app.pv_text.insert("1.0", text.replace("4321", "8765"))
+    app.apply_text()
+    _, dat = app.dat_file("Item.dat")
+    check("database sees the hand edit", dat.get(2, "VNUM", 3) == "8765")
+    dat.set(3, "VNUM", 3, 777)
+    app.mark_dirty(path, "item 3")
+    app.save_all()
+    spin(seconds=0.5)
+    got = item_dat()
+    check("both changes are in the file", (got.get(2, "VNUM", 3), got.get(3, "VNUM", 3)) == ("8765", "777"))
+    check("the first original is kept", item_dat(path + ".bak").get(2, "VNUM", 3) != "8765")
+    # map changes: delete, discard, delete, save
+    app.show("maps")
+    app.map_open(1)
+    before = len(app.mp_scene.objects())
+    app.mp_sel = app.mp_scene.objects()[0]
+    app.map_delete_selected()
+    app.discard_all()
+    spin(seconds=0.5)
+    check("discard brings the object back", len(app.mp_scene.objects()) == before)
+    app.mp_sel = app.mp_scene.objects()[0]
+    app.map_delete_selected()
+    app.save_all()
+    stu = os.path.join(DATA, "NStuData.NOS")
+    now = maps.Scene(next(e for e in zlibnos.read_archive(stu)[1] if e.id == 1).data())
+    check("a map change after discard reaches the file", len(now.objects()) == before - 1)
+    # another program writes the file: no silent overwrite
+    path, dat = app.dat_file("Item.dat")
+    dat.set(2, "VNUM", 3, 1111)
+    app.mark_dirty(path, "item 2")
+    os.utime(path, (time.time() + 5, time.time() + 5))
+    answers.update(askyesno=False)
+    app.save_all()
+    check("asks before overwriting a file changed outside", bool(app.dirty) and item_dat().get(2, "VNUM", 3) == "8765")
+    # the working copy of unsaved changes
+    app.file_sigs[path] = safety.signature(path)
+    check("working copy written", app.unsaved_keep() and not app.unsaved_keep())
+    info = safety.load(app._unsaved_dir())
+    check("working copy fits", bool(info) and all(x["same"] for x in info["files"]))
+    app.dirty.clear()
+    app.pending.clear()
+    app.cache.clear()                                       # as after a crash
+    answers.update(askyesno=True)
+    check("changes offered and taken back", app.unsaved_offer() == 1 and app.dat_file("Item.dat")[1].get(2, "VNUM", 3) == "1111")
+    # closing
+    answers.update(askyesnocancel=None)
+    check("cancel keeps the program open", app.ask_close() is False and bool(app.winfo_exists()))
+    answers.update(askyesnocancel=True)
+    check("closing saves", app.ask_close() is True and item_dat().get(2, "VNUM", 3) == "1111")
+    check("no working copy left", safety.load(safety.store(gui.CACHE, DATA)) is None)
+
+
+step("tour", tour)
+step("safety", safety_tests) if len(sys.argv) <= 2 else None
+for e in errors:
+    print("\n" + e)
+print(f"{len(errors)} errors, {len(boxes)} message boxes, language {LANG}")
+wrong = [b for b in boxes if b[0] == "showerror"]
+for b in wrong[:20]:
+    print("error box:", b[1], "|", str(b[2])[:200])
+sys.stdout.flush()
+os._exit(1 if errors else 0)

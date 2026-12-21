@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.20.0 (safe changes):
+
+- The window **asks before closing** with unsaved changes (it used to close without a word).
+- A **working copy** of unsaved changes every three minutes; after a crash or a power cut the program offers them again.
+- Every written file is **read back and compared** before it replaces the old one.
+- A warning when a game update, the launcher or another program **wrote the same file** since it was read here.
+- **Fixed:** a text edited in the Explorer could be overwritten by a later change in the database, and the other way round.
+- After Discard, a mod pack or a restored backup all open views read the files again.
+- For developers: a made-up game folder (`tests/fakegame.py`) and an automatic tour that clicks through every page and
+  tool (`tests/gui_tour.py`), run on GitHub for every change.
+
 New in 3.19.1:
 
 - **Fixed: lost map changes.** When two parts of the program read the same file at the same moment (opening the maps

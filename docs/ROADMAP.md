@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.19.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.20.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -13,7 +13,7 @@ Kolejność pracy na tę noc. Każdy etap kończy się testami, tłumaczeniami (
 Numery w nawiasach to punkty z dużej listy niżej. Punkt, którego nie da się zrobić (np. gra nie trzyma tych danych
 w plikach), dostaje tu krótki opis dlaczego.
 
-1. **Bezpieczeństwo zmian**: szukanie innych miejsc, gdzie zmiana może przepaść przy zapisie; autozapis kopii roboczej (153),
+1. ✅ **Bezpieczeństwo zmian**: szukanie innych miejsc, gdzie zmiana może przepaść przy zapisie; autozapis kopii roboczej (153),
    ostrzeżenie przy uruchomionej grze (159), automatyczny klikacz całego programu (6), testowe pliki gry zrobione od zera (7).
 2. **Mapa w 3D z edycją** (92): cała mapa jako scena 3D z teksturami i kamerą (obrót, przesuwanie, zbliżanie, lot po mapie),
    klikanie obiektów w 3D, przesuwanie, obracanie, zmiana wysokości i wielkości, dodawanie i usuwanie, kopiowanie, cofanie,
@@ -48,8 +48,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 3. ⭐🟢 Test aktualizacji jednym kliknięciem (przy następnej wersji).
 4. 🟢 Test przełączania jasnych / ciemnych kolorów z ponownym uruchomieniem.
 5. ⭐🟡 Test zmian w samej grze na kliencie bez launchera Gameforge (prywatny serwer).
-6. 🟢 Automatyczny „klikacz” całego programu na serwerze GitHuba po każdej wersji.
-7. 🟢 Własne testowe pliki gry zrobione od zera (bez plików Gameforge), żeby testy mogły działać publicznie.
+6. ✅ 🟢 Automatyczny „klikacz” całego programu na serwerze GitHuba po każdej wersji.
+7. ✅ 🟢 Własne testowe pliki gry zrobione od zera (bez plików Gameforge), żeby testy mogły działać publicznie.
 8. 🟡 Test na pełnym kliencie: wszystkie 32 pliki sprite'ów, wszystkie mapy, wszystkie tekstury - czas i pamięć.
 9. 🟢 Test na starszym komputerze (słaby procesor, mało pamięci) - co trzeba przyspieszyć.
 10. 🟢 Test na Windows 10 i Windows 11, różne skalowania ekranu (100 %, 125 %, 150 %).
@@ -260,13 +260,13 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 150. 🟢 Własne skróty klawiszowe.
 151. 🟢 Większe czcionki / tryb dla słabszego wzroku.
 152. 🟡 Cofanie zmian w całym programie jedną historią.
-153. 🟢 Autozapis kopii roboczej co kilka minut.
+153. ✅ 🟢 Autozapis kopii roboczej co kilka minut.
 154. 🟢 Przeciągnij i upuść pliki na okno programu.
 155. 🟡 Jeszcze szybszy obraz mapy.
 156. 🟢 Kolory bez restartu.
 157. 🟢 Notatki do projektu (lista zadań moda) w programie.
 158. 🟢 Kilka folderów gry (klienci) i szybkie przełączanie.
-159. 🟢 Ostrzeżenie przed zamknięciem gry, gdy ma otwarte pliki.
+159. ✅ 🟢 Ostrzeżenie przed zamknięciem gry, gdy ma otwarte pliki.
 160. 🟡 Praca na dwóch monitorach: okna edytorów w osobnych oknach systemu.
 161. 🟢 Kopiuj / wklej rekordy między dwoma klientami.
 
@@ -286,9 +286,9 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 16 - jakość kodu i projektu
 
-169. 🟢 Test przy każdym nowym narzędziu.
+169. ✅ 🟢 Test przy każdym nowym narzędziu.
 170. 🟡 Podział dużych plików programu na mniejsze.
-171. 🟢 Sprawdzanie stylu i błędów kodu na GitHubie.
+171. ✅ 🟢 Sprawdzanie stylu i błędów kodu na GitHubie.
 172. 🟢 Podpisany .exe (mniej ostrzeżeń Windowsa) - *płatne, Twoja decyzja*.
 173. 🟢 Strona projektu ze zrzutami i filmem.
 174. 🟢 Lista licencji wszystkich użytych fragmentów (jest - pilnować przy nowych).

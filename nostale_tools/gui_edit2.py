@@ -549,7 +549,7 @@ class Edit2Mixin:
             self.pending.clear()
             self.cache.clear()
             self.raw_files.clear()
-            self.maps_refresh()
+            self.files_changed(keep=win)
             self.update_dirty_bar()
             self.status.set(M(f"Put back {len(done)} files - build the database again if you use it"))
             return done

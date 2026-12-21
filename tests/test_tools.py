@@ -1937,3 +1937,33 @@ def test_plain_letters():
     from nostale_tools import datedit
     assert datedit.plain("Podróżnik łąka", "cp1252") == "Podróznik laka"
     assert datedit.plain("Podróżnik", "cp1250") == "Podróżnik" and datedit.plain("日", "cp1252") == "?"
+
+
+def test_safety(tmp_path):
+    from nostale_tools import safety
+    from tests import fakegame
+    data = fakegame.make(str(tmp_path / "game"))
+    gtd, stu = os.path.join(data, "NSgtdData.NOS"), os.path.join(data, "NStuData.NOS")
+    es = list(nos.read_archive(gtd))
+    safety.verify(gtd, 0, es)
+    kind, zs = zlibnos.read_archive(stu)
+    safety.verify(stu, kind, zs)
+    zlibnos.set_data(zs[0], b"other")
+    es[0].data += b"x"
+    for args in ((stu, kind, zs), (gtd, 0, es)):
+        try:
+            safety.verify(*args)
+        except OSError:
+            continue
+        raise AssertionError("a wrong file was not noticed")
+    folder = safety.store(str(tmp_path / "cache"), data)
+    write = lambda path, target: open(target, "wb").write(open(path, "rb").read() + b"!")
+    safety.keep(folder, [(gtd, safety.signature(gtd), 2, ["a", "b"])], write)
+    info = safety.load(folder)
+    assert info["files"][0]["same"] and open(info["files"][0]["copy"], "rb").read().endswith(b"!")
+    open(gtd, "ab").write(b"?")
+    assert not safety.load(folder)["files"][0]["same"]
+    safety.drop(folder)
+    assert safety.load(folder) is None
+    assert safety.game_running('"NostaleClientX.exe","12","Console","1","900 K"\n')
+    assert not safety.game_running('"explorer.exe","12","Console","1","900 K"\n')

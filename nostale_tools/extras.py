@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.20.0": ['Safer saving: the program asks before closing with unsaved changes, keeps a copy of them every three minutes (offered after a crash), checks every written file, and warns when something else wrote the file meanwhile.',
+               'Fixed: a text edited in the Explorer could be overwritten by a later change in the database, and the other way round.'],
     "3.19.1": ['Fixed: map changes could be lost on saving when something else read the same file at that moment, or after changes were discarded or a mod pack was put on.'],
     "3.19.0": ['Quests: lines in order (put in, take out, copy a whole line), a quest like the player sees it, levels without quests, and new quests to talk, collect or go somewhere.',
                'NPC dialogs can be written as simple text, and all of them can be checked at once.',

@@ -11,4 +11,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s tests -t . -v
+      - run: pip install pytest pyflakes
+      - run: python -m pytest -q tests
+      - name: Names that do not exist
+        run: python -m pyflakes nostale_tools | grep -E "undefined name|referenced before" && exit 1 || true
+  tour:
+    # clicks through every page and tool on a made-up game folder
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lang: [en, pl, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
+      - run: xvfb-run -a -s "-screen 0 1280x780x24" /usr/bin/python3 -m tests.gui_tour ${{ matrix.lang }}
+  windows-tour:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m tests.gui_tour pl

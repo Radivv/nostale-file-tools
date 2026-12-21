@@ -1888,7 +1888,7 @@ class ToolsMixin:
             self.pending.clear()
             self.dirty.clear()
             self.raw_files.clear()
-            self.maps_refresh()
+            self.files_changed(keep=win)
             self.update_dirty_bar()
             self.status.set(f"Restored {len(done)} files from the backup. Build the database again.")
             return done
