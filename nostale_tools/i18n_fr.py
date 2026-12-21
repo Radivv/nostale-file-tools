@@ -6405,3 +6405,33 @@ MSG.update({'Dialog {} made. Give this number to an NPC in the server world.': '
  '{} objects lined up - Ctrl + Z takes it back': '{} objets alignés - Ctrl + Z annule',
  '{} quests copied - your server must know them too': '{} quêtes copiées - votre serveur doit aussi les '
                                                       'connaître'})
+
+UI.update({'Fixed: map changes could be lost on saving when something else read the same file at that moment, or after changes were discarded or a mod pack was put on.': 'Corrigé '
+                                                                                                                                                                ': '
+                                                                                                                                                                'des '
+                                                                                                                                                                'changements '
+                                                                                                                                                                'de '
+                                                                                                                                                                'carte '
+                                                                                                                                                                'pouvaient '
+                                                                                                                                                                'se '
+                                                                                                                                                                'perdre '
+                                                                                                                                                                'à '
+                                                                                                                                                                "l'enregistrement "
+                                                                                                                                                                'si '
+                                                                                                                                                                'autre '
+                                                                                                                                                                'chose '
+                                                                                                                                                                'lisait '
+                                                                                                                                                                'le '
+                                                                                                                                                                'même '
+                                                                                                                                                                'fichier, '
+                                                                                                                                                                'ou '
+                                                                                                                                                                'après '
+                                                                                                                                                                'avoir '
+                                                                                                                                                                'annulé '
+                                                                                                                                                                'des '
+                                                                                                                                                                'changements '
+                                                                                                                                                                'ou '
+                                                                                                                                                                'appliqué '
+                                                                                                                                                                'un '
+                                                                                                                                                                'pack.'})
+MSG.update({})

@@ -5907,3 +5907,27 @@ MSG.update({'Dialog {} made. Give this number to an NPC in the server world.': '
  'the button “{}” opens page {}, which is not there': 'der Knopf „{}“ öffnet Seite {}, die es nicht gibt',
  '{} objects lined up - Ctrl + Z takes it back': '{} Objekte ausgerichtet - Strg + Z macht es rückgängig',
  '{} quests copied - your server must know them too': '{} Quests kopiert - dein Server muss sie auch kennen'})
+
+UI.update({'Fixed: map changes could be lost on saving when something else read the same file at that moment, or after changes were discarded or a mod pack was put on.': 'Behoben: '
+                                                                                                                                                                'Kartenänderungen '
+                                                                                                                                                                'konnten '
+                                                                                                                                                                'beim '
+                                                                                                                                                                'Speichern '
+                                                                                                                                                                'verloren '
+                                                                                                                                                                'gehen, '
+                                                                                                                                                                'wenn '
+                                                                                                                                                                'etwas '
+                                                                                                                                                                'anderes '
+                                                                                                                                                                'gerade '
+                                                                                                                                                                'dieselbe '
+                                                                                                                                                                'Datei '
+                                                                                                                                                                'las, '
+                                                                                                                                                                'oder '
+                                                                                                                                                                'nach '
+                                                                                                                                                                'dem '
+                                                                                                                                                                'Verwerfen '
+                                                                                                                                                                'oder '
+                                                                                                                                                                'Anwenden '
+                                                                                                                                                                'eines '
+                                                                                                                                                                'Mod-Pakets.'})
+MSG.update({})

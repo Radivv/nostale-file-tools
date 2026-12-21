@@ -1888,6 +1888,7 @@ class ToolsMixin:
             self.pending.clear()
             self.dirty.clear()
             self.raw_files.clear()
+            self.maps_refresh()
             self.update_dirty_bar()
             self.status.set(f"Restored {len(done)} files from the backup. Build the database again.")
             return done
@@ -2045,7 +2046,7 @@ class ToolsMixin:
                 try:
                     f.set(key, text)
                 except UnicodeEncodeError:
-                    f.set(key, datedit.plain(text, lf.encoding))
+                    f.set(key, datedit.plain(text, f.encoding))
                 self.mark_dirty(lp, f"new NPC text {key}")
             return key
 

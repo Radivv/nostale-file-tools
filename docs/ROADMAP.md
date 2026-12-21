@@ -1,9 +1,40 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.19.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.19.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
+
+---
+
+## Plan na noc 21/22 grudnia
+
+Kolejność pracy na tę noc. Każdy etap kończy się testami, tłumaczeniami (PL, DE, FR) i nową wersją na GitHubie.
+Numery w nawiasach to punkty z dużej listy niżej. Punkt, którego nie da się zrobić (np. gra nie trzyma tych danych
+w plikach), dostaje tu krótki opis dlaczego.
+
+1. **Bezpieczeństwo zmian**: szukanie innych miejsc, gdzie zmiana może przepaść przy zapisie; autozapis kopii roboczej (153),
+   ostrzeżenie przy uruchomionej grze (159), automatyczny klikacz całego programu (6), testowe pliki gry zrobione od zera (7).
+2. **Umiejętności i buffy**: nowa umiejętność krok po kroku (73), porównanie dwóch klas i kart (69), nieużywane buffy (72),
+   opisy efektów po polsku (53, 71), czasy i koszty wielu naraz (74), karty specjalisty (70).
+3. **Grafika**: edytor obrazków z zaznaczaniem i lustrem (106), ikona z ramki i własnego obrazka (108), podobne ikony (109),
+   ikony kategorii do folderu (110), stary / nowy suwakiem (112), paczki ikon (105), lepsze skalowanie (113).
+4. **Postacie i animacje**: wszystkie animacje potwora do GIF i PNG (116), nowy wygląd z przefarbowania (114), arkusz klatek (122),
+   punkt zaczepienia (121), zwierzaki i partnerzy (117), stroje obok siebie (119).
+5. **Dźwięki**: gdzie jest używany (123), głośność i skracanie wielu naraz (124, 128), muzyka map (125), MP3 (126, 127).
+6. **Serwer**: portale w obie strony (135), szablony NPC (136), strefy potworów (133), quest do NPC (86), strona z dropami i sklepami
+   dla graczy (138), złoto na godzinę (139), pełny eksport jednym przyciskiem (129).
+7. **Paczki modów**: wersje z listą zmian (147), autor (142), zrzuty w paczce (145), łączenie dwóch paczek (146), paczki zależne
+   (141), galeria na stronę (140).
+8. **Wygoda**: zakładki w bazie (148), ostatnio edytowane (149), skróty (150), większe czcionki (151), lista zadań moda (157),
+   przełączanie klientów (158), kopiowanie rekordów między klientami (161).
+9. **Nowa wersja gry i mapy**: nowości po aktualizacji (32), ostrzeżenie na starcie (34), porównanie krajów (35), minimapa (87),
+   mapa między klientami (94).
+10. **Pomoc**: podpowiedź przy polach edytora (162), słowniczek (168), częste pytania (166), przewodnik na żywo (167), instrukcja
+    po niemiecku i francusku (164).
+11. **Porządki**: przejrzenie całego kodu pod kątem błędów, szybkość, sprawdzanie kodu na GitHubie (171), poranne podsumowanie.
+
+Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 
 ---
 

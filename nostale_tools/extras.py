@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.19.1": ['Fixed: map changes could be lost on saving when something else read the same file at that moment, or after changes were discarded or a mod pack was put on.'],
     "3.19.0": ['Quests: lines in order (put in, take out, copy a whole line), a quest like the player sees it, levels without quests, and new quests to talk, collect or go somewhere.',
                'NPC dialogs can be written as simple text, and all of them can be checked at once.',
                'Maps: select with a box, turn and line up a group, favourite objects, light and fog moods, show only trees or houses, numbers of a map, mirrored walk grid.',

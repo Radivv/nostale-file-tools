@@ -326,6 +326,7 @@ class AppMixin:
             return None
         self.cache.clear()
         self.pending.clear()
+        self.maps_refresh()
         back = sum(1 for v in res.values() if v == "original put back")
         self.status.set(f"Mod pack taken off: {back} of {len(res)} files put back. Build the database again.")
         return res
@@ -370,6 +371,7 @@ class AppMixin:
             return
         self.cache.clear()
         self.pending.clear()
+        self.maps_refresh()
         self.applymany_result = result
         self.status.set(f"Applied {len(result)} mod packs. Build the database again.")
 

@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.19.1:
+
+- **Fixed: lost map changes.** When two parts of the program read the same file at the same moment (opening the maps
+  while something else still loaded), edits went into one copy in memory and Save wrote the other - without a word.
+  The same could happen on the map page after putting a mod pack on, taking one off, or restoring a backup. Both are fixed.
+
 New in 3.19.0 (road map stages 7 and 8):
 
 - **Fixed:** the place a quest points at was read as map, x, y; the game keeps **x, y, map**. If you changed a quest

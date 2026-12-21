@@ -200,6 +200,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.button(self.dirty_bar, "Save", self.save_all, "export", "Accent.TButton").pack(side="right", padx=4, pady=3)
         self.dirty: dict[str, dict] = {}
         self.cache: dict[str, tuple] = {}
+        self.cache_lock = threading.RLock()
         self.raw_files: dict[str, bytes] = {}
         self.pending: dict[tuple, tuple] = {}
         self.gd: dict = {"items": {}, "monsters": {}, "skills": {}, "buffs": {}}
@@ -664,6 +665,10 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
 
     def _read_any(self, path: str):
         path = os.path.abspath(path)
+        with self.cache_lock:             # two readers at once would edit one copy and save the other
+            return self._read_locked(path)
+
+    def _read_locked(self, path: str):
         if path not in self.cache:
             if zlibnos.is_zlib_archive(path):
                 kind, entries = zlibnos.read_archive(path)
@@ -804,6 +809,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
                 del self.pending[k]
             del self.dirty[path]
         self.update_dirty_bar()
+        self.maps_refresh()
         if self.ex_path:
             self.open_archive(self.ex_path)
         if getattr(self, "ga_path", ""):
@@ -812,12 +818,6 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
             self.splash_load(self.sp_path)
         if getattr(self, "gm_path", ""):
             self.gm_load(self.gm_path)
-        if self.mp_entries_stu:
-            mid = self.mp_id
-            self.mp_scene, self.mp_undo = None, []
-            self.maps_load()
-            if mid is not None:
-                self.after(1500, lambda: self.map_open(mid))
         if self.db:
             self.load_db(self.db_dir, self.db_lang)
         self.status.set("Changes discarded.")
@@ -1720,6 +1720,28 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.mp_entries_tc = {e.id: e for e in tc}
         self.maps_fill()
         self.status.set(f"{len(stu)} maps · pick one on the left")
+
+    def maps_refresh(self) -> None:
+        """After files were put back or replaced: the map page must work on what is in the files now, or its next
+        edits would never reach the save."""
+        if not getattr(self, "mp_entries_stu", None):
+            return
+        mid, mode = self.mp_id, self.mp_mode.get()
+        try:
+            got = [self._read_any(p) if os.path.isfile(p) else (p, 0, []) for p in (self.mp_stu_path, self.mp_tc_path)]
+        except Exception as e:  # noqa: BLE001
+            self.mp_entries_stu, self.mp_entries_tc, self.mp_scene = {}, {}, None
+            self.map_draw()
+            self.status.set(str(e))
+            return
+        self.mp_undo.clear()
+        self.mp_sel, self.mp_multi = None, []
+        self._done_maps(got, None)
+        if mid in self.mp_entries_stu:
+            self.map_open(mid)
+        else:
+            self.mp_id = self.mp_scene = self.mp_cells = None
+        self.map_mode(mode)
 
     def _map_name(self, mid: int) -> str:
         for r in self.db.get("maps", ([], []))[1] if self.db else []:
@@ -3795,6 +3817,7 @@ class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2M
         self.cache.clear()
         self.pending.clear()
         self.raw_files.clear()
+        self.maps_refresh()
         self.status.set("Mod pack applied: " + ", ".join(f"{k.split('/')[-1]} - {v}" for k, v in result.items()))
         if self.db:
             self.build_db()

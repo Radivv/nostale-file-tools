@@ -5186,6 +5186,31 @@ MSG_PL.update({'Dialog {} made. Give this number to an NPC in the server world.'
  '{} objects lined up - Ctrl + Z takes it back': 'Wyrównano obiektów: {} - Ctrl + Z cofa',
  '{} quests copied - your server must know them too': 'Skopiowano questów: {} - Twój serwer też musi je znać'})
 
+PL.update({'Fixed: map changes could be lost on saving when something else read the same file at that moment, or after changes were discarded or a mod pack was put on.': 'Naprawione: '
+                                                                                                                                                                'zmiany '
+                                                                                                                                                                'na '
+                                                                                                                                                                'mapie '
+                                                                                                                                                                'mogły '
+                                                                                                                                                                'przepaść '
+                                                                                                                                                                'przy '
+                                                                                                                                                                'zapisie, '
+                                                                                                                                                                'gdy '
+                                                                                                                                                                'coś '
+                                                                                                                                                                'innego '
+                                                                                                                                                                'czytało '
+                                                                                                                                                                'wtedy '
+                                                                                                                                                                'ten '
+                                                                                                                                                                'sam '
+                                                                                                                                                                'plik, '
+                                                                                                                                                                'albo '
+                                                                                                                                                                'po '
+                                                                                                                                                                'odrzuceniu '
+                                                                                                                                                                'zmian '
+                                                                                                                                                                'lub '
+                                                                                                                                                                'nałożeniu '
+                                                                                                                                                                'paczki.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
