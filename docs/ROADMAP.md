@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.18.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.19.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -114,16 +114,16 @@ Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = �
 
 ## Etap 7 - questy, dialogi, fabuła
 
-76. ⭐🟡 Linie questów jako drzewko (kolejność, rozgałęzienia).
-77. 🟡 Kreator questów rozmowy i „idź do miejsca” (są: polowanie i przyniesienie).
-78. 🟢 Edytor nagród questów z nazwami przedmiotów.
-79. 🟡 Kreator dialogu NPC od zera prosto z drzewka.
-80. 🟢 Sprawdzenie dialogów: przyciski prowadzące donikąd, puste strony.
+76. ✅ ⭐🟡 Linie questów jako drzewko (kolejność, rozgałęzienia).
+77. ✅ 🟡 Kreator questów rozmowy i „idź do miejsca” (są: polowanie i przyniesienie).
+78. ✅ 🟢 Edytor nagród questów z nazwami przedmiotów.
+79. ✅ 🟡 Kreator dialogu NPC od zera prosto z drzewka.
+80. ✅ 🟢 Sprawdzenie dialogów: przyciski prowadzące donikąd, puste strony.
 81. 🟡 Edytor aktów i scenariusza (tutorial) z podglądem.
-82. 🟢 Kopiowanie całej linii questów pod nowe numery.
-83. 🟢 Lista questów według poziomu - czy każdy poziom ma questy.
+82. ✅ 🟢 Kopiowanie całej linii questów pod nowe numery.
+83. ✅ 🟢 Lista questów według poziomu - czy każdy poziom ma questy.
 84. 🟡 Edytor questów dziennych i tygodniowych.
-85. 🟢 Podgląd okna questa tak, jak w grze (tytuł, zadanie, nagroda).
+85. ✅ 🟢 Podgląd okna questa tak, jak w grze (tytuł, zadanie, nagroda).
 86. 🟡 Podpinanie questa do NPC w świecie serwera jednym kliknięciem.
 
 ---
@@ -131,20 +131,20 @@ Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = �
 ## Etap 8 - mapy
 
 87. ⭐🟡 Minimapa: obrazek minimapy z mapy i wstawienie do klienta (jeśli format pozwoli).
-88. 🟡 Zaznaczanie wielu obiektów prostokątem, przesuwanie i obracanie grupy.
-89. 🟢 Lista obiektów mapy z wyszukiwarką.
-90. 🟡 Pędzel obiektów: rozsiewa drzewa / kamienie losowo w obszarze.
-91. 🟡 Warstwy: tylko drzewa / tylko budynki / tylko teren.
+88. ✅ 🟡 Zaznaczanie wielu obiektów prostokątem, przesuwanie i obracanie grupy.
+89. ✅ 🟢 Lista obiektów mapy z wyszukiwarką.
+90. ✅ 🟡 Pędzel obiektów: rozsiewa drzewa / kamienie losowo w obszarze.
+91. ✅ 🟡 Warstwy: tylko drzewa / tylko budynki / tylko teren.
 92. 🔴 Podgląd mapy w 3D z kamerą.
-93. 🟢 Duży PNG mapy z opisami portali i NPC (do instrukcji dla graczy).
+93. ✅ 🟢 Duży PNG mapy z opisami portali i NPC (do instrukcji dla graczy).
 94. 🟡 Kopiowanie całej mapy z obiektami między klientami.
 95. 🟡 Mapa świata: punkty i połączenia.
-96. 🟢 Lustrzane kopie fragmentów pól do chodzenia (bez obiektów).
-97. 🟡 Wyrównanie obiektów do siatki i do siebie (równe rzędy płotów, drzew).
-98. 🟢 Ulubione obiekty: własna paleta najczęściej wstawianych modeli.
-99. 🟡 Światło i mgła: gotowe ustawienia (dzień, noc, zima, burza).
-100. 🟢 Statystyki mapy: ile obiektów, ile modeli, ile pól do chodzenia.
-101. 🟡 Automatyczne pola do chodzenia z obiektów (dla nowej mapy od zera).
+96. ✅ 🟢 Lustrzane kopie fragmentów pól do chodzenia (bez obiektów).
+97. ✅ 🟡 Wyrównanie obiektów do siatki i do siebie (równe rzędy płotów, drzew).
+98. ✅ 🟢 Ulubione obiekty: własna paleta najczęściej wstawianych modeli.
+99. ✅ 🟡 Światło i mgła: gotowe ustawienia (dzień, noc, zima, burza).
+100. ✅ 🟢 Statystyki mapy: ile obiektów, ile modeli, ile pól do chodzenia.
+101. ✅ 🟡 Automatyczne pola do chodzenia z obiektów (dla nowej mapy od zera).
 102. 🔴 Własny teren mapy (nie tylko obiekty) - zależy od formatu.
 
 ---

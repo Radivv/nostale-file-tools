@@ -101,7 +101,7 @@ def check(kind: str, dat: DatFile, vnums: list[str], langs: dict[str, LangFile],
             q = gameedit.quest(rec)
             if not q["prizes"]:
                 out.append(row(WARNING, "No prize", kind, v, f"gives no prize"))
-            if q["next_quest"] > 0 and str(q["next_quest"]) not in dat.index:
+            if q["next_quest"] > 0 and q["next_quest"] != 9999 and str(q["next_quest"]) not in dat.index:
                 out.append(row(ERROR, "Broken quest chain", kind, v, f"next quest {q['next_quest']} "
                                                                        f"does not exist"))
             if q["level_min"] > q["level_max"] > 0:

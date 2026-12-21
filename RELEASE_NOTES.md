@@ -1,5 +1,19 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.19.0 (road map stages 7 and 8):
+
+- **Fixed:** the place a quest points at was read as map, x, y; the game keeps **x, y, map**. If you changed a quest
+  target with an older version, check it again. In "bring" quests the second number is the NPC who wants the item,
+  not the monster that drops it.
+- **Quest lines**: every line with its quests in order, put a quest in, take one out, copy a whole line under new
+  numbers (the links inside point to the copies). A quest **like the player sees it** with goal, prizes, map arrow and
+  what the NPC says; which **levels** have no new quests. New quest kinds in the wizard: collect from a monster,
+  talk to an NPC, go to a place. New quests no longer take over the dialogs of the quest they were copied from.
+- **NPC dialogs as simple text**, also starting from an existing one, and a **check of all dialogs**.
+- **Maps**: select with a box, turn a group, line objects up, favourite objects for every map, light and fog moods or
+  the light of another map, show only trees / houses / ground, numbers of a map, mirrored walk grid.
+- Letters a language file cannot hold lose their mark instead of becoming "?".
+
 New in 3.18.0 (road map stages 4 and 5):
 
 - **What is inside a box**: random prizes with chances, items given together, a test of 1000 openings; kept in the

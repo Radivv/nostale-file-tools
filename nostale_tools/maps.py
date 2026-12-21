@@ -671,6 +671,108 @@ def cells_put(cells: "Cells", piece: tuple[int, int, bytes], x: int, y: int) -> 
     return n
 
 
+def cells_mirror(piece: tuple[int, int, bytes], how: str) -> tuple[int, int, bytes]:
+    """A cut piece of walk grid with left and right ("x") or top and bottom ("y") swapped."""
+    w, h, data = piece
+    rows = [data[y * w:(y + 1) * w] for y in range(h)]
+    return w, h, b"".join([r[::-1] for r in rows] if how == "x" else rows[::-1])
+
+
+# ---------------------------------------------------------------- groups of objects
+def node_bytes(n: "Node") -> bytes:
+    """One object without what hangs below it, as the file keeps it."""
+    m = copy.deepcopy(n)
+    m.children = []
+    out = bytearray()
+    _write_nodes([m], out)
+    return bytes(out)
+
+
+def node_from(data: bytes) -> "Node":
+    out: list = []
+    _read_nodes(data, 0, out)
+    return out[0]
+
+
+def turn_group(scene: "Scene", objs: list, degrees: float) -> None:
+    """Turn objects [(node, chain)] together around their common middle."""
+    cx = sum(n.pos[0] for n, _ in objs) / len(objs)
+    cz = sum(n.pos[2] for n, _ in objs) / len(objs)
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    for n, chain in objs:
+        x, y, z = n.pos
+        dx, dz = x - cx, z - cz
+        scene.rotate_y(n, chain, degrees)
+        scene.set_pos(n, chain, cx + dx * c + dz * s, y, cz - dx * s + dz * c)
+
+
+def heading(n: "Node") -> float:
+    """Where an object faces, in degrees around the vertical axis."""
+    x, y, z, w = (v / 32768 for v in n.quat)
+    return math.degrees(math.atan2(2 * (w * y + x * z), 1 - 2 * (y * y + x * x)))
+
+
+def line_up(scene: "Scene", objs: list, how: str) -> int:
+    """Bring objects [(node, chain)] into order: "row" (same z), "column" (same x), "even" (equal gaps along the
+    longer side), "grid" (onto the cells), "facing" and "size" (like the first)."""
+    first = objs[0][0]
+    if how in ("row", "column"):
+        mid = sum(n.pos[2 if how == "row" else 0] for n, _ in objs) / len(objs)
+        for n, ch in objs:
+            x, y, z = n.pos
+            scene.set_pos(n, ch, x if how == "row" else mid, y, mid if how == "row" else z)
+    elif how == "even":
+        xs, zs = [n.pos[0] for n, _ in objs], [n.pos[2] for n, _ in objs]
+        k = 0 if max(xs) - min(xs) >= max(zs) - min(zs) else 2
+        order = sorted(objs, key=lambda t: t[0].pos[k])
+        a, b = order[0][0].pos, order[-1][0].pos
+        for i, (n, ch) in enumerate(order):
+            f = i / (len(order) - 1)
+            scene.set_pos(n, ch, a[0] + (b[0] - a[0]) * f, n.pos[1], a[2] + (b[2] - a[2]) * f)
+    elif how == "grid":
+        for n, ch in objs:
+            x, y, z = n.pos
+            scene.set_pos(n, ch, round(x * CELLS_PER_UNIT) / CELLS_PER_UNIT, y,
+                          round(z * CELLS_PER_UNIT) / CELLS_PER_UNIT)
+    elif how == "facing":
+        want = heading(first)
+        for n, ch in objs[1:]:
+            scene.rotate_y(n, ch, want - heading(n))
+    elif how == "size":
+        if first.kind < 2:
+            return 0
+        for n, ch in objs[1:]:
+            scene.set_scale(n, ch, first.scale)
+    scene.changed = True
+    return len(objs)
+
+
+# ---------------------------------------------------------------- light
+# name: (label, shadow colour, sun colour, fog colour, how far one sees compared with now)
+MOODS = {"day": ("Day (the usual light of the game)", (102, 102, 102), (255, 255, 255), (0, 0, 0), 1.0),
+         "morning": ("Morning", (120, 105, 110), (255, 226, 190), (232, 200, 176), 1.1),
+         "evening": ("Evening", (110, 72, 84), (255, 178, 120), (150, 84, 70), 1.0),
+         "night": ("Night", (48, 56, 98), (96, 112, 168), (12, 16, 36), 0.9),
+         "winter": ("Winter", (134, 146, 166), (236, 244, 255), (214, 226, 240), 0.9),
+         "storm": ("Storm", (76, 82, 92), (146, 154, 168), (70, 76, 88), 0.75),
+         "cave": ("Cave", (58, 48, 44), (150, 124, 98), (14, 10, 8), 0.7)}
+
+
+def set_mood(scene: "Scene", mood: str) -> None:
+    _, scene.ambient, scene.diffuse, scene.fog_color, k = MOODS[mood]
+    a, b = scene.fog
+    scene.fog = (round(a * k), round(b * k))
+
+
+def copy_light(src: "Scene", dst: "Scene") -> None:
+    dst.ambient, dst.diffuse, dst.fog_color, dst.fog = src.ambient, src.diffuse, src.fog_color, src.fog
+    dst.changed = True
+
+
+def is_safe(v: int) -> bool:
+    return bool(v & NO_AGGRO)
+
+
 def shape_cells(shape: str, x0: int, y0: int, x1: int, y1: int) -> list[tuple[int, int]]:
     """Cells of a rectangle, filled circle (ellipse in the box) or line between two cells."""
     if shape == "line":

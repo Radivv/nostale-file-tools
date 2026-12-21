@@ -192,6 +192,21 @@ class DatFile:
         self._index()
 
 
+def plain(text: str, encoding: str) -> str:
+    """The text with letters a language file cannot hold written without their marks (Polish z for a dotted one)."""
+    import unicodedata
+    out = []
+    for ch in text:
+        try:
+            ch.encode(encoding)
+            out.append(ch)
+        except UnicodeEncodeError:
+            base = {"\u0142": "l", "\u0141": "L", "\u0111": "d", "\u0110": "D", "\u0131": "i"}.get(ch) or "".join(
+                c for c in unicodedata.normalize("NFKD", ch) if not unicodedata.combining(c))
+            out.append(base.encode(encoding, "replace").decode(encoding) if base else "?")
+    return "".join(out)
+
+
 class LangFile:
     def __init__(self, data: bytes, encoding: str = "cp1252") -> None:
         self.lines = data.decode("latin-1").split(SEP)

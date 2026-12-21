@@ -10,7 +10,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import analysis, bulk, gameedit, i18n, pixels, snapshot, splash, typos, zlibnos
+from . import datedit, analysis, bulk, gameedit, i18n, pixels, snapshot, splash, typos, zlibnos
 from .extras import parse_numbers, picture_number
 from .i18n import M, T
 
@@ -46,7 +46,7 @@ class Edit2Mixin:
         out = []
         for group in (self.TOOLS, self.MORE_TOOLS, self.DB_TOOLS, self.EXTRA_TOOLS, self.REPORT_TOOLS,
                       self.REPORT2_TOOLS, self.CLIENT_TOOLS, self.FONT_TOOLS, self.EDIT2_TOOLS, self.PROGRAM_TOOLS,
-                      self.STAGE2_TOOLS, self.STAGE4_TOOLS):
+                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS):
             for t in group:
                 if t is not None and hasattr(self, t[1]):
                     out.append((t[0], getattr(self, t[1])))
@@ -297,7 +297,7 @@ class Edit2Mixin:
                 try:
                     lf.set(f"zts{k}e", text)
                 except UnicodeEncodeError:
-                    lf.set(f"zts{k}e", text.encode("ascii", "replace").decode())
+                    lf.set(f"zts{k}e", datedit.plain(text, lf.encoding))
             if desc_key:
                 lf.copy(desc_key, f"zts{k + 1}e")
             self.mark_dirty(lp, f"name of new {kind} {new}")
@@ -948,27 +948,31 @@ class Edit2Mixin:
         return done
 
     # ------------------------------------------------------------------ 3: quest wizard
-    QUEST_KINDS = {"hunt": 1, "bring": 4}
+    QUEST_KINDS = {"hunt": 1, "bring": 4, "collect": 17, "talk": 12, "goto": 19}
 
     def make_quest(self, kind: str, target: int, amount: int, level_from: int, level_to: int, name: str,
-                   description: str, dropper: int = -1, next_quest: int = -1, prizes: list[int] | None = None,
-                   number: int | None = None) -> int:
-        """A new quest from an existing one of the same type; returns its number."""
+                   description: str, second: int = -1, next_quest: int = -1, prizes: list[int] | None = None,
+                   number: int | None = None, place: tuple[int, int, int] | None = None) -> int:
+        """A new quest from an existing one of the same type; returns its number.
+        target / second: hunt = monster; bring = item, NPC who wants it; collect = item, monster that has it;
+        talk = NPC; goto = nothing. place = (map, x, y) the quest arrow points at (goto: where to go)."""
         qtype = self.QUEST_KINDS[kind]
         path, dat = self.dat_file(self.kind_file("quest"))
         template = None
         for v in dat.vnums():
-            try:
-                _, s = gameedit.values("quest", dat, v)
-            except Exception:  # noqa: BLE001
-                continue
-            if s.get("quest_type") == qtype:
+            rec = dat.record(v)
+            if (rec.get("VNUM") or [0, 0])[1:2] == [str(qtype)] and len(dat.lines_of(v, "DATA")) == 1 \
+                    and all(rec.get(k) for k in ("TALK", "TARGET", "PRIZE", "LINK")):
                 template = v
                 break
         if template is None:
             raise ValueError("no quest of this type to start from")
+        if kind == "goto" and not place:
+            raise ValueError("a quest to go somewhere needs a map and a cell")
         taken = {int(x) for x in dat.index if str(x).lstrip("-").isdigit()}
-        new = number if number is not None and number not in taken else max(taken) + 1
+        # numbers from 9000 are family missions and achievements - a new quest goes below them
+        free = max((x for x in taken if x < 9000), default=0) + 1
+        new = number if number is not None and number not in taken else free if free < 9000 else max(taken) + 1
         self.copy_record("quest", template, new, rename=lambda _lc, _old: name)
         rec = dat.record(new)
         _, desc_key = gameedit.text_keys("quest", rec)
@@ -979,13 +983,20 @@ class Edit2Mixin:
                     try:
                         lf.set(desc_key, description)
                     except UnicodeEncodeError:
-                        lf.set(desc_key, description.encode("ascii", "replace").decode())
+                        lf.set(desc_key, datedit.plain(description, lf.encoding))
+        # what belongs to the quest it was copied from: its dialogs, its line, the quest it needs, its arrow
+        for key, cols in (("TALK", range(2, 6)), ("VNUM", range(5, 8)), ("TARGET", range(2, 5))):
+            for c in cols:
+                if c - 2 < len(rec.get(key) or []):
+                    dat.set(new, key, c, -1)
         fields, old = gameedit.values("quest", dat, new)
-        want = {"level_min": level_from, "level_max": level_to, "next_quest": next_quest, "goal_1": target}
-        if kind == "hunt":
-            want.update(goal_2=amount, goal_3=amount, goal_4=-1)
-        else:
-            want.update(goal_2=dropper, goal_3=amount, goal_4=amount)
+        want = {"level_min": level_from, "level_max": level_to, "next_quest": next_quest}
+        data = {"hunt": (target, amount, amount, -1), "bring": (target, second, amount, amount),
+                "collect": (second, target, amount, 1000), "talk": (target, -1, -1, -1),
+                "goto": (*(place or (0, 0, 0)), -1)}[kind]
+        want.update({f"goal_{i + 1}": x for i, x in enumerate(data)})
+        if place:
+            want.update(target_map=place[0], target_x=place[1], target_y=place[2])
         if prizes is not None:
             for i in range(4):
                 want[f"prize_{i + 1}"] = prizes[i] if i < len(prizes) else -1
@@ -997,65 +1008,94 @@ class Edit2Mixin:
     def open_quest_wizard(self):
         if not self._need_db():
             return None
-        win = self.tool_window("New quest step by step", "620x560")
+        win = self.tool_window("New quest step by step", "700x640")
         tk.Label(win, text=T("New quest step by step"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
             anchor="w", padx=16, pady=(12, 0))
-        tk.Label(win, text=T("Hunting: kill a number of one monster. Bringing: bring a number of an item (that a "
-                             "monster drops). The quest is copied from one of the same kind in the game, so the "
-                             "client shows it right. Your server must know the new quest too."), bg=G.BG, fg=G.DIM,
-                 font=(G.UI, 9), wraplength=580, justify="left").pack(anchor="w", padx=16)
+        tk.Label(win, text=T("Choose what the player has to do and fill in the rest. The quest is copied from one of "
+                             "the same kind in the game, so the client shows it right. Your server must know the new "
+                             "quest too."), bg=G.BG, fg=G.DIM, font=(G.UI, 9), wraplength=660, justify="left").pack(
+            anchor="w", padx=16)
         form = self.card(win)
         form.pack(fill="x", padx=16, pady=10)
-        kinds = {T("Hunting"): "hunt", T("Bringing"): "bring"}
-        v = {k: tk.StringVar() for k in ("kind", "target", "dropper", "amount", "lo", "hi", "name", "desc",
+        kinds = {T("Hunting"): "hunt", T("Bringing"): "bring", T("Collecting from a monster"): "collect",
+                 T("Talking to an NPC"): "talk", T("Going to a place"): "goto"}
+        v = {k: tk.StringVar() for k in ("kind", "target", "second", "amount", "place", "lo", "hi", "name", "desc",
                                           "next", "prizes", "number")}
         v["kind"].set(T("Hunting"))
         v["amount"].set("10")
         v["lo"].set("1")
         v["hi"].set("99")
         v["next"].set("-1")
-        rows = (("kind", "What to do"), ("target", "Monster number (hunting) or item number (bringing)"),
-                ("dropper", "Bringing: monster that drops the item"), ("amount", "How many"),
+        rows = (("kind", "What to do"), ("target", ""), ("second", ""), ("amount", "How many"), ("place", ""),
                 ("lo", "Level from"), ("hi", "Level to"), ("name", "Title (the quest line, above the task)"),
                 ("desc", "Task (what the player reads, e.g. Hunt 12 foxes!)"),
                 ("next", "Next quest (-1 = none)"), ("prizes", "Prize numbers (empty = as the model quest)"),
                 ("number", "Quest number (empty = next free)"))
+        labels, boxes = {}, {}
         for r, (key, label) in enumerate(rows):
-            tk.Label(form, text=T(label), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w",
-                                                                                   padx=12, pady=3)
+            labels[key] = tk.Label(form, text=T(label) if label else "", bg=G.PANEL, fg=G.DIM, font=(G.UI, 9))
+            labels[key].grid(row=r, column=0, sticky="w", padx=12, pady=3)
             if key == "kind":
-                ttk.Combobox(form, textvariable=v[key], values=list(kinds), state="readonly", width=14).grid(
-                    row=r, column=1, sticky="w")
+                boxes[key] = ttk.Combobox(form, textvariable=v[key], values=list(kinds), state="readonly", width=26)
             else:
-                ttk.Entry(form, textvariable=v[key], width=36).grid(row=r, column=1, sticky="w")
+                boxes[key] = ttk.Entry(form, textvariable=v[key], width=36)
+            boxes[key].grid(row=r, column=1, sticky="w")
         hint = tk.Label(win, text="", bg=G.BG, fg=G.ACCENT, font=(G.UI, 9), anchor="w")
         hint.pack(fill="x", padx=16)
+        words = {"hunt": ("Monster number", "", "Where (map x y, may stay empty)"),
+                 "bring": ("Item number", "NPC who wants it (number)", "Where (map x y, may stay empty)"),
+                 "collect": ("Item number", "Monster that has it (number)", "Where (map x y, may stay empty)"),
+                 "talk": ("NPC to talk to (number)", "", "Where (map x y, may stay empty)"),
+                 "goto": ("", "", "Where to go (map x y)")}
+
+        def change_kind(*_):
+            kind = kinds.get(v["kind"].get(), "hunt")
+            for key, label in zip(("target", "second", "place"), words[kind]):
+                for w in (labels[key], boxes[key]):
+                    w.grid() if label else w.grid_remove()
+                labels[key].configure(text=T(label) if label else "")
+            for w in (labels["amount"], boxes["amount"]):
+                w.grid_remove() if kind in ("talk", "goto") else w.grid()
+            show_target()
 
         def show_target(*_):
-            try:
-                n = int(v["target"].get())
-            except ValueError:
-                hint.configure(text="")
-                return
-            name = self._mname(n) if kinds.get(v["kind"].get()) == "hunt" else self._iname(n)
-            hint.configure(text=f"→ {name}")
+            kind = kinds.get(v["kind"].get(), "hunt")
+            out = []
+            for key, item in (("target", kind in ("bring", "collect")), ("second", False)):
+                t = v[key].get().strip()
+                if t.isdigit() and words[kind][0 if key == "target" else 1]:
+                    out.append(self._iname(t) if item else self._mname(t))
+            hint.configure(text="→ " + "  ·  ".join(out) if out else "")
 
         def go():
             try:
                 num = lambda k, d=None: int(v[k].get()) if v[k].get().strip() else d  # noqa: E731
+                kind = kinds.get(v["kind"].get(), "hunt")
                 prizes = parse_numbers(v["prizes"].get()) if v["prizes"].get().strip() else None
-                new = self.make_quest(kinds.get(v["kind"].get(), "hunt"), num("target"), num("amount", 1),
-                                      num("lo", 1), num("hi", 99), v["name"].get().strip() or T("New quest"),
-                                      v["desc"].get().strip(), num("dropper", -1), num("next", -1), prizes,
-                                      num("number"))
+                spot = [int(x) for x in re.findall(r"\d+", v["place"].get())]
+                if len(spot) not in (0, 3):
+                    raise ValueError("write the place as three numbers: map x y")
+                known = {"monster": set(self.dat_file(self.kind_file("monster"))[1].index),
+                         "item": set(self.dat_file(self.kind_file("item"))[1].index)}
+                for key, what in (("target", "item" if kind in ("bring", "collect") else "monster"),
+                                  ("second", "monster")):
+                    if words[kind][0 if key == "target" else 1] and str(num(key)) not in known[what]:
+                        raise ValueError(f"{what} {v[key].get() or '-'} does not exist")
+                new = self.make_quest(kind, num("target", -1), num("amount", 1), num("lo", 1), num("hi", 99),
+                                      v["name"].get().strip() or T("New quest"), v["desc"].get().strip(),
+                                      num("second", -1), num("next", -1), prizes, num("number"),
+                                      tuple(spot) if spot else None)
             except (ValueError, TypeError) as e:
                 messagebox.showerror("Quest", M(f"Check the numbers.\n\n{e}"), parent=win)
                 return None
             win.destroy()
+            self.refresh_records("quest", [new])
             self.jump("quests", str(new))
             return new
         v["target"].trace_add("write", show_target)
-        v["kind"].trace_add("write", show_target)
+        v["second"].trace_add("write", show_target)
+        v["kind"].trace_add("write", change_kind)
+        change_kind()
         self.button(win, "Make the quest", go, "ok", "Accent.TButton").pack(anchor="e", padx=16, pady=10)
         win.go, win.v = go, v
         return win

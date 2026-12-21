@@ -4712,6 +4712,480 @@ MSG_PL.update({"'{}': write the skill number and the chance in %": '„{}”: na
 PL.update({'How much': 'Ile'})
 MSG_PL.update({})
 
+PL.update({'Add the marked object…': 'Dodaj zaznaczony obiekt…',
+ 'All as big as the first': 'Wszystkie tak duże jak pierwszy',
+ 'All facing the same way as the first': 'Wszystkie zwrócone jak pierwszy',
+ 'Animated objects': 'Obiekty animowane',
+ 'Back': 'Wróć',
+ 'Bring items': 'Przynieś przedmioty',
+ 'Buttons that lead nowhere, missing texts, empty pages and pages no button opens (some of those are opened by the server). Double-click shows the dialog as a tree.': 'Przyciski '
+                                                                                                                                                                       'prowadzące '
+                                                                                                                                                                       'donikąd, '
+                                                                                                                                                                       'brakujące '
+                                                                                                                                                                       'teksty, '
+                                                                                                                                                                       'puste '
+                                                                                                                                                                       'strony '
+                                                                                                                                                                       'i '
+                                                                                                                                                                       'strony, '
+                                                                                                                                                                       'których '
+                                                                                                                                                                       'nie '
+                                                                                                                                                                       'otwiera '
+                                                                                                                                                                       'żaden '
+                                                                                                                                                                       'przycisk '
+                                                                                                                                                                       '(część '
+                                                                                                                                                                       'z '
+                                                                                                                                                                       'nich '
+                                                                                                                                                                       'otwiera '
+                                                                                                                                                                       'serwer). '
+                                                                                                                                                                       'Podwójne '
+                                                                                                                                                                       'kliknięcie '
+                                                                                                                                                                       'pokazuje '
+                                                                                                                                                                       'dialog '
+                                                                                                                                                                       'jako '
+                                                                                                                                                                       'drzewko.',
+ 'By how many degrees?': 'O ile stopni?',
+ 'Catch a monster': 'Złap potwora',
+ 'Cave': 'Jaskinia',
+ 'Check all NPC dialogs': 'Sprawdź wszystkie dialogi NPC',
+ 'Check all NPC dialogs…': 'Sprawdź wszystkie dialogi NPC…',
+ 'Choose what the player has to do and fill in the rest. The quest is copied from one of the same kind in the game, so the client shows it right. Your server must know the new quest too.': 'Wybierz, '
+                                                                                                                                                                                             'co '
+                                                                                                                                                                                             'gracz '
+                                                                                                                                                                                             'ma '
+                                                                                                                                                                                             'zrobić, '
+                                                                                                                                                                                             'i '
+                                                                                                                                                                                             'wypełnij '
+                                                                                                                                                                                             'resztę. '
+                                                                                                                                                                                             'Quest '
+                                                                                                                                                                                             'powstaje '
+                                                                                                                                                                                             'z '
+                                                                                                                                                                                             'kopii '
+                                                                                                                                                                                             'questa '
+                                                                                                                                                                                             'tego '
+                                                                                                                                                                                             'samego '
+                                                                                                                                                                                             'rodzaju '
+                                                                                                                                                                                             'z '
+                                                                                                                                                                                             'gry, '
+                                                                                                                                                                                             'więc '
+                                                                                                                                                                                             'klient '
+                                                                                                                                                                                             'pokaże '
+                                                                                                                                                                                             'go '
+                                                                                                                                                                                             'dobrze. '
+                                                                                                                                                                                             'Twój '
+                                                                                                                                                                                             'serwer '
+                                                                                                                                                                                             'też '
+                                                                                                                                                                                             'musi '
+                                                                                                                                                                                             'znać '
+                                                                                                                                                                                             'nowy '
+                                                                                                                                                                                             'quest.',
+ 'Click an object on the map first.': 'Najpierw kliknij obiekt na mapie.',
+ 'Collect from a monster': 'Zbierz z potwora',
+ 'Collect from any monster': 'Zbieranie z dowolnych potworów',
+ 'Collect in a raid': 'Zbieranie w rajdzie',
+ 'Collect in a time-space': 'Zbieranie w czasoprzestrzeni',
+ 'Collect on the map': 'Zbierz na mapie',
+ 'Collecting from a monster': 'Zbieranie z potwora',
+ 'Copy the line': 'Kopiuj linię',
+ 'Copy the line…': 'Kopiuj linię…',
+ 'Day (the usual light of the game)': 'Dzień (zwykłe światło gry)',
+ 'Defeat enemies': 'Pokonaj wrogów',
+ 'Dialog as a tree…': 'Dialog jako drzewko…',
+ 'Dialog at the end (-1 = none)': 'Dialog na końcu (-1 = brak)',
+ 'Dialog at the start (-1 = none)': 'Dialog na początku (-1 = brak)',
+ 'Dialog number (empty = next free)': 'Numer dialogu (puste = następny wolny)',
+ 'Different models': 'Różne modele',
+ 'Drag on an empty place: select with a box.\nCtrl + click: several objects.\nShift + drag: measure.': 'Przeciągnij '
+                                                                                                       'po '
+                                                                                                       'pustym '
+                                                                                                       'miejscu: '
+                                                                                                       'zaznacz '
+                                                                                                       'ramką.\n'
+                                                                                                       'Ctrl '
+                                                                                                       '+ '
+                                                                                                       'klik: '
+                                                                                                       'kilka '
+                                                                                                       'obiektów.\n'
+                                                                                                       'Shift '
+                                                                                                       '+ '
+                                                                                                       'przeciągnij: '
+                                                                                                       'miarka.',
+ 'End of a line': 'Koniec linii',
+ 'Even gaps between them': 'Równe odstępy',
+ 'Evening': 'Wieczór',
+ 'Everything': 'Wszystko',
+ 'Examine something': 'Zbadaj coś',
+ 'Favourite objects': 'Ulubione obiekty',
+ 'Favourite objects…': 'Ulubione obiekty…',
+ 'Finish a time-space': 'Ukończ czasoprzestrzeń',
+ 'First new number:': 'Pierwszy nowy numer:',
+ 'Fixed: the place a quest points at was read as map, x, y - the game keeps x, y, map. If you changed a quest target with an older version, check it again.': 'Naprawione: '
+                                                                                                                                                              'miejsce, '
+                                                                                                                                                              'na '
+                                                                                                                                                              'które '
+                                                                                                                                                              'wskazuje '
+                                                                                                                                                              'quest, '
+                                                                                                                                                              'było '
+                                                                                                                                                              'czytane '
+                                                                                                                                                              'jako '
+                                                                                                                                                              'mapa, '
+                                                                                                                                                              'x, '
+                                                                                                                                                              'y '
+                                                                                                                                                              '- '
+                                                                                                                                                              'gra '
+                                                                                                                                                              'trzyma '
+                                                                                                                                                              'x, '
+                                                                                                                                                              'y, '
+                                                                                                                                                              'mapa. '
+                                                                                                                                                              'Jeśli '
+                                                                                                                                                              'zmieniałeś '
+                                                                                                                                                              'cel '
+                                                                                                                                                              'questa '
+                                                                                                                                                              'w '
+                                                                                                                                                              'starszej '
+                                                                                                                                                              'wersji, '
+                                                                                                                                                              'sprawdź '
+                                                                                                                                                              'go '
+                                                                                                                                                              'jeszcze '
+                                                                                                                                                              'raz.',
+ 'Go to a place': 'Idź w miejsce',
+ 'Going to a place': 'Dojście w miejsce',
+ 'Goodbye': 'Do widzenia',
+ 'Ground, water and paths': 'Grunt, woda i ścieżki',
+ 'Hand over items': 'Oddaj przedmioty',
+ 'Hello! What brings you here?': 'Witaj! Co cię tu sprowadza?',
+ 'Houses and rocks': 'Domy i skały',
+ 'Hunt monsters': 'Polowanie na potwory',
+ 'It is a quiet village.': 'To spokojna wioska.',
+ 'Left and right swapped': 'Lewa z prawą',
+ 'Light and fog changed - Ctrl + Z takes it back. The picture of the map here does not show light; look at it in the game.': 'Światło '
+                                                                                                                             'i '
+                                                                                                                             'mgła '
+                                                                                                                             'zmienione '
+                                                                                                                             '- '
+                                                                                                                             'Ctrl '
+                                                                                                                             '+ '
+                                                                                                                             'Z '
+                                                                                                                             'cofa. '
+                                                                                                                             'Obraz '
+                                                                                                                             'mapy '
+                                                                                                                             'tutaj '
+                                                                                                                             'nie '
+                                                                                                                             'pokazuje '
+                                                                                                                             'światła; '
+                                                                                                                             'obejrzyj '
+                                                                                                                             'to '
+                                                                                                                             'w '
+                                                                                                                             'grze.',
+ 'Light and fog…': 'Światło i mgła…',
+ 'Light of another map': 'Światło z innej mapy',
+ 'Like the player sees it': 'Tak, jak widzi gracz',
+ 'Line up…': 'Wyrównaj…',
+ 'Make an item': 'Wytwórz przedmiot',
+ 'Make the dialog': 'Zrób dialog',
+ 'Map number:': 'Numer mapy:',
+ 'Maps: select with a box, turn and line up a group, favourite objects, light and fog moods, show only trees or houses, numbers of a map, mirrored walk grid.': 'Mapy: '
+                                                                                                                                                                'zaznaczanie '
+                                                                                                                                                                'ramką, '
+                                                                                                                                                                'obracanie '
+                                                                                                                                                                'i '
+                                                                                                                                                                'wyrównywanie '
+                                                                                                                                                                'grupy, '
+                                                                                                                                                                'ulubione '
+                                                                                                                                                                'obiekty, '
+                                                                                                                                                                'nastroje '
+                                                                                                                                                                'światła '
+                                                                                                                                                                'i '
+                                                                                                                                                                'mgły, '
+                                                                                                                                                                'pokazywanie '
+                                                                                                                                                                'samych '
+                                                                                                                                                                'drzew '
+                                                                                                                                                                'lub '
+                                                                                                                                                                'domów, '
+                                                                                                                                                                'liczby '
+                                                                                                                                                                'o '
+                                                                                                                                                                'mapie, '
+                                                                                                                                                                'lustrzane '
+                                                                                                                                                                'pola.',
+ 'Mirror the copied walk grid…': 'Odbij skopiowane pola…',
+ 'Monster that has it (number)': 'Potwór, który to ma (numer)',
+ 'Monsters (server world)': 'Potwory (świat serwera)',
+ 'Morning': 'Poranek',
+ 'NPC dialogs can be written as simple text, and all of them can be checked at once.': 'Dialogi NPC można '
+                                                                                       'pisać jako zwykły '
+                                                                                       'tekst i sprawdzić '
+                                                                                       'wszystkie naraz.',
+ 'NPC to talk to (number)': 'NPC do rozmowy (numer)',
+ 'NPC who wants it (number)': 'NPC, który tego chce (numer)',
+ 'NPCs (server world)': 'NPC (świat serwera)',
+ 'Name for this object:': 'Nazwa dla tego obiektu:',
+ 'Needs this quest first (-1 = none)': 'Najpierw ten quest (-1 = żaden)',
+ 'New NPC dialog as text': 'Nowy dialog NPC jako tekst',
+ 'New NPC dialog as text…': 'Nowy dialog NPC jako tekst…',
+ 'Night': 'Noc',
+ 'Number of the quest to put behind the marked one:': 'Numer questa, który ma być za zaznaczonym:',
+ 'Numbers of the map': 'Liczby o mapie',
+ 'Numbers of the map…': 'Liczby o mapie…',
+ 'Objects you use often, for every map. Click one on the map and add it; double-click here puts it into the middle of the view.': 'Obiekty, '
+                                                                                                                                  'których '
+                                                                                                                                  'często '
+                                                                                                                                  'używasz, '
+                                                                                                                                  'na '
+                                                                                                                                  'każdą '
+                                                                                                                                  'mapę. '
+                                                                                                                                  'Kliknij '
+                                                                                                                                  'obiekt '
+                                                                                                                                  'na '
+                                                                                                                                  'mapie '
+                                                                                                                                  'i '
+                                                                                                                                  'dodaj '
+                                                                                                                                  'go; '
+                                                                                                                                  'podwójne '
+                                                                                                                                  'kliknięcie '
+                                                                                                                                  'tutaj '
+                                                                                                                                  'wstawia '
+                                                                                                                                  'go '
+                                                                                                                                  'na '
+                                                                                                                                  'środek '
+                                                                                                                                  'widoku.',
+ 'One column, top to bottom': 'Jedna kolumna, z góry na dół',
+ 'One row, left to right': 'Jeden rząd, od lewej do prawej',
+ 'Only this is shown now:': 'Teraz widać tylko:',
+ 'Onto the walk grid': 'Do kratek pól',
+ 'Pay gold': 'Zapłać złotem',
+ 'Pick a line on the left first.': 'Najpierw wybierz linię po lewej.',
+ 'Pick a quest of the line first.': 'Najpierw wybierz quest z linii.',
+ 'Placed in the middle of the view - drag it into place.': 'Wstawiono na środku widoku - przeciągnij na '
+                                                           'miejsce.',
+ 'Portals (server world)': 'Portale (świat serwera)',
+ 'Prizes': 'Nagrody',
+ 'Put a quest behind this one…': 'Wstaw quest za tym…',
+ 'Put on the map': 'Wstaw na mapę',
+ 'Quest like the player sees it': 'Quest tak, jak widzi go gracz',
+ 'Quest like the player sees it…': 'Quest tak, jak widzi go gracz…',
+ 'Quest lines': 'Linie questów',
+ 'Quest lines…': 'Linie questów…',
+ 'Quest number:': 'Numer questa:',
+ 'Quests and dialogs': 'Questy i dialogi',
+ 'Quests by level': 'Questy według poziomu',
+ 'Quests by level (gaps)': 'Questy według poziomu (luki)',
+ 'Quests by level (gaps)…': 'Questy według poziomu (luki)…',
+ 'Quests that follow each other. Pick a line on the left; on the right are its quests in order. Double-click opens a quest. Quests that split by class are listed one after the other.': 'Questy, '
+                                                                                                                                                                                         'które '
+                                                                                                                                                                                         'idą '
+                                                                                                                                                                                         'po '
+                                                                                                                                                                                         'sobie. '
+                                                                                                                                                                                         'Wybierz '
+                                                                                                                                                                                         'linię '
+                                                                                                                                                                                         'po '
+                                                                                                                                                                                         'lewej; '
+                                                                                                                                                                                         'po '
+                                                                                                                                                                                         'prawej '
+                                                                                                                                                                                         'są '
+                                                                                                                                                                                         'jej '
+                                                                                                                                                                                         'questy '
+                                                                                                                                                                                         'po '
+                                                                                                                                                                                         'kolei. '
+                                                                                                                                                                                         'Podwójne '
+                                                                                                                                                                                         'kliknięcie '
+                                                                                                                                                                                         'otwiera '
+                                                                                                                                                                                         'quest. '
+                                                                                                                                                                                         'Questy '
+                                                                                                                                                                                         'rozdzielone '
+                                                                                                                                                                                         'na '
+                                                                                                                                                                                         'klasy '
+                                                                                                                                                                                         'są '
+                                                                                                                                                                                         'wypisane '
+                                                                                                                                                                                         'jeden '
+                                                                                                                                                                                         'za '
+                                                                                                                                                                                         'drugim.',
+ 'Quests: lines in order (put in, take out, copy a whole line), a quest like the player sees it, levels without quests, and new quests to talk, collect or go somewhere.': 'Questy: '
+                                                                                                                                                                           'linie '
+                                                                                                                                                                           'po '
+                                                                                                                                                                           'kolei '
+                                                                                                                                                                           '(wstaw, '
+                                                                                                                                                                           'wyjmij, '
+                                                                                                                                                                           'skopiuj '
+                                                                                                                                                                           'całą '
+                                                                                                                                                                           'linię), '
+                                                                                                                                                                           'quest '
+                                                                                                                                                                           'tak, '
+                                                                                                                                                                           'jak '
+                                                                                                                                                                           'widzi '
+                                                                                                                                                                           'go '
+                                                                                                                                                                           'gracz, '
+                                                                                                                                                                           'poziomy '
+                                                                                                                                                                           'bez '
+                                                                                                                                                                           'questów '
+                                                                                                                                                                           'oraz '
+                                                                                                                                                                           'nowe '
+                                                                                                                                                                           'questy: '
+                                                                                                                                                                           'rozmowa, '
+                                                                                                                                                                           'zbieranie '
+                                                                                                                                                                           'i '
+                                                                                                                                                                           'dojście '
+                                                                                                                                                                           'w '
+                                                                                                                                                                           'miejsce.',
+ 'Remove': 'Usuń',
+ 'Safe zone cells': 'Pola bezpiecznej strefy',
+ 'Select at least two objects first (drag a box, or Ctrl + click).': 'Najpierw zaznacz co najmniej dwa '
+                                                                     'obiekty (przeciągnij ramkę albo Ctrl + '
+                                                                     'klik).',
+ 'Select objects first (drag a box, or Ctrl + click).': 'Najpierw zaznacz obiekty (przeciągnij ramkę albo '
+                                                        'Ctrl + klik).',
+ 'Selected objects': 'Zaznaczone obiekty',
+ 'Show an item': 'Pokaż przedmiot',
+ 'Show only a part…': 'Pokaż tylko część…',
+ 'Size in cells': 'Rozmiar w polach',
+ 'Small things': 'Drobne rzeczy',
+ 'Start from dialog number (may stay empty)': 'Zacznij od dialogu numer (może być puste)',
+ 'Storm': 'Burza',
+ 'Take out of the line': 'Wyjmij z linii',
+ 'Take the light of another map…': 'Weź światło z innej mapy…',
+ 'Talk to someone': 'Porozmawiaj z kimś',
+ 'Talk to someone (report)': 'Porozmawiaj z kimś (raport)',
+ 'Talking to an NPC': 'Rozmowa z NPC',
+ 'Tell me about this place': 'Opowiedz mi o tym miejscu',
+ 'The NPC says at the end': 'NPC mówi na końcu',
+ 'The NPC says at the start': 'NPC mówi na początku',
+ 'The copied piece is mirrored - paste it now.': 'Skopiowany kawałek jest odbity - teraz go wklej.',
+ 'The first line is the title of the window. [0] starts the first page, [1] the next one. Lines that begin with > are buttons:  > text = 1  opens page 1,  = end  closes,  = shop 3  opens a shop,  = run 14  runs a server action. All languages get this text; translate it on the NPC dialogs page.': 'Pierwsza '
+                                                                                                                                                                                                                                                                                                         'linia '
+                                                                                                                                                                                                                                                                                                         'to '
+                                                                                                                                                                                                                                                                                                         'tytuł '
+                                                                                                                                                                                                                                                                                                         'okna. '
+                                                                                                                                                                                                                                                                                                         '[0] '
+                                                                                                                                                                                                                                                                                                         'zaczyna '
+                                                                                                                                                                                                                                                                                                         'pierwszą '
+                                                                                                                                                                                                                                                                                                         'stronę, '
+                                                                                                                                                                                                                                                                                                         '[1] '
+                                                                                                                                                                                                                                                                                                         'następną. '
+                                                                                                                                                                                                                                                                                                         'Linie '
+                                                                                                                                                                                                                                                                                                         'od '
+                                                                                                                                                                                                                                                                                                         'znaku '
+                                                                                                                                                                                                                                                                                                         '> '
+                                                                                                                                                                                                                                                                                                         'to '
+                                                                                                                                                                                                                                                                                                         'przyciski:  '
+                                                                                                                                                                                                                                                                                                         '> '
+                                                                                                                                                                                                                                                                                                         'tekst '
+                                                                                                                                                                                                                                                                                                         '= '
+                                                                                                                                                                                                                                                                                                         '1  '
+                                                                                                                                                                                                                                                                                                         'otwiera '
+                                                                                                                                                                                                                                                                                                         'stronę '
+                                                                                                                                                                                                                                                                                                         '1,  '
+                                                                                                                                                                                                                                                                                                         '= '
+                                                                                                                                                                                                                                                                                                         'end  '
+                                                                                                                                                                                                                                                                                                         'zamyka,  '
+                                                                                                                                                                                                                                                                                                         '= '
+                                                                                                                                                                                                                                                                                                         'shop '
+                                                                                                                                                                                                                                                                                                         '3  '
+                                                                                                                                                                                                                                                                                                         'otwiera '
+                                                                                                                                                                                                                                                                                                         'sklep,  '
+                                                                                                                                                                                                                                                                                                         '= '
+                                                                                                                                                                                                                                                                                                         'run '
+                                                                                                                                                                                                                                                                                                         '14  '
+                                                                                                                                                                                                                                                                                                         'uruchamia '
+                                                                                                                                                                                                                                                                                                         'akcję '
+                                                                                                                                                                                                                                                                                                         'serwera. '
+                                                                                                                                                                                                                                                                                                         'Wszystkie '
+                                                                                                                                                                                                                                                                                                         'języki '
+                                                                                                                                                                                                                                                                                                         'dostają '
+                                                                                                                                                                                                                                                                                                         'ten '
+                                                                                                                                                                                                                                                                                                         'tekst; '
+                                                                                                                                                                                                                                                                                                         'przetłumacz '
+                                                                                                                                                                                                                                                                                                         'go '
+                                                                                                                                                                                                                                                                                                         'w '
+                                                                                                                                                                                                                                                                                                         'oknie '
+                                                                                                                                                                                                                                                                                                         'Dialogi '
+                                                                                                                                                                                                                                                                                                         'NPC.',
+ 'Time-space with points': 'Czasoprzestrzeń na punkty',
+ 'Title of the new line:': 'Tytuł nowej linii:',
+ 'Top and bottom swapped': 'Góra z dołem',
+ 'Traveller': 'Podróżnik',
+ 'Trees, poles and walls': 'Drzewa, słupy i ściany',
+ 'Turn the selected objects': 'Obróć zaznaczone obiekty',
+ 'Turn together…': 'Obróć razem…',
+ 'Use an item': 'Użyj przedmiotu',
+ 'Walkable cells for each monster': 'Pól do chodzenia na jednego potwora',
+ 'Weaken a monster': 'Osłab potwora',
+ 'Wear an item and talk': 'Załóż przedmiot i porozmawiaj',
+ 'Where (map x y, may stay empty)': 'Gdzie (mapa x y, może być puste)',
+ 'Where to go (map x y)': 'Dokąd iść (mapa x y)',
+ 'Win a raid': 'Wygraj rajd',
+ 'Winter': 'Zima',
+ 'a button does nothing': 'przycisk nic nie robi',
+ 'a button has no text': 'przycisk nie ma tekstu',
+ 'a button opens a page that does not exist': 'przycisk otwiera stronę, której nie ma',
+ 'a line has no text': 'linia nie ma tekstu',
+ 'a quest cannot follow itself': 'quest nie może iść za samym sobą',
+ 'after this quest every class goes its own way - add the new one to one of the branches': 'za tym questem '
+                                                                                           'każda klasa '
+                                                                                           'idzie swoją '
+                                                                                           'drogą - dodaj '
+                                                                                           'nowy do jednej z '
+                                                                                           'gałęzi',
+ 'after this quest every class goes its own way - it cannot be taken out': 'za tym questem każda klasa idzie '
+                                                                           'swoją drogą - nie da się go '
+                                                                           'wyjąć',
+ 'an empty page': 'pusta strona',
+ 'begin here': 'zaczyna się',
+ 'can be taken': 'można wziąć',
+ 'detail': 'szczegół',
+ 'dialog': 'dialog',
+ 'for example': 'na przykład',
+ 'how many': 'ile',
+ 'no button opens this page': 'żaden przycisk nie otwiera tej strony',
+ 'quest': 'quest',
+ 'task': 'zadanie',
+ 'the dialog has no page': 'dialog nie ma żadnej strony',
+ 'the dialog has no page - start one with [0]': 'dialog nie ma strony - zacznij ją od [0]',
+ 'the first page must be [0]': 'pierwsza strona musi być [0]',
+ 'the quest is in this line already - take it out first': 'quest jest już w tej linii - najpierw go wyjmij',
+ 'the quest leads to another one already - take it out of its line first': 'ten quest prowadzi już do innego '
+                                                                           '- najpierw wyjmij go z jego '
+                                                                           'linii'})
+MSG_PL.update({'Dialog {} made. Give this number to an NPC in the server world.': 'Dialog {} gotowy. Podaj ten numer NPC w '
+                                                                    'świecie serwera.',
+ 'How many quests begin at each level and how many a player of that level can take. Nothing new begins at: {}': 'Ile '
+                                                                                                                'questów '
+                                                                                                                'zaczyna '
+                                                                                                                'się '
+                                                                                                                'na '
+                                                                                                                'każdym '
+                                                                                                                'poziomie '
+                                                                                                                'i '
+                                                                                                                'ile '
+                                                                                                                'może '
+                                                                                                                'wziąć '
+                                                                                                                'gracz '
+                                                                                                                'z '
+                                                                                                                'tego '
+                                                                                                                'poziomu. '
+                                                                                                                'Nic '
+                                                                                                                'nowego '
+                                                                                                                'nie '
+                                                                                                                'zaczyna '
+                                                                                                                'się '
+                                                                                                                'na: '
+                                                                                                                '{}',
+ 'Map {} is not in the game files.': 'Mapy {} nie ma w plikach gry.',
+ 'Quest {}': 'Quest {}',
+ 'arrow on the map: {} ({}, {})': 'strzałka na mapie: {} ({}, {})',
+ 'dialog {} already exists': 'dialog {} już istnieje',
+ 'dialog {} does not exist': 'dialog {} nie istnieje',
+ 'line {}: page {} is there twice': 'linia {}: strona {} jest dwa razy',
+ 'line {}: start the first page with [0]': 'linia {}: zacznij pierwszą stronę od [0]',
+ 'line {}: use a page number from 0 to 99': 'linia {}: użyj numeru strony od 0 do 99',
+ 'line {}: write a button as  > text = page': 'linia {}: zapisz przycisk tak:  > tekst = strona',
+ 'line {}: write the page number in brackets, for example [1]': 'linia {}: napisz numer strony w nawiasie, '
+                                                                'np. [1]',
+ 'next: {}': 'następny: {}',
+ 'page {} is empty': 'strona {} jest pusta',
+ 'prize {} does not exist': 'nagroda {} nie istnieje',
+ 'quest {} does not exist': 'quest {} nie istnieje',
+ 'the button “{}” opens page {}, which is not there': 'przycisk „{}” otwiera stronę {}, której nie ma',
+ '{} objects lined up - Ctrl + Z takes it back': 'Wyrównano obiektów: {} - Ctrl + Z cofa',
+ '{} quests copied - your server must know them too': 'Skopiowano questów: {} - Twój serwer też musi je znać'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

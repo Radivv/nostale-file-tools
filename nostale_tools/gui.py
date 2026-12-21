@@ -38,6 +38,8 @@ from .gui_clienttext import ClientTextMixin, FontsMixin
 from .gui_edit2 import Edit2Mixin
 from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
+from .gui_stage7 import Stage7Mixin
+from .gui_maps3 import Map3Mixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_reports import ReportMixin
@@ -161,7 +163,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -1677,7 +1679,7 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
             tk.Checkbutton(side, text=T(text), variable=var, command=cmd, bg=PANEL, fg=TEXT, selectcolor=FIELD,
                            activebackground=PANEL, activeforeground=TEXT, highlightthickness=0, bd=0,
                            font=(UI, 10)).pack(anchor="w", padx=14, pady=(0, 2))
-        tk.Label(side, text=T("Ctrl + click: several objects.\nShift + drag: measure."), bg=PANEL, fg=FAINT,
+        tk.Label(side, text=T("Drag on an empty place: select with a box.\nCtrl + click: several objects.\nShift + drag: measure."), bg=PANEL, fg=FAINT,
                  font=(UI, 9), justify="left").pack(anchor="w", padx=14, pady=(2, 10))
 
         self.mp_entries_stu: dict = {}
@@ -1830,7 +1832,7 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
             self._map_draw_cells()
             return
         cols = {1: ("#4f5f80", "#6b7fa8"), 2: ("#3f7a4b", "#5fa86b"), 3: ("#7a4f96", "#b07fd0")}
-        objs = self.mp_scene.objects()
+        objs = [t for t in self.mp_scene.objects() if self.map_layer_shows(t[0])]
         b = self.mp_scene.scene_bounds
         self.map_picture_snap()
         with_pic = self.map_picture_draw()
@@ -1990,6 +1992,7 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
             return
         if not hits:
             self.mp_sel = None
+            self.map_box(e, "down")
             self._map_mark_sel()
             self._map_obj_to_panel()
             return
@@ -2049,7 +2052,7 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
             elif self.mp_cells:
                 self._map_paint(e)
             return
-        if self.map_ruler(e, "drag"):
+        if self.map_ruler(e, "drag") or self.map_box(e, "drag"):
             return
         if not self._mp_drag:
             return
@@ -2082,7 +2085,7 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
             if self.mp_cells and getattr(self, "_mp_painted", 0):
                 self._map_commit_cells()
             return
-        if self.map_ruler(e, "up"):
+        if self.map_ruler(e, "up") or self.map_box(e, "up"):
             return
         if not self._mp_drag or not self.mp_sel:
             self._mp_drag = None
@@ -2277,6 +2280,9 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
 
     def map_rotate(self, deg: float) -> None:
         if not self.mp_sel:
+            return
+        if self.mp_multi:
+            self.map_turn_group(deg)
             return
         n, sib, chain = self.mp_sel
         self._map_push_undo()
@@ -3019,7 +3025,7 @@ class App(ProgramMixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, F
                 try:
                     lf.set(f"zts{k}e", name)
                 except UnicodeEncodeError:
-                    lf.set(f"zts{k}e", name.encode("ascii", "replace").decode())
+                    lf.set(f"zts{k}e", datedit.plain(name, lf.encoding))
                 if desc_key:
                     lf.copy(desc_key, f"zts{k + 1}e")
                 self.mark_dirty(lp, f"name of new {kind} {new}")

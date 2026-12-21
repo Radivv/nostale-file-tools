@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.19.0": ['Quests: lines in order (put in, take out, copy a whole line), a quest like the player sees it, levels without quests, and new quests to talk, collect or go somewhere.',
+               'NPC dialogs can be written as simple text, and all of them can be checked at once.',
+               'Maps: select with a box, turn and line up a group, favourite objects, light and fog moods, show only trees or houses, numbers of a map, mirrored walk grid.',
+               'Fixed: the place a quest points at was read as map, x, y - the game keeps x, y, map. If you changed a quest target with an older version, check it again.'],
     "3.18.0": ['What boxes give (random prizes) can be written, tested and exported for the server.',
                'Items: a series for many levels, costumes for 1 / 7 / 30 days, copying values, +0 to +10, what is missing, and a card as a picture to show.',
                'Monsters: bosses, a whole map moved to a level, a fight, too strong or too weak ones, their skills, one drop everywhere, where to farm and XP per hour.',

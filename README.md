@@ -123,6 +123,8 @@ the terms of service.
   copying values, +0 to +10, an item card as a PNG.
 - **Monsters and maps** (Tools → *Monsters and maps*): bosses, a whole map moved to a level, a fight estimate, skills,
   one drop everywhere, where to farm an item, XP and loot per hour.
+- **Quests and dialogs** (Tools → *Quests and dialogs*): quest lines, a quest like the player sees it, levels without
+  quests, NPC dialogs written as text and a check of all dialogs.
 - **Quest prizes** (Tools → *Quest prizes…*): what a quest gives - gold, XP, items, reputation - in the same
   kind of form; new prizes from a copy.
 - **NPC dialogs** (Tools → *NPC dialogs…*): what an NPC says and what its buttons do; change texts, add lines

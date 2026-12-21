@@ -1835,3 +1835,105 @@ def test_boxes():
     assert world.problems(w, item_ids={185, 2282, 1012})
     world.set_box(w, 185, [])
     assert w["boxes"] == []
+
+
+QUESTS = "".join(f"#=======\t \rBEGIN\rVNUM\t{v}\t{t}\t0\t{line}\t{need}\t-1\rLEVEL\t{lv}\t99\rTITLE\tzts1e\rDESC\tzts2e\r"
+                 f"TALK\t-1\t-1\t-1\t-1\rTARGET\t100\t47\t1\rDATA\t{d}\rPRIZE\t-1\t-1\t-1\t-1\rLINK\t{link}\rEND\r\r"
+                 for v, t, line, need, lv, d, link in (
+                     (10, 1, 10, -1, 1, "24\t5\t5\t-1", 11), (11, 4, 10, 10, 5, "2000\t305\t10\t15", 12),
+                     (12, 12, 10, 11, 9, "302\t-1\t-1\t-1", -1), (20, 19, -1, -1, 9, "5\t107\t175\t-1", -1),
+                     (30, 12, -1, -1, 9, "302\t-1\t-1\t-1", "9999\t31\t32\t31\t33"),
+                     (31, 12, -1, -1, 9, "302\t-1\t-1\t-1", -1), (32, 12, -1, -1, 9, "302\t-1\t-1\t-1", -1),
+                     (33, 12, -1, -1, 9, "302\t-1\t-1\t-1", -1))).encode()
+
+
+def test_quest_lines():
+    import pytest
+    from nostale_tools import questtools as qt, datedit, gameedit
+    dat = datedit.DatFile(QUESTS)
+    assert qt.lines(dat) == [[10, 11, 12], [30, 31, 32, 33]] and qt.links(dat, 30) == [31, 32, 33]
+    _, v = gameedit.values("quest", dat, 10)
+    assert (v["target_map"], v["target_x"], v["target_y"], v["needs_quest"]) == (1, 100, 47, -1)
+    qt.insert_after(dat, 20, 10)
+    assert qt.line_of(dat, 10) == [10, 20, 11, 12]
+    for q, place in ((20, 11), (10, 12), (99, 10), (10, 10)):
+        with pytest.raises(ValueError):
+            qt.insert_after(dat, q, place)
+    assert qt.take_out(dat, 20) == [10, 20] and qt.line_of(dat, 10) == [10, 11, 12] and qt.links(dat, 20) == []
+    qt.take_out(dat, 31)
+    assert qt.links(dat, 30) == [32, 33]
+    for a, b in ((10, 50), (11, 51), (12, 52)):
+        dat.duplicate(a, b)
+    qt.relink(dat, {10: 50, 11: 51, 12: 52})
+    assert qt.line_of(dat, 50) == [50, 51, 52] and dat.get(51, "VNUM", 6) == "50" and dat.get(51, "VNUM", 5) == "50"
+    assert dat.get(11, "VNUM", 6) == "10"
+    nm = lambda n: f"n{n}"
+    assert qt.goal_text(1, (24, 5, 5, -1), nm, nm, nm) == "5 × n24"
+    assert qt.goal_text(4, (2000, 305, 10, 15), nm, nm, nm) == "10 × n2000 → n305"
+    assert qt.goal_text(17, (36, 2006, 2, 1000), nm, nm, nm) == "2 × n2006 ← n36"
+    assert qt.goal_text(19, (5, 107, 175, -1), nm, nm, nm) == "n5 (107, 175)"
+    cover = qt.level_cover({1: (1, 5), 2: (5, 9)}, 9)
+    assert cover[0] == (1, 1, 1) and cover[4] == (5, 1, 2) and cover[1] == (2, 0, 1)
+
+
+def test_dialog_text():
+    import pytest
+    from nostale_tools import questtools as qt, npctalk
+    src = "Traveller\n[0]\nHello!\n> Who = 1\n> Goods = shop 3\n> Go = run 14\n> Bye = end\n[1]\nMe = you\n> Back = 0\n"
+    d = qt.parse_dialog(src)
+    assert d["title"] == "Traveller" and d["pages"][0]["buttons"][0] == ("Who", ". n_talk 1 0")
+    keys = {}
+    rows = qt.dialog_lines(5, d, lambda t: keys.setdefault(t, f"zts{len(keys) + 1}e"))
+    assert rows[0] == "% 5" and rows[2] == "s 0" and any(r.endswith("  . shopping 3 0") for r in rows)
+    text = {v: k for k, v in keys.items()}.get
+    assert qt.check_dialog(rows[1:], text) == []
+    assert qt.parse_dialog(qt.dialog_text(rows[1:], "Traveller", text)) == d
+    talk = npctalk.TalkFile(("\r".join(rows) + "\r~\r").encode())
+    assert talk.dialogs()[0][0] == 5
+    bad = qt.check_dialog(["s 0", "c zts1e", "b zts2e  . n_talk 7 0", "s 1", "c zts9e"], lambda k: "" if k == "zts9e" else "x")
+    assert {p for _, p, _ in bad} == {"a button opens a page that does not exist", "a line has no text",
+                                      "no button opens this page"}
+    for wrong in ("T\nHello", "T\n[0]\nHi\n> A = 5", "T\n[1]\nHi", "T\n[0]\nHi\n> A", "T\n[0]\n[0]\n", "T\n[x]", "T\n[0]"):
+        with pytest.raises(ValueError):
+            qt.parse_dialog(wrong)
+
+
+def test_map_groups():
+    import math
+    from nostale_tools import maps
+    assert maps.cells_mirror((2, 2, b"\1\2\3\4"), "x")[2] == b"\2\1\4\3"
+    assert maps.cells_mirror((2, 2, b"\1\2\3\4"), "y")[2] == b"\3\4\1\2"
+
+    class Fake(maps.Scene):
+        def __init__(self):
+            self.changed = False
+
+        def _refit(self, n, chain):
+            pass
+
+    def node(x, z):
+        n = maps.Node(1)
+        n.geom = list(maps.GEOM.unpack(bytes(maps.GEOM.size)))
+        n.geom[15:19] = [0, 0, 0, 32767]
+        Fake().set_pos(n, [], x, 0, z)
+        return n
+    sc = Fake()
+    a, b, c = node(0, 0), node(10, 2), node(3, 1)
+    objs = [(a, []), (b, []), (c, [])]
+    maps.line_up(sc, objs, "even")
+    assert [round(n.pos[0]) for n in (a, b, c)] == [0, 10, 5]
+    maps.line_up(sc, objs, "row")
+    assert len({round(n.pos[2], 4) for n in (a, b, c)}) == 1
+    maps.turn_group(sc, objs, 90)
+    assert len({round(n.pos[0], 3) for n in (a, b, c)}) == 1 and abs(maps.heading(a) - 90) < 0.1
+    sc.rotate_y(b, [], -40)
+    maps.line_up(sc, objs, "facing")
+    assert abs(maps.heading(b) - 90) < 0.2
+    m = maps.node_from(maps.node_bytes(b))
+    assert all(math.isclose(p, q, abs_tol=1e-4) for p, q in zip(m.pos, b.pos))
+
+
+def test_plain_letters():
+    from nostale_tools import datedit
+    assert datedit.plain("Podróżnik łąka", "cp1252") == "Podróznik laka"
+    assert datedit.plain("Podróżnik", "cp1250") == "Podróżnik" and datedit.plain("日", "cp1252") == "?"

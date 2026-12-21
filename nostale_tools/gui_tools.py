@@ -124,18 +124,23 @@ class ToolsMixin:
         self._menu(widget, [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS])
 
     def maps_menu(self, widget) -> None:
-        self._menu(widget, [("Picture of the map from above…", self.map_picture),
+        self._menu(widget, [("Selected objects", [("Turn together…", self.map_turn_group),
+                                                  ("Line up…", self.map_line_up),
+                                                  ("Scatter copies of the object…", self.map_scatter)]),
+                            ("Favourite objects…", self.open_palette), ("Show only a part…", self.map_show_layer),
+                            ("Light and fog…", self.map_light), ("Numbers of the map…", self.open_map_stats), None,
+                            ("Picture of the map from above…", self.map_picture),
                             ("Pictures of all maps (atlas)…", self.map_atlas),
                             ("Export the map as 3D file (OBJ)…", self.map_export_obj),
                             ("3D models…", self.open_model_catalogue),
                             ("Objects of the map…", self.open_map_objects),
-                            ("Scatter copies of the object…", self.map_scatter),
                             ("Compare with another version…", self.map_compare),
                             ("Block the cells under objects…", self.map_block_under),
                             ("Monster heat map…", self.map_heat), ("Big picture with grid and labels…", self.map_print),
                             ("Where players cannot get…", self.map_reach),
                             ("Turn the whole map…", self.map_turn), ("New empty map…", self.map_new_empty),
                             ("Copy the walk grid of a box…", self.map_cells_copy),
+                            ("Mirror the copied walk grid…", self.map_cells_mirror),
                             ("Paste the walk grid…", self.map_cells_paste),
                             ("Models no map uses…", self.open_unused_models),
                             ("Two models side by side…", self.open_models_side), None,
@@ -824,7 +829,7 @@ class ToolsMixin:
             try:
                 lf.set(key, name)
             except UnicodeEncodeError:
-                lf.set(key, name.encode("ascii", "replace").decode())
+                lf.set(key, datedit.plain(name, lf.encoding))
             self.mark_dirty(lp, f"name of map {new}")
         gpath, e = self._entry(self.gpath("NSgtdData.NOS"), "MapIDData.dat")
         if e is not None:
@@ -2040,7 +2045,7 @@ class ToolsMixin:
                 try:
                     f.set(key, text)
                 except UnicodeEncodeError:
-                    f.set(key, text.encode("ascii", "replace").decode())
+                    f.set(key, datedit.plain(text, lf.encoding))
                 self.mark_dirty(lp, f"new NPC text {key}")
             return key
 

@@ -13,7 +13,7 @@ import tempfile
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import analysis, bulk, dbtools, gameedit, i18n, world, xlsx
+from . import analysis, bulk, dbtools, gameedit, i18n, world, xlsx, questtools
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -117,8 +117,8 @@ class ReportMixin:
         out = {}
         for v in dat.index:
             try:
-                _, shown = gameedit.values("quest", dat, v)
-                out[int(v)] = int(shown.get("next_quest", -1))
+                follow = questtools.links(dat, v)            # 9999 there = one quest per class, not a number
+                out[int(v)] = follow[0] if follow else -1
             except Exception:  # noqa: BLE001
                 continue
         return out
