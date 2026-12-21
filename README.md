@@ -101,6 +101,9 @@ the terms of service.
 - **Characters and animations** (Tools → *Characters and animations*): a new look of a monster in other colours under its own
   number, all animations of a monster as GIF and PNG, frames from one big sheet, moving frames that jump, pets and partners
   with pictures, clothes side by side.
+- **Sounds** (Tools → *Sounds*): the list says who plays every sound of the pack ("Fox: attacks"), monsters and skills can get
+  other sounds or sound like another one, many sounds louder, quieter or shorter at once, MP3 files straight into the pack,
+  and the music of the maps for your server.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

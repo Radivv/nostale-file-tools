@@ -94,6 +94,33 @@ def sprites_of(data: str) -> None:
            {c: figure(c * 23 % 256, c * 57 % 256, 200) for c in colours})
 
 
+def beep(hz: int = 440, ms: int = 120, rate: int = 8000) -> bytes:
+    import math
+    n = rate * ms // 1000
+    body = struct.pack(f"<{n}h", *(int(9000 * math.sin(2 * math.pi * hz * i / rate)) for i in range(n)))
+    return (b"RIFF" + struct.pack("<I", 36 + len(body)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+            + b"data" + struct.pack("<I", len(body)) + body)
+
+
+def sounds_of(data: str) -> None:
+    """snd.pck with four beeps and sndinfo.lst that says who plays them."""
+    from nostale_tools import soundmap
+    os.makedirs(os.path.join(data, "wave"), exist_ok=True)
+    waves = [(n, beep(200 + 100 * n)) for n in range(1, 5)]
+    out, at = bytearray(b"\x0fDelDX Pack File".ljust(20, b"\0") + struct.pack("<II", 10, len(waves))), 28 + 76 * len(waves)
+    for n, w in waves:
+        name = f"beep.{n}.wav".encode()
+        out += (bytes([len(name)]) + name).ljust(68, b"\0") + struct.pack("<II", at, len(w))
+        at += len(w)
+    with open(os.path.join(data, "wave", "snd.pck"), "wb") as f:
+        f.write(bytes(out) + b"".join(w for _, w in waves))
+    m = soundmap.SoundMap(struct.pack("<I", 0))
+    for key, s in (((0, 1, 0), 1), ((0, 1, 2), 2), ((2, 1, 1), 3), ((3, 1, 0), 30001), ((4, 1, 12), 4)):
+        m.set(key, s, f"beep.{s}.wav")
+    with open(os.path.join(data, "wave", "sndinfo.lst"), "wb") as f:
+        f.write(m.to_bytes())
+
+
 def make(folder: str) -> str:
     data = os.path.join(folder, "NostaleData")
     os.makedirs(data, exist_ok=True)
@@ -167,6 +194,7 @@ def make(folder: str) -> str:
     _z(os.path.join(data, "NStuData.NOS"), b"NT Data 02", {1: scene(1), 2: scene(2)})
     _z(os.path.join(data, "NStcData.NOS"), b"NT Data 05", {1: cells(), 2: cells()})
     sprites_of(data)
+    sounds_of(data)
     w = world.load("")
     w["monsters"] = [world.monster(1, 10 + i, 12, 1 + i % 3) for i in range(9)] + [world.monster(2, 20, 20, 1)]
     w["npcs"] = [world.npc(1, 30, 30, 10, dialog=1)]

@@ -7602,3 +7602,250 @@ MSG.update({'New look {} is ready and monster {} wears it. Press Save to write t
  'Writing {} animations…': 'Écriture de {} animations…',
  '{} animations (GIF and PNG) saved in {}': '{} animations (GIF et PNG) enregistrées dans {}',
  '{} variants': '{} variantes'})
+
+UI.update({'All sounds and music…': 'Tous les sons et musiques…',
+ 'Another sound': 'Autre son',
+ 'Another sound…': 'Autre son…',
+ 'At most seconds (empty = all)': 'Secondes au plus (vide = tout)',
+ 'Change them': 'Les changer',
+ 'Fade out over seconds': 'Fondu final en secondes',
+ 'Give this music to the picked maps': 'Donner cette musique aux cartes choisies',
+ 'It should sound like number:': 'Doit sonner comme le numéro :',
+ 'Louder, quieter, shorter': 'Plus fort, moins fort, plus court',
+ 'Louder, quieter, shorter…': 'Plus fort, moins fort, plus court…',
+ 'Loudness %': 'Volume %',
+ 'Many sounds louder, quieter or shorter at once, MP3 files straight into the sound pack, new sounds, and the music of the maps for your server.': 'Plusieurs '
+                                                                                                                                                   'sons '
+                                                                                                                                                   'plus '
+                                                                                                                                                   'forts, '
+                                                                                                                                                   'moins '
+                                                                                                                                                   'forts '
+                                                                                                                                                   'ou '
+                                                                                                                                                   'plus '
+                                                                                                                                                   'courts '
+                                                                                                                                                   'à '
+                                                                                                                                                   'la '
+                                                                                                                                                   'fois, '
+                                                                                                                                                   'des '
+                                                                                                                                                   'MP3 '
+                                                                                                                                                   'directement '
+                                                                                                                                                   'dans '
+                                                                                                                                                   'le '
+                                                                                                                                                   'pack, '
+                                                                                                                                                   'de '
+                                                                                                                                                   'nouveaux '
+                                                                                                                                                   'sons '
+                                                                                                                                                   'et '
+                                                                                                                                                   'la '
+                                                                                                                                                   'musique '
+                                                                                                                                                   'des '
+                                                                                                                                                   'cartes '
+                                                                                                                                                   'pour '
+                                                                                                                                                   'votre '
+                                                                                                                                                   'serveur.',
+ 'Map name or number': 'Nom ou numéro de carte',
+ 'Music': 'Musique',
+ 'Music of the maps (server)': 'Musique des cartes (serveur)',
+ 'Music of the maps (server)…': 'Musique des cartes (serveur)…',
+ 'Name or number': 'Nom ou numéro',
+ 'New sound in the pack…': 'Nouveau son dans le pack…',
+ 'No music number': 'Pas de numéro de musique',
+ 'Number of the sound (see the list of all sounds), -1 = silence:': 'Numéro du son (voir la liste), -1 = '
+                                                                    'silence :',
+ 'Number that gets new sounds:': 'Numéro qui reçoit de nouveaux sons :',
+ 'Partners': 'Partenaires',
+ 'Pick a row first.': "Choisissez d'abord une ligne.",
+ 'Pick maps on the left and one music number on the right.': 'Choisissez des cartes à gauche et une musique '
+                                                             'à droite.',
+ 'Pick the sounds first (Ctrl or Shift for several).': "Choisissez d'abord les sons (Ctrl ou Maj pour "
+                                                       'plusieurs).',
+ 'Pick the sounds first (Ctrl or Shift for several, Ctrl + A for all in the list).': "Choisissez d'abord les "
+                                                                                     'sons (Ctrl ou Maj pour '
+                                                                                     'plusieurs).',
+ 'Silence': 'Silence',
+ 'Sound like another one': 'Sonner comme un autre',
+ 'Sound like another one…': 'Sonner comme un autre…',
+ 'Sounds': 'Sons',
+ 'Sounds of places': 'Sons des lieux',
+ 'Sounds: the list shows who plays every sound, and "Who sounds how" gives monsters and skills other sounds. Copied monsters and skills now sound like the original.': 'Sons '
+                                                                                                                                                                       ': '
+                                                                                                                                                                       'la '
+                                                                                                                                                                       'liste '
+                                                                                                                                                                       'montre '
+                                                                                                                                                                       'qui '
+                                                                                                                                                                       'joue '
+                                                                                                                                                                       'chaque '
+                                                                                                                                                                       'son, '
+                                                                                                                                                                       'et '
+                                                                                                                                                                       '« '
+                                                                                                                                                                       'Qui '
+                                                                                                                                                                       'sonne '
+                                                                                                                                                                       'comment '
+                                                                                                                                                                       '» '
+                                                                                                                                                                       'donne '
+                                                                                                                                                                       "d'autres "
+                                                                                                                                                                       'sons '
+                                                                                                                                                                       'aux '
+                                                                                                                                                                       'monstres '
+                                                                                                                                                                       'et '
+                                                                                                                                                                       'compétences. '
+                                                                                                                                                                       'Les '
+                                                                                                                                                                       'copies '
+                                                                                                                                                                       'sonnent '
+                                                                                                                                                                       'maintenant '
+                                                                                                                                                                       'comme '
+                                                                                                                                                                       "l'original.",
+ 'That one has no sounds.': "Celui-ci n'a pas de sons.",
+ 'The files snd.pck and sndinfo.lst (folder wave) are needed for this.': 'Les fichiers snd.pck et '
+                                                                         'sndinfo.lst (dossier wave) sont '
+                                                                         'nécessaires.',
+ 'The server tells the game which music number a map has; the number also picks the sounds of the place (wind, birds, steps). Pick maps on the left and a number on the right: it is kept in your server world and written to its SQL export (Map.Music).': 'Le '
+                                                                                                                                                                                                                                                            'serveur '
+                                                                                                                                                                                                                                                            'dit '
+                                                                                                                                                                                                                                                            'au '
+                                                                                                                                                                                                                                                            'jeu '
+                                                                                                                                                                                                                                                            'quel '
+                                                                                                                                                                                                                                                            'numéro '
+                                                                                                                                                                                                                                                            'de '
+                                                                                                                                                                                                                                                            'musique '
+                                                                                                                                                                                                                                                            'a '
+                                                                                                                                                                                                                                                            'une '
+                                                                                                                                                                                                                                                            'carte '
+                                                                                                                                                                                                                                                            '; '
+                                                                                                                                                                                                                                                            'le '
+                                                                                                                                                                                                                                                            'numéro '
+                                                                                                                                                                                                                                                            'choisit '
+                                                                                                                                                                                                                                                            'aussi '
+                                                                                                                                                                                                                                                            'les '
+                                                                                                                                                                                                                                                            'sons '
+                                                                                                                                                                                                                                                            'du '
+                                                                                                                                                                                                                                                            'lieu '
+                                                                                                                                                                                                                                                            '(vent, '
+                                                                                                                                                                                                                                                            'oiseaux, '
+                                                                                                                                                                                                                                                            'pas). '
+                                                                                                                                                                                                                                                            'Choisissez '
+                                                                                                                                                                                                                                                            'des '
+                                                                                                                                                                                                                                                            'cartes '
+                                                                                                                                                                                                                                                            'à '
+                                                                                                                                                                                                                                                            'gauche '
+                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                            'un '
+                                                                                                                                                                                                                                                            'numéro '
+                                                                                                                                                                                                                                                            'à '
+                                                                                                                                                                                                                                                            'droite '
+                                                                                                                                                                                                                                                            ': '
+                                                                                                                                                                                                                                                            'il '
+                                                                                                                                                                                                                                                            'est '
+                                                                                                                                                                                                                                                            'gardé '
+                                                                                                                                                                                                                                                            'dans '
+                                                                                                                                                                                                                                                            'le '
+                                                                                                                                                                                                                                                            'monde '
+                                                                                                                                                                                                                                                            'du '
+                                                                                                                                                                                                                                                            'serveur '
+                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                            'son '
+                                                                                                                                                                                                                                                            'export '
+                                                                                                                                                                                                                                                            'SQL '
+                                                                                                                                                                                                                                                            '(Map.Music).',
+ 'The sound pack is in use or read-only.\n\nClose the game (and the launcher) and try again.': 'Le pack de '
+                                                                                               'sons est '
+                                                                                               'utilisé ou '
+                                                                                               'en lecture '
+                                                                                               'seule.\n'
+                                                                                               '\n'
+                                                                                               'Fermez le '
+                                                                                               'jeu (et le '
+                                                                                               'lanceur) et '
+                                                                                               'réessayez.',
+ 'This works for monsters and skills.': 'Cela marche pour les monstres et les compétences.',
+ 'Voices and the program': 'Voix et programme',
+ 'When it plays': 'Quand il joue',
+ 'Which sound the game plays when. Double-click plays it. You can give another sound, silence it, or make one monster or skill sound like another. Copies of monsters and skills made in this program get the sounds of the original by themselves.': 'Quel '
+                                                                                                                                                                                                                                                      'son '
+                                                                                                                                                                                                                                                      'joue '
+                                                                                                                                                                                                                                                      'quand. '
+                                                                                                                                                                                                                                                      'Double-clic '
+                                                                                                                                                                                                                                                      'pour '
+                                                                                                                                                                                                                                                      'écouter. '
+                                                                                                                                                                                                                                                      'Vous '
+                                                                                                                                                                                                                                                      'pouvez '
+                                                                                                                                                                                                                                                      'donner '
+                                                                                                                                                                                                                                                      'un '
+                                                                                                                                                                                                                                                      'autre '
+                                                                                                                                                                                                                                                      'son, '
+                                                                                                                                                                                                                                                      'le '
+                                                                                                                                                                                                                                                      'couper, '
+                                                                                                                                                                                                                                                      'ou '
+                                                                                                                                                                                                                                                      'faire '
+                                                                                                                                                                                                                                                      'sonner '
+                                                                                                                                                                                                                                                      'un '
+                                                                                                                                                                                                                                                      'monstre '
+                                                                                                                                                                                                                                                      'ou '
+                                                                                                                                                                                                                                                      'une '
+                                                                                                                                                                                                                                                      'compétence '
+                                                                                                                                                                                                                                                      'comme '
+                                                                                                                                                                                                                                                      'un '
+                                                                                                                                                                                                                                                      'autre. '
+                                                                                                                                                                                                                                                      'Les '
+                                                                                                                                                                                                                                                      'copies '
+                                                                                                                                                                                                                                                      'faites '
+                                                                                                                                                                                                                                                      'dans '
+                                                                                                                                                                                                                                                      'ce '
+                                                                                                                                                                                                                                                      'programme '
+                                                                                                                                                                                                                                                      'reçoivent '
+                                                                                                                                                                                                                                                      'les '
+                                                                                                                                                                                                                                                      'sons '
+                                                                                                                                                                                                                                                      'de '
+                                                                                                                                                                                                                                                      "l'original.",
+ 'Who sounds how': 'Qui sonne comment',
+ 'Who sounds how (monsters, skills, places)…': 'Qui sonne comment (monstres, compétences, lieux)…',
+ 'Who sounds how…': 'Qui sonne comment…',
+ 'appears': 'apparaît',
+ 'attacks': 'attaque',
+ 'critical hit': 'coup critique',
+ 'dies': 'meurt',
+ 'goes off': 'se déclenche',
+ 'hits the target': 'touche la cible',
+ 'is cast': 'est lancé',
+ 'is hurt': 'est blessé',
+ 'music': 'musique',
+ 'plays': 'joue',
+ 'sounds of the place': 'sons du lieu',
+ 'strikes': 'frappe',
+ 'walks': 'marche'})
+MSG.update({'Music set for {} maps': 'Musique définie pour {} cartes',
+ 'New sound {} is in the pack. Give it to a monster or skill in “Who sounds how”.': 'Le nouveau son {} est '
+                                                                                    'dans le pack. Donnez-le '
+                                                                                    'à un monstre ou une '
+                                                                                    'compétence dans « Qui '
+                                                                                    'sonne comment ».',
+ 'There is no sound {}.': "Il n'y a pas de son {}.",
+ 'music {}': 'musique {}',
+ 'place {}': 'lieu {}',
+ '{} sounds': '{} sons',
+ '{} sounds changed, {} left out (music files and special formats)': '{} sons changés, {} ignorés (musiques '
+                                                                     'et formats spéciaux)',
+ '{} sounds. 100 % = as loud as now, 0 = silent. The first original of the sound pack stays next to it as .bak. Close the game first.': '{} '
+                                                                                                                                        'sons. '
+                                                                                                                                        '100 '
+                                                                                                                                        '% '
+                                                                                                                                        '= '
+                                                                                                                                        'comme '
+                                                                                                                                        'maintenant, '
+                                                                                                                                        '0 '
+                                                                                                                                        '= '
+                                                                                                                                        'muet. '
+                                                                                                                                        'Le '
+                                                                                                                                        'premier '
+                                                                                                                                        'original '
+                                                                                                                                        'du '
+                                                                                                                                        'pack '
+                                                                                                                                        'reste '
+                                                                                                                                        'à '
+                                                                                                                                        'côté '
+                                                                                                                                        'en '
+                                                                                                                                        '.bak. '
+                                                                                                                                        'Fermez '
+                                                                                                                                        "d'abord "
+                                                                                                                                        'le '
+                                                                                                                                        'jeu.'})

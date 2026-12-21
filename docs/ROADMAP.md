@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.24.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.25.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -24,7 +24,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    ikony kategorii do folderu (110), stary / nowy suwakiem (112), paczki ikon (105), lepsze skalowanie (113).
 5. ✅ **Postacie i animacje**: wszystkie animacje potwora do GIF i PNG (116), nowy wygląd z przefarbowania (114), arkusz klatek (122),
    punkt zaczepienia (121), zwierzaki i partnerzy (117), stroje obok siebie (119).
-6. **Dźwięki**: gdzie jest używany (123), głośność i skracanie wielu naraz (124, 128), muzyka map (125), MP3 (126, 127).
+6. ✅ **Dźwięki**: gdzie jest używany (123), głośność i skracanie wielu naraz (124, 128), muzyka map (125), MP3 (126, 127).
 7. **Serwer**: portale w obie strony (135), szablony NPC (136), strefy potworów (133), quest do NPC (86), strona z dropami i sklepami
    dla graczy (138), złoto na godzinę (139), pełny eksport jednym przyciskiem (129).
 8. **Paczki modów**: wersje z listą zmian (147), autor (142), zrzuty w paczce (145), łączenie dwóch paczek (146), paczki zależne
@@ -215,12 +215,12 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 11 - dźwięki i muzyka
 
-123. 🟢 Gdzie używany jest dźwięk (umiejętności, potwory).
-124. 🟢 Zmiana głośności wielu dźwięków naraz.
-125. 🟡 Muzyka map: który utwór gra na której mapie.
-126. 🟢 Odtwarzanie MP3 w programie.
-127. 🟢 Podmiana dźwięku z pliku MP3 (przeliczenie na WAV samo).
-128. 🟢 Wyciszenie / skrócenie wielu dźwięków naraz.
+123. ✅ 🟢 Gdzie używany jest dźwięk (umiejętności, potwory).
+124. ✅ 🟢 Zmiana głośności wielu dźwięków naraz.
+125. ✅ 🟡 Muzyka map: który utwór gra na której mapie.
+126. ✅ 🟢 Odtwarzanie MP3 w programie.
+127. ✅ 🟢 Podmiana dźwięku z pliku MP3 (przeliczenie na WAV samo).
+128. ✅ 🟢 Wyciszenie / skrócenie wielu dźwięków naraz.
 
 ---
 

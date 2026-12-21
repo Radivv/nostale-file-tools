@@ -97,11 +97,19 @@ class Pack:
                 done += 1
         return done
 
-    def replace(self, changes: dict[int, bytes], out_path: str | None = None) -> None:
+    def add(self, name: str, sid: int, data: bytes) -> None:
+        """A new sound under a number that is not used yet (name without the number and .wav)."""
+        if any(e[1] == sid for e in self.entries):
+            raise ValueError(f"sound {sid} is in the pack already")
+        self.replace({}, extra=[(f"{name}.{sid}.wav", data)])
+
+    def replace(self, changes: dict[int, bytes], out_path: str | None = None,
+                extra: list[tuple[str, bytes]] | None = None) -> None:
         """Write the pack again with other .wav data for some entries ({index: data}); offsets are rebuilt.
 
         The file is written next to the pack and swapped in at the end, so a failure leaves the pack as it was."""
-        for data in changes.values():
+        extra = extra or []
+        for data in list(changes.values()) + [d for _, d in extra]:
             if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
                 raise ValueError("sounds in the pack must be .wav files")
         with open(self.path, "rb") as src:
@@ -110,6 +118,11 @@ class Pack:
             table = bytearray(src.read(count * _ENTRY))
             if count != len(self.entries):
                 raise ValueError("this pack has entries the tool could not read - it is left as it is")
+            for name, _ in extra:
+                raw = name.encode("euc-kr", "replace")
+                raw = raw if len(raw) <= 67 else raw[:40].decode("euc-kr", "ignore").encode("euc-kr") + raw[-27:]
+                table += (bytes([len(raw)]) + raw).ljust(_ENTRY, b"\0")
+            head = head[:24] + struct.pack("<I", count + len(extra))
             target = out_path or self.path
             tmp = target + ".tmp"
             offset = 28 + len(table)
@@ -126,6 +139,11 @@ class Pack:
                     out.write(data)
                     struct.pack_into("<II", table, i * _ENTRY + 68, offset, len(data))
                     new_entries.append((name, sid, offset, len(data)))
+                    offset += len(data)
+                for k, (name, data) in enumerate(extra):
+                    out.write(data)
+                    struct.pack_into("<II", table, (count + k) * _ENTRY + 68, offset, len(data))
+                    new_entries.append((name, int(name.rsplit(".", 2)[1]), offset, len(data)))
                     offset += len(data)
                 out.seek(28)
                 out.write(table)
@@ -199,3 +217,98 @@ def match_volume(data: bytes, reference: bytes) -> bytes:
     k = min(k, 32767 / peak)                              # never clip
     body = struct.pack(f"<{n}h", *(int(v * k) for v in vals))
     return _rebuild(data, info, body + data[info["start"] + n * 2:info["start"] + info["size"]])
+
+
+def samples(data: bytes, info: dict) -> list[int]:
+    """The samples of an 8 or 16-bit PCM .wav as signed numbers."""
+    body = data[info["start"]:info["start"] + info["size"]]
+    if info["bits"] == 8:
+        return [b - 128 for b in body]
+    n = len(body) // 2
+    return list(struct.unpack_from(f"<{n}h", body, 0))
+
+
+def change(data: bytes, volume: float = 1.0, longest: float | None = None, fade: float = 0.0) -> bytes:
+    """Louder or quieter (1.0 = as it is), cut to at most `longest` seconds, fading out over the last `fade` seconds."""
+    info = wav_info(data)
+    if not info or not info["pcm"] or info["bits"] not in (8, 16):
+        raise ValueError("only plain 8 or 16-bit .wav sounds can be changed")
+    ch, rate, bits = info["channels"], info["rate"], info["bits"]
+    vals = samples(data, info)
+    if longest is not None:
+        vals = vals[:max(1, int(longest * rate)) * ch]
+    top = 127 if bits == 8 else 32767
+    tail = min(int(fade * rate) * ch, len(vals)) if fade > 0 else 0
+    start = len(vals) - tail
+    out = [max(-top - 1, min(top, int(v * volume * (1 if i < start else (len(vals) - i) / tail)))) for i, v in enumerate(vals)]
+    if bits == 8:
+        body = bytes(v + 128 for v in out)
+    else:
+        body = struct.pack(f"<{len(out)}h", *out)
+    return _rebuild(data, info, body)
+
+
+# ---------------------------------------------------------------- MP3 and others -> .wav
+_TRANSCODE = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$all = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
+function Await($op, $type) {
+  $m = ($all | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0].MakeGenericMethod($type)
+  $t = $m.Invoke($null, @($op)); $t.Wait(60000) | Out-Null; $t.Result }
+function AwaitRun($op) {
+  $m = ($all | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncActionWithProgress`1' })[0].MakeGenericMethod([double])
+  $t = $m.Invoke($null, @($op)); $t.Wait(120000) | Out-Null }
+[Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime] | Out-Null
+[Windows.Storage.StorageFolder, Windows.Storage, ContentType = WindowsRuntime] | Out-Null
+[Windows.Media.Transcoding.MediaTranscoder, Windows.Media.Transcoding, ContentType = WindowsRuntime] | Out-Null
+[Windows.Media.MediaProperties.MediaEncodingProfile, Windows.Media.MediaProperties, ContentType = WindowsRuntime] | Out-Null
+$src = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($env:RG_IN)) ([Windows.Storage.StorageFile])
+$dir = Await ([Windows.Storage.StorageFolder]::GetFolderFromPathAsync((Split-Path $env:RG_OUT))) ([Windows.Storage.StorageFolder])
+$dst = Await ($dir.CreateFileAsync((Split-Path $env:RG_OUT -Leaf), [Windows.Storage.CreationCollisionOption]::ReplaceExisting)) ([Windows.Storage.StorageFile])
+$p = [Windows.Media.MediaProperties.MediaEncodingProfile]::CreateWav([Windows.Media.MediaProperties.AudioEncodingQuality]::High)
+$p.Audio = [Windows.Media.MediaProperties.AudioEncodingProperties]::CreatePcm(44100, 1, 16)
+$tr = New-Object Windows.Media.Transcoding.MediaTranscoder
+$job = Await ($tr.PrepareFileTranscodeAsync($src, $dst, $p)) ([Windows.Media.Transcoding.PrepareTranscodeResult])
+if (-not $job.CanTranscode) { Write-Error $job.FailureReason; exit 2 }
+AwaitRun ($job.TranscodeAsync())
+"""
+
+
+def to_wav(path: str) -> bytes:
+    """Any sound file as a .wav (44.1 kHz, one channel, 16 bits).  A .wav is given back as it is; the rest is done by
+    ffmpeg when it is installed, on Windows 10 and 11 by Windows itself."""
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+        return data
+    with tempfile.TemporaryDirectory() as tmp:
+        out = os.path.join(tmp, "out.wav")
+        why = ""
+        flags = {"creationflags": 0x08000000} if sys.platform == "win32" else {}        # no black window
+        if shutil.which("ffmpeg"):
+            r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le",
+                                "-map_metadata", "-1", "-fflags", "+bitexact", out], capture_output=True, timeout=180, **flags)
+            why = r.stderr.decode("utf-8", "replace")[-300:]
+        elif sys.platform == "win32":
+            copy = os.path.join(tmp, "in" + (os.path.splitext(path)[1] or ".mp3"))
+            with open(copy, "wb") as f:
+                f.write(data)
+            script = os.path.join(tmp, "t.ps1")
+            with open(script, "w", encoding="ascii") as f:
+                f.write(_TRANSCODE)
+            r = subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script],
+                               capture_output=True, timeout=240, env={**os.environ, "RG_IN": copy, "RG_OUT": out}, **flags)
+            why = r.stderr.decode("utf-8", "replace")[:600]
+        else:
+            why = "ffmpeg is not installed"
+        if os.path.isfile(out) and os.path.getsize(out) > 44:
+            with open(out, "rb") as f:
+                got = f.read()
+            if wav_info(got):
+                return got
+    raise ValueError("this file could not be turned into a .wav" + (f": {why.strip()}" if why.strip() else ""))

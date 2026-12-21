@@ -6217,6 +6217,220 @@ MSG_PL.update({'New look {} is ready and monster {} wears it. Press Save to writ
  '{} animations (GIF and PNG) saved in {}': 'Zapisano animacje ({}, GIF i PNG) w {}',
  '{} variants': 'wariantów: {}'})
 
+PL.update({'All sounds and music…': 'Wszystkie dźwięki i muzyka…',
+ 'Another sound': 'Inny dźwięk',
+ 'Another sound…': 'Inny dźwięk…',
+ 'At most seconds (empty = all)': 'Najwyżej sekund (puste = całość)',
+ 'Change them': 'Zmień je',
+ 'Fade out over seconds': 'Wyciszanie przez sekund',
+ 'Give this music to the picked maps': 'Daj tę muzykę wybranym mapom',
+ 'It should sound like number:': 'Ma brzmieć jak numer:',
+ 'Louder, quieter, shorter': 'Głośniej, ciszej, krócej',
+ 'Louder, quieter, shorter…': 'Głośniej, ciszej, krócej…',
+ 'Loudness %': 'Głośność %',
+ 'Many sounds louder, quieter or shorter at once, MP3 files straight into the sound pack, new sounds, and the music of the maps for your server.': 'Wiele '
+                                                                                                                                                   'dźwięków '
+                                                                                                                                                   'naraz '
+                                                                                                                                                   'głośniej, '
+                                                                                                                                                   'ciszej '
+                                                                                                                                                   'lub '
+                                                                                                                                                   'krócej, '
+                                                                                                                                                   'pliki '
+                                                                                                                                                   'MP3 '
+                                                                                                                                                   'prosto '
+                                                                                                                                                   'do '
+                                                                                                                                                   'paczki '
+                                                                                                                                                   'dźwięków, '
+                                                                                                                                                   'nowe '
+                                                                                                                                                   'dźwięki '
+                                                                                                                                                   'i '
+                                                                                                                                                   'muzyka '
+                                                                                                                                                   'map '
+                                                                                                                                                   'dla '
+                                                                                                                                                   'Twojego '
+                                                                                                                                                   'serwera.',
+ 'Map name or number': 'Nazwa lub numer mapy',
+ 'Music': 'Muzyka',
+ 'Music of the maps (server)': 'Muzyka map (serwer)',
+ 'Music of the maps (server)…': 'Muzyka map (serwer)…',
+ 'Name or number': 'Nazwa lub numer',
+ 'New sound in the pack…': 'Nowy dźwięk w paczce…',
+ 'No music number': 'Bez numeru muzyki',
+ 'Number of the sound (see the list of all sounds), -1 = silence:': 'Numer dźwięku (zobacz listę wszystkich '
+                                                                    'dźwięków), -1 = cisza:',
+ 'Number that gets new sounds:': 'Numer, który dostanie nowe dźwięki:',
+ 'Partners': 'Partnerzy',
+ 'Pick a row first.': 'Najpierw wybierz wiersz.',
+ 'Pick maps on the left and one music number on the right.': 'Wybierz mapy po lewej i jeden numer muzyki po '
+                                                             'prawej.',
+ 'Pick the sounds first (Ctrl or Shift for several).': 'Najpierw zaznacz dźwięki (Ctrl lub Shift dla kilku).',
+ 'Pick the sounds first (Ctrl or Shift for several, Ctrl + A for all in the list).': 'Najpierw zaznacz '
+                                                                                     'dźwięki (Ctrl lub '
+                                                                                     'Shift dla kilku).',
+ 'Silence': 'Cisza',
+ 'Sound like another one': 'Brzmieć jak inny',
+ 'Sound like another one…': 'Brzmieć jak inny…',
+ 'Sounds': 'Dźwięki',
+ 'Sounds of places': 'Dźwięki miejsc',
+ 'Sounds: the list shows who plays every sound, and "Who sounds how" gives monsters and skills other sounds. Copied monsters and skills now sound like the original.': 'Dźwięki: '
+                                                                                                                                                                       'lista '
+                                                                                                                                                                       'pokazuje, '
+                                                                                                                                                                       'kto '
+                                                                                                                                                                       'gra '
+                                                                                                                                                                       'każdy '
+                                                                                                                                                                       'dźwięk, '
+                                                                                                                                                                       'a '
+                                                                                                                                                                       '„Kto '
+                                                                                                                                                                       'jak '
+                                                                                                                                                                       'brzmi” '
+                                                                                                                                                                       'daje '
+                                                                                                                                                                       'potworom '
+                                                                                                                                                                       'i '
+                                                                                                                                                                       'umiejętnościom '
+                                                                                                                                                                       'inne '
+                                                                                                                                                                       'dźwięki. '
+                                                                                                                                                                       'Skopiowane '
+                                                                                                                                                                       'potwory '
+                                                                                                                                                                       'i '
+                                                                                                                                                                       'umiejętności '
+                                                                                                                                                                       'brzmią '
+                                                                                                                                                                       'teraz '
+                                                                                                                                                                       'jak '
+                                                                                                                                                                       'oryginał.',
+ 'That one has no sounds.': 'Ten nie ma dźwięków.',
+ 'The files snd.pck and sndinfo.lst (folder wave) are needed for this.': 'Potrzebne są pliki snd.pck i '
+                                                                         'sndinfo.lst (folder wave).',
+ 'The server tells the game which music number a map has; the number also picks the sounds of the place (wind, birds, steps). Pick maps on the left and a number on the right: it is kept in your server world and written to its SQL export (Map.Music).': 'Serwer '
+                                                                                                                                                                                                                                                            'mówi '
+                                                                                                                                                                                                                                                            'grze, '
+                                                                                                                                                                                                                                                            'jaki '
+                                                                                                                                                                                                                                                            'numer '
+                                                                                                                                                                                                                                                            'muzyki '
+                                                                                                                                                                                                                                                            'ma '
+                                                                                                                                                                                                                                                            'mapa; '
+                                                                                                                                                                                                                                                            'numer '
+                                                                                                                                                                                                                                                            'wybiera '
+                                                                                                                                                                                                                                                            'też '
+                                                                                                                                                                                                                                                            'dźwięki '
+                                                                                                                                                                                                                                                            'miejsca '
+                                                                                                                                                                                                                                                            '(wiatr, '
+                                                                                                                                                                                                                                                            'ptaki, '
+                                                                                                                                                                                                                                                            'kroki). '
+                                                                                                                                                                                                                                                            'Zaznacz '
+                                                                                                                                                                                                                                                            'mapy '
+                                                                                                                                                                                                                                                            'po '
+                                                                                                                                                                                                                                                            'lewej '
+                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                            'numer '
+                                                                                                                                                                                                                                                            'po '
+                                                                                                                                                                                                                                                            'prawej: '
+                                                                                                                                                                                                                                                            'zapisze '
+                                                                                                                                                                                                                                                            'się '
+                                                                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                                                                            'świecie '
+                                                                                                                                                                                                                                                            'serwera '
+                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                            'trafi '
+                                                                                                                                                                                                                                                            'do '
+                                                                                                                                                                                                                                                            'eksportu '
+                                                                                                                                                                                                                                                            'SQL '
+                                                                                                                                                                                                                                                            '(Map.Music).',
+ 'The sound pack is in use or read-only.\n\nClose the game (and the launcher) and try again.': 'Paczka '
+                                                                                               'dźwięków '
+                                                                                               'jest używana '
+                                                                                               'albo tylko '
+                                                                                               'do odczytu.\n'
+                                                                                               '\n'
+                                                                                               'Zamknij grę '
+                                                                                               '(i launcher) '
+                                                                                               'i spróbuj '
+                                                                                               'ponownie.',
+ 'This works for monsters and skills.': 'To działa dla potworów i umiejętności.',
+ 'Voices and the program': 'Głosy i program',
+ 'When it plays': 'Kiedy gra',
+ 'Which sound the game plays when. Double-click plays it. You can give another sound, silence it, or make one monster or skill sound like another. Copies of monsters and skills made in this program get the sounds of the original by themselves.': 'Jaki '
+                                                                                                                                                                                                                                                      'dźwięk '
+                                                                                                                                                                                                                                                      'gra '
+                                                                                                                                                                                                                                                      'kiedy. '
+                                                                                                                                                                                                                                                      'Podwójne '
+                                                                                                                                                                                                                                                      'kliknięcie '
+                                                                                                                                                                                                                                                      'odtwarza. '
+                                                                                                                                                                                                                                                      'Możesz '
+                                                                                                                                                                                                                                                      'dać '
+                                                                                                                                                                                                                                                      'inny '
+                                                                                                                                                                                                                                                      'dźwięk, '
+                                                                                                                                                                                                                                                      'wyciszyć '
+                                                                                                                                                                                                                                                      'albo '
+                                                                                                                                                                                                                                                      'sprawić, '
+                                                                                                                                                                                                                                                      'żeby '
+                                                                                                                                                                                                                                                      'potwór '
+                                                                                                                                                                                                                                                      'lub '
+                                                                                                                                                                                                                                                      'umiejętność '
+                                                                                                                                                                                                                                                      'brzmiały '
+                                                                                                                                                                                                                                                      'jak '
+                                                                                                                                                                                                                                                      'inne. '
+                                                                                                                                                                                                                                                      'Kopie '
+                                                                                                                                                                                                                                                      'potworów '
+                                                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                                                      'umiejętności '
+                                                                                                                                                                                                                                                      'zrobione '
+                                                                                                                                                                                                                                                      'w '
+                                                                                                                                                                                                                                                      'programie '
+                                                                                                                                                                                                                                                      'same '
+                                                                                                                                                                                                                                                      'dostają '
+                                                                                                                                                                                                                                                      'dźwięki '
+                                                                                                                                                                                                                                                      'oryginału.',
+ 'Who sounds how': 'Kto jak brzmi',
+ 'Who sounds how (monsters, skills, places)…': 'Kto jak brzmi (potwory, umiejętności, miejsca)…',
+ 'Who sounds how…': 'Kto jak brzmi…',
+ 'appears': 'pojawia się',
+ 'attacks': 'atakuje',
+ 'critical hit': 'cios krytyczny',
+ 'dies': 'umiera',
+ 'goes off': 'działanie',
+ 'hits the target': 'trafia w cel',
+ 'is cast': 'rzucanie',
+ 'is hurt': 'obrywa',
+ 'music': 'muzyka',
+ 'plays': 'gra',
+ 'sounds of the place': 'dźwięki miejsca',
+ 'strikes': 'uderza',
+ 'walks': 'chodzi'})
+MSG_PL.update({'Music set for {} maps': 'Ustawiono muzykę map: {}',
+ 'New sound {} is in the pack. Give it to a monster or skill in “Who sounds how”.': 'Nowy dźwięk {} jest w '
+                                                                                    'paczce. Daj go '
+                                                                                    'potworowi lub '
+                                                                                    'umiejętności w „Kto jak '
+                                                                                    'brzmi”.',
+ 'There is no sound {}.': 'Nie ma dźwięku {}.',
+ 'music {}': 'muzyka {}',
+ 'place {}': 'miejsce {}',
+ '{} sounds': 'dźwięków: {}',
+ '{} sounds changed, {} left out (music files and special formats)': 'Zmieniono dźwięków: {}, pominięto: {} '
+                                                                     '(pliki muzyki i nietypowe formaty)',
+ '{} sounds. 100 % = as loud as now, 0 = silent. The first original of the sound pack stays next to it as .bak. Close the game first.': 'Dźwięków: '
+                                                                                                                                        '{}. '
+                                                                                                                                        '100 '
+                                                                                                                                        '% '
+                                                                                                                                        '= '
+                                                                                                                                        'tak '
+                                                                                                                                        'głośno '
+                                                                                                                                        'jak '
+                                                                                                                                        'teraz, '
+                                                                                                                                        '0 '
+                                                                                                                                        '= '
+                                                                                                                                        'cisza. '
+                                                                                                                                        'Pierwszy '
+                                                                                                                                        'oryginał '
+                                                                                                                                        'paczki '
+                                                                                                                                        'zostaje '
+                                                                                                                                        'obok '
+                                                                                                                                        'jako '
+                                                                                                                                        '.bak. '
+                                                                                                                                        'Najpierw '
+                                                                                                                                        'zamknij '
+                                                                                                                                        'grę.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -46,7 +46,7 @@ class Edit2Mixin:
         out = []
         for group in (self.TOOLS, self.MORE_TOOLS, self.DB_TOOLS, self.EXTRA_TOOLS, self.REPORT_TOOLS,
                       self.REPORT2_TOOLS, self.CLIENT_TOOLS, self.FONT_TOOLS, self.EDIT2_TOOLS, self.PROGRAM_TOOLS,
-                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS, self.SKILL_TOOLS, self.PICTURE_TOOLS, self.LOOK_TOOLS):
+                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS, self.SKILL_TOOLS, self.PICTURE_TOOLS, self.LOOK_TOOLS, self.SOUND_TOOLS):
             for t in group:
                 if t is not None and hasattr(self, t[1]):
                     out.append((t[0], getattr(self, t[1])))
@@ -303,6 +303,8 @@ class Edit2Mixin:
             self.mark_dirty(lp, f"name of new {kind} {new}")
         dat.duplicate(vnum, new, replace)
         self.mark_dirty(path, f"new {kind} {new} (copy of {vnum})")
+        if kind in ("monster", "skill"):
+            self.copy_sounds(kind, int(vnum), int(new))
         return True
 
     def copy_set(self, kind: str, vnums: list[int], first_new: int, find: str = "", repl: str = "",

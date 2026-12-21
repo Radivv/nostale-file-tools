@@ -2115,3 +2115,34 @@ def test_new_look_and_sheets(tmp_path):
     d = zlibnos.encode_frames([(2, 1, 1, 5, a * 2), (2, 1, 0, 5, a * 2)])
     moved = zlibnos.frames(looktools.shift_frames(d, {-1: (1, 0), 1: (0, -2)}))
     assert [(f[2], f[3]) for f in moved] == [(0, 5), (-1, 7)]
+
+
+def test_sound_map_and_changes(tmp_path):
+    from nostale_tools import soundmap, sounds
+    from tests import fakegame
+    data = fakegame.make(str(tmp_path))
+    with open(os.path.join(data, "wave", "sndinfo.lst"), "rb") as f:
+        raw = f.read()
+    m = soundmap.SoundMap(raw)
+    assert m.to_bytes() == raw and m.sound((0, 1, 0)) == 1 and m.name((0, 1, 2)) == "beep.2.wav"
+    assert m.copy(0, 1, 7) == 2 and m.moments(0, 7) == [(0, 1), (2, 2)] and m.users()[1] == [(0, 1, 0), (0, 7, 0)]
+    m.set((0, 1, 0), -1)
+    again = soundmap.SoundMap(m.to_bytes())
+    assert again.sound((0, 1, 0)) == -1 and again.sound((9, 9, 9)) == -1 and len(again.rows) == 7
+    assert soundmap.when_text(0, 2) == "dies" and soundmap.when_text(4, 3) == "3"
+    path = os.path.join(data, "wave", "snd.pck")
+    p = sounds.Pack(path)
+    old = [p.data(i) for i in range(len(p))]
+    p.add("new one", 9, fakegame.beep(900))
+    p = sounds.Pack(path)
+    assert [p.data(i) for i in range(4)] == old and p.entries[4][:2] == ("new one.9.wav", 9)
+    assert p.data(4) == fakegame.beep(900)
+    b = sounds.change(old[0], 0.0)
+    assert len(b) == len(old[0]) and sounds.loudness(b) == 0
+    b = sounds.change(old[0], 50.0, 0.05, 0.02)
+    info = sounds.wav_info(b)
+    vals = sounds.samples(b, info)
+    assert info["seconds"] == 0.05 and max(vals) == 32767 and abs(vals[-1]) < 1000
+    w = world.load("")
+    w["music"] = {"1": 5}
+    assert 'UPDATE "Map" SET "Music" = 5 WHERE "MapId" = 1;' in world.to_sql(w)

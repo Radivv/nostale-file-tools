@@ -7026,3 +7026,236 @@ MSG.update({'New look {} is ready and monster {} wears it. Press Save to write t
  'Writing {} animations…': 'Schreibe {} Animationen…',
  '{} animations (GIF and PNG) saved in {}': '{} Animationen (GIF und PNG) gespeichert in {}',
  '{} variants': '{} Varianten'})
+
+UI.update({'All sounds and music…': 'Alle Klänge und Musik…',
+ 'Another sound': 'Anderer Klang',
+ 'Another sound…': 'Anderer Klang…',
+ 'At most seconds (empty = all)': 'Höchstens Sekunden (leer = alles)',
+ 'Change them': 'Ändern',
+ 'Fade out over seconds': 'Ausblenden über Sekunden',
+ 'Give this music to the picked maps': 'Diese Musik den gewählten Karten geben',
+ 'It should sound like number:': 'Es soll klingen wie Nummer:',
+ 'Louder, quieter, shorter': 'Lauter, leiser, kürzer',
+ 'Louder, quieter, shorter…': 'Lauter, leiser, kürzer…',
+ 'Loudness %': 'Lautstärke %',
+ 'Many sounds louder, quieter or shorter at once, MP3 files straight into the sound pack, new sounds, and the music of the maps for your server.': 'Viele '
+                                                                                                                                                   'Klänge '
+                                                                                                                                                   'auf '
+                                                                                                                                                   'einmal '
+                                                                                                                                                   'lauter, '
+                                                                                                                                                   'leiser '
+                                                                                                                                                   'oder '
+                                                                                                                                                   'kürzer, '
+                                                                                                                                                   'MP3-Dateien '
+                                                                                                                                                   'direkt '
+                                                                                                                                                   'ins '
+                                                                                                                                                   'Klangpaket, '
+                                                                                                                                                   'neue '
+                                                                                                                                                   'Klänge '
+                                                                                                                                                   'und '
+                                                                                                                                                   'die '
+                                                                                                                                                   'Musik '
+                                                                                                                                                   'der '
+                                                                                                                                                   'Karten '
+                                                                                                                                                   'für '
+                                                                                                                                                   'deinen '
+                                                                                                                                                   'Server.',
+ 'Map name or number': 'Kartenname oder Nummer',
+ 'Music': 'Musik',
+ 'Music of the maps (server)': 'Musik der Karten (Server)',
+ 'Music of the maps (server)…': 'Musik der Karten (Server)…',
+ 'Name or number': 'Name oder Nummer',
+ 'New sound in the pack…': 'Neuer Klang im Paket…',
+ 'No music number': 'Keine Musiknummer',
+ 'Number of the sound (see the list of all sounds), -1 = silence:': 'Nummer des Klangs (siehe Liste aller '
+                                                                    'Klänge), -1 = Stille:',
+ 'Number that gets new sounds:': 'Nummer, die neue Klänge bekommt:',
+ 'Partners': 'Partner',
+ 'Pick a row first.': 'Wähle zuerst eine Zeile.',
+ 'Pick maps on the left and one music number on the right.': 'Wähle links Karten und rechts eine '
+                                                             'Musiknummer.',
+ 'Pick the sounds first (Ctrl or Shift for several).': 'Wähle zuerst die Klänge (Strg oder Umschalt für '
+                                                       'mehrere).',
+ 'Pick the sounds first (Ctrl or Shift for several, Ctrl + A for all in the list).': 'Wähle zuerst die '
+                                                                                     'Klänge (Strg oder '
+                                                                                     'Umschalt für mehrere).',
+ 'Silence': 'Stille',
+ 'Sound like another one': 'Klingen wie ein anderer',
+ 'Sound like another one…': 'Klingen wie ein anderer…',
+ 'Sounds': 'Klänge',
+ 'Sounds of places': 'Klänge der Orte',
+ 'Sounds: the list shows who plays every sound, and "Who sounds how" gives monsters and skills other sounds. Copied monsters and skills now sound like the original.': 'Klänge: '
+                                                                                                                                                                       'die '
+                                                                                                                                                                       'Liste '
+                                                                                                                                                                       'zeigt, '
+                                                                                                                                                                       'wer '
+                                                                                                                                                                       'jeden '
+                                                                                                                                                                       'Klang '
+                                                                                                                                                                       'spielt, '
+                                                                                                                                                                       'und '
+                                                                                                                                                                       '„Wer '
+                                                                                                                                                                       'wie '
+                                                                                                                                                                       'klingt“ '
+                                                                                                                                                                       'gibt '
+                                                                                                                                                                       'Monstern '
+                                                                                                                                                                       'und '
+                                                                                                                                                                       'Skills '
+                                                                                                                                                                       'andere '
+                                                                                                                                                                       'Klänge. '
+                                                                                                                                                                       'Kopierte '
+                                                                                                                                                                       'Monster '
+                                                                                                                                                                       'und '
+                                                                                                                                                                       'Skills '
+                                                                                                                                                                       'klingen '
+                                                                                                                                                                       'jetzt '
+                                                                                                                                                                       'wie '
+                                                                                                                                                                       'das '
+                                                                                                                                                                       'Original.',
+ 'That one has no sounds.': 'Das hat keine Klänge.',
+ 'The files snd.pck and sndinfo.lst (folder wave) are needed for this.': 'Dafür werden die Dateien snd.pck '
+                                                                         'und sndinfo.lst (Ordner wave) '
+                                                                         'gebraucht.',
+ 'The server tells the game which music number a map has; the number also picks the sounds of the place (wind, birds, steps). Pick maps on the left and a number on the right: it is kept in your server world and written to its SQL export (Map.Music).': 'Der '
+                                                                                                                                                                                                                                                            'Server '
+                                                                                                                                                                                                                                                            'sagt '
+                                                                                                                                                                                                                                                            'dem '
+                                                                                                                                                                                                                                                            'Spiel, '
+                                                                                                                                                                                                                                                            'welche '
+                                                                                                                                                                                                                                                            'Musiknummer '
+                                                                                                                                                                                                                                                            'eine '
+                                                                                                                                                                                                                                                            'Karte '
+                                                                                                                                                                                                                                                            'hat; '
+                                                                                                                                                                                                                                                            'die '
+                                                                                                                                                                                                                                                            'Nummer '
+                                                                                                                                                                                                                                                            'bestimmt '
+                                                                                                                                                                                                                                                            'auch '
+                                                                                                                                                                                                                                                            'die '
+                                                                                                                                                                                                                                                            'Klänge '
+                                                                                                                                                                                                                                                            'des '
+                                                                                                                                                                                                                                                            'Ortes '
+                                                                                                                                                                                                                                                            '(Wind, '
+                                                                                                                                                                                                                                                            'Vögel, '
+                                                                                                                                                                                                                                                            'Schritte). '
+                                                                                                                                                                                                                                                            'Wähle '
+                                                                                                                                                                                                                                                            'links '
+                                                                                                                                                                                                                                                            'Karten '
+                                                                                                                                                                                                                                                            'und '
+                                                                                                                                                                                                                                                            'rechts '
+                                                                                                                                                                                                                                                            'eine '
+                                                                                                                                                                                                                                                            'Nummer: '
+                                                                                                                                                                                                                                                            'sie '
+                                                                                                                                                                                                                                                            'steht '
+                                                                                                                                                                                                                                                            'in '
+                                                                                                                                                                                                                                                            'deiner '
+                                                                                                                                                                                                                                                            'Serverwelt '
+                                                                                                                                                                                                                                                            'und '
+                                                                                                                                                                                                                                                            'im '
+                                                                                                                                                                                                                                                            'SQL-Export '
+                                                                                                                                                                                                                                                            '(Map.Music).',
+ 'The sound pack is in use or read-only.\n\nClose the game (and the launcher) and try again.': 'Das '
+                                                                                               'Klangpaket '
+                                                                                               'wird benutzt '
+                                                                                               'oder ist '
+                                                                                               'schreibgeschützt.\n'
+                                                                                               '\n'
+                                                                                               'Schließe das '
+                                                                                               'Spiel (und '
+                                                                                               'den '
+                                                                                               'Launcher) '
+                                                                                               'und versuche '
+                                                                                               'es erneut.',
+ 'This works for monsters and skills.': 'Das geht für Monster und Skills.',
+ 'Voices and the program': 'Stimmen und Programm',
+ 'When it plays': 'Wann er spielt',
+ 'Which sound the game plays when. Double-click plays it. You can give another sound, silence it, or make one monster or skill sound like another. Copies of monsters and skills made in this program get the sounds of the original by themselves.': 'Welcher '
+                                                                                                                                                                                                                                                      'Klang '
+                                                                                                                                                                                                                                                      'wann '
+                                                                                                                                                                                                                                                      'spielt. '
+                                                                                                                                                                                                                                                      'Doppelklick '
+                                                                                                                                                                                                                                                      'spielt '
+                                                                                                                                                                                                                                                      'ihn '
+                                                                                                                                                                                                                                                      'ab. '
+                                                                                                                                                                                                                                                      'Du '
+                                                                                                                                                                                                                                                      'kannst '
+                                                                                                                                                                                                                                                      'einen '
+                                                                                                                                                                                                                                                      'anderen '
+                                                                                                                                                                                                                                                      'Klang '
+                                                                                                                                                                                                                                                      'geben, '
+                                                                                                                                                                                                                                                      'ihn '
+                                                                                                                                                                                                                                                      'stumm '
+                                                                                                                                                                                                                                                      'schalten '
+                                                                                                                                                                                                                                                      'oder '
+                                                                                                                                                                                                                                                      'ein '
+                                                                                                                                                                                                                                                      'Monster '
+                                                                                                                                                                                                                                                      'oder '
+                                                                                                                                                                                                                                                      'einen '
+                                                                                                                                                                                                                                                      'Skill '
+                                                                                                                                                                                                                                                      'wie '
+                                                                                                                                                                                                                                                      'einen '
+                                                                                                                                                                                                                                                      'anderen '
+                                                                                                                                                                                                                                                      'klingen '
+                                                                                                                                                                                                                                                      'lassen. '
+                                                                                                                                                                                                                                                      'In '
+                                                                                                                                                                                                                                                      'diesem '
+                                                                                                                                                                                                                                                      'Programm '
+                                                                                                                                                                                                                                                      'gemachte '
+                                                                                                                                                                                                                                                      'Kopien '
+                                                                                                                                                                                                                                                      'bekommen '
+                                                                                                                                                                                                                                                      'die '
+                                                                                                                                                                                                                                                      'Klänge '
+                                                                                                                                                                                                                                                      'des '
+                                                                                                                                                                                                                                                      'Originals '
+                                                                                                                                                                                                                                                      'von '
+                                                                                                                                                                                                                                                      'selbst.',
+ 'Who sounds how': 'Wer wie klingt',
+ 'Who sounds how (monsters, skills, places)…': 'Wer wie klingt (Monster, Skills, Orte)…',
+ 'Who sounds how…': 'Wer wie klingt…',
+ 'appears': 'erscheint',
+ 'attacks': 'greift an',
+ 'critical hit': 'kritischer Treffer',
+ 'dies': 'stirbt',
+ 'goes off': 'wirkt',
+ 'hits the target': 'trifft das Ziel',
+ 'is cast': 'wird gewirkt',
+ 'is hurt': 'wird verletzt',
+ 'music': 'Musik',
+ 'plays': 'spielt',
+ 'sounds of the place': 'Klänge des Ortes',
+ 'strikes': 'schlägt zu',
+ 'walks': 'läuft'})
+MSG.update({'Music set for {} maps': 'Musik für {} Karten gesetzt',
+ 'New sound {} is in the pack. Give it to a monster or skill in “Who sounds how”.': 'Neuer Klang {} ist im '
+                                                                                    'Paket. Gib ihn in „Wer '
+                                                                                    'wie klingt“ einem '
+                                                                                    'Monster oder Skill.',
+ 'There is no sound {}.': 'Es gibt keinen Klang {}.',
+ 'music {}': 'Musik {}',
+ 'place {}': 'Ort {}',
+ '{} sounds': '{} Klänge',
+ '{} sounds changed, {} left out (music files and special formats)': '{} Klänge geändert, {} ausgelassen '
+                                                                     '(Musikdateien und besondere Formate)',
+ '{} sounds. 100 % = as loud as now, 0 = silent. The first original of the sound pack stays next to it as .bak. Close the game first.': '{} '
+                                                                                                                                        'Klänge. '
+                                                                                                                                        '100 '
+                                                                                                                                        '% '
+                                                                                                                                        '= '
+                                                                                                                                        'so '
+                                                                                                                                        'laut '
+                                                                                                                                        'wie '
+                                                                                                                                        'jetzt, '
+                                                                                                                                        '0 '
+                                                                                                                                        '= '
+                                                                                                                                        'stumm. '
+                                                                                                                                        'Das '
+                                                                                                                                        'erste '
+                                                                                                                                        'Original '
+                                                                                                                                        'des '
+                                                                                                                                        'Klangpakets '
+                                                                                                                                        'bleibt '
+                                                                                                                                        'als '
+                                                                                                                                        '.bak '
+                                                                                                                                        'daneben. '
+                                                                                                                                        'Schließe '
+                                                                                                                                        'zuerst '
+                                                                                                                                        'das '
+                                                                                                                                        'Spiel.'})

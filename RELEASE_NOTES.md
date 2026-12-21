@@ -1,5 +1,18 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.25.0 (sounds):
+
+- **Who sounds how**: the file `sndinfo.lst` is worked out - it says which sound a monster makes when it attacks, is hurt,
+  dies, walks or appears, what a skill sounds like when it is cast, goes off and hits, and the music and background of the
+  places. Give another sound, silence it, or make one sound like another.
+- The **list of sounds** shows for each of the 2,653 sounds who plays it and when; the search finds monsters by name.
+- **Copied monsters and skills** (copy, wizard, boss, new look) get the sounds of the original - before, they were silent.
+- **Louder, quieter, shorter** for as many sounds as you pick, with a fade out.
+- **MP3, OGG, M4A and FLAC** files can go straight into the sound pack (Windows 10 and 11 convert them, no extra program);
+  **new sounds** under new numbers.
+- **Music of the maps** for your server world, in its SQL export.
+- Steadier: memory is now cleaned up only in the thread of the window, which could close the program before.
+
 New in 3.24.0 (characters and animations):
 
 - **New look of a monster**: move the colour sliders, and the game gets a copy of all pictures of that monster in the new

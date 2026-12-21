@@ -30,6 +30,8 @@ def load(path: str) -> dict:
     for k in ("portals", "monsters", "npcs", "recipes", "boxes"):
         if isinstance(data.get(k), list):
             out[k] = data[k]
+    if isinstance(data.get("music"), dict):                 # {map number: music number the server sends}
+        out["music"] = {str(k): int(v) for k, v in data["music"].items()}
     return out
 
 
@@ -171,6 +173,8 @@ def to_sql(world: dict, first_id: int = 100000) -> str:
                  '"ItemGeneratedRare","MinimumOriginalItemRare","MaximumOriginalItemRare","IsSuperReward",'
                  f'"RollGroup") VALUES ({first_id % 30000 + i},0,{box},{weight},{r["amount"]},{r["item"]},0,FALSE,'
                  f'NULL,-2,8,FALSE,{group});')
+    for k, v in sorted(world.get("music", {}).items(), key=lambda x: int(x[0])):
+        L.append(f'UPDATE "Map" SET "Music" = {int(v)} WHERE "MapId" = {int(k)};')
     L.append("COMMIT;")
     return "\n".join(L) + "\n"
 

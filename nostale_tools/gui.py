@@ -10,6 +10,7 @@ Changes are kept in memory until you press Save; the original file is copied to 
 from __future__ import annotations
 
 import base64
+import gc
 import glob
 import json
 import os
@@ -18,6 +19,7 @@ import re
 import shutil
 import sys
 import threading
+import time
 import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk, simpledialog
@@ -42,6 +44,7 @@ from .gui_stage4 import Stage4Mixin
 from .gui_looks import LooksMixin
 from .gui_pictures import PicturesMixin
 from .gui_skills import SkillsMixin
+from .gui_sounds import SoundsMixin
 from .gui_stage7 import Stage7Mixin
 from .gui_maps3 import Map3Mixin
 from .gui_map3d import Map3DMixin
@@ -168,7 +171,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PicturesMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PicturesMixin, SoundsMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -228,6 +231,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
             build(page)
         self.show("home")
         self.after(150, self._startup)
+        gc.disable()                      # rubbish is swept here in the window's thread (see _poll): tkinter objects that
+        self._swept = [time.time(), 0]    # another thread throws away can take the whole program down
         self.after(100, self._poll)
         self.after(300, self.load_plugins)
         self.after(900, self.update_notice)
@@ -375,7 +380,10 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
                 kind, result, err = self.jobs.get_nowait()
                 getattr(self, f"_done_{kind}")(result, err)
         except queue.Empty:
-            pass
+            now = time.time()
+            if now - self._swept[0] > 5:
+                self._swept = [now, self._swept[1] + 1]
+                gc.collect(2 if self._swept[1] % 36 == 0 else 1)
         finally:                          # one job that fails must not stop all the later ones
             if not self.__dict__.get("_gone"):
                 self._poll_id = self.after(25 if getattr(self, "m3_server", None) else 80, self._poll)
@@ -3473,11 +3481,12 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
         in_pack = path.startswith("pck:")
         want = "wav" if in_pack else (sounds.kind_of(path) or "mp3")
         if not new_file:
+            kinds = "*.wav *.mp3 *.ogg *.m4a *.flac" if in_pack else f"*.{want}"
             new_file = filedialog.askopenfilename(title=T("Your sound file"),
-                                                  filetypes=[(want.upper(), f"*.{want}"), ("All files", "*.*")])
+                                                  filetypes=[(T("Sounds"), kinds), ("All files", "*.*")])
         if not new_file:
             return False
-        if sounds.kind_of(new_file) != want:
+        if not in_pack and sounds.kind_of(new_file) != want:
             messagebox.showerror("Sound", f"This sound needs a .{want} file.")
             return False
         try:
@@ -3486,8 +3495,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
             if not os.path.exists(target + ".bak"):
                 shutil.copy2(target, target + ".bak")
             if in_pack:
-                with open(new_file, "rb") as f:
-                    data = f.read()
+                data = sounds.to_wav(new_file)                 # MP3 and others are turned into a .wav
                 match = getattr(self, "_sound_match", None)
                 if match is None or match.get():           # as loud as the sound it replaces
                     data = sounds.match_volume(data, self.sound_pack.data(int(path[4:])))
@@ -3598,7 +3606,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
             return
         win = tk.Toplevel(self, bg=BG)
         win.title(T("Sounds & music"))
-        win.geometry("820x600")
+        win.geometry("1040x640")
+        uses = self.sound_uses()
         top = tk.Frame(win, bg=BG)
         top.pack(fill="x", padx=14, pady=10)
         tk.Label(top, text=T("Sounds & music"), bg=BG, fg=TEXT, font=(UI, 14, "bold")).pack(side="left")
@@ -3612,15 +3621,17 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
         now = tk.Label(bar, text=T("Double-click a file to play it."), bg=BG, fg=DIM, font=(UI, 10))
         box = tk.Frame(win, bg=BG)
         box.pack(fill="both", expand=True, padx=14)
-        tree = ttk.Treeview(box, columns=("fav", "file", "size", "note"), show="headings", selectmode="browse")
+        tree = ttk.Treeview(box, columns=("fav", "file", "size", "use", "note"), show="headings", selectmode="extended")
         tree.heading("fav", text="★")
         tree.heading("file", text=T("File"))
         tree.heading("size", text=T("Size"))
         tree.heading("note", text=T("Note"))
-        tree.column("fav", width=30, anchor="center")
-        tree.column("file", width=380)
-        tree.column("size", width=80, anchor="e")
-        tree.column("note", width=240)
+        tree.heading("use", text=T("When it plays"))
+        tree.column("fav", width=30, anchor="center", stretch=False)
+        tree.column("file", width=270)
+        tree.column("size", width=70, anchor="e", stretch=False)
+        tree.column("use", width=380)
+        tree.column("note", width=140)
         sb = ttk.Scrollbar(box, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
@@ -3642,10 +3653,11 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
                 info = notes.get(key_of(name), {})
                 if only_fav.get() and not info.get("fav"):
                     continue
-                if q and q not in name.lower() and q not in info.get("note", "").lower():
+                use = uses.get(self.sound_number(path), "")
+                if q and q not in name.lower() and q not in info.get("note", "").lower() and q not in use.lower():
                     continue
                 size = f"{self.sound_size(path) / 1024:,.0f} kB"
-                tree.insert("", "end", iid=name, values=("★" if info.get("fav") else "", name, size,
+                tree.insert("", "end", iid=name, values=("★" if info.get("fav") else "", name, size, use,
                                                          info.get("note", "")), tags=("odd",) if n % 2 else ())
 
         def play(*_):
@@ -3736,7 +3748,14 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
             tk.Checkbutton(bar2, text=T(text), variable=var, command=cmd, bg=BG, fg=TEXT, selectcolor=FIELD,
                            activebackground=BG, activeforeground=TEXT, highlightthickness=0, bd=0,
                            font=(UI, 9)).pack(side="left", padx=8)
-        self.button(bar2, "Cut my file…", lambda: self.cut_sound_file(), None, "Small.TButton").pack(side="right")
+        bar3 = tk.Frame(win, bg=BG)
+        bar3.pack(side="bottom", fill="x", padx=14, pady=(8, 6), before=bar2)
+        self.button(bar3, "Louder, quieter, shorter…", lambda: self.open_sound_change(
+            [paths[i] for i in tree.selection()], fill), None, "Small.TButton").pack(side="left")
+        self.button(bar3, "Who sounds how…", self.open_sound_map, None, "Small.TButton").pack(side="left", padx=6)
+        self.button(bar3, "New sound in the pack…", lambda: (self.add_sound(), win.destroy(), self.open_sounds()), None,
+                    "Small.TButton").pack(side="left")
+        self.button(bar3, "Cut my file…", lambda: self.cut_sound_file(), None, "Small.TButton").pack(side="right")
         win.mark, win.play_all, win.only_fav, win.v_match, win.fill = mark, play_all, only_fav, v_match, fill
         self._sound_match = v_match
         if getattr(self, "sound_pack", None):

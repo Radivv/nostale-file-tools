@@ -320,7 +320,46 @@ def looks_test():
     spin(seconds=0.5)
 
 
+MP3 = ("//MgxAAH8D7FGUMAAqEpLhwHd3f4ju4GBuHyigQdB8HwfP5QMZcH//BN+XBBcJiXvj8yYf/zIsQHCqB6lAGaOADDBbHKDKBGOGC/BHJIYjDQgH"
+       "IqUIQcgt/HhsNuCoS8GhKd+WX944yR//MgxAQI6FZYAd0AAECC4bGAoSAITjBcXjJMeD7dUTJobygQGvISnnf2NV7K/96uvUY68f/zIMQHCVhK"
+       "IADn9ECnqw5BYwBoARNdiHcAmKPCmgwqithYW1f+r6P/v/1V3WekwEcHeTT/8yDECAnQSiAAB/QImGoATAGwBY1zkhhB8YaEs2hNHYCP/3/6Gf"
+       "673f//+tXVV6jAUAdt//MixAcIoE4gAAf0CDRYcgCMAaAGzXBiUgFwRoUzWFUVvbP/R/q/+TXdyCTH9kYE1lQUwA//8yDEDAgQSigABz4EAEjR"
+       "kR8sIAhkgXmkN/AV///yP/rV1uCjKmVVtYcisYAkAOmnmEzw//MgxBIIME4kAAc+BCgKFCJtYtO29s///3/+Sd6jpkGWMqclUpgEgJH4e/eEA3"
+       "KRgadtDP/zIMQYB2hGLAAHPARv//+//0Lv4VIxAYWCMqgWYQguYZCcPEwdtK8YngKYIAoDgEUsdOj/8yLEIQjwVlwBXQAA7tvCTTS29CDjCYCd"
+       "ZmpjbhlQoNeoTVKRMI/YuhRzbxymw7IlM2Mj5P/zIMQlEADikCmagADPHGUCcMTUy8wNS+a0v5uo+GCpJnCIXe/+UQlo6EoGwNichgiAVWD/8y"
+       "DEDAgIefABzBABiACFLhkJROXQGROPvZWraygIrIbVTEFNRTMuMTAwVVVVVVVVVVVV")
+
+
+def sound_test():
+    """Sounds: a copied monster, another sound, louder and shorter, an MP3 into the pack."""
+    import base64
+    from nostale_tools import sounds
+    app.copy_record("monster", 1, 40)
+    check("a copied monster has the sounds", app.soundmap_get().moments(0, 40) == [(0, 1), (2, 2)])
+    win = app.open_sound_map(0, "40")
+    win.tree.selection_set(win.tree.get_children()[0])
+    win.give(3)
+    check("another sound", app.soundmap_get().moments(0, 40) == [(0, 3), (2, 2)])
+    close_all()
+    app.open_sounds()
+    app.sounds_win.destroy()
+    loud = sounds.loudness(app.sound_pack.data(0))
+    app.change_sounds(["pck:0"], 0.5, 0.05)
+    info = sounds.wav_info(app.sound_pack.data(0))
+    check("quieter and shorter", abs(sounds.loudness(app.sound_pack.data(0)) / loud - 0.5) < 0.05 and abs(info["seconds"] - .05) < .01)
+    path = os.path.join(OUT, "tone.mp3")
+    with open(path, "wb") as f:
+        f.write(base64.b64decode(MP3))
+    try:
+        sid = app.add_sound(path)
+        ok = sid == 5 and sounds.wav_info(app.sound_pack.data(len(app.sound_pack) - 1))["seconds"] > .1
+        print("MP3 into the pack:", "works" if ok else "NO: " + str(boxes[-1])[:900], flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("MP3 into the pack: NO", e)
+
+
 step("tour", tour)
+step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None

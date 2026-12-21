@@ -76,6 +76,9 @@ zmniejsza, dodaje obrys i cień, a na końcu daje ikonę wskazanemu przedmiotowi
 **Nowy wygląd potwora**: Narzędzia → **Postacie i animacje → Nowy wygląd potwora**. Suwakami zmieniasz kolory, a program robi
 kopię wszystkich obrazków pod nowym numerem - stary potwór zostaje bez zmian.
 
+**Dźwięki**: Narzędzia → **Dźwięki → Kto jak brzmi**. Wybierasz potwora, słuchasz (podwójne kliknięcie) i dajesz mu inny dźwięk
+albo „Brzmieć jak inny”. Własny MP3 wczytujesz przez „Nowy dźwięk w paczce”.
+
 ## 7. Mapy
 
 ![Edytor map](maps_edit.png)
