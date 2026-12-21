@@ -42,6 +42,7 @@ from .gui_safety import SafetyMixin
 from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_looks import LooksMixin
+from .gui_packs import PacksMixin
 from .gui_pictures import PicturesMixin
 from .gui_server import ServerMixin
 from .gui_skills import SkillsMixin
@@ -172,7 +173,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -1654,7 +1655,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
         self.mp_sw = {}
         for i, (key, label) in enumerate((("ambient", "Shadow"), ("diffuse", "Sun"),
                                           ("fog_color", "Fog"))):
-            tk.Label(sc, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=0, column=i * 2, sticky="w", pady=2)
+            tk.Label(sc, text=T(label), bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=0, column=i * 2, sticky="w", pady=2)
             sw = tk.Label(sc, text=T("    "), bg="#000000", relief="flat", cursor="hand2",
                           highlightthickness=1, highlightbackground=LINE)
             sw.grid(row=0, column=i * 2 + 1, sticky="w", padx=(4, 10))
@@ -1665,7 +1666,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
                                                   ("pitch", "Tilt °", -90, 90),
                                                   ("yaw", "Turn °", -180, 180)), start=3):
             r, col = 3 + (i - 3) // 2, ((i - 3) % 2) * 2
-            tk.Label(sc, text=label, bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=col, sticky="w", pady=2)
+            tk.Label(sc, text=T(label), bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=col, sticky="w", pady=2)
             v = tk.StringVar()
             tk.Spinbox(sc, from_=lo, to=hi, textvariable=v, width=4, bg=FIELD, fg=TEXT, buttonbackground=FIELD,
                        relief="flat", insertbackground=TEXT).grid(row=r, column=col + 1, sticky="w", padx=(4, 10),
@@ -3878,11 +3879,12 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
 
     def _modpack_apply_path(self, path: str) -> None:
         man = modpack.describe(path)
-        if not messagebox.askyesno("Apply mod pack", f"{man.get('name', 'Mod pack')}\n\n"
-                                   "Originals are kept as .bak. Close the game first. Apply it?"):
+        if not messagebox.askyesno("Apply mod pack", self.pack_warnings(man) + "\n\n" +
+                                   T("Originals are kept as .bak. Close the game first. Apply it?")):
             return
         root = os.path.dirname(self.game_dir.get())
         self.busy(True, "Applying the mod pack…")
+        self._pack_path = path
         self.run_bg("applypack", lambda: modpack.apply(path, root))
 
     def _done_applypack(self, result, err) -> None:
@@ -3894,6 +3896,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, Pictures
         self.pending.clear()
         self.raw_files.clear()
         self.files_changed()
+        if getattr(self, "_pack_path", None):
+            self.pack_note(self._pack_path)
         self.status.set("Mod pack applied: " + ", ".join(f"{k.split('/')[-1]} - {v}" for k, v in result.items()))
         if self.db:
             self.build_db()
@@ -4231,7 +4235,10 @@ def apply_pack_only(pack: str, game_root: str | None = None) -> int:
     if not game_root or not os.path.isdir(os.path.join(game_root, "NostaleData")):
         messagebox.showerror("Not found", "The NostaleData folder was not found there.")
         return 1
-    text = f"{man.get('name', 'Mod pack')}" + (f"  ({man['author']})" if man.get("author") else "")
+    text = f"{man.get('name', 'Mod pack')} {man.get('version', '')}".strip() + (f"  ({man['author']})" if man.get("author") else "")
+    if modpack.programs(man):
+        text += "\n\n⚠ " + T("This pack changes a program file. Only put it on when you trust the author") + ": " + ", ".join(
+            modpack.programs(man))
     if man.get("description"):
         text += "\n\n" + man["description"]
     if not messagebox.askyesno("Apply mod pack", f"{text}\n\nGame folder: {game_root}\n\nOriginals are kept as .bak. "

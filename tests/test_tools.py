@@ -2192,3 +2192,119 @@ def test_site_with_maps(tmp_path):
     assert m[0]["npcs"] == [{"name": "Bob", "x": 3, "y": 4, "goods": [5, 6]}]
     site.build(str(tmp_path), "T", dict(site.collect({}), maps=m))
     assert '"maps"' in open(tmp_path / "data.js", encoding="utf-8").read()
+
+
+def _changed_game(tmp_path, name, change):
+    """A made-up client with its .bak files, changed by change(data folder)."""
+    import shutil
+    from tests import fakegame
+    data = fakegame.make(str(tmp_path / name))
+    for rel in ("NSgtdData.NOS", "NSipData.NOS", "NSmnData.NOS", "wave/snd.pck", "wave/sndinfo.lst"):
+        shutil.copy2(os.path.join(data, rel), os.path.join(data, rel) + ".bak")
+    change(data)
+    return data
+
+
+def test_mod_pack_new_kinds_versions_and_merge(tmp_path):
+    import shutil
+    from nostale_tools import looktools, soundmap, sounds, zlibnos
+    from tests import fakegame
+
+    def set_price(data, v, price):
+        path = os.path.join(data, "NSgtdData.NOS")
+        es = list(nos.read_archive(path))
+        e = next(e for e in es if e.name == "Item.dat")
+        d = datedit.DatFile(nos.decode(e))
+        d.set(v, "VNUM", 3, price)
+        e.data = nos.encode(True, d.to_bytes())
+        tail = nos.trailer(path)
+        nos.write_archive(path + ".t", es, tail)
+        os.replace(path + ".t", path)
+
+    def first(data):
+        set_price(data, 1, 111)
+        set_price(data, 2, 222)
+        path = os.path.join(data, "NSmnData.NOS")
+        idx = sprites.read_index(path)
+        with open(path, "rb") as f:
+            raw = f.read()
+        with open(path, "wb") as f:
+            f.write(looktools.write_index(raw, idx + looktools.copy_skin(idx, 4, 11, {4: 13})))
+        p = sounds.Pack(os.path.join(data, "wave", "snd.pck"))
+        p.replace({0: fakegame.beep(999)})
+        p.add("mine", 50, fakegame.beep(700))
+        path = os.path.join(data, "wave", "sndinfo.lst")
+        with open(path, "rb") as f:
+            m = soundmap.SoundMap(f.read())
+        m.set((0, 1, 0), 50, "mine.50.wav")
+        with open(path, "wb") as f:
+            f.write(m.to_bytes())
+
+    def second(data):
+        set_price(data, 2, 999)
+        set_price(data, 3, 333)
+    a = _changed_game(tmp_path, "a", first)
+    b = _changed_game(tmp_path, "b", second)
+    pa, pb = str(tmp_path / "a.ntmod"), str(tmp_path / "b.ntmod")
+    pic = str(tmp_path / "x.png")
+    with open(pic, "wb") as f:
+        f.write(zlibnos.png(1, 1, b"\xff\0\0\xff"))
+    res = modpack.create(modpack.find_pairs(os.path.dirname(a)), pa, "First", "Ann", version="1.2", picture=pic, pictures=[pic, pic],
+                         changes=[{"version": "1.2", "date": "2026-12-22", "text": "More <b>"}])
+    assert len(res) == 4 and "skipped" not in str(res)
+    modpack.create(modpack.find_pairs(os.path.dirname(b)), pb, "Second", "Bob", needs=[{"name": "First", "version": "1.10"},
+                                                                                       {"name": "Third", "version": ""}])
+    assert len(modpack.picture_list(pa)) == 3 and "More &lt;b&gt;" in modpack.page(pa)
+    # joined: both packs, the clash (item 2) once for each side
+    key = ("NostaleData/NSgtdData.NOS", ("record", "Item.dat", "2"))
+    assert [(r, k) for _, _, r, k in modpack.conflicts([pa, pb])] == [key]
+    for win, price in ((None, "999"), ({key: 0}, "222")):
+        out = str(tmp_path / "both.ntmod")
+        modpack.merge([pa, pb], out, "Both", winners=win)
+        man = modpack.describe(out)
+        assert man["author"] == "Ann, Bob" and [n["name"] for n in man["needs"]] == ["Third"]
+        game = fakegame.make(str(tmp_path / "game"))
+        for f in ("NSmnData.NOS", "NSgtdData.NOS"):
+            if os.path.exists(os.path.join(game, f + ".bak")):
+                os.remove(os.path.join(game, f + ".bak"))
+        res = modpack.apply(out, os.path.dirname(game))
+        assert all("applied" in v for v in res.values()) and len(res) == 4
+        d = datedit.DatFile(nos.decode(next(e for e in nos.read_archive(os.path.join(game, "NSgtdData.NOS")) if e.name == "Item.dat")))
+        assert [d.get(v, "VNUM", 3) for v in (1, 2, 3)] == ["111", price, "333"]
+        assert any(e["id"] >> 16 == 11 for e in sprites.read_index(os.path.join(game, "NSmnData.NOS")))
+        p = sounds.Pack(os.path.join(game, "wave", "snd.pck"))
+        assert p.data(0) == fakegame.beep(999) and p.entries[-1][:2] == ("mine.50.wav", 50) and len(p) == 5
+        with open(os.path.join(game, "wave", "sndinfo.lst"), "rb") as f:
+            assert soundmap.SoundMap(f.read()).sound((0, 1, 0)) == 50
+        modpack.apply(out, os.path.dirname(game))                        # a second time changes nothing
+        assert len(sounds.Pack(os.path.join(game, "wave", "snd.pck"))) == 5
+        shutil.rmtree(tmp_path / "game")
+    assert modpack.make_update(pa, pa, str(tmp_path / "u.ntmod")) == {}
+    files = modpack.gallery_site([pa, pb], str(tmp_path / "web"), "Mine")
+    assert "packs/a.ntmod" in files and 'href="packs/a.ntmod"' in open(tmp_path / "web" / "index.html", encoding="utf-8").read()
+    assert modpack.newer("1.10", "1.9") and not modpack.newer("1.0", "1") and modpack.next_version("1.9") == "1.10"
+    assert modpack.missing_needs(modpack.describe(pb), [{"name": "first", "version": "1.2"}]) == ["First 1.10 (now 1.2)", "Third"]
+
+
+def test_mod_pack_cannot_leave_the_game_folder(tmp_path):
+    import json
+    import zipfile
+    from nostale_tools import modpack
+    victim = tmp_path / "victim.txt"
+    victim.write_text("safe")
+    (tmp_path / "game" / "NostaleData").mkdir(parents=True)
+    (tmp_path / "game" / "a.txt").write_text("safe")
+    for rel, kind in (("../victim.txt", "file"), ("NostaleData/../../victim.txt", "file"), (str(victim), "file"), ("C:/x", "file"),
+                      ("..\\victim.txt", "file"), ("a.txt", "file")):
+        p = str(tmp_path / "bad.ntmod")
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("manifest.json", json.dumps({"format": 1, "files": {rel: {"kind": kind}}}))
+            z.writestr(f"file/{rel}", "gone")
+        for fn in (modpack.apply, modpack.preview, modpack.uninstall):
+            try:
+                fn(p, str(tmp_path / "game"))
+                raise AssertionError(rel)
+            except ValueError:
+                pass
+    assert victim.read_text() == "safe" and (tmp_path / "game" / "a.txt").read_text() == "safe"
+    assert modpack.programs({"files": {"NostaleClientX.exe": {}, "NostaleData/a.NOS": {}}}) == ["NostaleClientX.exe"]

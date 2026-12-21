@@ -15,7 +15,7 @@ import urllib.request
 import webbrowser
 from tkinter import filedialog, messagebox
 
-from . import __version__, i18n, modpack, world
+from . import __version__, i18n, modpack, world, zlibnos
 from .extras import newer
 from .i18n import M, T
 
@@ -327,6 +327,7 @@ class AppMixin:
         self.cache.clear()
         self.pending.clear()
         self.files_changed()
+        self.pack_note(path, on=False)
         back = sum(1 for v in res.values() if v == "original put back")
         self.status.set(f"Mod pack taken off: {back} of {len(res)} files put back. Build the database again.")
         return res
@@ -361,6 +362,7 @@ class AppMixin:
             for p in paths:
                 out[os.path.basename(p)] = modpack.apply(p, root)
             return out
+        self._many_paths = paths
         self.run_bg("applymany", work)
         return clash
 
@@ -372,6 +374,8 @@ class AppMixin:
         self.cache.clear()
         self.pending.clear()
         self.files_changed()
+        for p in getattr(self, "_many_paths", []):
+            self.pack_note(p)
         self.applymany_result = result
         self.status.set(f"Applied {len(result)} mod packs. Build the database again.")
 
@@ -399,6 +403,9 @@ class AppMixin:
 
     def modpack_menu(self, widget) -> None:
         self._menu(widget, [("Apply several packs…", self.modpack_many), ("Take a pack off again…", self.modpack_remove),
+                            ("Several packs into one…", self.modpack_merge),
+                            ("Packs on this client…", self.open_installed_packs),
+                            ("Website with my packs (GitHub Pages)…", self.modpack_site), None,
                             ("Web page and check code of a pack…", self.modpack_page),
                             ("Update pack (only what changed since an old version)…", self.modpack_make_update),
                             ("Look at a pack before applying it…", self.modpack_preview),
@@ -424,7 +431,7 @@ class AppMixin:
         words = {"new record": "new record", "same already": "same already", "missing in this client":
                  "missing in this client", "whole file": "whole file", "new file": "new file"}
         shown = [(r[0].split("/")[-1], r[1], r[2], T(words.get(r[3], r[3])) if r[3] in words or
-                  r[3].startswith("changed lines") else r[3], T(r[4]) if r[4] in ("record", "replaced", "skipped",
+                  r[3].startswith("changed lines") else r[3], T(r[4]) if r[4] in ("record", "replaced", "skipped", "look", "new sound", "who sounds how",
                   "sound", "whole file", "picture / map / model") else r[4]) for r in rows]
         shown = [(a, b, c, M(d) if d.startswith("changed lines") else d, e) for a, b, c, d, e in shown]
         win = self._list_window("Look at a pack before applying it", M(f"{man.get('name', 'Mod pack')}: what it "
@@ -435,7 +442,49 @@ class AppMixin:
                 win.destroy()
                 (on_apply or (lambda: self._modpack_apply_path(path)))()
             self.button(win.bar, "Apply", go, None, "Accent.TButton").pack(side="right", padx=8)
-        win.preview = rows
+        pics = modpack.picture_list(path)
+        info = self.pack_warnings(man)
+        tk.Label(win, text=info, bg=G.BG, fg=G.RED if "⚠" in info else G.TEXT, font=(G.UI, 9), justify="left", anchor="w",
+                 wraplength=780).pack(side="bottom", fill="x", padx=16, pady=(8, 0))
+        if pics:
+            self.button(win.bar, "Pictures", lambda: self.show_pack_pictures(pics), None, "Small.TButton").pack(side="left", padx=8)
+        win.preview, win.pictures = rows, pics
+        return win
+
+    def show_pack_pictures(self, pics):
+        """The pictures of a pack (PNG here; JPEG opens in the picture program of the system)."""
+        import tempfile
+        import webbrowser
+        win = self.tool_window("Pictures", "900x640")
+        lab = tk.Label(win, bg=G.BG)
+        lab.pack(fill="both", expand=True)
+        st = {"i": 0}
+
+        def show(d=0):
+            st["i"] = (st["i"] + d) % len(pics)
+            name, data = pics[st["i"]]
+            if name.endswith(".png"):
+                try:
+                    w, h, px = zlibnos.read_png(data)
+                    k = min(1, 860 / w, 560 / h)
+                    if k < 1:
+                        nw, nh = max(1, int(w * k)), max(1, int(h * k))
+                        w, h, px = nw, nh, zlibnos.resize(w, h, px, nw, nh)
+                    lab._img = self.photo(w, h, px, max(w, h))
+                    lab.configure(image=lab._img, text="")
+                    return
+                except Exception:  # noqa: BLE001
+                    pass
+            path = os.path.join(tempfile.mkdtemp(), os.path.basename(name))
+            with open(path, "wb") as f:
+                f.write(data)
+            lab.configure(image="", text=os.path.basename(name), fg=G.TEXT)
+            webbrowser.open("file://" + path.replace("\\", "/"))
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", pady=10)
+        self.button(bar, "◀", lambda: show(-1), None, "Small.TButton").pack(side="left")
+        self.button(bar, "▶", lambda: show(1), None, "Small.TButton").pack(side="left", padx=6)
+        show()
         return win
 
     def modpack_selftest(self, path: str | None = None):

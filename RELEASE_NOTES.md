@@ -1,5 +1,19 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.27.0 (mod packs):
+
+- **Versions**: every pack has a version and a list of what is new; the next version of a pack starts from the old one.
+- **Author, contents and warnings before a pack goes on**: who made it, what is new, which other packs it needs, and a clear
+  warning when it changes a program file.
+- **Several pictures** in a pack, shown before it is put on and on the web page.
+- **Packs that need other packs** ("Base mod 1.2") - the program says what is missing on this client.
+- **Several packs into one**: everything they change, with a list of clashes where you choose which pack wins.
+- **Packs on this client**: name, version, when; take one off from the list.
+- **Website with my packs**: a finished folder for GitHub Pages or any web host, with downloads.
+- New looks of monsters, `sndinfo.lst` and new sounds **now go into packs** (they were left out before).
+- **Security:** a pack can no longer name files outside the game folder, nor replace whole files other than music. Update
+  before you put on packs from people you do not know.
+
 New in 3.26.0 (the server):
 
 - **Two portals that lead to each other** in one step, and a list of **portals without a way back** with a button that

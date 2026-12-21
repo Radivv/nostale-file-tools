@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.26.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.27.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -27,7 +27,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 6. ✅ **Dźwięki**: gdzie jest używany (123), głośność i skracanie wielu naraz (124, 128), muzyka map (125), MP3 (126, 127).
 7. ✅ **Serwer**: portale w obie strony (135), szablony NPC (136), strefy potworów (133), quest do NPC (86), strona z dropami i sklepami
    dla graczy (138), złoto na godzinę (139), pełny eksport jednym przyciskiem (129).
-8. **Paczki modów**: wersje z listą zmian (147), autor (142), zrzuty w paczce (145), łączenie dwóch paczek (146), paczki zależne
+8. ✅ **Paczki modów**: wersje z listą zmian (147), autor (142), zrzuty w paczce (145), łączenie dwóch paczek (146), paczki zależne
    (141), galeria na stronę (140).
 9. **Wygoda**: zakładki w bazie (148), ostatnio edytowane (149), skróty (150), większe czcionki (151), lista zadań moda (157),
    przełączanie klientów (158), kopiowanie rekordów między klientami (161).
@@ -242,14 +242,14 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 13 - paczki modów i dzielenie się
 
-140. 🟢 Galeria paczek gotowa na GitHub Pages jednym kliknięciem.
-141. 🟡 Paczki zależne: paczka B wymaga A.
-142. 🟢 Podpis autora w paczce widoczny przed nałożeniem.
-143. 🟡 Aktualizacja paczki u graczy: tylko różnica.
+140. ✅ 🟢 Galeria paczek gotowa na GitHub Pages jednym kliknięciem.
+141. ✅ 🟡 Paczki zależne: paczka B wymaga A.
+142. ✅ 🟢 Podpis autora w paczce widoczny przed nałożeniem.
+143. ✅ 🟡 Aktualizacja paczki u graczy: tylko różnica.
 144. 🟢 Instalator paczki dla graczy z opisem PL / EN.
-145. 🟢 Podgląd zrzutów ekranu w paczce (galeria obrazków moda).
-146. 🟡 Łączenie dwóch paczek w jedną (z rozwiązaniem zderzeń).
-147. 🟢 Wersjonowanie paczek (1.0, 1.1 ...) z listą zmian.
+145. ✅ 🟢 Podgląd zrzutów ekranu w paczce (galeria obrazków moda).
+146. ✅ 🟡 Łączenie dwóch paczek w jedną (z rozwiązaniem zderzeń).
+147. ✅ 🟢 Wersjonowanie paczek (1.0, 1.1 ...) z listą zmian.
 
 ---
 

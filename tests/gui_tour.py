@@ -20,6 +20,7 @@ HOME = tempfile.mkdtemp()
 os.environ["HOME"] = os.environ["USERPROFILE"] = HOME
 
 import tkinter as tk  # noqa: E402
+import tkinter.ttk  # noqa: E402
 import webbrowser  # noqa: E402
 from tkinter import colorchooser, filedialog, messagebox, simpledialog  # noqa: E402
 
@@ -110,7 +111,28 @@ def check(name: str, ok) -> None:
         errors.append("wrong: " + name)
 
 
+raw_words: set[str] = set()
+
+
+def look(w):
+    """English words on the screen that the program could have translated."""
+    try:
+        text = w.cget("text")
+    except tk.TclError:
+        text = ""
+    if isinstance(text, str) and len(text) > 2 and dict.get(i18n.STRINGS, text, text) != text:
+        raw_words.add(text)
+    if isinstance(w, tk.ttk.Treeview):
+        for c in w["columns"]:
+            h = str(w.heading(c, "text"))
+            if dict.get(i18n.STRINGS, h, h) != h:
+                raw_words.add(h)
+    for k in w.winfo_children():
+        look(k)
+
+
 def close_all():
+    look(app) if LANG != "en" else None
     for w in app.winfo_children():
         if isinstance(w, tk.Toplevel) or isinstance(w, tk.Menu):
             try:
@@ -350,6 +372,9 @@ def sound_test():
     path = os.path.join(OUT, "tone.mp3")
     with open(path, "wb") as f:
         f.write(base64.b64decode(MP3))
+    if sys.platform == "win32":                        # Windows itself has to do it, also when ffmpeg is around
+        import shutil
+        shutil.which = lambda *a, **k: None
     try:
         sid = app.add_sound(path)
         ok = sid == 5 and sounds.wav_info(app.sound_pack.data(len(app.sound_pack) - 1))["seconds"] > .1
@@ -368,6 +393,7 @@ for e in errors:
 print(f"{len(errors)} errors, {len(boxes)} message boxes, language {LANG}")
 if LANG != "en":
     left = sorted(k for k in no_words if sum(c.isalpha() for c in k) > 3 and " " in k)
+    print("English on the screen:", sorted(raw_words))
     print(len(left), "texts without a translation" + "".join("\n  " + repr(k)[:300] for k in left))
 wrong = [b for b in boxes if b[0] == "showerror"]
 for b in wrong[:20]:

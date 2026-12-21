@@ -6754,6 +6754,144 @@ MSG_PL.update({'Everything for the server is in {}': 'Wszystko dla serwera jest 
  '{} stands on map {} at {}, {} with {} goods': '{} stoi na mapie {} w {}, {}, towarów: {}',
  '{} ways back made': 'Zrobione drogi powrotne: {}'})
 
+PL.update({'Another pack wins here': 'Tu wygrywa inna paczka',
+ 'Author': 'Autor',
+ 'Choose a new file - this one is one of the packs.': 'Wybierz nowy plik - ten to jedna z paczek.',
+ 'Everything of all packs goes into the new one. The list shows what more than one of them changes: double-click a row to let another pack win there.': 'Do '
+                                                                                                                                                        'nowej '
+                                                                                                                                                        'paczki '
+                                                                                                                                                        'trafia '
+                                                                                                                                                        'wszystko '
+                                                                                                                                                        'ze '
+                                                                                                                                                        'wszystkich. '
+                                                                                                                                                        'Lista '
+                                                                                                                                                        'pokazuje, '
+                                                                                                                                                        'co '
+                                                                                                                                                        'zmienia '
+                                                                                                                                                        'więcej '
+                                                                                                                                                        'niż '
+                                                                                                                                                        'jedna: '
+                                                                                                                                                        'kliknij '
+                                                                                                                                                        'wiersz '
+                                                                                                                                                        'dwa '
+                                                                                                                                                        'razy, '
+                                                                                                                                                        'żeby '
+                                                                                                                                                        'wygrała '
+                                                                                                                                                        'tam '
+                                                                                                                                                        'inna '
+                                                                                                                                                        'paczka.',
+ 'Join them…': 'Połącz je…',
+ 'Mod packs: versions with a list of what is new, several pictures, packs that need other packs, several packs joined into one with a say in every clash, the packs on this client, and a finished website for GitHub Pages.': 'Paczki '
+                                                                                                                                                                                                                               'modów: '
+                                                                                                                                                                                                                               'wersje '
+                                                                                                                                                                                                                               'z '
+                                                                                                                                                                                                                               'listą '
+                                                                                                                                                                                                                               'nowości, '
+                                                                                                                                                                                                                               'kilka '
+                                                                                                                                                                                                                               'obrazków, '
+                                                                                                                                                                                                                               'paczki '
+                                                                                                                                                                                                                               'wymagające '
+                                                                                                                                                                                                                               'innych, '
+                                                                                                                                                                                                                               'łączenie '
+                                                                                                                                                                                                                               'kilku '
+                                                                                                                                                                                                                               'paczek '
+                                                                                                                                                                                                                               'w '
+                                                                                                                                                                                                                               'jedną '
+                                                                                                                                                                                                                               'z '
+                                                                                                                                                                                                                               'wyborem '
+                                                                                                                                                                                                                               'przy '
+                                                                                                                                                                                                                               'każdym '
+                                                                                                                                                                                                                               'zderzeniu, '
+                                                                                                                                                                                                                               'lista '
+                                                                                                                                                                                                                               'paczek '
+                                                                                                                                                                                                                               'na '
+                                                                                                                                                                                                                               'kliencie '
+                                                                                                                                                                                                                               'i '
+                                                                                                                                                                                                                               'gotowa '
+                                                                                                                                                                                                                               'strona '
+                                                                                                                                                                                                                               'na '
+                                                                                                                                                                                                                               'GitHub '
+                                                                                                                                                                                                                               'Pages.',
+ 'Needs these packs first': 'Wymaga najpierw tych paczek',
+ 'New looks of monsters, who sounds how and new sounds are now part of mod packs. Packs can no longer name files outside the game folder.': 'Nowe '
+                                                                                                                                            'wyglądy '
+                                                                                                                                            'potworów, '
+                                                                                                                                            '„kto '
+                                                                                                                                            'jak '
+                                                                                                                                            'brzmi” '
+                                                                                                                                            'i '
+                                                                                                                                            'nowe '
+                                                                                                                                            'dźwięki '
+                                                                                                                                            'wchodzą '
+                                                                                                                                            'teraz '
+                                                                                                                                            'do '
+                                                                                                                                            'paczek '
+                                                                                                                                            'modów. '
+                                                                                                                                            'Paczka '
+                                                                                                                                            'nie '
+                                                                                                                                            'może '
+                                                                                                                                            'już '
+                                                                                                                                            'wskazać '
+                                                                                                                                            'pliku '
+                                                                                                                                            'poza '
+                                                                                                                                            'folderem '
+                                                                                                                                            'gry.',
+ 'Next version of a pack…': 'Następna wersja paczki…',
+ 'Originals are kept as .bak. Close the game first. Apply it?': 'Oryginały zostają jako .bak. Najpierw '
+                                                                'zamknij grę. Nałożyć?',
+ 'Packs on this client': 'Paczki na tym kliencie',
+ 'Packs on this client…': 'Paczki na tym kliencie…',
+ 'Packs this program put on the chosen client, newest last.': 'Paczki, które ten program nałożył na '
+                                                              'wybranego klienta, najnowsze na końcu.',
+ 'Packs to join, in order': 'Paczki do połączenia, po kolei',
+ 'Pick at least two packs.': 'Wybierz co najmniej dwie paczki.',
+ 'Several packs into one': 'Kilka paczek w jedną',
+ 'Several packs into one…': 'Kilka paczek w jedną…',
+ 'Take it off…': 'Zdejmij ją…',
+ 'The file of this pack is no longer there. Pick it under Take a pack off again.': 'Pliku tej paczki już tam '
+                                                                                   'nie ma. Wskaż go w '
+                                                                                   '„Zdejmij paczkę”.',
+ 'This pack changes a program file. Only put it on when you trust the author': 'Ta paczka zmienia plik '
+                                                                               'programu. Nakładaj ją tylko, '
+                                                                               'gdy ufasz autorowi',
+ 'Version': 'Wersja',
+ 'Website with my packs (GitHub Pages)…': 'Strona z moimi paczkami (GitHub Pages)…',
+ 'What is new in this version': 'Co nowego w tej wersji',
+ 'author': 'autor',
+ 'look': 'wygląd',
+ 'name 1.0, other name': 'nazwa 1.0, inna nazwa',
+ 'new sound': 'nowy dźwięk',
+ 'not given': 'nie podany',
+ 'version': 'wersja',
+ 'who sounds how': 'kto jak brzmi',
+ 'wins': 'wygrywa'})
+MSG_PL.update({'Always {}': 'Zawsze {}',
+ 'Joined pack saved: {} changes in {} files': 'Połączona paczka zapisana: zmian {}, plików {}',
+ 'On this client now: version {}': 'Teraz na tym kliencie: wersja {}',
+ 'The website is in {}. Put its files into a GitHub repository and turn on Settings → Pages, or upload them to any web host.': 'Strona '
+                                                                                                                               'jest '
+                                                                                                                               'w '
+                                                                                                                               '{}. '
+                                                                                                                               'Wrzuć '
+                                                                                                                               'jej '
+                                                                                                                               'pliki '
+                                                                                                                               'do '
+                                                                                                                               'repozytorium '
+                                                                                                                               'na '
+                                                                                                                               'GitHubie '
+                                                                                                                               'i '
+                                                                                                                               'włącz '
+                                                                                                                               'Settings '
+                                                                                                                               '→ '
+                                                                                                                               'Pages '
+                                                                                                                               'albo '
+                                                                                                                               'wgraj '
+                                                                                                                               'na '
+                                                                                                                               'dowolny '
+                                                                                                                               'hosting.',
+ '{} packs, {} things are changed by more than one': 'Paczek: {}, rzeczy zmienianych przez więcej niż jedną: '
+                                                     '{}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

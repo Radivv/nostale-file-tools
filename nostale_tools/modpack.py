@@ -20,6 +20,31 @@ from . import __version__, nos, zlibnos
 from .datedit import SEP, DatFile
 
 EXT = ".ntmod"
+FORMAT = 2                            # 2: looks (CCINF files), sndinfo.lst line by line, added sounds, versions
+
+
+def safe_path(game_root: str, rel: str) -> str:
+    """Where a file of a pack goes. A pack comes from somebody else, so it may only name files inside the game folder."""
+    parts = rel.split("/")
+    if not rel or "\\" in rel or ":" in rel or rel.startswith("/") or any(p in ("", ".", "..") for p in parts):
+        raise ValueError(f"this pack names a file outside the game folder: {rel!r}")
+    return os.path.join(game_root, *parts)
+
+
+def programs(manifest: dict) -> list[str]:
+    """Program files (.exe, .dll ...) a pack changes: the one thing a player should look at twice."""
+    return [rel for rel in manifest.get("files", {}) if rel.lower().endswith((".exe", ".dll", ".sys", ".bat", ".cmd", ".ps1"))]
+
+
+def check(manifest: dict) -> dict:
+    """The manifest, or ValueError when this program cannot or should not put the pack on."""
+    if int(manifest.get("format", 1)) > FORMAT:
+        raise ValueError("this pack was made with a newer version of NosTale File Tools - get the update first")
+    for rel, e in manifest["files"].items():
+        safe_path("", rel)
+        if e.get("kind") == "file" and not rel.lower().startswith("nostaledata/wave/"):
+            raise ValueError(f"this pack wants to replace the whole file {rel} - only music may do that")
+    return manifest
 
 
 def find_pairs(game_root: str) -> list[tuple[str, str, str]]:
@@ -45,6 +70,10 @@ def _lang_lines(data: bytes) -> dict[str, str]:
 def _is_archive(path: str) -> str:
     if os.path.basename(path).lower() == "snd.pck":
         return "sounds"
+    if os.path.basename(path).lower() == "sndinfo.lst":
+        return "soundmap"
+    if os.path.basename(path).lower() in ("nsmndata.nos", "nspndata.nos"):
+        return "looks"
     if os.path.basename(os.path.dirname(path)).lower() == "wave":
         return "file"
     if zlibnos.is_zlib_archive(path):
@@ -56,16 +85,32 @@ def _is_archive(path: str) -> str:
         return "raw"
 
 
+def _look_row(e: dict) -> list:
+    return [e["id"], e["base"], e["remap"], e["anim"], [[list(c) for c in cells] for cells in e["layers"]]]
+
+
+def _look_entry(r: list) -> dict:
+    layers = [[tuple(c) for c in cells] for cells in r[4]]
+    return {"id": r[0], "base": r[1], "remap": r[2], "anim": r[3], "layers": layers, "keys": [k for c in layers for _, k in c]}
+
+
 def create(pairs: list[tuple[str, str, str]], out_path: str, name: str = "", author: str = "",
-           description: str = "", picture: str | None = None) -> dict:
-    manifest = {"format": 1, "name": name or "Mod pack", "author": author, "tool": f"nostale-file-tools {__version__}",
+           description: str = "", picture: str | None = None, version: str = "", changes: list[dict] | None = None,
+           needs: list[dict] | None = None, pictures: list[str] | None = None) -> dict:
+    """changes = [{"version", "date", "text"}] newest first; needs = [{"name", "version"}] packs that must be on before."""
+    manifest = {"format": FORMAT, "name": name or "Mod pack", "author": author, "tool": f"nostale-file-tools {__version__}",
                 "created": datetime.datetime.now().isoformat(timespec="seconds"), "description": description,
-                "files": {}}
+                "version": version, "changes": changes or [], "needs": needs or [], "files": {}}
     summary = {}
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
         if picture and os.path.isfile(picture):
             manifest["picture"] = "preview" + os.path.splitext(picture)[1].lower()
             z.write(picture, manifest["picture"])
+        for i, p in enumerate(pictures or []):
+            if os.path.isfile(p):
+                arc = f"pictures/{i + 1}{os.path.splitext(p)[1].lower()}"
+                z.write(p, arc)
+                manifest.setdefault("pictures", []).append(arc)
         for rel, cur, orig in pairs:
             kind = _is_archive(cur)
             entry: dict = {"kind": kind}
@@ -113,13 +158,29 @@ def create(pairs: list[tuple[str, str, str]], out_path: str, name: str = "", aut
                 from . import sounds
                 new_p, old_p = sounds.Pack(cur), sounds.Pack(orig)
                 entry["sounds"] = []
-                if len(new_p) == len(old_p):
-                    for i in range(len(new_p)):
+                if len(new_p) >= len(old_p) and all(a[1] == b[1] for a, b in zip(new_p.entries, old_p.entries)):
+                    entry["added"] = []
+                    for i in range(len(old_p), len(new_p)):
+                        z.writestr(f"snd/new_{new_p.entries[i][1]}.wav", new_p.data(i))
+                        entry["added"].append([new_p.entries[i][0], new_p.entries[i][1]])
+                        n += 1
+                    for i in range(len(old_p)):
                         if new_p.entries[i][3] != old_p.entries[i][3] or new_p.data(i) != old_p.data(i):
                             z.writestr(f"snd/{i}.wav", new_p.data(i))
                             entry["sounds"].append([i, new_p.entries[i][1]])
                             n += 1
-                entry["count"] = len(new_p)
+                entry["count"] = len(old_p)
+            elif kind == "soundmap":
+                from . import soundmap
+                with open(cur, "rb") as f1, open(orig, "rb") as f2:
+                    a, b = soundmap.SoundMap(f1.read()), soundmap.SoundMap(f2.read())
+                entry["rows"] = {",".join(map(str, k)): r.hex() for k, r in a.rows.items() if b.rows.get(k) != r}
+                n = len(entry["rows"])
+            elif kind == "looks":
+                from . import sprites
+                b = {e["id"]: e for e in sprites.read_index(orig)}
+                entry["looks"] = [_look_row(e) for e in sprites.read_index(cur) if b.get(e["id"]) != e]
+                n = len(entry["looks"])
             elif kind == "file":                           # own music: the whole file
                 z.write(cur, f"file/{rel}")
                 n = 1
@@ -157,9 +218,9 @@ def apply(pack_path: str, game_root: str, backup: bool = True) -> dict:
     """Put the pack on a client. Returns {file: what happened}."""
     result = {}
     with zipfile.ZipFile(pack_path) as z:
-        manifest = json.loads(z.read("manifest.json"))
+        manifest = check(json.loads(z.read("manifest.json")))
         for rel, entry in manifest["files"].items():
-            path = os.path.join(game_root, *rel.split("/"))
+            path = safe_path(game_root, rel)
             if not os.path.isfile(path):
                 result[rel] = "missing in this client - skipped"
                 continue
@@ -206,13 +267,39 @@ def apply(pack_path: str, game_root: str, backup: bool = True) -> dict:
             elif entry["kind"] == "sounds":
                 from . import sounds
                 pack = sounds.Pack(path)
-                if len(pack) != entry.get("count"):
-                    result[rel] = "different client version - skipped"
-                    continue
-                changes = {i: z.read(f"snd/{i}.wav") for i, sid in entry["sounds"]
-                           if i < len(pack) and pack.entries[i][1] == sid}
-                pack.replace(changes, path + ".tmp")
-                n = len(changes)
+                have = {e[1]: i for i, e in enumerate(pack.entries)}          # by number: the client may have more by now
+                changes = {(i if i < len(pack) and pack.entries[i][1] == sid else have[sid]): z.read(f"snd/{i}.wav")
+                           for i, sid in entry["sounds"] if sid in have}
+                extra = []
+                for nm, sid in entry.get("added", []):
+                    data = z.read(f"snd/new_{sid}.wav")
+                    if sid in have:
+                        changes[have[sid]] = data
+                    else:
+                        extra.append((nm, data))
+                pack.replace(changes, path + ".tmp", extra)
+                n = len(changes) + len(extra)
+            elif entry["kind"] == "soundmap":
+                from . import soundmap
+                with open(path, "rb") as f:
+                    sm = soundmap.SoundMap(f.read())
+                for k, r in entry["rows"].items():
+                    r = bytes.fromhex(r)
+                    if len(r) == soundmap.SIZE:
+                        sm.rows[tuple(int(v) for v in k.split(","))] = r
+                        n += 1
+                with open(path + ".tmp", "wb") as f:
+                    f.write(sm.to_bytes())
+            elif entry["kind"] == "looks":
+                from . import looktools, sprites
+                with open(path, "rb") as f:
+                    raw = f.read()
+                by = {e["id"]: e for e in sprites.read_index(path)}
+                for r in entry["looks"]:
+                    by[r[0]] = _look_entry(r)
+                    n += 1
+                with open(path + ".tmp", "wb") as f:
+                    f.write(looktools.write_index(raw, list(by.values())))
             elif entry["kind"] == "file":
                 with open(path + ".tmp", "wb") as f:
                     f.write(z.read(f"file/{rel}"))
@@ -294,9 +381,18 @@ def make_update(old_pack: str, new_pack: str, out_path: str) -> dict:
                 n = len(e["ids"])
             elif e["kind"] == "sounds":
                 e["sounds"] = [i for i in e["sounds"] if not same(f"snd/{i[0]}.wav")]
-                for i in e["sounds"]:
-                    z.writestr(f"snd/{i[0]}.wav", zn.read(f"snd/{i[0]}.wav"))
-                n = len(e["sounds"])
+                e["added"] = [i for i in e.get("added", []) if not same(f"snd/new_{i[1]}.wav")]
+                for a in [f"snd/{i[0]}.wav" for i in e["sounds"]] + [f"snd/new_{i[1]}.wav" for i in e["added"]]:
+                    z.writestr(a, zn.read(a))
+                n = len(e["sounds"]) + len(e["added"])
+            elif e["kind"] == "soundmap":
+                old = (o or {}).get("rows", {})
+                e["rows"] = {k: v for k, v in e["rows"].items() if old.get(k) != v}
+                n = len(e["rows"])
+            elif e["kind"] == "looks":
+                old = {r[0]: r for r in (o or {}).get("looks", [])}
+                e["looks"] = [r for r in e["looks"] if old.get(r[0]) != r]
+                n = len(e["looks"])
             elif e["kind"] == "file":
                 if not same(f"file/{rel}"):
                     z.writestr(f"file/{rel}", zn.read(f"file/{rel}"))
@@ -316,8 +412,9 @@ def make_update(old_pack: str, new_pack: str, out_path: str) -> dict:
             if n:
                 man["files"][rel] = e
                 kept[rel] = n
-        if mn.get("picture") and mn["picture"] in zn.namelist():
-            z.writestr(mn["picture"], zn.read(mn["picture"]))
+        for p in [mn.get("picture")] + mn.get("pictures", []):
+            if p and p in zn.namelist():
+                z.writestr(p, zn.read(p))
         z.writestr("manifest.json", json.dumps(man, ensure_ascii=True, indent=1))
     return kept
 
@@ -328,8 +425,8 @@ def uninstall(pack_path: str, game_root: str) -> dict:
     This puts back the state from before the first change to that file - other changes made to the same file
     after the .bak was written go too, so the answer names every file it touched."""
     result = {}
-    for rel in describe(pack_path)["files"]:
-        path = os.path.join(game_root, *rel.split("/"))
+    for rel in check(describe(pack_path))["files"]:
+        path = safe_path(game_root, rel)
         if os.path.isfile(path + ".bak"):
             shutil.copy2(path + ".bak", path + ".tmp")
             os.replace(path + ".tmp", path)
@@ -357,7 +454,11 @@ def touched(pack_path: str) -> dict[str, set]:
         elif kind == "binary":
             keys |= {("entry", "", str(i[0])) for i in entry["ids"]}
         elif kind == "sounds":
-            keys |= {("sound", "", str(i[1])) for i in entry["sounds"]}
+            keys |= {("sound", "", str(i[1])) for i in entry["sounds"] + entry.get("added", [])}
+        elif kind == "soundmap":
+            keys |= {("sound of", "", k) for k in entry["rows"]}
+        elif kind == "looks":
+            keys |= {("look", "", str(r[0])) for r in entry["looks"]}
         elif kind == "file":
             keys.add(("file", "", ""))
         else:
@@ -402,13 +503,17 @@ def page(pack_path: str) -> str:
                    for rel, keys in sorted(touched(pack_path).items()))
     pic = f'<img src="{html.escape(man["picture"])}" alt="" style="max-width:100%;border-radius:8px">' if man.get(
         "picture") else ""
+    if man.get("needs"):
+        pic += "<p>Needs first: " + ", ".join(html.escape(f"{n['name']} {n.get('version', '')}".strip()) for n in man["needs"]) + "</p>"
+    news = "".join(f"<h3>{html.escape(c.get('version', ''))} <small>{html.escape(c.get('date', ''))}</small></h3><p>"
+                   f"{html.escape(c.get('text', '')).replace(chr(10), '<br>')}</p>" for c in man.get("changes", []))
     return ("<!doctype html><html><head><meta charset=\"utf-8\"><title>" + html.escape(man.get("name", "Mod pack"))
             + "</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#14161b;color:#e8eaee;max-width:760px;"
             "margin:40px auto;padding:0 16px}h1{color:#d6aa4c}code{background:#20242c;padding:2px 6px;border-radius:4px;"
             "word-break:break-all}small{color:#9aa1ad}</style></head><body><h1>" + html.escape(man.get("name", "Mod pack"))
-            + "</h1><p><small>" + html.escape(man.get("author", "")) + " · " + html.escape(man.get("created", ""))
+            + (" " + html.escape(man["version"]) if man.get("version") else "") + "</h1><p><small>" + html.escape(man.get("author", "")) + " · " + html.escape(man.get("created", ""))
             + " · " + html.escape(man.get("tool", "")) + "</small></p>" + pic + "<p>"
-            + html.escape(man.get("description", "")).replace("\n", "<br>") + "</p><h2>What it changes</h2><ul>" + rows
+            + html.escape(man.get("description", "")).replace("\n", "<br>") + "</p>" + ("<h2>Versions</h2>" + news if news else "") + "<h2>What it changes</h2><ul>" + rows
             + "</ul><h2>How to install</h2><p>Open <b>NosTale File Tools</b>, press <b>Apply mod pack…</b> and pick "
             "<code>" + html.escape(os.path.basename(pack_path)) + "</code>. Close the game first. The originals are "
             "kept as .bak files, and the tool can take the pack off again.</p><h2>Check code</h2><p><code>"
@@ -491,9 +596,9 @@ def preview(pack_path: str, game_root: str, limit: int = 5000) -> list[tuple[str
     (file, part, key, now, after). Texts show the old and the new line; records say new or changed."""
     rows: list[tuple[str, str, str, str, str]] = []
     with zipfile.ZipFile(pack_path) as z:
-        manifest = json.loads(z.read("manifest.json"))
+        manifest = check(json.loads(z.read("manifest.json")))
         for rel, entry in manifest["files"].items():
-            path = os.path.join(game_root, *rel.split("/"))
+            path = safe_path(game_root, rel)
             if not os.path.isfile(path):
                 rows.append((rel, "", "", "missing in this client", "skipped"))
                 continue
@@ -533,6 +638,11 @@ def preview(pack_path: str, game_root: str, limit: int = 5000) -> list[tuple[str
                 rows += [(rel, "", str(i[0]), "", "picture / map / model") for i in entry["ids"]]
             elif kind == "sounds":
                 rows += [(rel, "", str(i[1]), "", "sound") for i in entry["sounds"]]
+                rows += [(rel, "", str(i[1]), "", "new sound") for i in entry.get("added", [])]
+            elif kind == "soundmap":
+                rows += [(rel, "", k, "", "who sounds how") for k in entry["rows"]]
+            elif kind == "looks":
+                rows += [(rel, "", str(r[0]), "", "look") for r in entry["looks"]]
             elif kind == "file":
                 rows.append((rel, "", "", "", "whole file"))
             else:
@@ -553,6 +663,9 @@ def keep_only(pack_path: str, out_path: str, what: str = "texts") -> dict:
         for rel, entry in man["files"].items():
             kind = entry["kind"]
             if what == "graphics":
+                if kind == "looks":
+                    out_man["files"][rel] = entry
+                    summary[rel] = f"{len(entry['looks'])} looks"
                 if kind != "binary":
                     continue
                 out_man["files"][rel] = entry
@@ -592,16 +705,20 @@ def gallery(pack_paths: list[str], title: str = "Mod packs") -> str:
             man = describe(path)
         except (OSError, ValueError, KeyError, zipfile.BadZipFile):
             continue
-        pic = ""
-        if man.get("picture"):
-            with zipfile.ZipFile(path) as z:
-                data = z.read(man["picture"])
-            kind = "png" if man["picture"].endswith(".png") else "jpeg"
-            pic = f'<img src="data:image/{kind};base64,{base64.b64encode(data).decode()}" alt="">'
+        pic = "".join(f'<img src="data:image/{"png" if n.endswith(".png") else "jpeg"};base64,'
+                      f'{base64.b64encode(data).decode()}" alt="">' for n, data in picture_list(path)[:6])
+        extra = ""
+        if man.get("needs"):
+            extra += '<p class="by">Needs first: ' + ", ".join(e(f"{n['name']} {n.get('version', '')}".strip())
+                                                              for n in man["needs"]) + "</p>"
+        if man.get("changes"):
+            extra += "<details><summary>Versions</summary>" + "".join(
+                f"<p><b>{e(c.get('version', ''))}</b> {e(c.get('date', ''))}<br>{e(c.get('text', '')).replace(chr(10), '<br>')}</p>"
+                for c in man["changes"]) + "</details>"
         changes = sum(len(k) for k in touched(path).values())
-        cards.append(f'<article>{pic}<h2>{e(man.get("name", "Mod pack"))}</h2><p class="by">'
+        cards.append(f'<article>{pic}<h2>{e(man.get("name", "Mod pack"))} {e(man.get("version", ""))}</h2><p class="by">'
                      f'{e(man.get("author", "") or "-")} · {e(man.get("created", "")[:10])} · {changes} changes · '
-                     f'{len(man["files"])} files</p><p>{e(man.get("description", "")).replace(chr(10), "<br>")}</p>'
+                     f'{len(man["files"])} files</p><p>{e(man.get("description", "")).replace(chr(10), "<br>")}</p>{extra}'
                      f'<p class="by"><b>{e(os.path.basename(path))}</b><br>check code <code>{fingerprint(path)[:16]}…'
                      f'</code></p></article>')
     return ("<!doctype html><html><head><meta charset='utf-8'><title>" + e(title) + "</title><style>body{font:15px/1.5 "
@@ -616,10 +733,9 @@ def gallery(pack_paths: list[str], title: str = "Mod packs") -> str:
 def selftest(pack_path: str, game_root: str, work: str) -> dict:
     """Put the pack on a throw-away copy of the files it touches and look whether every change got in.
     Returns {"files": n, "changes": n, "problems": [(file, part, key, what)]}. The real client is not touched."""
-    man = describe(pack_path)
+    man = check(describe(pack_path))
     for rel in man["files"]:
-        src = os.path.join(game_root, *rel.split("/"))
-        dst = os.path.join(work, *rel.split("/"))
+        src, dst = safe_path(game_root, rel), safe_path(work, rel)
         if os.path.isfile(src):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
@@ -635,3 +751,158 @@ def selftest(pack_path: str, game_root: str, work: str) -> dict:
             problems.append((rel, part, key, "text not taken over"))
     return {"files": len(man["files"]), "changes": sum(len(k) for k in touched(pack_path).values()),
             "problems": problems}
+
+
+# ---------------------------------------------------------------- versions, packs that need others, several into one
+def newer(a: str, b: str) -> bool:
+    """Is version a above version b? ("1.10" > "1.9")"""
+    def key(v):
+        return [int(x) if x.isdigit() else 0 for x in str(v).replace("-", ".").split(".")] or [0]
+    x, y = key(a), key(b)
+    n = max(len(x), len(y))
+    return x + [0] * (n - len(x)) > y + [0] * (n - len(y))
+
+
+def next_version(v: str) -> str:
+    parts = [p for p in str(v).split(".") if p.isdigit()]
+    if not parts:
+        return "1.0"
+    if len(parts) == 1:
+        parts.append("0")
+    parts[-1] = str(int(parts[-1]) + 1)
+    return ".".join(parts)
+
+
+def missing_needs(manifest: dict, installed: list[dict]) -> list[str]:
+    """What must be put on before this pack: installed = [{"name", "version"}] of the packs on this client."""
+    out = []
+    for n in manifest.get("needs", []):
+        have = [p for p in installed if p.get("name", "").strip().lower() == n["name"].strip().lower()]
+        if not have:
+            out.append(f"{n['name']} {n.get('version', '')}".strip())
+        elif n.get("version") and all(newer(n["version"], p.get("version") or "0") for p in have):
+            out.append(f"{n['name']} {n['version']} (now {have[-1].get('version') or '?'})")
+    return out
+
+
+def merge(packs: list[str], out_path: str, name: str, author: str = "", description: str = "", version: str = "",
+          winners: dict[tuple, int] | None = None) -> dict:
+    """Several packs as one.  What two packs both change is taken from the later one, unless winners says otherwise:
+    {(file, key as in touched()): index of the pack that wins}.  Returns {file: number of changes}."""
+    winners = winners or {}
+    zs = [zipfile.ZipFile(p) for p in packs]
+    try:
+        mans = [check(json.loads(z.read("manifest.json"))) for z in zs]
+        files: dict = {}
+        blobs: dict[str, tuple[int, str]] = {}                 # name in the new zip: (pack, name there)
+
+        def take(rel, key, i) -> bool:
+            """Does pack i give this change? The last pack that has it does, or the chosen one."""
+            return winners.get((rel, key), i) == i
+        for i, man in enumerate(mans):
+            for rel, e in man["files"].items():
+                kind = e["kind"]
+                t = files.get(rel)
+                if t is not None and t["kind"] != kind:
+                    raise ValueError(f"{rel} is changed in two different ways - these packs cannot become one")
+                if t is None:
+                    t = files[rel] = {"kind": kind}
+                if kind == "text":
+                    for nm, ch in e["entries"].items():
+                        cur = t.setdefault("entries", {}).get(nm)
+                        if ch["mode"] == "whole" or (cur and cur["mode"] != ch["mode"]):
+                            if take(rel, ("whole", nm, ""), i):
+                                t["entries"][nm] = json.loads(json.dumps(ch))
+                                if ch["mode"] == "whole":
+                                    blobs[ch["file"]] = (i, ch["file"])
+                            continue
+                        part, word = ("records", "record") if ch["mode"] == "records" else ("lines", "line")
+                        cur = t["entries"].setdefault(nm, {"mode": ch["mode"], part: {}})
+                        for k, v in ch[part].items():
+                            if take(rel, (word, nm, str(k)), i):
+                                cur[part][k] = v
+                elif kind == "binary":
+                    ids = {x[0]: x for x in t.get("ids", [])}
+                    for x in e["ids"]:
+                        if take(rel, ("entry", "", str(x[0])), i):
+                            ids[x[0]] = x
+                            blobs[f"bin/{rel}/{x[0]}"] = (i, f"bin/{rel}/{x[0]}")
+                    t["ids"] = [ids[k] for k in sorted(ids)]
+                elif kind == "sounds":
+                    t["count"] = max(t.get("count", 0), e.get("count", 0))
+                    for part, arc in (("sounds", lambda x: f"snd/{x[0]}.wav"), ("added", lambda x: f"snd/new_{x[1]}.wav")):
+                        rows = {x[1]: x for x in t.get(part, [])}
+                        for x in e.get(part, []):
+                            if take(rel, ("sound", "", str(x[1])), i):
+                                rows[x[1]] = x
+                                blobs[arc(x)] = (i, arc(x))
+                        t[part] = list(rows.values())
+                elif kind == "soundmap":
+                    for k, v in e["rows"].items():
+                        if take(rel, ("sound of", "", k), i):
+                            t.setdefault("rows", {})[k] = v
+                elif kind == "looks":
+                    rows = {r[0]: r for r in t.get("looks", [])}
+                    rows.update({r[0]: r for r in e["looks"] if take(rel, ("look", "", str(r[0])), i)})
+                    t["looks"] = [rows[k] for k in sorted(rows)]
+                elif kind == "file":
+                    if take(rel, ("file", "", ""), i):
+                        blobs[f"file/{rel}"] = (i, f"file/{rel}")
+                else:
+                    if t.get("size", e["size"]) != e["size"]:
+                        raise ValueError(f"{rel} belongs to different client versions in these packs")
+                    t["size"] = e["size"]
+                    runs = {r[0]: r for r in t.get("runs", [])}
+                    runs.update({r[0]: r for r in e["runs"] if take(rel, ("bytes", "", str(r[0])), i)})
+                    t["runs"] = [runs[k] for k in sorted(runs)]
+        needs, names = [], {m.get("name", "").strip().lower() for m in mans}
+        for m in mans:
+            needs += [n for n in m.get("needs", []) if n["name"].strip().lower() not in names and n not in needs]
+        man = {"format": FORMAT, "name": name, "author": author or ", ".join(dict.fromkeys(m["author"] for m in mans if m.get(
+            "author"))), "tool": f"nostale-file-tools {__version__}", "created": datetime.datetime.now().isoformat(
+            timespec="seconds"), "description": description, "version": version, "changes": [], "needs": needs,
+            "made_of": [{"name": m.get("name", ""), "author": m.get("author", ""), "version": m.get("version", "")} for m in mans],
+            "files": files}
+        with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
+            for i, m in enumerate(mans):
+                for p in [m.get("picture")] + m.get("pictures", []):
+                    if p and p in zs[i].namelist():
+                        arc = f"pictures/{i + 1}_{os.path.basename(p)}"
+                        z.writestr(arc, zs[i].read(p))
+                        man.setdefault("pictures", []).append(arc)
+            for arc, (i, src) in blobs.items():
+                z.writestr(arc, zs[i].read(src))
+            z.writestr("manifest.json", json.dumps(man, ensure_ascii=True, indent=1))
+    finally:
+        for z in zs:
+            z.close()
+    return {rel: len(k) for rel, k in touched(out_path).items()}
+
+
+def picture_list(pack_path: str) -> list[tuple[str, bytes]]:
+    """[(name, PNG or JPEG)] - the preview first."""
+    with zipfile.ZipFile(pack_path) as z:
+        man, names = json.loads(z.read("manifest.json")), set(z.namelist())
+        return [(p, z.read(p)) for p in [man.get("picture")] + man.get("pictures", []) if p and p in names]
+
+
+def gallery_site(pack_paths: list[str], out_dir: str, title: str = "Mod packs") -> list[str]:
+    """A folder that is a finished website: the page, the packs to download and what GitHub Pages needs."""
+    import html
+    import re
+    os.makedirs(os.path.join(out_dir, "packs"), exist_ok=True)
+    text = gallery(pack_paths, title)
+    files = ["index.html", ".nojekyll"]
+    for p in pack_paths:
+        base = re.sub(r"[^A-Za-z0-9._-]+", "_", os.path.basename(p))
+        shutil.copy2(p, os.path.join(out_dir, "packs", base))
+        files.append("packs/" + base)
+        b = html.escape(os.path.basename(p))
+        text = text.replace(f"<b>{b}</b>", f'<a class="dl" href="packs/{html.escape(base)}" download>{b}</a>')
+    text = text.replace("</style>", ".dl{display:inline-block;background:#d6aa4c;color:#1a1406;padding:6px 12px;border-radius:6px;"
+                        "text-decoration:none;font-weight:600;margin:4px 0}</style>", 1)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(text)
+    with open(os.path.join(out_dir, ".nojekyll"), "w", encoding="ascii"):
+        pass
+    return files

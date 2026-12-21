@@ -107,6 +107,8 @@ the terms of service.
 - **Server** (Tools → *Server*): two portals that lead to each other, portals without a way back, NPCs and sellers from
   templates, zones of monsters, a quest handed out by an NPC, how long players save for equipment, and one folder with
   everything the server needs. The website for players shows maps, shops and where monsters live.
+- **Mod packs with versions** (Tools → *Mod packs*): what is new, author, several pictures, packs a pack needs, several packs
+  joined into one with a say in every clash, the list of packs on your client, and a finished website for GitHub Pages.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

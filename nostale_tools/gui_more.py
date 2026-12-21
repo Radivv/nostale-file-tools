@@ -50,7 +50,7 @@ class MoreMixin:
                  ("Check my mod and the game", group(self.STAGE2_TOOLS, self.REPORT_TOOLS, self.REPORT2_TOOLS)),
                  ("Items", group(self.STAGE4_TOOLS[:cut])), ("Monsters and maps", group(self.STAGE4_TOOLS[cut + 1:])),
                  ("Skills and buffs", group(self.SKILL_TOOLS)), ("Pictures and icons", group(self.PICTURE_TOOLS)),
-                 ("Characters and animations", group(self.LOOK_TOOLS)), ("Sounds", group(self.SOUND_TOOLS)), ("Server", group(self.SERVER_TOOLS)), ("Quests and dialogs", group(self.STAGE7_TOOLS)),
+                 ("Characters and animations", group(self.LOOK_TOOLS)), ("Sounds", group(self.SOUND_TOOLS)), ("Server", group(self.SERVER_TOOLS)), ("Mod packs", group(self.PACK_TOOLS)), ("Quests and dialogs", group(self.STAGE7_TOOLS)),
                  ("Make and change", group(self.EDIT2_TOOLS)), ("Database", group(self.DB_TOOLS, self.EXTRA_TOOLS)),
                  ("Texts and fonts of the game window", group(self.CLIENT_TOOLS, self.FONT_TOOLS)),
                  ("Overviews and pages", group(self.MORE_TOOLS)), None] + group(self.TOOLS)
@@ -587,62 +587,6 @@ class MoreMixin:
         win.text, win.make, win.v_from, win.save = text, make, v_from, save
 
     # ------------------------------------------------------------------ 10: mod pack with a description, player kit
-    def modpack_dialog(self, pairs) -> None:
-        win = tk.Toplevel(self, bg=G.BG)
-        win.title(T("Mod pack"))
-        self._pack_win = win
-        tk.Label(win, text=T("Create mod pack"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).grid(
-            row=0, column=0, columnspan=3, sticky="w", padx=18, pady=(14, 8))
-        v = {k: tk.StringVar() for k in ("name", "author", "picture")}
-        v["name"].set("My mod")
-        for r, (key, label) in enumerate((("name", "Name"), ("author", "Author")), start=1):
-            tk.Label(win, text=T(label), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).grid(row=r, column=0, sticky="w", padx=18,
-                                                                              pady=4)
-            ttk.Entry(win, textvariable=v[key], width=44).grid(row=r, column=1, columnspan=2, sticky="w", padx=(0, 18))
-        tk.Label(win, text=T("Description"), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).grid(row=3, column=0, sticky="nw",
-                                                                                  padx=18, pady=4)
-        t_desc = tk.Text(win, width=44, height=5, bg=G.FIELD, fg=G.TEXT, insertbackground=G.TEXT, relief="flat",
-                         font=(G.UI, 10), highlightthickness=0, wrap="word")
-        t_desc.grid(row=3, column=1, columnspan=2, sticky="w", padx=(0, 18), pady=4)
-        tk.Label(win, text=T("Picture"), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).grid(row=4, column=0, sticky="w", padx=18)
-        ttk.Entry(win, textvariable=v["picture"], width=32).grid(row=4, column=1, sticky="w")
-        self.button(win, "Browse…", lambda: v["picture"].set(filedialog.askopenfilename(
-            parent=win, filetypes=[("Picture", "*.png *.jpg *.jpeg")]) or v["picture"].get()), None,
-            "Small.TButton").grid(row=4, column=2, sticky="w", padx=(6, 18))
-        v_kit = tk.BooleanVar(value=True)
-        tk.Checkbutton(win, text=T("Also make a folder for players (pack + file to double-click + readme)"),
-                       variable=v_kit, bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD, activebackground=G.BG,
-                       activeforeground=G.TEXT, highlightthickness=0).grid(row=5, column=0, columnspan=3, sticky="w",
-                                                                           padx=18, pady=8)
-
-        def create(out=None):
-            name = v["name"].get().strip() or "My mod"
-            out = out or filedialog.asksaveasfilename(
-                title="Save the mod pack", defaultextension=modpack.EXT, parent=win,
-                initialfile="".join(c if c.isalnum() or c in " ._-" else "_" for c in name) + modpack.EXT,
-                filetypes=[("NosTale mod pack", "*" + modpack.EXT)])
-            if not out:
-                return None
-            desc, author, pic, kit = t_desc.get("1.0", "end").strip(), v["author"].get().strip(), v["picture"].get(), \
-                v_kit.get()
-            win.destroy()
-            self.busy(True, "Building the mod pack…")
-
-            def work():
-                res = modpack.create(pairs, out, name, author, desc, pic or None)
-                kit_dir = None
-                if kit and res:
-                    kit_dir = os.path.splitext(out)[0] + " - for players"
-                    modpack.make_kit(out, kit_dir, sys.executable if getattr(sys, "frozen", False) else None)
-                return res, out, kit_dir
-            self.run_bg("pack_kit", work)
-            return out
-        bar = tk.Frame(win, bg=G.BG)
-        bar.grid(row=6, column=0, columnspan=3, sticky="e", padx=18, pady=(4, 14))
-        self.button(bar, "Create", create, "ok", "Accent.TButton").pack(side="right")
-        self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
-        win.v, win.t_desc, win.create, win.v_kit = v, t_desc, create, v_kit
-
     # ------------------------------------------------------------------ 11: tutorial script and acts
     def _special(self, name: str, cls):
         path, e = self._entry(self.gpath("NSgtdData.NOS"), name)
