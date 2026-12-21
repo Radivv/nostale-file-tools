@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.23.0": ['Pictures: an icon from your own PNG (outline, shadow, background), icons that look alike, icon packs, icons of a category into a folder, and the old and new picture under one slider.',
+               'Drawing on a picture: select a part, copy, cut, paste, mirror and turn. Your pictures are resized in much better quality.'],
     "3.22.0": ['Effects in words: every item, monster, skill and buff shows what it does in the sentences of the game with the real numbers. Effects can be looked up ("Who has this effect?") and put in by words.',
                'New skill step by step, two classes or specialist cards side by side, all specialist cards with their skills, and buffs nobody gives (Tools - Skills and buffs).'],
     "3.21.0": ['3D map: the open map in its own window with textures, light and fog - fly over it, click, drag, turn, lift, resize, copy, delete and add objects. Same map, same undo and same Save as the flat editor.',

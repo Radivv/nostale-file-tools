@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.22.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.23.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -20,7 +20,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    podgląd światła i mgły oraz pól do chodzenia na terenie. Zmiany idą do tego samego zapisu co edytor z góry.
 3. ✅ **Umiejętności i buffy**: nowa umiejętność krok po kroku (73), porównanie dwóch klas i kart (69), nieużywane buffy (72),
    opisy efektów po polsku (53, 71), czasy i koszty wielu naraz (74), karty specjalisty (70).
-4. **Grafika**: edytor obrazków z zaznaczaniem i lustrem (106), ikona z ramki i własnego obrazka (108), podobne ikony (109),
+4. ✅ **Grafika**: edytor obrazków z zaznaczaniem i lustrem (106), ikona z ramki i własnego obrazka (108), podobne ikony (109),
    ikony kategorii do folderu (110), stary / nowy suwakiem (112), paczki ikon (105), lepsze skalowanie (113).
 5. **Postacie i animacje**: wszystkie animacje potwora do GIF i PNG (116), nowy wygląd z przefarbowania (114), arkusz klatek (122),
    punkt zaczepienia (121), zwierzaki i partnerzy (117), stroje obok siebie (119).
@@ -187,15 +187,15 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 103. 🟡 Podgląd okien interfejsu gry z tekstami.
 104. 🟡 Podmiana ekranu ładowania i logowania w kilku krokach.
-105. 🟢 Paczki ikon: eksport / import grupy ikon z opisem.
-106. 🟢 Edytor obrazków: zaznaczanie, kopiuj / wklej fragment, lustro, powiększenie.
+105. ✅ 🟢 Paczki ikon: eksport / import grupy ikon z opisem.
+106. ✅ 🟢 Edytor obrazków: zaznaczanie, kopiuj / wklej fragment, lustro, powiększenie.
 107. 🟡 Kursor myszy gry - podgląd i podmiana (jeśli w plikach klienta).
-108. 🟢 Ikona nowego przedmiotu z szablonu ramki + Twój obrazek.
-109. 🟢 Wyszukiwanie podobnych ikon (te same kolory / kształt).
-110. 🟢 Eksport wszystkich ikon jednej kategorii do folderu z nazwami przedmiotów.
+108. ✅ 🟢 Ikona nowego przedmiotu z szablonu ramki + Twój obrazek.
+109. ✅ 🟢 Wyszukiwanie podobnych ikon (te same kolory / kształt).
+110. ✅ 🟢 Eksport wszystkich ikon jednej kategorii do folderu z nazwami przedmiotów.
 111. 🟡 Tekstury modeli: podgląd na modelu 3D po podmianie.
-112. 🟢 Porównanie dwóch obrazków (stary / nowy) suwakiem.
-113. 🟡 Skalowanie obrazków w lepszej jakości (wygładzanie).
+112. ✅ 🟢 Porównanie dwóch obrazków (stary / nowy) suwakiem.
+113. ✅ 🟡 Skalowanie obrazków w lepszej jakości (wygładzanie).
 
 ---
 

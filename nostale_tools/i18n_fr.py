@@ -7117,3 +7117,269 @@ UI.update({'Effects in words: every item, monster, skill and buff shows what it 
                                                                                                                                                                      'et '
                                                                                                                                                                      'effets).'})
 MSG.update({'used by monster {}': 'utilisée par le monstre {}'})
+
+UI.update({'Add the icon to the game': "Ajouter l'icône au jeu",
+ 'Background: icon number (empty = none)': "Fond : numéro d'icône (vide = aucun)",
+ 'Both pictures are the same.': 'Les deux images sont identiques.',
+ 'Click a picture in the Gallery first.': "Cliquez d'abord sur une image de la Galerie.",
+ 'Click an icon in the Gallery (NSipData) or pick an item in the Database first.': "Cliquez d'abord sur une "
+                                                                                   'icône de la Galerie '
+                                                                                   '(NSipData) ou choisissez '
+                                                                                   'un objet dans la Base.',
+ 'Click where the middle of the pasted part should be.': 'Cliquez où doit être le centre de la partie '
+                                                         'collée.',
+ 'Colour under it…': 'Couleur dessous…',
+ 'Compared by shape and colours, the closest first. Click one to open it in the Gallery.': 'Comparées par '
+                                                                                           'forme et '
+                                                                                           'couleurs, les '
+                                                                                           'plus proches '
+                                                                                           "d'abord. Cliquez "
+                                                                                           'pour ouvrir dans '
+                                                                                           'la Galerie.',
+ 'Comparing…': 'Comparaison…',
+ 'Cut out': 'Couper',
+ 'Drawing on a picture: select a part, copy, cut, paste, mirror and turn. Your pictures are resized in much better quality.': 'Dessin '
+                                                                                                                              'sur '
+                                                                                                                              'une '
+                                                                                                                              'image '
+                                                                                                                              ': '
+                                                                                                                              'sélectionner '
+                                                                                                                              'une '
+                                                                                                                              'partie, '
+                                                                                                                              'copier, '
+                                                                                                                              'couper, '
+                                                                                                                              'coller, '
+                                                                                                                              'miroir '
+                                                                                                                              'et '
+                                                                                                                              'rotation. '
+                                                                                                                              'Vos '
+                                                                                                                              'images '
+                                                                                                                              'sont '
+                                                                                                                              'redimensionnées '
+                                                                                                                              'bien '
+                                                                                                                              'plus '
+                                                                                                                              'proprement.',
+ 'Edge of the background kept on top (pixels)': 'Bord du fond gardé au-dessus (pixels)',
+ 'Folder for the icons': 'Dossier pour les icônes',
+ 'Four times larger': 'Quatre fois plus grand',
+ 'Give it to item number (empty = nobody)': "La donner à l'objet numéro (vide = aucun)",
+ 'How much of the icon it fills %': "Part de l'icône remplie %",
+ 'Icon from your own picture': 'Icône à partir de votre image',
+ 'Icon from your own picture…': 'Icône à partir de votre image…',
+ 'Icon pack': "Pack d'icônes",
+ 'Icons of items into a folder': 'Icônes des objets dans un dossier',
+ 'Icons of items into a folder (by name)…': 'Icônes des objets dans un dossier (par nom)…',
+ 'Icons that look like this one': 'Icônes qui ressemblent à celle-ci',
+ 'Icons that look like this one…': 'Icônes qui ressemblent à celle-ci…',
+ 'Left button draws, right button takes the colour under the mouse. Select marks a part to copy, mirror or turn. Apply puts the picture back; Save writes the file.': 'Bouton '
+                                                                                                                                                                      'gauche '
+                                                                                                                                                                      ': '
+                                                                                                                                                                      'dessiner, '
+                                                                                                                                                                      'droit '
+                                                                                                                                                                      ': '
+                                                                                                                                                                      'prendre '
+                                                                                                                                                                      'la '
+                                                                                                                                                                      'couleur. '
+                                                                                                                                                                      '« '
+                                                                                                                                                                      'Sélectionner '
+                                                                                                                                                                      '» '
+                                                                                                                                                                      'marque '
+                                                                                                                                                                      'une '
+                                                                                                                                                                      'partie '
+                                                                                                                                                                      'à '
+                                                                                                                                                                      'copier, '
+                                                                                                                                                                      'refléter '
+                                                                                                                                                                      'ou '
+                                                                                                                                                                      'tourner. '
+                                                                                                                                                                      'Appliquer '
+                                                                                                                                                                      'remet '
+                                                                                                                                                                      "l'image "
+                                                                                                                                                                      '; '
+                                                                                                                                                                      'Enregistrer '
+                                                                                                                                                                      'écrit '
+                                                                                                                                                                      'le '
+                                                                                                                                                                      'fichier.',
+ 'Left your picture, then the icon enlarged and in its real size.': "À gauche votre image, puis l'icône "
+                                                                    'agrandie et en taille réelle.',
+ 'Mirror ↔': 'Miroir ↔',
+ 'Mirror ↕': 'Miroir ↕',
+ 'Move the mouse over the picture: left of the line is the old one, right of it the new one.': 'Déplacez la '
+                                                                                               'souris sur '
+                                                                                               "l'image : à "
+                                                                                               'gauche de la '
+                                                                                               'ligne '
+                                                                                               "l'ancienne, "
+                                                                                               'à droite la '
+                                                                                               'nouvelle.',
+ 'NSipData.NOS was not found in the game folder.': 'NSipData.NOS est introuvable dans le dossier du jeu.',
+ 'Old and new picture': 'Ancienne et nouvelle image',
+ 'Old and new picture with a slider…': 'Ancienne et nouvelle image avec curseur…',
+ 'Open an archive in the Gallery and narrow the list with the filter box first (up to 2000 pictures).': 'Ouvrez '
+                                                                                                        "d'abord "
+                                                                                                        'une '
+                                                                                                        'archive '
+                                                                                                        'dans '
+                                                                                                        'la '
+                                                                                                        'Galerie '
+                                                                                                        'et '
+                                                                                                        'réduisez '
+                                                                                                        'la '
+                                                                                                        'liste '
+                                                                                                        'avec '
+                                                                                                        'le '
+                                                                                                        'filtre '
+                                                                                                        '(2000 '
+                                                                                                        'images '
+                                                                                                        'au '
+                                                                                                        'plus).',
+ 'Paste': 'Coller',
+ 'Pick a PNG (best with a transparent background) or the number of an icon. It is cut to its edges, resized in good quality, and gets an outline and a shadow like the icons of the game.': 'Choisissez '
+                                                                                                                                                                                            'un '
+                                                                                                                                                                                            'PNG '
+                                                                                                                                                                                            '(de '
+                                                                                                                                                                                            'préférence '
+                                                                                                                                                                                            'à '
+                                                                                                                                                                                            'fond '
+                                                                                                                                                                                            'transparent) '
+                                                                                                                                                                                            'ou '
+                                                                                                                                                                                            'le '
+                                                                                                                                                                                            'numéro '
+                                                                                                                                                                                            "d'une "
+                                                                                                                                                                                            'icône. '
+                                                                                                                                                                                            "L'image "
+                                                                                                                                                                                            'est '
+                                                                                                                                                                                            'rognée, '
+                                                                                                                                                                                            'redimensionnée '
+                                                                                                                                                                                            'proprement '
+                                                                                                                                                                                            'et '
+                                                                                                                                                                                            'reçoit '
+                                                                                                                                                                                            'un '
+                                                                                                                                                                                            'contour '
+                                                                                                                                                                                            'et '
+                                                                                                                                                                                            'une '
+                                                                                                                                                                                            'ombre '
+                                                                                                                                                                                            'comme '
+                                                                                                                                                                                            'les '
+                                                                                                                                                                                            'icônes '
+                                                                                                                                                                                            'du '
+                                                                                                                                                                                            'jeu.',
+ 'Pick a kind of items in the list first.': "Choisissez d'abord un type d'objets dans la liste.",
+ 'Pick a picture first.': "Choisissez d'abord une image.",
+ 'Pick one or more kinds of items (Ctrl + click). Every icon becomes a PNG named after its item.': 'Choisissez '
+                                                                                                   'un ou '
+                                                                                                   'plusieurs '
+                                                                                                   'types '
+                                                                                                   "d'objets "
+                                                                                                   '(Ctrl + '
+                                                                                                   'clic). '
+                                                                                                   'Chaque '
+                                                                                                   'icône '
+                                                                                                   'devient '
+                                                                                                   'un PNG '
+                                                                                                   'au nom '
+                                                                                                   'de '
+                                                                                                   "l'objet.",
+ 'Picture for the icon': "Image pour l'icône",
+ 'Picture: icon number': "Image : numéro d'icône",
+ 'Pictures and icons': 'Images et icônes',
+ 'Pictures: an icon from your own PNG (outline, shadow, background), icons that look alike, icon packs, icons of a category into a folder, and the old and new picture under one slider.': 'Images '
+                                                                                                                                                                                           ': '
+                                                                                                                                                                                           'une '
+                                                                                                                                                                                           'icône '
+                                                                                                                                                                                           'à '
+                                                                                                                                                                                           'partir '
+                                                                                                                                                                                           'de '
+                                                                                                                                                                                           'votre '
+                                                                                                                                                                                           'PNG '
+                                                                                                                                                                                           '(contour, '
+                                                                                                                                                                                           'ombre, '
+                                                                                                                                                                                           'fond), '
+                                                                                                                                                                                           'icônes '
+                                                                                                                                                                                           'ressemblantes, '
+                                                                                                                                                                                           'packs '
+                                                                                                                                                                                           "d'icônes, "
+                                                                                                                                                                                           'icônes '
+                                                                                                                                                                                           "d'une "
+                                                                                                                                                                                           'catégorie '
+                                                                                                                                                                                           'dans '
+                                                                                                                                                                                           'un '
+                                                                                                                                                                                           'dossier, '
+                                                                                                                                                                                           'ancienne '
+                                                                                                                                                                                           'et '
+                                                                                                                                                                                           'nouvelle '
+                                                                                                                                                                                           'image '
+                                                                                                                                                                                           'sous '
+                                                                                                                                                                                           'un '
+                                                                                                                                                                                           'curseur.',
+ 'Put an icon pack in…': "Importer un pack d'icônes…",
+ 'Save the icons…': 'Enregistrer les icônes…',
+ 'Save the pictures in the list as an icon pack…': "Enregistrer les images de la liste en pack d'icônes…",
+ 'Select': 'Sélectionner',
+ 'Selected part (or all of it)': 'Partie sélectionnée (ou tout)',
+ 'Size of the icon in pixels': "Taille de l'icône en pixels",
+ 'There are no pictures named by number in this file.': "Ce fichier ne contient pas d'images nommées par "
+                                                        'numéro.',
+ 'Thin outline': 'Contour fin',
+ 'This archive holds no pictures.': "Cette archive ne contient pas d'images.",
+ 'This icon is empty or missing.': 'Cette icône est vide ou absente.',
+ 'This picture is new - there is no older one to compare with.': "Cette image est nouvelle - il n'y en a pas "
+                                                                 "d'ancienne.",
+ 'Turn ⟳': 'Tourner ⟳',
+ 'Your picture (PNG)…': 'Votre image (PNG)…',
+ 'number here': 'numéro ici',
+ 'number in the pack': 'numéro dans le pack',
+ 'old': 'ancienne'})
+MSG.update({'New icon #{}': 'Nouvelle icône #{}',
+ '{}  {}: {} pictures are in. Press Save to write the file. To use a new icon, type its new number as Icon number in an item.': '{}  '
+                                                                                                                                '{} '
+                                                                                                                                ': '
+                                                                                                                                '{} '
+                                                                                                                                'images '
+                                                                                                                                'ajoutées. '
+                                                                                                                                'Appuyez '
+                                                                                                                                'sur '
+                                                                                                                                'Enregistrer '
+                                                                                                                                'pour '
+                                                                                                                                'écrire '
+                                                                                                                                'le '
+                                                                                                                                'fichier. '
+                                                                                                                                'Pour '
+                                                                                                                                'utiliser '
+                                                                                                                                'une '
+                                                                                                                                'nouvelle '
+                                                                                                                                'icône, '
+                                                                                                                                'tapez '
+                                                                                                                                'son '
+                                                                                                                                'numéro '
+                                                                                                                                'dans '
+                                                                                                                                'un '
+                                                                                                                                'objet.',
+ '{} icons saved in {}': '{} icônes enregistrées dans {}',
+ '{} pictures saved in {}': '{} images enregistrées dans {}',
+ '{} pictures, {} of their numbers are already used here.\n\nYes = replace the pictures under these numbers\nNo = add all of them under new numbers': '{} '
+                                                                                                                                                      'images, '
+                                                                                                                                                      '{} '
+                                                                                                                                                      'de '
+                                                                                                                                                      'leurs '
+                                                                                                                                                      'numéros '
+                                                                                                                                                      'sont '
+                                                                                                                                                      'déjà '
+                                                                                                                                                      'pris '
+                                                                                                                                                      'ici.\n'
+                                                                                                                                                      '\n'
+                                                                                                                                                      'Oui '
+                                                                                                                                                      '= '
+                                                                                                                                                      'remplacer '
+                                                                                                                                                      'les '
+                                                                                                                                                      'images '
+                                                                                                                                                      'sous '
+                                                                                                                                                      'ces '
+                                                                                                                                                      'numéros\n'
+                                                                                                                                                      'Non '
+                                                                                                                                                      '= '
+                                                                                                                                                      'les '
+                                                                                                                                                      'ajouter '
+                                                                                                                                                      'sous '
+                                                                                                                                                      'de '
+                                                                                                                                                      'nouveaux '
+                                                                                                                                                      'numéros'})

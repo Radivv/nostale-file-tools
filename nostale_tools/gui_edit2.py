@@ -10,7 +10,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import datedit, analysis, bulk, gameedit, i18n, pixels, snapshot, splash, typos, zlibnos
+from . import datedit, analysis, bulk, gameedit, i18n, pictools, pixels, snapshot, splash, typos, zlibnos
 from .extras import parse_numbers, picture_number
 from .i18n import M, T
 
@@ -46,7 +46,7 @@ class Edit2Mixin:
         out = []
         for group in (self.TOOLS, self.MORE_TOOLS, self.DB_TOOLS, self.EXTRA_TOOLS, self.REPORT_TOOLS,
                       self.REPORT2_TOOLS, self.CLIENT_TOOLS, self.FONT_TOOLS, self.EDIT2_TOOLS, self.PROGRAM_TOOLS,
-                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS, self.SKILL_TOOLS):
+                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS, self.SKILL_TOOLS, self.PICTURE_TOOLS):
             for t in group:
                 if t is not None and hasattr(self, t[1]):
                     out.append((t[0], getattr(self, t[1])))
@@ -475,8 +475,7 @@ class Edit2Mixin:
                 cur = zlibnos.image(kind, old)
                 w, h, rgba = dec
                 if (w, h) != (cur[0], cur[1]):
-                    rgba = zlibnos.resize(w, h, rgba, cur[0], cur[1])
-                    w, h = cur[0], cur[1]
+                    w, h, rgba = pictools.smooth(w, h, rgba, cur[0], cur[1])
                 zlibnos.set_data(e, zlibnos.encode_image(kind, old, w, h, rgba))
                 res["done"].append((name, e.id))
             except Exception:  # noqa: BLE001
@@ -648,13 +647,15 @@ class Edit2Mixin:
         win = self.tool_window("Draw on the picture", "900x700")
         tk.Label(win, text=T("Draw on the picture") + f"  ·  #{e.id}  ·  {w} × {h}", bg=G.BG, fg=G.ACCENT,
                  font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
-        tk.Label(win, text=T("Left button draws, right button takes the colour under the mouse. Apply puts the "
-                             "picture back; Save writes the file."), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(
+        tk.Label(win, text=T("Left button draws, right button takes the colour under the mouse. Select marks a part to copy, "
+                             "mirror or turn. Apply puts the picture back; Save writes the file."), bg=G.BG, fg=G.DIM, font=(G.UI, 9),
+                 wraplength=860, justify="left").pack(
             anchor="w", padx=16)
         bar = tk.Frame(win, bg=G.BG)
         bar.pack(fill="x", padx=16, pady=8)
-        st = {"tool": tk.StringVar(value="pen"), "color": (214, 170, 76, 255), "undo": [], "size": tk.IntVar(value=1)}
-        for key, label in (("pen", "Pencil"), ("erase", "Eraser"), ("fill", "Fill")):
+        st = {"tool": tk.StringVar(value="pen"), "color": (214, 170, 76, 255), "undo": [], "size": tk.IntVar(value=1),
+              "sel": None, "from": None, "paste": False}
+        for key, label in (("pen", "Pencil"), ("erase", "Eraser"), ("fill", "Fill"), ("select", "Select")):
             tk.Radiobutton(bar, text=T(label), value=key, variable=st["tool"], indicatoron=False, bg=G.FIELD,
                            fg=G.TEXT, selectcolor=G.ACCENT, bd=0, padx=10, pady=4).pack(side="left", padx=2)
         tk.Label(bar, text=T("size"), bg=G.BG, fg=G.DIM).pack(side="left", padx=(12, 4))
@@ -685,6 +686,10 @@ class Edit2Mixin:
             cv.delete("all")
             cv.create_image(view["ox"], view["oy"], image=img, anchor="nw")
             cv._img = img
+            if st["sel"]:
+                x0, y0, x1, y1 = st["sel"]
+                cv.create_rectangle(view["ox"] + x0 * s, view["oy"] + y0 * s, view["ox"] + x1 * s, view["oy"] + y1 * s,
+                                    outline="#ffffff", dash=(4, 3), width=2)
 
         def cell(ev):
             x, y = (ev.x - view["ox"]) // view["scale"], (ev.y - view["oy"]) // view["scale"]
@@ -702,8 +707,56 @@ class Edit2Mixin:
                     if 0 <= xx < w and 0 <= yy < h:
                         rgba[(yy * w + xx) * 4:(yy * w + xx) * 4 + 4] = col
 
+        def area():
+            return st["sel"] or (0, 0, w, h)
+
+        def change(fn):
+            """fn(picture of the selection) -> picture of the same size, or a turned one."""
+            x0, y0, x1, y1 = area()
+            part = pictools.cut(w, h, bytes(rgba), x0, y0, x1, y1)
+            new = fn(*part)
+            st["undo"].append(bytes(rgba))
+            clear(x0, y0, x1, y1)
+            pictools.put(rgba, w, h, new, x0 + (part[0] - new[0]) // 2, y0 + (part[1] - new[1]) // 2)
+            draw()
+
+        def clear(x0, y0, x1, y1):
+            for y in range(y0, y1):
+                rgba[(y * w + x0) * 4:(y * w + x1) * 4] = bytes((x1 - x0) * 4)
+
+        def copy(cut=False):
+            self._pic_clip = pictools.cut(w, h, bytes(rgba), *area())
+            if cut:
+                st["undo"].append(bytes(rgba))
+                clear(*area())
+                draw()
+
+        def paste(at=None):
+            clip = getattr(self, "_pic_clip", None)
+            if not clip or not clip[0]:
+                return
+            if at is None:                                    # the next click says where
+                st["paste"] = True
+                note.configure(text=T("Click where the middle of the pasted part should be."))
+                return
+            st["paste"] = False
+            note.configure(text="")
+            st["undo"].append(bytes(rgba))
+            x, y = at[0] - clip[0] // 2, at[1] - clip[1] // 2
+            pictools.put(rgba, w, h, clip, x, y)
+            st["sel"] = (max(0, x), max(0, y), min(w, x + clip[0]), min(h, y + clip[1]))
+            draw()
+
         def down(ev):
             c = cell(ev)
+            if st["paste"]:
+                if c:
+                    paste(c)
+                return
+            if st["tool"].get() == "select":
+                st["from"], st["sel"] = c, None
+                draw()
+                return
             if c:
                 st["undo"].append(bytes(rgba))
                 del st["undo"][:-30]
@@ -712,6 +765,15 @@ class Edit2Mixin:
 
         def move(ev):
             c = cell(ev)
+            if st["tool"].get() == "select":
+                if st["from"]:
+                    s = view["scale"]
+                    x = max(0, min(w - 1, (ev.x - view["ox"]) // s))
+                    y = max(0, min(h - 1, (ev.y - view["oy"]) // s))
+                    (a, b) = st["from"]
+                    st["sel"] = (min(a, x), min(b, y), max(a, x) + 1, max(b, y) + 1)
+                    draw()
+                return
             if c and st["tool"].get() != "fill":
                 paint_at(*c)
                 draw()
@@ -750,6 +812,21 @@ class Edit2Mixin:
             return True
         self.button(bar, "Colour…", choose, None, "Small.TButton").pack(side="left")
         self.button(bar, "Undo", undo, None, "Small.TButton").pack(side="left", padx=6)
+        bar2 = tk.Frame(win, bg=G.BG)
+        bar2.pack(fill="x", padx=16, pady=(0, 8), before=cv)
+        tk.Label(bar2, text=T("Selected part (or all of it)") + ":", bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(side="left")
+        for label, fn in (("Copy", copy), ("Cut out", lambda: copy(True)), ("Paste", paste),
+                          ("Mirror ↔", lambda: change(lambda a, b, p: pictools.mirror(a, b, p))),
+                          ("Mirror ↕", lambda: change(lambda a, b, p: pictools.mirror(a, b, p, True))),
+                          ("Turn ⟳", lambda: change(pictools.turn))):
+            self.button(bar2, label, fn, None, "Small.TButton").pack(side="left", padx=(6, 0))
+        note = tk.Label(bar2, text="", bg=G.BG, fg=G.ACCENT, font=(G.UI, 9))
+        note.pack(side="left", padx=10)
+        win.bind("<Control-c>", lambda _e: copy())
+        win.bind("<Control-x>", lambda _e: copy(True))
+        win.bind("<Control-v>", lambda _e: paste())
+        win.bind("<Control-z>", lambda _e: undo())
+        win.copy, win.paste, win.change, win.undo = copy, paste, change, undo
         self.button(bar, "Apply", apply, "ok", "Accent.TButton").pack(side="right")
         cv.bind("<Button-1>", down)
         cv.bind("<B1-Motion>", move)

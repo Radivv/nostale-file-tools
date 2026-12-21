@@ -288,7 +288,11 @@ class CharMixin:
 
     # ------------------------------------------------------------------ 32, 35: gallery tools
     def gallery_more_menu(self, widget) -> None:
-        self._menu(widget, [("Draw on the picture…", self.open_paint),
+        self._menu(widget, [("Draw on the picture…", self.open_paint), ("Icon from your own picture…", self.open_icon_maker),
+                            ("Icons that look like this one…", self.open_similar_icons),
+                            ("Old and new picture with a slider…", self.open_before_after), None,
+                            ("Save the pictures in the list as an icon pack…", self.save_icon_pack),
+                            ("Put an icon pack in…", self.load_icon_pack), None,
                             ("Replace many pictures from a folder…", self.gallery_replace_folder),
                             ("Change the colour…", self.gallery_recolor),
                             ("Change the colour of all pictures in the list…", self.gallery_recolor_all),

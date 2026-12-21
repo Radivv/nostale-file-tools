@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.23.0 (pictures and icons):
+
+- **Icon from your own picture**: any PNG (or the number of an icon) is cut to its edges, resized, and gets an outline, a
+  shadow and, if you like, a background colour or the background and frame of another icon - and goes to an item at once.
+- **Icons that look like this one**, found by shape and colours among all icons of the game.
+- **Icon packs**: save the pictures in the list as a zip with their names, put a pack in under the same or new numbers.
+- **Icons of items into a folder**: whole categories as PNG files named after the items, also four times larger.
+- **Old and new picture** under one slider.
+- **Draw on the picture**: select a part, copy, cut, paste (also between pictures), mirror, turn; Ctrl + C / X / V / Z.
+- Pictures you put in are resized smoothly (no more blocky edges or dark fringes).
+
 New in 3.22.0 (skills and buffs in words):
 
 - **What it does**: items, monsters, skills and buffs show their effects as the sentences the game itself uses, in the

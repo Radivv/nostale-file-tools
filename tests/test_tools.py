@@ -2055,3 +2055,31 @@ def test_skill_owners_and_giving():
     assert skilltools.free_slots(dat, 33) == [1, 2, 4, 5, 6, 7, 8, 9, 10]
     skilltools.give_to(dat, 1, 33, 1)
     assert skilltools.owners(dat)[33] == [3, 1, 2] and dat.get(1, "DATA", 3) == "2"
+
+
+def test_picture_tools(tmp_path):
+    from nostale_tools import pictools as p
+    r, g, b, o = b"\xff\0\0\xff", b"\0\xff\0\xff", b"\0\0\xff\xff", b"\0\0\0\0"
+    assert p.mirror(2, 1, r + g) == (2, 1, g + r) and p.mirror(1, 2, r + g, up=True) == (1, 2, g + r)
+    assert p.turn(2, 1, r + g) == (1, 2, r + g) and p.turn(1, 2, r + g) == (2, 1, g + r)
+    pic = (3, 3, o * 4 + r + o * 4)
+    assert p.trim(*pic) == (1, 1, r) and p.trim(1, 1, o) == (0, 0, b"")
+    w, h, px = p.outline(1, 1, r)
+    assert (w, h) == (3, 3) and px[16:20] == r and px[3] == 0 and px[7] == 255
+    base = bytearray(b * 4)
+    p.put(base, 2, 2, (2, 2, r * 4), 1, 1)                          # hangs over the edge
+    assert bytes(base) == b * 3 + r
+    p.put(base, 2, 2, (1, 1, b"\xff\0\0\x80"), 0, 0)
+    assert 120 < base[0] < 136 and base[3] == 255
+    w, h, px = p.smooth(2, 2, (r + o) * 2, 8, 8)
+    assert all(px[i] >= 250 and px[i + 1] == 0 for i in range(0, len(px), 4) if px[i + 3] > 8)     # no dark fringe
+    assert p.smooth(8, 8, r * 64, 3, 3)[2] == r * 9
+    s, _, px = p.make_icon((10, 5, r * 50), 36, 80, color=(1, 2, 3))
+    assert s == 36 and px[:4] == bytes((1, 2, 3, 255)) and px[(18 * 36 + 18) * 4:(18 * 36 + 18) * 4 + 4] == r
+    a, c = p.look_of(10, 5, r * 50), p.look_of(20, 10, g * 200)
+    assert p.distance(a, a) == 0 and p.distance(a, c) > 40 and p.look_of(1, 1, o) is None
+    path = str(tmp_path / "x.zip")
+    assert p.write_pack(path, [(7, "Sword", (2, 1, r + g))], {"title": "T"}) == 1
+    info, pics = p.read_pack(path)
+    assert info["title"] == "T" and info["icons"][0]["name"] == "Sword" and pics == {7: (2, 1, r + g)}
+    assert p.safe_name('A/B: "C"?^d.') == "A B C d"

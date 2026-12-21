@@ -22,7 +22,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk, simpledialog
 
-from . import (__version__, client, compare, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
+from . import (__version__, client, compare, pictools, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
 
 from . import safety, backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
@@ -39,6 +39,7 @@ from .gui_edit2 import Edit2Mixin
 from .gui_safety import SafetyMixin
 from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
+from .gui_pictures import PicturesMixin
 from .gui_skills import SkillsMixin
 from .gui_stage7 import Stage7Mixin
 from .gui_maps3 import Map3Mixin
@@ -166,7 +167,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, PicturesMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -878,8 +879,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, SkillsMixin, Stage7M
             if not messagebox.askyesno("Different size", f"The picture in the game is {cur[0]} x {cur[1]} px, "
                                        f"yours is {w} x {h} px.\n\nResize yours to fit?"):
                 return False
-            rgba = zlibnos.resize(w, h, rgba, cur[0], cur[1])
-            w, h = cur[0], cur[1]
+            w, h, rgba = pictools.smooth(w, h, rgba, cur[0], cur[1])
         try:
             zlibnos.set_data(e, zlibnos.encode_image(kind, old, w, h, rgba))
         except ValueError as ex:

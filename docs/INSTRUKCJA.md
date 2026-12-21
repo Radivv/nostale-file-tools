@@ -70,6 +70,9 @@ Pamiętaj: nowe numery musi znać też Twój serwer.
 - **Kolor, własne klatki ▾**: rysowanie po obrazku, podmiana wielu ikon z folderu (pliki nazwane numerem),
   zmiana koloru wielu obrazków naraz, animacja z plików PNG albo z jednego GIF-a.
 
+**Własna ikona**: Narzędzia → **Obrazki i ikony → Ikona z własnego obrazka**. Wybierasz PNG, program sam go przycina,
+zmniejsza, dodaje obrys i cień, a na końcu daje ikonę wskazanemu przedmiotowi.
+
 ## 7. Mapy
 
 ![Edytor map](maps_edit.png)
