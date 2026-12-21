@@ -56,7 +56,7 @@ PAGE = """<!DOCTYPE html>
 <header>
   <h1><span>__TITLE__</span> - database</h1>
   <div class="tabs" role="group" aria-label="What to show">
-    <button id="t-items" aria-pressed="true">Items</button><button id="t-monsters" aria-pressed="false">Monsters</button>
+    <button id="t-items" aria-pressed="true">Items</button><button id="t-monsters" aria-pressed="false">Monsters</button><button id="t-maps" aria-pressed="false" hidden>Maps and shops</button>
   </div>
   <input type="search" id="q" placeholder="Search by name or number" aria-label="Search">
 </header>
@@ -74,6 +74,11 @@ for (const m of monsters) for (const d of (m.drops || [])) {
   if (!droppedBy.has(d[0])) droppedBy.set(d[0], []);
   droppedBy.get(d[0]).push([m.id, d[1], d[2]]);
 }
+const maps = DATA.maps || [], mapBy = new Map(maps.map(m => [m.id, m])), soldAt = new Map(), livesOn = new Map();
+for (const m of maps) {
+  for (const n of m.npcs) for (const g of n.goods) { if (!soldAt.has(g)) soldAt.set(g, []); soldAt.get(g).push([m.id, n]); }
+  for (const x of m.monsters) { if (!livesOn.has(x[0])) livesOn.set(x[0], []); livesOn.get(x[0]).push([m.id, x[1]]); }
+}
 let tab = "items", shown = 200;
 const $ = id => document.getElementById(id);
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -83,18 +88,18 @@ function icon(i) {
 }
 function fmt(n) { return typeof n === "number" ? n.toLocaleString("en") : n; }
 function render() {
-  const q = $("q").value.trim().toLowerCase(), src = tab === "items" ? items : monsters;
+  const q = $("q").value.trim().toLowerCase(), src = tab === "items" ? items : tab === "maps" ? maps : monsters;
   const rows = q ? src.filter(r => r.name.toLowerCase().includes(q) || String(r.id) === q) : src;
   const list = $("list"); list.textContent = "";
   for (const r of rows.slice(0, shown)) {
     const b = el("button", "row");
     if (tab === "items") b.appendChild(icon(r));
     b.appendChild(el("span", "name", r.name || "#" + r.id));
-    b.appendChild(el("span", "meta", tab === "items" ? (r.price ? fmt(r.price) + " g" : "") : "lv " + r.level));
-    b.onclick = () => { location.hash = (tab === "items" ? "item/" : "monster/") + r.id; };
+    b.appendChild(el("span", "meta", tab === "items" ? (r.price ? fmt(r.price) + " g" : "") : tab === "maps" ? (r.npcs.some(n => n.goods.length) ? "shops" : "") : "lv " + r.level));
+    b.onclick = () => { location.hash = (tab === "items" ? "item/" : tab === "maps" ? "map/" : "monster/") + r.id; };
     list.appendChild(b);
   }
-  $("count").textContent = rows.length.toLocaleString("en") + (tab === "items" ? " items" : " monsters");
+  $("count").textContent = rows.length.toLocaleString("en") + " " + tab;
   $("more").hidden = rows.length <= shown;
 }
 function ref(kind, id, label) { const a = el("a", "ref", label); a.href = "#" + kind + "/" + id; return a; }
@@ -104,11 +109,12 @@ function table(obj) {
   return t;
 }
 function detail() {
-  const m = location.hash.match(/^#(item|monster)\\/(-?\\d+)$/), d = $("detail");
+  const m = location.hash.match(/^#(item|monster|map)\\/(-?\\d+)$/), d = $("detail");
   if (!m) return;
-  const kind = m[1], r = (kind === "item" ? itemBy : monBy).get(+m[2]);
+  const kind = m[1], r = (kind === "item" ? itemBy : kind === "map" ? mapBy : monBy).get(+m[2]);
   if (!r) return;
   d.textContent = "";
+  if (kind === "map") { mapDetail(d, r); return; }
   if (kind === "item") d.appendChild(icon(r));
   d.appendChild(el("h2", null, r.name || "#" + r.id));
   d.appendChild(el("div", "sub", (kind === "item" ? "Item" : "Monster") + " #" + r.id + (kind === "monster" ? " · level " + r.level : "")));
@@ -125,12 +131,41 @@ function detail() {
     }
     d.appendChild(t);
   }
+  const places = kind === "item" ? (soldAt.get(r.id) || []).map(([id, n]) => [id, n.name + " (" + n.x + ", " + n.y + ")"])
+                                 : (livesOn.get(r.id) || []).map(([id, n]) => [id, "×" + n]);
+  if (places.length) links(d, kind === "item" ? "Sold by" : "Lives on", places.map(([id, t]) => ["map", id, mapBy.get(id).name, t]));
 }
-function setTab(t) { tab = t; shown = 200; $("t-items").setAttribute("aria-pressed", t === "items"); $("t-monsters").setAttribute("aria-pressed", t === "monsters"); render(); }
-$("t-items").onclick = () => setTab("items"); $("t-monsters").onclick = () => setTab("monsters");
+function links(d, title, rows) {
+  if (!rows.length) return;
+  d.appendChild(el("h3", null, title));
+  const t = el("table");
+  for (const [kind, id, label, more] of rows) {
+    const tr = el("tr"), td = el("td");
+    td.appendChild(ref(kind, id, label || "#" + id)); tr.appendChild(td); tr.appendChild(el("td", null, more || "")); t.appendChild(tr);
+  }
+  d.appendChild(t);
+}
+function mapDetail(d, r) {
+  d.appendChild(el("h2", null, r.name || "Map " + r.id));
+  d.appendChild(el("div", "sub", "Map #" + r.id));
+  links(d, "Leads to", r.to.map(x => ["map", x[0], (mapBy.get(x[0]) || {}).name, x[1] + ", " + x[2]]));
+  links(d, "Monsters", r.monsters.map(x => ["monster", x[0], (monBy.get(x[0]) || {}).name, "×" + x[1]]));
+  for (const n of r.npcs) {
+    if (!n.goods.length) continue;
+    links(d, "Shop: " + n.name + " (" + n.x + ", " + n.y + ")", n.goods.map(g => ["item", g, (itemBy.get(g) || {}).name,
+      itemBy.get(g) && itemBy.get(g).price ? fmt(itemBy.get(g).price) + " g" : ""]));
+  }
+}
+function setTab(t) {
+  tab = t; shown = 200;
+  for (const k of ["items", "monsters", "maps"]) $("t-" + k).setAttribute("aria-pressed", t === k);
+  render();
+}
+for (const k of ["items", "monsters", "maps"]) $("t-" + k).onclick = () => setTab(k);
+$("t-maps").hidden = !maps.length;
 $("q").oninput = () => { shown = 200; render(); };
 $("more").onclick = () => { shown += 400; render(); };
-addEventListener("hashchange", () => { const m = location.hash.match(/^#(item|monster)/); if (m && m[1] + "s" !== tab) setTab(m[1] + "s"); detail(); });
+addEventListener("hashchange", () => { const m = location.hash.match(/^#(item|monster|map)/); if (m && m[1] + "s" !== tab) setTab(m[1] + "s"); detail(); });
 render(); detail();
 </script>
 </body>
@@ -155,6 +190,27 @@ def _stats(d: dict, spec) -> dict:
         if isinstance(v, (int, float)) and v and v > 0:
             out[label] = int(v) if float(v).is_integer() else v
     return out
+
+
+def places(world: dict, map_name, npc_name) -> list[dict]:
+    """The maps of a server world for the page: where they lead, which monsters live there and what the shops sell."""
+    out: dict[int, dict] = {}
+
+    def at(m):
+        return out.setdefault(int(m), {"id": int(m), "name": str(map_name(int(m)) or f"Map {m}"), "to": [], "monsters": {}, "npcs": []})
+    for p in world.get("portals", []):
+        if p["to_map"] != p["map"]:
+            at(p["map"])["to"].append([p["to_map"], p["x"], p["y"]])
+            at(p["to_map"])
+    for m in world.get("monsters", []):
+        d = at(m["map"])["monsters"]
+        d[m["vnum"]] = d.get(m["vnum"], 0) + 1
+    for n in world.get("npcs", []):
+        at(n["map"])["npcs"].append({"name": npc_name(n["vnum"]) or f"NPC {n['vnum']}", "x": n["x"], "y": n["y"],
+                                     "goods": list((n.get("shop") or {}).get("items", []))})
+    for m in out.values():
+        m["monsters"] = sorted(([v, c] for v, c in m["monsters"].items()), key=lambda x: -x[1])
+    return sorted(out.values(), key=lambda m: m["id"])
 
 
 def collect(gd: dict) -> dict:

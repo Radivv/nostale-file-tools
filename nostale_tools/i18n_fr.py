@@ -7849,3 +7849,375 @@ MSG.update({'Music set for {} maps': 'Musique définie pour {} cartes',
                                                                                                                                         "d'abord "
                                                                                                                                         'le '
                                                                                                                                         'jeu.'})
+
+UI.update({'A seller gets goods of the levels you choose from your item list; you can change them later in the server world. Any NPC of your world can be kept as a template of your own (★).': 'Un '
+                                                                                                                                                                                      'vendeur '
+                                                                                                                                                                                      'reçoit '
+                                                                                                                                                                                      'des '
+                                                                                                                                                                                      'articles '
+                                                                                                                                                                                      'des '
+                                                                                                                                                                                      'niveaux '
+                                                                                                                                                                                      'choisis '
+                                                                                                                                                                                      'dans '
+                                                                                                                                                                                      'votre '
+                                                                                                                                                                                      'liste '
+                                                                                                                                                                                      '; '
+                                                                                                                                                                                      'vous '
+                                                                                                                                                                                      'pourrez '
+                                                                                                                                                                                      'les '
+                                                                                                                                                                                      'changer '
+                                                                                                                                                                                      'dans '
+                                                                                                                                                                                      'le '
+                                                                                                                                                                                      'monde '
+                                                                                                                                                                                      'du '
+                                                                                                                                                                                      'serveur. '
+                                                                                                                                                                                      'Tout '
+                                                                                                                                                                                      'PNJ '
+                                                                                                                                                                                      'de '
+                                                                                                                                                                                      'votre '
+                                                                                                                                                                                      'monde '
+                                                                                                                                                                                      'peut '
+                                                                                                                                                                                      'être '
+                                                                                                                                                                                      'gardé '
+                                                                                                                                                                                      'comme '
+                                                                                                                                                                                      'modèle '
+                                                                                                                                                                                      '(★).',
+ 'A zone is a box on a map with a number of one monster. Change it and the monsters are placed again; nothing else on the map moves. Zones drawn in the server world are here too.': 'Une '
+                                                                                                                                                                                     'zone '
+                                                                                                                                                                                     'est '
+                                                                                                                                                                                     'un '
+                                                                                                                                                                                     'cadre '
+                                                                                                                                                                                     'sur '
+                                                                                                                                                                                     'une '
+                                                                                                                                                                                     'carte '
+                                                                                                                                                                                     'avec '
+                                                                                                                                                                                     'un '
+                                                                                                                                                                                     'nombre '
+                                                                                                                                                                                     "d'un "
+                                                                                                                                                                                     'monstre. '
+                                                                                                                                                                                     'Changez-la '
+                                                                                                                                                                                     'et '
+                                                                                                                                                                                     'les '
+                                                                                                                                                                                     'monstres '
+                                                                                                                                                                                     'sont '
+                                                                                                                                                                                     'replacés '
+                                                                                                                                                                                     '; '
+                                                                                                                                                                                     'le '
+                                                                                                                                                                                     'reste '
+                                                                                                                                                                                     'ne '
+                                                                                                                                                                                     'bouge '
+                                                                                                                                                                                     'pas. '
+                                                                                                                                                                                     'Les '
+                                                                                                                                                                                     'zones '
+                                                                                                                                                                                     'dessinées '
+                                                                                                                                                                                     'dans '
+                                                                                                                                                                                     'le '
+                                                                                                                                                                                     'monde '
+                                                                                                                                                                                     'du '
+                                                                                                                                                                                     'serveur '
+                                                                                                                                                                                     'sont '
+                                                                                                                                                                                     'aussi '
+                                                                                                                                                                                     'ici.',
+ 'Armour seller': "Vendeur d'armures",
+ 'Box: x, y, x, y (empty = whole map)': 'Cadre : x, y, x, y (vide = toute la carte)',
+ 'Change the picked zone': 'Changer la zone choisie',
+ 'Delete with its monsters': 'Supprimer avec ses monstres',
+ 'Dialog number (may stay empty)': 'Numéro du dialogue (peut rester vide)',
+ 'Empty folder for the server files': 'Dossier vide pour les fichiers du serveur',
+ 'Everything for the server in one folder…': 'Tout pour le serveur dans un dossier…',
+ 'Fashion': 'Mode',
+ 'First map': 'Première carte',
+ 'For class': 'Pour la classe',
+ 'For every ten levels: what a good player earns in an hour on the best map (15 % of the most possible, drops at their shop price) and the usual price of a weapon, armour, hat, gloves and boots of that level. Big jumps in the last column are places where the economy of the server needs a look. Rates of the server are not counted.': 'Pour '
+                                                                                                                                                                                                                                                                                                                                              'chaque '
+                                                                                                                                                                                                                                                                                                                                              'dizaine '
+                                                                                                                                                                                                                                                                                                                                              'de '
+                                                                                                                                                                                                                                                                                                                                              'niveaux '
+                                                                                                                                                                                                                                                                                                                                              ': '
+                                                                                                                                                                                                                                                                                                                                              'ce '
+                                                                                                                                                                                                                                                                                                                                              "qu'un "
+                                                                                                                                                                                                                                                                                                                                              'bon '
+                                                                                                                                                                                                                                                                                                                                              'joueur '
+                                                                                                                                                                                                                                                                                                                                              'gagne '
+                                                                                                                                                                                                                                                                                                                                              'par '
+                                                                                                                                                                                                                                                                                                                                              'heure '
+                                                                                                                                                                                                                                                                                                                                              'sur '
+                                                                                                                                                                                                                                                                                                                                              'la '
+                                                                                                                                                                                                                                                                                                                                              'meilleure '
+                                                                                                                                                                                                                                                                                                                                              'carte '
+                                                                                                                                                                                                                                                                                                                                              '(15 '
+                                                                                                                                                                                                                                                                                                                                              '% '
+                                                                                                                                                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                                                                                                                                                              'maximum, '
+                                                                                                                                                                                                                                                                                                                                              'butin '
+                                                                                                                                                                                                                                                                                                                                              'au '
+                                                                                                                                                                                                                                                                                                                                              'prix '
+                                                                                                                                                                                                                                                                                                                                              'boutique) '
+                                                                                                                                                                                                                                                                                                                                              'et '
+                                                                                                                                                                                                                                                                                                                                              'le '
+                                                                                                                                                                                                                                                                                                                                              'prix '
+                                                                                                                                                                                                                                                                                                                                              'habituel '
+                                                                                                                                                                                                                                                                                                                                              "d'une "
+                                                                                                                                                                                                                                                                                                                                              'arme, '
+                                                                                                                                                                                                                                                                                                                                              'armure, '
+                                                                                                                                                                                                                                                                                                                                              'chapeau, '
+                                                                                                                                                                                                                                                                                                                                              'gants '
+                                                                                                                                                                                                                                                                                                                                              'et '
+                                                                                                                                                                                                                                                                                                                                              'bottes '
+                                                                                                                                                                                                                                                                                                                                              'de '
+                                                                                                                                                                                                                                                                                                                                              'ce '
+                                                                                                                                                                                                                                                                                                                                              'niveau. '
+                                                                                                                                                                                                                                                                                                                                              'Les '
+                                                                                                                                                                                                                                                                                                                                              'grands '
+                                                                                                                                                                                                                                                                                                                                              'sauts '
+                                                                                                                                                                                                                                                                                                                                              'dans '
+                                                                                                                                                                                                                                                                                                                                              'la '
+                                                                                                                                                                                                                                                                                                                                              'dernière '
+                                                                                                                                                                                                                                                                                                                                              'colonne '
+                                                                                                                                                                                                                                                                                                                                              'montrent '
+                                                                                                                                                                                                                                                                                                                                              'où '
+                                                                                                                                                                                                                                                                                                                                              "l'économie "
+                                                                                                                                                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                                                                                                                                                              'serveur '
+                                                                                                                                                                                                                                                                                                                                              'mérite '
+                                                                                                                                                                                                                                                                                                                                              'un '
+                                                                                                                                                                                                                                                                                                                                              'regard. '
+                                                                                                                                                                                                                                                                                                                                              'Taux '
+                                                                                                                                                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                                                                                                                                                              'serveur '
+                                                                                                                                                                                                                                                                                                                                              'non '
+                                                                                                                                                                                                                                                                                                                                              'comptés.',
+ 'Give the quest to this NPC': 'Donner la quête à ce PNJ',
+ 'Goods from level': 'Articles à partir du niveau',
+ 'Goods to level': "Articles jusqu'au niveau",
+ 'How long players save for equipment': "Combien de temps les joueurs économisent pour l'équipement",
+ 'How long players save for equipment…': "Combien de temps les joueurs économisent pour l'équipement…",
+ 'I need your help!': "J'ai besoin de ton aide !",
+ 'I will help you.': "Je vais t'aider.",
+ 'Jeweller': 'Joaillier',
+ 'Keep an NPC as a template…': 'Garder un PNJ comme modèle…',
+ 'Looks like NPC number': 'Ressemble au PNJ numéro',
+ 'Make both portals': 'Créer les deux portails',
+ 'Make the way back': 'Créer le retour',
+ 'NPC from a template': 'PNJ depuis un modèle',
+ 'NPC from a template…': 'PNJ depuis un modèle…',
+ 'Name of the template:': 'Nom du modèle :',
+ 'New zone': 'Nouvelle zone',
+ 'Only talks (guard, traveller)': 'Parle seulement (garde, voyageur)',
+ 'Own template': 'Modèle personnel',
+ 'Pick a zone in the list first.': "Choisissez d'abord une zone dans la liste.",
+ 'Portals without a way back': 'Portails sans retour',
+ 'Portals without a way back…': 'Portails sans retour…',
+ 'Potion': 'Potion',
+ 'Potion seller': 'Vendeur de potions et nourriture',
+ 'Put the NPC on the map': 'Placer le PNJ sur la carte',
+ 'Quest from an NPC': "Quête d'un PNJ",
+ 'Quest from an NPC…': "Quête d'un PNJ…",
+ 'Quest number': 'Numéro de quête',
+ 'Second map': 'Deuxième carte',
+ 'Server: portals both ways, NPCs and sellers from templates, zones of monsters that can be changed later, a quest given by an NPC, how long players save for equipment, and everything for the server in one folder.': 'Serveur '
+                                                                                                                                                                                                                        ': '
+                                                                                                                                                                                                                        'portails '
+                                                                                                                                                                                                                        'dans '
+                                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                                        'deux '
+                                                                                                                                                                                                                        'sens, '
+                                                                                                                                                                                                                        'PNJ '
+                                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                                        'vendeurs '
+                                                                                                                                                                                                                        'depuis '
+                                                                                                                                                                                                                        'des '
+                                                                                                                                                                                                                        'modèles, '
+                                                                                                                                                                                                                        'zones '
+                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                        'monstres '
+                                                                                                                                                                                                                        'modifiables, '
+                                                                                                                                                                                                                        'une '
+                                                                                                                                                                                                                        'quête '
+                                                                                                                                                                                                                        'donnée '
+                                                                                                                                                                                                                        'par '
+                                                                                                                                                                                                                        'un '
+                                                                                                                                                                                                                        'PNJ, '
+                                                                                                                                                                                                                        'combien '
+                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                        'temps '
+                                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                                        'joueurs '
+                                                                                                                                                                                                                        'économisent, '
+                                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                                        'tout '
+                                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                        'serveur '
+                                                                                                                                                                                                                        'dans '
+                                                                                                                                                                                                                        'un '
+                                                                                                                                                                                                                        'dossier.',
+ 'Step': 'Étape',
+ 'Take the picked goods out': 'Retirer les articles choisis',
+ 'Text of the button': 'Texte du bouton',
+ 'The NPC gets a button in its dialog that hands out the quest. An NPC without a dialog gets a new one with your words; all languages get this text, translate it on the NPC dialogs page.': 'Le '
+                                                                                                                                                                                             'PNJ '
+                                                                                                                                                                                             'reçoit '
+                                                                                                                                                                                             'dans '
+                                                                                                                                                                                             'son '
+                                                                                                                                                                                             'dialogue '
+                                                                                                                                                                                             'un '
+                                                                                                                                                                                             'bouton '
+                                                                                                                                                                                             'qui '
+                                                                                                                                                                                             'donne '
+                                                                                                                                                                                             'la '
+                                                                                                                                                                                             'quête. '
+                                                                                                                                                                                             'Un '
+                                                                                                                                                                                             'PNJ '
+                                                                                                                                                                                             'sans '
+                                                                                                                                                                                             'dialogue '
+                                                                                                                                                                                             'en '
+                                                                                                                                                                                             'reçoit '
+                                                                                                                                                                                             'un '
+                                                                                                                                                                                             'nouveau '
+                                                                                                                                                                                             'avec '
+                                                                                                                                                                                             'vos '
+                                                                                                                                                                                             'mots '
+                                                                                                                                                                                             '; '
+                                                                                                                                                                                             'toutes '
+                                                                                                                                                                                             'les '
+                                                                                                                                                                                             'langues '
+                                                                                                                                                                                             'ont '
+                                                                                                                                                                                             'ce '
+                                                                                                                                                                                             'texte, '
+                                                                                                                                                                                             'traduisez-le '
+                                                                                                                                                                                             'sur '
+                                                                                                                                                                                             'la '
+                                                                                                                                                                                             'page '
+                                                                                                                                                                                             'des '
+                                                                                                                                                                                             'dialogues.',
+ 'The server world has no NPCs yet.': "Le monde du serveur n'a pas encore de PNJ.",
+ 'The server world has no NPCs yet. Put one there first: Tools → Server → NPC from a template.': 'Le monde '
+                                                                                                 'du serveur '
+                                                                                                 "n'a pas "
+                                                                                                 'encore de '
+                                                                                                 'PNJ. '
+                                                                                                 'Placez-en '
+                                                                                                 "un d'abord "
+                                                                                                 ': Outils → '
+                                                                                                 'Serveur → '
+                                                                                                 'PNJ depuis '
+                                                                                                 'un modèle.',
+ 'The website for players now shows maps, shops and where every monster lives.': 'Le site pour les joueurs '
+                                                                                 'montre maintenant les '
+                                                                                 'cartes, les boutiques et '
+                                                                                 'où vit chaque monstre.',
+ 'There is no walkable cell near that place.': "Il n'y a pas de case praticable près de cet endroit.",
+ 'These portals lead to a map from which no portal near the exit leads back. Pick some and let the program make the way back (that may be wrong for time-spaces and one-way trips - so you choose).': 'Ces '
+                                                                                                                                                                                                      'portails '
+                                                                                                                                                                                                      'mènent '
+                                                                                                                                                                                                      'à '
+                                                                                                                                                                                                      'une '
+                                                                                                                                                                                                      'carte '
+                                                                                                                                                                                                      "d'où "
+                                                                                                                                                                                                      'aucun '
+                                                                                                                                                                                                      'portail '
+                                                                                                                                                                                                      'proche '
+                                                                                                                                                                                                      'de '
+                                                                                                                                                                                                      'la '
+                                                                                                                                                                                                      'sortie '
+                                                                                                                                                                                                      'ne '
+                                                                                                                                                                                                      'revient. '
+                                                                                                                                                                                                      'Choisissez-en '
+                                                                                                                                                                                                      'et '
+                                                                                                                                                                                                      'le '
+                                                                                                                                                                                                      'programme '
+                                                                                                                                                                                                      'crée '
+                                                                                                                                                                                                      'le '
+                                                                                                                                                                                                      'retour '
+                                                                                                                                                                                                      '(cela '
+                                                                                                                                                                                                      'peut '
+                                                                                                                                                                                                      'être '
+                                                                                                                                                                                                      'faux '
+                                                                                                                                                                                                      'pour '
+                                                                                                                                                                                                      'les '
+                                                                                                                                                                                                      'espaces-temps '
+                                                                                                                                                                                                      'et '
+                                                                                                                                                                                                      'les '
+                                                                                                                                                                                                      'voyages '
+                                                                                                                                                                                                      'à '
+                                                                                                                                                                                                      'sens '
+                                                                                                                                                                                                      'unique '
+                                                                                                                                                                                                      '- '
+                                                                                                                                                                                                      'à '
+                                                                                                                                                                                                      'vous '
+                                                                                                                                                                                                      'de '
+                                                                                                                                                                                                      'choisir).',
+ 'This dialog hands out that quest already.': 'Ce dialogue donne déjà cette quête.',
+ 'Two portals that lead to each other': 'Deux portails qui se rejoignent',
+ 'Two portals that lead to each other…': 'Deux portails qui se rejoignent…',
+ 'Type where the two portals stand. The program puts one on each map; players come out a few cells beside the other portal, always on a walkable cell.': 'Indiquez '
+                                                                                                                                                         'où '
+                                                                                                                                                         'se '
+                                                                                                                                                         'trouvent '
+                                                                                                                                                         'les '
+                                                                                                                                                         'deux '
+                                                                                                                                                         'portails. '
+                                                                                                                                                         'Le '
+                                                                                                                                                         'programme '
+                                                                                                                                                         'en '
+                                                                                                                                                         'place '
+                                                                                                                                                         'un '
+                                                                                                                                                         'sur '
+                                                                                                                                                         'chaque '
+                                                                                                                                                         'carte '
+                                                                                                                                                         '; '
+                                                                                                                                                         'les '
+                                                                                                                                                         'joueurs '
+                                                                                                                                                         'sortent '
+                                                                                                                                                         'à '
+                                                                                                                                                         'quelques '
+                                                                                                                                                         'cases '
+                                                                                                                                                         'de '
+                                                                                                                                                         "l'autre "
+                                                                                                                                                         'portail, '
+                                                                                                                                                         'toujours '
+                                                                                                                                                         'sur '
+                                                                                                                                                         'une '
+                                                                                                                                                         'case '
+                                                                                                                                                         'praticable.',
+ 'Weapon seller': "Vendeur d'armes",
+ 'What the NPC says (only for a new dialog)': 'Ce que dit le PNJ (nouveau dialogue seulement)',
+ 'Write the box as four numbers: x, y, x, y': 'Écrivez le cadre en quatre nombres : x, y, x, y',
+ 'Zones of monsters': 'Zones de monstres',
+ 'Zones of monsters…': 'Zones de monstres…',
+ 'area': "zone d'effet",
+ 'best map': 'meilleure carte',
+ 'box': 'cadre',
+ 'category': 'catégorie',
+ 'data files': 'fichiers de données',
+ 'element': 'élément',
+ 'exit': 'sortie',
+ 'from': 'de',
+ 'gold per hour': 'or par heure',
+ 'hours': 'heures',
+ 'items': 'objets',
+ 'language files': 'fichiers de langue',
+ 'map grids': 'grilles de cartes',
+ 'npcs': 'PNJ',
+ 'place': 'lieu',
+ 'price of a set': "prix d'un ensemble",
+ 'range': 'portée',
+ 'to map': 'vers carte',
+ 'zone': 'zone'})
+MSG.update({'Everything for the server is in {}': 'Tout pour le serveur est dans {}',
+ 'Map {} has no cell {}, {}.': "La carte {} n'a pas de case {}, {}.",
+ 'Portals made: map {} ({}, {}) and map {} ({}, {})': 'Portails créés : carte {} ({}, {}) et carte {} ({}, '
+                                                      '{})',
+ 'Quest {} is given by {}, dialog {}. Press Save to write the files.': 'La quête {} est donnée par {}, '
+                                                                       'dialogue {}. Appuyez sur '
+                                                                       'Enregistrer.',
+ 'Template “{}” kept - open this window again to use it.': 'Modèle « {} » gardé - rouvrez cette fenêtre pour '
+                                                           "l'utiliser.",
+ 'The way back stands on map {} at {}, {}': 'Le retour est sur la carte {} en {}, {}',
+ 'Which NPC of your world (1 to {})?': 'Quel PNJ de votre monde (1 à {}) ?',
+ 'Zone {} and its monsters are gone': 'La zone {} et ses monstres sont supprimés',
+ 'Zone {}: {} monsters placed': 'Zone {} : {} monstres placés',
+ '{} goods': '{} articles',
+ '{} stands on map {} at {}, {} with {} goods': '{} est sur la carte {} en {}, {} avec {} articles',
+ '{} ways back made': '{} retours créés'})

@@ -104,6 +104,9 @@ the terms of service.
 - **Sounds** (Tools → *Sounds*): the list says who plays every sound of the pack ("Fox: attacks"), monsters and skills can get
   other sounds or sound like another one, many sounds louder, quieter or shorter at once, MP3 files straight into the pack,
   and the music of the maps for your server.
+- **Server** (Tools → *Server*): two portals that lead to each other, portals without a way back, NPCs and sellers from
+  templates, zones of monsters, a quest handed out by an NPC, how long players save for equipment, and one folder with
+  everything the server needs. The website for players shows maps, shops and where monsters live.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

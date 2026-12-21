@@ -43,6 +43,7 @@ from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_looks import LooksMixin
 from .gui_pictures import PicturesMixin
+from .gui_server import ServerMixin
 from .gui_skills import SkillsMixin
 from .gui_sounds import SoundsMixin
 from .gui_stage7 import Stage7Mixin
@@ -171,7 +172,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PicturesMixin, SoundsMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")

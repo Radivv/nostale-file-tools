@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.25.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.26.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -25,7 +25,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 5. ✅ **Postacie i animacje**: wszystkie animacje potwora do GIF i PNG (116), nowy wygląd z przefarbowania (114), arkusz klatek (122),
    punkt zaczepienia (121), zwierzaki i partnerzy (117), stroje obok siebie (119).
 6. ✅ **Dźwięki**: gdzie jest używany (123), głośność i skracanie wielu naraz (124, 128), muzyka map (125), MP3 (126, 127).
-7. **Serwer**: portale w obie strony (135), szablony NPC (136), strefy potworów (133), quest do NPC (86), strona z dropami i sklepami
+7. ✅ **Serwer**: portale w obie strony (135), szablony NPC (136), strefy potworów (133), quest do NPC (86), strona z dropami i sklepami
    dla graczy (138), złoto na godzinę (139), pełny eksport jednym przyciskiem (129).
 8. **Paczki modów**: wersje z listą zmian (147), autor (142), zrzuty w paczce (145), łączenie dwóch paczek (146), paczki zależne
    (141), galeria na stronę (140).
@@ -158,7 +158,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 83. ✅ 🟢 Lista questów według poziomu - czy każdy poziom ma questy.
 84. 🟡 Edytor questów dziennych i tygodniowych.
 85. ✅ 🟢 Podgląd okna questa tak, jak w grze (tytuł, zadanie, nagroda).
-86. 🟡 Podpinanie questa do NPC w świecie serwera jednym kliknięciem.
+86. ✅ 🟡 Podpinanie questa do NPC w świecie serwera jednym kliknięciem.
 
 ---
 
@@ -226,17 +226,17 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 12 - serwer
 
-129. ⭐🟡 Pełny eksport do NosCore jednym przyciskiem (dane, świat, sklepy, dialogi).
+129. ✅ ⭐🟡 Pełny eksport do NosCore jednym przyciskiem (dane, świat, sklepy, dialogi).
 130. 🟡 Eksport do innych serwerów open source (gdy formaty publiczne, licencje pozwalają).
 131. 🟡 Trasy NPC: rysowanie ścieżki chodzenia.
 132. 🟡 Planer eventów: kalendarz bossów i mnożników z eksportem.
-133. 🟢 Strefy potworów zapisane jako strefy (do edycji później).
+133. ✅ 🟢 Strefy potworów zapisane jako strefy (do edycji później).
 134. 🟡 Import świata z bazy serwera z powrotem do programu (dopracować).
-135. 🟢 Portale w obie strony jednym kliknięciem.
-136. 🟢 Szablony NPC (sklepikarz, nauczyciel, strażnik) do wstawiania na mapę.
+135. ✅ 🟢 Portale w obie strony jednym kliknięciem.
+136. ✅ 🟢 Szablony NPC (sklepikarz, nauczyciel, strażnik) do wstawiania na mapę.
 137. 🟡 Podgląd świata serwera na mapie świata (wszystkie mapy z portalami).
-138. 🟢 Eksport listy dropów i sklepów jako strona dla graczy (wiki).
-139. 🟡 Tabela ekonomii serwera: ile złota wchodzi i wychodzi na godzinę gry.
+138. ✅ 🟢 Eksport listy dropów i sklepów jako strona dla graczy (wiki).
+139. ✅ 🟡 Tabela ekonomii serwera: ile złota wchodzi i wychodzi na godzinę gry.
 
 ---
 

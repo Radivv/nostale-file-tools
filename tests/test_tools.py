@@ -2146,3 +2146,49 @@ def test_sound_map_and_changes(tmp_path):
     w = world.load("")
     w["music"] = {"1": 5}
     assert 'UPDATE "Map" SET "Music" = 5 WHERE "MapId" = 1;' in world.to_sql(w)
+
+
+def test_server_tools():
+    from nostale_tools import servertools as s
+    from tests import fakegame
+    cells = maps.Cells(fakegame.cells(30, 30))
+    assert s.walkable_near(cells, 0, 0) == (1, 1) and s.walkable_near(cells, 10, 10, 3)[0] in range(7, 14)
+    w = world.load("")
+    w["portals"] = [world.portal(1, 5, 5, 2, 20, 20), world.portal(1, 9, 9, 1, 3, 3)]
+    assert s.one_way(w) == [0]
+    p = s.way_back(w, 0, lambda m: cells)
+    assert p["map"] == 2 and p["to_map"] == 1 and (p["x"], p["y"]) != (20, 20) and (p["to_x"], p["to_y"]) != (5, 5)
+    assert s.one_way(w) == [] and s.way_back(w, 0, lambda m: None) is None
+    w["monsters"] = [world.monster(1, 2, 2, 9)]
+    z = s.zone_make(w, cells, 1, (1, 1, 6, 6), 4, 10)
+    assert len(w["monsters"]) == 11 and all(m["zone"] == z["id"] for m in w["monsters"][1:])
+    z["count"], z["vnum"] = 3, 5
+    assert s.zone_fill(w, z, cells) == 3 and [m["vnum"] for m in w["monsters"]] == [9, 5, 5, 5]
+    s.zone_drop(w, z["id"])
+    assert len(w["monsters"]) == 1 and w["zones"] == []
+    items = {"1": {"slot": "Main weapon", "type": "Weapon", "price": 50, "level": 5, "classes": ["Archer"]},
+             "2": {"slot": "Main weapon", "type": "Weapon", "price": 10, "level": 5, "classes": ["Mage"]},
+             "3": {"slot": "Main weapon", "type": "Weapon", "price": 0, "level": 5}, "4": {"type": "Potion", "price": 7, "level": 0}}
+    assert s.shop_items(items, "weapons", 1, 9) == [2, 1] and s.shop_items(items, "weapons", 1, 9, "Archer") == [1]
+    assert s.shop_items(items, "potions", 0, 9) == [4]
+    talk = npctalk.TalkFile(b"% 1\rt zts1e\rs 0\rc zts2e\rc <end>\rb zts3e  . n_talk 1 0\rb zts4e  . n_talk 100 0\rs 1\rc zts5e\r~\r")
+    assert s.add_quest_button(talk, 1, 77, "zts9e") and not s.add_quest_button(talk, 1, 77, "zts9e")
+    a, b = talk.span(1)
+    rows = [x.strip() for x in talk.lines[a:b]]
+    assert rows.index("b zts9e  . n_run 3006 77") == rows.index("b zts4e  . n_talk 100 0") - 1
+    sv = s.saving({"1": {"slot": "Boots", "price": 300, "level": 10}}, [{"map": 1, "low": 8, "high": 12, "gold": 1000}], [10, 50], .1)
+    assert sv[0]["hours"] == 3 and sv[1]["hours"] is None
+
+
+def test_site_with_maps(tmp_path):
+    from nostale_tools import site
+    w = world.load("")
+    w["npcs"] = [world.npc(1, 3, 4, 10)]
+    world.set_shop(w["npcs"][0], [5, 6])
+    w["monsters"] = [world.monster(1, 1, 1, 7), world.monster(1, 2, 1, 7)]
+    w["portals"] = [world.portal(1, 9, 9, 2, 1, 1)]
+    m = site.places(w, lambda v: f"Map {v}", lambda v: "Bob")
+    assert [x["id"] for x in m] == [1, 2] and m[0]["monsters"] == [[7, 2]] and m[0]["to"] == [[2, 9, 9]]
+    assert m[0]["npcs"] == [{"name": "Bob", "x": 3, "y": 4, "goods": [5, 6]}]
+    site.build(str(tmp_path), "T", dict(site.collect({}), maps=m))
+    assert '"maps"' in open(tmp_path / "data.js", encoding="utf-8").read()

@@ -30,6 +30,8 @@ def load(path: str) -> dict:
     for k in ("portals", "monsters", "npcs", "recipes", "boxes"):
         if isinstance(data.get(k), list):
             out[k] = data[k]
+    if isinstance(data.get("zones"), list):                # boxes filled with one monster (servertools.py)
+        out["zones"] = data["zones"]
     if isinstance(data.get("music"), dict):                 # {map number: music number the server sends}
         out["music"] = {str(k): int(v) for k, v in data["music"].items()}
     return out

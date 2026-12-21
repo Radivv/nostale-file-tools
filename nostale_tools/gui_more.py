@@ -50,7 +50,7 @@ class MoreMixin:
                  ("Check my mod and the game", group(self.STAGE2_TOOLS, self.REPORT_TOOLS, self.REPORT2_TOOLS)),
                  ("Items", group(self.STAGE4_TOOLS[:cut])), ("Monsters and maps", group(self.STAGE4_TOOLS[cut + 1:])),
                  ("Skills and buffs", group(self.SKILL_TOOLS)), ("Pictures and icons", group(self.PICTURE_TOOLS)),
-                 ("Characters and animations", group(self.LOOK_TOOLS)), ("Sounds", group(self.SOUND_TOOLS)), ("Quests and dialogs", group(self.STAGE7_TOOLS)),
+                 ("Characters and animations", group(self.LOOK_TOOLS)), ("Sounds", group(self.SOUND_TOOLS)), ("Server", group(self.SERVER_TOOLS)), ("Quests and dialogs", group(self.STAGE7_TOOLS)),
                  ("Make and change", group(self.EDIT2_TOOLS)), ("Database", group(self.DB_TOOLS, self.EXTRA_TOOLS)),
                  ("Texts and fonts of the game window", group(self.CLIENT_TOOLS, self.FONT_TOOLS)),
                  ("Overviews and pages", group(self.MORE_TOOLS)), None] + group(self.TOOLS)
@@ -506,6 +506,9 @@ class MoreMixin:
             if not out:
                 return None
         data = site.collect(self.gd)
+        w = self._world()
+        if w:                                                 # the server world adds maps, shops and where monsters live
+            data["maps"] = site.places(w, self._map_name, self._mname)
         icon_png = None
         if icons:
             try:

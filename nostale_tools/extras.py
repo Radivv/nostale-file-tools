@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.26.0": ['Server: portals both ways, NPCs and sellers from templates, zones of monsters that can be changed later, a quest given by an NPC, how long players save for equipment, and everything for the server in one folder.',
+               'The website for players now shows maps, shops and where every monster lives.'],
     "3.25.0": ['Sounds: the list shows who plays every sound, and "Who sounds how" gives monsters and skills other sounds. Copied monsters and skills now sound like the original.',
                'Many sounds louder, quieter or shorter at once, MP3 files straight into the sound pack, new sounds, and the music of the maps for your server.'],
     "3.24.0": ['Characters: a new look of a monster in other colours (its own number), all animations of a monster into a folder, clothes side by side, pets and partners.',

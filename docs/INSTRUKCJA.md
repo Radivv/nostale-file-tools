@@ -97,6 +97,10 @@ i przeciąga obiekty, prawy obraca widok, kółko przybliża, **W A S D** to lot
 i opuszcza, **+ / -** zmienia wielkość, **Ctrl + D** kopiuje, **Delete** usuwa, **Ctrl + Z** cofa, **Ctrl + S** zapisuje.
 Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
 
+**Serwer**: w **Narzędzia → Serwer** ustawisz portale w obie strony, sprzedawców z szablonów, strefy potworów i questa od NPC.
+„Wszystko dla serwera w jednym folderze” zapisuje komplet plików, a „Strona internetowa z Twoją bazą” robi stronę dla graczy
+z dropami, mapami i sklepami.
+
 ## 8. Paczki modów
 
 - **Utwórz paczkę modów…** - wszystkie Twoje zmiany w jednym małym pliku `.ntmod`.

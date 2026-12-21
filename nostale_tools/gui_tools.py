@@ -117,7 +117,6 @@ class ToolsMixin:
              ("Teams, fishing, NosMall…", "open_more_lists"), ("World map places…", "open_map_points"), None,
              ("Take records from another client…", "take_records"), ("Backups of the client…", "open_backups"),
              ("History of changes…", "open_history"), ("After a game update…", "open_after_update"),
-             ("Server world: portals, monsters, shops…", "open_world"),
              ("Monsters per map (server)…", "open_respawn_plan"), ("Shop preview (server)…", "open_shop_preview")]
 
     def tools_menu(self, widget) -> None:
@@ -1019,6 +1018,8 @@ class ToolsMixin:
             b.grid(row=row, column=0, columnspan=4, sticky="w", pady=10)
             self.button(b, "Apply", apply_form, "ok", "Accent.TButton").pack(side="left")
             self.button(b, "Delete", delete_sel, "warn", "Ghost.TButton").pack(side="left", padx=8)
+            if kind == "portals":
+                self.button(b, "Make the way back", way_back, None, "Small.TButton").pack(side="left")
 
         def apply_form():
             if not st["sel"]:
@@ -1046,6 +1047,18 @@ class ToolsMixin:
             touched()
             redraw()
             show_form()
+
+        def way_back():
+            from . import servertools
+            p = servertools.way_back(W, st["sel"][1], self.world_cells)
+            if p:
+                touched()
+                redraw()
+                self.status.set(M(f"The way back stands on map {p['map']} at {p['x']}, {p['y']}"))
+            else:
+                messagebox.showinfo("Server world", "There is no walkable cell near that place.", parent=win)
+            return p
+        win.way_back, win.world, win.st = way_back, W, st
 
         def delete_sel():
             if not st["sel"]:
@@ -1144,9 +1157,9 @@ class ToolsMixin:
                                                 initialvalue=8, minvalue=1, maxvalue=500, parent=win)
             if not count:
                 return []
-            taken = {(o["x"], o["y"]) for _, _, o in world.on_map(W, st["map"])}
-            new = world.spawn_zone(st["cells"], st["map"], box, num, count, seed=len(W["monsters"]), taken=taken)
-            W["monsters"] += new
+            from . import servertools
+            z = servertools.zone_make(W, st["cells"], st["map"], box, num, count, seed=len(W["monsters"]))
+            new = [m for m in W["monsters"] if m.get("zone") == z["id"]]
             if new:
                 st["sel"] = ("monsters", len(W["monsters"]) - 1)
                 touched()
@@ -1166,6 +1179,10 @@ class ToolsMixin:
                     show_form()
 
         def save():
+            now = world.load(self.world_path())            # other windows may have changed what this one does not show
+            for k in ("music", "boxes"):
+                if k in now:
+                    W[k] = now[k]
             world.save(self.world_path(), W)
             st["dirty"] = False
             redraw()

@@ -1,5 +1,18 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.26.0 (the server):
+
+- **Two portals that lead to each other** in one step, and a list of **portals without a way back** with a button that
+  makes it. Players never land on a blocked cell or on the other portal.
+- **NPC from a template**: sellers of weapons, armour, jewels, potions and food with goods of the levels and class you choose, or
+  your own NPCs kept as templates.
+- **Zones of monsters** are remembered: change the box, the monster or the number later and only that zone is placed again.
+- **Quest from an NPC**: a button in the dialog that hands out the quest; an NPC without a dialog gets one.
+- **How long players save for equipment**: gold an hour on the best map against the price of a set, for every ten levels.
+- **Everything for the server in one folder**: data for the parser, map grids, `world.sql` and a short readme.
+- The **website with your database** has a page of maps: where they lead, which monsters live there, what the shops sell.
+- Fixed: saving the server world window no longer drops boxes or music set in another window meanwhile.
+
 New in 3.25.0 (sounds):
 
 - **Who sounds how**: the file `sndinfo.lst` is worked out - it says which sound a monster makes when it attacks, is hurt,
