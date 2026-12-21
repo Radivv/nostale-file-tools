@@ -1,5 +1,15 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.24.0 (characters and animations):
+
+- **New look of a monster**: move the colour sliders, and the game gets a copy of all pictures of that monster in the new
+  colours under its own look number - worn by a monster you choose or by a new one. The old monster stays as it was.
+- **All animations of a monster into a folder**: every pose and direction as a GIF and a PNG sheet, plus one picture of all.
+- **Frames from one sheet (PNG)**: put a whole animation in from one picture; sheets saved by this program come back
+  without moving a single pixel.
+- **Where the frames stand**: move frames that make a figure jump, with the frame before shown faintly.
+- **Pets and partners** with stars, pictures, skills and effects; **clothes side by side** on any class.
+
 New in 3.23.0 (pictures and icons):
 
 - **Icon from your own picture**: any PNG (or the number of an icon) is cut to its edges, resized, and gets an outline, a

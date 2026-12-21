@@ -297,7 +297,9 @@ class CharMixin:
                             ("Change the colour…", self.gallery_recolor),
                             ("Change the colour of all pictures in the list…", self.gallery_recolor_all),
                             ("Frames from my PNG files…", self.gallery_frames_from_files),
-                            ("Frames from a GIF animation…", self.gallery_frames_from_gif)])
+                            ("Frames from a GIF animation…", self.gallery_frames_from_gif),
+                            ("Frames from one sheet (PNG)…", self.gallery_frames_from_sheet),
+                            ("Where the frames stand (move them)…", self.open_frame_shift)])
 
     def gallery_recolor(self, hue: float | None = None, saturation: float = 1.0, brightness: float = 1.0) -> bool:
         """Turn the colours of the picked picture (every frame of a sprite). The size stays the same."""

@@ -67,6 +67,33 @@ def _z(path: str, head: bytes, files: dict[int, bytes]) -> None:
     zlibnos.write_archive(path, head.ljust(zlibnos.HEADER_SIZE, b"\0"), es)
 
 
+def figure(r: int, g: int, b: int, n: int = 3) -> bytes:
+    """A sprite entry: n frames of a small coloured blob that hops."""
+    fr = []
+    for k in range(n):
+        w, h = 12, 16
+        px = b"".join(bytes((r, g, b, 255)) if (x - 6) ** 2 * 2 + (y - 8) ** 2 < 60 else bytes(4) for y in range(h) for x in range(w))
+        fr.append((w, h, 6, 16 + k % 2, px))
+    return zlibnos.encode_frames(fr)
+
+
+def sprites_of(data: str) -> None:
+    """Looks of the monsters (skins 1 - 10) and of an adventurer with two hats."""
+    from nostale_tools import looktools
+    head = b"CCINF V1.20" + bytes(18)
+    mon = [{"id": s << 16 | pose << 8 | d, "base": s, "remap": -1, "anim": 0, "layers": [[] for _ in range(7)]}
+           for s in range(1, 11) for pose in (1, 2) for d in range(3)]
+    hats = [[], [], [(0, 21), (1, 22)], [], [], [], []]
+    man = [{"id": 1 << 8 | d, "base": 20, "remap": -1, "anim": 0, "layers": hats} for d in range(3)]
+    for idx, anim, pics, looks, kinds, colours in (("NSmnData", "NSmcData", "NSmpData00", mon, (16, 17), range(1, 11)),
+                                                   ("NSpnData", "NSpcData", "NSppData00", man, (13, 14), range(20, 23))):
+        with open(os.path.join(data, idx + ".NOS"), "wb") as f:
+            f.write(looktools.write_index(head, looks))
+        _z(os.path.join(data, anim + ".NOS"), b"NT Data %d" % kinds[0], {0: bytes((3, 0x80, 0, 0, 1, 0, 2, 0))})
+        _z(os.path.join(data, pics + ".NOS"), b"NT Data %d" % kinds[1],
+           {c: figure(c * 23 % 256, c * 57 % 256, 200) for c in colours})
+
+
 def make(folder: str) -> str:
     data = os.path.join(folder, "NostaleData")
     os.makedirs(data, exist_ok=True)
@@ -119,7 +146,12 @@ def make(folder: str) -> str:
     act = "# Act Data\rData 1 1 1 1\r"
     texts["act_desc"] = ["Act one"]
     tut = "# tutorial\r\rscript 1\r\ttalk 1\rend\r"
-    files = {"act_desc.dat": act.encode(), "Card.dat": _dat(cards), "Item.dat": _dat(items), "monster.dat": _dat(mons),
+    bc = [[_tab("VNUM", v), _tab("ICON", -1), _tab("NAME", text("BCard", name)), _tab("DESC", *[code] * 5)] +
+          [_tab(f"{key}{n}{tail}", text("BCard", s)) for n in range(1, 6) for key, tail, s in (
+              ("SUBJ", "", name), ("LIST", "-1", plus), ("LIST", "-2", minus))] + ["END"]
+          for v, name, code, plus, minus in ((3, "Attack", 1, "Attack is up by %s.", "Attack is down by %s."),
+                                             (25, "Buffs", 4, "Has a %s%% chance of [%s].", "%s%% to lose %s."))]
+    files = {"BCard.dat": _dat(bc), "act_desc.dat": act.encode(), "Card.dat": _dat(cards), "Item.dat": _dat(items), "monster.dat": _dat(mons),
              "npctalk.dat": talk.encode(), "Skill.dat": _dat(skills), "quest.dat": quests.encode(),
              "qstprize.dat": prizes.encode(), "tutorial.dat": tut.encode(), "MapIDData.dat": mapid.encode(),
              "MapPointData.dat": point.encode(), "uk_nosmall.dat": mall.encode(), "pl_nosmall.dat": mall.encode(),
@@ -134,6 +166,7 @@ def make(folder: str) -> str:
     _z(os.path.join(data, "NSipData.NOS"), b"NT Data 24", {v: icon(v) for v in range(1, 12)})
     _z(os.path.join(data, "NStuData.NOS"), b"NT Data 02", {1: scene(1), 2: scene(2)})
     _z(os.path.join(data, "NStcData.NOS"), b"NT Data 05", {1: cells(), 2: cells()})
+    sprites_of(data)
     w = world.load("")
     w["monsters"] = [world.monster(1, 10 + i, 12, 1 + i % 3) for i in range(9)] + [world.monster(2, 20, 20, 1)]
     w["npcs"] = [world.npc(1, 30, 30, 10, dialog=1)]

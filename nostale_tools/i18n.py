@@ -6032,6 +6032,191 @@ MSG_PL.update({'New icon #{}': 'Nowa ikona #{}',
                                                                                                                                                       'nowymi '
                                                                                                                                                       'numerami'})
 
+PL.update({'All animations into a folder…': 'Wszystkie animacje do folderu…',
+ 'All animations of a monster into a folder': 'Wszystkie animacje potwora do folderu',
+ 'All animations of a monster into a folder…': 'Wszystkie animacje potwora do folderu…',
+ 'Animations: frames from one big sheet, and moving frames that jump.': 'Animacje: klatki z jednego dużego '
+                                                                        'arkusza i przesuwanie klatek, które '
+                                                                        'skaczą.',
+ 'Arrows move all frames': 'Strzałki przesuwają wszystkie klatki',
+ 'Brightness %': 'Jasność %',
+ 'Character': 'Postać',
+ 'Characters and animations': 'Postacie i animacje',
+ 'Characters: a new look of a monster in other colours (its own number), all animations of a monster into a folder, clothes side by side, pets and partners.': 'Postacie: '
+                                                                                                                                                               'nowy '
+                                                                                                                                                               'wygląd '
+                                                                                                                                                               'potwora '
+                                                                                                                                                               'w '
+                                                                                                                                                               'innych '
+                                                                                                                                                               'kolorach '
+                                                                                                                                                               '(z '
+                                                                                                                                                               'własnym '
+                                                                                                                                                               'numerem), '
+                                                                                                                                                               'wszystkie '
+                                                                                                                                                               'animacje '
+                                                                                                                                                               'potwora '
+                                                                                                                                                               'do '
+                                                                                                                                                               'folderu, '
+                                                                                                                                                               'stroje '
+                                                                                                                                                               'obok '
+                                                                                                                                                               'siebie, '
+                                                                                                                                                               'zwierzaki '
+                                                                                                                                                               'i '
+                                                                                                                                                               'partnerzy.',
+ 'Clothes side by side': 'Stroje obok siebie',
+ 'Clothes side by side…': 'Stroje obok siebie…',
+ 'Colour (turn)': 'Kolor (obrót)',
+ 'Frames from one sheet (PNG)…': 'Klatki z jednego arkusza (PNG)…',
+ 'Give the new look to monster number': 'Daj nowy wygląd potworowi numer',
+ 'How many frames in one row?': 'Ile klatek w jednym rzędzie?',
+ 'How many rows?': 'Ile rzędów?',
+ 'Look of monster number': 'Wygląd potwora numer',
+ 'Make a new monster for it (number above = free number)': 'Zrób dla niego nowego potwora (numer wyżej = '
+                                                           'wolny numer)',
+ 'Make the new look': 'Zrób nowy wygląd',
+ 'Making the new look…': 'Robię nowy wygląd…',
+ 'Move the sliders until the monster looks right. The game gets a copy of all its pictures in these colours under a new look number, and the monster you name here wears it. The old look stays for everybody else. Try the new look in the game before you share it.': 'Przesuwaj '
+                                                                                                                                                                                                                                                                        'suwaki, '
+                                                                                                                                                                                                                                                                        'aż '
+                                                                                                                                                                                                                                                                        'potwór '
+                                                                                                                                                                                                                                                                        'wygląda '
+                                                                                                                                                                                                                                                                        'dobrze. '
+                                                                                                                                                                                                                                                                        'Gra '
+                                                                                                                                                                                                                                                                        'dostanie '
+                                                                                                                                                                                                                                                                        'kopię '
+                                                                                                                                                                                                                                                                        'wszystkich '
+                                                                                                                                                                                                                                                                        'jego '
+                                                                                                                                                                                                                                                                        'obrazków '
+                                                                                                                                                                                                                                                                        'w '
+                                                                                                                                                                                                                                                                        'tych '
+                                                                                                                                                                                                                                                                        'kolorach '
+                                                                                                                                                                                                                                                                        'pod '
+                                                                                                                                                                                                                                                                        'nowym '
+                                                                                                                                                                                                                                                                        'numerem '
+                                                                                                                                                                                                                                                                        'wyglądu, '
+                                                                                                                                                                                                                                                                        'a '
+                                                                                                                                                                                                                                                                        'potwór '
+                                                                                                                                                                                                                                                                        'podany '
+                                                                                                                                                                                                                                                                        'tutaj '
+                                                                                                                                                                                                                                                                        'go '
+                                                                                                                                                                                                                                                                        'założy. '
+                                                                                                                                                                                                                                                                        'Stary '
+                                                                                                                                                                                                                                                                        'wygląd '
+                                                                                                                                                                                                                                                                        'zostaje '
+                                                                                                                                                                                                                                                                        'dla '
+                                                                                                                                                                                                                                                                        'reszty. '
+                                                                                                                                                                                                                                                                        'Sprawdź '
+                                                                                                                                                                                                                                                                        'nowy '
+                                                                                                                                                                                                                                                                        'wygląd '
+                                                                                                                                                                                                                                                                        'w '
+                                                                                                                                                                                                                                                                        'grze, '
+                                                                                                                                                                                                                                                                        'zanim '
+                                                                                                                                                                                                                                                                        'go '
+                                                                                                                                                                                                                                                                        'udostępnisz.',
+ 'Name of the new monster': 'Nazwa nowego potwora',
+ 'New look (other colours)…': 'Nowy wygląd (inne kolory)…',
+ 'New look of a monster (other colours)': 'Nowy wygląd potwora (inne kolory)',
+ 'New look of a monster (other colours)…': 'Nowy wygląd potwora (inne kolory)…',
+ 'One character in every variant of a layer, with the names of the items. Click a picture to open that item.': 'Jedna '
+                                                                                                               'postać '
+                                                                                                               'we '
+                                                                                                               'wszystkich '
+                                                                                                               'wariantach '
+                                                                                                               'warstwy, '
+                                                                                                               'z '
+                                                                                                               'nazwami '
+                                                                                                               'przedmiotów. '
+                                                                                                               'Kliknij '
+                                                                                                               'obrazek, '
+                                                                                                               'żeby '
+                                                                                                               'otworzyć '
+                                                                                                               'przedmiot.',
+ 'Pets and partners': 'Zwierzaki i partnerzy',
+ 'Pets and partners…': 'Zwierzaki i partnerzy…',
+ 'Pets have stars in the game files. Partners are found by their growth numbers, so a few other helpers are in the list too. Double-click opens the record.': 'Zwierzaki '
+                                                                                                                                                              'mają '
+                                                                                                                                                              'w '
+                                                                                                                                                              'plikach '
+                                                                                                                                                              'gry '
+                                                                                                                                                              'gwiazdki. '
+                                                                                                                                                              'Partnerów '
+                                                                                                                                                              'rozpoznaję '
+                                                                                                                                                              'po '
+                                                                                                                                                              'liczbach '
+                                                                                                                                                              'rozwoju, '
+                                                                                                                                                              'więc '
+                                                                                                                                                              'na '
+                                                                                                                                                              'liście '
+                                                                                                                                                              'jest '
+                                                                                                                                                              'też '
+                                                                                                                                                              'kilku '
+                                                                                                                                                              'innych '
+                                                                                                                                                              'pomocników. '
+                                                                                                                                                              'Podwójne '
+                                                                                                                                                              'kliknięcie '
+                                                                                                                                                              'otwiera '
+                                                                                                                                                              'rekord.',
+ 'Picture with all frames': 'Obrazek ze wszystkimi klatkami',
+ 'Strength of the colours %': 'Siła kolorów %',
+ 'The cross is the point the game puts on the ground. When a figure jumps while it is animated, move that frame with the arrow keys until it stands like the one before (shown faintly).': 'Krzyżyk '
+                                                                                                                                                                                           'to '
+                                                                                                                                                                                           'punkt, '
+                                                                                                                                                                                           'który '
+                                                                                                                                                                                           'gra '
+                                                                                                                                                                                           'stawia '
+                                                                                                                                                                                           'na '
+                                                                                                                                                                                           'ziemi. '
+                                                                                                                                                                                           'Gdy '
+                                                                                                                                                                                           'postać '
+                                                                                                                                                                                           'skacze '
+                                                                                                                                                                                           'w '
+                                                                                                                                                                                           'animacji, '
+                                                                                                                                                                                           'przesuń '
+                                                                                                                                                                                           'tę '
+                                                                                                                                                                                           'klatkę '
+                                                                                                                                                                                           'strzałkami, '
+                                                                                                                                                                                           'aż '
+                                                                                                                                                                                           'stanie '
+                                                                                                                                                                                           'jak '
+                                                                                                                                                                                           'poprzednia '
+                                                                                                                                                                                           '(widoczna '
+                                                                                                                                                                                           'blado).',
+ 'The sprite files (NSpnData and NSppData, for monsters NSmnData and NSmpData) are not in the game folder.': 'W '
+                                                                                                             'folderze '
+                                                                                                             'gry '
+                                                                                                             'nie '
+                                                                                                             'ma '
+                                                                                                             'plików '
+                                                                                                             'postaci '
+                                                                                                             '(NSpnData '
+                                                                                                             'i '
+                                                                                                             'NSppData, '
+                                                                                                             'a '
+                                                                                                             'dla '
+                                                                                                             'potworów '
+                                                                                                             'NSmnData '
+                                                                                                             'i '
+                                                                                                             'NSmpData).',
+ 'This number is taken.': 'Ten numer jest zajęty.',
+ 'What changes': 'Co się zmienia',
+ 'Where the frames stand (move them)': 'Gdzie stoją klatki (przesuwanie)',
+ 'Where the frames stand (move them)…': 'Gdzie stoją klatki (przesuwanie)…',
+ 'frame': 'klatka',
+ 'free number': 'wolny numer',
+ 'partner': 'partner',
+ 'pet': 'zwierzak',
+ 'stars': 'gwiazdki'})
+MSG_PL.update({'New look {} is ready and monster {} wears it. Press Save to write the files.': 'Nowy wygląd {} jest gotowy '
+                                                                                 'i nosi go potwór {}. '
+                                                                                 'Naciśnij Zapisz, żeby '
+                                                                                 'zapisać pliki.',
+ 'Sprite #{} now has {} frames (it had {}). Press Save to write the file.': 'Sprite #{} ma teraz {} klatek '
+                                                                            '(miał {}). Naciśnij Zapisz, '
+                                                                            'żeby zapisać plik.',
+ 'Writing {} animations…': 'Zapisuję animacje: {}…',
+ '{} animations (GIF and PNG) saved in {}': 'Zapisano animacje ({}, GIF i PNG) w {}',
+ '{} variants': 'wariantów: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

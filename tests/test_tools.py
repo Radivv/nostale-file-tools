@@ -2083,3 +2083,35 @@ def test_picture_tools(tmp_path):
     info, pics = p.read_pack(path)
     assert info["title"] == "T" and info["icons"][0]["name"] == "Sword" and pics == {7: (2, 1, r + g)}
     assert p.safe_name('A/B: "C"?^d.') == "A B C d"
+
+
+def test_new_look_and_sheets(tmp_path):
+    from nostale_tools import looktools, sprites, zlibnos
+    from tests import fakegame
+    data = fakegame.make(str(tmp_path))
+    path = os.path.join(data, "NSmnData.NOS")
+    with open(path, "rb") as f:
+        raw = f.read()
+    idx = sprites.read_index(path)
+    assert looktools.write_index(raw, idx) == raw                              # nothing lost
+    old = looktools.sprite_numbers(looktools.looks_of_skin(idx, 4))
+    assert old == [4] and looktools.free_sprites(idx, {11, 12}, {0}, 2) == [13, 14]
+    try:
+        looktools.free_sprites(idx, set(), {5}, 1)                             # there is no such archive
+        raise AssertionError("no error")
+    except ValueError:
+        pass
+    new = looktools.copy_skin(idx, 4, 11, {4: 13})
+    assert len(new) == 6 and {e["base"] for e in new} == {13} and all(e["id"] >> 16 == 11 for e in new)
+    with open(path, "wb") as f:
+        f.write(looktools.write_index(raw, idx + new))
+    again = sprites.read_index(path)
+    assert [e["id"] for e in again] == sorted(e["id"] for e in again) and len(again) == len(idx) + 6
+    red = looktools.recolor_frames(fakegame.figure(255, 0, 0), 120, 1, 1)
+    assert (0, 255, 0, 255) in {tuple(red_px) for w, h, x, y, px in zlibnos.frames(red) for red_px in zip(*[iter(px)] * 4)}
+    a, b = b"\xff\0\0\xff", b"\0" * 4
+    cells = looktools.split_sheet(4, 2, a * 4 + b * 4, 2, 2)
+    assert len(cells) == 2 and cells[0] == (2, 1, a * 2)                       # empty cells at the end are left out
+    d = zlibnos.encode_frames([(2, 1, 1, 5, a * 2), (2, 1, 0, 5, a * 2)])
+    moved = zlibnos.frames(looktools.shift_frames(d, {-1: (1, 0), 1: (0, -2)}))
+    assert [(f[2], f[3]) for f in moved] == [(0, 5), (-1, 7)]

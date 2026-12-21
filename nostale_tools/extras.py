@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.24.0": ['Characters: a new look of a monster in other colours (its own number), all animations of a monster into a folder, clothes side by side, pets and partners.',
+               'Animations: frames from one big sheet, and moving frames that jump.'],
     "3.23.0": ['Pictures: an icon from your own PNG (outline, shadow, background), icons that look alike, icon packs, icons of a category into a folder, and the old and new picture under one slider.',
                'Drawing on a picture: select a part, copy, cut, paste, mirror and turn. Your pictures are resized in much better quality.'],
     "3.22.0": ['Effects in words: every item, monster, skill and buff shows what it does in the sentences of the game with the real numbers. Effects can be looked up ("Who has this effect?") and put in by words.',

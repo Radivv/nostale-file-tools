@@ -73,6 +73,9 @@ Pamiętaj: nowe numery musi znać też Twój serwer.
 **Własna ikona**: Narzędzia → **Obrazki i ikony → Ikona z własnego obrazka**. Wybierasz PNG, program sam go przycina,
 zmniejsza, dodaje obrys i cień, a na końcu daje ikonę wskazanemu przedmiotowi.
 
+**Nowy wygląd potwora**: Narzędzia → **Postacie i animacje → Nowy wygląd potwora**. Suwakami zmieniasz kolory, a program robi
+kopię wszystkich obrazków pod nowym numerem - stary potwór zostaje bez zmian.
+
 ## 7. Mapy
 
 ![Edytor map](maps_edit.png)

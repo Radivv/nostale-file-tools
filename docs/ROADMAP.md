@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.23.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.24.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -22,7 +22,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    opisy efektów po polsku (53, 71), czasy i koszty wielu naraz (74), karty specjalisty (70).
 4. ✅ **Grafika**: edytor obrazków z zaznaczaniem i lustrem (106), ikona z ramki i własnego obrazka (108), podobne ikony (109),
    ikony kategorii do folderu (110), stary / nowy suwakiem (112), paczki ikon (105), lepsze skalowanie (113).
-5. **Postacie i animacje**: wszystkie animacje potwora do GIF i PNG (116), nowy wygląd z przefarbowania (114), arkusz klatek (122),
+5. ✅ **Postacie i animacje**: wszystkie animacje potwora do GIF i PNG (116), nowy wygląd z przefarbowania (114), arkusz klatek (122),
    punkt zaczepienia (121), zwierzaki i partnerzy (117), stroje obok siebie (119).
 6. **Dźwięki**: gdzie jest używany (123), głośność i skracanie wielu naraz (124, 128), muzyka map (125), MP3 (126, 127).
 7. **Serwer**: portale w obie strony (135), szablony NPC (136), strefy potworów (133), quest do NPC (86), strona z dropami i sklepami
@@ -201,15 +201,15 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 10 - postacie i sprite'y
 
-114. 🟡 Kreator nowego wyglądu potwora: przefarbowanie + nowy numer wyglądu w kliencie.
+114. ✅ 🟡 Kreator nowego wyglądu potwora: przefarbowanie + nowy numer wyglądu w kliencie.
 115. 🟡 Oś czasu animacji: przeciąganie klatek.
-116. 🟢 Eksport wszystkich animacji potwora jako GIF / arkusz PNG jednym kliknięciem.
-117. 🟡 Zwierzaki i partnerzy: osobna lista z podglądem.
+116. ✅ 🟢 Eksport wszystkich animacji potwora jako GIF / arkusz PNG jednym kliknięciem.
+117. ✅ 🟡 Zwierzaki i partnerzy: osobna lista z podglądem.
 118. 🟡 Wierzchowce: lista z podglądem przemiany.
-119. 🟢 Podgląd postaci w różnych strojach obok siebie (moda).
+119. ✅ 🟢 Podgląd postaci w różnych strojach obok siebie (moda).
 120. 🟡 Fryzury i kolory włosów: podgląd i edycja listy.
-121. 🟢 Przesunięcie punktu zaczepienia klatek (gdy postać „skacze” w animacji).
-122. 🟡 Import arkusza klatek (jeden duży PNG) jako animacji.
+121. ✅ 🟢 Przesunięcie punktu zaczepienia klatek (gdy postać „skacze” w animacji).
+122. ✅ 🟡 Import arkusza klatek (jeden duży PNG) jako animacji.
 
 ---
 

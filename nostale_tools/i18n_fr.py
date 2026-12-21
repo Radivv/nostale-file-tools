@@ -7383,3 +7383,222 @@ MSG.update({'New icon #{}': 'Nouvelle icône #{}',
                                                                                                                                                       'de '
                                                                                                                                                       'nouveaux '
                                                                                                                                                       'numéros'})
+
+UI.update({'All animations into a folder…': 'Toutes les animations dans un dossier…',
+ 'All animations of a monster into a folder': "Toutes les animations d'un monstre dans un dossier",
+ 'All animations of a monster into a folder…': "Toutes les animations d'un monstre dans un dossier…",
+ 'Animations: frames from one big sheet, and moving frames that jump.': 'Animations : images depuis une '
+                                                                        'grande planche et déplacement des '
+                                                                        'images qui sautent.',
+ 'Arrows move all frames': 'Les flèches déplacent toutes les images',
+ 'Brightness %': 'Luminosité %',
+ 'Character': 'Personnage',
+ 'Characters and animations': 'Personnages et animations',
+ 'Characters: a new look of a monster in other colours (its own number), all animations of a monster into a folder, clothes side by side, pets and partners.': 'Personnages '
+                                                                                                                                                               ': '
+                                                                                                                                                               'nouvelle '
+                                                                                                                                                               'apparence '
+                                                                                                                                                               "d'un "
+                                                                                                                                                               'monstre '
+                                                                                                                                                               'dans '
+                                                                                                                                                               "d'autres "
+                                                                                                                                                               'couleurs '
+                                                                                                                                                               '(numéro '
+                                                                                                                                                               'propre), '
+                                                                                                                                                               'toutes '
+                                                                                                                                                               'les '
+                                                                                                                                                               'animations '
+                                                                                                                                                               "d'un "
+                                                                                                                                                               'monstre '
+                                                                                                                                                               'dans '
+                                                                                                                                                               'un '
+                                                                                                                                                               'dossier, '
+                                                                                                                                                               'tenues '
+                                                                                                                                                               'côte '
+                                                                                                                                                               'à '
+                                                                                                                                                               'côte, '
+                                                                                                                                                               'familiers '
+                                                                                                                                                               'et '
+                                                                                                                                                               'partenaires.',
+ 'Clothes side by side': 'Tenues côte à côte',
+ 'Clothes side by side…': 'Tenues côte à côte…',
+ 'Colour (turn)': 'Couleur (rotation)',
+ 'Frames from one sheet (PNG)…': 'Images depuis une planche (PNG)…',
+ 'Give the new look to monster number': 'Donner la nouvelle apparence au monstre numéro',
+ 'How many frames in one row?': "Combien d'images par ligne ?",
+ 'How many rows?': 'Combien de lignes ?',
+ 'Look of monster number': 'Apparence du monstre numéro',
+ 'Make a new monster for it (number above = free number)': 'Créer un nouveau monstre (numéro ci-dessus = '
+                                                           'numéro libre)',
+ 'Make the new look': 'Créer la nouvelle apparence',
+ 'Making the new look…': 'Création de la nouvelle apparence…',
+ 'Move the sliders until the monster looks right. The game gets a copy of all its pictures in these colours under a new look number, and the monster you name here wears it. The old look stays for everybody else. Try the new look in the game before you share it.': 'Bougez '
+                                                                                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                                                                                        'curseurs '
+                                                                                                                                                                                                                                                                        "jusqu'au "
+                                                                                                                                                                                                                                                                        'bon '
+                                                                                                                                                                                                                                                                        'résultat. '
+                                                                                                                                                                                                                                                                        'Le '
+                                                                                                                                                                                                                                                                        'jeu '
+                                                                                                                                                                                                                                                                        'reçoit '
+                                                                                                                                                                                                                                                                        'une '
+                                                                                                                                                                                                                                                                        'copie '
+                                                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                                                        'toutes '
+                                                                                                                                                                                                                                                                        'ses '
+                                                                                                                                                                                                                                                                        'images '
+                                                                                                                                                                                                                                                                        'dans '
+                                                                                                                                                                                                                                                                        'ces '
+                                                                                                                                                                                                                                                                        'couleurs '
+                                                                                                                                                                                                                                                                        'sous '
+                                                                                                                                                                                                                                                                        'un '
+                                                                                                                                                                                                                                                                        'nouveau '
+                                                                                                                                                                                                                                                                        'numéro '
+                                                                                                                                                                                                                                                                        "d'apparence, "
+                                                                                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                                                                        'monstre '
+                                                                                                                                                                                                                                                                        'indiqué '
+                                                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                                                        'porte. '
+                                                                                                                                                                                                                                                                        "L'ancienne "
+                                                                                                                                                                                                                                                                        'apparence '
+                                                                                                                                                                                                                                                                        'reste '
+                                                                                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                                                                                        'autres. '
+                                                                                                                                                                                                                                                                        'Essayez-la '
+                                                                                                                                                                                                                                                                        'en '
+                                                                                                                                                                                                                                                                        'jeu '
+                                                                                                                                                                                                                                                                        'avant '
+                                                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                                                        'partager.',
+ 'Name of the new monster': 'Nom du nouveau monstre',
+ 'New look (other colours)…': 'Nouvelle apparence (autres couleurs)…',
+ 'New look of a monster (other colours)': "Nouvelle apparence d'un monstre (autres couleurs)",
+ 'New look of a monster (other colours)…': "Nouvelle apparence d'un monstre (autres couleurs)…",
+ 'One character in every variant of a layer, with the names of the items. Click a picture to open that item.': 'Un '
+                                                                                                               'personnage '
+                                                                                                               'dans '
+                                                                                                               'chaque '
+                                                                                                               'variante '
+                                                                                                               "d'une "
+                                                                                                               'couche, '
+                                                                                                               'avec '
+                                                                                                               'le '
+                                                                                                               'nom '
+                                                                                                               'des '
+                                                                                                               'objets. '
+                                                                                                               'Cliquez '
+                                                                                                               'sur '
+                                                                                                               'une '
+                                                                                                               'image '
+                                                                                                               'pour '
+                                                                                                               'ouvrir '
+                                                                                                               "l'objet.",
+ 'Pets and partners': 'Familiers et partenaires',
+ 'Pets and partners…': 'Familiers et partenaires…',
+ 'Pets have stars in the game files. Partners are found by their growth numbers, so a few other helpers are in the list too. Double-click opens the record.': 'Les '
+                                                                                                                                                              'familiers '
+                                                                                                                                                              'ont '
+                                                                                                                                                              'des '
+                                                                                                                                                              'étoiles '
+                                                                                                                                                              'dans '
+                                                                                                                                                              'les '
+                                                                                                                                                              'fichiers '
+                                                                                                                                                              'du '
+                                                                                                                                                              'jeu. '
+                                                                                                                                                              'Les '
+                                                                                                                                                              'partenaires '
+                                                                                                                                                              'sont '
+                                                                                                                                                              'reconnus '
+                                                                                                                                                              'à '
+                                                                                                                                                              'leurs '
+                                                                                                                                                              'valeurs '
+                                                                                                                                                              'de '
+                                                                                                                                                              'croissance, '
+                                                                                                                                                              "d'autres "
+                                                                                                                                                              'aides '
+                                                                                                                                                              'sont '
+                                                                                                                                                              'donc '
+                                                                                                                                                              'aussi '
+                                                                                                                                                              'dans '
+                                                                                                                                                              'la '
+                                                                                                                                                              'liste. '
+                                                                                                                                                              'Double-clic '
+                                                                                                                                                              'pour '
+                                                                                                                                                              'ouvrir.',
+ 'Picture with all frames': 'Image avec toutes les étapes',
+ 'Strength of the colours %': 'Force des couleurs %',
+ 'The cross is the point the game puts on the ground. When a figure jumps while it is animated, move that frame with the arrow keys until it stands like the one before (shown faintly).': 'La '
+                                                                                                                                                                                           'croix '
+                                                                                                                                                                                           'est '
+                                                                                                                                                                                           'le '
+                                                                                                                                                                                           'point '
+                                                                                                                                                                                           'que '
+                                                                                                                                                                                           'le '
+                                                                                                                                                                                           'jeu '
+                                                                                                                                                                                           'pose '
+                                                                                                                                                                                           'au '
+                                                                                                                                                                                           'sol. '
+                                                                                                                                                                                           'Si '
+                                                                                                                                                                                           'une '
+                                                                                                                                                                                           'figure '
+                                                                                                                                                                                           'saute '
+                                                                                                                                                                                           'pendant '
+                                                                                                                                                                                           "l'animation, "
+                                                                                                                                                                                           'déplacez '
+                                                                                                                                                                                           "l'image "
+                                                                                                                                                                                           'avec '
+                                                                                                                                                                                           'les '
+                                                                                                                                                                                           'flèches '
+                                                                                                                                                                                           "jusqu'à "
+                                                                                                                                                                                           'ce '
+                                                                                                                                                                                           "qu'elle "
+                                                                                                                                                                                           'soit '
+                                                                                                                                                                                           'comme '
+                                                                                                                                                                                           'la '
+                                                                                                                                                                                           'précédente '
+                                                                                                                                                                                           '(en '
+                                                                                                                                                                                           'pâle).',
+ 'The sprite files (NSpnData and NSppData, for monsters NSmnData and NSmpData) are not in the game folder.': 'Les '
+                                                                                                             'fichiers '
+                                                                                                             'de '
+                                                                                                             'sprites '
+                                                                                                             '(NSpnData '
+                                                                                                             'et '
+                                                                                                             'NSppData, '
+                                                                                                             'pour '
+                                                                                                             'les '
+                                                                                                             'monstres '
+                                                                                                             'NSmnData '
+                                                                                                             'et '
+                                                                                                             'NSmpData) '
+                                                                                                             'ne '
+                                                                                                             'sont '
+                                                                                                             'pas '
+                                                                                                             'dans '
+                                                                                                             'le '
+                                                                                                             'dossier '
+                                                                                                             'du '
+                                                                                                             'jeu.',
+ 'This number is taken.': 'Ce numéro est pris.',
+ 'What changes': 'Ce qui change',
+ 'Where the frames stand (move them)': 'Où se tiennent les images (déplacer)',
+ 'Where the frames stand (move them)…': 'Où se tiennent les images (déplacer)…',
+ 'frame': 'image',
+ 'free number': 'numéro libre',
+ 'partner': 'partenaire',
+ 'pet': 'familier',
+ 'stars': 'étoiles'})
+MSG.update({'New look {} is ready and monster {} wears it. Press Save to write the files.': 'La nouvelle apparence {} '
+                                                                                 'est prête et le monstre {} '
+                                                                                 'la porte. Appuyez sur '
+                                                                                 'Enregistrer.',
+ 'Sprite #{} now has {} frames (it had {}). Press Save to write the file.': 'Le sprite #{} a maintenant {} '
+                                                                            'images (il en avait {}). '
+                                                                            'Appuyez sur Enregistrer.',
+ 'Writing {} animations…': 'Écriture de {} animations…',
+ '{} animations (GIF and PNG) saved in {}': '{} animations (GIF et PNG) enregistrées dans {}',
+ '{} variants': '{} variantes'})

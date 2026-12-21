@@ -6819,3 +6819,210 @@ MSG.update({'New icon #{}': 'Neues Symbol #{}',
                                                                                                                                                       'neuen '
                                                                                                                                                       'Nummern '
                                                                                                                                                       'hinzufügen'})
+
+UI.update({'All animations into a folder…': 'Alle Animationen in einen Ordner…',
+ 'All animations of a monster into a folder': 'Alle Animationen eines Monsters in einen Ordner',
+ 'All animations of a monster into a folder…': 'Alle Animationen eines Monsters in einen Ordner…',
+ 'Animations: frames from one big sheet, and moving frames that jump.': 'Animationen: Bilder aus einem '
+                                                                        'großen Bogen und Verschieben von '
+                                                                        'springenden Bildern.',
+ 'Arrows move all frames': 'Pfeile verschieben alle Bilder',
+ 'Brightness %': 'Helligkeit %',
+ 'Character': 'Figur',
+ 'Characters and animations': 'Figuren und Animationen',
+ 'Characters: a new look of a monster in other colours (its own number), all animations of a monster into a folder, clothes side by side, pets and partners.': 'Figuren: '
+                                                                                                                                                               'neues '
+                                                                                                                                                               'Aussehen '
+                                                                                                                                                               'eines '
+                                                                                                                                                               'Monsters '
+                                                                                                                                                               'in '
+                                                                                                                                                               'anderen '
+                                                                                                                                                               'Farben '
+                                                                                                                                                               '(eigene '
+                                                                                                                                                               'Nummer), '
+                                                                                                                                                               'alle '
+                                                                                                                                                               'Animationen '
+                                                                                                                                                               'eines '
+                                                                                                                                                               'Monsters '
+                                                                                                                                                               'in '
+                                                                                                                                                               'einen '
+                                                                                                                                                               'Ordner, '
+                                                                                                                                                               'Kleidung '
+                                                                                                                                                               'nebeneinander, '
+                                                                                                                                                               'Haustiere '
+                                                                                                                                                               'und '
+                                                                                                                                                               'Partner.',
+ 'Clothes side by side': 'Kleidung nebeneinander',
+ 'Clothes side by side…': 'Kleidung nebeneinander…',
+ 'Colour (turn)': 'Farbe (drehen)',
+ 'Frames from one sheet (PNG)…': 'Bilder aus einem Bogen (PNG)…',
+ 'Give the new look to monster number': 'Neues Aussehen an Monster Nummer',
+ 'How many frames in one row?': 'Wie viele Bilder in einer Reihe?',
+ 'How many rows?': 'Wie viele Reihen?',
+ 'Look of monster number': 'Aussehen von Monster Nummer',
+ 'Make a new monster for it (number above = free number)': 'Neues Monster dafür anlegen (Nummer oben = freie '
+                                                           'Nummer)',
+ 'Make the new look': 'Neues Aussehen erstellen',
+ 'Making the new look…': 'Neues Aussehen wird erstellt…',
+ 'Move the sliders until the monster looks right. The game gets a copy of all its pictures in these colours under a new look number, and the monster you name here wears it. The old look stays for everybody else. Try the new look in the game before you share it.': 'Bewege '
+                                                                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                                                                        'Regler, '
+                                                                                                                                                                                                                                                                        'bis '
+                                                                                                                                                                                                                                                                        'das '
+                                                                                                                                                                                                                                                                        'Monster '
+                                                                                                                                                                                                                                                                        'passt. '
+                                                                                                                                                                                                                                                                        'Das '
+                                                                                                                                                                                                                                                                        'Spiel '
+                                                                                                                                                                                                                                                                        'bekommt '
+                                                                                                                                                                                                                                                                        'eine '
+                                                                                                                                                                                                                                                                        'Kopie '
+                                                                                                                                                                                                                                                                        'aller '
+                                                                                                                                                                                                                                                                        'Bilder '
+                                                                                                                                                                                                                                                                        'in '
+                                                                                                                                                                                                                                                                        'diesen '
+                                                                                                                                                                                                                                                                        'Farben '
+                                                                                                                                                                                                                                                                        'unter '
+                                                                                                                                                                                                                                                                        'einer '
+                                                                                                                                                                                                                                                                        'neuen '
+                                                                                                                                                                                                                                                                        'Aussehen-Nummer, '
+                                                                                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                                                                                        'das '
+                                                                                                                                                                                                                                                                        'hier '
+                                                                                                                                                                                                                                                                        'genannte '
+                                                                                                                                                                                                                                                                        'Monster '
+                                                                                                                                                                                                                                                                        'trägt '
+                                                                                                                                                                                                                                                                        'sie. '
+                                                                                                                                                                                                                                                                        'Das '
+                                                                                                                                                                                                                                                                        'alte '
+                                                                                                                                                                                                                                                                        'Aussehen '
+                                                                                                                                                                                                                                                                        'bleibt '
+                                                                                                                                                                                                                                                                        'für '
+                                                                                                                                                                                                                                                                        'alle '
+                                                                                                                                                                                                                                                                        'anderen. '
+                                                                                                                                                                                                                                                                        'Teste '
+                                                                                                                                                                                                                                                                        'es '
+                                                                                                                                                                                                                                                                        'im '
+                                                                                                                                                                                                                                                                        'Spiel, '
+                                                                                                                                                                                                                                                                        'bevor '
+                                                                                                                                                                                                                                                                        'du '
+                                                                                                                                                                                                                                                                        'es '
+                                                                                                                                                                                                                                                                        'teilst.',
+ 'Name of the new monster': 'Name des neuen Monsters',
+ 'New look (other colours)…': 'Neues Aussehen (andere Farben)…',
+ 'New look of a monster (other colours)': 'Neues Aussehen eines Monsters (andere Farben)',
+ 'New look of a monster (other colours)…': 'Neues Aussehen eines Monsters (andere Farben)…',
+ 'One character in every variant of a layer, with the names of the items. Click a picture to open that item.': 'Eine '
+                                                                                                               'Figur '
+                                                                                                               'in '
+                                                                                                               'jeder '
+                                                                                                               'Variante '
+                                                                                                               'einer '
+                                                                                                               'Ebene, '
+                                                                                                               'mit '
+                                                                                                               'den '
+                                                                                                               'Namen '
+                                                                                                               'der '
+                                                                                                               'Gegenstände. '
+                                                                                                               'Klicke '
+                                                                                                               'ein '
+                                                                                                               'Bild '
+                                                                                                               'an, '
+                                                                                                               'um '
+                                                                                                               'den '
+                                                                                                               'Gegenstand '
+                                                                                                               'zu '
+                                                                                                               'öffnen.',
+ 'Pets and partners': 'Haustiere und Partner',
+ 'Pets and partners…': 'Haustiere und Partner…',
+ 'Pets have stars in the game files. Partners are found by their growth numbers, so a few other helpers are in the list too. Double-click opens the record.': 'Haustiere '
+                                                                                                                                                              'haben '
+                                                                                                                                                              'in '
+                                                                                                                                                              'den '
+                                                                                                                                                              'Spieldateien '
+                                                                                                                                                              'Sterne. '
+                                                                                                                                                              'Partner '
+                                                                                                                                                              'werden '
+                                                                                                                                                              'an '
+                                                                                                                                                              'ihren '
+                                                                                                                                                              'Wachstumswerten '
+                                                                                                                                                              'erkannt, '
+                                                                                                                                                              'daher '
+                                                                                                                                                              'stehen '
+                                                                                                                                                              'auch '
+                                                                                                                                                              'einige '
+                                                                                                                                                              'andere '
+                                                                                                                                                              'Helfer '
+                                                                                                                                                              'in '
+                                                                                                                                                              'der '
+                                                                                                                                                              'Liste. '
+                                                                                                                                                              'Doppelklick '
+                                                                                                                                                              'öffnet '
+                                                                                                                                                              'den '
+                                                                                                                                                              'Eintrag.',
+ 'Picture with all frames': 'Bild mit allen Einzelbildern',
+ 'Strength of the colours %': 'Farbstärke %',
+ 'The cross is the point the game puts on the ground. When a figure jumps while it is animated, move that frame with the arrow keys until it stands like the one before (shown faintly).': 'Das '
+                                                                                                                                                                                           'Kreuz '
+                                                                                                                                                                                           'ist '
+                                                                                                                                                                                           'der '
+                                                                                                                                                                                           'Punkt, '
+                                                                                                                                                                                           'den '
+                                                                                                                                                                                           'das '
+                                                                                                                                                                                           'Spiel '
+                                                                                                                                                                                           'auf '
+                                                                                                                                                                                           'den '
+                                                                                                                                                                                           'Boden '
+                                                                                                                                                                                           'setzt. '
+                                                                                                                                                                                           'Wenn '
+                                                                                                                                                                                           'eine '
+                                                                                                                                                                                           'Figur '
+                                                                                                                                                                                           'in '
+                                                                                                                                                                                           'der '
+                                                                                                                                                                                           'Animation '
+                                                                                                                                                                                           'springt, '
+                                                                                                                                                                                           'verschiebe '
+                                                                                                                                                                                           'das '
+                                                                                                                                                                                           'Bild '
+                                                                                                                                                                                           'mit '
+                                                                                                                                                                                           'den '
+                                                                                                                                                                                           'Pfeiltasten, '
+                                                                                                                                                                                           'bis '
+                                                                                                                                                                                           'es '
+                                                                                                                                                                                           'wie '
+                                                                                                                                                                                           'das '
+                                                                                                                                                                                           'vorige '
+                                                                                                                                                                                           '(blass) '
+                                                                                                                                                                                           'steht.',
+ 'The sprite files (NSpnData and NSppData, for monsters NSmnData and NSmpData) are not in the game folder.': 'Die '
+                                                                                                             'Sprite-Dateien '
+                                                                                                             '(NSpnData '
+                                                                                                             'und '
+                                                                                                             'NSppData, '
+                                                                                                             'für '
+                                                                                                             'Monster '
+                                                                                                             'NSmnData '
+                                                                                                             'und '
+                                                                                                             'NSmpData) '
+                                                                                                             'sind '
+                                                                                                             'nicht '
+                                                                                                             'im '
+                                                                                                             'Spielordner.',
+ 'This number is taken.': 'Diese Nummer ist vergeben.',
+ 'What changes': 'Was sich ändert',
+ 'Where the frames stand (move them)': 'Wo die Bilder stehen (verschieben)',
+ 'Where the frames stand (move them)…': 'Wo die Bilder stehen (verschieben)…',
+ 'frame': 'Bild',
+ 'free number': 'freie Nummer',
+ 'partner': 'Partner',
+ 'pet': 'Haustier',
+ 'stars': 'Sterne'})
+MSG.update({'New look {} is ready and monster {} wears it. Press Save to write the files.': 'Neues Aussehen {} ist '
+                                                                                 'fertig und Monster {} '
+                                                                                 'trägt es. Drücke '
+                                                                                 'Speichern, um die Dateien '
+                                                                                 'zu schreiben.',
+ 'Sprite #{} now has {} frames (it had {}). Press Save to write the file.': 'Sprite #{} hat jetzt {} Bilder '
+                                                                            '(vorher {}). Drücke Speichern.',
+ 'Writing {} animations…': 'Schreibe {} Animationen…',
+ '{} animations (GIF and PNG) saved in {}': '{} Animationen (GIF und PNG) gespeichert in {}',
+ '{} variants': '{} Varianten'})

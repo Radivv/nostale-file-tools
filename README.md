@@ -98,6 +98,9 @@ the terms of service.
 - **Pictures and icons** (Tools → *Pictures and icons*): an icon from your own PNG with outline, shadow and background, icons
   that look alike, icon packs, the icons of a whole category into a folder, the old and the new picture under one slider;
   drawing on a picture with select, copy, paste, mirror and turn.
+- **Characters and animations** (Tools → *Characters and animations*): a new look of a monster in other colours under its own
+  number, all animations of a monster as GIF and PNG, frames from one big sheet, moving frames that jump, pets and partners
+  with pictures, clothes side by side.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

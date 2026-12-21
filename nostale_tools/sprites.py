@@ -109,6 +109,8 @@ class Looks:
         self.anims = {e.id: e for e in zlibnos.read_archive(anim)[1]} if os.path.isfile(anim) else {}
 
     def entry(self, sprite_id: int) -> bytes | None:
+        if sprite_id in self.__dict__.get("extra", {}):      # made in this session, not on the disk yet
+            return self.extra[sprite_id].data()
         if not self.files:
             return None
         want = (sprite_id // PER_FILE) % 32                 # the file number is the hex end of its name

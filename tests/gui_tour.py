@@ -13,6 +13,7 @@ import time
 import traceback
 
 faulthandler.dump_traceback_later(420, exit=True)
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 os.environ["NOSTALE_TOOLS_LANG"] = LANG
 HOME = tempfile.mkdtemp()
@@ -285,7 +286,42 @@ def map3d_test():
     check("3D undo", r["reload"] and abs(app.mp_scene.objects()[0][0].pos[0] - row[3]) < 0.01)
 
 
+def looks_test():
+    """A new look of a monster, moved frames, a sheet back in."""
+    from nostale_tools import gif
+    win = app.open_new_look(1)
+    win.v["to"].set("3")
+    skin = win.go()
+    check("new look", skin == 11 and app.monster_skin(3) == 11 and len(app.looks_get(False).frames(11 << 16 | 1 << 8)) == 3)
+    close_all()
+    check("its picture", app.monster_photo("3") is not None)
+    app.show("gallery")
+    app.gallery_open("NSmpData00.NOS")
+    spin(lambda: app.ga_kind == 17)
+    e = app.ga_list[0]
+    app.gallery_select(e, 0)
+    old = zlibnos.frames(e.data())
+    win = app.open_frame_shift()
+    win.step(1)
+    win.nudge(2, -1)
+    win.apply()
+    new = zlibnos.frames(e.data())
+    check("one frame moved", (new[1][2], new[1][3]) == (old[1][2] - 2, old[1][3] + 1) and new[0] == old[0])
+    w, h, pics = zlibnos.compose(new)
+    sw, sh, px = gif.sheet(w, h, pics)
+    path = os.path.join(OUT, "sheet.png")
+    with open(path, "wb") as f:
+        f.write(zlibnos.png(sw, sh, px))
+    app.gallery_select(e, 0)
+    app.gallery_frames_from_sheet(path, sw // w, sh // h)
+    dots = (lambda fr: [{(k % f[0] - f[2], k // f[0] - f[3]): f[4][k * 4:k * 4 + 4] for k in range(f[0] * f[1])
+                         if f[4][k * 4 + 3]} for f in fr])
+    check("a sheet comes back the same", dots(zlibnos.frames(e.data())) == dots(new))
+    spin(seconds=0.5)
+
+
 step("tour", tour)
+step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:
