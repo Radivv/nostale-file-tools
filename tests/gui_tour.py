@@ -22,6 +22,21 @@ import tkinter as tk  # noqa: E402
 import webbrowser  # noqa: E402
 from tkinter import colorchooser, filedialog, messagebox, simpledialog  # noqa: E402
 
+from nostale_tools import i18n  # noqa: E402
+
+no_words: dict[str, int] = {}
+
+
+class Words(dict):
+    """The table of translations; remembers what it was asked for and did not have."""
+    def get(self, key, default=None):
+        if key not in self and isinstance(key, str) and key not in values:
+            no_words[key] = no_words.get(key, 0) + 1
+        return super().get(key, default)
+
+
+i18n.STRINGS = Words(i18n.STRINGS)
+values = set(i18n.STRINGS.values())
 from nostale_tools import datedit, gui, maps, nos, safety, zlibnos  # noqa: E402
 from tests import fakegame  # noqa: E402
 
@@ -276,6 +291,9 @@ step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:
     print("\n" + e)
 print(f"{len(errors)} errors, {len(boxes)} message boxes, language {LANG}")
+if LANG != "en":
+    left = sorted(k for k in no_words if sum(c.isalpha() for c in k) > 3 and " " in k)
+    print(len(left), "texts without a translation" + "".join("\n  " + repr(k)[:300] for k in left))
 wrong = [b for b in boxes if b[0] == "showerror"]
 for b in wrong[:20]:
     print("error box:", b[1], "|", str(b[2])[:200])

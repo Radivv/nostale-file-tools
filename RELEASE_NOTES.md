@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.22.0 (skills and buffs in words):
+
+- **What it does**: items, monsters, skills and buffs show their effects as the sentences the game itself uses, in the
+  language of your database, with the real numbers and names - "Has a 50% probability of causing [Iron Skin (#71)]" instead
+  of "25 0 200 284 0". Also in the effects editor, live while you type.
+- **Add an effect in words**: look for a sentence, type the numbers as you mean them, done.
+- **Who has this effect?**: a search over all 17,000 effects of the game.
+- **New skill step by step**, also for a chosen class or specialist card (it shows the free places on the skill bar).
+- **Two classes or cards side by side**, **specialist cards and their skills**, **buffs nobody gives**.
+- "Where used" now also finds what gives a buff and which monsters use a skill.
+
 New in 3.21.0 (the map in 3D):
 
 - **3D map** (Maps page → *3D map*): the open map with textures, light and fog in its own window (Edge or Chrome without

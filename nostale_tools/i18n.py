@@ -5424,6 +5424,372 @@ PL.update({'3D map': 'Mapa 3D',
  'turn °': 'obrót °'})
 MSG_PL.update({})
 
+PL.update({'(as in the copied skill)': '(jak w kopiowanej umiejętności)',
+ '3D map: the open map in its own window with textures, light and fog - fly over it, click, drag, turn, lift, resize, copy, delete and add objects. Same map, same undo and same Save as the flat editor.': 'Mapa '
+                                                                                                                                                                                                            '3D: '
+                                                                                                                                                                                                            'otwarta '
+                                                                                                                                                                                                            'mapa '
+                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                            'osobnym '
+                                                                                                                                                                                                            'oknie '
+                                                                                                                                                                                                            'z '
+                                                                                                                                                                                                            'teksturami, '
+                                                                                                                                                                                                            'światłem '
+                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                            'mgłą '
+                                                                                                                                                                                                            '- '
+                                                                                                                                                                                                            'lot '
+                                                                                                                                                                                                            'nad '
+                                                                                                                                                                                                            'mapą, '
+                                                                                                                                                                                                            'klikanie, '
+                                                                                                                                                                                                            'przesuwanie, '
+                                                                                                                                                                                                            'obracanie, '
+                                                                                                                                                                                                            'podnoszenie, '
+                                                                                                                                                                                                            'zmiana '
+                                                                                                                                                                                                            'wielkości, '
+                                                                                                                                                                                                            'kopiowanie, '
+                                                                                                                                                                                                            'usuwanie '
+                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                            'dodawanie '
+                                                                                                                                                                                                            'obiektów. '
+                                                                                                                                                                                                            'Ta '
+                                                                                                                                                                                                            'sama '
+                                                                                                                                                                                                            'mapa, '
+                                                                                                                                                                                                            'to '
+                                                                                                                                                                                                            'samo '
+                                                                                                                                                                                                            'cofanie '
+                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                            'ten '
+                                                                                                                                                                                                            'sam '
+                                                                                                                                                                                                            'Zapis '
+                                                                                                                                                                                                            'co '
+                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                            'płaskim '
+                                                                                                                                                                                                            'edytorze.',
+ 'Add an effect in words…': 'Dodaj efekt słowami…',
+ 'Adventurer and general': 'Poszukiwacz przygód i ogólne',
+ 'All slots of this record are used. Set the type of one to 0 first.': 'Wszystkie miejsca w tym rekordzie są '
+                                                                       'zajęte. Ustaw najpierw typ jednego '
+                                                                       'na 0.',
+ 'Belongs to': 'Należy do',
+ 'Buffs nobody gives': 'Buffy, których nic nie daje',
+ 'Buffs nobody gives…': 'Buffy, których nic nie daje…',
+ 'Chance of the buff %': 'Szansa na buff %',
+ 'Copy skill number': 'Skopiuj umiejętność numer',
+ 'Each row is one effect: its type, a variant (0-4) and up to three numbers. Type 0 = empty. The sentence on the right is what the game says about it. The files keep four times the number: 40 means 10.': 'Każdy '
+                                                                                                                                                                                                            'wiersz '
+                                                                                                                                                                                                            'to '
+                                                                                                                                                                                                            'jeden '
+                                                                                                                                                                                                            'efekt: '
+                                                                                                                                                                                                            'typ, '
+                                                                                                                                                                                                            'wariant '
+                                                                                                                                                                                                            '(0-4) '
+                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                            'do '
+                                                                                                                                                                                                            'trzech '
+                                                                                                                                                                                                            'liczb. '
+                                                                                                                                                                                                            'Typ '
+                                                                                                                                                                                                            '0 '
+                                                                                                                                                                                                            '= '
+                                                                                                                                                                                                            'puste. '
+                                                                                                                                                                                                            'Zdanie '
+                                                                                                                                                                                                            'po '
+                                                                                                                                                                                                            'prawej '
+                                                                                                                                                                                                            'to '
+                                                                                                                                                                                                            'opis '
+                                                                                                                                                                                                            'z '
+                                                                                                                                                                                                            'gry. '
+                                                                                                                                                                                                            'Pliki '
+                                                                                                                                                                                                            'trzymają '
+                                                                                                                                                                                                            'liczbę '
+                                                                                                                                                                                                            'razy '
+                                                                                                                                                                                                            'cztery: '
+                                                                                                                                                                                                            '40 '
+                                                                                                                                                                                                            'znaczy '
+                                                                                                                                                                                                            '10.',
+ 'Edit the card…': 'Edytuj kartę…',
+ 'Effect in words': 'Efekt słowami',
+ 'First number': 'Pierwsza liczba',
+ 'Fixed: "turn" on the map page turned objects the wrong way round in the game, and models saved as OBJ were mirrored.': 'Naprawione: '
+                                                                                                                         '„obróć” '
+                                                                                                                         'na '
+                                                                                                                         'stronie '
+                                                                                                                         'Mapy '
+                                                                                                                         'obracało '
+                                                                                                                         'obiekty '
+                                                                                                                         'w '
+                                                                                                                         'grze '
+                                                                                                                         'w '
+                                                                                                                         'złą '
+                                                                                                                         'stronę, '
+                                                                                                                         'a '
+                                                                                                                         'modele '
+                                                                                                                         'zapisane '
+                                                                                                                         'jako '
+                                                                                                                         'OBJ '
+                                                                                                                         'były '
+                                                                                                                         'odbite '
+                                                                                                                         'lustrzanie.',
+ 'Gives buff number': 'Daje buff numer',
+ 'Left': 'Lewa',
+ 'Look for': 'Szukaj',
+ 'Look for an effect, type its numbers as you read them in the sentence, and it is put into the first empty slot. For a buff, monster or skill type its number.': 'Znajdź '
+                                                                                                                                                                  'efekt, '
+                                                                                                                                                                  'wpisz '
+                                                                                                                                                                  'liczby '
+                                                                                                                                                                  'tak, '
+                                                                                                                                                                  'jak '
+                                                                                                                                                                  'czytasz '
+                                                                                                                                                                  'je '
+                                                                                                                                                                  'w '
+                                                                                                                                                                  'zdaniu, '
+                                                                                                                                                                  'a '
+                                                                                                                                                                  'trafi '
+                                                                                                                                                                  'on '
+                                                                                                                                                                  'w '
+                                                                                                                                                                  'pierwsze '
+                                                                                                                                                                  'puste '
+                                                                                                                                                                  'miejsce. '
+                                                                                                                                                                  'Dla '
+                                                                                                                                                                  'buffa, '
+                                                                                                                                                                  'potwora '
+                                                                                                                                                                  'lub '
+                                                                                                                                                                  'umiejętności '
+                                                                                                                                                                  'wpisz '
+                                                                                                                                                                  'numer.',
+ 'Make the skill': 'Zrób umiejętność',
+ 'New number': 'Nowy numer',
+ 'New skill for this card…': 'Nowa umiejętność dla tej karty…',
+ 'New skill step by step': 'Nowa umiejętność krok po kroku',
+ 'New skill step by step…': 'Nowa umiejętność krok po kroku…',
+ 'No skill, item, monster, team or other buff in the game files gives these buffs. Some of them are given by the server itself (events, raids), the rest are left over - good numbers to reuse for your own buffs.': 'Żadna '
+                                                                                                                                                                                                                     'umiejętność, '
+                                                                                                                                                                                                                     'przedmiot, '
+                                                                                                                                                                                                                     'potwór, '
+                                                                                                                                                                                                                     'drużyna '
+                                                                                                                                                                                                                     'ani '
+                                                                                                                                                                                                                     'inny '
+                                                                                                                                                                                                                     'buff '
+                                                                                                                                                                                                                     'w '
+                                                                                                                                                                                                                     'plikach '
+                                                                                                                                                                                                                     'gry '
+                                                                                                                                                                                                                     'nie '
+                                                                                                                                                                                                                     'daje '
+                                                                                                                                                                                                                     'tych '
+                                                                                                                                                                                                                     'buffów. '
+                                                                                                                                                                                                                     'Część '
+                                                                                                                                                                                                                     'daje '
+                                                                                                                                                                                                                     'sam '
+                                                                                                                                                                                                                     'serwer '
+                                                                                                                                                                                                                     '(eventy, '
+                                                                                                                                                                                                                     'rajdy), '
+                                                                                                                                                                                                                     'reszta '
+                                                                                                                                                                                                                     'to '
+                                                                                                                                                                                                                     'pozostałości '
+                                                                                                                                                                                                                     '- '
+                                                                                                                                                                                                                     'dobre '
+                                                                                                                                                                                                                     'numery '
+                                                                                                                                                                                                                     'na '
+                                                                                                                                                                                                                     'własne '
+                                                                                                                                                                                                                     'buffy.',
+ 'Partners: close combat': 'Partnerzy: walka wręcz',
+ 'Partners: magic': 'Partnerzy: magia',
+ 'Partners: ranged': 'Partnerzy: walka na dystans',
+ 'Pets': 'Zwierzaki',
+ 'Pick a card on the left. The game files hold its skills, looks and resistances; the points (attack, defence, element, HP/MP) and the upgrade bonus are counted by the server.': 'Wybierz '
+                                                                                                                                                                                  'kartę '
+                                                                                                                                                                                  'po '
+                                                                                                                                                                                  'lewej. '
+                                                                                                                                                                                  'Pliki '
+                                                                                                                                                                                  'gry '
+                                                                                                                                                                                  'trzymają '
+                                                                                                                                                                                  'jej '
+                                                                                                                                                                                  'umiejętności, '
+                                                                                                                                                                                  'wygląd '
+                                                                                                                                                                                  'i '
+                                                                                                                                                                                  'odporności; '
+                                                                                                                                                                                  'punkty '
+                                                                                                                                                                                  '(atak, '
+                                                                                                                                                                                  'obrona, '
+                                                                                                                                                                                  'żywioł, '
+                                                                                                                                                                                  'PŻ/PM) '
+                                                                                                                                                                                  'i '
+                                                                                                                                                                                  'premię '
+                                                                                                                                                                                  'za '
+                                                                                                                                                                                  'ulepszenie '
+                                                                                                                                                                                  'liczy '
+                                                                                                                                                                                  'serwer.',
+ 'Pick a skill that already looks the way you want: the new one gets its animation, effect and icon. Then change what it does. Empty fields stay as they are.': 'Wybierz '
+                                                                                                                                                                'umiejętność, '
+                                                                                                                                                                'która '
+                                                                                                                                                                'już '
+                                                                                                                                                                'wygląda '
+                                                                                                                                                                'tak, '
+                                                                                                                                                                'jak '
+                                                                                                                                                                'chcesz: '
+                                                                                                                                                                'nowa '
+                                                                                                                                                                'dostanie '
+                                                                                                                                                                'jej '
+                                                                                                                                                                'animację, '
+                                                                                                                                                                'efekt '
+                                                                                                                                                                'i '
+                                                                                                                                                                'ikonę. '
+                                                                                                                                                                'Potem '
+                                                                                                                                                                'zmień, '
+                                                                                                                                                                'co '
+                                                                                                                                                                'robi. '
+                                                                                                                                                                'Puste '
+                                                                                                                                                                'pola '
+                                                                                                                                                                'zostają '
+                                                                                                                                                                'bez '
+                                                                                                                                                                'zmian.',
+ 'Pick an effect in the list and check the numbers.': 'Wybierz efekt z listy i sprawdź liczby.',
+ 'Place on the skill bar': 'Miejsce na pasku umiejętności',
+ 'Put it in': 'Wstaw',
+ 'Right': 'Prawa',
+ 'Second number': 'Druga liczba',
+ 'Skills and buffs': 'Umiejętności i buffy',
+ 'Skills in the order of the skill bar, with the average of all active skills at the top. Double-click opens a skill.': 'Umiejętności '
+                                                                                                                        'w '
+                                                                                                                        'kolejności '
+                                                                                                                        'z '
+                                                                                                                        'paska, '
+                                                                                                                        'a '
+                                                                                                                        'na '
+                                                                                                                        'górze '
+                                                                                                                        'średnia '
+                                                                                                                        'wszystkich '
+                                                                                                                        'aktywnych. '
+                                                                                                                        'Podwójne '
+                                                                                                                        'kliknięcie '
+                                                                                                                        'otwiera '
+                                                                                                                        'umiejętność.',
+ 'Specialist cards and their skills': 'Karty specjalisty i ich umiejętności',
+ 'Specialist cards and their skills…': 'Karty specjalisty i ich umiejętności…',
+ 'The first number grows with the level': 'Pierwsza liczba rośnie z poziomem',
+ 'This number is taken or out of range (1 to 32767).': 'Ten numer jest zajęty albo poza zakresem (1 do '
+                                                       '32767).',
+ 'Times and costs of many skills…': 'Czasy i koszty wielu umiejętności naraz…',
+ 'Two classes or cards side by side': 'Dwie klasy albo karty obok siebie',
+ 'Two classes or cards side by side…': 'Dwie klasy albo karty obok siebie…',
+ 'Type words from the sentence, for example: movement speed, summons, or the name of a buff. Double-click opens the record.': 'Wpisz '
+                                                                                                                              'słowa '
+                                                                                                                              'ze '
+                                                                                                                              'zdania, '
+                                                                                                                              'na '
+                                                                                                                              'przykład: '
+                                                                                                                              'szybkość '
+                                                                                                                              'poruszania, '
+                                                                                                                              'przywołuje, '
+                                                                                                                              'albo '
+                                                                                                                              'nazwę '
+                                                                                                                              'buffa. '
+                                                                                                                              'Podwójne '
+                                                                                                                              'kliknięcie '
+                                                                                                                              'otwiera '
+                                                                                                                              'rekord.',
+ 'What it does': 'Co robi',
+ 'Who has this effect?': 'Kto ma ten efekt?',
+ 'Who has this effect?…': 'Kto ma ten efekt?…',
+ 'Your server must know the new skill too.': 'Twój serwer też musi znać nową umiejętność.',
+ 'action': 'czynność',
+ 'active': 'aktywna',
+ 'card': 'karta',
+ 'cooldown': 'odnowienie',
+ 'effect name': 'nazwa efektu',
+ 'free': 'wolne',
+ 'job level': 'poziom zawodu',
+ 'monster skill': 'potwora',
+ 'no free place': 'brak wolnego miejsca',
+ 'partner skill': 'partnera',
+ 'passive': 'pasywna',
+ 'sentence': 'zdanie',
+ 'what it does': 'co robi'})
+MSG_PL.update({'Skill {} is ready:': 'Umiejętność {} jest gotowa:',
+ '{} active skills  ·  cooldown {} s  ·  MP {}  ·  cast {} s\nrange {}  ·  {} hit an area  ·  {} help yourself or allies': '{} '
+                                                                                                                           'aktywnych  '
+                                                                                                                           '·  '
+                                                                                                                           'odnowienie '
+                                                                                                                           '{} '
+                                                                                                                           's  '
+                                                                                                                           '·  '
+                                                                                                                           'PM '
+                                                                                                                           '{}  '
+                                                                                                                           '·  '
+                                                                                                                           'rzucanie '
+                                                                                                                           '{} '
+                                                                                                                           's\n'
+                                                                                                                           'zasięg '
+                                                                                                                           '{}  '
+                                                                                                                           '·  '
+                                                                                                                           '{} '
+                                                                                                                           'trafia '
+                                                                                                                           'obszar  '
+                                                                                                                           '·  '
+                                                                                                                           '{} '
+                                                                                                                           'pomaga '
+                                                                                                                           'tobie '
+                                                                                                                           'lub '
+                                                                                                                           'sojusznikom',
+ '{} effects in the game. Type what you look for.': '{} efektów w grze. Wpisz, czego szukasz.'})
+
+PL.update({'Effects in words: every item, monster, skill and buff shows what it does in the sentences of the game with the real numbers. Effects can be looked up ("Who has this effect?") and put in by words.': 'Efekty '
+                                                                                                                                                                                                        'słowami: '
+                                                                                                                                                                                                        'każdy '
+                                                                                                                                                                                                        'przedmiot, '
+                                                                                                                                                                                                        'potwór, '
+                                                                                                                                                                                                        'umiejętność '
+                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                        'buff '
+                                                                                                                                                                                                        'pokazuje, '
+                                                                                                                                                                                                        'co '
+                                                                                                                                                                                                        'robi, '
+                                                                                                                                                                                                        'zdaniami '
+                                                                                                                                                                                                        'z '
+                                                                                                                                                                                                        'gry '
+                                                                                                                                                                                                        'z '
+                                                                                                                                                                                                        'prawdziwymi '
+                                                                                                                                                                                                        'liczbami. '
+                                                                                                                                                                                                        'Efektów '
+                                                                                                                                                                                                        'można '
+                                                                                                                                                                                                        'szukać '
+                                                                                                                                                                                                        '(„Kto '
+                                                                                                                                                                                                        'ma '
+                                                                                                                                                                                                        'ten '
+                                                                                                                                                                                                        'efekt?”) '
+                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                        'wstawiać '
+                                                                                                                                                                                                        'je '
+                                                                                                                                                                                                        'słowami.',
+ 'New skill step by step, two classes or specialist cards side by side, all specialist cards with their skills, and buffs nobody gives (Tools - Skills and buffs).': 'Nowa '
+                                                                                                                                                                     'umiejętność '
+                                                                                                                                                                     'krok '
+                                                                                                                                                                     'po '
+                                                                                                                                                                     'kroku, '
+                                                                                                                                                                     'dwie '
+                                                                                                                                                                     'klasy '
+                                                                                                                                                                     'albo '
+                                                                                                                                                                     'karty '
+                                                                                                                                                                     'specjalisty '
+                                                                                                                                                                     'obok '
+                                                                                                                                                                     'siebie, '
+                                                                                                                                                                     'wszystkie '
+                                                                                                                                                                     'karty '
+                                                                                                                                                                     'z '
+                                                                                                                                                                     'umiejętnościami '
+                                                                                                                                                                     'i '
+                                                                                                                                                                     'buffy, '
+                                                                                                                                                                     'których '
+                                                                                                                                                                     'nic '
+                                                                                                                                                                     'nie '
+                                                                                                                                                                     'daje '
+                                                                                                                                                                     '(Narzędzia '
+                                                                                                                                                                     '- '
+                                                                                                                                                                     'Umiejętności '
+                                                                                                                                                                     'i '
+                                                                                                                                                                     'buffy).'})
+MSG_PL.update({'used by monster {}': 'używa jej potwór {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

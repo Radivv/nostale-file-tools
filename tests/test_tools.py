@@ -2023,3 +2023,35 @@ def test_map3d_server_is_private():
         assert get(root + "op", "POST", b"{oops")[0] == 400
     finally:
         srv.stop()
+
+
+def test_effect_sentences():
+    """BCard.dat + its texts -> what a record does, with the numbers as the game shows them."""
+    from nostale_tools import datedit, effects
+    rec = ["\tVNUM\t25\r", "\tNAME\tz1e\r", "\tDESC\t4 1\r", "\tLIST1-1\tz2e\r", "\tLIST1-2\tz3e\r", "\tLIST2-1\tz4e\r",
+           "\tLIST2-2\tz5e\r"]
+    bcard = datedit.DatFile(("".join(rec) + "#====\r").encode())
+    texts = {"z1e": "Buffs", "z2e": "Has a %s%% chance of [%s].", "z3e": "%s%% to lose %s.", "z4e": "Speed is up by %s.",
+             "z5e": "Speed is down by %s."}
+    nm = effects.Names(bcard, type("Lang", (), {"get": staticmethod(lambda k: texts.get(k, ""))})())
+    name = lambda kind, v: f"{kind} name"
+    assert nm.say(effects.SKILL, (25, 0, 400, 28, 3), name) == "Has a 100% chance of [buff name (#7)]."
+    assert nm.say(effects.SKILL, (25, 0, -200, 28, 3)) == "50% to lose #7."
+    assert nm.say(effects.SIX, (25, 1, 30, 0, 41, 0)) == "30 %: Speed is up by 10 × lv."
+    assert nm.say(effects.SIX, (25, 1, 0, 0, -20, 0)) == "Speed is down by 5."
+    assert nm.say(effects.FIVE, (0, 0, 0, 0, 0)) == "" and nm.say(effects.FIVE, (9, 4, 0, 1, 0)) == ""
+    assert [effects.value_text(effects.raw_value(7, m, lv)) for m, lv in ((0, 0), (1, 0), (0, 1))] == ["7", "7", "7 × lv"]
+    assert [t[:3] for t in nm.templates()] == [(25, 0, False), (25, 0, True), (25, 1, False), (25, 1, True)]
+
+
+def test_skill_owners_and_giving():
+    from nostale_tools import datedit, skilltools
+
+    def sk(v, kind, slot, cls, look):
+        return (f"\tVNUM\t{v}\r\tNAME\tz{v}e\r\tTYPE\t{kind}\t{slot}\t{cls}\t0\t0\t0\r\tDATA\t0\t{look}" + "\t0" * 13 + "\r")
+    dat = datedit.DatFile(("#====\r" + "#====\r".join([sk(1, 1, 0, 1, 0), sk(2, 1, 3, 33, 2), sk(3, 1, 0, 33, 2),
+                                                        sk(4, 4, 0, 31, 0)]) + "#====\r").encode())
+    assert skilltools.owners(dat) == {1: [1], 31: [4], 33: [3, 2]}
+    assert skilltools.free_slots(dat, 33) == [1, 2, 4, 5, 6, 7, 8, 9, 10]
+    skilltools.give_to(dat, 1, 33, 1)
+    assert skilltools.owners(dat)[33] == [3, 1, 2] and dat.get(1, "DATA", 3) == "2"

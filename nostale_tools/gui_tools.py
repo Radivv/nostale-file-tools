@@ -1413,7 +1413,7 @@ class ToolsMixin:
                  bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
         tk.Label(win, bg=G.BG, fg=G.DIM, font=(G.UI, 9), justify="left", wraplength=880,
                  text=T("Each row is one effect: its type, a variant (0-4) and up to three numbers. Type 0 = empty. "
-                        "The name on the right is what the game calls that type and variant.")).pack(anchor="w", padx=16)
+                        "The sentence on the right is what the game says about it. The files keep four times the number: 40 means 10.")).pack(anchor="w", padx=16)
         grid = self.card(win)
         grid.pack(fill="both", expand=True, padx=16, pady=10)
         if not rows:
@@ -1427,7 +1427,8 @@ class ToolsMixin:
         def label_of(vals, row):
             t = vals[row["names"].index("type")]
             v = vals[row["names"].index("variant")]
-            return "" if effects.is_empty(vals, row["names"]) else (nm.of(t, v) or f"{T('type')} {t}")
+            return "" if effects.is_empty(vals, row["names"]) else (nm.say(row["names"], vals, self._any_name) or nm.of(t, v)
+                                                                     or f"{T('type')} {t}")
         for r, row in enumerate(rows):
             if row["names"] != names:
                 names = row["names"]
@@ -1439,7 +1440,7 @@ class ToolsMixin:
                 ttk.Entry(grid, textvariable=var, width=8).grid(row=r + 1, column=c + 1, padx=3)
                 vs.append(var)
             lab = tk.Label(grid, text=label_of(row["values"], row), bg=G.PANEL, fg=G.ACCENT, font=(G.UI, 9), anchor="w",
-                           width=46)
+                           width=62, wraplength=440, justify="left")
             lab.grid(row=r + 1, column=len(row["values"]) + 1, sticky="w", padx=(10, 12))
             cells.append(vs)
             labels.append(lab)
@@ -1475,11 +1476,25 @@ class ToolsMixin:
             if close:
                 win.destroy()
             return n
+
+        def put(etype, variant, first, second):
+            for row, vs in zip(rows, cells):
+                if effects.is_empty([int(v.get() or 0) if v.get().lstrip("-").isdigit() else 0 for v in vs], row["names"]):
+                    new = dict(zip(row["names"], [0] * len(vs)))
+                    new.update({"type": etype, "variant": variant, "first value": first, "second value": second})
+                    for v, n in zip(vs, row["names"]):
+                        v.set(str(new[n]))
+                    labels[rows.index(row)].configure(text=label_of([int(v.get()) for v in vs], row))
+                    return True
+            messagebox.showinfo("Effects", "All slots of this record are used. Set the type of one to 0 first.", parent=win)
+            return False
         bar = tk.Frame(win, bg=G.BG)
         bar.pack(fill="x", padx=16, pady=(0, 14))
         self.button(bar, "Apply", apply, "ok", "Accent.TButton").pack(side="right")
         self.button(bar, "Cancel", win.destroy, None, "Small.TButton").pack(side="right", padx=8)
-        self.button(bar, "List of effect types…", types, None, "Small.TButton").pack(side="left")
+        self.button(bar, "Add an effect in words…", lambda: self.effect_picker(win, put), None, "Small.TButton").pack(side="left")
+        self.button(bar, "List of effect types…", types, None, "Small.TButton").pack(side="left", padx=8)
+        win.put = put
         win.cells, win.apply, win.labels = cells, apply, labels
 
     # ------------------------------------------------------------------ 7 + 6: where used, delete
@@ -1495,7 +1510,11 @@ class ToolsMixin:
     def usage_of(self, kind: str, vnum) -> list[str]:
         fns = {k: self.name_fn(k) for k in ("item", "monster", "skill", "buff", "quest")}
         w = world.load(self.world_path()) if os.path.isfile(self.world_path()) else None
-        return refs.usage(kind, int(vnum), self._all_dats(), w, lambda k, v: fns[k](int(v)) if k in fns else "")
+        rows = refs.usage(kind, int(vnum), self._all_dats(), w, lambda k, v: fns[k](int(v)) if k in fns else "")
+        if kind == "buff":
+            for k, v in effects.given_buffs(self._dats4(), self.effect_names()).get(int(vnum), []):
+                rows.append(f"given, needed or removed by {k} {v} {fns[k](int(v))}")
+        return rows
 
     def where_used_selected(self) -> None:
         got = self._selected_game_object()

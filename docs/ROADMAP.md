@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.21.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.22.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -18,7 +18,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 2. ✅ **Mapa w 3D z edycją** (92): cała mapa jako scena 3D z teksturami i kamerą (obrót, przesuwanie, zbliżanie, lot po mapie),
    klikanie obiektów w 3D, przesuwanie, obracanie, zmiana wysokości i wielkości, dodawanie i usuwanie, kopiowanie, cofanie,
    podgląd światła i mgły oraz pól do chodzenia na terenie. Zmiany idą do tego samego zapisu co edytor z góry.
-3. **Umiejętności i buffy**: nowa umiejętność krok po kroku (73), porównanie dwóch klas i kart (69), nieużywane buffy (72),
+3. ✅ **Umiejętności i buffy**: nowa umiejętność krok po kroku (73), porównanie dwóch klas i kart (69), nieużywane buffy (72),
    opisy efektów po polsku (53, 71), czasy i koszty wielu naraz (74), karty specjalisty (70).
 4. **Grafika**: edytor obrazków z zaznaczaniem i lustrem (106), ikona z ramki i własnego obrazka (108), podobne ikony (109),
    ikony kategorii do folderu (110), stary / nowy suwakiem (112), paczki ikon (105), lepsze skalowanie (113).
@@ -115,7 +115,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 5 - potwory i walka
 
-53. ⭐🟡 Edytor efektów potwora z opisem po polsku, co robi każdy efekt.
+53. ✅ ⭐🟡 Edytor efektów potwora z opisem po polsku, co robi każdy efekt.
 54. ✅ 🟢 Balans całej mapy: wszystkie potwory z mapy na poziom X jednym ruchem.
 55. ✅ 🟡 Symulacja walki: gracz klasy X z bronią Y przeciw potworowi - czas walki, obrażenia gracza.
 56. ✅ 🟢 Lista „potwory za mocne / za słabe jak na swój poziom”.
@@ -136,12 +136,12 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 66. 🔴 Podgląd efektów umiejętności (animacje z NSeffData).
 67. 🔴 Podmiana efektu umiejętności na inny lub własny.
 68. 🟡 Edytor drzewka umiejętności klasy (co odblokowuje co).
-69. 🟢 Porównanie umiejętności dwóch klas / kart specjalisty obok siebie.
-70. 🟡 Edytor kart specjalisty: umiejętności, przemiana, punkty.
-71. 🟢 Edytor buffów z opisem efektów po polsku.
-72. 🟢 Lista buffów nieużywanych przez żadną umiejętność ani przedmiot.
-73. 🟡 Kreator nowej umiejętności krok po kroku (z istniejącej).
-74. 🟢 Zmiana czasu odnowienia / kosztu MP wielu umiejętności naraz.
+69. ✅ 🟢 Porównanie umiejętności dwóch klas / kart specjalisty obok siebie.
+70. ✅ 🟡 Edytor kart specjalisty: umiejętności, przemiana, punkty.
+71. ✅ 🟢 Edytor buffów z opisem efektów po polsku.
+72. ✅ 🟢 Lista buffów nieużywanych przez żadną umiejętność ani przedmiot.
+73. ✅ 🟡 Kreator nowej umiejętności krok po kroku (z istniejącej).
+74. ✅ 🟢 Zmiana czasu odnowienia / kosztu MP wielu umiejętności naraz.
 75. 🟡 Podgląd ikony umiejętności w pasku gry.
 
 ---

@@ -75,6 +75,10 @@ def usage(kind: str, vnum: int, dats: dict[str, DatFile], world: dict | None = N
             for v in skill.index:
                 if int(v) != vnum and gameedit.gamedata.num(skill.record(v), "DATA", 2) == vnum and vnum > 0:
                     out.append(f"upgraded by skill {nm('skill', v)}")
+        if mon:
+            for v in mon.index:
+                if str(vnum) in (mon.record(v).get("SKILL") or [])[::3]:
+                    out.append(f"used by monster {nm('monster', v)}")
     elif kind == "quest":
         if quest:
             for v in quest.index:

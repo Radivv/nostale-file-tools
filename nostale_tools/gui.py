@@ -39,6 +39,7 @@ from .gui_edit2 import Edit2Mixin
 from .gui_safety import SafetyMixin
 from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
+from .gui_skills import SkillsMixin
 from .gui_stage7 import Stage7Mixin
 from .gui_maps3 import Map3Mixin
 from .gui_map3d import Map3DMixin
@@ -112,7 +113,7 @@ ITEM_FIELDS = [
     ("dark_resistance", "Dark resist.", ""), ("basic_upgrade", "Upgrade", "+{}"), ("speed", "Speed", ""),
     ("effect", "Effect", ""), ("effect_value", "Effect value", ""),
     ("_", "Rules", ""), ("tradable", "Tradable", ""), ("droppable", "Droppable", ""), ("heroic", "Heroic", ""),
-    ("binds", "Binds on use", ""), ("bcards", "Buff cards", "")]
+    ("binds", "Binds on use", "")]
 MONSTER_FIELDS = [
     ("level", "Level", ""), ("race", "Race", ""), ("element", "Element", ""), ("boss", "Boss", ""),
     ("hp", "HP", "{:,}"), ("mp", "MP", "{:,}"), ("xp", "XP", "{:,}"), ("job_xp", "Job XP", "{:,}"),
@@ -133,7 +134,7 @@ SKILL_FIELDS = [
 BUFF_FIELDS = [
     ("buff_type", "Kind", ""), ("level", "Level", ""), ("duration_seconds", "Lasts", "{} s"),
     ("delay_seconds", "Starts after", "{} s"), ("then_buff", "Then buff", "#{}"),
-    ("then_buff_chance", "… with chance", "{} %"), ("bcards", "Effects (raw)", "")]
+    ("then_buff_chance", "… with chance", "{} %")]
 
 CATS = [  # database categories: key, file, title, icon
     ("items", "items.txt", "Items", "items"), ("looks", "looks.txt", "Costumes & gear", "looks"),
@@ -165,7 +166,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -2685,6 +2686,10 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, Stage7Mixin, Stage4M
                 spec = BUFF_FIELDS
             if g:
                 fields = self._gd_fields(g, spec, fields)
+        if cat in gameedit.CAT_KIND and gameedit.CAT_KIND[cat] in effects.LAYOUT:
+            words = self.effect_words(gameedit.CAT_KIND[cat], r[1] if cat == "looks" else r[0])
+            if words:
+                fields = list(fields) + [("_head", T("What it does"))] + [("_line", w) for w in words]
         if cat in gameedit.CAT_KIND:
             note = self.record_note(gameedit.CAT_KIND[cat], r[1] if cat == "looks" else r[0])
             if note:
@@ -2702,11 +2707,14 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, Stage7Mixin, Stage4M
                 t.insert("end", v + "\n", "d")
             elif k == "_head":
                 t.insert("end", v + "\n", "h")
+            elif k == "_line":
+                t.insert("end", "• " + v + "\n")
             else:
                 t.insert("end", f"{k}\t", "k")
                 t.insert("end", f"{v}\n")
         t.configure(state="disabled")
         self.dt_rel_title.configure(text=f"{rel_title}  ({len(rel)})" if rel_title else "")
+        self.dt_rel.configure(height=7 if rel_title else 1)            # more room for the text when nothing is linked
         self._rel_targets = {}
         for ic, a, b, target in rel:
             iid = self.dt_rel.insert("", "end", image=self.ic(ic, 18), values=(a, b))

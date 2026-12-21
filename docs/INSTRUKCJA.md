@@ -36,6 +36,10 @@ i podmienia program sam (przed tym zapisz zmiany).
 3. Wiele rekordów naraz: **Edytuj wiele rekordów w tabeli** - kliknij dwa razy liczbę i wpisz nową.
 4. Potwór na inny poziom: **Przenieś potwora na inny poziom** - reszta przelicza się sama.
 
+**Co robi umiejętność albo buff?** Kliknij rekord - po prawej, pod „Co robi”, są zdania z gry z prawdziwymi liczbami.
+**Edytuj… → Efekty… → Dodaj efekt słowami** wstawia nowy efekt: szukasz zdania (np. *szybkość poruszania*) i wpisujesz liczbę.
+W **Narzędzia → Umiejętności i buffy** jest też wyszukiwarka „Kto ma ten efekt?”, karty specjalisty i porównanie dwóch klas.
+
 ## 4. Nowe rzeczy
 
 - **Nowy przedmiot / potwór z istniejącego:** zaznacz go i **Nowy z tego…**.

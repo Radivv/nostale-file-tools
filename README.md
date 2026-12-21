@@ -92,6 +92,9 @@ the terms of service.
 - **Program**: recent folders, working copy of the client, read-only mode, light colours, shortcuts, update check.
 - **3D models and OBJ export**: turn the models of the maps with the mouse, browse them in a catalogue, and
   export one model or a whole map as Wavefront OBJ with textures.
+- **Skills and buffs** (Tools → *Skills and buffs*): every effect as the sentence the game shows, with its real numbers
+  ("Has a 50% probability of causing [Iron Skin]"), a search over all effects, effects put in by words, a new skill step by
+  step (also for a specialist card), two classes or cards side by side, all specialist cards, buffs nobody gives.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

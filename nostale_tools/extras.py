@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.22.0": ['Effects in words: every item, monster, skill and buff shows what it does in the sentences of the game with the real numbers. Effects can be looked up ("Who has this effect?") and put in by words.',
+               'New skill step by step, two classes or specialist cards side by side, all specialist cards with their skills, and buffs nobody gives (Tools - Skills and buffs).'],
     "3.21.0": ['3D map: the open map in its own window with textures, light and fog - fly over it, click, drag, turn, lift, resize, copy, delete and add objects. Same map, same undo and same Save as the flat editor.',
                'Fixed: "turn" on the map page turned objects the wrong way round in the game, and models saved as OBJ were mirrored.'],
     "3.20.0": ['Safer saving: the program asks before closing with unsaved changes, keeps a copy of them every three minutes (offered after a crash), checks every written file, and warns when something else wrote the file meanwhile.',
