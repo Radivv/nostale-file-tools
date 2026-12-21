@@ -1,0 +1,251 @@
+"""The 3D map in the program: starts the page, answers it, and applies its changes to the open map.
+App inherits Map3DMixin.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import threading
+import webbrowser
+from tkinter import messagebox
+
+from . import i18n, map3d, maps, models, zlibnos
+from .i18n import M, T
+from .map3d_page import PAGE, WORDS
+
+messagebox = i18n.Boxes(messagebox)
+
+JSON = "application/json"
+
+
+class _Theme:
+    def __getattr__(self, name):
+        return getattr(sys.modules[__package__ + ".gui"], name)
+
+
+G = _Theme()
+
+
+class Map3DMixin:
+    # ------------------------------------------------------------------ talking to the page
+    def _on_main(self, fn, wait: float = 30):
+        """Run fn in the window's thread (tkinter and the scene belong to it) and give its result back."""
+        done, box = threading.Event(), {}
+
+        def job():
+            try:
+                box["ok"] = fn()
+            except Exception as e:  # noqa: BLE001
+                box["err"] = e
+            done.set()
+        self.jobs.put(("call", job, None))
+        if not done.wait(wait):
+            raise RuntimeError("the program is busy")
+        if "err" in box:
+            raise box["err"]
+        return box["ok"]
+
+    def _done_call(self, job, _err) -> None:
+        job()
+
+    def m3_ask(self, name: str, data):
+        """One request of the page (runs in a thread of the server)."""
+        if name == "":
+            words = {k: T(v) for k, v in WORDS.items()}
+            moods = {k: T(v[0]) for k, v in maps.MOODS.items()}
+            boot = json.dumps({"words": words, "moods": moods}, ensure_ascii=False).replace("<", "\\u003c")
+            return "text/html; charset=utf-8", PAGE.replace("/*BOOT*/null", boot).encode()
+        if name == "scene":
+            return JSON, json.dumps(self._on_main(self.m3_scene), ensure_ascii=False).encode()
+        if name == "rev":
+            return JSON, json.dumps(self.m3_state()).encode()
+        if name.startswith("models/"):
+            keys = [int(k) for k in name[7:].split(",") if k]
+            meta, data_ = self.m3_models(keys)
+            head = json.dumps(meta).encode()
+            head += b" " * (-(len(head) + 4) % 4)
+            return "application/octet-stream", len(head).to_bytes(4, "little") + head + data_
+        if name.startswith("tex/"):
+            img = self.model_texture(int(name[4:]))
+            if not img or not img[0]:
+                raise KeyError(name)
+            return "image/png", zlibnos.png(*img)
+        if name == "cells":
+            body = self._on_main(lambda: bytes(self.mp_cells.cells) if self.mp_cells else b"")
+            return "application/octet-stream", body
+        if name == "op" and data is not None:
+            return JSON, json.dumps(self._on_main(lambda: self.m3_op(data)), ensure_ascii=False).encode()
+        raise KeyError(name)
+
+    def m3_models(self, keys: list[int]) -> tuple[dict, bytes]:
+        lock = self.__dict__.setdefault("_m3_lock", threading.Lock())
+        with lock:
+            return map3d.build_models(keys, self.model_get)
+
+    def m3_state(self) -> dict:
+        return {"rev": getattr(self, "_m3_rev", 0), "map": self.mp_id, "dirty": bool(self.dirty)}
+
+    # ------------------------------------------------------------------ the scene as the page sees it
+    def _m3_objects(self) -> dict[int, tuple]:
+        """{number: (node, siblings, chain)}; numbers stay the same while the scene in memory does."""
+        if getattr(self, "_m3_of", None) is not self.mp_scene:
+            self._m3_of, self._m3_ids, self._m3_next = self.mp_scene, {}, 1
+        known = {id(t[0]): i for i, t in self._m3_ids.items()}
+        out = {}
+        for t in self.mp_scene.objects():
+            i = known.get(id(t[0]))
+            if i is None:
+                i, self._m3_next = self._m3_next, self._m3_next + 1
+            out[i] = t
+        self._m3_ids = out
+        return out
+
+    def m3_scene(self) -> dict:
+        if not getattr(self, "mp_scene", None):
+            raise ValueError(T("Load the maps and open a map first."))
+        objs = self._m3_objects()
+        sc = self.mp_scene
+        info = map3d.scene_info(sc, self.mp_cells)
+        info["objects"] = [map3d.obj_row(i, sc, t[0]) for i, t in objs.items()]
+        info["name"] = f"{self._map_name(self.mp_id) or T('map')}  #{self.mp_id}"
+        shapes = {}
+        for key in set(sc.keys):
+            m = self.model_get(key)
+            shapes[key] = models.shape_of(m) if m is not None and m.objects else ""
+        info["shapes"] = shapes
+        info["marks"] = [[kind, round(x, 2), round(z, 2), self._m3_mark_name(kind, o)]
+                         for kind, x, z, o in self.map_marks(self.mp_id)]
+        info["palette"] = [[p["label"], p["model"]] for p in self.palette()]
+        chosen = {id(s[0]) for s in self.map_selected()}
+        info["selected"] = [i for i, t in objs.items() if id(t[0]) in chosen]
+        info.update(self.m3_state())
+        return info
+
+    def _m3_mark_name(self, kind: str, o: dict) -> str:
+        if kind == "portals":
+            to = o.get("to_map") if o.get("map") == self.mp_id else o.get("map")
+            return "→ " + str(self._map_name(to) or to)
+        return self._mname(o.get("vnum"))
+
+    # ------------------------------------------------------------------ changes from the page
+    def _m3_draw(self) -> None:
+        self._m3_later = None
+        self.map_draw()
+
+    def m3_op(self, d: dict) -> dict:
+        self._m3_quiet = True
+        try:
+            return self._m3_op(d)
+        finally:
+            self._m3_quiet = False
+
+    def _m3_op(self, d: dict) -> dict:
+        if not getattr(self, "mp_scene", None):
+            raise ValueError(T("Load the maps and open a map first."))
+        op = d.get("op")
+        if d.get("map") != self.mp_id and op not in ("save",):
+            return dict(self.m3_state(), reload=True)
+        objs, sc = self._m3_objects(), self.mp_scene
+        sel = [objs[i] for i in d.get("ids", []) if i in objs]
+        num = (lambda k, lo=-1e5, hi=1e5, default=0.0: max(lo, min(hi, float(d.get(k, default)))))
+        if op == "select":
+            self.mp_sel, self.mp_multi = (sel[0] if sel else None), sel[1:]
+            self._map_mark_sel()
+            self._map_obj_to_panel()
+            return self.m3_state()
+        if op == "undo":
+            self.map_undo()
+            return dict(self.m3_state(), reload=True)
+        if op == "save":
+            self.save_all()
+            return dict(self.m3_state(), saved=not self.dirty)
+        if op == "light":
+            self.map_light(d["mood"]) if d.get("mood") in maps.MOODS else None
+            return dict(self.m3_state(), light=map3d.scene_info(sc))
+        if op == "add":
+            key = int(d["model"])
+            m = self.model_get(key)
+            if m is None or not m.objects:
+                raise ValueError(M(f"Model {key} is not in the game files or cannot be read."))
+            self._map_push_undo()
+            new = [map3d.new_node(sc, key, m.box, num("x"), num("y"), num("z"), num("scale", .01, 100, 1.0))]
+            what = f"placed model {key}"
+        elif op == "copy" and sel:
+            self._map_push_undo()
+            new = []
+            for n, sib, chain in sel:
+                c = sc.duplicate(n, sib, chain, num("dx"), num("dz"))
+                new.append((c, sib, chain))
+            what = f"copied {len(sel)} objects"
+        elif op in ("move", "turn", "size", "adjust", "set", "delete") and sel:
+            self._map_push_undo()
+            new = []
+            if op == "move":
+                for n, _, chain in sel:
+                    sc.move(n, chain, num("dx"), num("dy"), num("dz"))
+            elif op == "turn":
+                maps.turn_group(sc, [(n, chain) for n, _, chain in sel], num("deg", -36000, 36000))
+            elif op == "size":
+                for n, _, chain in sel:
+                    sc.set_scale(n, chain, max(.005, min(200, n.scale * num("k", .01, 100, 1.0))))
+            elif op == "adjust":                              # several quick key presses in one step
+                if d.get("deg"):
+                    maps.turn_group(sc, [(n, chain) for n, _, chain in sel], num("deg", -36000, 36000))
+                for n, _, chain in sel:
+                    if d.get("dy"):
+                        sc.move(n, chain, 0, num("dy"), 0)
+                    if d.get("k"):
+                        sc.set_scale(n, chain, max(.005, min(200, n.scale * num("k", .01, 100, 1.0))))
+            elif op == "set":
+                n, _, chain = sel[0]
+                if "scale" in d:
+                    sc.set_scale(n, chain, num("scale", .005, 200, 1.0))
+                if "deg" in d:
+                    sc.rotate_y(n, chain, num("deg", -36000, 36000) - maps.heading(n))
+                sc.set_pos(n, chain, num("x", default=n.pos[0]), num("y", default=n.pos[1]), num("z", default=n.pos[2]))
+            else:
+                for n, sib, _ in sel:
+                    if n in sib:
+                        sc.delete(n, sib)
+                self.mp_sel, self.mp_multi = None, []
+            what = {"move": "moved", "turn": "turned", "size": "resized", "set": "changed", "adjust": "changed",
+                    "delete": "deleted"}[op] + f" {len(sel)} objects"
+        else:
+            raise ValueError("nothing to do")
+        if new:
+            self.mp_sel, self.mp_multi = new[0], new[1:]
+        self._map_commit(what)
+        self._map_obj_to_panel()
+        now = self._m3_objects()
+        those = {id(t[0]) for t in (new or sel)}
+        rows = [map3d.obj_row(i, sc, t[0]) for i, t in now.items() if id(t[0]) in those]
+        gone = [i for i in d.get("ids", []) if i not in now]
+        return dict(self.m3_state(), changed=rows, gone=gone, added=bool(new))
+
+    # ------------------------------------------------------------------ opening it
+    def open_map3d(self, browser: bool = True) -> str | None:
+        if not self._need_map():
+            return None
+        if getattr(self, "m3_server", None) is None:
+            self.m3_server = map3d.Server(self.m3_ask)
+        url = self.m3_server.url
+        if browser and not getattr(self, "_testing", False):
+            self._m3_window(url)
+        self.status.set(T("The 3D map opens in its own window. Changes there and here are the same map."))
+        return url
+
+    def _m3_window(self, url: str) -> None:
+        """A window without tabs and address line when Edge or Chrome is there, otherwise the usual browser."""
+        if sys.platform == "win32":
+            for base in ("ProgramFiles(x86)", "ProgramFiles", "LocalAppData"):
+                for exe in (r"Microsoft\Edge\Application\msedge.exe", r"Google\Chrome\Application\chrome.exe"):
+                    path = os.path.join(os.environ.get(base, ""), exe)
+                    if os.path.isfile(path):
+                        try:
+                            subprocess.Popen([path, f"--app={url}", "--window-size=1400,900"])
+                            return
+                        except OSError:
+                            pass
+        webbrowser.open(url)

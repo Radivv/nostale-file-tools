@@ -16,6 +16,7 @@ jobs:
       - name: Names that do not exist
         run: python -m pyflakes nostale_tools | grep -E "undefined name|referenced before" && exit 1 || true
   tour:
+    timeout-minutes: 15
     # clicks through every page and tool on a made-up game folder
     runs-on: ubuntu-latest
     strategy:
@@ -26,6 +27,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
       - run: xvfb-run -a -s "-screen 0 1280x780x24" /usr/bin/python3 -m tests.gui_tour ${{ matrix.lang }}
   windows-tour:
+    timeout-minutes: 10
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

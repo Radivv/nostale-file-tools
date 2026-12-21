@@ -6109,3 +6109,56 @@ MSG.update({'Last time the program closed without saving. These changes from {} 
                                                                            'gespeicherten Änderungen sind '
                                                                            'zurück - ansehen und Speichern '
                                                                            'drücken'})
+
+UI.update({'3D map': '3D-Karte',
+ '3D map…': '3D-Karte…',
+ 'Add objects': 'Objekte hinzufügen',
+ 'Click an object on the map.': 'Klicke ein Objekt auf der Karte an.',
+ 'Click where it should stand. Esc stops.': 'Klicke, wo es stehen soll. Esc beendet.',
+ 'Delete, Ctrl + D (copy), Ctrl + Z (undo), Ctrl + S (save), G (go there), Esc.': 'Entf, Strg + D '
+                                                                                  '(kopieren), Strg + Z '
+                                                                                  '(rückgängig), Strg + S '
+                                                                                  '(speichern), G '
+                                                                                  '(hingehen), Esc.',
+ 'Drag an object: move it. Shift + drag: up and down.': 'Objekt ziehen: verschieben. Umschalt + Ziehen: hoch '
+                                                        'und runter.',
+ 'Drag the ground: move the view. Right drag: turn the view. Wheel: closer.': 'Boden ziehen: Ansicht '
+                                                                              'verschieben. Rechts ziehen: '
+                                                                              'Ansicht drehen. Rad: näher.',
+ 'Favourites': 'Favoriten',
+ 'From above': 'Von oben',
+ 'Go there': 'Dorthin gehen',
+ 'Ground can be selected too': 'Boden ist auch wählbar',
+ 'Help': 'Hilfe',
+ 'Left click: select. Ctrl + click: several. Ctrl + drag: select with a box.': 'Linksklick: auswählen. Strg '
+                                                                               '+ Klick: mehrere. Strg + '
+                                                                               'Ziehen: Rahmen aufziehen.',
+ 'Light of the map': 'Licht der Karte',
+ 'Like in the game': 'Wie im Spiel',
+ 'Loading the map…': 'Karte wird geladen…',
+ 'Model number': 'Modellnummer',
+ 'Models of this map': 'Modelle dieser Karte',
+ 'Mood': 'Stimmung',
+ 'Not saved yet': 'Noch nicht gespeichert',
+ 'Portals, monsters, NPCs': 'Portale, Monster, NPCs',
+ 'Put it on the map': 'Auf die Karte stellen',
+ 'Saved.': 'Gespeichert.',
+ 'Select all of this model': 'Alle dieses Modells wählen',
+ 'Selected': 'Ausgewählt',
+ 'Snap to cells': 'An Feldern ausrichten',
+ 'The 3D map opens in its own window. Changes there and here are the same map.': 'Die 3D-Karte öffnet sich '
+                                                                                 'in einem eigenen Fenster. '
+                                                                                 'Änderungen dort und hier '
+                                                                                 'gelten für dieselbe Karte.',
+ 'The program was closed.': 'Das Programm wurde geschlossen.',
+ 'This browser cannot draw 3D (WebGL 2 is missing). Try Edge or Chrome.': 'Dieser Browser kann kein 3D '
+                                                                          'zeichnen (WebGL 2 fehlt). '
+                                                                          'Versuche Edge oder Chrome.',
+ 'View': 'Ansicht',
+ 'W A S D: fly. Q E: turn the object. R F: up, down. + -: larger, smaller.': 'W A S D: fliegen. Q E: Objekt '
+                                                                             'drehen. R F: hoch, runter. + '
+                                                                             '-: größer, kleiner.',
+ 'Whole map': 'Ganze Karte',
+ 'height': 'Höhe',
+ 'turn °': 'Drehung °'})
+MSG.update({})

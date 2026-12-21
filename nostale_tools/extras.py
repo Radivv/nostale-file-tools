@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.21.0": ['3D map: the open map in its own window with textures, light and fog - fly over it, click, drag, turn, lift, resize, copy, delete and add objects. Same map, same undo and same Save as the flat editor.',
+               'Fixed: "turn" on the map page turned objects the wrong way round in the game, and models saved as OBJ were mirrored.'],
     "3.20.0": ['Safer saving: the program asks before closing with unsaved changes, keeps a copy of them every three minutes (offered after a crash), checks every written file, and warns when something else wrote the file meanwhile.',
                'Fixed: a text edited in the Explorer could be overwritten by a later change in the database, and the other way round.'],
     "3.19.1": ['Fixed: map changes could be lost on saving when something else read the same file at that moment, or after changes were discarded or a mod pack was put on.'],

@@ -1237,7 +1237,7 @@ def test_model_views_obj_and_scene_diff(tmp_path):
     res = models.write_obj(str(tmp_path / "a.obj"), [("one", m, lambda p: (p[0] + 10, p[1], p[2]))],
                            lambda t: (1, 1, bytes([9, 8, 7, 255])), lambda w, h, p: b"PNG")
     text = (tmp_path / "a.obj").read_text()
-    assert res == {"vertices": 6, "triangles": 2, "textures": 1} and "v -9.0000 0.0000 -1.0000" in text
+    assert res == {"vertices": 6, "triangles": 2, "textures": 1} and "v 9.0000 0.0000 -1.0000" in text
     assert "map_Kd a_tex_5.png" in (tmp_path / "a.mtl").read_text() and (tmp_path / "a_tex_5.png").read_bytes() == b"PNG"
 
     class N:
@@ -1967,3 +1967,59 @@ def test_safety(tmp_path):
     assert safety.load(folder) is None
     assert safety.game_running('"NostaleClientX.exe","12","Console","1","900 K"\n')
     assert not safety.game_running('"explorer.exe","12","Console","1","900 K"\n')
+
+
+def test_map3d_turns_and_new_objects():
+    """An object turned by the program must turn the way the page and the game draw it (it once turned backwards)."""
+    import math
+    from nostale_tools import map3d
+    from tests import fakegame
+    sc = maps.Scene(fakegame.scene(1))
+    node, sib, chain = map3d.new_node(sc, 777, (-1, 0, -2, 1, 3, 2), 10, 0, 12, 2.0)
+    assert sc.model_key(node) == 777 and [round(v, 3) for v in node.pos] == [10, 0, 12] and node.scale == 2.0
+    sc.rotate_y(node, chain, 90)
+    row = map3d.obj_row(5, sc, node)
+    qx, qy, qz, qw = row[6:10]
+    assert abs(qx) < .001 and abs(qz) < .001 and abs(2 * math.atan2(qy, qw) - math.pi / 2) < .01   # +90 around y
+    from nostale_tools import models
+    x, y, z = models.rotate(node.quat, (1, 0, 0))
+    assert abs(x) < .01 and abs(z + 1) < .01                         # and the same in the model code
+    assert abs(maps.heading(node) - 90) < .1
+    again = maps.Scene(sc.to_bytes())                                # the file keeps it
+    assert any(again.model_key(t[0]) == 777 for t in again.objects())
+    assert len(again.objects()) == 31
+
+
+def test_map3d_server_is_private():
+    import http.client
+    from nostale_tools import map3d
+    seen = []
+
+    def ask(name, data):
+        seen.append((name, data))
+        if name == "bad":
+            raise ValueError("no")
+        if name == "none":
+            raise KeyError(name)
+        return "text/plain", b"hello"
+    srv = map3d.Server(ask)
+    try:
+        def get(path, method="GET", body=None, **head):
+            c = http.client.HTTPConnection("127.0.0.1", srv.port, timeout=10)
+            c.request(method, path, body, {k.capitalize(): v for k, v in head.items()})
+            r = c.getresponse()
+            return r.status, r.read(), dict(r.getheaders())
+        root = f"/{srv.token}/"
+        status, body, head = get(root)
+        assert status == 200 and body == b"hello" and "default-src 'self'" in head["Content-Security-Policy"]
+        n = len(seen)
+        assert get("/")[0] == 404 and get("/wrong/")[0] == 404
+        assert get(root, host="evil.example")[0] == 404                       # another name for this computer
+        assert get(root + "op", "POST", b"{}", origin="http://evil.example")[0] == 403
+        assert len(seen) == n                                                 # none of these reached the program
+        assert get(root + "op", "POST", b'{"a":1}', origin=f"http://127.0.0.1:{srv.port}")[0] == 200
+        assert seen[-1] == ("op", {"a": 1})
+        assert get(root + "bad")[:2] == (400, b"no") and get(root + "none")[0] == 404
+        assert get(root + "op", "POST", b"{oops")[0] == 400
+    finally:
+        srv.stop()

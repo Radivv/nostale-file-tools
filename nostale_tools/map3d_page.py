@@ -1,0 +1,223 @@
+"""The page of the 3D map (WebGL 2, no libraries, nothing loaded from the internet).  Written for this project."""
+
+WORDS = {
+    "title": "3D map", "loading": "Loading the map…", "nogl": "This browser cannot draw 3D (WebGL 2 is missing). "
+    "Try Edge or Chrome.", "lost": "The program was closed.", "view": "View", "game": "Like in the game", "top": "From above",
+    "fit": "Whole map", "layers": "Show", "tall": "Trees, poles and walls", "large": "Houses and rocks",
+    "small": "Small things", "flat": "Ground, water and paths", "effects": "Effects", "grid": "Walkable cells",
+    "marks": "Portals, monsters, NPCs", "light": "Light of the map", "fog": "Fog", "selected": "Selected",
+    "none": "Click an object on the map.", "height": "height", "turn": "turn °", "size": "size", "apply": "Apply",
+    "copy": "Copy", "delete": "Delete", "undo": "Undo", "save": "Save", "add": "Add objects",
+    "model": "Model number", "place": "Put it on the map", "placehint": "Click where it should stand. Esc stops.",
+    "thismap": "Models of this map", "favourites": "Favourites", "snap": "Snap to cells", "saved": "Saved.",
+    "notsaved": "Not saved yet", "mood": "Mood", "objects": "objects", "pickground": "Ground can be selected too",
+    "help": "Help", "same": "Select all of this model", "focus": "Go there",
+    "h1": "Left click: select. Ctrl + click: several. Ctrl + drag: select with a box.",
+    "h2": "Drag an object: move it. Shift + drag: up and down.",
+    "h3": "Drag the ground: move the view. Right drag: turn the view. Wheel: closer.",
+    "h4": "W A S D: fly. Q E: turn the object. R F: up, down. + -: larger, smaller.",
+    "h5": "Delete, Ctrl + D (copy), Ctrl + Z (undo), Ctrl + S (save), G (go there), Esc.",
+}
+
+PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>3D</title><style>
+:root{--bg:#121419;--p:#1b1e25;--f:#232731;--l:#2f3440;--t:#e8eaee;--d:#9aa1ad;--a:#d6aa4c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:13px "Segoe UI",system-ui,sans-serif;overflow:hidden}
+#w{display:flex;height:100%}#v{flex:1;position:relative;min-width:0}canvas#c{width:100%;height:100%;display:block;outline:none}
+#s{width:288px;background:var(--p);border-left:1px solid var(--l);overflow-y:auto;padding:14px}
+h1{font-size:16px;margin:0 0 2px;color:var(--a)}h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--d);margin:18px 0 6px;font-weight:600}
+button{background:var(--f);color:var(--t);border:0;padding:7px 10px;font:inherit;cursor:pointer;border-radius:3px}button:hover{background:var(--l)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a)}button.a{background:var(--a);color:#1a1406;font-weight:600}button:disabled{opacity:.45;cursor:default}
+.r{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}label.c{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
+.g{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px;align-items:center;color:var(--d)}
+input[type=number],input[type=text],select{width:100%;background:var(--f);border:1px solid var(--l);color:var(--t);padding:5px 6px;font:inherit;border-radius:3px}
+input[type=checkbox]{accent-color:var(--a)}#info{color:var(--d)}#toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:70%}
+#toast.on{opacity:1}#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);font-size:16px;color:var(--d);padding:20px;text-align:center}
+#pos{position:absolute;left:10px;bottom:8px;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}#box{position:absolute;border:1.5px dashed var(--a);display:none;pointer-events:none}
+#marks span{position:absolute;transform:translate(-50%,-100%);font-size:11px;padding:1px 5px;border-radius:3px;white-space:nowrap;pointer-events:none;background:#000a}
+#th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#th button{padding:0;aspect-ratio:1;position:relative;overflow:hidden}#th canvas{width:100%;height:100%;display:block}
+#th i{position:absolute;left:3px;bottom:2px;font:10px sans-serif;color:var(--d);text-shadow:0 0 3px #000}#help p{margin:4px 0;color:var(--d)}
+</style></head><body><div id="w"><div id="v"><canvas id="c" tabindex="0"></canvas><div id="marks"></div><div id="box"></div>
+<div id="pos"></div><div id="toast" role="status"></div><div id="load"></div></div><div id="s"></div></div><script>
+"use strict";
+const B=/*BOOT*/null,W=B.words,$=i=>document.getElementById(i),cv=$('c');
+document.title=W.title;$('load').textContent=W.loading;
+const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+if(!gl){$('load').textContent=W.nogl;throw new Error('no webgl2')}
+const el=(t,p,o)=>{const e=document.createElement(t);Object.assign(e,o||{});if(p)p.append(e);return e};
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
+/* ---- maths ---- */
+const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
+dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+norm:a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]}};
+function qmul(a,b){return[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]}
+function qrot(q,v){const u=[q[0],q[1],q[2]],t=V.mul(V.cross(u,v),2);return V.add(V.add(v,V.mul(t,q[3])),V.cross(u,t))}
+const heading=q=>Math.atan2(2*(q[0]*q[2]+q[3]*q[1]),1-2*(q[1]*q[1]+q[0]*q[0]))*180/Math.PI;
+function mmul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+function minv(m){const i=new Float32Array(16),a=m;let b=[a[0]*a[5]-a[1]*a[4],a[0]*a[6]-a[2]*a[4],a[0]*a[7]-a[3]*a[4],a[1]*a[6]-a[2]*a[5],a[1]*a[7]-a[3]*a[5],a[2]*a[7]-a[3]*a[6],a[8]*a[13]-a[9]*a[12],a[8]*a[14]-a[10]*a[12],a[8]*a[15]-a[11]*a[12],a[9]*a[14]-a[10]*a[13],a[9]*a[15]-a[11]*a[13],a[10]*a[15]-a[11]*a[14]];
+let d=b[0]*b[11]-b[1]*b[10]+b[2]*b[9]+b[3]*b[8]-b[4]*b[7]+b[5]*b[6];if(!d)return i;d=1/d;
+i[0]=(a[5]*b[11]-a[6]*b[10]+a[7]*b[9])*d;i[1]=(a[2]*b[10]-a[1]*b[11]-a[3]*b[9])*d;i[2]=(a[13]*b[5]-a[14]*b[4]+a[15]*b[3])*d;i[3]=(a[10]*b[4]-a[9]*b[5]-a[11]*b[3])*d;
+i[4]=(a[6]*b[8]-a[4]*b[11]-a[7]*b[7])*d;i[5]=(a[0]*b[11]-a[2]*b[8]+a[3]*b[7])*d;i[6]=(a[14]*b[2]-a[12]*b[5]-a[15]*b[1])*d;i[7]=(a[8]*b[5]-a[10]*b[2]+a[11]*b[1])*d;
+i[8]=(a[4]*b[10]-a[5]*b[8]+a[7]*b[6])*d;i[9]=(a[1]*b[8]-a[0]*b[10]-a[3]*b[6])*d;i[10]=(a[12]*b[4]-a[13]*b[2]+a[15]*b[0])*d;i[11]=(a[9]*b[2]-a[8]*b[4]-a[11]*b[0])*d;
+i[12]=(a[5]*b[7]-a[4]*b[9]-a[6]*b[6])*d;i[13]=(a[0]*b[9]-a[1]*b[7]+a[2]*b[6])*d;i[14]=(a[13]*b[1]-a[12]*b[3]-a[14]*b[0])*d;i[15]=(a[8]*b[3]-a[9]*b[1]+a[10]*b[0])*d;return i}
+const xf=(m,p)=>{const w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w,(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w,(m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14])/w,w]};
+/* ---- shaders ---- */
+const VS=`#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec2 t;
+layout(location=3) in vec4 ip;layout(location=4) in vec4 iq;layout(location=5) in vec4 ic;layout(location=6) in vec2 ii;
+uniform mat4 M;out vec3 N;out vec2 T;out vec4 C;out vec3 P;flat out vec2 I;
+vec3 r(vec4 q,vec3 v){vec3 a=2.*cross(q.xyz,v);return v+q.w*a+cross(q.xyz,a);}
+void main(){P=r(iq,p*ip.w)+ip.xyz;N=r(iq,n);T=t;C=ic;I=ii;gl_Position=M*vec4(P,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 N;in vec2 T;in vec4 C;in vec3 P;flat in vec2 I;uniform sampler2D X;uniform sampler2D G;
+uniform vec3 amb,sun,fogC,eye;uniform vec2 fog;uniform vec4 opt;uniform vec2 gs;uniform float fx;out vec4 o;
+void main(){vec4 x=texture(X,T);if(fx<.5&&x.a<.4)discard;if(fx>.5&&x.a<.02)discard;vec3 c=x.rgb*C.rgb;
+vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
+if(fx<.5){if(opt.x>.5){float l=max(dot(n,normalize(vec3(-.35,.85,.45))),0.);c*=min(amb+sun*(.32+.62*l),vec3(1.35));}
+else c*=.62+.42*max(dot(n,normalize(vec3(-.35,.85,.45))),0.);
+if(opt.z>.5&&n.y>.35){vec2 g=P.xz*2.;if(g.x>=0.&&g.y>=0.&&g.x<gs.x&&g.y<gs.y){int v=int(texelFetch(G,ivec2(g),0).r*255.+.5);
+vec2 e=abs(fract(g)-.5);float ln=step(.45,max(e.x,e.y))*.18;vec3 k=(v&1)==1?vec3(.95,.2,.16):(v&8)==8?vec3(.25,.85,.5):vec3(.95,.9,.7);
+c=mix(c,k,((v&1)==1?.42:(v&8)==8?.25:.1)+ln);}}
+if(opt.y>.5)c=mix(c,fogC,clamp((distance(P,eye)-fog.x)/max(fog.y-fog.x,.1),0.,1.));}
+if(I.y>.5)c=mix(c,vec3(1.,.72,.2),.45);if(I.y>1.5)c=mix(c,vec3(.4,.9,1.),.4);o=vec4(c,fx>.5?x.a*C.a:1.);}`;
+const PS=`#version 300 es
+precision highp float;in vec2 T;flat in vec2 I;in vec4 C;in vec3 P;in vec3 N;uniform sampler2D X;layout(location=0) out vec4 a;layout(location=1) out vec4 b;
+vec4 pk(float v){vec3 e=fract(v*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);return vec4(e,1.);}
+void main(){if(texture(X,T).a<.4)discard;float i=I.x;a=vec4(mod(i,256.),mod(floor(i/256.),256.),floor(i/65536.),255.)/255.;b=pk(min(gl_FragCoord.z,.9999999));}`;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);
+if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
+const main=prog(VS,FS),pick=prog(VS,PS);
+/* ---- data ---- */
+let S=null,O=new Map(),models=new Map(),rev=-1,sel=new Set(),cells=null,cellTex=null,ghost=null,placing=null,need=true,busy=0;
+const tex=new Map(),aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+const show={tall:1,large:1,small:1,flat:1,effects:1,grid:0,marks:1,light:0,fog:0};
+function texture(id){let t=tex.get(id);if(t)return t.t;t={t:gl.createTexture(),ok:false};tex.set(id,t);const h=Math.imul(id,2654435761)>>>8;
+gl.bindTexture(gl.TEXTURE_2D,t.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([110+(h&63),120+(h>>8&63),100+(h>>16&63),255]));
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+if(id>=0){busy++;const i=new Image();i.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);t.ok=true;busy--;need=true};i.onerror=()=>{busy--};i.src='tex/'+id}return t.t}
+async function loadModels(keys){keys=keys.filter(k=>!models.has(k));if(!keys.length)return;for(let a=0;a<keys.length;a+=40){const part=keys.slice(a,a+40);
+const r=await fetch('models/'+part.join(','));if(!r.ok)throw new Error(await r.text());const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(b,4+n),gl.STATIC_DRAW);
+for(const k of part){const m=meta[k];if(!m){models.set(k,null);continue}const vao=gl.createVertexArray(),ib=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);
+[[0,3,0],[1,3,12],[2,2,24]].forEach(([i,c,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,c,gl.FLOAT,false,32,o)});gl.bindBuffer(gl.ARRAY_BUFFER,ib);
+[[3,4,0],[4,4,16],[5,4,32],[6,2,48]].forEach(([i,c,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,c,gl.FLOAT,false,56,o);gl.vertexAttribDivisor(i,1)});gl.bindVertexArray(null);
+for(const p of m.parts)texture(p[0]);models.set(k,{...m,vao,ib,n:0,nfx:0,dirty:true})}$('load').textContent=W.loading+' '+Math.round(100*Math.min(1,(a+40)/keys.length))+'%'}}
+const row=r=>({id:r[0],m:r[1],k:r[2],p:[r[3],r[4],r[5]],q:[r[6],r[7],r[8],r[9]],s:r[10],c:[r[11]/255,r[12]/255,r[13]/255,r[14]/255],add:r[15]});
+const layerOf=o=>o.k===3?'effects':(S.shapes[o.m]||'small'),visible=o=>!!show[layerOf(o)];
+const dirtyModel=k=>{const m=models.get(k);if(m)m.dirty=true;need=true};
+const byModel=new Map();function regroup(){byModel.clear();for(const o of O.values()){let l=byModel.get(o.m);if(!l)byModel.set(o.m,l=[]);l.push(o)}for(const m of models.values())if(m)m.dirty=true;need=true}
+function fill(k,m){const l=(byModel.get(k)||[]).filter(visible);if(ghost&&ghost.m===k)l.push(ghost);l.sort((a,b)=>(a.k===3)-(b.k===3)||(a.add||0)-(b.add||0));const f=new Float32Array(l.length*14);
+l.forEach((o,i)=>f.set([...o.p,o.s,...o.q,...o.c,o.id,o===ghost?2:sel.has(o.id)?1:0],i*14));m.nfx=l.filter(o=>o.k===3).length;m.n=l.length-m.nfx;m.nadd=l.filter(o=>o.k===3&&o.add).length;
+m.data=f;gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);m.dirty=false}
+function instOff(m,first){gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);[[3,4,0],[4,4,16],[5,4,32],[6,2,48]].forEach(([i,c,o])=>gl.vertexAttribPointer(i,c,gl.FLOAT,false,56,first*56+o))}
+/* ---- camera ---- */
+const cam={t:[40,0,40],d:60,y:0,x:.85};let eye=[0,0,0],MVP=new Float32Array(16),INV=new Float32Array(16);
+function camera(w,h){const cp=Math.cos(cam.x),f=[cp*Math.sin(cam.y),Math.sin(cam.x),cp*Math.cos(cam.y)];eye=V.add(cam.t,V.mul(f,cam.d));
+const r=V.norm(V.cross(cam.x>1.569?[0,0,-1]:[0,1,0],f)),R=cam.x>1.55?[Math.cos(cam.y),0,-Math.sin(cam.y)]:r,u=V.cross(f,R),n=Math.max(.05,cam.d*.02),fr=Math.max(400,cam.d*6),t=1/Math.tan(.39);
+const vw=new Float32Array([R[0],u[0],f[0],0,R[1],u[1],f[1],0,R[2],u[2],f[2],0,-V.dot(R,eye),-V.dot(u,eye),-V.dot(f,eye),1]);
+const pr=new Float32Array([t*h/w,0,0,0,0,t,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]);MVP=mmul(pr,vw);INV=minv(MVP);cam.r=R}
+function ray(mx,my){const x=mx/cv.clientWidth*2-1,y=1-my/cv.clientHeight*2,a=xf(INV,[x,y,-1]),b=xf(INV,[x,y,1]);return[a,V.norm(V.sub(b,a))]}
+function onPlane(mx,my,h){const[a,d]=ray(mx,my);if(Math.abs(d[1])<1e-5)return null;const k=(h-a[1])/d[1];return k>0&&k<5000?V.add(a,V.mul(d,k)):null}
+/* ---- drawing ---- */
+function drawAll(P,picking){gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.M,false,MVP);gl.uniform1i(P.u.X,0);gl.activeTexture(gl.TEXTURE0);
+for(const[k,m]of models){if(!m)continue;if(m.dirty)fill(k,m);if(!m.n)continue;gl.bindVertexArray(m.vao);instOff(m,0);for(const p of m.parts){gl.bindTexture(gl.TEXTURE_2D,texture(p[0]));gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],m.n)}}}
+function draw(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(2,cv.clientWidth*dpr|0),h=Math.max(2,cv.clientHeight*dpr|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+camera(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);const bg=show.fog?S.fogColor.map(v=>v/255):[.07,.08,.1];gl.clearColor(...bg,1);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.useProgram(main.p);const u=main.u;gl.uniform3fv(u.amb,S.ambient.map(v=>v/255));gl.uniform3fv(u.sun,S.sun.map(v=>v/255));gl.uniform3fv(u.fogC,S.fogColor.map(v=>v/255));gl.uniform2fv(u.fog,S.fog);gl.uniform3fv(u.eye,eye);
+gl.uniform4f(u.opt,show.light,show.fog,show.grid&&cellTex?1:0,0);gl.uniform2fv(u.gs,S.cells||[0,0]);gl.uniform1i(u.G,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,cellTex||texture(-1));gl.uniform1f(u.fx,0);drawAll(main);
+gl.uniform1f(u.fx,1);gl.enable(gl.BLEND);gl.depthMask(false);for(const m of models.values()){if(!m||!m.nfx)continue;gl.bindVertexArray(m.vao);
+for(const[first,n,dst]of[[m.n,m.nfx-m.nadd,gl.ONE_MINUS_SRC_ALPHA],[m.n+m.nfx-m.nadd,m.nadd,gl.ONE]])if(n){instOff(m,first);gl.blendFunc(gl.SRC_ALPHA,dst);for(const p of m.parts){const x=texture(p[0]);if(!tex.get(p[0]).ok)continue;gl.bindTexture(gl.TEXTURE_2D,x);gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],n)}}}
+gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);marks()}
+/* ---- what is under the mouse ---- */
+let pf=null;function pickAt(mx,my){const w=cv.width,h=cv.height;if(!pf||pf.w!==w||pf.h!==h){if(pf){gl.deleteFramebuffer(pf.f);gl.deleteTexture(pf.a);gl.deleteTexture(pf.b);gl.deleteRenderbuffer(pf.d)}pf={w,h,f:gl.createFramebuffer(),a:gl.createTexture(),b:gl.createTexture(),d:gl.createRenderbuffer()};
+gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);[pf.a,pf.b].forEach((t,i)=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,w,h);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0)});
+gl.bindRenderbuffer(gl.RENDERBUFFER,pf.d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pf.d);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1])}
+camera(w,h);const x=Math.min(w-1,mx/cv.clientWidth*w|0),y=Math.max(0,h-1-(my/cv.clientHeight*h|0));gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);gl.viewport(0,0,w,h);gl.enable(gl.SCISSOR_TEST);gl.scissor(x,y,1,1);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);
+gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const g=ghost;if(g){ghost=null;dirtyModel(g.m)}drawAll(pick,true);if(g){ghost=g;dirtyModel(g.m)}const a=new Uint8Array(4),b=new Uint8Array(4);
+gl.readBuffer(gl.COLOR_ATTACHMENT0);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);gl.readBuffer(gl.COLOR_ATTACHMENT1);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.disable(gl.SCISSOR_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);need=true;
+const id=a[0]+a[1]*256+a[2]*65536;if(!id)return{id:0,at:onPlane(mx,my,0)};const z=b[0]/255+b[1]/65025+b[2]/16581375;const q=xf(INV,[(x+.5)/w*2-1,(y+.5)/h*2-1,z*2-1]);return{id,at:q.slice(0,3)}}
+/* ---- changes ---- */
+let working=0;async function op(d){if(Object.keys(pend).length&&d.op!=='adjust'&&d.op!=='select'){clearTimeout(pendT);await flush()}working++;try{const r=await fetch('op',{method:'POST',body:JSON.stringify({map:S.map,ids:[...sel],...d})});if(!r.ok){toast(await r.text());await load();return null}
+const j=await r.json();rev=j.rev;S.dirty=j.dirty;if(j.reload){await load(true);return j}if(j.light)Object.assign(S,{ambient:j.light.ambient,sun:j.light.sun,fogColor:j.light.fogColor,fog:j.light.fog});
+if(j.gone)for(const i of j.gone){O.delete(i);sel.delete(i)}if(j.changed){if(j.added)sel=new Set(j.changed.map(r=>r[0]));for(const r of j.changed)O.set(r[0],row(r));await loadModels([...new Set(j.changed.map(r=>r[1]))]);regroup()}
+need=true;panel();return j}catch(e){toast(W.lost);return null}finally{working--}}
+async function load(keep){const r=await fetch('scene');if(!r.ok){$('load').textContent=await r.text();$('load').style.display='flex';return}const j=await r.json(),other=!S||S.map!==j.map;S=j;rev=j.rev;O=new Map(j.objects.map(r=>[r[0],row(r)]));
+sel=new Set(keep&&!other?[...sel].filter(i=>O.has(i)):j.selected);if(!keep||other)$('load').style.display=other?'flex':$('load').style.display;await loadModels([...new Set(j.objects.map(r=>r[1]))]);
+if(j.cells){const c=new Uint8Array(await(await fetch('cells')).arrayBuffer());cells=c;cellTex=cellTex||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,cellTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,j.cells[0],j.cells[1],0,gl.RED,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)}
+if(other){thumbs=null;view('game')}regroup();$('load').style.display='none';side();panel()}
+/* ---- views ---- */
+function area(){const c=S.cells;return c?[0,0,c[0]/2,c[1]/2]:[S.bounds[0],S.bounds[2],S.bounds[3],S.bounds[5]]}
+function view(w){const[a,b,c,d]=area(),ctr=[(a+c)/2,0,(b+d)/2];if(w==='fit'){cam.t=ctr;cam.d=Math.max(c-a,d-b)*1.15;cam.x=.95;cam.y=0}else if(w==='top'){cam.t=[cam.t[0],0,cam.t[2]];if(cam.d<30)cam.d=60;cam.x=1.5707;cam.y=0}
+else{cam.t=[...ctr];cam.d=34;cam.x=.79;cam.y=0;const p=S.selected&&O.get(S.selected[0]);if(p)cam.t=[...p.p]}need=true}
+function focus(){const l=[...sel].map(i=>O.get(i)).filter(Boolean);if(!l.length)return;cam.t=V.mul(l.reduce((s,o)=>V.add(s,o.p),[0,0,0]),1/l.length);cam.d=Math.min(cam.d,24);need=true}
+const names={portals:'#7cc4ff',monsters:'#ff8f7a',npcs:'#5fd38a'};function marks(){const box=$('marks');if(!show.marks||!S.marks.length){if(box.firstChild)box.replaceChildren();return}const w=cv.clientWidth,h=cv.clientHeight,l=[];
+for(const m of S.marks){const y=m[4]===undefined?(m[4]=ground(m[1],m[2])):m[4],q=xf(MVP,[m[1],y+1,m[2]]);if(q[3]>0&&Math.abs(q[0])<1&&Math.abs(q[1])<1)l.push([q[3],q,m])}l.sort((a,b)=>a[0]-b[0]);l.length=Math.min(l.length,120);
+while(box.children.length<l.length)el('span',box);while(box.children.length>l.length)box.lastChild.remove();l.forEach(([d,q,m],i)=>{const e=box.children[i];e.style.left=(q[0]+1)/2*w+'px';e.style.top=(1-q[1])/2*h+'px';e.style.color=names[m[0]]||'#fff';if(e.textContent!==m[3])e.textContent=m[3]})}
+function ground(x,z){let b=null,bd=1e9;for(const o of O.values())if(o.k!==3&&S.shapes[o.m]==='small'){const d=(o.p[0]-x)**2+(o.p[2]-z)**2;if(d<bd){bd=d;b=o.p[1]}}return b===null?0:b}
+/* ---- side panel ---- */
+let P={},thumbs=null;function side(){const s=$('s');s.replaceChildren();P={};el('h1',s,{textContent:W.title});P.name=el('div',s,{id:'info',textContent:S.name});
+let r=el('div',s,{className:'r'});P.save=el('button',r,{className:'a',textContent:W.save,onclick:save});el('button',r,{textContent:W.undo,onclick:()=>op({op:'undo'})});
+el('h2',s,{textContent:W.view});r=el('div',s,{className:'r'});for(const v of['game','top','fit'])el('button',r,{textContent:W[v],onclick:()=>view(v)});
+el('h2',s,{textContent:W.selected});P.none=el('div',s,{textContent:W.none});P.box=el('div',s);P.what=el('div',P.box);const g=el('div',P.box,{className:'g'});P.in={};
+for(const[k,t]of[['x','x'],['z','z'],['y',W.height],['deg',W.turn],['scale',W.size]]){const i='f_'+k;el('label',g,{textContent:t,htmlFor:i});P.in[k]=el('input',g,{type:'number',step:k==='deg'?5:.1,id:i,onkeydown:e=>{if(e.key==='Enter')applyForm()}})}
+r=el('div',P.box,{className:'r'});P.apply=el('button',r,{textContent:W.apply,onclick:applyForm});el('button',r,{textContent:'⟲ 15°',onclick:()=>op({op:'turn',deg:15})});el('button',r,{textContent:'⟳ 15°',onclick:()=>op({op:'turn',deg:-15})});
+r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.copy,onclick:copy});el('button',r,{textContent:W.delete,onclick:()=>op({op:'delete'})});el('button',r,{textContent:W.focus,onclick:focus});r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.same,onclick:same});
+el('h2',s,{textContent:W.add});r=el('div',s,{className:'r'});r.style.flexWrap='nowrap';P.num=el('input',r,{type:'number',placeholder:W.model,ariaLabel:W.model});el('button',r,{textContent:W.place,onclick:()=>P.num.value&&place(+P.num.value)}).style.whiteSpace='nowrap';
+if(S.palette.length){r=el('div',s,{className:'r'});for(const[n,m]of S.palette)el('button',r,{textContent:'★ '+n,onclick:()=>place(m)})}const d=el('details',s);el('summary',d,{textContent:W.thismap}).style.cursor='pointer';P.th=el('div',d,{id:'th'});d.ontoggle=()=>d.open&&drawThumbs();
+el('h2',s,{textContent:W.layers});const chk=(k,obj,f)=>{const l=el('label',s,{className:'c'});el('input',l,{type:'checkbox',checked:!!obj[k],onchange:e=>{obj[k]=e.target.checked?1:0;(f||regroup)()}});el('span',l,{textContent:W[k]})};
+for(const k of Object.keys(show))chk(k,show);chk('snap',opt,()=>{});chk('pickground',opt,()=>{});
+el('h2',s,{textContent:W.mood});const m=el('select',s,{ariaLabel:W.mood,onchange:e=>{if(e.target.value){show.light=show.fog=1;op({op:'light',mood:e.target.value}).then(side).then(panel)}}});el('option',m,{value:'',textContent:'—'});for(const[k,v]of Object.entries(B.moods))el('option',m,{value:k,textContent:v});
+el('h2',s,{textContent:W.help});const h=el('div',s,{id:'help'});for(const k of['h1','h2','h3','h4','h5'])el('p',h,{textContent:W[k]})}
+const opt={snap:0,pickground:0},f3=v=>+v.toFixed(3);
+function panel(){if(!P.box)return;const l=[...sel].map(i=>O.get(i)).filter(Boolean);P.none.style.display=l.length?'none':'';P.box.style.display=l.length?'':'none';P.save.textContent=W.save+(S.dirty?' ●':'');P.save.title=S.dirty?W.notsaved:'';
+if(!l.length)return;const o=l[0],one=l.length===1;P.what.textContent=one?`${W.model}: ${o.m}`:`${l.length} ${W.objects}`;for(const[k,v]of[['x',o.p[0]],['y',o.p[1]],['z',o.p[2]],['deg',heading(o.q)],['scale',o.s]]){P.in[k].value=one?f3(v):'';P.in[k].disabled=!one||(k==='scale'&&o.k===1)}P.apply.disabled=!one}
+function applyForm(){const d={op:'set'};for(const k in P.in)if(!P.in[k].disabled&&P.in[k].value!=='')d[k]=+P.in[k].value;op(d)}
+function same(){const o=O.get([...sel][0]);if(o)select([...O.values()].filter(x=>x.m===o.m).map(x=>x.id))}
+function select(ids){for(const i of sel)dirtyModel((O.get(i)||{}).m);sel=new Set(ids);for(const i of sel)dirtyModel((O.get(i)||{}).m);panel();need=true;op({op:'select'})}
+const copy=()=>sel.size&&op({op:'copy',dx:1,dz:1});async function save(){const j=await op({op:'save'});if(j&&j.saved)toast(W.saved)}
+async function place(m){await loadModels([m]);if(!models.get(m)){toast(W.model+' '+m+' ?');return}stopPlace();placing=m;const b=models.get(m).box,l=byModel.get(m)||[],sz=l.length?l[0].s:Math.min(1,8/Math.max(b[3]-b[0],b[4]-b[1],b[5]-b[2],.01));ghost={id:0,m,k:2,p:[...cam.t],q:[0,0,0,1],s:sz,c:[1,1,1,1]};dirtyModel(m);toast(W.placehint);cv.focus()}
+function stopPlace(){if(ghost){const m=ghost.m;ghost=null;dirtyModel(m)}placing=null}
+function drawThumbs(){if(thumbs===S.map)return;thumbs=S.map;P.th.replaceChildren();const n=192,f=gl.createFramebuffer(),t=gl.createTexture(),d=gl.createRenderbuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,n,n);gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,n,n);
+gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
+const keep={...cam,t:[...cam.t]},px=new Uint8Array(n*n*4),keys=[...byModel.keys()].filter(k=>models.get(k)).sort((a,b)=>byModel.get(b).length-byModel.get(a).length);
+for(const k of keys){const m=models.get(k),b=m.box,c=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2],R=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2||1;Object.assign(cam,{t:c,d:R*2.6,y:.6,x:.5});camera(1,1);gl.viewport(0,0,n,n);gl.clearColor(.137,.153,.192,1);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.useProgram(main.p);gl.uniformMatrix4fv(main.u.M,false,MVP);gl.uniform4f(main.u.opt,0,0,0,0);gl.uniform1f(main.u.fx,0);gl.uniform1i(main.u.X,0);gl.activeTexture(gl.TEXTURE0);gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,0,1,0,0,0,1,1,1,1,1,0,0]),gl.DYNAMIC_DRAW);instOff(m,0);
+for(const p of m.parts){gl.bindTexture(gl.TEXTURE_2D,texture(p[0]));gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],1)}m.dirty=true;gl.readPixels(0,0,n,n,gl.RGBA,gl.UNSIGNED_BYTE,px);const btn=el('button',P.th,{title:`${W.model} ${k}`,onclick:()=>place(k)}),c2=el('canvas',btn,{width:n,height:n}),g=c2.getContext('2d'),im=g.createImageData(n,n);
+for(let y=0;y<n;y++)im.data.set(px.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);g.putImageData(im,0,0);el('i',btn,{textContent:k})}Object.assign(cam,keep);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(t);gl.deleteRenderbuffer(d);need=true}
+/* ---- mouse and keys ---- */
+let drag=null;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{if(!S)return;cv.focus();cv.setPointerCapture(e.pointerId);const[x,y]=at(e);
+if(e.button===2){drag={t:'turn',x,y};return}if(e.button===1){e.preventDefault();drag={t:'pan',x,y,h:cam.t[1]};return}
+if(placing!==null){const h=pickAt(x,y),p=h.at;if(p){const q=opt.snap?[Math.round(p[0]*2)/2,p[1],Math.round(p[2]*2)/2]:p;op({op:'add',ids:[],model:placing,x:q[0],y:q[1],z:q[2],scale:ghost.s})}return}
+const h=pickAt(x,y),o=O.get(h.id),thing=o&&(S.shapes[o.m]!=='flat'||opt.pickground);
+if(e.ctrlKey||e.metaKey){drag={t:'box',x,y,hit:thing?o.id:0};return}
+if(thing){if(!sel.has(o.id))select([o.id]);drag={t:'move',x,y,h:h.at[1],from:h.at,start:[...sel].map(i=>[i,[...O.get(i).p]]),up:e.shiftKey,d:[0,0,0]}}else drag={t:'pan',x,y,h:h.at?h.at[1]:0,click:true}});
+cv.addEventListener('pointermove',e=>{if(!S)return;const[x,y]=at(e);if(!drag){if(placing!==null&&!moveT){moveT=requestAnimationFrame(()=>{moveT=0;if(placing===null)return;const h=pickAt(x,y);if(h.at&&ghost){ghost.p=opt.snap?[Math.round(h.at[0]*2)/2,h.at[1],Math.round(h.at[2]*2)/2]:h.at;dirtyModel(ghost.m)}})}
+camera(cv.width,cv.height);const p=onPlane(x,y,cam.t[1]);$('pos').textContent=p?`${Math.floor(p[0]*2)}, ${Math.floor(p[2]*2)}`:'';return}
+const dx=x-drag.x,dy=y-drag.y;if(drag.t==='turn'){cam.y-=dx*.006;cam.x=Math.min(1.5707,Math.max(.05,cam.x+dy*.006));drag.x=x;drag.y=y}
+else if(drag.t==='pan'){camera(cv.width,cv.height);const a=onPlane(drag.x,drag.y,drag.h),b=onPlane(x,y,drag.h);if(Math.abs(dx)+Math.abs(dy)>3)drag.click=false;if(a&&b&&Math.hypot(a[0]-b[0],a[2]-b[2])<cam.d*3)cam.t=V.add(cam.t,[a[0]-b[0],0,a[2]-b[2]]);drag.x=x;drag.y=y}
+else if(drag.t==='move'){if(!drag.on&&Math.abs(dx)+Math.abs(dy)<4)return;drag.on=true;camera(cv.width,cv.height);let d;if(drag.up)d=[0,-dy*cam.d*.0017,0];else{const b=onPlane(x,y,drag.h);if(!b)return;d=[b[0]-drag.from[0],0,b[2]-drag.from[2]]}
+if(opt.snap){const p=drag.start[0][1];d=drag.up?[0,Math.round(d[1]*4)/4,0]:[Math.round((p[0]+d[0])*2)/2-p[0],0,Math.round((p[2]+d[2])*2)/2-p[2]]}drag.d=d;for(const[i,p]of drag.start){const o=O.get(i);if(o){o.p=V.add(p,d);dirtyModel(o.m)}}panel()}
+else if(drag.t==='box'){const b=$('box').style;b.display='block';b.left=Math.min(x,drag.x)+'px';b.top=Math.min(y,drag.y)+'px';b.width=Math.abs(dx)+'px';b.height=Math.abs(dy)+'px'}need=true});let moveT=0;
+cv.addEventListener('pointerup',e=>{const g=drag;drag=null;$('box').style.display='none';if(!g)return;const[x,y]=at(e);
+if(g.t==='move'&&g.on)op({op:'move',dx:g.d[0],dy:g.d[1],dz:g.d[2]});else if(g.t==='pan'&&g.click&&sel.size)select([]);
+else if(g.t==='box'){if(Math.abs(x-g.x)+Math.abs(y-g.y)<5){if(g.hit){const s=new Set(sel);s.has(g.hit)?s.delete(g.hit):s.add(g.hit);select([...s])}}else{const w=cv.clientWidth,h=cv.clientHeight,a=Math.min(x,g.x),b=Math.max(x,g.x),c=Math.min(y,g.y),d=Math.max(y,g.y),l=[];
+for(const o of O.values()){if(!visible(o)||(S.shapes[o.m]==='flat'&&!opt.pickground))continue;const q=xf(MVP,o.p),px=(q[0]+1)/2*w,py=(1-q[1])/2*h;if(q[3]>0&&px>=a&&px<=b&&py>=c&&py<=d)l.push(o.id)}select(l);toast(l.length+' '+W.objects)}}});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(!S)return;const[x,y]=at(e);camera(cv.width,cv.height);const a=onPlane(x,y,cam.t[1]),k=Math.exp(Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),120)*.0014);cam.d=Math.min(600,Math.max(1.5,cam.d*k));camera(cv.width,cv.height);const b=onPlane(x,y,cam.t[1]);if(a&&b&&Math.hypot(a[0]-b[0],a[2]-b[2])<cam.d)cam.t=V.add(cam.t,[a[0]-b[0],0,a[2]-b[2]]);need=true},{passive:false});
+const keys=new Set();let pend={},pendT=0;function later(k,v){/* several quick presses become one step to undo */if(k==='k')pend.k=(pend.k||1)*v;else pend[k]=(pend[k]||0)+v;const l=[...sel].map(i=>O.get(i)).filter(Boolean),c=V.mul(l.reduce((s,o)=>V.add(s,o.p),[0,0,0]),1/l.length);
+for(const o of l){if(k==='dy')o.p[1]+=v;else if(k==='k'){if(o.k>1)o.s*=v}else{const r=v*Math.PI/360,q=[0,Math.sin(r),0,Math.cos(r)];o.q=qmul(q,o.q);o.p=V.add(c,qrot(q,V.sub(o.p,c)))}dirtyModel(o.m)}panel();clearTimeout(pendT);pendT=setTimeout(flush,350)}
+async function flush(){const p=pend;pend={};if(p.deg||p.dy||p.k)await op({op:'adjust',...p})}
+addEventListener('keydown',e=>{if(!S||/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(c){if(k==='z'){e.preventDefault();op({op:'undo'})}else if(k==='s'){e.preventDefault();save()}else if(k==='d'){e.preventDefault();copy()}return}
+if('wasd'.includes(k)||k.startsWith('arrow')){keys.add({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k);need=true;e.preventDefault()}else if(k==='escape'){if(placing!==null)stopPlace();else select([])}else if(k==='g')focus();
+else if(ghost&&(k==='+'||k==='='||k==='-')){ghost.s*=k==='-'?1/1.1:1.1;dirtyModel(ghost.m)}else if(sel.size){if(k==='delete'||k==='backspace')op({op:'delete'});else if(k==='q')later('deg',5);else if(k==='e')later('deg',-5);else if(k==='r')later('dy',.1);else if(k==='f')later('dy',-.1);else if(k==='+'||k==='=')later('k',1.05);else if(k==='-')later('k',1/1.05)}});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k)});addEventListener('blur',()=>keys.clear());addEventListener('resize',()=>need=true);
+let last=0;function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(S&&keys.size){const v=cam.d*.9*dt,f=[-Math.sin(cam.y),0,-Math.cos(cam.y)],r=[Math.cos(cam.y),0,-Math.sin(cam.y)];let m=[0,0,0];if(keys.has('w'))m=V.add(m,f);if(keys.has('s'))m=V.sub(m,f);if(keys.has('d'))m=V.add(m,r);if(keys.has('a'))m=V.sub(m,r);cam.t=V.add(cam.t,V.mul(m,v));need=true}
+if(S&&need){need=false;draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+let fails=0;setInterval(async()=>{if(!S||drag||working||Object.keys(pend).length)return;try{const j=await(await fetch('rev')).json();fails=0;if(drag||working||Object.keys(pend).length)return;if(j.map!==S.map||j.rev!==rev)await load(j.map===S.map);else if(j.dirty!==S.dirty){S.dirty=j.dirty;panel()}}catch(e){if(++fails===3)toast(W.lost)}},1000);
+window.T3={get S(){return S},get O(){return O},get sel(){return sel},get busy(){return busy},cam,show,op,select,place,view,pickAt,draw:()=>{need=false;draw()},redraw:()=>{need=true},xy:p=>{camera(cv.width,cv.height);const q=xf(MVP,p);return[(q[0]+1)/2*cv.clientWidth,(1-q[1])/2*cv.clientHeight]}};
+load().catch(e=>{$('load').textContent=String(e)});
+</script></body></html>"""

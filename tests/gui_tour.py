@@ -12,7 +12,7 @@ import tempfile
 import time
 import traceback
 
-faulthandler.dump_traceback_later(900, exit=True)
+faulthandler.dump_traceback_later(420, exit=True)
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 os.environ["NOSTALE_TOOLS_LANG"] = LANG
 HOME = tempfile.mkdtemp()
@@ -49,6 +49,7 @@ simpledialog.askfloat = lambda *a, **k: k.get("initialvalue") or 1.0
 simpledialog.askstring = lambda *a, **k: k.get("initialvalue")
 colorchooser.askcolor = lambda *a, **k: (None, None)
 webbrowser.open = lambda *a, **k: True
+tk.Menu.tk_popup = lambda self, *a, **k: None                  # on Windows a menu waits until somebody clicks
 for box in ("showinfo", "showerror", "showwarning", "askyesno", "askokcancel", "askyesnocancel"):
     setattr(messagebox, box, lambda t=None, m=None, box=box, **k: (boxes.append((box, t, m)), answers.get(box, True))[1])
 
@@ -88,7 +89,7 @@ def step(name: str, fn):
 
 
 def check(name: str, ok) -> None:
-    print(("ok    " if ok else "WRONG ") + name)
+    print(("ok    " if ok else "WRONG ") + name, flush=True)
     if not ok:
         errors.append("wrong: " + name)
 
@@ -235,7 +236,42 @@ def safety_tests():
     check("no working copy left", safety.load(safety.store(gui.CACHE, DATA)) is None)
 
 
+def map3d_test():
+    """The 3D map: asks its server what the page asks, from a second thread as the page does."""
+    import json
+    import threading
+    import urllib.request
+    app.show("maps")
+    app.map_open(1)
+    url = app.open_map3d(browser=False)
+    got = {}
+
+    def ask(name, data=None):
+        box = {}
+
+        def run():
+            try:
+                body = json.dumps(data).encode() if data is not None else None
+                box["r"] = urllib.request.urlopen(url + name, body, timeout=20).read()
+            except Exception as e:  # noqa: BLE001
+                box["r"] = e
+        threading.Thread(target=run, daemon=True).start()
+        spin(lambda: "r" in box)
+        got[name] = box.get("r")
+        return box.get("r")
+    check("3D page", isinstance(ask(""), bytes) and b"BOOT" not in got[""])
+    scene = json.loads(ask("scene"))
+    check("3D scene", scene["map"] == 1 and len(scene["objects"]) == len(app.mp_scene.objects()))
+    row = scene["objects"][0]
+    check("3D models", isinstance(ask(f"models/{row[1]}"), bytes))
+    r = json.loads(ask("op", {"op": "move", "map": 1, "ids": [row[0]], "dx": 2, "dz": 0}))
+    check("3D move", abs(r["changed"][0][3] - row[3] - 2) < 0.01 and r["dirty"])
+    r = json.loads(ask("op", {"op": "undo", "map": 1}))
+    check("3D undo", r["reload"] and abs(app.mp_scene.objects()[0][0].pos[0] - row[3]) < 0.01)
+
+
 step("tour", tour)
+step("3D map", map3d_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:
     print("\n" + e)

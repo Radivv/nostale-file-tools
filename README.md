@@ -92,6 +92,9 @@ the terms of service.
 - **Program**: recent folders, working copy of the client, read-only mode, light colours, shortcuts, update check.
 - **3D models and OBJ export**: turn the models of the maps with the mouse, browse them in a catalogue, and
   export one model or a whole map as Wavefront OBJ with textures.
+- **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
+  drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
+  in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.
 - **Map editor extras**: map picture under the objects, several objects at once, ruler, snapping, scatter,
   model swap, compare two versions of a map, atlas of all maps.
 - **After a game update**: notices when an update or the launcher replaced files you had changed, shows what

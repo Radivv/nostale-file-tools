@@ -124,7 +124,7 @@ class ToolsMixin:
         self._menu(widget, [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS])
 
     def maps_menu(self, widget) -> None:
-        self._menu(widget, [("Selected objects", [("Turn together…", self.map_turn_group),
+        self._menu(widget, [("3D map…", self.open_map3d), ("Selected objects", [("Turn together…", self.map_turn_group),
                                                   ("Line up…", self.map_line_up),
                                                   ("Scatter copies of the object…", self.map_scatter)]),
                             ("Favourite objects…", self.open_palette), ("Show only a part…", self.map_show_layer),
@@ -561,7 +561,7 @@ class ToolsMixin:
         """(w, h, RGBA, origin) of a scene drawn from its 3D models and textures; files that are missing
         leave flat colours.  Slow (pure Python): run it in the background."""
         from . import models
-        folder = self.game_dir.get()
+        folder = self.game_path
         look = getattr(self, "_model_lookup", None) or zlibnos.Lookup()
         self._model_lookup = look
         geo = sorted(f for f in os.listdir(folder) if re.match(r"NStgData[0-9A-F]+\.NOS$", f, re.I))

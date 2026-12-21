@@ -6631,3 +6631,58 @@ MSG.update({'Last time the program closed without saving. These changes from {} 
  '{} files with unsaved changes are back - look them over and press Save': '{} fichiers avec modifications '
                                                                            'non enregistrées sont revenus - '
                                                                            'vérifiez-les et enregistrez'})
+
+UI.update({'3D map': 'Carte 3D',
+ '3D map…': 'Carte 3D…',
+ 'Add objects': 'Ajouter des objets',
+ 'Click an object on the map.': 'Cliquez sur un objet de la carte.',
+ 'Click where it should stand. Esc stops.': 'Cliquez où il doit se trouver. Échap termine.',
+ 'Delete, Ctrl + D (copy), Ctrl + Z (undo), Ctrl + S (save), G (go there), Esc.': 'Suppr, Ctrl + D (copier), '
+                                                                                  'Ctrl + Z (annuler), Ctrl '
+                                                                                  '+ S (enregistrer), G (y '
+                                                                                  'aller), Échap.',
+ 'Drag an object: move it. Shift + drag: up and down.': 'Glisser un objet : le déplacer. Maj + glisser : '
+                                                        'monter et descendre.',
+ 'Drag the ground: move the view. Right drag: turn the view. Wheel: closer.': 'Glisser le sol : déplacer la '
+                                                                              'vue. Glisser à droite : '
+                                                                              'tourner la vue. Molette : '
+                                                                              'approcher.',
+ 'Favourites': 'Favoris',
+ 'From above': 'Vue de dessus',
+ 'Go there': 'Y aller',
+ 'Ground can be selected too': 'Le sol est aussi sélectionnable',
+ 'Help': 'Aide',
+ 'Left click: select. Ctrl + click: several. Ctrl + drag: select with a box.': 'Clic gauche : sélectionner. '
+                                                                               'Ctrl + clic : plusieurs. '
+                                                                               'Ctrl + glisser : cadre de '
+                                                                               'sélection.',
+ 'Light of the map': 'Lumière de la carte',
+ 'Like in the game': 'Comme dans le jeu',
+ 'Loading the map…': 'Chargement de la carte…',
+ 'Model number': 'Numéro du modèle',
+ 'Models of this map': 'Modèles de cette carte',
+ 'Mood': 'Ambiance',
+ 'Not saved yet': 'Pas encore enregistré',
+ 'Portals, monsters, NPCs': 'Portails, monstres, PNJ',
+ 'Put it on the map': 'Placer sur la carte',
+ 'Saved.': 'Enregistré.',
+ 'Select all of this model': 'Tout sélectionner de ce modèle',
+ 'Selected': 'Sélection',
+ 'Snap to cells': 'Aligner sur les cases',
+ 'The 3D map opens in its own window. Changes there and here are the same map.': "La carte 3D s'ouvre dans "
+                                                                                 'sa propre fenêtre. Les '
+                                                                                 'changements là-bas et ici '
+                                                                                 'concernent la même carte.',
+ 'The program was closed.': 'Le programme a été fermé.',
+ 'This browser cannot draw 3D (WebGL 2 is missing). Try Edge or Chrome.': 'Ce navigateur ne peut pas '
+                                                                          'dessiner en 3D (WebGL 2 manque). '
+                                                                          'Essayez Edge ou Chrome.',
+ 'View': 'Vue',
+ 'W A S D: fly. Q E: turn the object. R F: up, down. + -: larger, smaller.': 'W A S D : voler. Q E : tourner '
+                                                                             "l'objet. R F : monter, "
+                                                                             'descendre. + - : plus grand, '
+                                                                             'plus petit.',
+ 'Whole map': 'Carte entière',
+ 'height': 'hauteur',
+ 'turn °': 'rotation °'})
+MSG.update({})

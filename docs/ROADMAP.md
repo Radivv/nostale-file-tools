@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.20.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.21.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -15,7 +15,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 
 1. ✅ **Bezpieczeństwo zmian**: szukanie innych miejsc, gdzie zmiana może przepaść przy zapisie; autozapis kopii roboczej (153),
    ostrzeżenie przy uruchomionej grze (159), automatyczny klikacz całego programu (6), testowe pliki gry zrobione od zera (7).
-2. **Mapa w 3D z edycją** (92): cała mapa jako scena 3D z teksturami i kamerą (obrót, przesuwanie, zbliżanie, lot po mapie),
+2. ✅ **Mapa w 3D z edycją** (92): cała mapa jako scena 3D z teksturami i kamerą (obrót, przesuwanie, zbliżanie, lot po mapie),
    klikanie obiektów w 3D, przesuwanie, obracanie, zmiana wysokości i wielkości, dodawanie i usuwanie, kopiowanie, cofanie,
    podgląd światła i mgły oraz pól do chodzenia na terenie. Zmiany idą do tego samego zapisu co edytor z góry.
 3. **Umiejętności i buffy**: nowa umiejętność krok po kroku (73), porównanie dwóch klas i kart (69), nieużywane buffy (72),
@@ -169,7 +169,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 89. ✅ 🟢 Lista obiektów mapy z wyszukiwarką.
 90. ✅ 🟡 Pędzel obiektów: rozsiewa drzewa / kamienie losowo w obszarze.
 91. ✅ 🟡 Warstwy: tylko drzewa / tylko budynki / tylko teren.
-92. 🔴 Podgląd mapy w 3D z kamerą.
+92. ✅ 🔴 Podgląd mapy w 3D z kamerą.
 93. ✅ 🟢 Duży PNG mapy z opisami portali i NPC (do instrukcji dla graczy).
 94. 🟡 Kopiowanie całej mapy z obiektami między klientami.
 95. 🟡 Mapa świata: punkty i połączenia.

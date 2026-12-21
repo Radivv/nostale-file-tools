@@ -1,5 +1,17 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.21.0 (the map in 3D):
+
+- **3D map** (Maps page → *3D map*): the open map with textures, light and fog in its own window (Edge or Chrome without
+  the address line, or your usual browser). Click, Ctrl + drag a box, drag to move, Shift + drag for the height, Q / E turn,
+  R / F up and down, + / - size, Ctrl + D copy, Delete, Ctrl + Z, Ctrl + S. New objects from thumbnails of the models of the
+  map or by number. The walkable cells can be shown on the ground, portals, monsters and NPCs as labels.
+- It is the same map as in the flat editor: changes appear on both sides, with one undo and one Save.
+- The window talks only to the program on your own computer, with a secret address; nothing goes to the internet.
+- **Fixed:** the files keep the *opposite* turn of an object. Turning objects or a whole map went the wrong way round in the
+  game (the position was right, the direction was not), and OBJ files came out mirrored. Checked against 35,905 objects.
+- Closing the program no longer leaves an error message in the console.
+
 New in 3.20.0 (safe changes):
 
 - The window **asks before closing** with unsaved changes (it used to close without a word).

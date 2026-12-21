@@ -41,6 +41,7 @@ from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_stage7 import Stage7Mixin
 from .gui_maps3 import Map3Mixin
+from .gui_map3d import Map3DMixin
 from .gui_models import ModelMixin
 from .gui_more import MoreMixin
 from .gui_reports import ReportMixin
@@ -164,7 +165,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -176,6 +177,8 @@ class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2
         self._style()
         self.jobs: queue.Queue = queue.Queue()
         self.game_dir = tk.StringVar(value=self._find_game_dir())
+        self.game_path = self.game_dir.get()                 # the same as plain text, for work in other threads
+        self.game_dir.trace_add("write", lambda *_: setattr(self, "game_path", self.game_dir.get()))
         self.db: dict[str, tuple[list[str], list[list[str]]]] = {}
         self.db_lang = ""
         self.icon_archive: tuple[int, dict[int, zlibnos.ZEntry]] | None = None
@@ -370,7 +373,17 @@ class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2
                 getattr(self, f"_done_{kind}")(result, err)
         except queue.Empty:
             pass
-        self.after(80, self._poll)
+        finally:                          # one job that fails must not stop all the later ones
+            if not self.__dict__.get("_gone"):
+                self._poll_id = self.after(25 if getattr(self, "m3_server", None) else 80, self._poll)
+
+    def destroy(self) -> None:
+        self._gone = True
+        if getattr(self, "_poll_id", None):
+            self.after_cancel(self._poll_id)
+        if getattr(self, "m3_server", None):
+            self.m3_server.stop()
+        super().destroy()
 
     # ======================================================== sidebar
     def _sidebar(self) -> None:
@@ -1522,6 +1535,7 @@ class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2
                             "Objects, light, fog and walkable cells.")
         self.button(right, "Undo", self.map_undo, None, "Ghost.TButton").pack(side="right", padx=(8, 0))
         self.button(right, "Load maps", self.maps_load, "open", "Accent.TButton").pack(side="right")
+        self.button(right, "3D map", self.open_map3d, "model", "Ghost.TButton").pack(side="right", padx=(0, 8))
         self.button(right, "Overview", self.maps_overview, None, "Ghost.TButton").pack(side="right", padx=(0, 8))
         mb = self.button(right, "More ▾", None, None, "Ghost.TButton")
         mb.configure(command=lambda: self.maps_menu(mb))
@@ -1798,6 +1812,7 @@ class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2
         tce = self.mp_entries_tc.get(mid)
         self.mp_cells = maps.Cells(tce.data()) if tce else None
         self.mp_id, self.mp_sel = mid, None
+        self.m3_touch()
         self.mp_multi, self.mp_compare_marks = [], None
         if getattr(self, "_mp_pic", None) and self._mp_pic["map"] != mid:
             self._mp_pic = None
@@ -2197,12 +2212,23 @@ class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2
                              self.mp_cells.to_bytes() if self.mp_cells else None))
         del self.mp_undo[:-30]
 
+    def m3_touch(self) -> None:
+        """The map changed: the 3D page asks for this number and reads the map again."""
+        self._m3_rev = getattr(self, "_m3_rev", 0) + 1
+
     def _map_commit(self, what: str) -> None:
+        self.m3_touch()
         zlibnos.set_data(self.mp_entries_stu[self.mp_id], self.mp_scene.to_bytes())
         self.mark_dirty(self.mp_stu_path, f"map {self.mp_id}: {what}")
-        self.map_draw()
+        if getattr(self, "_m3_quiet", False):        # the change came from the 3D page: draw here when it is calm
+            if getattr(self, "_m3_later", None):
+                self.after_cancel(self._m3_later)
+            self._m3_later = self.after(700, self._m3_draw)
+        else:
+            self.map_draw()
 
     def _map_commit_cells(self) -> None:
+        self.m3_touch()
         zlibnos.set_data(self.mp_entries_tc[self.mp_id], self.mp_cells.to_bytes())
         self.mark_dirty(self.mp_tc_path, f"cells of map {self.mp_id}")
         self.mp_canvas.delete("cells")
@@ -2210,6 +2236,7 @@ class App(SafetyMixin, ProgramMixin, Map3Mixin, Stage7Mixin, Stage4Mixin, Stage2
 
     def map_undo(self) -> None:
         self.mp_multi = []
+        self.m3_touch()
         if not self.mp_undo:
             self.status.set("Nothing to undo.")
             return

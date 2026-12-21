@@ -5373,6 +5373,57 @@ MSG_PL.update({'Last time the program closed without saving. These changes from 
                                                                            'zmianami: {} - przejrzyj je i '
                                                                            'naciśnij Zapisz'})
 
+PL.update({'3D map': 'Mapa 3D',
+ '3D map…': 'Mapa 3D…',
+ 'Add objects': 'Dodaj obiekty',
+ 'Click an object on the map.': 'Kliknij obiekt na mapie.',
+ 'Click where it should stand. Esc stops.': 'Kliknij tam, gdzie ma stanąć. Esc kończy.',
+ 'Delete, Ctrl + D (copy), Ctrl + Z (undo), Ctrl + S (save), G (go there), Esc.': 'Delete (usuń), Ctrl + D '
+                                                                                  '(kopiuj), Ctrl + Z '
+                                                                                  '(cofnij), Ctrl + S '
+                                                                                  '(zapisz), G (pokaż), Esc.',
+ 'Drag an object: move it. Shift + drag: up and down.': 'Przeciągnij obiekt: przesuń go. Shift + '
+                                                        'przeciągnij: góra i dół.',
+ 'Drag the ground: move the view. Right drag: turn the view. Wheel: closer.': 'Przeciągnij grunt: przesuń '
+                                                                              'widok. Prawy przycisk: obróć '
+                                                                              'widok. Kółko: bliżej, dalej.',
+ 'Favourites': 'Ulubione',
+ 'From above': 'Z góry',
+ 'Go there': 'Pokaż na mapie',
+ 'Ground can be selected too': 'Można zaznaczać też grunt',
+ 'Help': 'Pomoc',
+ 'Left click: select. Ctrl + click: several. Ctrl + drag: select with a box.': 'Lewy przycisk: zaznacz. Ctrl '
+                                                                               '+ klik: kilka naraz. Ctrl + '
+                                                                               'przeciągnij: zaznacz ramką.',
+ 'Light of the map': 'Światło mapy',
+ 'Like in the game': 'Jak w grze',
+ 'Loading the map…': 'Wczytuję mapę…',
+ 'Model number': 'Numer modelu',
+ 'Models of this map': 'Modele z tej mapy',
+ 'Mood': 'Nastrój',
+ 'Not saved yet': 'Jeszcze nie zapisane',
+ 'Portals, monsters, NPCs': 'Portale, potwory, NPC',
+ 'Put it on the map': 'Postaw na mapie',
+ 'Saved.': 'Zapisane.',
+ 'Select all of this model': 'Zaznacz wszystkie takie same',
+ 'Selected': 'Zaznaczone',
+ 'Snap to cells': 'Przyciągaj do pól',
+ 'The 3D map opens in its own window. Changes there and here are the same map.': 'Mapa 3D otwiera się w '
+                                                                                 'osobnym oknie. Zmiany tam '
+                                                                                 'i tutaj to ta sama mapa.',
+ 'The program was closed.': 'Program został zamknięty.',
+ 'This browser cannot draw 3D (WebGL 2 is missing). Try Edge or Chrome.': 'Ta przeglądarka nie umie rysować '
+                                                                          '3D (brak WebGL 2). Spróbuj w Edge '
+                                                                          'lub Chrome.',
+ 'View': 'Widok',
+ 'W A S D: fly. Q E: turn the object. R F: up, down. + -: larger, smaller.': 'W A S D: lot. Q E: obróć '
+                                                                             'obiekt. R F: góra, dół. + -: '
+                                                                             'większy, mniejszy.',
+ 'Whole map': 'Cała mapa',
+ 'height': 'wysokość',
+ 'turn °': 'obrót °'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

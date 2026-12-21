@@ -79,6 +79,11 @@ Pamiętaj: nowe numery musi znać też Twój serwer.
 
 ![Test ścieżki](maps_path.png)
 
+**Mapa 3D**: przycisk **Mapa 3D** na stronie Mapy otwiera tę samą mapę w osobnym oknie. Lewy przycisk zaznacza
+i przeciąga obiekty, prawy obraca widok, kółko przybliża, **W A S D** to lot. **Q / E** obraca obiekt, **R / F** podnosi
+i opuszcza, **+ / -** zmienia wielkość, **Ctrl + D** kopiuje, **Delete** usuwa, **Ctrl + Z** cofa, **Ctrl + S** zapisuje.
+Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
+
 ## 8. Paczki modów
 
 - **Utwórz paczkę modów…** - wszystkie Twoje zmiany w jednym małym pliku `.ntmod`.

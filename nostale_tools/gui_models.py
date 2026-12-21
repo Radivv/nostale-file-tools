@@ -32,7 +32,7 @@ G = _Theme()
 class ModelMixin:
     # ------------------------------------------------------------------ reading
     def _model_files(self) -> tuple[list[str], list[str]]:
-        folder = self.game_dir.get()
+        folder = self.game_path
         names = os.listdir(folder) if os.path.isdir(folder) else []
         geo = sorted(f for f in names if re.match(r"NStgData[0-9A-F]+\.NOS$", f, re.I))
         tex = sorted(f for f in names if re.match(r"NStpData[0-9A-F]+\.NOS$", f, re.I))
@@ -46,7 +46,7 @@ class ModelMixin:
     def model_file(self, key: int, textures: bool = False) -> str | None:
         """Name of the archive that holds a model (or a texture)."""
         files = self._model_files()[1 if textures else 0]
-        folder, look = self.game_dir.get(), self._lookup()
+        folder, look = self.game_path, self._lookup()
         want = files[key % len(files)] if len(files) in (4, 32) else None
         for name in ([want] if want else []) + [f for f in files if f != want]:
             try:
@@ -60,7 +60,7 @@ class ModelMixin:
         cache = self.__dict__.setdefault("_models", {})
         if key not in cache:
             name = self.model_file(key)
-            data = self._lookup().data(os.path.join(self.game_dir.get(), name), key) if name else None
+            data = self._lookup().data(os.path.join(self.game_path, name), key) if name else None
             try:
                 cache[key] = models.Model(data) if data else None
             except Exception:  # noqa: BLE001
@@ -73,7 +73,7 @@ class ModelMixin:
         cache = self.__dict__.setdefault("_model_tex", {})
         if key not in cache:
             name = self.model_file(key, True)
-            data = self._lookup().data(os.path.join(self.game_dir.get(), name), key) if name else None
+            data = self._lookup().data(os.path.join(self.game_path, name), key) if name else None
             try:
                 cache[key] = zlibnos.image(7, data) if data else None
             except Exception:  # noqa: BLE001
@@ -91,7 +91,7 @@ class ModelMixin:
 
     def model_ids(self) -> list[int]:
         if getattr(self, "_model_ids", None) is None:
-            folder, look, out = self.game_dir.get(), self._lookup(), []
+            folder, look, out = self.game_path, self._lookup(), []
             for name in self._model_files()[0]:
                 try:
                     out += list(look.table(os.path.join(folder, name)))
@@ -225,7 +225,7 @@ class ModelMixin:
                 return None
             self._ga_want = str(tex[0])
             self.show("gallery")
-            self.gallery_open(os.path.join(self.game_dir.get(), name))
+            self.gallery_open(os.path.join(self.game_path, name))
             self.lift()
             return tex[0]
         cv.bind("<ButtonPress-1>", down)

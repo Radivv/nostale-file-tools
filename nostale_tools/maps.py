@@ -249,13 +249,13 @@ class Scene:
 
     def rotate_y(self, n: Node, chain: list, degrees: float) -> None:
         """Turn the object around the vertical axis (keeps its own tilt)."""
-        a = math.radians(degrees) / 2
+        a = -math.radians(degrees) / 2
         qw2, qy2 = math.cos(a), math.sin(a)
         x, y, z, w = (v / 32768 for v in n.quat)
-        # q' = qy * q
-        nx = qw2 * x + qy2 * z
+        # the file keeps the opposite turn, so the new one goes behind the old: q' = q * qy(-degrees)
+        nx = qw2 * x - qy2 * z
         ny = qw2 * y + qy2 * w
-        nz = qw2 * z - qy2 * x
+        nz = qw2 * z + qy2 * x
         nw = qw2 * w - qy2 * y
         n.geom[15:19] = [max(-32768, min(32767, round(v * 32768))) for v in (nx, ny, nz, nw)]
         # footprint: rotate the box corners around the position and take the new box
@@ -709,7 +709,7 @@ def turn_group(scene: "Scene", objs: list, degrees: float) -> None:
 def heading(n: "Node") -> float:
     """Where an object faces, in degrees around the vertical axis."""
     x, y, z, w = (v / 32768 for v in n.quat)
-    return math.degrees(math.atan2(2 * (w * y + x * z), 1 - 2 * (y * y + x * x)))
+    return math.degrees(math.atan2(2 * (x * z - w * y), 1 - 2 * (y * y + x * x)))
 
 
 def line_up(scene: "Scene", objs: list, how: str) -> int:
