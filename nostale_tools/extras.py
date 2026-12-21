@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.18.0": ['What boxes give (random prizes) can be written, tested and exported for the server.',
+               'Items: a series for many levels, costumes for 1 / 7 / 30 days, copying values, +0 to +10, what is missing, and a card as a picture to show.',
+               'Monsters: bosses, a whole map moved to a level, a fight, too strong or too weak ones, their skills, one drop everywhere, where to farm and XP per hour.',
+               'The Tools menu is sorted into groups, with a search at the top.'],
     "3.17.0": ['Is my mod ready?: everything you changed is checked like a player meets it (names in every language, icons, prices, drops, prizes, monsters, maps), with fixes and a page for the team.',
                'List of your changes for players, made by itself.',
                'Game versions: the game files are kept after every update; compare any two and see where an update touched your own changes.'],

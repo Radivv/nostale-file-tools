@@ -1,5 +1,18 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.18.0 (road map stages 4 and 5):
+
+- **What is inside a box**: random prizes with chances, items given together, a test of 1000 openings; kept in the
+  server world and written to its SQL export (NosCore's `RollGeneratedItem`), read back from SQL too.
+- **Items**: a series for many levels (values grow like the other items of that slot and class), costumes for
+  1 / 3 / 7 / 30 days and for ever with the time in the name in every language, copying values to many items, +0 to
+  +10 side by side, a list of what is missing, and an item card you can save as a PNG. The editor now shows how
+  long a costume works and the SP points food gives back.
+- **Monsters**: boss from a monster, a whole map moved to a level (with own copies for monsters that also stand
+  elsewhere), a fight estimate for both sides, too strong / too weak ones, skills of a monster, the chance of one
+  drop everywhere, where to farm an item, XP and loot per hour on every map (the last ones need the server world).
+- The **Tools** menu is sorted into groups with a search at the top.
+
 New in 3.17.0 (road map stages 2 and 3):
 
 - **Is my mod ready?** Everything you changed or added (against the `.bak` files) is checked the way a player

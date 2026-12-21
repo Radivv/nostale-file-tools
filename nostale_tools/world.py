@@ -12,7 +12,7 @@ import json
 import os
 
 FILE = "world.json"
-EMPTY = {"version": 1, "portals": [], "monsters": [], "npcs": [], "recipes": []}
+EMPTY = {"version": 1, "portals": [], "monsters": [], "npcs": [], "recipes": [], "boxes": []}
 DIRS = {0: "up", 1: "right", 2: "down", 3: "left", 4: "up-left", 5: "up-right", 6: "down-right", 7: "down-left"}
 
 
@@ -27,7 +27,7 @@ def load(path: str) -> dict:
     except (OSError, ValueError):
         data = {}
     out = json.loads(json.dumps(EMPTY))
-    for k in ("portals", "monsters", "npcs", "recipes"):
+    for k in ("portals", "monsters", "npcs", "recipes", "boxes"):
         if isinstance(data.get(k), list):
             out[k] = data[k]
     return out
@@ -112,6 +112,10 @@ def problems(world: dict, cells_of=None, item_ids=None, monster_ids=None, map_id
                 out.append(f"recipe {i + 1}: item {v} does not exist")
         if r.get("npc") is not None and not (0 <= r["npc"] < len(world["npcs"])):
             out.append(f"recipe {i + 1}: its NPC is gone")
+    for b in world.get("boxes", []):
+        for v in [b["box"]] + [r["item"] for p in b["prizes"] for r in p["items"]]:
+            if item_ids is not None and v not in item_ids:
+                out.append(f"box {b['box']}: item {v} does not exist")
     return out
 
 
@@ -157,8 +161,87 @@ def to_sql(world: dict, first_id: int = 100000) -> str:
             L.append('INSERT INTO "RecipeItem" ("RecipeItemId","RecipeId","ItemVNum","Amount") VALUES '
                      f'({part_id % 30000},{first_id % 30000 + i},{g["item"]},{g["amount"]});')
             part_id += 1
+    rolls = [(b["box"], w, g, r) for b in world.get("boxes", []) for w, g, r in box_rows(b)]
+    if rolls:
+        L.append("-- What boxes give. Prizes of one box with the same RollGroup are given together; an older server")
+        L.append("-- without RollGroup, ItemGeneratedRare or IsSuperReward needs those columns taken out.")
+    for i, (box, weight, group, r) in enumerate(rolls):
+        L.append('INSERT INTO "RollGeneratedItem" ("RollGeneratedItemId","OriginalItemDesign","OriginalItemVNum",'
+                 '"Probability","ItemGeneratedAmount","ItemGeneratedVNum","ItemGeneratedUpgrade","IsRareRandom",'
+                 '"ItemGeneratedRare","MinimumOriginalItemRare","MaximumOriginalItemRare","IsSuperReward",'
+                 f'"RollGroup") VALUES ({first_id % 30000 + i},0,{box},{weight},{r["amount"]},{r["item"]},0,FALSE,'
+                 f'NULL,-2,8,FALSE,{group});')
     L.append("COMMIT;")
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- what is inside a box
+# {"box": item number, "prizes": [{"chance": weight, "items": [{"item", "amount"}, ...]}, ...]}
+# Opening the box gives exactly one of the prizes; the chances are weights, so they need not add up to 100.
+def box_of(world: dict, item: int) -> dict | None:
+    return next((b for b in world.get("boxes", []) if int(b["box"]) == int(item)), None)
+
+
+def set_box(world: dict, item: int, prizes: list[dict]) -> None:
+    """Empty prizes = the box is taken out."""
+    world["boxes"] = [b for b in world.get("boxes", []) if int(b["box"]) != int(item)]
+    if prizes:
+        world["boxes"].append({"box": int(item), "prizes": prizes})
+        world["boxes"].sort(key=lambda b: b["box"])
+
+
+def box_chances(prizes: list[dict]) -> list[float]:
+    """The real chance of every prize in percent."""
+    total = sum(p["chance"] for p in prizes)
+    return [100 * p["chance"] / total if total else 0.0 for p in prizes]
+
+
+def box_rows(b: dict) -> list[tuple[int, int, dict]]:
+    """(weight as a whole number, group, {"item", "amount"}) - the way server tables keep it (small integers)."""
+    ps = b["prizes"]
+    mul = 1
+    while mul < 1000 and any(abs(p["chance"] * mul - round(p["chance"] * mul)) > 1e-9 for p in ps):
+        mul *= 10
+    top = max((p["chance"] for p in ps), default=1) * mul
+    scale = mul * min(1.0, 32000 / top) if top else mul
+    return [(max(1, round(p["chance"] * scale)), g, r) for g, p in enumerate(ps) for r in p["items"]]
+
+
+def box_to_text(prizes: list[dict]) -> str:
+    return "\n".join(f"{p['chance']:g} : " + " + ".join(f"{i['item']} {i['amount']}" for i in p["items"])
+                     for p in prizes)
+
+
+def box_from_text(text: str) -> list[dict]:
+    """One prize per line:  chance : item amount + item amount"""
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        line = line.split("#")[0].strip()
+        if not line:
+            continue
+        try:
+            left, right = line.split(":", 1)
+            chance = float(left.replace("%", "").replace(",", ".").strip())
+            items = []
+            for part in right.split("+"):
+                p = part.split()
+                items.append({"item": int(p[0]), "amount": int(p[1]) if len(p) > 1 else 1})
+        except (ValueError, IndexError):
+            raise ValueError(f"line {n}: write  chance : item number amount") from None
+        if chance <= 0 or any(i["amount"] <= 0 or i["item"] <= 0 for i in items):
+            raise ValueError(f"line {n}: write numbers above 0")
+        out.append({"chance": chance, "items": items})
+    return out
+
+
+def open_boxes(prizes: list[dict], times: int, seed: int | None = None) -> list[int]:
+    """Open the box `times` times: how often every prize came out."""
+    import random
+    got = [0] * len(prizes)
+    if prizes:
+        for i in random.Random(seed).choices(range(len(prizes)), [p["chance"] for p in prizes], k=times):
+            got[i] += 1
+    return got
 
 
 def recipes_to_text(world: dict) -> str:
@@ -211,6 +294,8 @@ _COLS = {  # our name: the column names servers use (NosCore, OpenNos)
     "ShopItem": {"shop": ("ShopId",), "slot": ("Slot",), "item": ("ItemVNum",)},
     "Recipe": {"id": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",), "npc": ("MapNpcId",)},
     "RecipeItem": {"recipe": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",)},
+    "RollGeneratedItem": {"box": ("OriginalItemVNum",), "weight": ("Probability",), "group": ("RollGroup",),
+                          "item": ("ItemGeneratedVNum",), "amount": ("ItemGeneratedAmount",)},
 }
 
 
@@ -322,8 +407,15 @@ def from_sql(text: str) -> tuple[dict, list[str]]:
     for r in raw["Recipe"]:
         if parts.get(r["id"]):
             w["recipes"].append(recipe(n(r["item"]), n(r["amount"], 1), parts[r["id"]], npc_at.get(r["npc"])))
+    boxes: dict = {}
+    for i, r in enumerate(raw["RollGeneratedItem"]):
+        group = ("one", i) if r["group"] is None else n(r["group"])        # older servers have no groups
+        boxes.setdefault(n(r["box"]), {}).setdefault(group, []).append(r)
+    for box, groups in sorted(boxes.items()):
+        set_box(w, box, [{"chance": max(1, n(rs[0]["weight"], 1)), "items": [
+            {"item": n(r["item"]), "amount": max(1, n(r["amount"], 1))} for r in rs]} for rs in groups.values()])
     if not any(raw.values()):
-        notes.append("no INSERT statements for Portal, MapMonster, MapNpc, Shop, ShopItem, Recipe or RecipeItem found")
+        notes.append("no INSERT statements for Portal, MapMonster, MapNpc, Shop, ShopItem, Recipe, RecipeItem or RollGeneratedItem found")
     return w, notes
 
 
@@ -348,6 +440,10 @@ def merge(base: dict, extra: dict) -> int:
         r = dict(r, npc=index.get(r.get("npc")) if r.get("npc") is not None else None)
         if r not in base["recipes"]:
             base["recipes"].append(r)
+            added += 1
+    for b in extra.get("boxes", []):
+        if box_of(base, b["box"]) is None:
+            set_box(base, b["box"], b["prizes"])
             added += 1
     return added
 

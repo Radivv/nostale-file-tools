@@ -1770,3 +1770,68 @@ def test_versions(tmp_path):
     assert b and [v["note"] for v in versions.listing(str(store))] == ["update", "first"]
     rows = versions.diff(a["path"], b["path"])
     assert {(r["key"], r["old"] is None) for r in rows} == {("zts1e", False), ("zts2e", True)}
+
+
+def test_itemtools():
+    from nostale_tools import itemtools as it, datedit
+    base = {"type": "Weapon", "slot": "Main weapon", "classes": ["Mage"]}
+    items = {str(n): dict(base, level=n * 10, damage_min=n * 100, damage_max=n * 120, price=n * n * 1000)
+             for n in range(1, 9)}
+    new = it.for_level(items, items["2"], 40)
+    assert new["level"] == 40 and abs(new["damage_max"] - 480) <= 2 and 15900 <= new["price"] <= 16100
+    assert it.levels(10, 90, 9) == list(range(10, 91, 10)) and it.levels(5, 5, 4) == [5]
+    up = it.upgrade_rows({"damage_min": 100, "damage_max": 200})
+    assert up[0]["damage_max"] == 200 and up[10]["damage_max"] == 600 and len(up) == 11
+    page = it.card_page("A </script> B", "x", [("Level", "5")])
+    assert "A </script> B" not in page.split("const D=")[1]
+    dat = datedit.DatFile(b"\tVNUM\t1\r\tITEM\t" + b"\t".join([b"50\t10000\t1"] + [b"-1\t0\t0"] * 19) + b"\r"
+                          b"\tSKILL\t" + b"\t".join([b"0"] * 15) + b"\r\tVNUM\t2\r\tITEM\t"
+                          + b"\t".join([b"-1\t0\t0"] * 20) + b"\r")
+    assert it.item_drop(dat, 50, "multiply", 2, dry=True) == [(1, 10.0, 20.0)] and not dat.changed
+    assert it.item_drop(dat, 50, "multiply", 20) == [(1, 10.0, 100.0)]
+    assert it.item_drop(dat, 50, "add", 5) == [(2, 0.0, 5)]
+    assert [r[0] for r in it.item_drop(dat, 50, "remove")] == [1, 2] and not it.item_drop(dat, 50, "remove")
+    it.set_monster_skills(dat, 1, it.parse_skills("200 50 2\n201 20"))
+    assert it.monster_skills(dat, 1) == [(200, 50, 2), (201, 20, 0)]
+    ms = {"24": {"level": 1, "hp": 10, "xp": 60, "respawn_seconds": 4.0,
+                 "drops": [{"item": 50, "chance_percent": 50, "amount": 2}]}}
+    w = {"monsters": [{"map": 1, "vnum": 24}] * 2 + [{"map": 2, "vnum": 24}]}
+    f = it.farm(50, ms, w)
+    assert [(r["map"], r["hour"]) for r in f] == [(1, 1800.0), (2, 900.0)]
+    y = it.map_yield(ms, w, lambda i: 10)
+    assert y[0]["map"] == 1 and y[0]["xp"] == 108000 and y[0]["gold"] == 18000
+    r = it.fight(1, 10, {}, {"close_defence": 5}, {"hp": 100, "damage_min": 10, "damage_max": 20,
+                                                   "attack_type": "Melee", "attack_cooldown_seconds": 1}, 1, 1)
+    assert r["got_min"] == 5 and r["got_max"] == 15 and r["hits"] >= 1
+    assert it.boss({"hp": 100, "damage_min": 10, "xp": 5}) == {"hp": 1000, "damage_min": 15, "xp": 40}
+
+
+def test_boxes():
+    import copy
+    import pytest
+    from nostale_tools import world
+    prizes = world.box_from_text("30 : 2282 5\n0.5% : 1012 10 + 1030   # rare\n")
+    assert prizes[1]["items"] == [{"item": 1012, "amount": 10}, {"item": 1030, "amount": 1}]
+    assert world.box_from_text(world.box_to_text(prizes)) == prizes
+    assert round(sum(world.box_chances(prizes)), 6) == 100
+    for bad in ("2282 5", "0 : 5", "3 : x", "3 : 5 0"):
+        with pytest.raises(ValueError):
+            world.box_from_text(bad)
+    w = copy.deepcopy(world.EMPTY)
+    world.set_box(w, 185, prizes)
+    sql = world.to_sql(w)
+    assert sql.count('INTO "RollGeneratedItem"') == 3
+    back, _ = world.from_sql(sql)
+    assert [round(c, 4) for c in world.box_chances(back["boxes"][0]["prizes"])] == \
+        [round(c, 4) for c in world.box_chances(prizes)]
+    assert [p["items"] for p in back["boxes"][0]["prizes"]] == [p["items"] for p in prizes]
+    old, _ = world.from_sql('INSERT INTO RollGeneratedItem (OriginalItemVNum, Probability, ItemGeneratedVNum, '
+                            'ItemGeneratedAmount) VALUES (185, 10, 5, 1), (185, 30, 6, 2);')
+    assert [p["chance"] for p in old["boxes"][0]["prizes"]] == [10, 30]
+    big = world.box_rows({"prizes": [{"chance": 90000, "items": [{"item": 1, "amount": 1}]}]})
+    assert big[0][0] <= 32767
+    assert sum(world.open_boxes(prizes, 1000, 1)) == 1000
+    assert world.merge(copy.deepcopy(world.EMPTY), w) == 1
+    assert world.problems(w, item_ids={185, 2282, 1012})
+    world.set_box(w, 185, [])
+    assert w["boxes"] == []

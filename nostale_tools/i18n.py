@@ -4084,6 +4084,634 @@ PL.update({'Game versions: the game files are kept after every update; compare a
  'List of your changes for players, made by itself.': 'Lista Twoich zmian dla graczy, robiona sama.'})
 MSG_PL.update({})
 
+PL.update({'1 day': '1 dzień',
+ '3 days': '3 dni',
+ '30 days': '30 dni',
+ '7 days': '7 dni',
+ 'A fight against a monster': 'Walka z potworem',
+ 'A fight against a monster…': 'Walka z potworem…',
+ "A rough estimate of both sides: base attack of the class plus the weapon against the monster's defence, and the monster's damage against the armour. No upgrades, skills, elements, dodging or critical hits - use it to compare.": 'Przybliżenie '
+                                                                                                                                                                                                                                      'dla '
+                                                                                                                                                                                                                                      'obu '
+                                                                                                                                                                                                                                      'stron: '
+                                                                                                                                                                                                                                      'atak '
+                                                                                                                                                                                                                                      'podstawowy '
+                                                                                                                                                                                                                                      'klasy '
+                                                                                                                                                                                                                                      'plus '
+                                                                                                                                                                                                                                      'broń '
+                                                                                                                                                                                                                                      'przeciw '
+                                                                                                                                                                                                                                      'obronie '
+                                                                                                                                                                                                                                      'potwora '
+                                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                                      'obrażenia '
+                                                                                                                                                                                                                                      'potwora '
+                                                                                                                                                                                                                                      'przeciw '
+                                                                                                                                                                                                                                      'zbroi. '
+                                                                                                                                                                                                                                      'Bez '
+                                                                                                                                                                                                                                      'ulepszeń, '
+                                                                                                                                                                                                                                      'umiejętności, '
+                                                                                                                                                                                                                                      'żywiołów, '
+                                                                                                                                                                                                                                      'uników '
+                                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                                      'trafień '
+                                                                                                                                                                                                                                      'krytycznych '
+                                                                                                                                                                                                                                      '- '
+                                                                                                                                                                                                                                      'używaj '
+                                                                                                                                                                                                                                      'do '
+                                                                                                                                                                                                                                      'porównań.',
+ 'A stronger copy with its own number and name. The numbers say how many times more it has than the monster it comes from. Drops: one per line - item number, chance in %, amount.': 'Mocniejsza '
+                                                                                                                                                                                     'kopia '
+                                                                                                                                                                                     'z '
+                                                                                                                                                                                     'własnym '
+                                                                                                                                                                                     'numerem '
+                                                                                                                                                                                     'i '
+                                                                                                                                                                                     'nazwą. '
+                                                                                                                                                                                     'Liczby '
+                                                                                                                                                                                     'mówią, '
+                                                                                                                                                                                     'ile '
+                                                                                                                                                                                     'razy '
+                                                                                                                                                                                     'więcej '
+                                                                                                                                                                                     'ma '
+                                                                                                                                                                                     'niż '
+                                                                                                                                                                                     'potwór, '
+                                                                                                                                                                                     'z '
+                                                                                                                                                                                     'którego '
+                                                                                                                                                                                     'powstaje. '
+                                                                                                                                                                                     'Dropy: '
+                                                                                                                                                                                     'jeden '
+                                                                                                                                                                                     'w '
+                                                                                                                                                                                     'linii '
+                                                                                                                                                                                     '- '
+                                                                                                                                                                                     'numer '
+                                                                                                                                                                                     'przedmiotu, '
+                                                                                                                                                                                     'szansa '
+                                                                                                                                                                                     'w '
+                                                                                                                                                                                     '%, '
+                                                                                                                                                                                     'ilość.',
+ 'An item at +0 to +10': 'Przedmiot od +0 do +10',
+ 'An item at +0 to +10…': 'Przedmiot od +0 do +10…',
+ 'Armour (item number)': 'Zbroja (numer przedmiotu)',
+ 'Attack or defence of a weapon or armour at every upgrade, with the percentages open servers commonly use (+10 = 200 % more). Your server may use others.': 'Atak '
+                                                                                                                                                             'albo '
+                                                                                                                                                             'obrona '
+                                                                                                                                                             'broni '
+                                                                                                                                                             'lub '
+                                                                                                                                                             'zbroi '
+                                                                                                                                                             'na '
+                                                                                                                                                             'każdym '
+                                                                                                                                                             'ulepszeniu, '
+                                                                                                                                                             'z '
+                                                                                                                                                             'procentami '
+                                                                                                                                                             'używanymi '
+                                                                                                                                                             'zwykle '
+                                                                                                                                                             'przez '
+                                                                                                                                                             'otwarte '
+                                                                                                                                                             'serwery '
+                                                                                                                                                             '(+10 '
+                                                                                                                                                             '= '
+                                                                                                                                                             'o '
+                                                                                                                                                             '200 '
+                                                                                                                                                             '% '
+                                                                                                                                                             'więcej). '
+                                                                                                                                                             'Twój '
+                                                                                                                                                             'serwer '
+                                                                                                                                                             'może '
+                                                                                                                                                             'mieć '
+                                                                                                                                                             'inne.',
+ 'Boss from a monster': 'Boss z potwora',
+ 'Boss from a monster…': 'Boss z potwora…',
+ 'Box': 'Skrzynka',
+ 'Box (item number)': 'Skrzynka (numer przedmiotu)',
+ 'Chance of one drop everywhere': 'Szansa jednego dropu u wszystkich',
+ 'Chance of one drop everywhere…': 'Szansa jednego dropu u wszystkich…',
+ 'Change one item in the drops of all monsters at once. The levels limit which monsters are touched (empty = all).': 'Zmień '
+                                                                                                                     'jeden '
+                                                                                                                     'przedmiot '
+                                                                                                                     'w '
+                                                                                                                     'dropach '
+                                                                                                                     'wszystkich '
+                                                                                                                     'potworów '
+                                                                                                                     'naraz. '
+                                                                                                                     'Poziomy '
+                                                                                                                     'ograniczają, '
+                                                                                                                     'które '
+                                                                                                                     'potwory '
+                                                                                                                     'się '
+                                                                                                                     'zmienią '
+                                                                                                                     '(puste '
+                                                                                                                     '= '
+                                                                                                                     'wszystkie).',
+ 'Change the drops': 'Zmień dropy',
+ 'Check my mod and the game': 'Sprawdź mój mod i grę',
+ 'Check the numbers in the form.': 'Sprawdź liczby w formularzu.',
+ 'Compared with the usual (middle) monster of the same level: 1 × = usual, 3 × = three times as strong. Bosses are left out; guards, pets and event monsters are often odd on purpose.': 'W '
+                                                                                                                                                                                         'porównaniu '
+                                                                                                                                                                                         'ze '
+                                                                                                                                                                                         'zwykłym '
+                                                                                                                                                                                         '(środkowym) '
+                                                                                                                                                                                         'potworem '
+                                                                                                                                                                                         'tego '
+                                                                                                                                                                                         'samego '
+                                                                                                                                                                                         'poziomu: '
+                                                                                                                                                                                         '1 '
+                                                                                                                                                                                         '× '
+                                                                                                                                                                                         '= '
+                                                                                                                                                                                         'zwykły, '
+                                                                                                                                                                                         '3 '
+                                                                                                                                                                                         '× '
+                                                                                                                                                                                         '= '
+                                                                                                                                                                                         'trzy '
+                                                                                                                                                                                         'razy '
+                                                                                                                                                                                         'mocniejszy. '
+                                                                                                                                                                                         'Bossy '
+                                                                                                                                                                                         'są '
+                                                                                                                                                                                         'pominięte; '
+                                                                                                                                                                                         'strażnicy, '
+                                                                                                                                                                                         'zwierzaki '
+                                                                                                                                                                                         'i '
+                                                                                                                                                                                         'potwory '
+                                                                                                                                                                                         'z '
+                                                                                                                                                                                         'eventów '
+                                                                                                                                                                                         'często '
+                                                                                                                                                                                         'są '
+                                                                                                                                                                                         'dziwne '
+                                                                                                                                                                                         'celowo.',
+ 'Copy item number': 'Kopiuj przedmiot numer',
+ 'Copy monster number': 'Kopiuj potwora numer',
+ 'Copy the values': 'Kopiuj wartości',
+ 'Copy values from one item to many': 'Kopiuj wartości z jednego przedmiotu na wiele',
+ 'Copy values from one item to many…': 'Kopiuj wartości z jednego przedmiotu na wiele…',
+ 'Costume for 1, 7, 30 days and for ever': 'Kostium na 1, 7, 30 dni i na stałe',
+ 'Costume for 1, 7, 30 days and for ever…': 'Kostium na 1, 7, 30 dni i na stałe…',
+ 'Costume hat': 'Czapka do kostiumu',
+ 'Costume suit': 'Kostium',
+ 'Damage': 'Obrażenia',
+ 'Damage ×': 'Obrażenia ×',
+ 'Defence ×': 'Obrona ×',
+ 'First level': 'Pierwszy poziom',
+ 'From item number': 'Z przedmiotu numer',
+ 'Give it to monsters of these levels (%)': 'Daj potworom z tych poziomów (%)',
+ 'Give the marked ones usual values': 'Daj zaznaczonym zwykłe wartości',
+ 'Gives back SP points': 'Oddaje punkty SP',
+ 'HP ×': 'HP ×',
+ 'Highest level': 'Najwyższy poziom',
+ 'Item card': 'Karta przedmiotu',
+ 'Item card (picture to show)': 'Karta przedmiotu (obrazek do pokazania)',
+ 'Item card (picture to show)…': 'Karta przedmiotu (obrazek do pokazania)…',
+ 'Items that lack something': 'Przedmioty, którym czegoś brakuje',
+ 'Items that lack something…': 'Przedmioty, którym czegoś brakuje…',
+ 'Items without a name, description, icon or price (only items that can be sold need a price). The game itself has many unused ones. Click a column title to sort.': 'Przedmioty '
+                                                                                                                                                                     'bez '
+                                                                                                                                                                     'nazwy, '
+                                                                                                                                                                     'opisu, '
+                                                                                                                                                                     'ikony '
+                                                                                                                                                                     'albo '
+                                                                                                                                                                     'ceny '
+                                                                                                                                                                     '(ceny '
+                                                                                                                                                                     'potrzebują '
+                                                                                                                                                                     'tylko '
+                                                                                                                                                                     'te, '
+                                                                                                                                                                     'które '
+                                                                                                                                                                     'można '
+                                                                                                                                                                     'sprzedać). '
+                                                                                                                                                                     'Sama '
+                                                                                                                                                                     'gra '
+                                                                                                                                                                     'ma '
+                                                                                                                                                                     'dużo '
+                                                                                                                                                                     'nieużywanych. '
+                                                                                                                                                                     'Kliknij '
+                                                                                                                                                                     'tytuł '
+                                                                                                                                                                     'kolumny, '
+                                                                                                                                                                     'żeby '
+                                                                                                                                                                     'posortować.',
+ 'Items: a series for many levels, costumes for 1 / 7 / 30 days, copying values, +0 to +10, what is missing, and a card as a picture to show.': 'Przedmioty: '
+                                                                                                                                                'seria '
+                                                                                                                                                'na '
+                                                                                                                                                'wiele '
+                                                                                                                                                'poziomów, '
+                                                                                                                                                'kostiumy '
+                                                                                                                                                'na '
+                                                                                                                                                '1 '
+                                                                                                                                                '/ '
+                                                                                                                                                '7 '
+                                                                                                                                                '/ '
+                                                                                                                                                '30 '
+                                                                                                                                                'dni, '
+                                                                                                                                                'kopiowanie '
+                                                                                                                                                'wartości, '
+                                                                                                                                                '+0 '
+                                                                                                                                                'do '
+                                                                                                                                                '+10, '
+                                                                                                                                                'czego '
+                                                                                                                                                'brakuje '
+                                                                                                                                                'i '
+                                                                                                                                                'karta '
+                                                                                                                                                'jako '
+                                                                                                                                                'obrazek '
+                                                                                                                                                'do '
+                                                                                                                                                'pokazania.',
+ 'Last level': 'Ostatni poziom',
+ 'Levels go from 1 to 255, and at most 100 items at once.': 'Poziomy są od 1 do 255, najwyżej 100 '
+                                                            'przedmiotów naraz.',
+ 'Lowest level': 'Najniższy poziom',
+ 'Make and change': 'Tworzenie i zmiany',
+ 'Make the boss': 'Zrób bossa',
+ 'Make the costumes': 'Zrób kostiumy',
+ 'Make the items': 'Zrób przedmioty',
+ 'Monster level from': 'Poziom potwora od',
+ 'Monster level to': 'Poziom potwora do',
+ 'Monsters and maps': 'Potwory i mapy',
+ 'Monsters that drop it and the maps they stand on. Per hour = the most you can get if every monster dies the moment it comes back; it needs the server world.': 'Potwory, '
+                                                                                                                                                                 'które '
+                                                                                                                                                                 'to '
+                                                                                                                                                                 'dropią, '
+                                                                                                                                                                 'i '
+                                                                                                                                                                 'mapy, '
+                                                                                                                                                                 'na '
+                                                                                                                                                                 'których '
+                                                                                                                                                                 'stoją. '
+                                                                                                                                                                 'Na '
+                                                                                                                                                                 'godzinę '
+                                                                                                                                                                 '= '
+                                                                                                                                                                 'najwięcej, '
+                                                                                                                                                                 'ile '
+                                                                                                                                                                 'można '
+                                                                                                                                                                 'zdobyć, '
+                                                                                                                                                                 'gdy '
+                                                                                                                                                                 'każdy '
+                                                                                                                                                                 'potwór '
+                                                                                                                                                                 'ginie '
+                                                                                                                                                                 'zaraz '
+                                                                                                                                                                 'po '
+                                                                                                                                                                 'odrodzeniu; '
+                                                                                                                                                                 'potrzebny '
+                                                                                                                                                                 'jest '
+                                                                                                                                                                 'świat '
+                                                                                                                                                                 'serwera.',
+ 'Monsters too strong or too weak': 'Potwory za mocne albo za słabe',
+ 'Monsters too strong or too weak…': 'Potwory za mocne albo za słabe…',
+ 'Monsters: bosses, a whole map moved to a level, a fight, too strong or too weak ones, their skills, one drop everywhere, where to farm and XP per hour.': 'Potwory: '
+                                                                                                                                                            'bossy, '
+                                                                                                                                                            'cała '
+                                                                                                                                                            'mapa '
+                                                                                                                                                            'na '
+                                                                                                                                                            'wybrany '
+                                                                                                                                                            'poziom, '
+                                                                                                                                                            'walka, '
+                                                                                                                                                            'za '
+                                                                                                                                                            'mocne '
+                                                                                                                                                            'i '
+                                                                                                                                                            'za '
+                                                                                                                                                            'słabe, '
+                                                                                                                                                            'umiejętności, '
+                                                                                                                                                            'jeden '
+                                                                                                                                                            'drop '
+                                                                                                                                                            'u '
+                                                                                                                                                            'wszystkich, '
+                                                                                                                                                            'gdzie '
+                                                                                                                                                            'zdobyć '
+                                                                                                                                                            'przedmiot '
+                                                                                                                                                            'i '
+                                                                                                                                                            'XP '
+                                                                                                                                                            'na '
+                                                                                                                                                            'godzinę.',
+ 'Move all monsters of a map to a level': 'Wszystkie potwory z mapy na wybrany poziom',
+ 'Move all monsters of a map to a level…': 'Wszystkie potwory z mapy na wybrany poziom…',
+ 'Move the monsters': 'Przenieś potwory',
+ 'Multiply the chance by': 'Pomnóż szansę przez',
+ 'Name of the boss': 'Nazwa bossa',
+ 'New name (empty = the old one)': 'Nowa nazwa (puste = stara)',
+ 'Numbers': 'Liczby',
+ "One skill per line: skill number, chance in %. A third number of the game's file is kept as it is. At most five.": 'Jedna '
+                                                                                                                     'umiejętność '
+                                                                                                                     'w '
+                                                                                                                     'linii: '
+                                                                                                                     'numer '
+                                                                                                                     'umiejętności, '
+                                                                                                                     'szansa '
+                                                                                                                     'w '
+                                                                                                                     '%. '
+                                                                                                                     'Trzecia '
+                                                                                                                     'liczba '
+                                                                                                                     'z '
+                                                                                                                     'pliku '
+                                                                                                                     'gry '
+                                                                                                                     'zostaje '
+                                                                                                                     'bez '
+                                                                                                                     'zmian. '
+                                                                                                                     'Najwyżej '
+                                                                                                                     'pięć.',
+ 'Open 1000 for a test': 'Otwórz 1000 na próbę',
+ 'Overviews and pages': 'Zestawienia i strony',
+ 'Own copies for monsters that also stand on other maps': 'Osobne kopie potworów, które stoją też na innych '
+                                                          'mapach',
+ 'Pick a costume, hat, weapon skin or wings: you get one copy for each time you tick, with the time in the name in every language. The time runs from the moment the player puts it on.': 'Wybierz '
+                                                                                                                                                                                          'kostium, '
+                                                                                                                                                                                          'czapkę, '
+                                                                                                                                                                                          'skórkę '
+                                                                                                                                                                                          'broni '
+                                                                                                                                                                                          'albo '
+                                                                                                                                                                                          'skrzydła: '
+                                                                                                                                                                                          'dostaniesz '
+                                                                                                                                                                                          'po '
+                                                                                                                                                                                          'jednej '
+                                                                                                                                                                                          'kopii '
+                                                                                                                                                                                          'na '
+                                                                                                                                                                                          'każdy '
+                                                                                                                                                                                          'zaznaczony '
+                                                                                                                                                                                          'czas, '
+                                                                                                                                                                                          'z '
+                                                                                                                                                                                          'czasem '
+                                                                                                                                                                                          'w '
+                                                                                                                                                                                          'nazwie '
+                                                                                                                                                                                          'w '
+                                                                                                                                                                                          'każdym '
+                                                                                                                                                                                          'języku. '
+                                                                                                                                                                                          'Czas '
+                                                                                                                                                                                          'biegnie '
+                                                                                                                                                                                          'od '
+                                                                                                                                                                                          'chwili, '
+                                                                                                                                                                                          'gdy '
+                                                                                                                                                                                          'gracz '
+                                                                                                                                                                                          'to '
+                                                                                                                                                                                          'założy.',
+ 'Pick an item in the database first.': 'Najpierw wybierz przedmiot w bazie danych.',
+ 'Pick one weapon, armour or accessory: you get copies for other levels. Their values grow with the level like the other items of the same slot and class. In the name, {name} is the old name, {level} the level and {n} the position.': 'Wybierz '
+                                                                                                                                                                                                                                          'jedną '
+                                                                                                                                                                                                                                          'broń, '
+                                                                                                                                                                                                                                          'zbroję '
+                                                                                                                                                                                                                                          'albo '
+                                                                                                                                                                                                                                          'dodatek: '
+                                                                                                                                                                                                                                          'dostaniesz '
+                                                                                                                                                                                                                                          'kopie '
+                                                                                                                                                                                                                                          'na '
+                                                                                                                                                                                                                                          'inne '
+                                                                                                                                                                                                                                          'poziomy. '
+                                                                                                                                                                                                                                          'Ich '
+                                                                                                                                                                                                                                          'wartości '
+                                                                                                                                                                                                                                          'rosną '
+                                                                                                                                                                                                                                          'z '
+                                                                                                                                                                                                                                          'poziomem '
+                                                                                                                                                                                                                                          'tak '
+                                                                                                                                                                                                                                          'jak '
+                                                                                                                                                                                                                                          'u '
+                                                                                                                                                                                                                                          'innych '
+                                                                                                                                                                                                                                          'przedmiotów '
+                                                                                                                                                                                                                                          'tego '
+                                                                                                                                                                                                                                          'samego '
+                                                                                                                                                                                                                                          'miejsca '
+                                                                                                                                                                                                                                          'i '
+                                                                                                                                                                                                                                          'klasy. '
+                                                                                                                                                                                                                                          'W '
+                                                                                                                                                                                                                                          'nazwie '
+                                                                                                                                                                                                                                          '{name} '
+                                                                                                                                                                                                                                          'to '
+                                                                                                                                                                                                                                          'stara '
+                                                                                                                                                                                                                                          'nazwa, '
+                                                                                                                                                                                                                                          '{level} '
+                                                                                                                                                                                                                                          'poziom, '
+                                                                                                                                                                                                                                          'a '
+                                                                                                                                                                                                                                          '{n} '
+                                                                                                                                                                                                                                          'numer '
+                                                                                                                                                                                                                                          'kolejny.',
+ 'Save as PNG': 'Zapisz jako PNG',
+ 'Save the box': 'Zapisz skrzynkę',
+ 'Series of items for many levels': 'Seria przedmiotów na wiele poziomów',
+ 'Series of items for many levels…': 'Seria przedmiotów na wiele poziomów…',
+ 'Set the chance to (%)': 'Ustaw szansę na (%)',
+ 'Show first': 'Najpierw pokaż',
+ 'Show the values': 'Pokaż wartości',
+ 'Skills of a monster': 'Umiejętności potwora',
+ 'Skills of a monster…': 'Umiejętności potwora…',
+ 'Take it out of all drops': 'Usuń ze wszystkich dropów',
+ 'Texts and fonts of the game window': 'Teksty i czcionki okna gry',
+ 'The Tools menu is sorted into groups, with a search at the top.': 'Menu Narzędzia jest podzielone na '
+                                                                    'grupy, z wyszukiwarką na górze.',
+ 'The card opens in your browser - press the button under it to save the picture.': 'Karta otwiera się w '
+                                                                                    'przeglądarce - naciśnij '
+                                                                                    'przycisk pod nią, żeby '
+                                                                                    'zapisać obrazek.',
+ "The game files do not say where monsters stand. Import your server's SQL file first or place monsters: Tools → Server world.": 'Pliki '
+                                                                                                                                 'gry '
+                                                                                                                                 'nie '
+                                                                                                                                 'mówią, '
+                                                                                                                                 'gdzie '
+                                                                                                                                 'stoją '
+                                                                                                                                 'potwory. '
+                                                                                                                                 'Najpierw '
+                                                                                                                                 'wczytaj '
+                                                                                                                                 'plik '
+                                                                                                                                 'SQL '
+                                                                                                                                 'swojego '
+                                                                                                                                 'serwera '
+                                                                                                                                 'albo '
+                                                                                                                                 'ustaw '
+                                                                                                                                 'potwory: '
+                                                                                                                                 'Narzędzia '
+                                                                                                                                 '→ '
+                                                                                                                                 'Świat '
+                                                                                                                                 'serwera.',
+ 'The game files hold no box contents - the server decides. Write one prize per line:  chance : item number amount.  Join items that are given together with + .  Opening gives exactly one line; the chances need not add up to 100. It is kept in the server world and goes into its SQL export.': 'W '
+                                                                                                                                                                                                                                                                                                     'plikach '
+                                                                                                                                                                                                                                                                                                     'gry '
+                                                                                                                                                                                                                                                                                                     'nie '
+                                                                                                                                                                                                                                                                                                     'ma '
+                                                                                                                                                                                                                                                                                                     'zawartości '
+                                                                                                                                                                                                                                                                                                     'skrzynek '
+                                                                                                                                                                                                                                                                                                     '- '
+                                                                                                                                                                                                                                                                                                     'decyduje '
+                                                                                                                                                                                                                                                                                                     'serwer. '
+                                                                                                                                                                                                                                                                                                     'Pisz '
+                                                                                                                                                                                                                                                                                                     'jedną '
+                                                                                                                                                                                                                                                                                                     'nagrodę '
+                                                                                                                                                                                                                                                                                                     'w '
+                                                                                                                                                                                                                                                                                                     'linii:  '
+                                                                                                                                                                                                                                                                                                     'szansa '
+                                                                                                                                                                                                                                                                                                     ': '
+                                                                                                                                                                                                                                                                                                     'numer '
+                                                                                                                                                                                                                                                                                                     'przedmiotu '
+                                                                                                                                                                                                                                                                                                     'ilość.  '
+                                                                                                                                                                                                                                                                                                     'Przedmioty '
+                                                                                                                                                                                                                                                                                                     'dawane '
+                                                                                                                                                                                                                                                                                                     'razem '
+                                                                                                                                                                                                                                                                                                     'połącz '
+                                                                                                                                                                                                                                                                                                     'znakiem '
+                                                                                                                                                                                                                                                                                                     '+ '
+                                                                                                                                                                                                                                                                                                     '.  '
+                                                                                                                                                                                                                                                                                                     'Otwarcie '
+                                                                                                                                                                                                                                                                                                     'daje '
+                                                                                                                                                                                                                                                                                                     'dokładnie '
+                                                                                                                                                                                                                                                                                                     'jedną '
+                                                                                                                                                                                                                                                                                                     'linię; '
+                                                                                                                                                                                                                                                                                                     'szanse '
+                                                                                                                                                                                                                                                                                                     'nie '
+                                                                                                                                                                                                                                                                                                     'muszą '
+                                                                                                                                                                                                                                                                                                     'dawać '
+                                                                                                                                                                                                                                                                                                     'razem '
+                                                                                                                                                                                                                                                                                                     '100. '
+                                                                                                                                                                                                                                                                                                     'Zapisuje '
+                                                                                                                                                                                                                                                                                                     'się '
+                                                                                                                                                                                                                                                                                                     'to '
+                                                                                                                                                                                                                                                                                                     'w '
+                                                                                                                                                                                                                                                                                                     'świecie '
+                                                                                                                                                                                                                                                                                                     'serwera '
+                                                                                                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                                                                                                     'trafia '
+                                                                                                                                                                                                                                                                                                     'do '
+                                                                                                                                                                                                                                                                                                     'jego '
+                                                                                                                                                                                                                                                                                                     'eksportu '
+                                                                                                                                                                                                                                                                                                     'SQL.',
+ 'The lowest level must be at least 1 and not above the highest.': 'Najniższy poziom musi być co najmniej 1 '
+                                                                   'i nie wyższy niż najwyższy.',
+ 'The most an hour can give when every monster dies the moment it comes back - real players get a part of it, but the maps can be compared. Loot = shop price of the drops; server rates are not counted.': 'Najwięcej, '
+                                                                                                                                                                                                            'ile '
+                                                                                                                                                                                                            'może '
+                                                                                                                                                                                                            'dać '
+                                                                                                                                                                                                            'godzina, '
+                                                                                                                                                                                                            'gdy '
+                                                                                                                                                                                                            'każdy '
+                                                                                                                                                                                                            'potwór '
+                                                                                                                                                                                                            'ginie '
+                                                                                                                                                                                                            'zaraz '
+                                                                                                                                                                                                            'po '
+                                                                                                                                                                                                            'odrodzeniu '
+                                                                                                                                                                                                            '- '
+                                                                                                                                                                                                            'gracze '
+                                                                                                                                                                                                            'dostaną '
+                                                                                                                                                                                                            'z '
+                                                                                                                                                                                                            'tego '
+                                                                                                                                                                                                            'część, '
+                                                                                                                                                                                                            'ale '
+                                                                                                                                                                                                            'mapy '
+                                                                                                                                                                                                            'da '
+                                                                                                                                                                                                            'się '
+                                                                                                                                                                                                            'porównać. '
+                                                                                                                                                                                                            'Łup '
+                                                                                                                                                                                                            '= '
+                                                                                                                                                                                                            'cena '
+                                                                                                                                                                                                            'dropów '
+                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                            'sklepie; '
+                                                                                                                                                                                                            'mnożniki '
+                                                                                                                                                                                                            'serwera '
+                                                                                                                                                                                                            'nie '
+                                                                                                                                                                                                            'są '
+                                                                                                                                                                                                            'liczone.',
+ 'The number must be above 0.': 'Liczba musi być większa od 0.',
+ 'The weakest monster of the map gets the first level, the strongest the last, the others fall in between. Every monster stays as tough for its level as it was.': 'Najsłabszy '
+                                                                                                                                                                   'potwór '
+                                                                                                                                                                   'mapy '
+                                                                                                                                                                   'dostaje '
+                                                                                                                                                                   'najniższy '
+                                                                                                                                                                   'poziom, '
+                                                                                                                                                                   'najmocniejszy '
+                                                                                                                                                                   'najwyższy, '
+                                                                                                                                                                   'reszta '
+                                                                                                                                                                   'wypada '
+                                                                                                                                                                   'pomiędzy. '
+                                                                                                                                                                   'Każdy '
+                                                                                                                                                                   'potwór '
+                                                                                                                                                                   'zostaje '
+                                                                                                                                                                   'tak '
+                                                                                                                                                                   'samo '
+                                                                                                                                                                   'mocny '
+                                                                                                                                                                   'jak '
+                                                                                                                                                                   'na '
+                                                                                                                                                                   'swój '
+                                                                                                                                                                   'poziom.',
+ 'This item has no level or no attack and defence values, so there is nothing to grow.': 'Ten przedmiot nie '
+                                                                                         'ma poziomu albo '
+                                                                                         'ataku i obrony, '
+                                                                                         'więc nie ma co '
+                                                                                         'rosnąć.',
+ 'This item is not a costume, costume hat, weapon skin or wings.': 'Ten przedmiot nie jest kostiumem, '
+                                                                   'czapką, skórką broni ani skrzydłami.',
+ 'Tick the values to copy. Items that do not have a value (a potion has no attack) keep theirs.': 'Zaznacz '
+                                                                                                  'wartości '
+                                                                                                  'do '
+                                                                                                  'skopiowania. '
+                                                                                                  'Przedmioty, '
+                                                                                                  'które '
+                                                                                                  'danej '
+                                                                                                  'wartości '
+                                                                                                  'nie mają '
+                                                                                                  '(mikstura '
+                                                                                                  'nie ma '
+                                                                                                  'ataku), '
+                                                                                                  'zostają '
+                                                                                                  'bez '
+                                                                                                  'zmian.',
+ 'To items (4, 5, 10-12)': 'Na przedmioty (4, 5, 10-12)',
+ 'Type the number of a weapon or armour.': 'Wpisz numer broni albo zbroi.',
+ 'Weapon skin': 'Skórka broni',
+ 'What boxes give (random prizes) can be written, tested and exported for the server.': 'Można pisać, '
+                                                                                        'próbować i '
+                                                                                        'eksportować na '
+                                                                                        'serwer zawartość '
+                                                                                        'skrzynek z losowymi '
+                                                                                        'nagrodami.',
+ 'What is inside a box (server)': 'Co jest w skrzynce (serwer)',
+ 'What is inside a box (server)…': 'Co jest w skrzynce (serwer)…',
+ 'Where to farm an item': 'Gdzie zdobyć przedmiot',
+ 'Where to farm an item…': 'Gdzie zdobyć przedmiot…',
+ 'Wings': 'Skrzydła',
+ 'Works for': 'Działa przez',
+ 'Works for (hours, 0 = for ever)': 'Działa przez (godziny, 0 = na stałe)',
+ 'Write both levels - otherwise every monster would drop it.': 'Wpisz oba poziomy - inaczej dropiłby to '
+                                                               'każdy potwór.',
+ 'XP and loot per hour on the maps': 'XP i łup na godzinę na mapach',
+ 'XP and loot per hour on the maps…': 'XP i łup na godzinę na mapach…',
+ 'XP per hour': 'XP na godzinę',
+ 'XP ×': 'XP ×',
+ 'You lose without potions.': 'Bez mikstur przegrywasz.',
+ 'You win.': 'Wygrywasz.',
+ 'Your HP (empty = not known)': 'Twoje HP (puste = nie wiem)',
+ 'Your hits per second': 'Twoje ciosy na sekundę',
+ 'a monster can have at most 5 skills': 'potwór może mieć najwyżej 5 umiejętności',
+ 'bonus': 'bonus',
+ 'for ever': 'na stałe',
+ 'hit rate': 'celność',
+ 'loot per hour': 'łup na godzinę',
+ 'monsters there': 'ile tam stoi',
+ 'no description': 'bez opisu',
+ 'no icon': 'bez ikony',
+ 'no price': 'bez ceny',
+ 'not placed': 'nigdzie nie stoi',
+ 'other maps': 'inne mapy',
+ 'per hour': 'na godzinę',
+ 'per kill': 'za zabicie',
+ 'prize': 'nagroda',
+ 'skill': 'umiejętność',
+ 'strength': 'siła',
+ 'test': 'próba',
+ 'upgrade': 'ulepszenie'})
+MSG_PL.update({"'{}': write the skill number and the chance in %": '„{}”: napisz numer umiejętności i szansę w %',
+ 'Box {} saved in the server world ({} prizes)': 'Skrzynka {} zapisana w świecie serwera (nagród: {})',
+ 'It hits you for {} - {}, about {} times: {} HP lost.': 'Potwór bije Cię za {} - {}, około {} razy: tracisz '
+                                                         '{} HP.',
+ 'These items do not exist: {}': 'Tych przedmiotów nie ma: {}',
+ 'You hit for {} - {}: {} hits, about {} seconds.': 'Bijesz za {} - {}: ciosów {}, około {} sekund.',
+ 'line {}: write  chance : item number amount': 'linia {}: napisz  szansa : numer przedmiotu ilość',
+ 'line {}: write numbers above 0': 'linia {}: wpisz liczby większe od 0',
+ '{} boxes so far': 'na razie skrzynek: {}',
+ '{} items made: {} to {}. Your server must know the new numbers too.': 'Zrobiono przedmiotów: {} (numery od '
+                                                                        '{} do {}). Twój serwer też musi '
+                                                                        'znać nowe numery.',
+ '{} items will be made': 'Powstanie przedmiotów: {}',
+ '{} kinds of monsters on this map': 'Rodzajów potworów na tej mapie: {}',
+ '{} monsters changed': 'Zmieniono potworów: {}',
+ '{} monsters drop it': 'Dropi to potworów: {}',
+ '{} monsters moved, {} of them as own copies': 'Przeniesiono potworów: {}, w tym jako osobne kopie: {}',
+ '{} monsters now have the usual values of their level': 'Zwykłe wartości swojego poziomu dostało potworów: '
+                                                         '{}',
+ '{} monsters would change': 'Zmieniłoby się potworów: {}',
+ '{} of {} items changed': 'Zmieniono {} z {} przedmiotów',
+ '{} prizes': 'Nagród: {}',
+ '{} {} does not exist.': '{} {} nie istnieje.'})
+
+PL.update({'How much': 'Ile'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

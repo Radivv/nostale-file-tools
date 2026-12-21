@@ -93,11 +93,18 @@ class ToolsMixin:
     def _menu(self, widget, items) -> None:
         m = tk.Menu(self, tearoff=0, bg=G.FIELD, fg=G.TEXT, activebackground=G.ACCENT, activeforeground="#1a1406",
                     bd=0, font=(G.UI, 10))
-        for it in items:
-            if it is None:
-                m.add_separator()
-            else:
-                m.add_command(label="  " + T(it[0]) + "  ", command=it[1])
+        def fill(menu, entries):
+            for it in entries:
+                if it is None:
+                    menu.add_separator()
+                elif isinstance(it[1], list):                   # a group opens to the side
+                    sub = tk.Menu(menu, tearoff=0, bg=G.FIELD, fg=G.TEXT, activebackground=G.ACCENT,
+                                  activeforeground="#1a1406", bd=0, font=(G.UI, 10))
+                    fill(sub, it[1])
+                    menu.add_cascade(label="  " + T(it[0]) + "  ", menu=sub)
+                else:
+                    menu.add_command(label="  " + T(it[0]) + "  ", command=it[1])
+        fill(m, items)
         self._last_menu = m
         try:
             m.tk_popup(widget.winfo_rootx(), widget.winfo_rooty() + widget.winfo_height())

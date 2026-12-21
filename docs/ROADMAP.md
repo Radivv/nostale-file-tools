@@ -1,9 +1,9 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 20 grudnia 2026, wersja 3.16.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.18.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
-Oznaczenia: ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
+Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
 
 ---
 
@@ -29,29 +29,29 @@ Oznaczenia: ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = 
 
 ## Etap 2 - sprawdzanie moda przed wydaniem
 
-16. ⭐🟢 Jeden raport „Czy mój mod jest gotowy”: brakujące nazwy, złe numery, questy bez nagród, dropy nieistniejących przedmiotów, sklepy z błędami, mapy bez portali.
-17. 🟢 Ocena czerwony / żółty / zielony przy każdym problemie.
-18. 🟢 Przycisk „Pokaż” przy każdym problemie - skok do rekordu, mapy albo tekstu.
-19. 🟢 Naprawa jednym kliknięciem tam, gdzie się da (np. brakująca nazwa = kopia z angielskiego).
-20. 🟢 Sprawdzanie tylko tego, co zmieniłeś (szybko), albo całej gry (dokładnie).
+16. ✅ ⭐🟢 Jeden raport „Czy mój mod jest gotowy”: brakujące nazwy, złe numery, questy bez nagród, dropy nieistniejących przedmiotów, sklepy z błędami, mapy bez portali.
+17. ✅ 🟢 Ocena czerwony / żółty / zielony przy każdym problemie.
+18. ✅ 🟢 Przycisk „Pokaż” przy każdym problemie - skok do rekordu, mapy albo tekstu.
+19. ✅ 🟢 Naprawa jednym kliknięciem tam, gdzie się da (np. brakująca nazwa = kopia z angielskiego).
+20. ✅ 🟢 Sprawdzanie tylko tego, co zmieniłeś (szybko), albo całej gry (dokładnie).
 21. 🟡 Zgodność z serwerem: porównanie z bazą serwera (SQL) przed wydaniem.
-22. 🟢 Raport do pliku HTML - do pokazania komuś z ekipy.
-23. 🟢 Sprawdzenie, czy każdy nowy przedmiot ma ikonę, nazwę i opis we wszystkich językach.
-24. 🟢 Sprawdzenie, czy każdy nowy potwór gdzieś stoi i coś dropi.
-25. 🟢 Sprawdzenie, czy każda nowa mapa ma nazwę, portale i pola do chodzenia.
-26. 🟡 Sprawdzenie długości tekstów - czy zmieszczą się w oknie gry.
-27. 🟢 Lista zmian moda (changelog) wygenerowana sama z historii zmian.
+22. ✅ 🟢 Raport do pliku HTML - do pokazania komuś z ekipy.
+23. ✅ 🟢 Sprawdzenie, czy każdy nowy przedmiot ma ikonę, nazwę i opis we wszystkich językach.
+24. ✅ 🟢 Sprawdzenie, czy każdy nowy potwór gdzieś stoi i coś dropi.
+25. ✅ 🟢 Sprawdzenie, czy każda nowa mapa ma nazwę, portale i pola do chodzenia.
+26. ✅ 🟡 Sprawdzenie długości tekstów - czy zmieszczą się w oknie gry.
+27. ✅ 🟢 Lista zmian moda (changelog) wygenerowana sama z historii zmian.
 
 ---
 
 ## Etap 3 - nowa wersja gry od Gameforge
 
-28. ⭐🟡 Po aktualizacji: co zmienili w przedmiotach, potworach, umiejętnościach, questach, tekstach - lista „było → jest”.
-29. 🟡 Które Twoje zmiany zderzają się z ich zmianami.
+28. ✅ ⭐🟡 Po aktualizacji: co zmienili w przedmiotach, potworach, umiejętnościach, questach, tekstach - lista „było → jest”.
+29. ✅ 🟡 Które Twoje zmiany zderzają się z ich zmianami.
 30. 🟡 Przeniesienie Twoich zmian na nową wersję jednym przyciskiem (tam, gdzie nie ma zderzeń).
-31. 🟢 Archiwum wersji klienta: zapis danych po każdej aktualizacji.
+31. ✅ 🟢 Archiwum wersji klienta: zapis danych po każdej aktualizacji.
 32. 🟢 Nowe ikony, mapy i potwory z aktualizacji w osobnej liście „nowości w grze”.
-33. 🟡 Porównanie dwóch dowolnych wersji z archiwum.
+33. ✅ 🟡 Porównanie dwóch dowolnych wersji z archiwum.
 34. 🟢 Ostrzeżenie na starcie: „gra została zaktualizowana - sprawdź mod”.
 35. 🟡 Porównanie klientów różnych krajów (np. PL i DE): co jest tylko w jednym.
 
@@ -59,41 +59,41 @@ Oznaczenia: ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = 
 
 ## Etap 4 - przedmioty i ekwipunek
 
-36. ⭐🟡 Edytor skrzynek z losowymi nagrodami (co wypada, z jaką szansą, ile sztuk).
+36. ✅ ⭐🟡 Edytor skrzynek z losowymi nagrodami (co wypada, z jaką szansą, ile sztuk).
 37. 🟡 Edytor zestawów (bonus za cały set, jeśli dane są w plikach klienta).
-38. 🟢 Podgląd przedmiotu w wersjach ulepszenia +0 do +10 obok siebie.
-39. 🟢 Generator serii: np. 10 broni na poziomy 10-100 z rosnącymi statystykami.
+38. ✅ 🟢 Podgląd przedmiotu w wersjach ulepszenia +0 do +10 obok siebie.
+39. ✅ 🟢 Generator serii: np. 10 broni na poziomy 10-100 z rosnącymi statystykami.
 40. 🟡 Podgląd wyglądu przedmiotu na postaci przy edycji.
-41. 🟢 Kopiowanie statystyk z jednego przedmiotu na wiele zaznaczonych.
-42. 🟢 Wyszukiwarka po statystykach („broń, poziom 40-50, obrażenia powyżej 300”).
-43. 🟢 Edytor kostiumów i ich czasu ważności (7 dni, 30 dni, na stałe).
+41. ✅ 🟢 Kopiowanie statystyk z jednego przedmiotu na wiele zaznaczonych.
+42. ✅ 🟢 Wyszukiwarka po statystykach („broń, poziom 40-50, obrażenia powyżej 300”).
+43. ✅ 🟢 Edytor kostiumów i ich czasu ważności (7 dni, 30 dni, na stałe).
 44. 🟡 Edytor run i kamieni ulepszeń (szanse, koszty) - jeśli dane są w kliencie.
-45. 🟢 Edytor jedzenia i mikstur: ile leczy, jak szybko, ograniczenia.
-46. 🟢 Lista przedmiotów bez ikony, bez opisu, bez ceny.
+45. ✅ 🟢 Edytor jedzenia i mikstur: ile leczy, jak szybko, ograniczenia.
+46. ✅ 🟢 Lista przedmiotów bez ikony, bez opisu, bez ceny.
 47. 🟡 Edytor przedmiotów sklepu za monety (item mall) z podglądem kategorii.
 48. 🟢 Edytor wędek, ryb i nagród z łowienia (jest częściowo - dopracować).
-49. 🟢 Grupowa zmiana poziomu wymaganego dla przedmiotów.
-50. 🟡 Kreator nowej broni krok po kroku (wygląd, statystyki, ikona, nazwa, cena).
-51. 🟡 Kreator nowego kostiumu krok po kroku.
-52. 🟢 Eksport karty przedmiotu jako obrazek PNG (do pokazania na Discordzie / Facebooku).
+49. ✅ 🟢 Grupowa zmiana poziomu wymaganego dla przedmiotów.
+50. ✅ 🟡 Kreator nowej broni krok po kroku (wygląd, statystyki, ikona, nazwa, cena).
+51. ✅ 🟡 Kreator nowego kostiumu krok po kroku.
+52. ✅ 🟢 Eksport karty przedmiotu jako obrazek PNG (do pokazania na Discordzie / Facebooku).
 
 ---
 
 ## Etap 5 - potwory i walka
 
 53. ⭐🟡 Edytor efektów potwora z opisem po polsku, co robi każdy efekt.
-54. 🟢 Balans całej mapy: wszystkie potwory z mapy na poziom X jednym ruchem.
-55. 🟡 Symulacja walki: gracz klasy X z bronią Y przeciw potworowi - czas walki, obrażenia gracza.
-56. 🟢 Lista „potwory za mocne / za słabe jak na swój poziom”.
-57. 🟡 Edytor umiejętności potworów (które używa, jak często).
-58. 🟢 Wykres XP i złota na godzinę na każdej mapie.
-59. 🟡 Kreator bossa: mocniejsza wersja potwora z większym HP, dropem i nazwą.
-60. 🟢 Grupowa zmiana szans dropu jednego przedmiotu u wszystkich potworów.
-61. 🟢 Lista „co dropi ten potwór i ile to warte” z sortowaniem.
-62. 🟡 Edytor zachowania: zasięg wykrywania, agresja, szybkość, odradzanie.
-63. 🟢 Porównanie potworów jednej rodziny (np. wszystkie lisy) w tabeli.
-64. 🟡 Odporności na żywioły dla całej grupy potworów naraz.
-65. 🟢 Mapa „gdzie farmić przedmiot X” (który potwór, na której mapie).
+54. ✅ 🟢 Balans całej mapy: wszystkie potwory z mapy na poziom X jednym ruchem.
+55. ✅ 🟡 Symulacja walki: gracz klasy X z bronią Y przeciw potworowi - czas walki, obrażenia gracza.
+56. ✅ 🟢 Lista „potwory za mocne / za słabe jak na swój poziom”.
+57. ✅ 🟡 Edytor umiejętności potworów (które używa, jak często).
+58. ✅ 🟢 Wykres XP i złota na godzinę na każdej mapie.
+59. ✅ 🟡 Kreator bossa: mocniejsza wersja potwora z większym HP, dropem i nazwą.
+60. ✅ 🟢 Grupowa zmiana szans dropu jednego przedmiotu u wszystkich potworów.
+61. ✅ 🟢 Lista „co dropi ten potwór i ile to warte” z sortowaniem.
+62. ✅ 🟡 Edytor zachowania: zasięg wykrywania, agresja, szybkość, odradzanie.
+63. ✅ 🟢 Porównanie potworów jednej rodziny (np. wszystkie lisy) w tabeli.
+64. ✅ 🟡 Odporności na żywioły dla całej grupy potworów naraz.
+65. ✅ 🟢 Mapa „gdzie farmić przedmiot X” (który potwór, na której mapie).
 
 ---
 

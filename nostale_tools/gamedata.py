@@ -141,6 +141,10 @@ def item(rec: dict) -> dict:
             v = num(rec, "DATA", b if sp else a)
             if v and itype != 0:
                 out[f"{el}_resistance"] = v
+    if itype == 2 and slot in (13, 14, 15, 16):
+        out["valid_hours"] = num(rec, "DATA", 13)                # 0 = for ever
+    if itype == 21 and num(rec, "DATA", 6) and not any(num(rec, "DATA", c) for c in (2, 3, 4, 5)):
+        out["sp_points"] = num(rec, "DATA", 6)
     cards = _bcards(rec, "BUFF", 5)
     if cards:
         out["bcards"] = cards

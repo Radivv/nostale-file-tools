@@ -117,6 +117,12 @@ the terms of service.
   unknown numbers) and export them as JSON and SQL (table and column names of the open-source NosCore server).
   **Import SQL…** reads the portals, monsters, NPCs, shops and recipes of an existing database dump
   (NosCore or OpenNos column names), so you can go on from what your server already has.
+- **Is my mod ready?** (Tools → *Check my mod and the game*): everything you changed is checked like a player meets
+  it, with fixes, a list of changes for players and a comparison of game versions.
+- **Items** (Tools → *Items*): box contents for the server, a series for many levels, costumes for 1 / 7 / 30 days,
+  copying values, +0 to +10, an item card as a PNG.
+- **Monsters and maps** (Tools → *Monsters and maps*): bosses, a whole map moved to a level, a fight estimate, skills,
+  one drop everywhere, where to farm an item, XP and loot per hour.
 - **Quest prizes** (Tools → *Quest prizes…*): what a quest gives - gold, XP, items, reputation - in the same
   kind of form; new prizes from a copy.
 - **NPC dialogs** (Tools → *NPC dialogs…*): what an NPC says and what its buttons do; change texts, add lines

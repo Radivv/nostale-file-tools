@@ -39,6 +39,10 @@ def item_fields(dat: DatFile, vnum) -> list[tuple]:
     out = [("price", "Price (gold)", "int", "VNUM", 3, None), ("icon", "Icon number", "int", "INDEX", 6, None)]
     for name, c in layout.items():
         out.append((name, LABELS.get(name, name), "int", "DATA", c, None))
+    if itype == 2 and slot in (13, 14, 15, 16):
+        out.append(("valid_hours", "Works for (hours, 0 = for ever)", "int", "DATA", 13, None))
+    if itype == 21 and not any(gamedata.num(rec, "DATA", c) for c in (2, 3, 4, 5)):
+        out.append(("sp_points", "Gives back SP points", "int", "DATA", 6, None))
     if itype in (1, 2, 3, 4):
         sp = slot == 12
         for el, (a, b) in (("Fire", (7, 15)), ("Water", (8, 16)), ("Light", (9, 17)), ("Dark", (11, 18))):
