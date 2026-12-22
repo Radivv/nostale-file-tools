@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.46.0 (hills on every map):
+
+- 3D map: **Shape the ground** works on every map of the game now. Raise a hill in NosVille, dig a hollow, smooth or level a place. The thin paths and patches on the ground follow it, trees (trunk and leaves together) and houses go with it, and the map gets its own copies of the ground models, so other maps that use the same ones stay as they are. Everything can be undone.
+- Changing one model no longer makes the program read all models again: faster work on large maps.
+
 New in 3.45.0 (whole trees):
 
 - 3D map: trees of the game are a trunk and up to thirty leaves. **Whole tree** (or a double-click) picks all of them, so a tree can be moved, turned, copied or deleted in one go.

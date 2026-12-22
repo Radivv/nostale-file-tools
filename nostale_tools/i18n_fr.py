@@ -11056,3 +11056,43 @@ UI.update({'Click where they should stand (Several at once: how many). Esc stops
  'That is too much at once.': "C'est trop à la fois.",
  'Whole tree': 'Arbre entier'})
 MSG.update({})
+
+UI.update({'Shape the ground of any map of the game in the 3D map, not only your own: paths and patches follow, trees and houses go up and down with it, and other maps stay as they are.': 'Modeler '
+                                                                                                                                                                                  'le '
+                                                                                                                                                                                  'sol '
+                                                                                                                                                                                  'de '
+                                                                                                                                                                                  "n'importe "
+                                                                                                                                                                                  'quelle '
+                                                                                                                                                                                  'carte '
+                                                                                                                                                                                  'du '
+                                                                                                                                                                                  'jeu '
+                                                                                                                                                                                  'dans '
+                                                                                                                                                                                  'la '
+                                                                                                                                                                                  'carte '
+                                                                                                                                                                                  '3D, '
+                                                                                                                                                                                  'pas '
+                                                                                                                                                                                  'seulement '
+                                                                                                                                                                                  'le '
+                                                                                                                                                                                  'vôtre '
+                                                                                                                                                                                  ': '
+                                                                                                                                                                                  'chemins '
+                                                                                                                                                                                  'et '
+                                                                                                                                                                                  'taches '
+                                                                                                                                                                                  'suivent, '
+                                                                                                                                                                                  'arbres '
+                                                                                                                                                                                  'et '
+                                                                                                                                                                                  'maisons '
+                                                                                                                                                                                  'montent '
+                                                                                                                                                                                  'et '
+                                                                                                                                                                                  'descendent '
+                                                                                                                                                                                  'avec '
+                                                                                                                                                                                  'lui, '
+                                                                                                                                                                                  'et '
+                                                                                                                                                                                  'les '
+                                                                                                                                                                                  'autres '
+                                                                                                                                                                                  'cartes '
+                                                                                                                                                                                  'ne '
+                                                                                                                                                                                  'changent '
+                                                                                                                                                                                  'pas.',
+ 'There is no ground here that can be shaped.': "Il n'y a pas ici de sol à modeler."})
+MSG.update({})

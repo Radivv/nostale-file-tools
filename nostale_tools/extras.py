@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.46.0": ['Shape the ground of any map of the game in the 3D map, not only your own: paths and patches follow, trees and houses go up and down with it, and other maps stay as they are.'],
     "3.45.0": ['Double-click a tree in the 3D map to pick all of it, trunk and leaves, and plant more of it with a click - one, or a whole wood.'],
     "3.44.0": ['Decorate your own ground like a map you know: whole trees, bushes and flowers of that map are spread beside the roads, not in the water.'],
     "3.43.0": ['Own ground for a map: hills, ponds and roads from a few numbers, with a walk grid, light and a minimap that fit. Together with New empty map you make a whole map of your own from nothing.',

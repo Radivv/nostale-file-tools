@@ -287,7 +287,11 @@ class UpdateMixin:
                 zlibnos.place(entries, e)
                 by[key] = e
             zlibnos.set_data(e, data)
-        for cache in ("_models", "_model_tex", "_model_thumbs", "_model_col"):
+        for cache in ("_models", "_model_tex"):              # only what changed: reading all models again takes seconds
+            have = self.__dict__.get(cache, {})
+            for k in [k for k in have if k in puts or k & 0xFFFFFF in puts]:
+                del have[k]
+        for cache in ("_model_thumbs", "_model_col"):
             self.__dict__.pop(cache, None)
         self._model_ids = None
         self.mark_dirty(path, what)

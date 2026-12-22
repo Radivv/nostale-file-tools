@@ -141,7 +141,7 @@ class Map3DMixin:
         info["marks"] = [[kind, round((o["x"] + .5) / maps.CELLS_PER_UNIT, 2), round((o["y"] + .5) / maps.CELLS_PER_UNIT, 2),
                           self._m3_mark_name(kind, o), None, f"{kind}:{i}", int(o.get("vnum") or 0), self._m3_way(o) if kind == "portals" else None]
                          for kind, i, o in world.on_map(self._world() or world.EMPTY, self.mp_id)]
-        info["ground"] = self.ground_get() is not None
+        info["ground"] = any(t[0].kind == 1 for t in objs.values())
         info["fresh"] = getattr(self, "_m3_news", {})
         info["palette"] = [[p["label"], p["model"]] for p in self.palette()]
         chosen = {id(s[0]) for s in self.map_selected()}
@@ -360,7 +360,12 @@ class Map3DMixin:
             return self.m3_state()
         if op == "shape":
             pts = [(float(x), float(z)) for x, z in (d.get("pts") or [])[:4000]]
-            n = self.ground_shape(str(d.get("mode")), pts, num("r", 1, 60, 5), bool(d.get("more")))
+            if not pts:
+                raise ValueError("nothing to do")
+            if self.ground_get() is not None:
+                n = self.ground_shape(str(d.get("mode")), pts, num("r", 1, 60, 5), bool(d.get("more")))
+            else:
+                n = self.ground_shape_any(str(d.get("mode")), pts[:400], num("r", 1, 60, 5), bool(d.get("more")), num("y"))
             return dict(self.m3_state(), reload=True, changed_models=n)
         if op == "scatter":
             key, items = int(d["model"]), d.get("items") or []

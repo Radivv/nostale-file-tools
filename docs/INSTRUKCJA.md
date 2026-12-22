@@ -107,6 +107,7 @@ przyciskiem (Esc kończy). Potwory i NPC świata serwera stoją na mapie ze swoi
    **Kilka naraz** przy dodawaniu obiektów stawia np. mały las: ile sztuk, jak szeroko, losowy obrót i rozmiar. **Zablokuj pola pod spodem** dba o to, żeby nikt nie wchodził w drzewa.
    **Cała własna mapa od zera**: Mapy → Więcej → **Nowa pusta mapa**, potem **Własny teren tej mapy** (wzgórza, stawy, drogi) i **Udekoruj jak inna mapa** (drzewa i drobiazgi z mapy, która Ci się podoba), a w mapie 3D **Kształtuj teren** pędzlem, stawiaj drzewa, domy, potwory i portale.
    Podwójne kliknięcie zaznacza **całe drzewo** (pień i liście), a **Posadź więcej takich** stawia kolejne tam, gdzie klikniesz.
+   **Kształtuj teren** działa na każdej mapie gry: mapa dostaje własne kopie ziemi, więc inne mapy się nie zmieniają. Pola do chodzenia popraw potem pędzlem.
    **Nowy portal**: kliknij, gdzie ma stać, wybierz mapę po nazwie, kliknij drugi koniec. **Przejdź na inną mapę** otwiera dowolną mapę w tym samym oknie.
    **Chodź po mapie**: postać idzie tam, gdzie klikniesz (albo W A S D), ściany zatrzymują, portale przenoszą na następną mapę.
 

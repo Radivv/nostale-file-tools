@@ -52,6 +52,67 @@ def picture(color, seed: int = 1, blades: bool = False, ripples: bool = False, n
     return n, n, bytes(px)
 
 
+def falloff(x: float, z: float, px: float, pz: float, r: float) -> float:
+    d = ((x - px) ** 2 + (z - pz) ** 2) / (r * r)
+    return (1 - d) ** 2 if d < 1 else 0.0
+
+
+def reshape(how: str, points, r: float, corners: list[tuple[float, float, float]], level: float, k: float = .35) -> list[float]:
+    """New heights for corners (x, y, z) of any ground after a stroke with the brush."""
+    out = [c[1] for c in corners]
+    cells: dict[tuple[int, int], list[int]] = {}             # squares as large as the brush, to look only at what is near
+    for i, (x, _y, z) in enumerate(corners):
+        cells.setdefault((int(x // r), int(z // r)), []).append(i)
+    for px, pz in points:
+        a, b = int(px // r), int(pz // r)
+        hit = [(i, f) for u in (a - 1, a, a + 1) for v in (b - 1, b, b + 1) for i in cells.get((u, v), ())
+               if (f := falloff(corners[i][0], corners[i][2], px, pz, r))]
+        if not hit:
+            continue
+        if how in ("up", "down"):
+            for i, f in hit:
+                out[i] += k * f * (1 if how == "up" else -1)
+        else:
+            to = level if how == "level" else sum(out[i] * f for i, f in hit) / sum(f for _, f in hit)
+            for i, f in hit:
+                out[i] += (to - out[i]) * min(1.0, f * (1.2 if how == "level" else .35))
+    return out
+
+
+class Surface:
+    """Triangles of some ground, to ask how high it is at a place."""
+
+    def __init__(self, corners, triangles, size: float = 3.0):
+        self.c, self.size, self.near = corners, size, {}
+        for t in triangles:
+            xs, zs = [corners[i][0] for i in t], [corners[i][2] for i in t]
+            if max(xs) - min(xs) > 40 or max(zs) - min(zs) > 40:
+                continue
+            for a in range(int(min(xs) // size), int(max(xs) // size) + 1):
+                for b in range(int(min(zs) // size), int(max(zs) // size) + 1):
+                    self.near.setdefault((a, b), []).append(t)
+
+    def under(self, x: float, y: float, z: float, slack: float = .05, but: tuple[int, int] = (0, 0)) -> tuple | None:
+        """(height, triangle, shares of its corners) of the highest surface that is not above y. but: corners from, to that
+        do not count (the model that asks)."""
+        best = None
+        for t in self.near.get((int(x // self.size), int(z // self.size)), ()):
+            if but[0] <= t[0] < but[1]:
+                continue
+            (ax, ay, az), (bx, by, bz), (cx, cy, cz) = (self.c[i] for i in t)
+            det = (bx - ax) * (cz - az) - (cx - ax) * (bz - az)
+            if abs(det) < 1e-9:
+                continue
+            u = ((x - ax) * (cz - az) - (cx - ax) * (z - az)) / det
+            v = ((bx - ax) * (z - az) - (x - ax) * (bz - az)) / det
+            if u < -.01 or v < -.01 or u + v > 1.01:
+                continue
+            h = ay + u * (by - ay) + v * (cy - ay)
+            if h <= y + slack and (best is None or h > best[0]):
+                best = h, t, (1 - u - v, u, v)
+        return best
+
+
 class Ground:
     def __init__(self, width: float, depth: float, hills: float = 1.0, wide: float = 16.0, edge: float = 2.5, ponds: int = 1,
                  roads: str = "Across", seed: int = 1):

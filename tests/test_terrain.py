@@ -63,3 +63,22 @@ def test_a_tree_is_its_trunk_and_its_leaves():
         assert got[0] is trunk and len(got) == 5 and not any(n is stone or n is far for n in got)
     assert maps.family(objects, shape, stone) == [stone]
     assert [n is far for n in maps.family(objects, shape, other)] == [False, True]
+
+
+def test_the_brush_on_any_ground():
+    pts = [(x, 0.0, z) for x in range(30) for z in range(30)]
+    new = terrain.reshape("up", [(15, 15)], 6, pts, 0, 1.0)
+    moved = [p for p, y in zip(pts, new) if y]
+    assert max(new) == new[pts.index((15, 0.0, 15))] == 1.0 and all(math.dist((p[0], p[2]), (15, 15)) < 6 for p in moved)
+    hill = [(x, y, z) for (x, _, z), y in zip(pts, new)]
+    assert max(terrain.reshape("smooth", [(15, 15)] * 20, 6, hill, 0)) < .7
+    level = terrain.reshape("level", [(15, 15)] * 20, 6, hill, 3)
+    assert abs(level[pts.index((15, 0.0, 15))] - 3) < .01
+
+
+def test_what_is_below():
+    c = [(0, 0, 0), (10, 0, 0), (0, 0, 10), (10, 5, 10), (0, 2, 0), (10, 2, 0), (0, 2, 10)]
+    s = terrain.Surface(c, [(0, 1, 2), (1, 3, 2), (4, 5, 6)])
+    assert s.under(2, 9, 2)[0] == 2 and s.under(2, 1, 2)[0] == 0 and s.under(2, 9, 2, but=(4, 7))[0] == 0
+    h, t, part = s.under(9, 9, 9)
+    assert abs(h - 4) < 1e-6 and abs(sum(part) - 1) < 1e-9 and s.under(50, 9, 50) is None

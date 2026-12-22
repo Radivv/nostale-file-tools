@@ -9193,6 +9193,42 @@ PL.update({'Click where they should stand (Several at once: how many). Esc stops
  'Whole tree': 'Całe drzewo'})
 MSG_PL.update({})
 
+PL.update({'Shape the ground of any map of the game in the 3D map, not only your own: paths and patches follow, trees and houses go up and down with it, and other maps stay as they are.': 'Kształtowanie '
+                                                                                                                                                                                  'terenu '
+                                                                                                                                                                                  'na '
+                                                                                                                                                                                  'każdej '
+                                                                                                                                                                                  'mapie '
+                                                                                                                                                                                  'gry '
+                                                                                                                                                                                  'w '
+                                                                                                                                                                                  'mapie '
+                                                                                                                                                                                  '3D, '
+                                                                                                                                                                                  'nie '
+                                                                                                                                                                                  'tylko '
+                                                                                                                                                                                  'na '
+                                                                                                                                                                                  'własnej: '
+                                                                                                                                                                                  'ścieżki '
+                                                                                                                                                                                  'idą '
+                                                                                                                                                                                  'za '
+                                                                                                                                                                                  'ziemią, '
+                                                                                                                                                                                  'drzewa '
+                                                                                                                                                                                  'i '
+                                                                                                                                                                                  'domy '
+                                                                                                                                                                                  'podnoszą '
+                                                                                                                                                                                  'się '
+                                                                                                                                                                                  'i '
+                                                                                                                                                                                  'opadają '
+                                                                                                                                                                                  'razem '
+                                                                                                                                                                                  'z '
+                                                                                                                                                                                  'nią, '
+                                                                                                                                                                                  'a '
+                                                                                                                                                                                  'inne '
+                                                                                                                                                                                  'mapy '
+                                                                                                                                                                                  'zostają '
+                                                                                                                                                                                  'bez '
+                                                                                                                                                                                  'zmian.',
+ 'There is no ground here that can be shaped.': 'Nie ma tu ziemi, którą da się kształtować.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

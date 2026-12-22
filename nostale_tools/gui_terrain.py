@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import os
 import random
+import struct
 import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -87,6 +88,136 @@ class TerrainMixin:
             g = terrain.Ground.again(note, self.model_get) if on_map.issuperset(note["keys"]) else None
             self._ground = got = (self.mp_id, g, note["keys"])
         return got[1]
+
+    @staticmethod
+    def _ground_layers(big, spans, corners, new) -> None:
+        """Paths and patches of the game are thin models just above the ground. They must follow the triangles below them, or the
+        ground would come through."""
+        def triangles(k):
+            at, m = spans[k][0], big[k][2]
+            for _tex, _flag, group in m.objects[0]["parts"]:
+                idx = m.groups[group] if group < len(m.groups) else ()
+                for i in range(0, len(idx) - 2, 3):
+                    yield at + idx[i], at + idx[i + 1], at + idx[i + 2]
+        every = [list(triangles(k)) for k in range(len(big))]
+        thin, whole = set(), terrain.Surface(corners, [t for rows in every for t in rows], 1.5)
+        for k, (at, n) in enumerate(spans):
+            look = range(at, at + n, max(1, n // 40))
+            on = [h for i in look if (h := whole.under(*corners[i], -.004, (at, at + n))) and corners[i][1] - h[0] < .7]
+            if len(on) > .6 * len(look):
+                thin.add(k)
+        if not thin or len(thin) == len(big):
+            return
+        base = terrain.Surface(corners, [t for k in range(len(big)) if k not in thin for t in every[k]], 1.5)
+        for k in thin:
+            at, n = spans[k]
+            for i in range(at, at + n):
+                hit = base.under(*corners[i])
+                if hit:
+                    h, t, part = hit
+                    now = sum(new[j] * f for j, f in zip(t, part))
+                    if abs(now - h) > 1e-4:
+                        new[i] = now + max(corners[i][1] - h, .06 + min(.16, abs(now - h) * .08))
+
+    def ground_shape_any(self, how: str, points, r: float, more: bool = False, level: float = 0.0) -> int:
+        """The brush on the ground of a map of the game. Its models can stand on other maps as well, so this map gets copies of
+        its own the first time. The walk grid stays as it is."""
+        sc = self.mp_scene
+        x0, x1 = min(p[0] for p in points) - r, max(p[0] for p in points) + r
+        z0, z1 = min(p[1] for p in points) - r, max(p[1] for p in points) + r
+        big, rest = [], []
+        for node, _, chain in sc.objects():
+            b = node.bounds
+            if b[3] < x0 or b[0] > x1 or b[5] < z0 or b[2] > z1:
+                continue
+            m = self.model_get(sc.model_key(node)) if node.kind == 1 and max(b[3] - b[0], b[5] - b[2]) >= 8 else None
+            if m is not None and len(m.objects) == 1 and not m.objects[0].get("moves"):
+                big.append((node, chain, m))
+            else:
+                rest.append((node, chain))
+        corners, spans = [], []
+        for node, _, m in big:
+            tf = models.node_transform(node)
+            spans.append((len(corners), len(m.pos)))
+            corners += [tf(p) for p in models.world_vertices(m, m.objects[0])]
+        if not corners:
+            raise ValueError(T("There is no ground here that can be shaped."))
+        new = terrain.reshape(how, points, r, corners, level)
+        self._ground_layers(big, spans, corners, new)
+        moved = [(c[0], c[2], y - c[1]) for c, y in zip(corners, new) if abs(y - c[1]) > 1e-5]
+        if not moved:
+            return 0
+        if getattr(self, "_ground_stroke", None) != (self.mp_id, len(self.mp_undo)) or not self.mp_undo:
+            self._map_push_undo()
+        self._ground_stroke = (self.mp_id, len(self.mp_undo)) if more else None
+        store = self._json("own_ground.json")
+        own = store.setdefault("copies|" + self._ground_id(), [])
+        todo = [(i, node, chain, m) for i, (node, chain, m) in enumerate(big)
+                if any(abs(new[k] - corners[k][1]) > 1e-5 for k in range(spans[i][0], sum(spans[i])))]
+        fresh = [sc.model_key(node) for _, node, _, _ in todo if sc.model_key(node) not in own]
+        ids = self._free_ids(self._model_files()[0], self.geometry_file, len(fresh)) if fresh else []
+        if len(ids) < len(fresh):
+            raise ValueError(T("There are no free model numbers."))
+        keep, files = self.mp_undo[-1][3], {}
+        for i, node, chain, m in todo:
+            key = old = sc.model_key(node)
+            if key not in own:
+                key = ids.pop(0)
+                own.append(key)
+                sc.keys.append(key)
+                node.geom[0] = len(sc.keys) - 1
+            before = self.big_entry(self.geometry_file(old) if self.geometry_file(old) else self.model_file(old), old)
+            data, o, (at, n) = bytearray(before), m.objects[0], spans[i]
+            k = (node.scale or 1.0) * (o["scale"][1] or 1.0)
+            flip = -1 if models.rotate(node.quat, models.rotate(o["quat"], (0, 1, 0)))[1] < 0 else 1
+            ys = []
+            for j in range(n):
+                y = m.pos[j][1] + flip * (new[at + j] - corners[at + j][1]) / k
+                struct.pack_into("<f", data, 0x36 + j * 12 + 4, y)
+                ys.append(new[at + j])
+            box = models.Model(bytes(data))
+            pts = models.world_vertices(box, box.objects[0])
+            lo, hi = [min(p[c] for p in pts) for c in range(3)], [max(p[c] for p in pts) for c in range(3)]
+            mid = [(a + b) / 2 for a, b in zip(lo, hi)]
+            struct.pack_into("<10f", data, 0, *lo, *hi, *mid, max(math.dist(mid, p) for p in pts))
+            name = self.geometry_file(key)
+            if key == old:
+                keep.setdefault((name, key), before)
+            files.setdefault(name, {})[key] = bytes(data)
+            self.m3_fresh(key)
+            node.geom[3], node.geom[6] = min(ys), max(ys)
+            node.geom[9] = (node.geom[3] + node.geom[6]) / 2
+            node.geom[11] = math.dist(node.geom[2:5], node.geom[5:8]) / 2
+            sc.move(node, chain, 0, 0, 0)
+        for name, entries in files.items():
+            self.big_put(name, entries, "shape of the ground")
+        self._json_save("own_ground.json")
+        near: dict[tuple[int, int], list] = {}
+        for x, z, dy in moved:
+            near.setdefault((int(x // 1), int(z // 1)), []).append((x, z, dy))
+
+        def lift(x, z):
+            """How far the ground moved at a place: as its nearest corner did."""
+            for far in (1, 3):
+                got = [p for i in range(-far, far + 1) for j in range(-far, far + 1)
+                       for p in near.get((int(x // 1) + i, int(z // 1) + j), ())]
+                if got:
+                    a, b, dy = min(got, key=lambda p: (p[0] - x) ** 2 + (p[1] - z) ** 2)
+                    away = math.dist((a, b), (x, z))
+                    return dy * min(1.0, max(0.0, (4 - away) / 3))
+            return 0.0
+        shape = {key: models.shape_of(m) if (m := self.model_get(key)) is not None and m.objects else "" for key in set(sc.keys)}
+        hang = {id(o): trunk for trunk, rows in maps.crowns([(sc.model_key(n), n) for n, _ in rest], shape).items() for _, o in rows}
+        middle = {id(n): ((n.bounds[0] + n.bounds[3]) / 2, (n.bounds[2] + n.bounds[5]) / 2) for n, _ in rest}
+        for node, chain in rest:
+            trunk = hang.get(id(node))
+            dy = lift(*middle[trunk if trunk in middle else id(node)])
+            if abs(dy) > 1e-4:
+                sc.move(node, chain, 0, dy, 0)
+        sc.fit_light()
+        sc.changed = True
+        self._map_commit("shaped the ground")
+        return len(todo)
 
     def ground_shape(self, how: str, points, r: float, more: bool = False) -> int:
         """One stroke (or a part of it) with the brush of the 3D map. Things on the ground move with it."""

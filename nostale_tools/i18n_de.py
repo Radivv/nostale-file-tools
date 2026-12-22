@@ -10229,3 +10229,39 @@ UI.update({'Click where they should stand (Several at once: how many). Esc stops
  'That is too much at once.': 'Das ist zu viel auf einmal.',
  'Whole tree': 'Ganzer Baum'})
 MSG.update({})
+
+UI.update({'Shape the ground of any map of the game in the 3D map, not only your own: paths and patches follow, trees and houses go up and down with it, and other maps stay as they are.': 'Den '
+                                                                                                                                                                                  'Boden '
+                                                                                                                                                                                  'jeder '
+                                                                                                                                                                                  'Karte '
+                                                                                                                                                                                  'des '
+                                                                                                                                                                                  'Spiels '
+                                                                                                                                                                                  'in '
+                                                                                                                                                                                  'der '
+                                                                                                                                                                                  '3D-Karte '
+                                                                                                                                                                                  'formen, '
+                                                                                                                                                                                  'nicht '
+                                                                                                                                                                                  'nur '
+                                                                                                                                                                                  'den '
+                                                                                                                                                                                  'eigenen: '
+                                                                                                                                                                                  'Wege '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'Flecken '
+                                                                                                                                                                                  'folgen, '
+                                                                                                                                                                                  'Bäume '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'Häuser '
+                                                                                                                                                                                  'gehen '
+                                                                                                                                                                                  'mit '
+                                                                                                                                                                                  'auf '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'ab, '
+                                                                                                                                                                                  'und '
+                                                                                                                                                                                  'andere '
+                                                                                                                                                                                  'Karten '
+                                                                                                                                                                                  'bleiben, '
+                                                                                                                                                                                  'wie '
+                                                                                                                                                                                  'sie '
+                                                                                                                                                                                  'sind.',
+ 'There is no ground here that can be shaped.': 'Hier ist kein Boden, der sich formen lässt.'})
+MSG.update({})
