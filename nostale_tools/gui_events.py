@@ -107,7 +107,7 @@ class EventsMixin:
         def draw(*_):
             cv.delete("all")
             a, b = month()
-            title.configure(text=f"{T(MONTHS[st["m"] - 1])} {st['y']}")
+            title.configure(text=T(MONTHS[st["m"] - 1]) + f" {st['y']}")
             w, h = max(cv.winfo_width(), 640), max(cv.winfo_height(), 440)
             cw, off = w / 7, a.weekday()
             n = (b - a).days
