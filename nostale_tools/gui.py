@@ -4257,7 +4257,42 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                 w.bind("<Button-1>", lambda e, u=url: webbrowser.open(u))
 
 
+def selftest(out: str, game: str = "") -> int:
+    """`NosTaleFileTools.exe --selftest result.txt [NostaleData]`: open every page (and the database of a game folder) and
+    write down how it went - run on every new .exe before it is published."""
+    import traceback
+    lines, bad = [], 0
+    try:
+        app = App()
+        app._testing = True
+        if game:
+            app.use_game_dir(game)
+        for page in app.pages:
+            app.show(page)
+            app.update()
+            lines.append(f"ok {page}")
+        if game:
+            app.build_db()
+            end = time.time() + 120
+            while not app.db and time.time() < end:
+                app.update()
+                time.sleep(0.02)
+            bad += not app.db
+            lines.append(f"database: {len(app.db['items'][1]) if app.db else 'NOT BUILT'} items")
+        lines.append(f"drag and drop: {bool(getattr(app, 'drop_target', None) and app.drop_target.ok) or 'not started yet'}")
+        app.destroy()
+    except Exception:  # noqa: BLE001
+        bad += 1
+        lines.append(traceback.format_exc())
+    from . import __version__
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join([f"version {__version__}", *lines, "FAILED" if bad else "PASSED"]) + "\n")
+    return int(bool(bad))
+
+
 def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest(*sys.argv[sys.argv.index("--selftest") + 1:][:2])
     if "--apply" in sys.argv:
         rest = sys.argv[sys.argv.index("--apply") + 1:]
         if rest:
@@ -4277,5 +4312,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == "__main__":                                # python -m nostale_tools.gui: the windows look this module up by name
+    from nostale_tools import gui
+    sys.exit(gui.main())

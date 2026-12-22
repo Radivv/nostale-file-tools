@@ -26,6 +26,32 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
           & $iscc "/DAppVersion=$ver" installer.iss
+      - name: Try the .exe and the installer before anything is published
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $env:PYTHONPATH = "."
+          $game = python -c "import sys; sys.path.insert(0, 'tests'); from tests import fakegame; import tempfile; print(fakegame.make(tempfile.mkdtemp(prefix='Gry ')))"
+          $ver = python -c "import nostale_tools; print(nostale_tools.__version__)"
+          function Try-Exe($exe, $name) {
+            $p = Start-Process $exe -ArgumentList '--selftest', "`"$PWD\$name.txt`"", "`"$game`"" -PassThru
+            if (-not $p.WaitForExit(180000)) { $p.Kill(); throw "$name does not answer" }
+            Get-Content "$name.txt" -Encoding UTF8
+            if (-not (Select-String -Path "$name.txt" -Pattern "^PASSED" -Quiet)) { throw "$name failed" }
+            if (-not (Select-String -Path "$name.txt" -SimpleMatch "version $ver" -Quiet)) { throw "$name has the wrong version" }
+          }
+          Try-Exe "dist\NosTaleFileTools.exe" "exe"
+          Start-Process "dist\NosTaleFileTools-Setup.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/TASKS=desktopicon" -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\NosTale File Tools"
+          Try-Exe "$dir\NosTaleFileTools.exe" "installed"
+          $desk = Join-Path ([Environment]::GetFolderPath("Desktop")) "NosTale File Tools.lnk"
+          if (-not (Test-Path $desk)) { throw "no shortcut on the desktop" }
+          $open = (Get-ItemProperty "HKCU:\Software\Classes\NosTaleFileTools.Pack\shell\open\command")."(default)"
+          if ($open -notlike "*NosTaleFileTools.exe*%1*") { throw "packs do not open with a double-click: $open" }
+          Start-Process "$dir\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+          Start-Sleep 3
+          if ((Test-Path "$dir\NosTaleFileTools.exe") -or (Test-Path $desk)) { throw "something is left after taking the program off" }
+          "Installer: installed, started, shortcut, packs, uninstalled - all fine"
       - uses: actions/upload-artifact@v4
         with:
           name: NosTaleFileTools
