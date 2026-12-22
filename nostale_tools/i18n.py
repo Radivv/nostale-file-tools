@@ -12390,6 +12390,116 @@ MSG_PL.update({'{} changes are in the shared folder now.': 'Zmiany we wspólnym 
                                                                                       'Kliknij je dwa razy, '
                                                                                       'żeby zostawić swoje.'})
 
+PL.update({'Clothes, hats and weapons in your colour': 'Ubrania, kapelusze i broń w Twoim kolorze',
+ 'Clothes, hats and weapons in your colour as new items': 'Ubrania, kapelusze i broń w Twoim kolorze jako '
+                                                          'nowe przedmioty',
+ 'Clothes, hats and weapons in your colour…': 'Ubrania, kapelusze i broń w Twoim kolorze…',
+ 'Door outside: map, x, y (may stay empty)': 'Drzwi na zewnątrz: mapa, x, y (może być puste)',
+ 'Furniture from': 'Meble z',
+ 'Give the new item a name.': 'Nadaj nowemu przedmiotowi nazwę.',
+ 'Inside of a house': 'Wnętrze domu',
+ 'Inside of a house (new room with doors)…': 'Wnętrze domu (nowy pokój z drzwiami)…',
+ 'Look at it in 3D': 'Obejrzyj w 3D',
+ 'Made from item': 'Zrobione z przedmiotu',
+ 'Make the house': 'Zrób dom',
+ 'Make the item': 'Zrób przedmiot',
+ 'Makes a new item from one of the game: the same thing in another colour, on the character and as an icon. The old one stays as it is. The number is the one of the item; skin that shows between the clothes keeps its colour.': 'Robi '
+                                                                                                                                                                                                                                   'nowy '
+                                                                                                                                                                                                                                   'przedmiot '
+                                                                                                                                                                                                                                   'z '
+                                                                                                                                                                                                                                   'tego '
+                                                                                                                                                                                                                                   'z '
+                                                                                                                                                                                                                                   'gry: '
+                                                                                                                                                                                                                                   'to '
+                                                                                                                                                                                                                                   'samo '
+                                                                                                                                                                                                                                   'w '
+                                                                                                                                                                                                                                   'innym '
+                                                                                                                                                                                                                                   'kolorze, '
+                                                                                                                                                                                                                                   'na '
+                                                                                                                                                                                                                                   'postaci '
+                                                                                                                                                                                                                                   'i '
+                                                                                                                                                                                                                                   'jako '
+                                                                                                                                                                                                                                   'ikona. '
+                                                                                                                                                                                                                                   'Stary '
+                                                                                                                                                                                                                                   'zostaje '
+                                                                                                                                                                                                                                   'bez '
+                                                                                                                                                                                                                                   'zmian. '
+                                                                                                                                                                                                                                   'Wpisz '
+                                                                                                                                                                                                                                   'numer '
+                                                                                                                                                                                                                                   'przedmiotu; '
+                                                                                                                                                                                                                                   'skóra '
+                                                                                                                                                                                                                                   'widoczna '
+                                                                                                                                                                                                                                   'między '
+                                                                                                                                                                                                                                   'ubraniami '
+                                                                                                                                                                                                                                   'zachowa '
+                                                                                                                                                                                                                                   'swój '
+                                                                                                                                                                                                                                   'kolor.',
+ 'My house': 'Mój dom',
+ 'Name of the new item': 'Nazwa nowego przedmiotu',
+ 'Name of the new map': 'Nazwa nowej mapy',
+ 'Pick clothes, a hat, a mask or a weapon.': 'Wybierz ubranie, kapelusz, maskę albo broń.',
+ 'Takes a room of the game as a new map, joins it to a door outside with two portals and lets somebody live there. Then change it in the 3D map: furniture of other rooms lies ready among your favourites.': 'Bierze '
+                                                                                                                                                                                                              'pokój '
+                                                                                                                                                                                                              'z '
+                                                                                                                                                                                                              'gry '
+                                                                                                                                                                                                              'jako '
+                                                                                                                                                                                                              'nową '
+                                                                                                                                                                                                              'mapę, '
+                                                                                                                                                                                                              'łączy '
+                                                                                                                                                                                                              'go '
+                                                                                                                                                                                                              'dwoma '
+                                                                                                                                                                                                              'portalami '
+                                                                                                                                                                                                              'z '
+                                                                                                                                                                                                              'drzwiami '
+                                                                                                                                                                                                              'na '
+                                                                                                                                                                                                              'zewnątrz '
+                                                                                                                                                                                                              'i '
+                                                                                                                                                                                                              'pozwala '
+                                                                                                                                                                                                              'komuś '
+                                                                                                                                                                                                              'tam '
+                                                                                                                                                                                                              'mieszkać. '
+                                                                                                                                                                                                              'Potem '
+                                                                                                                                                                                                              'zmień '
+                                                                                                                                                                                                              'go '
+                                                                                                                                                                                                              'na '
+                                                                                                                                                                                                              'mapie '
+                                                                                                                                                                                                              '3D: '
+                                                                                                                                                                                                              'meble '
+                                                                                                                                                                                                              'z '
+                                                                                                                                                                                                              'innych '
+                                                                                                                                                                                                              'pokoi '
+                                                                                                                                                                                                              'czekają '
+                                                                                                                                                                                                              'w '
+                                                                                                                                                                                                              'ulubionych.',
+ 'The inside of a house in one go: room, doors, furniture and somebody who lives there': 'Wnętrze domu za '
+                                                                                         'jednym razem: '
+                                                                                         'pokój, drzwi, '
+                                                                                         'meble i ktoś, kto '
+                                                                                         'tam mieszka',
+ 'The pictures of this item are not in the game folder.': 'Obrazków tego przedmiotu nie ma w folderze gry.',
+ 'There is no room for one more look of this kind.': 'Nie ma miejsca na kolejny wygląd tego rodzaju.',
+ 'This game has no small maps.': 'Ta gra nie ma małych map.',
+ 'Which room': 'Który pokój',
+ 'Who lives there (monster or NPC number, may stay empty)': 'Kto tam mieszka (numer potwora lub NPC, może '
+                                                            'być puste)',
+ 'Write the door as three numbers: map, x, y.': 'Zapisz drzwi jako trzy liczby: mapa, x, y.',
+ 'nowhere': 'znikąd',
+ 'room': 'pokój'})
+MSG_PL.update({'Map {} is made: {} portals, {} pieces of furniture among the favourites. Press Save to write the files.': 'Mapa '
+                                                                                                            '{} '
+                                                                                                            'gotowa: '
+                                                                                                            'portale: '
+                                                                                                            '{}, '
+                                                                                                            'meble '
+                                                                                                            'w '
+                                                                                                            'ulubionych: '
+                                                                                                            '{}. '
+                                                                                                            'Naciśnij '
+                                                                                                            'Zapisz.',
+ 'Painting {} pictures…': 'Maluję obrazki: {}…',
+ '{} is item {} and shows in {} poses. Press Save to write the files.': '{} to przedmiot {}, widoczny w {} '
+                                                                        'pozach. Naciśnij Zapisz.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.69.0": ['The inside of a house in one go: room, doors, furniture and somebody who lives there',
+               'Clothes, hats and weapons in your colour as new items'],
     "3.68.0": ['Several people on one mod through a shared folder; you only decide about real clashes',
                'Your database on the phone with a QR code, unsaved changes included',
                'Windows open where you left them, on the second monitor too'],

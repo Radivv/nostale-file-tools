@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.69.0 (houses inside, clothes in your colour):
+
+* **Inside of a house** – one of the game's rooms as a new map, joined to a door outside with two portals, with somebody who lives there and furniture of other rooms among your favourites.
+* **Clothes, hats and weapons in your colour** – a new item with recoloured looks for every class and pose and a matching icon; skin keeps its colour.
+
 New in 3.68.0 (team work, phone, windows that stay):
 
 * **Several people on one mod** – everybody puts the own changes into a shared folder (Google Drive, Dropbox, OneDrive, network) and takes those of the others. You are only asked where two people changed the same thing. Everybody can have a range of numbers of their own, so two new items never clash.

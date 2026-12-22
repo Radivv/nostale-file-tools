@@ -806,6 +806,22 @@ def team_test():
     check("on the second monitor", gui_stage10.on_screen(2000, 10, (0, 0, 3840, 1080)) and not gui_stage10.on_screen(2000, 10, (0, 0, 1920, 1080)))
 
 
+def house_test():
+    """Clothes without their pictures, and the inside of a house in a game with small maps."""
+    win = app.open_own_wear()
+    win.v["item"].set("2")
+    win.v["name"].set("Blue")
+    spin(seconds=.3)
+    check("no pictures, no item", not win.go())
+    win.destroy()
+    if getattr(app, "mp_scene", None):
+        win = app.open_house_maker()
+        if win:
+            win.v["door"].set("1 2")
+            check("a door needs three numbers", win.go() is None)
+            win.destroy()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1216,6 +1232,7 @@ step("help", help_test) if len(sys.argv) <= 2 else None
 step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
+step("house", house_test)
 step("team", team_test)
 step("event pack", event_pack_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None

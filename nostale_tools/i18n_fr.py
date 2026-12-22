@@ -14580,3 +14580,125 @@ MSG.update({'{} changes are in the shared folder now.': '{} modifications sont d
                                                                                       'aussi changées. '
                                                                                       'Double-cliquez pour '
                                                                                       'garder les vôtres.'})
+
+UI.update({'Clothes, hats and weapons in your colour': 'Vêtements, chapeaux et armes à vos couleurs',
+ 'Clothes, hats and weapons in your colour as new items': 'Vêtements, chapeaux et armes à vos couleurs en '
+                                                          'nouveaux objets',
+ 'Clothes, hats and weapons in your colour…': 'Vêtements, chapeaux et armes à vos couleurs…',
+ 'Door outside: map, x, y (may stay empty)': 'Porte dehors : carte, x, y (peut rester vide)',
+ 'Furniture from': 'Meubles de',
+ 'Give the new item a name.': 'Donnez un nom au nouvel objet.',
+ 'Inside of a house': "Intérieur d'une maison",
+ 'Inside of a house (new room with doors)…': "Intérieur d'une maison (nouvelle pièce avec portes)…",
+ 'Look at it in 3D': 'Voir en 3D',
+ 'Made from item': "Fait de l'objet",
+ 'Make the house': 'Créer la maison',
+ 'Make the item': "Créer l'objet",
+ 'Makes a new item from one of the game: the same thing in another colour, on the character and as an icon. The old one stays as it is. The number is the one of the item; skin that shows between the clothes keeps its colour.': 'Fait '
+                                                                                                                                                                                                                                   'un '
+                                                                                                                                                                                                                                   'nouvel '
+                                                                                                                                                                                                                                   'objet '
+                                                                                                                                                                                                                                   "d'un "
+                                                                                                                                                                                                                                   'objet '
+                                                                                                                                                                                                                                   'du '
+                                                                                                                                                                                                                                   'jeu '
+                                                                                                                                                                                                                                   ': '
+                                                                                                                                                                                                                                   'le '
+                                                                                                                                                                                                                                   'même '
+                                                                                                                                                                                                                                   'dans '
+                                                                                                                                                                                                                                   'une '
+                                                                                                                                                                                                                                   'autre '
+                                                                                                                                                                                                                                   'couleur, '
+                                                                                                                                                                                                                                   'sur '
+                                                                                                                                                                                                                                   'le '
+                                                                                                                                                                                                                                   'personnage '
+                                                                                                                                                                                                                                   'et '
+                                                                                                                                                                                                                                   'en '
+                                                                                                                                                                                                                                   'icône. '
+                                                                                                                                                                                                                                   "L'ancien "
+                                                                                                                                                                                                                                   'ne '
+                                                                                                                                                                                                                                   'change '
+                                                                                                                                                                                                                                   'pas. '
+                                                                                                                                                                                                                                   'Entrez '
+                                                                                                                                                                                                                                   'le '
+                                                                                                                                                                                                                                   'numéro '
+                                                                                                                                                                                                                                   'de '
+                                                                                                                                                                                                                                   "l'objet "
+                                                                                                                                                                                                                                   '; '
+                                                                                                                                                                                                                                   'la '
+                                                                                                                                                                                                                                   'peau '
+                                                                                                                                                                                                                                   'visible '
+                                                                                                                                                                                                                                   'garde '
+                                                                                                                                                                                                                                   'sa '
+                                                                                                                                                                                                                                   'couleur.',
+ 'My house': 'Ma maison',
+ 'Name of the new item': 'Nom du nouvel objet',
+ 'Name of the new map': 'Nom de la nouvelle carte',
+ 'Pick clothes, a hat, a mask or a weapon.': 'Choisissez un vêtement, un chapeau, un masque ou une arme.',
+ 'Takes a room of the game as a new map, joins it to a door outside with two portals and lets somebody live there. Then change it in the 3D map: furniture of other rooms lies ready among your favourites.': 'Prend '
+                                                                                                                                                                                                              'une '
+                                                                                                                                                                                                              'pièce '
+                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                              'jeu '
+                                                                                                                                                                                                              'comme '
+                                                                                                                                                                                                              'nouvelle '
+                                                                                                                                                                                                              'carte, '
+                                                                                                                                                                                                              'la '
+                                                                                                                                                                                                              'relie '
+                                                                                                                                                                                                              'par '
+                                                                                                                                                                                                              'deux '
+                                                                                                                                                                                                              'portails '
+                                                                                                                                                                                                              'à '
+                                                                                                                                                                                                              'une '
+                                                                                                                                                                                                              'porte '
+                                                                                                                                                                                                              'dehors '
+                                                                                                                                                                                                              'et '
+                                                                                                                                                                                                              'y '
+                                                                                                                                                                                                              'loge '
+                                                                                                                                                                                                              "quelqu'un. "
+                                                                                                                                                                                                              'Modifiez-la '
+                                                                                                                                                                                                              'ensuite '
+                                                                                                                                                                                                              'en '
+                                                                                                                                                                                                              '3D '
+                                                                                                                                                                                                              ': '
+                                                                                                                                                                                                              'des '
+                                                                                                                                                                                                              'meubles '
+                                                                                                                                                                                                              "d'autres "
+                                                                                                                                                                                                              'pièces '
+                                                                                                                                                                                                              'vous '
+                                                                                                                                                                                                              'attendent '
+                                                                                                                                                                                                              'dans '
+                                                                                                                                                                                                              'les '
+                                                                                                                                                                                                              'favoris.',
+ 'The inside of a house in one go: room, doors, furniture and somebody who lives there': "L'intérieur d'une "
+                                                                                         "maison d'un coup : "
+                                                                                         'pièce, portes, '
+                                                                                         'meubles et un '
+                                                                                         'habitant',
+ 'The pictures of this item are not in the game folder.': 'Les images de cet objet ne sont pas dans le '
+                                                          'dossier du jeu.',
+ 'There is no room for one more look of this kind.': "Il n'y a plus de place pour une apparence de ce type.",
+ 'This game has no small maps.': "Ce jeu n'a pas de petites cartes.",
+ 'Which room': 'Quelle pièce',
+ 'Who lives there (monster or NPC number, may stay empty)': 'Qui y habite (numéro de monstre ou PNJ, peut '
+                                                            'rester vide)',
+ 'Write the door as three numbers: map, x, y.': 'Écrivez la porte en trois nombres : carte, x, y.',
+ 'nowhere': 'nulle part',
+ 'room': 'pièce'})
+MSG.update({'Map {} is made: {} portals, {} pieces of furniture among the favourites. Press Save to write the files.': 'Carte '
+                                                                                                            '{} '
+                                                                                                            'créée '
+                                                                                                            ': '
+                                                                                                            '{} '
+                                                                                                            'portails, '
+                                                                                                            '{} '
+                                                                                                            'meubles '
+                                                                                                            'dans '
+                                                                                                            'les '
+                                                                                                            'favoris. '
+                                                                                                            'Appuyez '
+                                                                                                            'sur '
+                                                                                                            'Enregistrer.',
+ 'Painting {} pictures…': 'Peinture de {} images…',
+ '{} is item {} and shows in {} poses. Press Save to write the files.': "{} est l'objet {} et apparaît dans "
+                                                                        '{} poses. Appuyez sur Enregistrer.'})

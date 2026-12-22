@@ -35,6 +35,7 @@ def clothes(px: bytes, hue: float, sat: float, light: float, skin: bool = True) 
 
 class OwnSpMixin:
     SP_TOOLS = [("Own specialist card…", "open_own_sp")]
+    WEAR_TOOLS = [("Clothes, hats and weapons in your colour…", "open_own_wear")]
 
     # ------------------------------------------------------------------ the parts of it
     def sp_free(self) -> tuple[int, int]:
@@ -68,10 +69,9 @@ class OwnSpMixin:
         want = {k for e in looks.index if e["id"] >> 24 == morph for k in [e["base"]] + e["keys"] if k >= 0}
         return {k: d for k, d in ((k, looks.entry(k)) for k in sorted(want)) if d is not None}
 
-    def sp_look_put(self, morph: int, new_morph: int, painted: dict[int, bytes]) -> int:
-        """The looks of a card again under a new number, with the pictures in `painted` ({old number: new data})."""
+    def look_sprites_put(self, painted: dict[int, bytes], what: str) -> dict[int, int]:
+        """New pictures of players: {old number: new data} -> {old number: new number}."""
         looks, files = self.looks_get(True), self.sp_files()
-        path = os.path.abspath(self.gpath("NSpnData.NOS"))
         held = set(looks.__dict__.get("extra", {}))
         for f in files.values():
             held |= set(looks.lookup.table(os.path.join(looks.folder, f)))
@@ -89,20 +89,29 @@ class OwnSpMixin:
             extra[numbers[k]] = e
             touched.add(p)
         for p in touched:
-            self.mark_dirty(p, f"looks of the new card {new_morph}")
-        n = 0
-        for skin in sorted({e["id"] >> 16 for e in entries if e["id"] >> 24 == morph}):
-            new = looktools.copy_skin(entries, skin, new_morph << 8 | skin & 255, numbers)
-            entries.extend(new)
-            n += len(new)
-        entries.sort(key=lambda e: e["id"])
+            self.mark_dirty(p, what)
+        return numbers
+
+    def look_index_put(self, entries: list[dict], what: str) -> None:
+        looks, path = self.looks_get(True), os.path.abspath(self.gpath("NSpnData.NOS"))
         looks.by_id = {e["id"]: e for e in entries}
         raw = self.raw_files.get(path)
         if raw is None:
             with open(path, "rb") as f:
                 raw = f.read()
         self.raw_files[path] = looktools.write_index(raw, entries)
-        self.mark_dirty(path, f"looks of the new card {new_morph}")
+        self.mark_dirty(path, what)
+
+    def sp_look_put(self, morph: int, new_morph: int, painted: dict[int, bytes]) -> int:
+        """The looks of a card again under a new number, with the pictures in `painted` ({old number: new data})."""
+        numbers, entries = self.look_sprites_put(painted, f"looks of the new card {new_morph}"), self.looks_get(True).index
+        n = 0
+        for skin in sorted({e["id"] >> 16 for e in entries if e["id"] >> 24 == morph}):
+            new = looktools.copy_skin(entries, skin, new_morph << 8 | skin & 255, numbers)
+            entries.extend(new)
+            n += len(new)
+        entries.sort(key=lambda e: e["id"])
+        self.look_index_put(entries, f"looks of the new card {new_morph}")
         return n
 
     def sp_data_put(self, card: int, owner: int, name: str, new_morph: int, new_owner: int, icon: int | None = None) -> tuple[int, dict[int, int]]:
@@ -170,6 +179,146 @@ class OwnSpMixin:
                     dat.set(v, "EFFECT", col, made[kind, old])
         self.mark_dirty(path, f"colours of {len(skills)} skills")
         return sum(1 for (k, _), n in made.items() if k == "fx" and n)
+
+    # ------------------------------------------------------------------ clothes, hats and weapons in another colour
+    def wear_plan(self, item: int) -> tuple[int, int, dict[int, bytes]]:
+        """(layer, look number, {picture: its data}) of something a character wears or holds."""
+        got, looks = self.item_look(item), self.looks_get(True)
+        if not got or looks is None or got[1] <= 0:
+            return -1, 0, {}
+        layer = sprites.SLOT_LAYER[got[0]]
+        want = {k for e in looks.index for sel, k in e["layers"][layer] if sel == got[1] and k >= 0}
+        return layer, got[1], {k: d for k, d in ((k, looks.entry(k)) for k in sorted(want)) if d is not None}
+
+    def wear_put(self, item: int, name: str, layer: int, look: int, painted: dict[int, bytes], color: tuple) -> tuple[int, int]:
+        """The same thing as a new item in another colour. -> (item number, how many looks got it)"""
+        entries = self.looks_get(True).index
+        new = max((sel for e in entries for sel, _ in e["layers"][layer]), default=0) + 1
+        n = 0
+        if any(len(e["layers"][layer]) > 254 for e in entries if any(sel == look for sel, _ in e["layers"][layer])) or new > 65535:
+            raise ValueError(T("There is no room for one more look of this kind."))
+        numbers = self.look_sprites_put(painted, f"look of a new item from {item}")
+        for e in entries:
+            for sel, k in list(e["layers"][layer]):
+                if sel == look:
+                    e["layers"][layer].append((new, numbers.get(k, k)))
+                    e["layers"][layer].sort(key=lambda c: c[0])
+                    e["keys"].append(numbers.get(k, k))
+                    n += 1
+        self.look_index_put(entries, f"look of a new item from {item}")
+        path, items = self.dat_file(self.kind_file("item"))
+        num = self._next_free("item")
+        snap = self.snap_record("item", num)
+        self.copy_record("item", item, num, rename=lambda _lc, _old: name)
+        items.set(num, "INDEX", 7, new)
+        icon = self.sp_icon(gamedata.num(items.record(item), "INDEX", 6), color)
+        if icon:
+            items.set(num, "INDEX", 6, icon)
+        self.mark_dirty(path, f"new item {num}")
+        self.push_undo(snap)
+        self._look_items = None
+        return num, n
+
+    def open_own_wear(self):
+        if not self._need_db():
+            return None
+        win = self._form("Clothes, hats and weapons in your colour", "Makes a new item from one of the game: the same thing in another colour, on the character and as an icon. The old one stays as it is. "
+                         "The number is the one of the item; skin that shows between the clothes keeps its colour.",
+                         (("item", "Made from item", self._picked("item"), None), ("name", "Name of the new item", "", None), ("skin", "Leave the skin as it is", True, bool)), "900x680")
+        self._name_hint(win, "item", self._iname)
+        row = tk.Frame(win.box, bg=G.BG)
+        row.pack(fill="x")
+        vs = {}
+        for k, word, lo, hi, start in (("hue", "Turn the colours", -180, 180, 120), ("sat", "How colourful", 0, 200, 100), ("light", "Light", 50, 150, 100)):
+            tk.Label(row, text=T(word), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(side="left", padx=(0, 4))
+            vs[k] = tk.DoubleVar(value=start)
+            tk.Scale(row, from_=lo, to=hi, orient="horizontal", variable=vs[k], bg=G.BG, fg=G.DIM, troughcolor=G.FIELD, highlightthickness=0, bd=0, length=self.z(150),
+                     activebackground=G.ACCENT, command=lambda _v: later()).pack(side="left", padx=(0, 14))
+        view = tk.Frame(win.box, bg=G.PANEL)
+        view.pack(fill="both", expand=True, pady=8)
+        labs = [tk.Label(view, bg=G.PANEL) for _ in range(3)]
+        for lab in labs:
+            lab.pack(side="left", expand=True)
+        st = {"job": None, "busy": False, "pic": {}}
+        self._wear_win = win
+
+        def color():
+            return vs["hue"].get(), vs["sat"].get() / 100, vs["light"].get() / 100
+
+        def paint(px):
+            return clothes(px, *color(), win.v["skin"].get())
+
+        def draw(*_):
+            """Before, after, and the icon."""
+            st["job"] = None
+            t = win.v["item"].get().strip()
+            got = self.item_look(t) if t.isdigit() else None
+            if t not in st["pic"]:
+                st["pic"][t] = None
+                looks = self.looks_get(True)
+                if got and looks:
+                    layer = sprites.SLOT_LAYER[got[0]]
+                    for e in sorted((e for e in looks.index if e["id"] >> 24 == 0 and any(s == got[1] for s, _ in e["layers"][layer])), key=lambda e: (e["id"] & 255 != 2, e["id"] >> 8 & 255, e["id"]))[:12]:
+                        i = next(i for i, (s, _) in enumerate(e["layers"][layer]) if s == got[1])
+                        raw = looks.entry(e["layers"][layer][i][1])
+                        fr = next((f for f in zlibnos.frames(raw) if f[0] and f[1]), None) if raw else None
+                        if fr:
+                            st["pic"][t] = fr
+                            break
+            fr = st["pic"][t]
+            icon = self.icon_picture(gamedata.num(self.dat_file(self.kind_file("item"))[1].record(t), "INDEX", 6)) if got else None
+            for lab, pic in zip(labs, ((fr[0], fr[1], fr[4]) if fr else None, (fr[0], fr[1], paint(fr[4])) if fr else None, (icon[0], icon[1], pixels.recolor(icon[2], *color())) if icon else None)):
+                lab.pic = self.photo(*pic, 240 if lab is not labs[2] else 96) if pic else None
+                lab.configure(image=lab.pic or "")
+            if not fr:
+                win.out.configure(fg=G.DIM, text=T("The pictures of this item are not in the game folder.") if got else T("Pick clothes, a hat, a mask or a weapon.") if t else "")
+            elif not st["busy"]:
+                win.out.configure(text="")
+
+        def later(*_):
+            if st["job"]:
+                win.after_cancel(st["job"])
+            st["job"] = win.after(120, draw)
+
+        def go():
+            t, name = win.v["item"].get().strip(), win.v["name"].get().strip()
+            if not name or st["busy"]:
+                win.out.configure(text=T("Give the new item a name."), fg=G.RED)
+                return False
+            layer, look, plan = self.wear_plan(int(t)) if t.isdigit() else (-1, 0, {})
+            if not plan:
+                draw()
+                return False
+            st["busy"], st["from"] = True, (int(t), name, layer, look, color())
+            c, skin = color(), win.v["skin"].get()
+            win.out.configure(text=M(f"Painting {len(plan)} pictures…"), fg=G.TEXT)
+            self.run_bg("own_wear", lambda: {k: zlibnos.encode_frames([(*f[:4], clothes(f[4], *c, skin) if f[0] and f[1] else f[4]) for f in zlibnos.frames(d)]) for k, d in plan.items()})
+            return True
+
+        def done(painted, err):
+            st["busy"] = False
+            try:
+                if err:
+                    raise ValueError(str(err))
+                item, name, layer, look, c = st["from"]
+                win.made = num, n = self.wear_put(item, name, layer, look, painted, c)
+            except (OSError, ValueError) as e:
+                win.out.configure(text=str(e), fg=G.RED)
+                return
+            self.refresh_records("item", [num])
+            win.out.configure(fg=G.GREEN, text=M(f"{name} is item {num} and shows in {n} poses. Press Save to write the files."))
+        for v in (win.v["item"], win.v["skin"]):
+            v.trace_add("write", later)
+        self.button(win.bar, "Make the item", go, "ok", "Accent.TButton").pack(side="right")
+        self.button(win.bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        draw()
+        win.go, win.done, win.made, win.st, win.vs, win.draw = go, done, None, st, vs, draw
+        return win
+
+    def _done_own_wear(self, res, err) -> None:
+        win = getattr(self, "_wear_win", None)
+        if win is not None and win.winfo_exists():
+            win.done(res, err)
 
     # ------------------------------------------------------------------ the window
     def open_own_sp(self):

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.68.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.69.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -362,7 +362,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 195. ✅ Kilka map obok siebie (przejścia).
 196. 🔴 Woda i wodospady.
 197. ✅ Film z przelotu kamery.
-198. Wnętrza domów z mebli gry.
+198. ✅ Wnętrza domów z mebli gry.
 199. ✅ Sprawdzanie mapy: dziury, wiszące obiekty, miejsca bez wyjścia.
 
 ---
@@ -418,7 +418,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 24 - grafika
 
 228. ✅ ⭐ Zmiana na jednej klatce przechodzi na pozostałe.
-229. Wierzchowce, fryzury, kolory włosów.
+229. ✅ Ubrania, kapelusze i broń w swoim kolorze (kolory farb do włosów są w programie gry, nie w plikach; wierzchowce: wygląd nadaje serwer).
 230. ✅ Własne karty specjalisty z wyglądem i efektami.
 231. ✅ Okna gry z własnymi grafikami.
 232. ✅ Ekran logowania, ładowania, kursor.

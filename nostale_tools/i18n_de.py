@@ -13576,3 +13576,117 @@ MSG.update({'{} changes are in the shared folder now.': '{} Änderungen sind jet
                                                                                       '{} davon hast du auch '
                                                                                       'geändert. Doppelklick '
                                                                                       'behält deine.'})
+
+UI.update({'Clothes, hats and weapons in your colour': 'Kleidung, Hüte und Waffen in deiner Farbe',
+ 'Clothes, hats and weapons in your colour as new items': 'Kleidung, Hüte und Waffen in deiner Farbe als '
+                                                          'neue Gegenstände',
+ 'Clothes, hats and weapons in your colour…': 'Kleidung, Hüte und Waffen in deiner Farbe…',
+ 'Door outside: map, x, y (may stay empty)': 'Tür draußen: Karte, x, y (darf leer sein)',
+ 'Furniture from': 'Möbel aus',
+ 'Give the new item a name.': 'Gib dem neuen Gegenstand einen Namen.',
+ 'Inside of a house': 'Inneres eines Hauses',
+ 'Inside of a house (new room with doors)…': 'Inneres eines Hauses (neuer Raum mit Türen)…',
+ 'Look at it in 3D': 'In 3D ansehen',
+ 'Made from item': 'Gemacht aus Gegenstand',
+ 'Make the house': 'Haus erstellen',
+ 'Make the item': 'Gegenstand erstellen',
+ 'Makes a new item from one of the game: the same thing in another colour, on the character and as an icon. The old one stays as it is. The number is the one of the item; skin that shows between the clothes keeps its colour.': 'Macht '
+                                                                                                                                                                                                                                   'aus '
+                                                                                                                                                                                                                                   'einem '
+                                                                                                                                                                                                                                   'Gegenstand '
+                                                                                                                                                                                                                                   'des '
+                                                                                                                                                                                                                                   'Spiels '
+                                                                                                                                                                                                                                   'einen '
+                                                                                                                                                                                                                                   'neuen: '
+                                                                                                                                                                                                                                   'dasselbe '
+                                                                                                                                                                                                                                   'in '
+                                                                                                                                                                                                                                   'anderer '
+                                                                                                                                                                                                                                   'Farbe, '
+                                                                                                                                                                                                                                   'an '
+                                                                                                                                                                                                                                   'der '
+                                                                                                                                                                                                                                   'Figur '
+                                                                                                                                                                                                                                   'und '
+                                                                                                                                                                                                                                   'als '
+                                                                                                                                                                                                                                   'Icon. '
+                                                                                                                                                                                                                                   'Der '
+                                                                                                                                                                                                                                   'alte '
+                                                                                                                                                                                                                                   'bleibt. '
+                                                                                                                                                                                                                                   'Gib '
+                                                                                                                                                                                                                                   'die '
+                                                                                                                                                                                                                                   'Gegenstandsnummer '
+                                                                                                                                                                                                                                   'ein; '
+                                                                                                                                                                                                                                   'sichtbare '
+                                                                                                                                                                                                                                   'Haut '
+                                                                                                                                                                                                                                   'behält '
+                                                                                                                                                                                                                                   'ihre '
+                                                                                                                                                                                                                                   'Farbe.',
+ 'My house': 'Mein Haus',
+ 'Name of the new item': 'Name des neuen Gegenstands',
+ 'Name of the new map': 'Name der neuen Karte',
+ 'Pick clothes, a hat, a mask or a weapon.': 'Wähle Kleidung, einen Hut, eine Maske oder Waffe.',
+ 'Takes a room of the game as a new map, joins it to a door outside with two portals and lets somebody live there. Then change it in the 3D map: furniture of other rooms lies ready among your favourites.': 'Nimmt '
+                                                                                                                                                                                                              'einen '
+                                                                                                                                                                                                              'Raum '
+                                                                                                                                                                                                              'des '
+                                                                                                                                                                                                              'Spiels '
+                                                                                                                                                                                                              'als '
+                                                                                                                                                                                                              'neue '
+                                                                                                                                                                                                              'Karte, '
+                                                                                                                                                                                                              'verbindet '
+                                                                                                                                                                                                              'ihn '
+                                                                                                                                                                                                              'mit '
+                                                                                                                                                                                                              'zwei '
+                                                                                                                                                                                                              'Portalen '
+                                                                                                                                                                                                              'mit '
+                                                                                                                                                                                                              'einer '
+                                                                                                                                                                                                              'Tür '
+                                                                                                                                                                                                              'draußen '
+                                                                                                                                                                                                              'und '
+                                                                                                                                                                                                              'lässt '
+                                                                                                                                                                                                              'jemanden '
+                                                                                                                                                                                                              'dort '
+                                                                                                                                                                                                              'wohnen. '
+                                                                                                                                                                                                              'Ändere '
+                                                                                                                                                                                                              'ihn '
+                                                                                                                                                                                                              'dann '
+                                                                                                                                                                                                              'in '
+                                                                                                                                                                                                              'der '
+                                                                                                                                                                                                              '3D-Karte: '
+                                                                                                                                                                                                              'Möbel '
+                                                                                                                                                                                                              'anderer '
+                                                                                                                                                                                                              'Räume '
+                                                                                                                                                                                                              'liegen '
+                                                                                                                                                                                                              'in '
+                                                                                                                                                                                                              'deinen '
+                                                                                                                                                                                                              'Favoriten '
+                                                                                                                                                                                                              'bereit.',
+ 'The inside of a house in one go: room, doors, furniture and somebody who lives there': 'Das Innere eines '
+                                                                                         'Hauses auf einmal: '
+                                                                                         'Raum, Türen, Möbel '
+                                                                                         'und ein Bewohner',
+ 'The pictures of this item are not in the game folder.': 'Die Bilder dieses Gegenstands sind nicht im '
+                                                          'Spielordner.',
+ 'There is no room for one more look of this kind.': 'Für ein weiteres Aussehen dieser Art ist kein Platz.',
+ 'This game has no small maps.': 'Dieses Spiel hat keine kleinen Karten.',
+ 'Which room': 'Welcher Raum',
+ 'Who lives there (monster or NPC number, may stay empty)': 'Wer dort wohnt (Monster- oder NPC-Nummer, darf '
+                                                            'leer sein)',
+ 'Write the door as three numbers: map, x, y.': 'Schreibe die Tür als drei Zahlen: Karte, x, y.',
+ 'nowhere': 'nirgendwo',
+ 'room': 'Raum'})
+MSG.update({'Map {} is made: {} portals, {} pieces of furniture among the favourites. Press Save to write the files.': 'Karte '
+                                                                                                            '{} '
+                                                                                                            'ist '
+                                                                                                            'fertig: '
+                                                                                                            '{} '
+                                                                                                            'Portale, '
+                                                                                                            '{} '
+                                                                                                            'Möbel '
+                                                                                                            'in '
+                                                                                                            'den '
+                                                                                                            'Favoriten. '
+                                                                                                            'Drücke '
+                                                                                                            'Speichern.',
+ 'Painting {} pictures…': '{} Bilder werden gemalt…',
+ '{} is item {} and shows in {} poses. Press Save to write the files.': '{} ist Gegenstand {} und erscheint '
+                                                                        'in {} Posen. Drücke Speichern.'})
