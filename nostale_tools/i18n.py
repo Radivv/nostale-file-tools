@@ -10744,6 +10744,111 @@ MSG_PL.update({'New colours also on the {} other poses of this figure': 'Nowe ko
                                                                               'Zapisz.',
  '{} ways to get it, {} uses': 'sposobów na zdobycie: {}, zastosowań: {}'})
 
+PL.update({'Ask': 'Zapytaj',
+ 'Assistant': 'Asystent',
+ 'Assistant: say in your own words what should change, with your own Claude key': 'Asystent: napisz własnymi '
+                                                                                  'słowami, co ma się '
+                                                                                  'zmienić (własny klucz '
+                                                                                  'Claude)',
+ 'Assistant: say what to change (AI, own key)…': 'Asystent: powiedz, co zmienić (AI, własny klucz)…',
+ 'For example:': 'Na przykład:',
+ 'Get a key…': 'Zdobądź klucz…',
+ 'Give every monster on level 50 to 60 a third more health and the same share of experience.': 'Daj każdemu '
+                                                                                               'potworowi z '
+                                                                                               'poziomu '
+                                                                                               '50-60 o '
+                                                                                               'jedną '
+                                                                                               'trzecią '
+                                                                                               'więcej życia '
+                                                                                               'i tyle samo '
+                                                                                               'więcej '
+                                                                                               'doświadczenia.',
+ 'Make a winter version of the first bow of the archer: new name, 10 % more damage, level one higher.': 'Zrób '
+                                                                                                        'zimową '
+                                                                                                        'wersję '
+                                                                                                        'pierwszego '
+                                                                                                        'łuku '
+                                                                                                        'łucznika: '
+                                                                                                        'nowa '
+                                                                                                        'nazwa, '
+                                                                                                        '10% '
+                                                                                                        'więcej '
+                                                                                                        'obrażeń, '
+                                                                                                        'poziom '
+                                                                                                        'o '
+                                                                                                        'jeden '
+                                                                                                        'wyższy.',
+ 'Put your key in first. "Get a key" opens the page where you make one.': 'Najpierw wklej klucz. „Zdobądź '
+                                                                          'klucz” otwiera stronę, na której '
+                                                                          'go zrobisz.',
+ 'Say in your own words what should change. The assistant looks into the game data and makes a list; nothing changes before you press Apply. It works with your own Claude key and each question costs you a little money there. Your words and the records it looks up are sent to Anthropic - no files and no pictures.': 'Napisz '
+                                                                                                                                                                                                                                                                                                                            'własnymi '
+                                                                                                                                                                                                                                                                                                                            'słowami, '
+                                                                                                                                                                                                                                                                                                                            'co '
+                                                                                                                                                                                                                                                                                                                            'ma '
+                                                                                                                                                                                                                                                                                                                            'się '
+                                                                                                                                                                                                                                                                                                                            'zmienić. '
+                                                                                                                                                                                                                                                                                                                            'Asystent '
+                                                                                                                                                                                                                                                                                                                            'zajrzy '
+                                                                                                                                                                                                                                                                                                                            'do '
+                                                                                                                                                                                                                                                                                                                            'danych '
+                                                                                                                                                                                                                                                                                                                            'gry '
+                                                                                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                                                                                            'zrobi '
+                                                                                                                                                                                                                                                                                                                            'listę; '
+                                                                                                                                                                                                                                                                                                                            'nic '
+                                                                                                                                                                                                                                                                                                                            'się '
+                                                                                                                                                                                                                                                                                                                            'nie '
+                                                                                                                                                                                                                                                                                                                            'zmieni, '
+                                                                                                                                                                                                                                                                                                                            'dopóki '
+                                                                                                                                                                                                                                                                                                                            'nie '
+                                                                                                                                                                                                                                                                                                                            'naciśniesz '
+                                                                                                                                                                                                                                                                                                                            'Zastosuj. '
+                                                                                                                                                                                                                                                                                                                            'Działa '
+                                                                                                                                                                                                                                                                                                                            'na '
+                                                                                                                                                                                                                                                                                                                            'Twoim '
+                                                                                                                                                                                                                                                                                                                            'własnym '
+                                                                                                                                                                                                                                                                                                                            'kluczu '
+                                                                                                                                                                                                                                                                                                                            'Claude '
+                                                                                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                                                                                            'każde '
+                                                                                                                                                                                                                                                                                                                            'pytanie '
+                                                                                                                                                                                                                                                                                                                            'trochę '
+                                                                                                                                                                                                                                                                                                                            'tam '
+                                                                                                                                                                                                                                                                                                                            'kosztuje. '
+                                                                                                                                                                                                                                                                                                                            'Do '
+                                                                                                                                                                                                                                                                                                                            'Anthropic '
+                                                                                                                                                                                                                                                                                                                            'idą '
+                                                                                                                                                                                                                                                                                                                            'Twoje '
+                                                                                                                                                                                                                                                                                                                            'słowa '
+                                                                                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                                                                                            'wpisy, '
+                                                                                                                                                                                                                                                                                                                            'które '
+                                                                                                                                                                                                                                                                                                                            'asystent '
+                                                                                                                                                                                                                                                                                                                            'sprawdza '
+                                                                                                                                                                                                                                                                                                                            '- '
+                                                                                                                                                                                                                                                                                                                            'żadnych '
+                                                                                                                                                                                                                                                                                                                            'plików '
+                                                                                                                                                                                                                                                                                                                            'ani '
+                                                                                                                                                                                                                                                                                                                            'obrazków.',
+ 'Take back': 'Cofnij to',
+ 'Taken back.': 'Cofnięte.',
+ 'Which quests give a specialist card, and on what level?': 'Które questy dają kartę specjalisty i na jakim '
+                                                            'poziomie?',
+ 'Your key': 'Twój klucz',
+ 'new, copy of': 'nowy, kopia',
+ 'reading': 'czytam',
+ 'searching': 'szukam',
+ 'this record has no text of its own': 'ten wpis nie ma własnego tekstu',
+ 'working': 'pracuję',
+ 'writing the list': 'piszę listę'})
+MSG_PL.update({'used so far: {} tokens': 'zużyte do tej pory: {} tokenów',
+ '{} changes are in the program. Press Save in the main window to write the files.': 'Zmiany w programie: '
+                                                                                     '{}. Naciśnij Zapisz w '
+                                                                                     'głównym oknie, żeby '
+                                                                                     'zapisać pliki.',
+ '{} of {} changes are ticked': 'zaznaczone zmiany: {} z {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

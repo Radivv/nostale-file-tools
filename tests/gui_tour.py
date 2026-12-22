@@ -464,7 +464,7 @@ def mods_test():
     see.destroy()
     win.destroy()
     flag = os.path.join(root, "started")
-    with open(os.path.join(root, "Client.exe"), "w") as f:
+    with open(os.path.join(root, "Client.exe"), "w", encoding="utf-8") as f:
         f.write(f"#!/bin/sh\ntouch '{flag}'\n")
     os.chmod(os.path.join(root, "Client.exe"), 0o755)
     me = Launcher(os.path.join(out, "for players"))
@@ -513,6 +513,47 @@ def small_new_test():
     win.apply()
     after = zlibnos.frames(e.data())
     check("every frame changed", all(a[4] != b[4] and a[:2] == b[:2] for a, b in zip(after, before)))
+
+
+def assistant_test():
+    """The assistant with a made-up service: it looks something up, proposes, and the user applies and takes back."""
+    import json
+    asked = []
+
+    def service(key, body):
+        asked.append(json.loads(json.dumps(body)))
+        n = len(asked)
+        if n == 1:
+            return {"stop_reason": "tool_use", "usage": {"input_tokens": 10, "output_tokens": 5}, "content": [
+                {"type": "text", "text": "I look first."}, {"type": "tool_use", "id": "a", "name": "find", "input": {"kind": "monster", "filter": "level>=3"}},
+                {"type": "tool_use", "id": "b", "name": "read", "input": {"kind": "monster", "number": 99999}}]}
+        if n == 2:
+            return {"stop_reason": "tool_use", "content": [{"type": "tool_use", "id": "c", "name": "propose", "input": {
+                "scale": [{"kind": "monster", "filter": "level>=3, level<=5", "field": "hp", "times": 1.5}],
+                "copies": [{"kind": "item", "from": 2, "label": "winter"}],
+                "changes": [{"kind": "item", "number": "winter", "field": "price", "value": "777"}],
+                "texts": [{"kind": "item", "number": "winter", "name": "Winter Sword"}],
+                "drops": [{"monster": "2", "drops": [{"item": "winter", "chance": 5}]}]}}]}
+        return {"stop_reason": "end_turn", "content": [{"type": "text", "text": "Three monsters and a sword."}]}
+    win = app.open_assistant(service)
+    win.v_key.set("test")
+    win.ask("Make them stronger")
+    spin(lambda: not win.st["busy"], 20)
+    back = asked[1]["messages"][-1]["content"]
+    check("it looked it up", json.loads(back[0]["content"])["matches"] >= 3 and back[1]["is_error"])
+    kinds = sorted(r["t"] for r in win.plan)
+    check("the list", kinds.count("value") >= 4 and "copy" in kinds and "text" in kinds and "drops" in kinds)
+    print("     ", kinds, win.log.get("1.0", "end").strip().splitlines()[-1])
+    hp = app._shown("monster", 2)["hp"]
+    top = max(app.dat_file("Item.dat")[1].vnums())
+    win.apply()
+    check("applied", abs(app._shown("monster", 2)["hp"] - hp * 1.5) < 2 and app._shown("item", top + 1)["price"] == 777
+          and app.ai_name("item", top + 1) == "Winter Sword" and app._shown("monster", 2)["drops"][0]["item"] == top + 1)
+    win.back()
+    check("taken back", app._shown("monster", 2)["hp"] == hp and str(top + 1) not in app.dat_file("Item.dat")[1].index)
+    win.destroy()
+    app.settings().pop("ai_key", None)
+    app.settings_save()
 
 
 def map3d_test():
@@ -897,6 +938,7 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("assistant", assistant_test) if len(sys.argv) <= 2 else None
 step("small new", small_new_test) if len(sys.argv) <= 2 else None
 step("mods", mods_test) if len(sys.argv) <= 2 else None
 step("drop", drop_test) if len(sys.argv) <= 2 else None

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.59.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.60.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -431,12 +431,12 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 25 - asystent AI (własny klucz)
 
-237. ⭐ Polecenia po polsku.
-238. Questy i dialogi.
-239. Tłumaczenie moda.
+237. ✅ ⭐ Polecenia po polsku.
+238. ✅ Questy i dialogi.
+239. ✅ Tłumaczenie moda.
 240. Ikony z opisu.
 241. Dekorowanie mapy z opisu.
-242. Wyjaśnianie przedmiotów i efektów.
+242. ✅ Wyjaśnianie przedmiotów i efektów.
 
 ---
 

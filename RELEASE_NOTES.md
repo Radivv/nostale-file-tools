@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.60.0 (an assistant you talk to):
+
+* **Assistant** – say in your own words what should change ("give every monster on level 50 to 60 a third more health"). It looks into the game data, makes a list with old and new values, and nothing changes before you press Apply; one button takes everything back. It needs your own Claude API key, which costs money per question.
+
 New in 3.59.0 (mods with switches, a launcher for players, seasons):
 
 * **Mods with switches** – any number of mods, each on or off, in the order you like; your own changes are kept as a mod, and after a game update the mods go onto the new files.

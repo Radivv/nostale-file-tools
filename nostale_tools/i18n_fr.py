@@ -12842,3 +12842,122 @@ MSG.update({'New colours also on the {} other poses of this figure': 'Nouvelles 
                                                                               'la nouvelle couleur. Appuyez '
                                                                               'sur Enregistrer.',
  '{} ways to get it, {} uses': "{} façons de l'obtenir, {} usages"})
+
+UI.update({'Ask': 'Demander',
+ 'Assistant': 'Assistant',
+ 'Assistant: say in your own words what should change, with your own Claude key': 'Assistant : dites avec '
+                                                                                  'vos mots ce qui doit '
+                                                                                  'changer (votre clé '
+                                                                                  'Claude)',
+ 'Assistant: say what to change (AI, own key)…': 'Assistant : dites quoi changer (IA, votre clé)…',
+ 'For example:': 'Par exemple :',
+ 'Get a key…': 'Obtenir une clé…',
+ 'Give every monster on level 50 to 60 a third more health and the same share of experience.': 'Donne à '
+                                                                                               'chaque '
+                                                                                               'monstre de '
+                                                                                               'niveau 50 à '
+                                                                                               '60 un tiers '
+                                                                                               'de vie en '
+                                                                                               'plus et '
+                                                                                               'autant '
+                                                                                               "d'expérience.",
+ 'Make a winter version of the first bow of the archer: new name, 10 % more damage, level one higher.': 'Fais '
+                                                                                                        'une '
+                                                                                                        'version '
+                                                                                                        'hivernale '
+                                                                                                        'du '
+                                                                                                        'premier '
+                                                                                                        'arc '
+                                                                                                        'de '
+                                                                                                        "l'archer "
+                                                                                                        ': '
+                                                                                                        'nouveau '
+                                                                                                        'nom, '
+                                                                                                        '10 '
+                                                                                                        '% '
+                                                                                                        'de '
+                                                                                                        'dégâts '
+                                                                                                        'en '
+                                                                                                        'plus, '
+                                                                                                        'un '
+                                                                                                        'niveau '
+                                                                                                        'plus '
+                                                                                                        'haut.',
+ 'Put your key in first. "Get a key" opens the page where you make one.': "Entrez d'abord votre clé. « "
+                                                                          'Obtenir une clé » ouvre la page '
+                                                                          'pour en créer une.',
+ 'Say in your own words what should change. The assistant looks into the game data and makes a list; nothing changes before you press Apply. It works with your own Claude key and each question costs you a little money there. Your words and the records it looks up are sent to Anthropic - no files and no pictures.': 'Dites '
+                                                                                                                                                                                                                                                                                                                            'avec '
+                                                                                                                                                                                                                                                                                                                            'vos '
+                                                                                                                                                                                                                                                                                                                            'mots '
+                                                                                                                                                                                                                                                                                                                            'ce '
+                                                                                                                                                                                                                                                                                                                            'qui '
+                                                                                                                                                                                                                                                                                                                            'doit '
+                                                                                                                                                                                                                                                                                                                            'changer. '
+                                                                                                                                                                                                                                                                                                                            "L'assistant "
+                                                                                                                                                                                                                                                                                                                            'regarde '
+                                                                                                                                                                                                                                                                                                                            'les '
+                                                                                                                                                                                                                                                                                                                            'données '
+                                                                                                                                                                                                                                                                                                                            'du '
+                                                                                                                                                                                                                                                                                                                            'jeu '
+                                                                                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                                                                                            'fait '
+                                                                                                                                                                                                                                                                                                                            'une '
+                                                                                                                                                                                                                                                                                                                            'liste '
+                                                                                                                                                                                                                                                                                                                            '; '
+                                                                                                                                                                                                                                                                                                                            'rien '
+                                                                                                                                                                                                                                                                                                                            'ne '
+                                                                                                                                                                                                                                                                                                                            'change '
+                                                                                                                                                                                                                                                                                                                            'avant '
+                                                                                                                                                                                                                                                                                                                            'que '
+                                                                                                                                                                                                                                                                                                                            'vous '
+                                                                                                                                                                                                                                                                                                                            'appuyiez '
+                                                                                                                                                                                                                                                                                                                            'sur '
+                                                                                                                                                                                                                                                                                                                            'Appliquer. '
+                                                                                                                                                                                                                                                                                                                            'Il '
+                                                                                                                                                                                                                                                                                                                            'utilise '
+                                                                                                                                                                                                                                                                                                                            'votre '
+                                                                                                                                                                                                                                                                                                                            'propre '
+                                                                                                                                                                                                                                                                                                                            'clé '
+                                                                                                                                                                                                                                                                                                                            'Claude '
+                                                                                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                                                                                            'chaque '
+                                                                                                                                                                                                                                                                                                                            'question '
+                                                                                                                                                                                                                                                                                                                            'y '
+                                                                                                                                                                                                                                                                                                                            'coûte '
+                                                                                                                                                                                                                                                                                                                            'un '
+                                                                                                                                                                                                                                                                                                                            'peu '
+                                                                                                                                                                                                                                                                                                                            "d'argent. "
+                                                                                                                                                                                                                                                                                                                            'Vos '
+                                                                                                                                                                                                                                                                                                                            'mots '
+                                                                                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                                                                                            'les '
+                                                                                                                                                                                                                                                                                                                            'fiches '
+                                                                                                                                                                                                                                                                                                                            'consultées '
+                                                                                                                                                                                                                                                                                                                            'sont '
+                                                                                                                                                                                                                                                                                                                            'envoyés '
+                                                                                                                                                                                                                                                                                                                            'à '
+                                                                                                                                                                                                                                                                                                                            'Anthropic '
+                                                                                                                                                                                                                                                                                                                            '- '
+                                                                                                                                                                                                                                                                                                                            'aucun '
+                                                                                                                                                                                                                                                                                                                            'fichier, '
+                                                                                                                                                                                                                                                                                                                            'aucune '
+                                                                                                                                                                                                                                                                                                                            'image.',
+ 'Take back': 'Annuler cela',
+ 'Taken back.': 'Annulé.',
+ 'Which quests give a specialist card, and on what level?': 'Quelles quêtes donnent une carte de '
+                                                            'spécialiste, et à quel niveau ?',
+ 'Your key': 'Votre clé',
+ 'new, copy of': 'nouveau, copie de',
+ 'reading': 'lecture',
+ 'searching': 'recherche',
+ 'this record has no text of its own': "cette fiche n'a pas de texte propre",
+ 'working': 'travail',
+ 'writing the list': "j'écris la liste"})
+MSG.update({'used so far: {} tokens': "utilisé jusqu'ici : {} tokens",
+ '{} changes are in the program. Press Save in the main window to write the files.': '{} changements sont '
+                                                                                     'dans le programme. '
+                                                                                     'Appuyez sur '
+                                                                                     'Enregistrer dans la '
+                                                                                     'fenêtre principale.',
+ '{} of {} changes are ticked': '{} changements cochés sur {}'})

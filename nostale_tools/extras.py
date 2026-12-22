@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.60.0": ['Assistant: say in your own words what should change, with your own Claude key'],
     "3.59.0": ['Switch any mod on or off, in any order',
                'A launcher for the players of your server: news, mods and start in one button',
                'Winter, spring or autumn on a whole map with one click',
