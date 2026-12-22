@@ -330,7 +330,37 @@ class Map3DMixin:
         if op == "light":
             self.map_light(d["mood"]) if d.get("mood") in maps.MOODS else None
             return dict(self.m3_state(), light=map3d.scene_info(sc))
-        if op == "add":
+        if op == "block_under" and sel:
+            if not self.mp_cells:
+                raise ValueError("nothing to do")
+            under = [(n.bounds, models.shape_of(mo)) for n, mo in ((t[0], self.model_get(sc.model_key(t[0]))) for t in sel)
+                     if mo is not None and mo.objects]
+            where = maps.cells_under(under, None, self.mp_cells.w, self.mp_cells.h)
+            n = maps.block_cells(self.mp_cells, where, dry=True)
+            if n:
+                self._map_push_undo()
+                maps.block_cells(self.mp_cells, where)
+                self._map_commit_cells()
+            return dict(self.m3_state(), reload=bool(n), blocked=n)
+        if op == "edit":
+            v = str(int(num("vnum", 0, 1e6)))
+            self.after(10, lambda: (self.deiconify(), self.lift(), self.open_editor("monster", v)))
+            return self.m3_state()
+        if op == "scatter":
+            key, items = int(d["model"]), d.get("items") or []
+            m = self.model_get(key)
+            if m is None or not m.objects:
+                raise ValueError(M(f"Model {key} is not in the game files or cannot be read."))
+            if not 0 < len(items) <= 200:
+                raise ValueError("nothing to do")
+            self._map_push_undo()
+            new = []
+            for x, y, z, deg, scale in items:
+                new.append(map3d.new_node(sc, key, m.box, *(max(-1e5, min(1e5, float(v))) for v in (x, y, z)),
+                                          max(.01, min(100., float(scale)))))
+                sc.rotate_y(new[-1][0], new[-1][2], float(deg) % 360)
+            what = f"placed {len(new)} x model {key}"
+        elif op == "add":
             key = int(d["model"])
             m = self.model_get(key)
             if m is None or not m.objects:

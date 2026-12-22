@@ -10730,3 +10730,76 @@ UI.update({'A small map in the corner of the 3D map: see where you are, click to
  'Small map': 'Petite carte',
  'Who walks': 'Qui marche'})
 MSG.update({})
+
+UI.update({'A small wood with one click in the 3D map: choose a model, how many, how far apart, and they stand there turned and sized at random. The cells under picked objects can be blocked with one button.': 'Un '
+                                                                                                                                                                                                        'petit '
+                                                                                                                                                                                                        'bois '
+                                                                                                                                                                                                        'en '
+                                                                                                                                                                                                        'un '
+                                                                                                                                                                                                        'clic '
+                                                                                                                                                                                                        'dans '
+                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                        'carte '
+                                                                                                                                                                                                        '3D '
+                                                                                                                                                                                                        ': '
+                                                                                                                                                                                                        'choisissez '
+                                                                                                                                                                                                        'un '
+                                                                                                                                                                                                        'modèle, '
+                                                                                                                                                                                                        'combien '
+                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                        'sur '
+                                                                                                                                                                                                        'quelle '
+                                                                                                                                                                                                        'étendue, '
+                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                        'ils '
+                                                                                                                                                                                                        'se '
+                                                                                                                                                                                                        'placent '
+                                                                                                                                                                                                        'tournés '
+                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                        'tailles '
+                                                                                                                                                                                                        'variées. '
+                                                                                                                                                                                                        'Un '
+                                                                                                                                                                                                        'bouton '
+                                                                                                                                                                                                        'bloque '
+                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                        'cases '
+                                                                                                                                                                                                        'sous '
+                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                        'objets '
+                                                                                                                                                                                                        'choisis.',
+ 'Block the cells under it': 'Bloquer les cases dessous',
+ 'Blocked cells': 'Cases bloquées',
+ 'Different sizes': 'Tailles différentes',
+ 'From a monster or NPC picked in the 3D map one button opens its editor, and a portal takes you to the other side.': 'Depuis '
+                                                                                                                      'un '
+                                                                                                                      'monstre '
+                                                                                                                      'ou '
+                                                                                                                      'PNJ '
+                                                                                                                      'choisi '
+                                                                                                                      'dans '
+                                                                                                                      'la '
+                                                                                                                      'carte '
+                                                                                                                      '3D, '
+                                                                                                                      'un '
+                                                                                                                      'bouton '
+                                                                                                                      'ouvre '
+                                                                                                                      'son '
+                                                                                                                      'éditeur, '
+                                                                                                                      'et '
+                                                                                                                      'un '
+                                                                                                                      'portail '
+                                                                                                                      'mène '
+                                                                                                                      'de '
+                                                                                                                      "l'autre "
+                                                                                                                      'côté.',
+ 'Go through': 'Traverser',
+ 'How far apart': 'Étendue',
+ 'Several at once': 'Plusieurs à la fois',
+ 'The editor opens in the window of the program.': "L'éditeur s'ouvre dans la fenêtre du programme.",
+ 'Turned at random': 'Tournés au hasard'})
+MSG.update({})
+
+UI.update({'the model archives (NStgData) are not in the game folder': 'les archives de modèles (NStgData) ne sont pas '
+                                                             'dans le dossier du jeu'})
+MSG.update({})

@@ -25,7 +25,7 @@ import webbrowser  # noqa: E402
 from tkinter import colorchooser, filedialog, messagebox, simpledialog  # noqa: E402
 
 from nostale_tools import i18n  # noqa: E402
-from nostale_tools import gameedit  # noqa: E402
+from nostale_tools import gameedit, modelmake, models  # noqa: E402
 
 no_words: dict[str, int] = {}
 
@@ -463,6 +463,26 @@ def map3d_test():
     check("3D portals", done["placed"] == 2 and p1 == p0 + 2 and len(app._world()["portals"]) == p0)
     check("3D list of maps", [r[0] for r in json.loads(ask("maps/1"))][:1] == [1])
     check("3D small map and walker", str(ask("mini/1"))[2:6] == "\\x89" and (ask("me/2049") or b"") is not None)
+    n0, b0 = len(app.mp_scene.objects()), sum(v & 1 for v in app.mp_cells.cells)
+    key, mesh, real = app.mp_scene.keys[0], modelmake.Mesh(), app.model_get
+    for f in (((0, 0, 0), (1, 0, 0), (0, 2, 0)), ((0, 0, 0), (0, 0, 1), (0, 2, 0))):
+        mesh.tris.append(("m", tuple((tuple(map(float, c)), (0.0, 0.0), None) for c in f)))
+    box = models.Model(modelmake.build(mesh, {}))
+    app.model_get = lambda k: box
+    items = [[5 + i, 0, 6, 40 * i, 1 + i / 10] for i in range(4)]
+    done = json.loads(ask("op", {"op": "scatter", "map": 1, "ids": [], "model": key, "items": items}))
+    n1 = len(app.mp_scene.objects())
+    under = json.loads(ask("op", {"op": "block_under", "map": 1, "ids": [r[0] for r in done["changed"]]}))
+    b1 = sum(v & 1 for v in app.mp_cells.cells)
+    for _ in range(2 if under["blocked"] else 1):
+        ask("op", {"op": "undo", "map": 1})
+    check("3D several at once", len(done["changed"]) == 4 and n1 == n0 + 4 and b1 == b0 + under["blocked"] and
+          (len(app.mp_scene.objects()), sum(v & 1 for v in app.mp_cells.cells)) == (n0, b0))
+    app.model_get = real
+    ask("op", {"op": "edit", "map": 1, "ids": [], "vnum": 1})
+    spin(lambda: app.guide_editor() is not None)
+    check("3D opens the editor", app.guide_editor() is not None)
+    app.guide_editor().destroy()
     check("3D no such map", isinstance(ask("op", {"op": "goto", "map": 1, "to": 99999}), Exception))
     ask("op", {"op": "goto", "map": 1, "to": 1})
 

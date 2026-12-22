@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.42.0 (a wood with one click):
+
+- 3D map: **Several at once**. One click puts down a small wood (or a field of flowers, or rocks): how many, how far apart, turned and sized at random, never inside something else. **Block the cells under it** makes sure nobody walks through the trunks.
+- 3D map: a picked monster or NPC has an Edit button that opens its editor in the program; a picked portal takes you to its other side.
+- 3D map: the walkable cells are drawn only on the ground now, not on roofs and trees.
+- New: [the 3D map as a live demo](https://radivv.github.io/nostale-file-tools/demo/map3d.html), with a small world of its own.
+
 New in 3.41.0 (a small map in the 3D map):
 
 - 3D map: a small map in the corner with all portals, monsters and NPCs. Click or drag on it to go there; while walking, a click sends the character there.

@@ -9929,3 +9929,72 @@ UI.update({'A small map in the corner of the 3D map: see where you are, click to
  'Small map': 'Kleine Karte',
  'Who walks': 'Wer läuft'})
 MSG.update({})
+
+UI.update({'A small wood with one click in the 3D map: choose a model, how many, how far apart, and they stand there turned and sized at random. The cells under picked objects can be blocked with one button.': 'Ein '
+                                                                                                                                                                                                        'Wäldchen '
+                                                                                                                                                                                                        'mit '
+                                                                                                                                                                                                        'einem '
+                                                                                                                                                                                                        'Klick '
+                                                                                                                                                                                                        'in '
+                                                                                                                                                                                                        'der '
+                                                                                                                                                                                                        '3D-Karte: '
+                                                                                                                                                                                                        'Modell, '
+                                                                                                                                                                                                        'Anzahl '
+                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                        'Verteilung '
+                                                                                                                                                                                                        'wählen, '
+                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                        'sie '
+                                                                                                                                                                                                        'stehen '
+                                                                                                                                                                                                        'zufällig '
+                                                                                                                                                                                                        'gedreht '
+                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                        'verschieden '
+                                                                                                                                                                                                        'groß '
+                                                                                                                                                                                                        'da. '
+                                                                                                                                                                                                        'Die '
+                                                                                                                                                                                                        'Felder '
+                                                                                                                                                                                                        'unter '
+                                                                                                                                                                                                        'gewählten '
+                                                                                                                                                                                                        'Objekten '
+                                                                                                                                                                                                        'lassen '
+                                                                                                                                                                                                        'sich '
+                                                                                                                                                                                                        'mit '
+                                                                                                                                                                                                        'einem '
+                                                                                                                                                                                                        'Knopf '
+                                                                                                                                                                                                        'sperren.',
+ 'Block the cells under it': 'Felder darunter sperren',
+ 'Blocked cells': 'Gesperrte Felder',
+ 'Different sizes': 'Verschiedene Größen',
+ 'From a monster or NPC picked in the 3D map one button opens its editor, and a portal takes you to the other side.': 'Von '
+                                                                                                                      'einem '
+                                                                                                                      'in '
+                                                                                                                      'der '
+                                                                                                                      '3D-Karte '
+                                                                                                                      'gewählten '
+                                                                                                                      'Monster '
+                                                                                                                      'oder '
+                                                                                                                      'NPC '
+                                                                                                                      'öffnet '
+                                                                                                                      'ein '
+                                                                                                                      'Knopf '
+                                                                                                                      'den '
+                                                                                                                      'Editor, '
+                                                                                                                      'und '
+                                                                                                                      'ein '
+                                                                                                                      'Portal '
+                                                                                                                      'führt '
+                                                                                                                      'auf '
+                                                                                                                      'die '
+                                                                                                                      'andere '
+                                                                                                                      'Seite.',
+ 'Go through': 'Hindurchgehen',
+ 'How far apart': 'Wie weit verteilt',
+ 'Several at once': 'Mehrere auf einmal',
+ 'The editor opens in the window of the program.': 'Der Editor öffnet sich im Fenster des Programms.',
+ 'Turned at random': 'Zufällig gedreht'})
+MSG.update({})
+
+UI.update({'the model archives (NStgData) are not in the game folder': 'die Modell-Archive (NStgData) sind nicht im '
+                                                             'Spielordner'})
+MSG.update({})

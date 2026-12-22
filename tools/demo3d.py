@@ -655,6 +655,8 @@ if(op==='mark_new'){const b=D.beings.find(b=>b[0]===d.vnum);push();let n=0,g=new
 if(op==='portal_new'){const A=D.maps[d.map1],a=free(A,d.x1,d.y1),b=free(m,d.x,d.y);if(!a||!b)return err('nobeing');push();undo.pop();const la=free(A,...a,4)||a,lb=free(m,...b,4)||b,nm=t=>'→ '+t.name.split('  #')[0];
 A.marks.push(['portals',a[0]/2+.25,a[1]/2+.25,nm(m),null,'',0,[map,...lb]]);if(d.both)m.marks.push(['portals',b[0]/2+.25,b[1]/2+.25,nm(A),null,'',0,[d.map1,...la]]);for(const t of[A,m])t.marks.forEach((k,i)=>k[5]=k[0]+':'+i);return st({reload:1,placed:2})}
 if(op==='cells'){push();const[W,H]=m.cells,r=d.r;for(const[cx,cy]of d.pts)for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++)if(x>=0&&y>=0&&x<W&&y<H&&(x-cx)**2+(y-cy)**2<=r*r+r){const i=y*W+x,v=m.grid[i];m.grid[i]=d.mode==='block'?v|1:d.mode==='walk'?v&~1:d.mode==='safe'?v|8:v&~8}return st()}
+if(op==='edit')return err('demoedit');if(op==='scatter'){push();const l=d.items.map(([x,y,z,g,s])=>{const o=[m.next++,d.model,2,x,y,z,0,0,0,1,s,255,255,255,255,0];turn(o,g,x,z);m.objects.push(o);return o});return st({changed:copy(l),gone:[],added:true})}
+if(op==='block_under'){push();let n=0;const[W,H]=m.cells;for(const o of sel){const b=D.models[o[1]].box,t=m.shapes[o[1]],r=Math.max(.4,(t==='tall'?.22:.42)*(b[3]-b[0])*o[10]);if(t==='flat')continue;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Math.hypot(x/2+.25-o[3],y/2+.25-o[5])<=r&&!(m.grid[y*W+x]&1)){m.grid[y*W+x]|=1;n++}}return st({reload:1,blocked:n})}
 if(op==='add'){push();const o=[m.next++,d.model,2,d.x,d.y,d.z,0,0,0,1,d.scale||1,255,255,255,255,0];m.objects.push(o);return st({changed:[copy(o)],gone:[],added:true})}
 if(!sel.length)return st();push();if(op==='copy'){const l=sel.map(o=>{const c=copy(o);c[0]=m.next++;c[3]+=d.dx;c[5]+=d.dz;m.objects.push(c);return c});return st({changed:copy(l),gone:[],added:true})}
 if(op==='delete'){m.objects=m.objects.filter(o=>!d.ids.includes(o[0]));return st({changed:[],gone:d.ids})}
@@ -673,13 +675,13 @@ const go=setInterval(()=>{if(window.T3&&T3.S&&!T3.busy&&document.getElementById(
 
 NOTES = {
     "en": ("Demo with a small world made for it. In the program you see and change the maps of your own game.", "Download the program",
-           "Back to the demo", "Hero"),
+           "Back to the demo", "Hero", "In the program this opens the editor of the monster."),
     "pl": ("Demo z małym światem zrobionym specjalnie do niego. W programie widzisz i zmieniasz mapy swojej gry.", "Pobierz program",
-           "Wróć do demo", "Bohater"),
+           "Wróć do demo", "Bohater", "W programie otwiera się tu edytor potwora."),
     "de": ("Demo mit einer kleinen, eigens gemachten Welt. Im Programm siehst und änderst du die Karten deines Spiels.",
-           "Programm herunterladen", "Zurück zur Demo", "Held"),
+           "Programm herunterladen", "Zurück zur Demo", "Held", "Im Programm öffnet sich hier der Editor des Monsters."),
     "fr": ("Démo avec un petit monde fait pour elle. Dans le programme, vous voyez et modifiez les cartes de votre jeu.",
-           "Télécharger le programme", "Retour à la démo", "Héros")}
+           "Télécharger le programme", "Retour à la démo", "Héros", "Dans le programme, l'éditeur du monstre s'ouvre ici.")}
 
 
 def b64(data: bytes) -> str:
@@ -705,7 +707,7 @@ def main() -> None:
     data["me"] = {p << 8 | f: b64(person(f, p == 8)) for p in (0, 8) for f in (0, 1, 2, 5, 6)}
     for lang, table in (("en", {}), ("pl", i18n.PL), ("de", i18n_de.UI), ("fr", i18n_fr.UI)):
         note = NOTES[lang]
-        data["words"][lang] = {"page": {**{k: table.get(v, v) for k, v in WORDS.items()}, "hero": note[3]},
+        data["words"][lang] = {"page": {**{k: table.get(v, v) for k, v in WORDS.items()}, "hero": note[3], "demoedit": note[4]},
                                "moods": {k: table.get(v[0], v[0]) for k, v in maps.MOODS.items()},
                                "note": note[0], "get": note[1], "back": note[2]}
     body = SHIM.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))

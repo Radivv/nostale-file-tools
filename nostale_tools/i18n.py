@@ -8912,6 +8912,68 @@ PL.update({'A small map in the corner of the 3D map: see where you are, click to
  'Who walks': 'Kto chodzi'})
 MSG_PL.update({})
 
+PL.update({'A small wood with one click in the 3D map: choose a model, how many, how far apart, and they stand there turned and sized at random. The cells under picked objects can be blocked with one button.': 'Mały '
+                                                                                                                                                                                                        'las '
+                                                                                                                                                                                                        'jednym '
+                                                                                                                                                                                                        'kliknięciem '
+                                                                                                                                                                                                        'w '
+                                                                                                                                                                                                        'mapie '
+                                                                                                                                                                                                        '3D: '
+                                                                                                                                                                                                        'wybierz '
+                                                                                                                                                                                                        'model, '
+                                                                                                                                                                                                        'ile '
+                                                                                                                                                                                                        'sztuk '
+                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                        'jak '
+                                                                                                                                                                                                        'szeroko, '
+                                                                                                                                                                                                        'a '
+                                                                                                                                                                                                        'staną '
+                                                                                                                                                                                                        'losowo '
+                                                                                                                                                                                                        'obrócone '
+                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                        'w '
+                                                                                                                                                                                                        'różnych '
+                                                                                                                                                                                                        'rozmiarach. '
+                                                                                                                                                                                                        'Pola '
+                                                                                                                                                                                                        'pod '
+                                                                                                                                                                                                        'zaznaczonymi '
+                                                                                                                                                                                                        'obiektami '
+                                                                                                                                                                                                        'zablokujesz '
+                                                                                                                                                                                                        'jednym '
+                                                                                                                                                                                                        'przyciskiem.',
+ 'Block the cells under it': 'Zablokuj pola pod spodem',
+ 'Blocked cells': 'Zablokowane pola',
+ 'Different sizes': 'Różne rozmiary',
+ 'From a monster or NPC picked in the 3D map one button opens its editor, and a portal takes you to the other side.': 'Z '
+                                                                                                                      'potwora '
+                                                                                                                      'lub '
+                                                                                                                      'NPC '
+                                                                                                                      'zaznaczonego '
+                                                                                                                      'w '
+                                                                                                                      'mapie '
+                                                                                                                      '3D '
+                                                                                                                      'jeden '
+                                                                                                                      'przycisk '
+                                                                                                                      'otwiera '
+                                                                                                                      'jego '
+                                                                                                                      'edytor, '
+                                                                                                                      'a '
+                                                                                                                      'portal '
+                                                                                                                      'przenosi '
+                                                                                                                      'na '
+                                                                                                                      'drugą '
+                                                                                                                      'stronę.',
+ 'Go through': 'Przejdź',
+ 'How far apart': 'Jak szeroko',
+ 'Several at once': 'Kilka naraz',
+ 'The editor opens in the window of the program.': 'Edytor otwiera się w oknie programu.',
+ 'Turned at random': 'Losowo obrócone'})
+MSG_PL.update({})
+
+PL.update({'the model archives (NStgData) are not in the game folder': 'w folderze gry nie ma plików z modelami '
+                                                             '(NStgData)'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

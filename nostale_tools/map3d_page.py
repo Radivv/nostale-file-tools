@@ -16,7 +16,9 @@ WORDS = {
     "markhint": "Drag to move it, click to pick it (server world)",
     "walk": "Walk on the map", "walkhint": "Click where to go, or W A S D. Shift: faster. Portals work. Esc stops.",
     "beings": "Monsters and NPCs", "find": "Name or number", "count": "How many", "asnpc": "As NPC",
-    "beinghint": "Click where it should stand. Esc stops.", "nobeing": "Nothing found.", "level": "level", "portals": "Portals",
+    "beinghint": "Click where it should stand. Esc stops.", "nobeing": "Nothing found.", "level": "level", "edit": "Edit…", "through": "Go through", "editing": "The editor opens in the window of the program.",
+    "many": "Several at once", "spread": "How far apart", "rturn": "Turned at random", "rsize": "Different sizes",
+    "under": "Block the cells under it", "blocked": "Blocked cells", "portals": "Portals",
     "newportal": "New portal", "gate1": "Click where the portal should stand. Esc stops.", "gate2": "Now pick the map it leads to.",
     "gate3": "Click where the other end should stand. Esc stops.", "both": "And one back", "mapfind": "Map: name or number",
     "gatedone": "The portal is there. Walk through it to try it.", "gomap": "Go to another map", "help": "Help", "same": "Select all of this model", "focus": "Go there",
@@ -88,7 +90,7 @@ vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
 if(fx<.5){if(opt.x>.5){float l=max(dot(n,normalize(vec3(-.35,.85,.45))),0.);c*=min(amb+sun*(.32+.62*l),vec3(1.35));}
 else c*=.62+.42*max(dot(n,normalize(vec3(-.35,.85,.45))),0.);
 if(opt.w>.5&&fl>.5&&n.y>.2){vec2 h=vec2((P.x-lb.x)/(lb.z-lb.x),(lb.w-P.z)/(lb.w-lb.y));if(h.x>0.&&h.y>0.&&h.x<1.&&h.y<1.)c*=texture(L,h).rgb;}
-if(opt.z>.5&&n.y>.35){vec2 g=P.xz*2.;if(g.x>=0.&&g.y>=0.&&g.x<gs.x&&g.y<gs.y){int v=int(texelFetch(G,ivec2(g),0).r*255.+.5);
+if(opt.z>.5&&fl>.5&&n.y>.35){vec2 g=P.xz*2.;if(g.x>=0.&&g.y>=0.&&g.x<gs.x&&g.y<gs.y){int v=int(texelFetch(G,ivec2(g),0).r*255.+.5);
 vec2 e=abs(fract(g)-.5);float ln=step(.45,max(e.x,e.y))*.18;vec3 k=(v&1)==1?vec3(.95,.2,.16):(v&8)==8?vec3(.25,.85,.5):vec3(.95,.9,.7);
 c=mix(c,k,((v&1)==1?.42:(v&8)==8?.25:.1)+ln);}}
 if(opt.y>.5)c=mix(c,fogC,clamp((distance(P,eye)-fog.x)/max(fog.y-fog.x,.1),0.,1.));}
@@ -190,6 +192,13 @@ function ground(x,z){let b=null,bd=1e9;for(const o of O.values())if(o.k!==3&&S.s
 /* ---- portals, monsters and NPCs can be moved by their names ---- */
 let held=null,heldT=0;addEventListener('pointermove',e=>{if(!held||heldT)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top+14;heldT=requestAnimationFrame(()=>{heldT=0;if(!held)return;const p=groundAt(x,y);if(p){held.on=true;held.m[1]=Math.floor(p[0]*2)/2+.25;held.m[2]=Math.floor(p[2]*2)/2+.25;held.m[4]=p[1];need=true}})});
 addEventListener('pointerup',()=>{const h=held;held=null;if(!h)return;cv.style.cursor=brush?'crosshair':'';if(!h.on){pickMark(h.m[5]);return}op({op:'mark',mark:h.m[5],x:Math.floor(h.m[1]*2),y:Math.floor(h.m[2]*2)}).then(j=>{if(!j)Object.assign(h.m,h.was);else toast(h.m[3]+': '+Math.floor(h.m[1]*2)+', '+Math.floor(h.m[2]*2));need=true})});
+/* ---- a small wood with one click ---- */
+const many={n:1,r:6,turn:1,size:20};let manyOpen=false;function manyBox(s){const d=el('details',s,{open:manyOpen});d.ontoggle=()=>manyOpen=d.open;el('summary',d,{textContent:W.many}).style.cursor='pointer';const g=el('div',d,{className:'g'});g.style.margin='6px 0';
+const f=(k,t,a)=>{el('label',g,{textContent:t,htmlFor:'m_'+k});el('input',g,{id:'m_'+k,value:many[k],oninput:e=>many[k]=Math.max(a.min,Math.min(a.max,+e.target.value||a.min)),...a})};f('n',W.count,{type:'number',min:1,max:100});f('r',W.spread,{type:'range',min:1,max:30});f('size',W.rsize+' %',{type:'number',min:0,max:80});
+const l=el('label',d,{className:'c'});el('input',l,{type:'checkbox',checked:!!many.turn,onchange:e=>many.turn=e.target.checked?1:0});el('span',l,{textContent:W.rturn})}
+function scatter(p){const pts=[],R=many.r,on=cells&&!blocked(Math.floor(p[0]*2),Math.floor(p[2]*2));for(let i=0;i<many.n;i++){let best=null,bd=-1;for(let c=0;c<12;c++){const a=Math.random()*6.2832,q=Math.sqrt(Math.random())*R,t=[p[0]+Math.cos(a)*q,p[2]+Math.sin(a)*q],d=pts.length?Math.min(...pts.map(o=>Math.hypot(o[0]-t[0],o[2]-t[1]))):9;if(on&&blocked(Math.floor(t[0]*2),Math.floor(t[1]*2)))continue;if(d>bd){bd=d;best=t}}if(!best)continue;
+camera(cv.width,cv.height);const s=xf(MVP,[best[0],p[1],best[1]]);let y=p[1],x=best[0],z=best[1];if(s[3]>0&&Math.abs(s[0])<1&&Math.abs(s[1])<1){const h=groundAt((s[0]+1)/2*cv.clientWidth,(1-s[1])/2*cv.clientHeight);if(h&&Math.hypot(h[0]-x,h[2]-z)<6)[x,y,z]=h}
+pts.push([x,y,z,many.turn?Math.random()*360:0,ghost.s*(1+(Math.random()*2-1)*many.size/100)])}return op({op:'scatter',ids:[],model:placing,items:pts.map(q=>q.map(v=>+v.toFixed(3)))})}
 /* ---- putting monsters and NPCs on the map ---- */
 let being=null,mpick=null,findT=0,howMany=1,asNpc=0,findText='';
 function pickMark(id){mpick=id;if(id&&sel.size)select([]);side();panel();need=true}
@@ -197,7 +206,7 @@ function setBeing(b){if(gate)setGate(null);being=being&&b&&being[0]===b[0]?null:
 async function find(){const box=P.found;let l=[];try{l=await(await fetch('find/'+encodeURIComponent(findText))).json()}catch(e){return}if(box!==P.found)return;box.replaceChildren();if(!l.length)el('div',box,{id:'info',textContent:W.nobeing});
 for(const b of l){const e=el('button',box,{className:being&&being[0]===b[0]?'a':'',onclick:()=>setBeing(b)});e.v=b[0];const i=el('img',e,{alt:'',loading:'lazy',src:'mon/'+b[0]});i.onerror=()=>{i.style.visibility='hidden'};el('span',e,{textContent:b[1]});el('small',e,{textContent:'#'+b[0]+' · '+W.level+' '+b[2]})}}
 function beings(s){el('h2',s,{textContent:W.beings});const m=mpick&&S.marks.find(m=>m[5]===mpick);
-if(m){el('div',s,{textContent:m[3]+'  ·  '+Math.floor(m[1]*2)+', '+Math.floor(m[2]*2)});const r=el('div',s,{className:'r'});if(m[0]!=='portals')el('button',r,{textContent:W.copy,onclick:()=>{asNpc=m[0]==='npcs'?1:0;being=null;side();panel();setBeing([m[6],m[3],''])}});el('button',r,{textContent:W.delete,onclick:goneMark})}
+if(m){el('div',s,{textContent:m[3]+'  ·  '+Math.floor(m[1]*2)+', '+Math.floor(m[2]*2)});const r=el('div',s,{className:'r'});if(m[0]==='portals'){if(m[7]&&m[7].length)el('button',r,{textContent:W.through,onclick:()=>goMap(m[7][0]).then(j=>{if(j){cam.t=[m[7][1]/2,ground(m[7][1]/2,m[7][2]/2),m[7][2]/2];need=true}})})}else el('button',r,{textContent:W.edit,onclick:()=>op({op:'edit',ids:[],vnum:m[6]}).then(j=>j&&toast(W.editing))});if(m[0]!=='portals')el('button',r,{textContent:W.copy,onclick:()=>{asNpc=m[0]==='npcs'?1:0;being=null;side();panel();setBeing([m[6],m[3],''])}});el('button',r,{textContent:W.delete,onclick:goneMark})}
 el('input',s,{type:'text',placeholder:W.find,ariaLabel:W.find,value:findText,oninput:e=>{findText=e.target.value;clearTimeout(findT);findT=setTimeout(find,250)}});
 const r=el('div',s,{className:'r'});r.style.alignItems='center';el('label',r,{textContent:W.count,htmlFor:'f_n'});const n=el('input',r,{type:'number',id:'f_n',min:1,max:200,value:howMany,onchange:e=>{howMany=Math.max(1,Math.min(200,+e.target.value||1));e.target.value=howMany}});n.style.width='64px';
 const l=el('label',r,{className:'c'});el('input',l,{type:'checkbox',checked:!!asNpc,onchange:e=>asNpc=e.target.checked?1:0});el('span',l,{textContent:W.asnpc});P.found=el('div',s,{id:'found'});if(findText)find()}
@@ -244,9 +253,9 @@ el('h2',s,{textContent:W.view});r=el('div',s,{className:'r'});for(const v of['ga
 el('h2',s,{textContent:W.selected});P.none=el('div',s,{textContent:W.none});P.box=el('div',s);P.what=el('div',P.box);const g=el('div',P.box,{className:'g'});P.in={};
 for(const[k,t]of[['x','x'],['z','z'],['y',W.height],['deg',W.turn],['scale',W.size]]){const i='f_'+k;el('label',g,{textContent:t,htmlFor:i});P.in[k]=el('input',g,{type:'number',step:k==='deg'?5:.1,id:i,onkeydown:e=>{if(e.key==='Enter')applyForm()}})}
 r=el('div',P.box,{className:'r'});P.apply=el('button',r,{textContent:W.apply,onclick:applyForm});el('button',r,{textContent:'⟲ 15°',onclick:()=>op({op:'turn',deg:15})});el('button',r,{textContent:'⟳ 15°',onclick:()=>op({op:'turn',deg:-15})});
-r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.copy,onclick:copy});el('button',r,{textContent:W.delete,onclick:()=>op({op:'delete'})});el('button',r,{textContent:W.focus,onclick:focus});r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.same,onclick:same});
+r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.copy,onclick:copy});el('button',r,{textContent:W.delete,onclick:()=>op({op:'delete'})});el('button',r,{textContent:W.focus,onclick:focus});r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.same,onclick:same});if(cells)el('button',r,{textContent:W.under,onclick:()=>op({op:'block_under'}).then(j=>j&&toast(W.blocked+': '+(j.blocked||0)))});
 el('h2',s,{textContent:W.add});r=el('div',s,{className:'r'});r.style.flexWrap='nowrap';P.num=el('input',r,{type:'number',placeholder:W.model,ariaLabel:W.model});el('button',r,{textContent:W.place,onclick:()=>P.num.value&&place(+P.num.value)}).style.whiteSpace='nowrap';
-if(S.palette.length){r=el('div',s,{className:'r'});for(const[n,m]of S.palette)el('button',r,{textContent:'★ '+n,onclick:()=>place(m)})}const d=el('details',s);el('summary',d,{textContent:W.thismap}).style.cursor='pointer';P.th=el('div',d,{id:'th'});d.ontoggle=()=>d.open&&drawThumbs();
+if(S.palette.length){r=el('div',s,{className:'r'});for(const[n,m]of S.palette)el('button',r,{textContent:'★ '+n,onclick:()=>place(m)})}manyBox(s);const d=el('details',s);el('summary',d,{textContent:W.thismap}).style.cursor='pointer';P.th=el('div',d,{id:'th'});d.ontoggle=()=>d.open&&drawThumbs();
 if(cells){gates(s);beings(s)}if(cells){el('h2',s,{textContent:W.cells});r=el('div',s,{className:'r'});for(const k of['block','walk','safe','unsafe'])el('button',r,{textContent:W['b_'+k],className:brush&&brush.mode===k?'a':'',onclick:()=>setBrush(k)});
 if(brush){const l=el('label',s,{className:'c'});el('span',l,{textContent:W.brush});el('input',l,{type:'range',min:0,max:12,value:brush.r,oninput:e=>brush.r=+e.target.value});el('div',s,{id:'info',textContent:W.brushhint})}}
 el('h2',s,{textContent:W.layers});const chk=(k,obj,f)=>{const l=el('label',s,{className:'c'});el('input',l,{type:'checkbox',checked:!!obj[k],onchange:e=>{obj[k]=e.target.checked?1:0;(f||regroup)()}});el('span',l,{textContent:W[k]})};
@@ -278,7 +287,7 @@ if(walk){const p=groundAt(x,y);if(p)walkTo(p[0],p[2]);return}
 if(gate&&gate.step!==2){const p=groundAt(x,y);if(p)gateAt(p);return}
 if(being){const p=groundAt(x,y);if(p)op({op:'mark_new',ids:[],vnum:being[0],npc:asNpc,count:asNpc?1:howMany,x:Math.floor(p[0]*2),y:Math.floor(p[2]*2)}).then(j=>j&&j.placed&&toast(being?being[1]+' × '+j.placed:''));return}
 if(mpick)pickMark(null);
-if(placing!==null){const h=pickAt(x,y),p=h.at;if(p){const q=opt.snap?[Math.round(p[0]*2)/2,p[1],Math.round(p[2]*2)/2]:p;op({op:'add',ids:[],model:placing,x:q[0],y:q[1],z:q[2],scale:ghost.s})}return}
+if(placing!==null){const h=pickAt(x,y),p=h.at;if(p&&many.n>1)scatter(p);else if(p){const q=opt.snap?[Math.round(p[0]*2)/2,p[1],Math.round(p[2]*2)/2]:p;op({op:'add',ids:[],model:placing,x:q[0],y:q[1],z:q[2],scale:ghost.s})}return}
 if(brush){drag={t:'paint',mode:brush.mode,r:brush.r,seen:new Set(),pts:[]};dab(x,y);return}
 const h=pickAt(x,y),o=O.get(h.id),thing=o&&(S.shapes[o.m]!=='flat'||opt.pickground);
 if(e.ctrlKey||e.metaKey){drag={t:'box',x,y,hit:thing?o.id:0};return}
@@ -309,6 +318,6 @@ if(S&&show.moving&&!drag&&!busy){for(const m of models.values())if(m&&m.tree&&(m
 slow=dt>.09?slow+1:0;if(slow>25){show.moving=0;toast(W.slow);side();panel()}break}}
 if(S&&need){need=false;draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 let fails=0;setInterval(async()=>{if(!S||drag||working||Object.keys(pend).length)return;try{const j=await(await fetch('rev')).json();fails=0;if(drag||working||Object.keys(pend).length)return;if(j.map!==S.map||j.rev!==rev)await load(j.map===S.map);else if(j.dirty!==S.dirty){S.dirty=j.dirty;panel()}}catch(e){if(++fails===3)toast(W.lost)}},1000);
-window.T3={get S(){return S},moving:k=>!!(models.get(k)||{}).tree,get O(){return O},get sel(){return sel},get busy(){return busy},cam,show,op,select,place,view,stepWalk,setWalk,walkTo,get walk(){return walk},setBeing,setGate,goMap,get gate(){return gate},pickAt,draw:()=>{need=false;draw()},redraw:()=>{need=true},xy:p=>{camera(cv.width,cv.height);const q=xf(MVP,p);return[(q[0]+1)/2*cv.clientWidth,(1-q[1])/2*cv.clientHeight]}};
+window.T3={get S(){return S},moving:k=>!!(models.get(k)||{}).tree,get O(){return O},get sel(){return sel},get busy(){return busy},cam,show,op,select,place,many,view,stepWalk,setWalk,walkTo,get walk(){return walk},setBeing,setGate,goMap,get gate(){return gate},pickAt,draw:()=>{need=false;draw()},redraw:()=>{need=true},xy:p=>{camera(cv.width,cv.height);const q=xf(MVP,p);return[(q[0]+1)/2*cv.clientWidth,(1-q[1])/2*cv.clientHeight]}};
 load().catch(e=>{$('load').textContent=String(e)});
 </script></body></html>"""
