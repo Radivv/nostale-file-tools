@@ -844,6 +844,38 @@ def workshop_test():
     win.destroy()
 
 
+def ai_test():
+    """An icon and a furnished map from made-up answers of the AI, one wrong answer first; and planting."""
+    def say(*answers):
+        it = iter(answers)
+        return lambda _key, _body: next(it)
+
+    def use(name, x):
+        return {"stop_reason": "tool_use", "content": [{"type": "tool_use", "id": "a", "name": name, "input": x}]}
+    end = {"stop_reason": "end_turn", "content": [{"type": "text", "text": "ok"}]}
+    keep = app.settings().get("ai_key")
+    win = app.open_ai_icon(say(use("draw", {"shapes": []}), use("draw", {"shapes": [{"kind": "ellipse", "points": [32, 32, 20, 20], "color": "#20c040"}]}), end))
+    win.v_key.set("test")
+    win.ask("a green ball")
+    spin(lambda: not win.busy)
+    check("a picture was drawn", win.st["pic"] is not None)
+    win.destroy()
+    if getattr(app, "mp_scene", None) and app.mp_cells:
+        before = app.mp_scene.to_bytes()
+        app.open_plant().destroy()
+        win = app.open_ai_map(say(use("steps", {"steps": [{"do": "plant", "from_map": 99999, "x": 1, "y": 1}]}), use("steps", {"steps": [{"do": "season", "season": "autumn"}]}), end))
+        win.v_key.set("test")
+        win.ask("autumn")
+        spin(lambda: not win.busy)
+        check("one step", len(win.st["steps"]) == 1)
+        win.apply()
+        win.back()
+        check("the map is as before", app.mp_scene.to_bytes() == before)
+        win.destroy()
+    app.settings()["ai_key"] = keep or ""
+    app.settings_save()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1258,6 +1290,7 @@ step("house", house_test)
 step("team", team_test)
 step("workshop", workshop_test)
 step("event pack", event_pack_test)
+step("AI pictures", ai_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:
     print("\n" + e)

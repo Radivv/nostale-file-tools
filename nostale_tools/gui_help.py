@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import sys
 import tkinter as tk
+import webbrowser
 from tkinter import ttk
 
-from . import helptexts
+from . import helptexts, i18n
 from .i18n import M, T
 
 
@@ -58,7 +59,7 @@ GUIDES = {
 
 
 class HelpMixin:
-    HELP_TOOLS = [("Show me how…", "open_show_me"), ("Words and questions…", "open_help")]
+    HELP_TOOLS = [("Show me how…", "open_show_me"), ("Words and questions…", "open_help"), ("Short films (web page)…", "open_films")]
 
     # ------------------------------------------------------------------ 162: what a field does
     def field_help(self, win, parent, kind: str, spots: list[tuple[tk.Misc, str]]) -> tk.Label:
@@ -123,6 +124,9 @@ class HelpMixin:
         return win
 
     # ------------------------------------------------------------------ 167: live guides
+    def open_films(self) -> None:
+        webbrowser.open("https://radivv.github.io/nostale-file-tools/films" + (".pl" if i18n.LANG == "pl" else "") + ".html")
+
     def open_show_me(self):
         win = self.tool_window("Show me how", "560x420")
         tk.Label(win, text=T("Show me how"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16,

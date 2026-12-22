@@ -19,6 +19,8 @@ put monsters down, make portals. The small world in it was made for the demo; th
 
 ![Changing a monster in 20 seconds](docs/edit_demo.gif)
 
+[More short films](https://radivv.github.io/nostale-file-tools/films.html)
+
 Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).
 It brings together what several open-source NosTale projects could do, in one place, where their licences
 allow it - see [Built on](#built-on).

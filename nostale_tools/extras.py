@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.71.0": ['Icons from a description, drawn by the AI with your own key',
+               'Furnish a map from a description: season, light, ponds, trees and flowers as a list you can untick',
+               'Plant trees and flowers of another map on any map',
+               'Big maps are drawn faster; short films in the help menu'],
     "3.70.0": ['Ponds that dig themselves into the ground, and waterfalls',
                'A workshop for 3D models: move, turn, enlarge, remove, double and paint pieces, join models',
                'Finer textures for a whole map'],

@@ -14937,3 +14937,174 @@ MSG.update({'Kept as model {}. Press Save to write the files.': 'Gardé comme mo
                                                                        'la carte en 3D, puis Enregistrer.',
  '{} pictures can become finer; the files grow by up to {} MB.': '{} images peuvent être affinées ; les '
                                                                  "fichiers grossissent d'au plus {} Mo."})
+
+UI.update({'Another map is open now. Open this window again.': 'Une autre carte est ouverte. Rouvrez cette fenêtre.',
+ 'Furnish a map from a description: season, light, ponds, trees and flowers as a list you can untick': 'Aménager '
+                                                                                                       'une '
+                                                                                                       'carte '
+                                                                                                       "d'après "
+                                                                                                       'une '
+                                                                                                       'description '
+                                                                                                       ': '
+                                                                                                       'saison, '
+                                                                                                       'lumière, '
+                                                                                                       'étangs, '
+                                                                                                       'arbres '
+                                                                                                       'et '
+                                                                                                       'fleurs '
+                                                                                                       'en '
+                                                                                                       'liste '
+                                                                                                       'à '
+                                                                                                       'décocher',
+ 'Furnish this map from a description': "Aménager cette carte d'après une description",
+ 'Furnish this map from a description (AI, own key)…': "Aménager cette carte d'après une description (IA, sa "
+                                                       'clé)…',
+ 'Icon from a description': "Icône d'après une description",
+ 'Icon from a description (AI, own key)…': "Icône d'après une description (IA, sa clé)…",
+ 'Icons from a description, drawn by the AI with your own key': "Des icônes d'après une description, "
+                                                                "dessinées par l'IA avec votre clé",
+ 'It works with your own Claude key; every try costs a little money there.': 'Cela fonctionne avec votre '
+                                                                             'propre clé Claude ; chaque '
+                                                                             "essai y coûte un peu d'argent.",
+ 'Make an icon of it…': 'En faire une icône…',
+ 'Plant trees and flowers of another map here': "Planter ici les arbres et fleurs d'une autre carte",
+ 'Plant trees and flowers of another map here…': "Planter ici les arbres et fleurs d'une autre carte…",
+ 'Plant trees and flowers of another map on any map': "Planter les arbres et fleurs d'une autre carte sur "
+                                                      "n'importe quelle carte",
+ 'Radius in cells': 'Rayon en cases',
+ 'Say what the icon should show, for example “a green potion with a skull”. Then ask for changes: “darker, and more shine”. Only your words are sent.': 'Dites '
+                                                                                                                                                        'ce '
+                                                                                                                                                        'que '
+                                                                                                                                                        "l'icône "
+                                                                                                                                                        'doit '
+                                                                                                                                                        'montrer, '
+                                                                                                                                                        'par '
+                                                                                                                                                        'exemple '
+                                                                                                                                                        '« '
+                                                                                                                                                        'une '
+                                                                                                                                                        'potion '
+                                                                                                                                                        'verte '
+                                                                                                                                                        'avec '
+                                                                                                                                                        'un '
+                                                                                                                                                        'crâne '
+                                                                                                                                                        '». '
+                                                                                                                                                        'Puis '
+                                                                                                                                                        'demandez '
+                                                                                                                                                        'des '
+                                                                                                                                                        'changements '
+                                                                                                                                                        ': '
+                                                                                                                                                        '« '
+                                                                                                                                                        'plus '
+                                                                                                                                                        'sombre, '
+                                                                                                                                                        'plus '
+                                                                                                                                                        'brillant '
+                                                                                                                                                        '». '
+                                                                                                                                                        'Seuls '
+                                                                                                                                                        'vos '
+                                                                                                                                                        'mots '
+                                                                                                                                                        'sont '
+                                                                                                                                                        'envoyés.',
+ 'Say what the place should be like, for example “a quiet village green in autumn with a pond and birches”. The AI proposes steps; untick what you do not want, then apply. Your words, a small plan of the map and the names of the maps are sent - no files and no pictures.': 'Dites '
+                                                                                                                                                                                                                                                                                 'comment '
+                                                                                                                                                                                                                                                                                 'doit '
+                                                                                                                                                                                                                                                                                 'être '
+                                                                                                                                                                                                                                                                                 "l'endroit, "
+                                                                                                                                                                                                                                                                                 'par '
+                                                                                                                                                                                                                                                                                 'exemple '
+                                                                                                                                                                                                                                                                                 '« '
+                                                                                                                                                                                                                                                                                 'une '
+                                                                                                                                                                                                                                                                                 'place '
+                                                                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                                                                 'village '
+                                                                                                                                                                                                                                                                                 'en '
+                                                                                                                                                                                                                                                                                 'automne '
+                                                                                                                                                                                                                                                                                 'avec '
+                                                                                                                                                                                                                                                                                 'un '
+                                                                                                                                                                                                                                                                                 'étang '
+                                                                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                 'bouleaux '
+                                                                                                                                                                                                                                                                                 '». '
+                                                                                                                                                                                                                                                                                 "L'IA "
+                                                                                                                                                                                                                                                                                 'propose '
+                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                 'étapes '
+                                                                                                                                                                                                                                                                                 '; '
+                                                                                                                                                                                                                                                                                 'décochez '
+                                                                                                                                                                                                                                                                                 'ce '
+                                                                                                                                                                                                                                                                                 'que '
+                                                                                                                                                                                                                                                                                 'vous '
+                                                                                                                                                                                                                                                                                 'ne '
+                                                                                                                                                                                                                                                                                 'voulez '
+                                                                                                                                                                                                                                                                                 'pas, '
+                                                                                                                                                                                                                                                                                 'puis '
+                                                                                                                                                                                                                                                                                 'appliquez. '
+                                                                                                                                                                                                                                                                                 'Sont '
+                                                                                                                                                                                                                                                                                 'envoyés '
+                                                                                                                                                                                                                                                                                 'vos '
+                                                                                                                                                                                                                                                                                 'mots, '
+                                                                                                                                                                                                                                                                                 'un '
+                                                                                                                                                                                                                                                                                 'petit '
+                                                                                                                                                                                                                                                                                 'plan '
+                                                                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                                                                 'la '
+                                                                                                                                                                                                                                                                                 'carte '
+                                                                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                                                                 'les '
+                                                                                                                                                                                                                                                                                 'noms '
+                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                 'cartes '
+                                                                                                                                                                                                                                                                                 '- '
+                                                                                                                                                                                                                                                                                 'ni '
+                                                                                                                                                                                                                                                                                 'fichiers '
+                                                                                                                                                                                                                                                                                 'ni '
+                                                                                                                                                                                                                                                                                 'images.',
+ 'Season': 'Saison',
+ 'The one before': 'Le précédent',
+ 'There is no picture yet.': "Il n'y a pas encore d'image.",
+ 'Thinking…': 'Réflexion…',
+ 'Works on every map: things are put on walkable cells inside the circle, on the ground, away from portals and people of your server world. Cells under trees are blocked. Ctrl + Z takes it back.': 'Fonctionne '
+                                                                                                                                                                                                     'sur '
+                                                                                                                                                                                                     'toute '
+                                                                                                                                                                                                     'carte '
+                                                                                                                                                                                                     ': '
+                                                                                                                                                                                                     'les '
+                                                                                                                                                                                                     'objets '
+                                                                                                                                                                                                     'vont '
+                                                                                                                                                                                                     'sur '
+                                                                                                                                                                                                     'les '
+                                                                                                                                                                                                     'cases '
+                                                                                                                                                                                                     'praticables '
+                                                                                                                                                                                                     'du '
+                                                                                                                                                                                                     'cercle, '
+                                                                                                                                                                                                     'au '
+                                                                                                                                                                                                     'sol, '
+                                                                                                                                                                                                     'loin '
+                                                                                                                                                                                                     'des '
+                                                                                                                                                                                                     'portails '
+                                                                                                                                                                                                     'et '
+                                                                                                                                                                                                     'personnages '
+                                                                                                                                                                                                     'de '
+                                                                                                                                                                                                     'votre '
+                                                                                                                                                                                                     'monde '
+                                                                                                                                                                                                     'serveur. '
+                                                                                                                                                                                                     'Les '
+                                                                                                                                                                                                     'cases '
+                                                                                                                                                                                                     'sous '
+                                                                                                                                                                                                     'les '
+                                                                                                                                                                                                     'arbres '
+                                                                                                                                                                                                     'sont '
+                                                                                                                                                                                                     'bloquées. '
+                                                                                                                                                                                                     'Ctrl '
+                                                                                                                                                                                                     '+ '
+                                                                                                                                                                                                     'Z '
+                                                                                                                                                                                                     'annule.',
+ 'flowers, stones, small things': 'fleurs, pierres, petites choses',
+ 'trees and tall things': 'arbres et grandes choses'})
+MSG.update({'{} steps are done. Look at the map in 3D, then press Save.': '{} étapes faites. Regardez la carte en 3D, '
+                                                               'puis Enregistrer.'})
+
+UI.update({'Big maps are drawn faster; short films in the help menu': 'Les grandes cartes se dessinent plus vite '
+                                                                  "; films courts dans le menu d'aide",
+ 'Short films (web page)…': 'Films courts (page web)…'})
+MSG.update({})

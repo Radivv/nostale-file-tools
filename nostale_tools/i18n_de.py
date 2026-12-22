@@ -13935,3 +13935,156 @@ MSG.update({'Kept as model {}. Press Save to write the files.': 'Als Modell {} b
                                                                        'Speichern.',
  '{} pictures can become finer; the files grow by up to {} MB.': '{} Bilder können feiner werden; die '
                                                                  'Dateien wachsen um bis zu {} MB.'})
+
+UI.update({'Another map is open now. Open this window again.': 'Jetzt ist eine andere Karte offen. Öffne dieses '
+                                                     'Fenster neu.',
+ 'Furnish a map from a description: season, light, ponds, trees and flowers as a list you can untick': 'Eine '
+                                                                                                       'Karte '
+                                                                                                       'nach '
+                                                                                                       'Beschreibung '
+                                                                                                       'einrichten: '
+                                                                                                       'Jahreszeit, '
+                                                                                                       'Licht, '
+                                                                                                       'Teiche, '
+                                                                                                       'Bäume '
+                                                                                                       'und '
+                                                                                                       'Blumen '
+                                                                                                       'als '
+                                                                                                       'Liste '
+                                                                                                       'zum '
+                                                                                                       'Abhaken',
+ 'Furnish this map from a description': 'Diese Karte nach Beschreibung einrichten',
+ 'Furnish this map from a description (AI, own key)…': 'Diese Karte nach Beschreibung einrichten (KI, '
+                                                       'eigener Schlüssel)…',
+ 'Icon from a description': 'Icon aus einer Beschreibung',
+ 'Icon from a description (AI, own key)…': 'Icon aus einer Beschreibung (KI, eigener Schlüssel)…',
+ 'Icons from a description, drawn by the AI with your own key': 'Icons aus einer Beschreibung, von der KI '
+                                                                'gezeichnet mit deinem Schlüssel',
+ 'It works with your own Claude key; every try costs a little money there.': 'Es arbeitet mit deinem eigenen '
+                                                                             'Claude-Schlüssel; jeder '
+                                                                             'Versuch kostet dort etwas '
+                                                                             'Geld.',
+ 'Make an icon of it…': 'Ein Icon daraus machen…',
+ 'Plant trees and flowers of another map here': 'Bäume und Blumen einer anderen Karte hier pflanzen',
+ 'Plant trees and flowers of another map here…': 'Bäume und Blumen einer anderen Karte hier pflanzen…',
+ 'Plant trees and flowers of another map on any map': 'Bäume und Blumen einer anderen Karte auf jeder Karte '
+                                                      'pflanzen',
+ 'Radius in cells': 'Radius in Feldern',
+ 'Say what the icon should show, for example “a green potion with a skull”. Then ask for changes: “darker, and more shine”. Only your words are sent.': 'Sag, '
+                                                                                                                                                        'was '
+                                                                                                                                                        'das '
+                                                                                                                                                        'Icon '
+                                                                                                                                                        'zeigen '
+                                                                                                                                                        'soll, '
+                                                                                                                                                        'zum '
+                                                                                                                                                        'Beispiel '
+                                                                                                                                                        '„ein '
+                                                                                                                                                        'grüner '
+                                                                                                                                                        'Trank '
+                                                                                                                                                        'mit '
+                                                                                                                                                        'Totenkopf“. '
+                                                                                                                                                        'Dann '
+                                                                                                                                                        'bitte '
+                                                                                                                                                        'um '
+                                                                                                                                                        'Änderungen: '
+                                                                                                                                                        '„dunkler '
+                                                                                                                                                        'und '
+                                                                                                                                                        'mehr '
+                                                                                                                                                        'Glanz“. '
+                                                                                                                                                        'Nur '
+                                                                                                                                                        'deine '
+                                                                                                                                                        'Worte '
+                                                                                                                                                        'werden '
+                                                                                                                                                        'gesendet.',
+ 'Say what the place should be like, for example “a quiet village green in autumn with a pond and birches”. The AI proposes steps; untick what you do not want, then apply. Your words, a small plan of the map and the names of the maps are sent - no files and no pictures.': 'Sag, '
+                                                                                                                                                                                                                                                                                 'wie '
+                                                                                                                                                                                                                                                                                 'der '
+                                                                                                                                                                                                                                                                                 'Ort '
+                                                                                                                                                                                                                                                                                 'sein '
+                                                                                                                                                                                                                                                                                 'soll, '
+                                                                                                                                                                                                                                                                                 'zum '
+                                                                                                                                                                                                                                                                                 'Beispiel '
+                                                                                                                                                                                                                                                                                 '„eine '
+                                                                                                                                                                                                                                                                                 'ruhige '
+                                                                                                                                                                                                                                                                                 'Dorfwiese '
+                                                                                                                                                                                                                                                                                 'im '
+                                                                                                                                                                                                                                                                                 'Herbst '
+                                                                                                                                                                                                                                                                                 'mit '
+                                                                                                                                                                                                                                                                                 'Teich '
+                                                                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                                                                 'Birken“. '
+                                                                                                                                                                                                                                                                                 'Die '
+                                                                                                                                                                                                                                                                                 'KI '
+                                                                                                                                                                                                                                                                                 'schlägt '
+                                                                                                                                                                                                                                                                                 'Schritte '
+                                                                                                                                                                                                                                                                                 'vor; '
+                                                                                                                                                                                                                                                                                 'hake '
+                                                                                                                                                                                                                                                                                 'ab, '
+                                                                                                                                                                                                                                                                                 'was '
+                                                                                                                                                                                                                                                                                 'du '
+                                                                                                                                                                                                                                                                                 'nicht '
+                                                                                                                                                                                                                                                                                 'willst, '
+                                                                                                                                                                                                                                                                                 'dann '
+                                                                                                                                                                                                                                                                                 'anwenden. '
+                                                                                                                                                                                                                                                                                 'Gesendet '
+                                                                                                                                                                                                                                                                                 'werden '
+                                                                                                                                                                                                                                                                                 'deine '
+                                                                                                                                                                                                                                                                                 'Worte, '
+                                                                                                                                                                                                                                                                                 'ein '
+                                                                                                                                                                                                                                                                                 'kleiner '
+                                                                                                                                                                                                                                                                                 'Plan '
+                                                                                                                                                                                                                                                                                 'der '
+                                                                                                                                                                                                                                                                                 'Karte '
+                                                                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                                                                 'die '
+                                                                                                                                                                                                                                                                                 'Kartennamen '
+                                                                                                                                                                                                                                                                                 '- '
+                                                                                                                                                                                                                                                                                 'keine '
+                                                                                                                                                                                                                                                                                 'Dateien '
+                                                                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                                                                 'Bilder.',
+ 'Season': 'Jahreszeit',
+ 'The one before': 'Das vorige',
+ 'There is no picture yet.': 'Es gibt noch kein Bild.',
+ 'Thinking…': 'Denkt nach…',
+ 'Works on every map: things are put on walkable cells inside the circle, on the ground, away from portals and people of your server world. Cells under trees are blocked. Ctrl + Z takes it back.': 'Geht '
+                                                                                                                                                                                                     'auf '
+                                                                                                                                                                                                     'jeder '
+                                                                                                                                                                                                     'Karte: '
+                                                                                                                                                                                                     'Dinge '
+                                                                                                                                                                                                     'kommen '
+                                                                                                                                                                                                     'auf '
+                                                                                                                                                                                                     'begehbare '
+                                                                                                                                                                                                     'Felder '
+                                                                                                                                                                                                     'im '
+                                                                                                                                                                                                     'Kreis, '
+                                                                                                                                                                                                     'auf '
+                                                                                                                                                                                                     'den '
+                                                                                                                                                                                                     'Boden, '
+                                                                                                                                                                                                     'weg '
+                                                                                                                                                                                                     'von '
+                                                                                                                                                                                                     'Portalen '
+                                                                                                                                                                                                     'und '
+                                                                                                                                                                                                     'Figuren '
+                                                                                                                                                                                                     'deiner '
+                                                                                                                                                                                                     'Serverwelt. '
+                                                                                                                                                                                                     'Felder '
+                                                                                                                                                                                                     'unter '
+                                                                                                                                                                                                     'Bäumen '
+                                                                                                                                                                                                     'werden '
+                                                                                                                                                                                                     'gesperrt. '
+                                                                                                                                                                                                     'Strg '
+                                                                                                                                                                                                     '+ '
+                                                                                                                                                                                                     'Z '
+                                                                                                                                                                                                     'macht '
+                                                                                                                                                                                                     'es '
+                                                                                                                                                                                                     'rückgängig.',
+ 'flowers, stones, small things': 'Blumen, Steine, kleine Dinge',
+ 'trees and tall things': 'Bäume und hohe Dinge'})
+MSG.update({'{} steps are done. Look at the map in 3D, then press Save.': '{} Schritte sind fertig. Sieh dir die Karte '
+                                                               'in 3D an, dann Speichern.'})
+
+UI.update({'Big maps are drawn faster; short films in the help menu': 'Große Karten werden schneller gezeichnet; '
+                                                                  'kurze Filme im Hilfemenü',
+ 'Short films (web page)…': 'Kurze Filme (Webseite)…'})
+MSG.update({})

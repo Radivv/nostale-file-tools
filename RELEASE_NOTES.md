@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.71.0 (icons and maps from a description):
+
+- **An icon from a description** and **a map furnished from a description**: both work with your own Claude key. The map tool shows its steps as a list; you untick what you do not want, and "Take back" undoes all of it.
+- **Plant trees and flowers of another map** on any map, around portals and people, with the cells under trees blocked.
+- Waters in more colours, big maps are drawn in about half the time.
+- Short films of the program in the help menu and on the web page (recorded with a made-up game).
+
 New in 3.70.0 (water, a workshop for 3D models):
 
 * **Water and waterfalls** – a pond digs itself into the ground, wears the water of the game in the colour you like and blocks the cells under it; a waterfall of any width and height. One Undo takes it back.

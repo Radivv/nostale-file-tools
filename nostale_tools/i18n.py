@@ -12718,6 +12718,147 @@ MSG_PL.update({'Kept as model {}. Press Save to write the files.': 'Zachowano ja
  '{} pictures can become finer; the files grow by up to {} MB.': 'Obrazki do poprawy: {}; pliki urosną '
                                                                  'najwyżej o {} MB.'})
 
+PL.update({'Another map is open now. Open this window again.': 'Otwarta jest teraz inna mapa. Otwórz to okno ponownie.',
+ 'Furnish a map from a description: season, light, ponds, trees and flowers as a list you can untick': 'Urządzanie '
+                                                                                                       'mapy '
+                                                                                                       'z '
+                                                                                                       'opisu: '
+                                                                                                       'pora '
+                                                                                                       'roku, '
+                                                                                                       'światło, '
+                                                                                                       'stawy, '
+                                                                                                       'drzewa '
+                                                                                                       'i '
+                                                                                                       'kwiaty '
+                                                                                                       'jako '
+                                                                                                       'lista '
+                                                                                                       'do '
+                                                                                                       'odznaczania',
+ 'Furnish this map from a description': 'Urządź tę mapę z opisu',
+ 'Furnish this map from a description (AI, own key)…': 'Urządź tę mapę z opisu (AI, własny klucz)…',
+ 'Icon from a description': 'Ikona z opisu',
+ 'Icon from a description (AI, own key)…': 'Ikona z opisu (AI, własny klucz)…',
+ 'Icons from a description, drawn by the AI with your own key': 'Ikony z opisu, rysowane przez AI z Twoim '
+                                                                'własnym kluczem',
+ 'It works with your own Claude key; every try costs a little money there.': 'Działa z Twoim własnym kluczem '
+                                                                             'Claude; każda próba kosztuje '
+                                                                             'tam trochę pieniędzy.',
+ 'Make an icon of it…': 'Zrób z tego ikonę…',
+ 'Plant trees and flowers of another map here': 'Posadź tu drzewa i kwiaty z innej mapy',
+ 'Plant trees and flowers of another map here…': 'Posadź tu drzewa i kwiaty z innej mapy…',
+ 'Plant trees and flowers of another map on any map': 'Sadzenie drzew i kwiatów z innej mapy na dowolnej '
+                                                      'mapie',
+ 'Radius in cells': 'Promień w polach',
+ 'Say what the icon should show, for example “a green potion with a skull”. Then ask for changes: “darker, and more shine”. Only your words are sent.': 'Napisz, '
+                                                                                                                                                        'co '
+                                                                                                                                                        'ma '
+                                                                                                                                                        'być '
+                                                                                                                                                        'na '
+                                                                                                                                                        'ikonie, '
+                                                                                                                                                        'na '
+                                                                                                                                                        'przykład '
+                                                                                                                                                        '„zielona '
+                                                                                                                                                        'mikstura '
+                                                                                                                                                        'z '
+                                                                                                                                                        'czaszką”. '
+                                                                                                                                                        'Potem '
+                                                                                                                                                        'proś '
+                                                                                                                                                        'o '
+                                                                                                                                                        'zmiany: '
+                                                                                                                                                        '„ciemniej '
+                                                                                                                                                        'i '
+                                                                                                                                                        'więcej '
+                                                                                                                                                        'blasku”. '
+                                                                                                                                                        'Wysyłane '
+                                                                                                                                                        'są '
+                                                                                                                                                        'tylko '
+                                                                                                                                                        'Twoje '
+                                                                                                                                                        'słowa.',
+ 'Say what the place should be like, for example “a quiet village green in autumn with a pond and birches”. The AI proposes steps; untick what you do not want, then apply. Your words, a small plan of the map and the names of the maps are sent - no files and no pictures.': 'Napisz, '
+                                                                                                                                                                                                                                                                                 'jakie '
+                                                                                                                                                                                                                                                                                 'ma '
+                                                                                                                                                                                                                                                                                 'być '
+                                                                                                                                                                                                                                                                                 'to '
+                                                                                                                                                                                                                                                                                 'miejsce, '
+                                                                                                                                                                                                                                                                                 'na '
+                                                                                                                                                                                                                                                                                 'przykład '
+                                                                                                                                                                                                                                                                                 '„spokojna '
+                                                                                                                                                                                                                                                                                 'polana '
+                                                                                                                                                                                                                                                                                 'jesienią '
+                                                                                                                                                                                                                                                                                 'ze '
+                                                                                                                                                                                                                                                                                 'stawem '
+                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                 'brzozami”. '
+                                                                                                                                                                                                                                                                                 'AI '
+                                                                                                                                                                                                                                                                                 'zaproponuje '
+                                                                                                                                                                                                                                                                                 'kroki; '
+                                                                                                                                                                                                                                                                                 'odznacz, '
+                                                                                                                                                                                                                                                                                 'czego '
+                                                                                                                                                                                                                                                                                 'nie '
+                                                                                                                                                                                                                                                                                 'chcesz, '
+                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                 'zastosuj. '
+                                                                                                                                                                                                                                                                                 'Wysyłane '
+                                                                                                                                                                                                                                                                                 'są '
+                                                                                                                                                                                                                                                                                 'Twoje '
+                                                                                                                                                                                                                                                                                 'słowa, '
+                                                                                                                                                                                                                                                                                 'mały '
+                                                                                                                                                                                                                                                                                 'plan '
+                                                                                                                                                                                                                                                                                 'mapy '
+                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                 'nazwy '
+                                                                                                                                                                                                                                                                                 'map '
+                                                                                                                                                                                                                                                                                 '- '
+                                                                                                                                                                                                                                                                                 'żadnych '
+                                                                                                                                                                                                                                                                                 'plików '
+                                                                                                                                                                                                                                                                                 'ani '
+                                                                                                                                                                                                                                                                                 'obrazków.',
+ 'Season': 'Pora roku',
+ 'The one before': 'Poprzedni',
+ 'There is no picture yet.': 'Nie ma jeszcze obrazka.',
+ 'Thinking…': 'Myślę…',
+ 'Works on every map: things are put on walkable cells inside the circle, on the ground, away from portals and people of your server world. Cells under trees are blocked. Ctrl + Z takes it back.': 'Działa '
+                                                                                                                                                                                                     'na '
+                                                                                                                                                                                                     'każdej '
+                                                                                                                                                                                                     'mapie: '
+                                                                                                                                                                                                     'rzeczy '
+                                                                                                                                                                                                     'trafiają '
+                                                                                                                                                                                                     'na '
+                                                                                                                                                                                                     'pola '
+                                                                                                                                                                                                     'do '
+                                                                                                                                                                                                     'chodzenia '
+                                                                                                                                                                                                     'wewnątrz '
+                                                                                                                                                                                                     'koła, '
+                                                                                                                                                                                                     'na '
+                                                                                                                                                                                                     'ziemię, '
+                                                                                                                                                                                                     'z '
+                                                                                                                                                                                                     'dala '
+                                                                                                                                                                                                     'od '
+                                                                                                                                                                                                     'portali '
+                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                     'postaci '
+                                                                                                                                                                                                     'Twojego '
+                                                                                                                                                                                                     'świata '
+                                                                                                                                                                                                     'serwera. '
+                                                                                                                                                                                                     'Pola '
+                                                                                                                                                                                                     'pod '
+                                                                                                                                                                                                     'drzewami '
+                                                                                                                                                                                                     'są '
+                                                                                                                                                                                                     'blokowane. '
+                                                                                                                                                                                                     'Ctrl '
+                                                                                                                                                                                                     '+ '
+                                                                                                                                                                                                     'Z '
+                                                                                                                                                                                                     'cofa.',
+ 'flowers, stones, small things': 'kwiaty, kamienie, drobiazgi',
+ 'trees and tall things': 'drzewa i wysokie rzeczy'})
+MSG_PL.update({'{} steps are done. Look at the map in 3D, then press Save.': 'Wykonane kroki: {}. Obejrzyj mapę w 3D, '
+                                                               'potem naciśnij Zapisz.'})
+
+PL.update({'Big maps are drawn faster; short films in the help menu': 'Duże mapy rysują się szybciej; krótkie '
+                                                                  'filmy w menu pomocy',
+ 'Short films (web page)…': 'Krótkie filmy (strona WWW)…'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

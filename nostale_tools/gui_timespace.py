@@ -207,7 +207,7 @@ class TimeSpaceMixin:
             st["load"] = True
             ts = st["ts"]
             for k in v:
-                v[k].set(f"{ts['x']}, {ts['y']}" if k == "xy" else ", ".join(f"{a} {b}" for a, b in ts[k]) if isinstance(ts[k], list) else str(ts[k]))
+                v[k].set(f"{ts['x']}, {ts['y']}" if k == "xy" else ", ".join(f"{a} {b}" for a, b in ts[k]) if isinstance(ts[k], list) else f"{ts[k]:g}" if isinstance(ts[k], float) else str(ts[k]))
             for k in names:
                 names[k].configure(text=", ".join(self._iname(n) for n, _ in ts[k][:5]))
             i = st["room"]
@@ -392,7 +392,9 @@ class TimeSpaceMixin:
                           ("b1", "Bonus 1", words[0], words), ("n1", "how much", "", None), ("b2", "Bonus 2", words[0], words), ("n2", "how much", "", None),
                           ("b3", "Bonus 3", words[0], words), ("n3", "how much", "", None)), "900x720")
         for r in (3, 5, 7):                                  # sentences need room
-            win.hint[f"b{r // 2}"].master.grid_slaves(row=r, column=1)[0].configure(width=60)
+            wide = win.hint[f"b{r // 2}"].master.grid_slaves(row=r, column=1)[0]
+            wide.configure(width=60)
+            wide.grid(columnspan=2)
         cv = tk.Canvas(win.box, bg="#2b3a2e", highlightthickness=0, height=self.z(120))
         cv.pack(fill="x", pady=8)
         st = {"color": self.title_color(have[0])}
@@ -485,7 +487,9 @@ class TimeSpaceMixin:
         win = self._form("Things for coins", "The player opens a window at the NPC and pays with things instead of gold: coins of an event, tokens of a raid, anything you can carry. "
                          "Write one thing per line:  item  amount = price.  A line may ask for more than one kind:  1012 5 = 2481 20 + 1013 1.  NosCore calls this an exchange.",
                          (("npc", "At this NPC", npcs[0], npcs), ("coin", "Paid with (item number)", self._picked("item", ""), None)), "900x660")
-        win.hint["npc"].master.grid_slaves(row=0, column=1)[0].configure(width=60)
+        wide = win.hint["npc"].master.grid_slaves(row=0, column=1)[0]
+        wide.configure(width=60)
+        wide.grid(columnspan=2)
         self._name_hint(win, "coin", self._iname)
         box = tk.Text(win.box, width=40, bg=G.FIELD, fg=G.TEXT, insertbackground=G.TEXT, relief="flat", font=(G.MONO, 10), undo=True)
         box.pack(side="left", fill="both", expand=True)

@@ -54,6 +54,7 @@ from .gui_timespace import TimeSpaceMixin
 from .gui_stage9 import Stage9Mixin
 from .gui_house import HouseMixin
 from .gui_water import WaterMixin
+from .gui_aidraw import AiDrawMixin
 from .gui_finer import FinerMixin
 from .gui_modeledit import ModelEditMixin
 from .gui_stage10 import Stage10Mixin
@@ -206,7 +207,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage10Mixin, ModelEditMixin, FinerMixin, WaterMixin, HouseMixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage10Mixin, ModelEditMixin, FinerMixin, AiDrawMixin, WaterMixin, HouseMixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -1984,20 +1985,23 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
         c.create_rectangle(x0, y0, x1, y1, outline="#2a2f38", dash=(4, 4))
         area_all = max((b[3] - b[0]) * (b[5] - b[2]), 1)
         objs.sort(key=lambda t: -(t[0].bounds[3] - t[0].bounds[0]) * (t[0].bounds[5] - t[0].bounds[2]))
-        for n, sib, chain in objs:
-            mn = n.bounds
-            ax, ay = self._w2s(mn[0], mn[2])
-            bx, by = self._w2s(mn[3], mn[5])
+        ox, oy, k = self.mp_view
+        dots, make = " -stipple gray12" if with_pic else "", []      # over the picture the boxes are see-through, so the map itself stays visible
+        name = f"{c._w} create rectangle"
+        for n, _sib, _chain in objs:
+            _i, _c, wx0, _y0, wz0, wx1, _y1, wz1 = n.geom[:8]
+            ax, ay, bx, by = ox + wx0 * k, oy + wz0 * k, ox + wx1 * k, oy + wz1 * k
+            if (bx - ax) * (by - ay) > 1600 or (wx1 - wx0) * (wz1 - wz0) > area_all * 0.02:
+                make.append(f"{name} {ax:.1f} {ay:.1f} {bx:.1f} {by:.1f} -outline #2a303b")
+                continue
+            if bx - ax < 3:
+                px, py = ox + n.geom[12] * k, oy + n.geom[14] * k
+                ax, ay, bx, by = px - 1.5, py - 1.5, px + 1.5, py + 1.5
             fill, line = cols.get(n.kind, ("#555", "#777"))
-            if (bx - ax) * (by - ay) > 1600 or (mn[3] - mn[0]) * (mn[5] - mn[2]) > area_all * 0.02:
-                it = c.create_rectangle(ax, ay, bx, by, outline="#2a303b", fill="")
-            else:
-                if bx - ax < 3:
-                    px, py = self._w2s(n.pos[0], n.pos[2])
-                    ax, ay, bx, by = px - 1.5, py - 1.5, px + 1.5, py + 1.5
-                # over the picture the boxes are see-through, so the map itself stays visible
-                it = c.create_rectangle(ax, ay, bx, by, outline=line, fill=fill, stipple="gray12" if with_pic else "")
-            self.mp_items[it] = (n, sib, chain)
+            make.append(f"{name} {ax:.1f} {ay:.1f} {bx:.1f} {by:.1f} -outline {line} -fill {fill}{dots}")
+        if make:                                             # one call for all of them: the canvas numbers its items one after another
+            last = int(c.tk.eval("\n".join(make)))
+            self.mp_items = dict(zip(range(last - len(make) + 1, last + 1), objs))
         self.map_marks_draw()
         self.map_compare_draw()
         self._map_mark_sel()

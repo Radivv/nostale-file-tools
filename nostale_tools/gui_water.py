@@ -16,10 +16,10 @@ class _Theme:
 
 G = _Theme()
 # pictures the waters of the game wear: (texture, how it moves - the numbers its own water has)
-SEA, FALL, BLUE = 134, 123, 1165
+SEA, FALL = 134, 123
 STILL = [-1, -1, -1, 65535, 770, 771, 0]
 FLOWS = [-1, 14, -1, 65535, 770, 771, 0]                     # 14 is what both waterfalls of the game have here
-LOOKS = {"clear, like the sea": (SEA, (255, 255, 255)), "deep blue": (BLUE, (255, 255, 255)), "green swamp": (SEA, (120, 200, 110)), "lava red": (SEA, (255, 90, 30)), "violet magic": (SEA, (200, 110, 255))}
+LOOKS = {"clear, like the sea": (SEA, (255, 255, 255)), "deep blue": (SEA, (50, 120, 255)), "green swamp": (SEA, (120, 200, 110)), "lava red": (SEA, (255, 90, 30)), "violet magic": (SEA, (200, 110, 255))}
 WAYS = ("to the front", "to the right", "to the back", "to the left")
 
 
@@ -82,6 +82,29 @@ class WaterMixin:
         self.mp_sel, self.mp_multi = (node, sib, chain), []
         return key
 
+    def _water_picture(self, look: str) -> int:
+        """The texture of a kind of water; coloured ones are made from the sea of the game, once."""
+        tex, tint = LOOKS[look]
+        if tint == (255, 255, 255) or not (pic := self.model_texture(tex)):
+            return tex
+        book = self._json("own_ground.json").setdefault("water|" + self._ground_id(), {})
+        have = book.get(look)
+        if have is not None and self.model_texture(have):
+            return have
+        free = self._free_ids(self._model_files()[1], self.texture_file)
+        if not free:
+            return tex
+        w, h, px = pic[:3]
+        out = bytearray(px)
+        for i in range(3):                                   # bright lines stay bright, the rest takes the colour
+            row = bytes(min(255, v * tint[i] // 255 + max(0, v - 200) * 2) for v in range(256))
+            out[i::4] = px[i::4].translate(row)
+        out[3::4] = px[3::4].translate(bytes(max(v, 215) for v in range(256)))
+        self.big_put(self.texture_file(free[0]), {free[0]: modelmake.texture_data(w, h, bytes(out))}, f"water picture {free[0]}")
+        book[look] = free[0]
+        self._json_save("own_ground.json")
+        return free[0]
+
     def _ground_at(self, x: float, z: float) -> float | None:
         s = self.ground_surface(False)
         got = s.under(x, 1e9, z) if s else None
@@ -116,8 +139,7 @@ class WaterMixin:
         self._ground_stroke = None
         if not dug:
             level = max(rim) + .05
-        tex, color = LOOKS[look]
-        key = self._water_put(pond_mesh(wu * 1.12, du * 1.12, round_), tex, color, round(see * 2.55), STILL, x, level, z, "pond")
+        key = self._water_put(pond_mesh(wu * 1.12, du * 1.12, round_), self._water_picture(look), (255, 255, 255), round(see * 2.55), STILL, x, level, z, "pond")
         n = 0
         if block and self.mp_cells:
             c = self.mp_cells
@@ -154,7 +176,7 @@ class WaterMixin:
                          (("what", "What", kinds[0], kinds), ("x", "Middle, x (cell)", c.w // 2, None), ("y", "Middle, y (cell)", c.h // 2, None), ("w", "Width in cells", 16, None),
                           ("d", "Depth in cells (pond)", 12, None), ("round", "Round shore (pond)", True, bool), ("look", "Colour (pond)", list(looks)[0], list(looks)), ("see", "How strong the water is, in %", 75, None),
                           ("deep", "How deep the ground goes down (0 = not)", 1.2, None), ("h", "Height (waterfall)", 8, None), ("way", "The water runs (waterfall)", ways[0], ways)), "760x620")
-        need = [t for t in (SEA, FALL, BLUE) if self.model_texture(t) is None]
+        need = [t for t in (SEA, FALL) if self.model_texture(t) is None]
         if need:
             win.out.configure(text=T("The water pictures of the game are not in this folder; the water will be of one colour."), fg=G.RED)
         cv = tk.Canvas(win.box, bg=G.FIELD, highlightthickness=0, width=self.z(190), height=self.z(120))

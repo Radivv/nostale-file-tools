@@ -90,9 +90,10 @@ def post(key: str, body: dict, opener=None, timeout: int = 180) -> dict:
 class Talk:
     """One conversation. use(name, input) -> str runs a tool and may raise ValueError / KeyError with a text for the assistant."""
 
-    def __init__(self, key: str, model: str, use, note: str = "", send=post) -> None:
+    def __init__(self, key: str, model: str, use, note: str = "", send=post, system: str = SYSTEM, tools: list | None = None) -> None:
         self.key, self.model, self.use, self.send = key, model, use, send
-        self.system, self.messages, self.stop = SYSTEM + ("\n\n" + note if note else ""), [], False
+        self.tools = TOOLS if tools is None else tools
+        self.system, self.messages, self.stop = system + ("\n\n" + note if note else ""), [], False
         self.tokens = [0, 0]
 
     def ask(self, text: str, tell=lambda t: None) -> str:
@@ -102,7 +103,7 @@ class Talk:
         said: list[str] = []
         try:
             for _ in range(ROUNDS):
-                r = self.send(self.key, {"model": self.model, "max_tokens": 8000, "system": self.system, "tools": TOOLS, "messages": self.messages})
+                r = self.send(self.key, {"model": self.model, "max_tokens": 8000, "system": self.system, "tools": self.tools, "messages": self.messages})
                 u = r.get("usage", {})
                 self.tokens[0] += u.get("input_tokens", 0)
                 self.tokens[1] += u.get("output_tokens", 0)
