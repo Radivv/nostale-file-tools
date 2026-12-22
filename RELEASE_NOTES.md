@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.28.0 (comfort):
+
+- Database: tabs (Ctrl+T, Ctrl+W), each with its own list and search.
+- Home page: the records you edited last and the number of open to-do lines.
+- To-do list of the mod, own keyboard shortcuts for any tool, larger letters (up to 150 %).
+- My clients: names, quick switching, one database per client; copy records from one client and paste them into another.
+- Fixed: after switching the game folder the program still showed the old client's database and map list.
+
 New in 3.27.0 (mod packs):
 
 - **Versions**: every pack has a version and a list of what is new; the next version of a pack starts from the old one.

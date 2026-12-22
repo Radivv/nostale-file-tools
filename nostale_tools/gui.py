@@ -41,6 +41,7 @@ from .gui_edit2 import Edit2Mixin
 from .gui_safety import SafetyMixin
 from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
+from .gui_comfort import ComfortMixin
 from .gui_looks import LooksMixin
 from .gui_packs import PacksMixin
 from .gui_pictures import PicturesMixin
@@ -173,11 +174,12 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
-        self.geometry("1280x780")
+        self.zoom_start()
+        self.geometry(self.z_size("1280x780"))
         self.minsize(1100, 680)
         self.configure(bg=BG)
         self.img: dict = {}
@@ -191,7 +193,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
         self.db_lang = ""
         self.icon_archive: tuple[int, dict[int, zlibnos.ZEntry]] | None = None
 
-        self.side = tk.Frame(self, bg=SIDE, width=220)
+        self.side = tk.Frame(self, bg=SIDE, width=self.z(220))
         self.side.pack(side="left", fill="y")
         self.side.pack_propagate(False)
         self.main = tk.Frame(self, bg=BG)
@@ -280,7 +282,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
         self.option_add("*TCombobox*Listbox.background", FIELD)
         self.option_add("*TCombobox*Listbox.foreground", TEXT)
         self.option_add("*TCombobox*Listbox.selectBackground", _c("#3a3220"))
-        s.configure("Treeview", background=PANEL, fieldbackground=PANEL, foreground=TEXT, rowheight=26,
+        s.configure("Treeview", background=PANEL, fieldbackground=PANEL, foreground=TEXT, rowheight=self.z(26),
                     borderwidth=0, font=(MONO, 10))
         s.map("Treeview", background=[("selected", _c("#3a3220"))], foreground=[("selected", ACCENT)])
         s.configure("Treeview.Heading", background=FIELD, foreground=BLUE, borderwidth=0,
@@ -304,6 +306,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
         return right
 
     def card(self, parent, **kw) -> tk.Frame:
+        if "width" in kw:
+            kw["width"] = self.z(kw["width"])
         return tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE, **kw)
 
     def chip(self, parent, text: str, color: str = DIM, bg: str = FIELD) -> tk.Label:
@@ -325,6 +329,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
             t.column("#0", width=40, stretch=False, anchor="center")
             t.heading("#0", text="")
         for c, w in zip(columns, widths):
+            w = self.z(w)
             t.heading(c, text=T(c), command=lambda c=c: self._sort(t, c))
             t.column(c, width=w, stretch=(w >= 200), anchor="w")
         bar = ttk.Scrollbar(box, orient="vertical", command=t.yview)
@@ -482,10 +487,9 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
         self.after(1500, self.update_check)
         self.refresh_home()
         self.refresh_gallery_list()
-        for code, _ in LANGS:
-            if os.path.isfile(os.path.join(CACHE, f"tables_{code}", "items.txt")):
-                self.load_db(os.path.join(CACHE, f"tables_{code}"), code)
-                break
+        self.own_keys_bind()
+        self.db_of_client()
+        self.last_edited_draw()
 
     # ======================================================== HOME
     def _home(self, page: tk.Frame) -> None:
@@ -518,6 +522,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
         tk.Label(head, text=T("Quick actions"), bg=BG, fg=TEXT, font=(UI, 13, "bold")).pack(side="left")
         self.button(head, "Find a tool…  (Ctrl + K)", self.open_tool_search, "search", "Ghost.TButton").pack(
             side="left", padx=14)
+        self.last_box = tk.Frame(head, bg=BG)
+        self.last_box.pack(side="left", padx=(0, 6))
         self.pin_box = tk.Frame(qa, bg=BG)
         self.pin_box.pack(anchor="w", pady=(0, 8))
         row = tk.Frame(qa, bg=BG)
@@ -2440,6 +2446,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
         self.db_filter_entry.pack(side="left", padx=8)
         self.db_count = tk.Label(sbar, text="", bg=BG, fg=DIM, font=(UI, 9))
         self.db_count.pack(side="right")
+        self.tabs_build(mid)
         self.db_box = tk.Frame(mid, bg=BG)
         self.db_box.pack(fill="both", expand=True)
         self.db_tree = self.tree(self.db_box, ("id", "value", "name"), (80, 80, 300))
@@ -2503,7 +2510,9 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
                                  "\n\nChoose the NostaleData folder of your client on the Home page.")
             self.show("home")
             return
-        out = os.path.join(CACHE, f"tables_{lang}")
+        out = self.tables_dir(lang)
+        self.settings().setdefault("db_lang", {})[self._client_key()] = lang
+        self.settings_save()
         self.btn_build.configure(state="disabled")
         self.busy(True, "Unpacking archives and building the database…")
 
@@ -2617,6 +2626,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, LooksMixin, PacksMix
                 break
         self.db_count.configure(text=f"{n:,} of {len(rows):,}")
         self.db_mark_mine()
+        self.tab_changed()
 
     def _item_photo(self, vnum: str):
         icon = self.icon_of.get(vnum)

@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.28.0": ['Comfort: tabs in the database, records edited last on the Home page, a to-do list for your mod, own keyboard shortcuts and larger letters.',
+               'Several clients with names: each keeps its own database, and records can be copied from one to the other.'],
     "3.27.0": ['Mod packs: versions with a list of what is new, several pictures, packs that need other packs, several packs joined into one with a say in every clash, the packs on this client, and a finished website for GitHub Pages.',
                'New looks of monsters, who sounds how and new sounds are now part of mod packs. Packs can no longer name files outside the game folder.'],
     "3.26.0": ['Server: portals both ways, NPCs and sellers from templates, zones of monsters that can be changed later, a quest given by an NPC, how long players save for equipment, and everything for the server in one folder.',

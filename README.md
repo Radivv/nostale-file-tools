@@ -109,6 +109,8 @@ the terms of service.
   everything the server needs. The website for players shows maps, shops and where monsters live.
 - **Mod packs with versions** (Tools → *Mod packs*): what is new, author, several pictures, packs a pack needs, several packs
   joined into one with a say in every clash, the list of packs on your client, and a finished website for GitHub Pages.
+- **Comfort**: tabs in the database, records edited last on the Home page, a to-do list for the mod, own keyboard shortcuts,
+  larger letters, several clients with names and a database each, records copied from one client to another.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

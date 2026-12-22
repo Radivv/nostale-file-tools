@@ -42,7 +42,7 @@ class ToolsMixin:
     def tool_window(self, title: str, size: str) -> tk.Toplevel:
         win = tk.Toplevel(self, bg=G.BG)
         win.title(T(title))
-        win.geometry(size)
+        win.geometry(self.z_size(size))
         self._tool_win = win
         return win
 
@@ -1718,7 +1718,7 @@ class ToolsMixin:
                                                                                                         padx=16)
         body = tk.Frame(win, bg=G.BG)
         body.pack(fill="both", expand=True, padx=16, pady=10)
-        side = tk.Frame(body, bg=G.BG, width=330)
+        side = tk.Frame(body, bg=G.BG, width=self.z(330))
         side.pack(side="right", fill="y")
         side.pack_propagate(False)
         cv = tk.Canvas(body, bg="#14161b", highlightthickness=1, highlightbackground=G.LINE)
@@ -1974,7 +1974,7 @@ class ToolsMixin:
                              "NPC in the server world."), bg=G.BG, fg=G.DIM, font=(G.UI, 9)).pack(anchor="w", padx=16)
         body = tk.Frame(win, bg=G.BG)
         body.pack(fill="both", expand=True, padx=16, pady=10)
-        left = tk.Frame(body, bg=G.BG, width=330)
+        left = tk.Frame(body, bg=G.BG, width=self.z(330))
         left.pack(side="left", fill="y")
         left.pack_propagate(False)
         flt = tk.StringVar()

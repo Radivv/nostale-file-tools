@@ -24,7 +24,8 @@ RELEASES = "https://api.github.com/repos/Radivv/nostale-file-tools/releases/late
 DOWNLOAD = "https://github.com/Radivv/nostale-file-tools/releases/latest"
 SHORTCUTS = [("Ctrl + S", "Save all changes"), ("Ctrl + Z / Ctrl + Y", "Undo / redo (map editor, database records)"),
              ("Ctrl + F", "Jump to the filter box of the page"), ("Ctrl + 1 … 7", "Switch between the pages"),
-             ("F5", "Build the database again"), ("F1", "This list"),
+             ("F5", "Build the database again"), ("F1", "This list"), ("Ctrl + K", "Find a tool"),
+             ("Ctrl + T / Ctrl + W", "New tab / close the tab (database)"),
              ("Ctrl + click (map)", "Select several objects"), ("Shift + drag (map)", "Measure a distance"),
              ("Mouse wheel (map)", "Zoom"), ("Right mouse button (map)", "Move the view")]
 
@@ -83,14 +84,29 @@ class AppMixin:
             self.__dict__.pop(name, None)
         self._model_ids = self._model_use = self._sound_cache = self._look_items = self._my_changes = None
         self.mp_entries_stu, self.mp_entries_tc, self.mp_scene = {}, {}, None
+        self.raw_files.clear()
+        self.file_sigs.clear()
+        self.icon_archive = None
+        self.mp_id, self.mp_sel, self.mp_multi, self.mp_cells = None, None, [], None
+        self.mp_undo.clear()
+        self.mp_list.delete(*self.mp_list.get_children())
+        self.map_draw()
+        for path, reopen in ((self.ex_path, self.open_archive), (getattr(self, "ga_path", ""), self.gallery_open)):
+            new = self.gpath(os.path.basename(path)) if path else ""     # the same file, of the other client
+            if new and os.path.isfile(new) and os.path.abspath(new) != os.path.abspath(path):
+                reopen(new)
+        self.db_of_client()
+        if self.current == "maps":
+            self.show("maps")
+        self.last_edited_draw()
         self.refresh_home()
         self.refresh_gallery_list()
         self.status.set(f"Game folder: {folder}")
         return True
 
     def recent_menu(self, widget) -> None:
-        items = [(d, lambda d=d: self.use_game_dir(d)) for d in self.settings().get("recent", []) if os.path.isdir(d)]
-        self._menu(widget, items + [None, ("Make a working copy of the client…", self.working_copy)])
+        items = [((self.client_name(d) + "   " if self.client_name(d) else "") + d, lambda d=d: self.use_game_dir(d)) for d in self.settings().get("recent", []) if os.path.isdir(d)]
+        self._menu(widget, items + [None, ("My clients…", self.open_clients), ("Make a working copy of the client…", self.working_copy)])
 
     # ------------------------------------------------------------------ 79: working copy
     def working_copy(self, dest: str | None = None):
@@ -184,7 +200,7 @@ class AppMixin:
         return True
 
     def open_shortcuts(self):
-        win = self.tool_window("Keyboard shortcuts", "520x420")
+        win = self.tool_window("Keyboard shortcuts", "560x620")
         tk.Label(win, text=T("Keyboard shortcuts"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
             anchor="w", padx=16, pady=(12, 8))
         box = self.card(win)
@@ -193,6 +209,12 @@ class AppMixin:
             tk.Label(box, text=keys, bg=G.PANEL, fg=G.ACCENT, font=(G.UI, 10, "bold")).grid(row=r, column=0, sticky="w",
                                                                                          padx=14, pady=4)
             tk.Label(box, text=T(what), bg=G.PANEL, fg=G.TEXT, font=(G.UI, 10)).grid(row=r, column=1, sticky="w", padx=8)
+        for r, (tool, seq) in enumerate(sorted(self.settings().get("keys", {}).items()), start=len(SHORTCUTS)):
+            from .gui_comfort import nice_keys
+            tk.Label(box, text=nice_keys(seq), bg=G.PANEL, fg=G.GREEN, font=(G.UI, 10, "bold")).grid(row=r, column=0, sticky="w",
+                                                                                                 padx=14, pady=4)
+            tk.Label(box, text=T(tool), bg=G.PANEL, fg=G.TEXT, font=(G.UI, 10)).grid(row=r, column=1, sticky="w", padx=8)
+        self.button(win, "Own keyboard shortcuts…", self.open_own_keys, None, "Small.TButton").pack(anchor="e", padx=16, pady=(0, 14))
         return win
 
     # ------------------------------------------------------------------ 74: new version

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.27.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.28.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -29,7 +29,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    dla graczy (138), złoto na godzinę (139), pełny eksport jednym przyciskiem (129).
 8. ✅ **Paczki modów**: wersje z listą zmian (147), autor (142), zrzuty w paczce (145), łączenie dwóch paczek (146), paczki zależne
    (141), galeria na stronę (140).
-9. **Wygoda**: zakładki w bazie (148), ostatnio edytowane (149), skróty (150), większe czcionki (151), lista zadań moda (157),
+9. ✅ **Wygoda**: zakładki w bazie (148), ostatnio edytowane (149), skróty (150), większe czcionki (151), lista zadań moda (157),
    przełączanie klientów (158), kopiowanie rekordów między klientami (161).
 10. **Nowa wersja gry i mapy**: nowości po aktualizacji (32), ostrzeżenie na starcie (34), porównanie krajów (35), minimapa (87),
    mapa między klientami (94).
@@ -255,20 +255,20 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 14 - wygoda pracy
 
-148. ⭐🟢 Zakładki w Bazie danych (kilka list naraz).
-149. 🟢 Ostatnio edytowane rekordy na stronie Start.
-150. 🟢 Własne skróty klawiszowe.
-151. 🟢 Większe czcionki / tryb dla słabszego wzroku.
+148. ✅ ⭐🟢 Zakładki w Bazie danych (kilka list naraz).
+149. ✅ 🟢 Ostatnio edytowane rekordy na stronie Start.
+150. ✅ 🟢 Własne skróty klawiszowe.
+151. ✅ 🟢 Większe czcionki / tryb dla słabszego wzroku.
 152. 🟡 Cofanie zmian w całym programie jedną historią.
 153. ✅ 🟢 Autozapis kopii roboczej co kilka minut.
 154. 🟢 Przeciągnij i upuść pliki na okno programu.
 155. 🟡 Jeszcze szybszy obraz mapy.
 156. 🟢 Kolory bez restartu.
-157. 🟢 Notatki do projektu (lista zadań moda) w programie.
-158. 🟢 Kilka folderów gry (klienci) i szybkie przełączanie.
+157. ✅ 🟢 Notatki do projektu (lista zadań moda) w programie.
+158. ✅ 🟢 Kilka folderów gry (klienci) i szybkie przełączanie.
 159. ✅ 🟢 Ostrzeżenie przed zamknięciem gry, gdy ma otwarte pliki.
 160. 🟡 Praca na dwóch monitorach: okna edytorów w osobnych oknach systemu.
-161. 🟢 Kopiuj / wklej rekordy między dwoma klientami.
+161. ✅ 🟢 Kopiuj / wklej rekordy między dwoma klientami.
 
 ---
 

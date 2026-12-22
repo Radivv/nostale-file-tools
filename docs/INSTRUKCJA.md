@@ -108,7 +108,16 @@ z dropami, mapami i sklepami.
   (tylko teksty, tylko dane, tylko obrazki), stronę-galerię paczek albo zdejmij paczkę z powrotem.
 - **Nałóż paczkę modów…** - przed nałożeniem widzisz każdą zmianę; oryginały zostają jako `.bak`.
 
-## 9. Gdy coś nie działa
+## 9. Wygoda pracy
+
+- **Zakładki w bazie danych**: znak **+** nad listą (albo **Ctrl + T**) otwiera drugą listę obok, **Ctrl + W** zamyka zakładkę.
+- **Lista zadań moda**: Narzędzia → „Lista zadań moda…”. Podwójne kliknięcie odhacza zadanie. Zadanie można przypiąć do rekordu.
+- **Własne skróty**: Narzędzia → „Własne skróty klawiszowe…”: wybierz narzędzie i naciśnij klawisze.
+- **Większe litery**: Narzędzia → „Wielkość liter…” (do 150%).
+- **Kilka klientów**: na stronie Start **Ostatnie ▾ → Moi klienci…**. Nadaj im nazwy i przełączaj podwójnym kliknięciem. Każdy ma
+  własną bazę danych. Rekordy przeniesiesz tak: zaznacz, „Kopiuj zaznaczone rekordy”, przełącz klienta, „Wklej skopiowane rekordy”.
+
+## 10. Gdy coś nie działa
 
 - **Launcher Gameforge przywrócił pliki?** Program to zauważy przy starcie: **Po aktualizacji gry** wstawi
   Twoje zmiany jeszcze raz.

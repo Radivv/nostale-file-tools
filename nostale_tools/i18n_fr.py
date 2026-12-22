@@ -8375,3 +8375,191 @@ MSG.update({'Always {}': 'Toujours {}',
                                                                                                                                'un '
                                                                                                                                'hébergeur.',
  '{} packs, {} things are changed by more than one': '{} packs, {} éléments changés par plusieurs'})
+
+UI.update({'Add a folder…': 'Ajouter un dossier…',
+ 'Clear what is done': 'Effacer ce qui est fait',
+ 'Comfort: tabs in the database, records edited last on the Home page, a to-do list for your mod, own keyboard shortcuts and larger letters.': 'Confort '
+                                                                                                                                               ': '
+                                                                                                                                               'onglets '
+                                                                                                                                               'dans '
+                                                                                                                                               'la '
+                                                                                                                                               'base, '
+                                                                                                                                               'enregistrements '
+                                                                                                                                               'modifiés '
+                                                                                                                                               'en '
+                                                                                                                                               'dernier '
+                                                                                                                                               'sur '
+                                                                                                                                               "l'accueil, "
+                                                                                                                                               'liste '
+                                                                                                                                               'de '
+                                                                                                                                               'tâches '
+                                                                                                                                               'du '
+                                                                                                                                               'mod, '
+                                                                                                                                               'raccourcis '
+                                                                                                                                               'personnels '
+                                                                                                                                               'et '
+                                                                                                                                               'lettres '
+                                                                                                                                               'plus '
+                                                                                                                                               'grandes.',
+ 'Copied. Switch to the other client (My clients) and choose Paste the copied records.': 'Copié. Passez à '
+                                                                                         "l'autre client "
+                                                                                         '(Mes clients) et '
+                                                                                         'choisissez « '
+                                                                                         'Coller les '
+                                                                                         'enregistrements '
+                                                                                         'copiés ».',
+ 'Copy the picked records (for another client)': 'Copier les enregistrements choisis (pour un autre client)',
+ 'Done / not done': 'Fait / pas fait',
+ 'Edited last': 'Modifiés en dernier',
+ 'Eight tabs are the most.': 'Huit onglets au plus.',
+ 'Every game folder you used, with its own database, notes, to-do list and server world. Give them names and switch with a double-click.': 'Chaque '
+                                                                                                                                           'dossier '
+                                                                                                                                           'de '
+                                                                                                                                           'jeu '
+                                                                                                                                           'utilisé, '
+                                                                                                                                           'avec '
+                                                                                                                                           'sa '
+                                                                                                                                           'base, '
+                                                                                                                                           'ses '
+                                                                                                                                           'notes, '
+                                                                                                                                           'sa '
+                                                                                                                                           'liste '
+                                                                                                                                           'de '
+                                                                                                                                           'tâches '
+                                                                                                                                           'et '
+                                                                                                                                           'son '
+                                                                                                                                           'monde '
+                                                                                                                                           'serveur. '
+                                                                                                                                           'Donnez-leur '
+                                                                                                                                           'des '
+                                                                                                                                           'noms '
+                                                                                                                                           'et '
+                                                                                                                                           'changez '
+                                                                                                                                           'par '
+                                                                                                                                           'double-clic.',
+ 'For tired eyes or a large screen. The program has to start again for it; unsaved changes are asked about first.': 'Pour '
+                                                                                                                    'les '
+                                                                                                                    'yeux '
+                                                                                                                    'fatigués '
+                                                                                                                    'ou '
+                                                                                                                    'un '
+                                                                                                                    'grand '
+                                                                                                                    'écran. '
+                                                                                                                    'Le '
+                                                                                                                    'programme '
+                                                                                                                    'doit '
+                                                                                                                    'redémarrer '
+                                                                                                                    '; '
+                                                                                                                    'il '
+                                                                                                                    'demande '
+                                                                                                                    "d'abord "
+                                                                                                                    'pour '
+                                                                                                                    'les '
+                                                                                                                    'changements '
+                                                                                                                    'non '
+                                                                                                                    'enregistrés.',
+ 'Keys': 'Touches',
+ 'My clients': 'Mes clients',
+ 'My clients…': 'Mes clients…',
+ 'Name of this client:': 'Nom de ce client :',
+ 'Name…': 'Nom…',
+ 'New line': 'Nouvelle ligne',
+ 'New tab / close the tab (database)': "Nouvel onglet / fermer l'onglet (base)",
+ 'Nothing is copied yet: pick records in the database and choose Copy the picked records.': "Rien n'est "
+                                                                                            'encore copié : '
+                                                                                            'choisissez des '
+                                                                                            'enregistrements '
+                                                                                            'dans la base '
+                                                                                            'puis « Copier '
+                                                                                            'les '
+                                                                                            'enregistrements '
+                                                                                            'choisis ».',
+ 'Open the record': "Ouvrir l'enregistrement",
+ 'Own keyboard shortcuts': 'Raccourcis personnels',
+ 'Own keyboard shortcuts…': 'Raccourcis personnels…',
+ 'Paste the copied records…': 'Coller les enregistrements copiés…',
+ 'Pick a tool in the list first.': "Choisissez d'abord un outil dans la liste.",
+ 'Pick a tool, click the field and press the keys (with Ctrl, Alt or F2 to F12). Delete takes the keys away.': 'Choisissez '
+                                                                                                               'un '
+                                                                                                               'outil, '
+                                                                                                               'cliquez '
+                                                                                                               'dans '
+                                                                                                               'le '
+                                                                                                               'champ '
+                                                                                                               'et '
+                                                                                                               'appuyez '
+                                                                                                               'sur '
+                                                                                                               'les '
+                                                                                                               'touches '
+                                                                                                               '(avec '
+                                                                                                               'Ctrl, '
+                                                                                                               'Alt '
+                                                                                                               'ou '
+                                                                                                               'F2 '
+                                                                                                               'à '
+                                                                                                               'F12). '
+                                                                                                               'Suppr '
+                                                                                                               'les '
+                                                                                                               'enlève.',
+ 'Save as text…': 'Enregistrer en texte…',
+ 'Several clients with names: each keeps its own database, and records can be copied from one to the other.': 'Plusieurs '
+                                                                                                              'clients '
+                                                                                                              'avec '
+                                                                                                              'des '
+                                                                                                              'noms '
+                                                                                                              ': '
+                                                                                                              'chacun '
+                                                                                                              'garde '
+                                                                                                              'sa '
+                                                                                                              'base, '
+                                                                                                              'et '
+                                                                                                              'on '
+                                                                                                              'peut '
+                                                                                                              'copier '
+                                                                                                              'des '
+                                                                                                              'enregistrements '
+                                                                                                              'de '
+                                                                                                              "l'un "
+                                                                                                              'à '
+                                                                                                              "l'autre.",
+ 'Size %': 'Taille %',
+ 'Size of the letters': 'Taille des lettres',
+ 'Size of the letters…': 'Taille des lettres…',
+ 'Start the program again now?': 'Redémarrer le programme maintenant ?',
+ 'Take off the list': 'Retirer de la liste',
+ 'To-do list of the mod': 'Liste de tâches du mod',
+ 'To-do list of the mod…': 'Liste de tâches du mod…',
+ 'Use this client': 'Utiliser ce client',
+ 'What is still to be done, for this client. A line can belong to a record: pick the record in the database first and it is added with it. Double-click ticks a line off.': 'Ce '
+                                                                                                                                                                            'qui '
+                                                                                                                                                                            'reste '
+                                                                                                                                                                            'à '
+                                                                                                                                                                            'faire, '
+                                                                                                                                                                            'pour '
+                                                                                                                                                                            'ce '
+                                                                                                                                                                            'client. '
+                                                                                                                                                                            'Une '
+                                                                                                                                                                            'ligne '
+                                                                                                                                                                            'peut '
+                                                                                                                                                                            'appartenir '
+                                                                                                                                                                            'à '
+                                                                                                                                                                            'un '
+                                                                                                                                                                            'enregistrement '
+                                                                                                                                                                            ': '
+                                                                                                                                                                            'choisissez-le '
+                                                                                                                                                                            "d'abord "
+                                                                                                                                                                            'dans '
+                                                                                                                                                                            'la '
+                                                                                                                                                                            'base. '
+                                                                                                                                                                            'Double-clic '
+                                                                                                                                                                            'pour '
+                                                                                                                                                                            'cocher.',
+ 'With the picked record': "Avec l'enregistrement choisi",
+ 'changed files': 'fichiers modifiés',
+ 'done': 'fait',
+ 'folder': 'dossier',
+ 'keys': 'touches',
+ 'tool': 'outil'})
+MSG.update({'To do: {}': 'À faire : {}',
+ '{} is used by the program itself.': '{} est utilisé par le programme lui-même.',
+ '{} to do, {} done': '{} à faire, {} faits'})

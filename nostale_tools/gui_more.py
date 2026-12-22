@@ -54,7 +54,7 @@ class MoreMixin:
                  ("Make and change", group(self.EDIT2_TOOLS)), ("Database", group(self.DB_TOOLS, self.EXTRA_TOOLS)),
                  ("Texts and fonts of the game window", group(self.CLIENT_TOOLS, self.FONT_TOOLS)),
                  ("Overviews and pages", group(self.MORE_TOOLS)), None] + group(self.TOOLS)
-        items += [None] + [(t[0], getattr(self, t[1])) for t in self.PROGRAM_TOOLS]
+        items += [None] + group(self.COMFORT_TOOLS) + [None] + [(t[0], getattr(self, t[1])) for t in self.PROGRAM_TOOLS]
         extra = getattr(self, "plugin_tools", [])
         if extra:
             items += [None] + list(extra)
@@ -94,6 +94,7 @@ class MoreMixin:
     def touch_record(self, kind: str, vnum) -> None:
         if gameedit.KINDS[kind]["cat"]:
             self.marks().touch(kind, vnum)
+            self.last_edited_draw()
 
     def fav_toggle_selected(self) -> None:
         got = self._selected_game_object()
@@ -619,7 +620,7 @@ class MoreMixin:
             anchor="w", padx=16)
         body = tk.Frame(win, bg=G.BG)
         body.pack(fill="both", expand=True, padx=16, pady=10)
-        right = tk.Frame(body, bg=G.BG, width=330)
+        right = tk.Frame(body, bg=G.BG, width=self.z(330))
         right.pack(side="right", fill="y")
         right.pack_propagate(False)
         left = tk.Frame(body, bg=G.BG)

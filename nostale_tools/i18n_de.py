@@ -7748,3 +7748,173 @@ MSG.update({'Always {}': 'Immer {}',
                                                                                                                                'Webhoster '
                                                                                                                                'hoch.',
  '{} packs, {} things are changed by more than one': '{} Pakete, {} Dinge werden von mehreren geändert'})
+
+UI.update({'Add a folder…': 'Ordner hinzufügen…',
+ 'Clear what is done': 'Erledigtes entfernen',
+ 'Comfort: tabs in the database, records edited last on the Home page, a to-do list for your mod, own keyboard shortcuts and larger letters.': 'Komfort: '
+                                                                                                                                               'Tabs '
+                                                                                                                                               'in '
+                                                                                                                                               'der '
+                                                                                                                                               'Datenbank, '
+                                                                                                                                               'zuletzt '
+                                                                                                                                               'bearbeitete '
+                                                                                                                                               'Einträge '
+                                                                                                                                               'auf '
+                                                                                                                                               'der '
+                                                                                                                                               'Startseite, '
+                                                                                                                                               'eine '
+                                                                                                                                               'Aufgabenliste '
+                                                                                                                                               'für '
+                                                                                                                                               'deinen '
+                                                                                                                                               'Mod, '
+                                                                                                                                               'eigene '
+                                                                                                                                               'Tastenkürzel '
+                                                                                                                                               'und '
+                                                                                                                                               'größere '
+                                                                                                                                               'Schrift.',
+ 'Copied. Switch to the other client (My clients) and choose Paste the copied records.': 'Kopiert. Wechsle '
+                                                                                         'zum anderen Client '
+                                                                                         '(Meine Clients) '
+                                                                                         'und wähle '
+                                                                                         '„Kopierte Einträge '
+                                                                                         'einfügen“.',
+ 'Copy the picked records (for another client)': 'Gewählte Einträge kopieren (für anderen Client)',
+ 'Done / not done': 'Erledigt / offen',
+ 'Edited last': 'Zuletzt bearbeitet',
+ 'Eight tabs are the most.': 'Höchstens acht Tabs.',
+ 'Every game folder you used, with its own database, notes, to-do list and server world. Give them names and switch with a double-click.': 'Jeder '
+                                                                                                                                           'benutzte '
+                                                                                                                                           'Spielordner '
+                                                                                                                                           'mit '
+                                                                                                                                           'eigener '
+                                                                                                                                           'Datenbank, '
+                                                                                                                                           'Notizen, '
+                                                                                                                                           'Aufgabenliste '
+                                                                                                                                           'und '
+                                                                                                                                           'Serverwelt. '
+                                                                                                                                           'Gib '
+                                                                                                                                           'ihnen '
+                                                                                                                                           'Namen '
+                                                                                                                                           'und '
+                                                                                                                                           'wechsle '
+                                                                                                                                           'mit '
+                                                                                                                                           'Doppelklick.',
+ 'For tired eyes or a large screen. The program has to start again for it; unsaved changes are asked about first.': 'Für '
+                                                                                                                    'müde '
+                                                                                                                    'Augen '
+                                                                                                                    'oder '
+                                                                                                                    'einen '
+                                                                                                                    'großen '
+                                                                                                                    'Bildschirm. '
+                                                                                                                    'Das '
+                                                                                                                    'Programm '
+                                                                                                                    'muss '
+                                                                                                                    'dafür '
+                                                                                                                    'neu '
+                                                                                                                    'starten; '
+                                                                                                                    'nach '
+                                                                                                                    'ungespeicherten '
+                                                                                                                    'Änderungen '
+                                                                                                                    'wird '
+                                                                                                                    'gefragt.',
+ 'Keys': 'Tasten',
+ 'My clients': 'Meine Clients',
+ 'My clients…': 'Meine Clients…',
+ 'Name of this client:': 'Name dieses Clients:',
+ 'Name…': 'Name…',
+ 'New line': 'Neue Zeile',
+ 'New tab / close the tab (database)': 'Neuer Tab / Tab schließen (Datenbank)',
+ 'Nothing is copied yet: pick records in the database and choose Copy the picked records.': 'Noch nichts '
+                                                                                            'kopiert: wähle '
+                                                                                            'Einträge in der '
+                                                                                            'Datenbank und '
+                                                                                            '„Gewählte '
+                                                                                            'Einträge '
+                                                                                            'kopieren“.',
+ 'Open the record': 'Eintrag öffnen',
+ 'Own keyboard shortcuts': 'Eigene Tastenkürzel',
+ 'Own keyboard shortcuts…': 'Eigene Tastenkürzel…',
+ 'Paste the copied records…': 'Kopierte Einträge einfügen…',
+ 'Pick a tool in the list first.': 'Wähle zuerst ein Werkzeug aus der Liste.',
+ 'Pick a tool, click the field and press the keys (with Ctrl, Alt or F2 to F12). Delete takes the keys away.': 'Wähle '
+                                                                                                               'ein '
+                                                                                                               'Werkzeug, '
+                                                                                                               'klicke '
+                                                                                                               'ins '
+                                                                                                               'Feld '
+                                                                                                               'und '
+                                                                                                               'drücke '
+                                                                                                               'die '
+                                                                                                               'Tasten '
+                                                                                                               '(mit '
+                                                                                                               'Strg, '
+                                                                                                               'Alt '
+                                                                                                               'oder '
+                                                                                                               'F2 '
+                                                                                                               'bis '
+                                                                                                               'F12). '
+                                                                                                               'Entf '
+                                                                                                               'entfernt '
+                                                                                                               'sie.',
+ 'Save as text…': 'Als Text speichern…',
+ 'Several clients with names: each keeps its own database, and records can be copied from one to the other.': 'Mehrere '
+                                                                                                              'Clients '
+                                                                                                              'mit '
+                                                                                                              'Namen: '
+                                                                                                              'jeder '
+                                                                                                              'behält '
+                                                                                                              'seine '
+                                                                                                              'eigene '
+                                                                                                              'Datenbank, '
+                                                                                                              'und '
+                                                                                                              'Einträge '
+                                                                                                              'lassen '
+                                                                                                              'sich '
+                                                                                                              'von '
+                                                                                                              'einem '
+                                                                                                              'zum '
+                                                                                                              'anderen '
+                                                                                                              'kopieren.',
+ 'Size %': 'Größe %',
+ 'Size of the letters': 'Größe der Schrift',
+ 'Size of the letters…': 'Größe der Schrift…',
+ 'Start the program again now?': 'Programm jetzt neu starten?',
+ 'Take off the list': 'Von der Liste nehmen',
+ 'To-do list of the mod': 'Aufgabenliste des Mods',
+ 'To-do list of the mod…': 'Aufgabenliste des Mods…',
+ 'Use this client': 'Diesen Client benutzen',
+ 'What is still to be done, for this client. A line can belong to a record: pick the record in the database first and it is added with it. Double-click ticks a line off.': 'Was '
+                                                                                                                                                                            'noch '
+                                                                                                                                                                            'zu '
+                                                                                                                                                                            'tun '
+                                                                                                                                                                            'ist, '
+                                                                                                                                                                            'für '
+                                                                                                                                                                            'diesen '
+                                                                                                                                                                            'Client. '
+                                                                                                                                                                            'Eine '
+                                                                                                                                                                            'Zeile '
+                                                                                                                                                                            'kann '
+                                                                                                                                                                            'zu '
+                                                                                                                                                                            'einem '
+                                                                                                                                                                            'Eintrag '
+                                                                                                                                                                            'gehören: '
+                                                                                                                                                                            'wähle '
+                                                                                                                                                                            'ihn '
+                                                                                                                                                                            'zuerst '
+                                                                                                                                                                            'in '
+                                                                                                                                                                            'der '
+                                                                                                                                                                            'Datenbank. '
+                                                                                                                                                                            'Doppelklick '
+                                                                                                                                                                            'hakt '
+                                                                                                                                                                            'eine '
+                                                                                                                                                                            'Zeile '
+                                                                                                                                                                            'ab.',
+ 'With the picked record': 'Mit dem gewählten Eintrag',
+ 'changed files': 'geänderte Dateien',
+ 'done': 'erledigt',
+ 'folder': 'Ordner',
+ 'keys': 'Tasten',
+ 'tool': 'Werkzeug'})
+MSG.update({'To do: {}': 'Zu tun: {}',
+ '{} is used by the program itself.': '{} benutzt das Programm selbst.',
+ '{} to do, {} done': '{} zu tun, {} erledigt'})

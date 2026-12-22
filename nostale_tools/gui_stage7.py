@@ -74,7 +74,7 @@ class Stage7Mixin:
         bar.pack(side="bottom", fill="x", padx=16, pady=12)
         body = tk.Frame(win, bg=G.BG)
         body.pack(fill="both", expand=True, padx=16, pady=(8, 0))
-        left = tk.Frame(body, bg=G.BG, width=380)
+        left = tk.Frame(body, bg=G.BG, width=self.z(380))
         left.pack(side="left", fill="y")
         left.pack_propagate(False)
         flt = tk.StringVar()

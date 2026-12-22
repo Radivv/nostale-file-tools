@@ -6892,6 +6892,168 @@ MSG_PL.update({'Always {}': 'Zawsze {}',
  '{} packs, {} things are changed by more than one': 'Paczek: {}, rzeczy zmienianych przez więcej niż jedną: '
                                                      '{}'})
 
+PL.update({'Add a folder…': 'Dodaj folder…',
+ 'Clear what is done': 'Usuń zrobione',
+ 'Comfort: tabs in the database, records edited last on the Home page, a to-do list for your mod, own keyboard shortcuts and larger letters.': 'Wygoda: '
+                                                                                                                                               'zakładki '
+                                                                                                                                               'w '
+                                                                                                                                               'bazie '
+                                                                                                                                               'danych, '
+                                                                                                                                               'ostatnio '
+                                                                                                                                               'edytowane '
+                                                                                                                                               'rekordy '
+                                                                                                                                               'na '
+                                                                                                                                               'stronie '
+                                                                                                                                               'Start, '
+                                                                                                                                               'lista '
+                                                                                                                                               'zadań '
+                                                                                                                                               'moda, '
+                                                                                                                                               'własne '
+                                                                                                                                               'skróty '
+                                                                                                                                               'klawiszowe '
+                                                                                                                                               'i '
+                                                                                                                                               'większe '
+                                                                                                                                               'litery.',
+ 'Copied. Switch to the other client (My clients) and choose Paste the copied records.': 'Skopiowane. '
+                                                                                         'Przełącz się na '
+                                                                                         'drugiego klienta '
+                                                                                         '(Moi klienci) i '
+                                                                                         'wybierz „Wklej '
+                                                                                         'skopiowane '
+                                                                                         'rekordy”.',
+ 'Copy the picked records (for another client)': 'Kopiuj zaznaczone rekordy (dla innego klienta)',
+ 'Done / not done': 'Zrobione / niezrobione',
+ 'Edited last': 'Ostatnio edytowane',
+ 'Eight tabs are the most.': 'Najwyżej osiem zakładek.',
+ 'Every game folder you used, with its own database, notes, to-do list and server world. Give them names and switch with a double-click.': 'Każdy '
+                                                                                                                                           'używany '
+                                                                                                                                           'folder '
+                                                                                                                                           'gry, '
+                                                                                                                                           'z '
+                                                                                                                                           'własną '
+                                                                                                                                           'bazą '
+                                                                                                                                           'danych, '
+                                                                                                                                           'notatkami, '
+                                                                                                                                           'listą '
+                                                                                                                                           'zadań '
+                                                                                                                                           'i '
+                                                                                                                                           'światem '
+                                                                                                                                           'serwera. '
+                                                                                                                                           'Nadaj '
+                                                                                                                                           'im '
+                                                                                                                                           'nazwy '
+                                                                                                                                           'i '
+                                                                                                                                           'przełączaj '
+                                                                                                                                           'podwójnym '
+                                                                                                                                           'kliknięciem.',
+ 'For tired eyes or a large screen. The program has to start again for it; unsaved changes are asked about first.': 'Dla '
+                                                                                                                    'zmęczonych '
+                                                                                                                    'oczu '
+                                                                                                                    'lub '
+                                                                                                                    'dużego '
+                                                                                                                    'ekranu. '
+                                                                                                                    'Program '
+                                                                                                                    'musi '
+                                                                                                                    'się '
+                                                                                                                    'uruchomić '
+                                                                                                                    'ponownie; '
+                                                                                                                    'najpierw '
+                                                                                                                    'zapyta '
+                                                                                                                    'o '
+                                                                                                                    'niezapisane '
+                                                                                                                    'zmiany.',
+ 'Keys': 'Klawisze',
+ 'My clients': 'Moi klienci',
+ 'My clients…': 'Moi klienci…',
+ 'Name of this client:': 'Nazwa tego klienta:',
+ 'Name…': 'Nazwa…',
+ 'New line': 'Nowa linia',
+ 'New tab / close the tab (database)': 'Nowa zakładka / zamknij zakładkę (baza danych)',
+ 'Nothing is copied yet: pick records in the database and choose Copy the picked records.': 'Nic jeszcze nie '
+                                                                                            'skopiowano: '
+                                                                                            'zaznacz rekordy '
+                                                                                            'w bazie i '
+                                                                                            'wybierz „Kopiuj '
+                                                                                            'zaznaczone '
+                                                                                            'rekordy”.',
+ 'Open the record': 'Otwórz rekord',
+ 'Own keyboard shortcuts': 'Własne skróty klawiszowe',
+ 'Own keyboard shortcuts…': 'Własne skróty klawiszowe…',
+ 'Paste the copied records…': 'Wklej skopiowane rekordy…',
+ 'Pick a tool in the list first.': 'Najpierw wybierz narzędzie z listy.',
+ 'Pick a tool, click the field and press the keys (with Ctrl, Alt or F2 to F12). Delete takes the keys away.': 'Wybierz '
+                                                                                                               'narzędzie, '
+                                                                                                               'kliknij '
+                                                                                                               'pole '
+                                                                                                               '„Klawisze” '
+                                                                                                               'i '
+                                                                                                               'naciśnij '
+                                                                                                               'skrót '
+                                                                                                               '(z '
+                                                                                                               'Ctrl, '
+                                                                                                               'Alt '
+                                                                                                               'albo '
+                                                                                                               'F2 '
+                                                                                                               'do '
+                                                                                                               'F12). '
+                                                                                                               'Delete '
+                                                                                                               'usuwa '
+                                                                                                               'skrót.',
+ 'Save as text…': 'Zapisz jako tekst…',
+ 'Several clients with names: each keeps its own database, and records can be copied from one to the other.': 'Kilku '
+                                                                                                              'klientów '
+                                                                                                              'z '
+                                                                                                              'nazwami: '
+                                                                                                              'każdy '
+                                                                                                              'ma '
+                                                                                                              'własną '
+                                                                                                              'bazę '
+                                                                                                              'danych, '
+                                                                                                              'a '
+                                                                                                              'rekordy '
+                                                                                                              'można '
+                                                                                                              'kopiować '
+                                                                                                              'między '
+                                                                                                              'nimi.',
+ 'Size %': 'Wielkość %',
+ 'Size of the letters': 'Wielkość liter',
+ 'Size of the letters…': 'Wielkość liter…',
+ 'Start the program again now?': 'Uruchomić program ponownie teraz?',
+ 'Take off the list': 'Usuń z listy',
+ 'To-do list of the mod': 'Lista zadań moda',
+ 'To-do list of the mod…': 'Lista zadań moda…',
+ 'Use this client': 'Użyj tego klienta',
+ 'What is still to be done, for this client. A line can belong to a record: pick the record in the database first and it is added with it. Double-click ticks a line off.': 'Co '
+                                                                                                                                                                            'zostało '
+                                                                                                                                                                            'do '
+                                                                                                                                                                            'zrobienia, '
+                                                                                                                                                                            'dla '
+                                                                                                                                                                            'tego '
+                                                                                                                                                                            'klienta. '
+                                                                                                                                                                            'Linia '
+                                                                                                                                                                            'może '
+                                                                                                                                                                            'należeć '
+                                                                                                                                                                            'do '
+                                                                                                                                                                            'rekordu: '
+                                                                                                                                                                            'najpierw '
+                                                                                                                                                                            'wybierz '
+                                                                                                                                                                            'rekord '
+                                                                                                                                                                            'w '
+                                                                                                                                                                            'bazie. '
+                                                                                                                                                                            'Podwójne '
+                                                                                                                                                                            'kliknięcie '
+                                                                                                                                                                            'odhacza '
+                                                                                                                                                                            'linię.',
+ 'With the picked record': 'Z zaznaczonym rekordem',
+ 'changed files': 'zmienione pliki',
+ 'done': 'zrobione',
+ 'folder': 'folder',
+ 'keys': 'klawisze',
+ 'tool': 'narzędzie'})
+MSG_PL.update({'To do: {}': 'Do zrobienia: {}',
+ '{} is used by the program itself.': '{} jest używane przez sam program.',
+ '{} to do, {} done': 'do zrobienia: {}, zrobione: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

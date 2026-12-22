@@ -249,7 +249,7 @@ class SkillsMixin:
         bar.pack(side="bottom", fill="x", padx=16, pady=12)
         body = tk.Frame(win, bg=G.BG)
         body.pack(fill="both", expand=True, padx=16, pady=(8, 0))
-        left = tk.Frame(body, bg=G.BG, width=360)
+        left = tk.Frame(body, bg=G.BG, width=self.z(360))
         left.pack(side="left", fill="y")
         left.pack_propagate(False)
         cards = self.tree(left, ("item", "card", "job level"), (60, 210, 70), icon_col=False)

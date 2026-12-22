@@ -280,6 +280,7 @@ def map3d_test():
     import threading
     import urllib.request
     app.show("maps")
+    spin(lambda: bool(app.mp_entries_stu))
     app.map_open(1)
     url = app.open_map3d(browser=False)
     got = {}
@@ -297,7 +298,10 @@ def map3d_test():
         spin(lambda: "r" in box)
         got[name] = box.get("r")
         return box.get("r")
-    check("3D page", isinstance(ask(""), bytes) and b"BOOT" not in got[""])
+    page = ask("")
+    check("3D page", isinstance(page, bytes) and b"BOOT" not in page)
+    if not isinstance(page, bytes):
+        print("     3D page:", repr(page))
     scene = json.loads(ask("scene"))
     check("3D scene", scene["map"] == 1 and len(scene["objects"]) == len(app.mp_scene.objects()))
     row = scene["objects"][0]
@@ -383,7 +387,49 @@ def sound_test():
         print("MP3 into the pack: NO", e)
 
 
+def comfort_test():
+    """Tabs, to-do list, own keys, two clients with a database of their own, records copied over."""
+    import shutil
+    answers.update(askyesno=True)
+    app.db_filter.set("")
+    app.db_show("items")
+    app.db_filter.set("sword")
+    app.tab_new()
+    app.db_show("monsters")
+    app.tab_go(0)
+    check("tabs keep their list", (app.db_cat, app.db_filter.get(), len(app.db_tabs)) == ("items", "sword", 2))
+    app.tab_close(1)
+    app.db_filter.set("")
+    win = app.open_todo()
+    win.v["text"].set("one")
+    win.add()
+    win.tree.selection_set("0")
+    win.tick()
+    check("to-do list", app.todo_list() == [{"text": "one", "done": True}])
+    close_all()
+    win = app.open_own_keys()
+    win.tree.selection_set(str(win.tools.index("What is new…")))
+    check("own keys", win.give("Control-Shift-N") and not win.give("Control-s") and app._own_bound == ["Control-Shift-N"])
+    close_all()
+    app.discard_all()
+    spin(seconds=0.3)
+    other = os.path.join(HOME, "second", "NostaleData")
+    shutil.copytree(DATA, other)
+    app.jump("items", "2")
+    app.records_copy()
+    check("the second client has no database yet", app.use_game_dir(other) and not app.db)
+    app.build_db()
+    check("its own database", spin(lambda: bool(app.db)))
+    got = app.records_paste(lambda kind, v, free: free)
+    check("records copied over", len(got) == 1 and app.dat_file("Item.dat")[1].get(got[0][1], "VNUM", 3) == "400")
+    app.discard_all()
+    app.show("maps")
+    check("back to the first one with its database", app.use_game_dir(DATA) and bool(app.db))
+    spin(seconds=0.3)
+
+
 step("tour", tour)
+step("comfort", comfort_test) if len(sys.argv) <= 2 else None
 step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
