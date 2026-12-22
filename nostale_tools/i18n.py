@@ -8974,6 +8974,136 @@ PL.update({'the model archives (NStgData) are not in the game folder': 'w folder
                                                              '(NStgData)'})
 MSG_PL.update({})
 
+PL.update({'Across': 'W poprzek',
+ 'Another one': 'Wylosuj inny',
+ 'Crossing': 'Skrzyżowanie',
+ 'Earth': 'Ziemia',
+ 'Grass': 'Trawa',
+ 'Ground': 'Podłoże',
+ 'Height of the hills': 'Wysokość wzgórz',
+ 'Hills around the edge': 'Wał na brzegach',
+ 'Hills, ponds and roads made from a few numbers. Best on an empty map (Maps → More → New empty map); then add trees, houses and monsters in the 3D map. The walk grid, the light and the minimap are made to fit.': 'Wzgórza, '
+                                                                                                                                                                                                                     'stawy '
+                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                     'drogi '
+                                                                                                                                                                                                                     'z '
+                                                                                                                                                                                                                     'kilku '
+                                                                                                                                                                                                                     'liczb. '
+                                                                                                                                                                                                                     'Najlepiej '
+                                                                                                                                                                                                                     'na '
+                                                                                                                                                                                                                     'pustej '
+                                                                                                                                                                                                                     'mapie '
+                                                                                                                                                                                                                     '(Mapy '
+                                                                                                                                                                                                                     '→ '
+                                                                                                                                                                                                                     'Więcej '
+                                                                                                                                                                                                                     '→ '
+                                                                                                                                                                                                                     'Nowa '
+                                                                                                                                                                                                                     'pusta '
+                                                                                                                                                                                                                     'mapa); '
+                                                                                                                                                                                                                     'potem '
+                                                                                                                                                                                                                     'dodaj '
+                                                                                                                                                                                                                     'drzewa, '
+                                                                                                                                                                                                                     'domy '
+                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                     'potwory '
+                                                                                                                                                                                                                     'w '
+                                                                                                                                                                                                                     'mapie '
+                                                                                                                                                                                                                     '3D. '
+                                                                                                                                                                                                                     'Pola '
+                                                                                                                                                                                                                     'do '
+                                                                                                                                                                                                                     'chodzenia, '
+                                                                                                                                                                                                                     'światło '
+                                                                                                                                                                                                                     'i '
+                                                                                                                                                                                                                     'minimapa '
+                                                                                                                                                                                                                     'same '
+                                                                                                                                                                                                                     'się '
+                                                                                                                                                                                                                     'dopasują.',
+ 'Leaves in autumn': 'Jesienne liście',
+ 'Meadow': 'Łąka',
+ 'Number of the pattern': 'Numer wzoru',
+ 'Own ground for a map: hills, ponds and roads from a few numbers, with a walk grid, light and a minimap that fit. Together with New empty map you make a whole map of your own from nothing.': 'Własny '
+                                                                                                                                                                                                'teren '
+                                                                                                                                                                                                'mapy: '
+                                                                                                                                                                                                'wzgórza, '
+                                                                                                                                                                                                'stawy '
+                                                                                                                                                                                                'i '
+                                                                                                                                                                                                'drogi '
+                                                                                                                                                                                                'z '
+                                                                                                                                                                                                'kilku '
+                                                                                                                                                                                                'liczb, '
+                                                                                                                                                                                                'z '
+                                                                                                                                                                                                'pasującymi '
+                                                                                                                                                                                                'polami '
+                                                                                                                                                                                                'do '
+                                                                                                                                                                                                'chodzenia, '
+                                                                                                                                                                                                'światłem '
+                                                                                                                                                                                                'i '
+                                                                                                                                                                                                'minimapą. '
+                                                                                                                                                                                                'Razem '
+                                                                                                                                                                                                'z '
+                                                                                                                                                                                                'Nową '
+                                                                                                                                                                                                'pustą '
+                                                                                                                                                                                                'mapą '
+                                                                                                                                                                                                'zrobisz '
+                                                                                                                                                                                                'całą '
+                                                                                                                                                                                                'własną '
+                                                                                                                                                                                                'mapę '
+                                                                                                                                                                                                'od '
+                                                                                                                                                                                                'zera.',
+ 'Own ground for this map': 'Własny teren tej mapy',
+ 'Own ground for this map…': 'Własny teren tej mapy…',
+ 'Own picture for the ground…': 'Własny obrazek podłoża…',
+ 'Ponds': 'Stawy',
+ 'Roads': 'Drogi',
+ 'Sand': 'Piasek',
+ 'Snow': 'Śnieg',
+ 'Stone': 'Kamień',
+ 'Take away the ground that is there now': 'Usuń podłoże, które jest teraz',
+ 'This picture cannot be read. Use a PNG or BMP file.': 'Tego obrazka nie da się odczytać. Użyj pliku PNG '
+                                                        'albo BMP.',
+ 'Width of the hills': 'Szerokość wzgórz',
+ 'no cell grid': 'bez siatki pól'})
+MSG_PL.update({'Own ground made of {} models - look at it in the 3D map, then Save': 'Własny teren gotowy (modele: {}) - '
+                                                                       'obejrzyj go w mapie 3D, potem Zapisz',
+ '{} objects': 'Obiekty: {}',
+ '{} × {} cells': 'Pola: {} × {}'})
+
+PL.update({'Drag over the ground. Trees and houses move with it. Esc stops.': 'Przeciągaj po ziemi. Drzewa i domy '
+                                                                    'ruszają się razem z nią. Esc kończy.',
+ 'Lower': 'Obniż',
+ 'Only a ground made with Own ground for this map can be shaped.': 'Kształtować można tylko teren zrobiony '
+                                                                   'przez „Własny teren tej mapy”.',
+ 'Raise': 'Podnieś',
+ 'Shape the ground': 'Kształtuj teren',
+ 'Smooth': 'Wygładź'})
+MSG_PL.update({})
+
+PL.update({'Make level': 'Wyrównaj'})
+MSG_PL.update({})
+
+PL.update({'Shape the ground with a brush in the 3D map: raise, lower, smooth, make level. Trees, houses and the walk grid move with it.': 'Kształtuj '
+                                                                                                                                 'teren '
+                                                                                                                                 'pędzlem '
+                                                                                                                                 'w '
+                                                                                                                                 'mapie '
+                                                                                                                                 '3D: '
+                                                                                                                                 'podnieś, '
+                                                                                                                                 'obniż, '
+                                                                                                                                 'wygładź, '
+                                                                                                                                 'wyrównaj. '
+                                                                                                                                 'Drzewa, '
+                                                                                                                                 'domy '
+                                                                                                                                 'i '
+                                                                                                                                 'pola '
+                                                                                                                                 'do '
+                                                                                                                                 'chodzenia '
+                                                                                                                                 'zmieniają '
+                                                                                                                                 'się '
+                                                                                                                                 'razem '
+                                                                                                                                 'z '
+                                                                                                                                 'nim.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

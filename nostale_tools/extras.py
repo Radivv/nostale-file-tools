@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.43.0": ['Own ground for a map: hills, ponds and roads from a few numbers, with a walk grid, light and a minimap that fit. Together with New empty map you make a whole map of your own from nothing.',
+               'Shape the ground with a brush in the 3D map: raise, lower, smooth, make level. Trees, houses and the walk grid move with it.'],
     "3.42.0": ['A small wood with one click in the 3D map: choose a model, how many, how far apart, and they stand there turned and sized at random. The cells under picked objects can be blocked with one button.',
                'From a monster or NPC picked in the 3D map one button opens its editor, and a portal takes you to the other side.'],
     "3.41.0": ['A small map in the corner of the 3D map: see where you are, click to go there. Save the view as a picture, and choose which class walks over the map.'],

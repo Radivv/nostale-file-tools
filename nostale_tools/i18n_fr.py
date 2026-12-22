@@ -10803,3 +10803,149 @@ MSG.update({})
 UI.update({'the model archives (NStgData) are not in the game folder': 'les archives de modèles (NStgData) ne sont pas '
                                                              'dans le dossier du jeu'})
 MSG.update({})
+
+UI.update({'Across': 'En travers',
+ 'Another one': 'Un autre',
+ 'Crossing': 'Croisement',
+ 'Earth': 'Terre',
+ 'Grass': 'Herbe',
+ 'Ground': 'Sol',
+ 'Height of the hills': 'Hauteur des collines',
+ 'Hills around the edge': 'Collines au bord',
+ 'Hills, ponds and roads made from a few numbers. Best on an empty map (Maps → More → New empty map); then add trees, houses and monsters in the 3D map. The walk grid, the light and the minimap are made to fit.': 'Collines, '
+                                                                                                                                                                                                                     'étangs '
+                                                                                                                                                                                                                     'et '
+                                                                                                                                                                                                                     'chemins '
+                                                                                                                                                                                                                     'à '
+                                                                                                                                                                                                                     'partir '
+                                                                                                                                                                                                                     'de '
+                                                                                                                                                                                                                     'quelques '
+                                                                                                                                                                                                                     'nombres. '
+                                                                                                                                                                                                                     'Le '
+                                                                                                                                                                                                                     'mieux '
+                                                                                                                                                                                                                     'est '
+                                                                                                                                                                                                                     'une '
+                                                                                                                                                                                                                     'carte '
+                                                                                                                                                                                                                     'vide '
+                                                                                                                                                                                                                     '(Cartes '
+                                                                                                                                                                                                                     '→ '
+                                                                                                                                                                                                                     'Plus '
+                                                                                                                                                                                                                     '→ '
+                                                                                                                                                                                                                     'Nouvelle '
+                                                                                                                                                                                                                     'carte '
+                                                                                                                                                                                                                     'vide) '
+                                                                                                                                                                                                                     '; '
+                                                                                                                                                                                                                     'ajoutez '
+                                                                                                                                                                                                                     'ensuite '
+                                                                                                                                                                                                                     'arbres, '
+                                                                                                                                                                                                                     'maisons '
+                                                                                                                                                                                                                     'et '
+                                                                                                                                                                                                                     'monstres '
+                                                                                                                                                                                                                     'dans '
+                                                                                                                                                                                                                     'la '
+                                                                                                                                                                                                                     'carte '
+                                                                                                                                                                                                                     '3D. '
+                                                                                                                                                                                                                     'La '
+                                                                                                                                                                                                                     'grille '
+                                                                                                                                                                                                                     'de '
+                                                                                                                                                                                                                     'marche, '
+                                                                                                                                                                                                                     'la '
+                                                                                                                                                                                                                     'lumière '
+                                                                                                                                                                                                                     'et '
+                                                                                                                                                                                                                     'la '
+                                                                                                                                                                                                                     'minicarte '
+                                                                                                                                                                                                                     "s'adaptent.",
+ 'Leaves in autumn': "Feuilles d'automne",
+ 'Meadow': 'Prairie',
+ 'Number of the pattern': 'Numéro du motif',
+ 'Own ground for a map: hills, ponds and roads from a few numbers, with a walk grid, light and a minimap that fit. Together with New empty map you make a whole map of your own from nothing.': 'Un '
+                                                                                                                                                                                                'sol '
+                                                                                                                                                                                                'à '
+                                                                                                                                                                                                'soi '
+                                                                                                                                                                                                'pour '
+                                                                                                                                                                                                'une '
+                                                                                                                                                                                                'carte '
+                                                                                                                                                                                                ': '
+                                                                                                                                                                                                'collines, '
+                                                                                                                                                                                                'étangs '
+                                                                                                                                                                                                'et '
+                                                                                                                                                                                                'chemins '
+                                                                                                                                                                                                'à '
+                                                                                                                                                                                                'partir '
+                                                                                                                                                                                                'de '
+                                                                                                                                                                                                'quelques '
+                                                                                                                                                                                                'nombres, '
+                                                                                                                                                                                                'avec '
+                                                                                                                                                                                                'grille '
+                                                                                                                                                                                                'de '
+                                                                                                                                                                                                'marche, '
+                                                                                                                                                                                                'lumière '
+                                                                                                                                                                                                'et '
+                                                                                                                                                                                                'minicarte '
+                                                                                                                                                                                                'assorties. '
+                                                                                                                                                                                                'Avec '
+                                                                                                                                                                                                'Nouvelle '
+                                                                                                                                                                                                'carte '
+                                                                                                                                                                                                'vide, '
+                                                                                                                                                                                                'vous '
+                                                                                                                                                                                                'faites '
+                                                                                                                                                                                                'toute '
+                                                                                                                                                                                                'une '
+                                                                                                                                                                                                'carte '
+                                                                                                                                                                                                'à '
+                                                                                                                                                                                                'partir '
+                                                                                                                                                                                                'de '
+                                                                                                                                                                                                'rien.',
+ 'Own ground for this map': 'Sol à soi pour cette carte',
+ 'Own ground for this map…': 'Sol à soi pour cette carte…',
+ 'Own picture for the ground…': 'Sa propre image pour le sol…',
+ 'Ponds': 'Étangs',
+ 'Roads': 'Chemins',
+ 'Sand': 'Sable',
+ 'Snow': 'Neige',
+ 'Stone': 'Pierre',
+ 'Take away the ground that is there now': 'Enlever le sol actuel',
+ 'This picture cannot be read. Use a PNG or BMP file.': 'Cette image est illisible. Utilisez un fichier PNG '
+                                                        'ou BMP.',
+ 'Width of the hills': 'Largeur des collines',
+ 'no cell grid': 'sans grille de cases'})
+MSG.update({'Own ground made of {} models - look at it in the 3D map, then Save': 'Sol fait de {} modèles - regardez-le '
+                                                                       'dans la carte 3D, puis Enregistrer',
+ '{} objects': '{} objets',
+ '{} × {} cells': '{} × {} cases'})
+
+UI.update({'Drag over the ground. Trees and houses move with it. Esc stops.': 'Glissez sur le sol. Arbres et maisons '
+                                                                    'suivent. Échap arrête.',
+ 'Lower': 'Abaisser',
+ 'Only a ground made with Own ground for this map can be shaped.': 'Seul un sol fait avec « Sol à soi pour '
+                                                                   'cette carte » peut être modelé.',
+ 'Raise': 'Élever',
+ 'Shape the ground': 'Modeler le sol',
+ 'Smooth': 'Lisser'})
+MSG.update({})
+
+UI.update({'Make level': 'Aplanir'})
+MSG.update({})
+
+UI.update({'Shape the ground with a brush in the 3D map: raise, lower, smooth, make level. Trees, houses and the walk grid move with it.': 'Modeler '
+                                                                                                                                 'le '
+                                                                                                                                 'sol '
+                                                                                                                                 'au '
+                                                                                                                                 'pinceau '
+                                                                                                                                 'dans '
+                                                                                                                                 'la '
+                                                                                                                                 'carte '
+                                                                                                                                 '3D '
+                                                                                                                                 ': '
+                                                                                                                                 'élever, '
+                                                                                                                                 'abaisser, '
+                                                                                                                                 'lisser, '
+                                                                                                                                 'aplanir. '
+                                                                                                                                 'Arbres, '
+                                                                                                                                 'maisons '
+                                                                                                                                 'et '
+                                                                                                                                 'grille '
+                                                                                                                                 'de '
+                                                                                                                                 'marche '
+                                                                                                                                 'suivent.'})
+MSG.update({})

@@ -9998,3 +9998,136 @@ MSG.update({})
 UI.update({'the model archives (NStgData) are not in the game folder': 'die Modell-Archive (NStgData) sind nicht im '
                                                              'Spielordner'})
 MSG.update({})
+
+UI.update({'Across': 'Quer durch',
+ 'Another one': 'Ein anderer',
+ 'Crossing': 'Kreuzung',
+ 'Earth': 'Erde',
+ 'Grass': 'Gras',
+ 'Ground': 'Boden',
+ 'Height of the hills': 'Höhe der Hügel',
+ 'Hills around the edge': 'Hügel am Rand',
+ 'Hills, ponds and roads made from a few numbers. Best on an empty map (Maps → More → New empty map); then add trees, houses and monsters in the 3D map. The walk grid, the light and the minimap are made to fit.': 'Hügel, '
+                                                                                                                                                                                                                     'Teiche '
+                                                                                                                                                                                                                     'und '
+                                                                                                                                                                                                                     'Wege '
+                                                                                                                                                                                                                     'aus '
+                                                                                                                                                                                                                     'ein '
+                                                                                                                                                                                                                     'paar '
+                                                                                                                                                                                                                     'Zahlen. '
+                                                                                                                                                                                                                     'Am '
+                                                                                                                                                                                                                     'besten '
+                                                                                                                                                                                                                     'auf '
+                                                                                                                                                                                                                     'einer '
+                                                                                                                                                                                                                     'leeren '
+                                                                                                                                                                                                                     'Karte '
+                                                                                                                                                                                                                     '(Karten '
+                                                                                                                                                                                                                     '→ '
+                                                                                                                                                                                                                     'Mehr '
+                                                                                                                                                                                                                     '→ '
+                                                                                                                                                                                                                     'Neue '
+                                                                                                                                                                                                                     'leere '
+                                                                                                                                                                                                                     'Karte); '
+                                                                                                                                                                                                                     'danach '
+                                                                                                                                                                                                                     'Bäume, '
+                                                                                                                                                                                                                     'Häuser '
+                                                                                                                                                                                                                     'und '
+                                                                                                                                                                                                                     'Monster '
+                                                                                                                                                                                                                     'in '
+                                                                                                                                                                                                                     'der '
+                                                                                                                                                                                                                     '3D-Karte '
+                                                                                                                                                                                                                     'setzen. '
+                                                                                                                                                                                                                     'Laufgitter, '
+                                                                                                                                                                                                                     'Licht '
+                                                                                                                                                                                                                     'und '
+                                                                                                                                                                                                                     'Minikarte '
+                                                                                                                                                                                                                     'passen '
+                                                                                                                                                                                                                     'sich '
+                                                                                                                                                                                                                     'an.',
+ 'Leaves in autumn': 'Herbstlaub',
+ 'Meadow': 'Wiese',
+ 'Number of the pattern': 'Nummer des Musters',
+ 'Own ground for a map: hills, ponds and roads from a few numbers, with a walk grid, light and a minimap that fit. Together with New empty map you make a whole map of your own from nothing.': 'Eigener '
+                                                                                                                                                                                                'Boden '
+                                                                                                                                                                                                'für '
+                                                                                                                                                                                                'eine '
+                                                                                                                                                                                                'Karte: '
+                                                                                                                                                                                                'Hügel, '
+                                                                                                                                                                                                'Teiche '
+                                                                                                                                                                                                'und '
+                                                                                                                                                                                                'Wege '
+                                                                                                                                                                                                'aus '
+                                                                                                                                                                                                'ein '
+                                                                                                                                                                                                'paar '
+                                                                                                                                                                                                'Zahlen, '
+                                                                                                                                                                                                'mit '
+                                                                                                                                                                                                'passendem '
+                                                                                                                                                                                                'Laufgitter, '
+                                                                                                                                                                                                'Licht '
+                                                                                                                                                                                                'und '
+                                                                                                                                                                                                'Minikarte. '
+                                                                                                                                                                                                'Zusammen '
+                                                                                                                                                                                                'mit '
+                                                                                                                                                                                                'Neue '
+                                                                                                                                                                                                'leere '
+                                                                                                                                                                                                'Karte '
+                                                                                                                                                                                                'entsteht '
+                                                                                                                                                                                                'eine '
+                                                                                                                                                                                                'ganze '
+                                                                                                                                                                                                'eigene '
+                                                                                                                                                                                                'Karte '
+                                                                                                                                                                                                'aus '
+                                                                                                                                                                                                'dem '
+                                                                                                                                                                                                'Nichts.',
+ 'Own ground for this map': 'Eigener Boden für diese Karte',
+ 'Own ground for this map…': 'Eigener Boden für diese Karte…',
+ 'Own picture for the ground…': 'Eigenes Bild für den Boden…',
+ 'Ponds': 'Teiche',
+ 'Roads': 'Wege',
+ 'Sand': 'Sand',
+ 'Snow': 'Schnee',
+ 'Stone': 'Stein',
+ 'Take away the ground that is there now': 'Den jetzigen Boden entfernen',
+ 'This picture cannot be read. Use a PNG or BMP file.': 'Dieses Bild ist nicht lesbar. Nimm eine PNG- oder '
+                                                        'BMP-Datei.',
+ 'Width of the hills': 'Breite der Hügel',
+ 'no cell grid': 'kein Feldraster'})
+MSG.update({'Own ground made of {} models - look at it in the 3D map, then Save': 'Eigener Boden aus {} Modellen '
+                                                                       'gemacht - sieh ihn dir in der '
+                                                                       '3D-Karte an, dann Speichern',
+ '{} objects': '{} Objekte',
+ '{} × {} cells': '{} × {} Felder'})
+
+UI.update({'Drag over the ground. Trees and houses move with it. Esc stops.': 'Über den Boden ziehen. Bäume und Häuser '
+                                                                    'gehen mit. Esc beendet.',
+ 'Lower': 'Absenken',
+ 'Only a ground made with Own ground for this map can be shaped.': 'Formen lässt sich nur ein Boden aus '
+                                                                   '„Eigener Boden für diese Karte“.',
+ 'Raise': 'Anheben',
+ 'Shape the ground': 'Boden formen',
+ 'Smooth': 'Glätten'})
+MSG.update({})
+
+UI.update({'Make level': 'Einebnen'})
+MSG.update({})
+
+UI.update({'Shape the ground with a brush in the 3D map: raise, lower, smooth, make level. Trees, houses and the walk grid move with it.': 'Den '
+                                                                                                                                 'Boden '
+                                                                                                                                 'in '
+                                                                                                                                 'der '
+                                                                                                                                 '3D-Karte '
+                                                                                                                                 'mit '
+                                                                                                                                 'dem '
+                                                                                                                                 'Pinsel '
+                                                                                                                                 'formen: '
+                                                                                                                                 'anheben, '
+                                                                                                                                 'absenken, '
+                                                                                                                                 'glätten, '
+                                                                                                                                 'einebnen. '
+                                                                                                                                 'Bäume, '
+                                                                                                                                 'Häuser '
+                                                                                                                                 'und '
+                                                                                                                                 'Laufgitter '
+                                                                                                                                 'gehen '
+                                                                                                                                 'mit.'})
+MSG.update({})

@@ -105,6 +105,7 @@ Wiatraki, śnieg i lampy ruszają się jak w grze, a ziemia ma prawdziwe świat�
 przyciskiem (Esc kończy). Potwory i NPC świata serwera stoją na mapie ze swoimi obrazkami; razem z portalami przeciągasz je za nazwy. **Potwory i NPC** w panelu: wpisz nazwę, ile sztuk, kliknij na mapie.
    Mała mapa w rogu pokazuje, gdzie jesteś - kliknięcie przenosi. **Zapisz jako obrazek** robi zdjęcie widoku.
    **Kilka naraz** przy dodawaniu obiektów stawia np. mały las: ile sztuk, jak szeroko, losowy obrót i rozmiar. **Zablokuj pola pod spodem** dba o to, żeby nikt nie wchodził w drzewa.
+   **Cała własna mapa od zera**: Mapy → Więcej → **Nowa pusta mapa**, potem **Własny teren tej mapy** (wzgórza, stawy, drogi), a w mapie 3D **Kształtuj teren** pędzlem, stawiaj drzewa, domy, potwory i portale.
    **Nowy portal**: kliknij, gdzie ma stać, wybierz mapę po nazwie, kliknij drugi koniec. **Przejdź na inną mapę** otwiera dowolną mapę w tym samym oknie.
    **Chodź po mapie**: postać idzie tam, gdzie klikniesz (albo W A S D), ściany zatrzymują, portale przenoszą na następną mapę.
 

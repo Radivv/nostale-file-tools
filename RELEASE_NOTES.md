@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.43.0 (a whole map of your own):
+
+- Maps -> More -> **Own ground for this map**: hills, ponds, roads and seven kinds of ground (or your own picture), all from a few numbers with a preview. The walk grid, the light and the minimap are made to fit. With *New empty map* before it and the 3D map after it you build a whole map from nothing.
+- 3D map: **Shape the ground** with a brush - raise, lower, smooth, make level. Trees and houses go up and down with it, steep slopes and deep water become blocked by themselves, and everything can be undone. Works on grounds made with this program.
+
 New in 3.42.0 (a wood with one click):
 
 - 3D map: **Several at once**. One click puts down a small wood (or a field of flowers, or rocks): how many, how far apart, turned and sized at random, never inside something else. **Block the cells under it** makes sure nobody walks through the trunks.

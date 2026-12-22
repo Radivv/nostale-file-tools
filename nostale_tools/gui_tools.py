@@ -136,6 +136,7 @@ class ToolsMixin:
                             ("Monster heat map…", self.map_heat), ("Big picture with grid and labels…", self.map_print),
                             ("Where players cannot get…", self.map_reach),
                             ("Turn the whole map…", self.map_turn), ("New empty map…", self.map_new_empty),
+                            ("Own ground for this map…", self.open_own_ground),
                             ("Copy the walk grid of a box…", self.map_cells_copy),
                             ("Mirror the copied walk grid…", self.map_cells_mirror),
                             ("Paste the walk grid…", self.map_cells_paste),

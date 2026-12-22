@@ -43,6 +43,7 @@ from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_comfort import ComfortMixin
 from .gui_update import UpdateMixin
+from .gui_terrain import TerrainMixin
 from .gui_example import ExampleMixin
 from .gui_help import HelpMixin
 from .gui_ownmodel import OwnModelMixin
@@ -178,7 +179,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -1844,6 +1845,12 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
             t.insert("", "end", iid=str(mid), values=(mid, name), tags=("odd",) if n % 2 else ())
             n += 1
 
+    def map_info_show(self) -> None:
+        objs = self.mp_scene.objects()
+        self.mp_title.configure(text=f"{self._map_name(self.mp_id) or T('Map')}  #{self.mp_id}")
+        cells = M(f"{self.mp_cells.w} × {self.mp_cells.h} cells") if self.mp_cells else T("no cell grid")
+        self.mp_info.configure(text=M(f"{len(objs):,} objects") + " · " + M(f"{len(self.mp_scene.keys)} models") + " · " + cells)
+
     def map_open(self, mid: int | None = None) -> None:
         if mid is None:
             sel = self.mp_list.selection()
@@ -1863,11 +1870,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         if getattr(self, "_mp_pic", None) and self._mp_pic["map"] != mid:
             self._mp_pic = None
             self.mp_pic_on.set(False)
-        objs = self.mp_scene.objects()
-        name = self._map_name(mid)
-        self.mp_title.configure(text=f"{name or 'Map'}  #{mid}")
-        cells = f"{self.mp_cells.w} × {self.mp_cells.h} cells" if self.mp_cells else "no cell grid"
-        self.mp_info.configure(text=f"{len(objs):,} objects · {len(self.mp_scene.keys)} models · {cells}")
+        self.map_info_show()
         self._map_scene_to_panel()
         self._map_obj_to_panel()
         self.map_fit()
@@ -2264,6 +2267,11 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         """The map changed: the 3D page asks for this number and reads the map again."""
         self._m3_rev = getattr(self, "_m3_rev", 0) + 1
 
+    def m3_fresh(self, key: int) -> None:
+        """A model or picture has new data under its old number: the 3D page has to ask for it again."""
+        f = self.__dict__.setdefault("_m3_news", {})
+        f[key] = f.get(key, 0) + 1
+
     def _map_commit(self, what: str) -> None:
         self.m3_touch()
         zlibnos.set_data(self.mp_entries_stu[self.mp_id], self.mp_scene.to_bytes())
@@ -2290,7 +2298,13 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
             return
         mid, scene, cells, pictures = self.mp_undo.pop()
         for key, data in pictures.items():
-            self.big_put(self.texture_file(key), {key: data}, f"pictures of map {mid}")
+            if isinstance(key, tuple):                       # (archive, model): the ground was shaped
+                self.big_put(key[0], {key[1]: data}, f"model {key[1]}")
+                self.m3_fresh(key[1])
+            else:
+                self.big_put(self.texture_file(key), {key: data}, f"pictures of map {mid}")
+                self.m3_fresh(key)
+        self._ground = None
         zlibnos.set_data(self.mp_entries_stu[mid], scene)
         if cells is not None and mid in self.mp_entries_tc:
             zlibnos.set_data(self.mp_entries_tc[mid], cells)

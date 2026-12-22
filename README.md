@@ -122,6 +122,10 @@ the terms of service.
   models and textures in one file for another client.
 - **Comfort**: tabs in the database, records edited last on the Home page, a to-do list for the mod, own keyboard shortcuts,
   larger letters, several clients with names and a database each, records copied from one client to another.
+- **A map of your own from nothing**: a new empty map, your own ground (hills, ponds, roads, seven kinds of ground), shaped with a
+  brush in the 3D map; then trees by the dozen, houses, monsters and portals.
+- **Walk over any map** in the 3D view like in the game: click where to go, walls stop you, portals take you to the next map.
+- **An example mod** made step by step from your own game, to learn from.
 - **3D map**: paint where players can walk with a brush, and drag portals, monsters and NPCs of your server world into place.
 - **All maps of your server on one sheet**, joined by their portals; the website for players shows the maps with shops and portals.
 - **For players**: a double-click on a mod pack opens a small window with one button (four languages) that puts the mod on and takes

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.42.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.43.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -53,6 +53,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 24. ✅ **Mapa 3D na żywo w przeglądarce** (strona demo): mały świat zrobiony specjalnie do niej, bez plików gry.
 25. ✅ Ruchomy obraz mapy 3D na stronie projektu (z małego świata demo, bez plików gry).
 26. ✅ **Las jednym kliknięciem w mapie 3D**: kilka obiektów naraz, losowy obrót i rozmiar; blokowanie pól pod obiektami; edytor potwora i przejście przez portal wprost z mapy.
+27. ✅ **Własny teren mapy** (102): wzgórza, stawy, drogi i 7 rodzajów podłoża z kilku liczb, pola do chodzenia i światło same się dopasują.
+28. ✅ **Kształtowanie terenu pędzlem w mapie 3D**: podnieś, obniż, wygładź, wyrównaj; drzewa i domy ruszają się razem z ziemią.
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 
@@ -196,7 +198,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 99. ✅ 🟡 Światło i mgła: gotowe ustawienia (dzień, noc, zima, burza).
 100. ✅ 🟢 Statystyki mapy: ile obiektów, ile modeli, ile pól do chodzenia.
 101. ✅ 🟡 Automatyczne pola do chodzenia z obiektów (dla nowej mapy od zera).
-102. 🔴 Własny teren mapy (nie tylko obiekty) - zależy od formatu.
+102. ✅ 🔴 Własny teren mapy (nie tylko obiekty) - zależy od formatu.
 
 ---
 
