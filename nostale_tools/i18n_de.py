@@ -13690,3 +13690,248 @@ MSG.update({'Map {} is made: {} portals, {} pieces of furniture among the favour
  'Painting {} pictures…': '{} Bilder werden gemalt…',
  '{} is item {} and shows in {} poses. Press Save to write the files.': '{} ist Gegenstand {} und erscheint '
                                                                         'in {} Posen. Drücke Speichern.'})
+
+UI.update({'A pond digs itself into the ground, gets the water picture of the game and blocks the cells under it. A waterfall stands with its foot on the ground and moves like those of the game. Undo takes all of it back at once.': 'Ein '
+                                                                                                                                                                                                                              'Teich '
+                                                                                                                                                                                                                              'gräbt '
+                                                                                                                                                                                                                              'sich '
+                                                                                                                                                                                                                              'in '
+                                                                                                                                                                                                                              'den '
+                                                                                                                                                                                                                              'Boden, '
+                                                                                                                                                                                                                              'bekommt '
+                                                                                                                                                                                                                              'das '
+                                                                                                                                                                                                                              'Wasserbild '
+                                                                                                                                                                                                                              'des '
+                                                                                                                                                                                                                              'Spiels '
+                                                                                                                                                                                                                              'und '
+                                                                                                                                                                                                                              'sperrt '
+                                                                                                                                                                                                                              'die '
+                                                                                                                                                                                                                              'Felder '
+                                                                                                                                                                                                                              'darunter. '
+                                                                                                                                                                                                                              'Ein '
+                                                                                                                                                                                                                              'Wasserfall '
+                                                                                                                                                                                                                              'steht '
+                                                                                                                                                                                                                              'mit '
+                                                                                                                                                                                                                              'dem '
+                                                                                                                                                                                                                              'Fuß '
+                                                                                                                                                                                                                              'auf '
+                                                                                                                                                                                                                              'dem '
+                                                                                                                                                                                                                              'Boden '
+                                                                                                                                                                                                                              'und '
+                                                                                                                                                                                                                              'fließt '
+                                                                                                                                                                                                                              'wie '
+                                                                                                                                                                                                                              'die '
+                                                                                                                                                                                                                              'des '
+                                                                                                                                                                                                                              'Spiels. '
+                                                                                                                                                                                                                              'Rückgängig '
+                                                                                                                                                                                                                              'nimmt '
+                                                                                                                                                                                                                              'alles '
+                                                                                                                                                                                                                              'auf '
+                                                                                                                                                                                                                              'einmal '
+                                                                                                                                                                                                                              'zurück.',
+ 'A workshop for 3D models: move, turn, enlarge, remove, double and paint pieces, join models': 'Eine '
+                                                                                                'Werkstatt '
+                                                                                                'für '
+                                                                                                '3D-Modelle: '
+                                                                                                'Teile '
+                                                                                                'verschieben, '
+                                                                                                'drehen, '
+                                                                                                'vergrößern, '
+                                                                                                'entfernen, '
+                                                                                                'verdoppeln, '
+                                                                                                'bemalen, '
+                                                                                                'Modelle '
+                                                                                                'verbinden',
+ 'Another picture': 'Anderes Bild',
+ 'Change a 3D model': '3D-Modell ändern',
+ 'Change a 3D model (pieces, size, pictures)…': '3D-Modell ändern (Teile, Größe, Bilder)…',
+ 'Change it…': 'Ändern…',
+ 'Change this piece': 'Dieses Teil ändern',
+ 'Colour (pond)': 'Farbe (Teich)',
+ 'Depth in cells (pond)': 'Tiefe in Feldern (Teich)',
+ 'Double it': 'Verdoppeln',
+ 'Every map that has this model shows the changed one then. Do it?': 'Jede Karte mit diesem Modell zeigt '
+                                                                     'dann das geänderte. Ausführen?',
+ 'Every picture here is as large as the game has them.': 'Alle Bilder hier sind so groß, wie das Spiel sie '
+                                                         'hat.',
+ 'Finer textures for a whole map': 'Feinere Texturen für eine ganze Karte',
+ 'Finer textures for this map': 'Feinere Texturen für diese Karte',
+ 'Finer textures for this map…': 'Feinere Texturen für diese Karte…',
+ 'Height (waterfall)': 'Höhe (Wasserfall)',
+ 'How deep the ground goes down (0 = not)': 'Wie tief der Boden sinkt (0 = nicht)',
+ 'How strong the water is, in %': 'Wie kräftig das Wasser ist, in %',
+ 'In place of the old one…': 'Anstelle des alten…',
+ 'Join': 'Anfügen',
+ 'Join model number': 'Modell anfügen, Nummer',
+ 'Keep as a new model': 'Als neues Modell behalten',
+ 'Make them finer': 'Feiner machen',
+ 'Middle, x (cell)': 'Mitte, x (Feld)',
+ 'Middle, y (cell)': 'Mitte, y (Feld)',
+ 'Move x': 'Bewegen x',
+ 'Nothing was changed.': 'Nichts wurde geändert.',
+ 'Own picture…': 'Eigenes Bild…',
+ 'Pick from pictures…': 'Aus Bildern wählen…',
+ 'Picture for this piece': 'Bild für dieses Teil',
+ 'Pictures of the ground, houses and trees in twice the size, with clearer edges and smoother shades. No new detail appears that was not painted, but what is there looks less blurred from near. Pictures belong to models, so other maps with the same things get them, too. The files grow.': 'Bilder '
+                                                                                                                                                                                                                                                                                                 'von '
+                                                                                                                                                                                                                                                                                                 'Boden, '
+                                                                                                                                                                                                                                                                                                 'Häusern '
+                                                                                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                                                                                 'Bäumen '
+                                                                                                                                                                                                                                                                                                 'in '
+                                                                                                                                                                                                                                                                                                 'doppelter '
+                                                                                                                                                                                                                                                                                                 'Größe, '
+                                                                                                                                                                                                                                                                                                 'mit '
+                                                                                                                                                                                                                                                                                                 'klareren '
+                                                                                                                                                                                                                                                                                                 'Kanten '
+                                                                                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                                                                                 'weicheren '
+                                                                                                                                                                                                                                                                                                 'Tönen. '
+                                                                                                                                                                                                                                                                                                 'Es '
+                                                                                                                                                                                                                                                                                                 'entsteht '
+                                                                                                                                                                                                                                                                                                 'kein '
+                                                                                                                                                                                                                                                                                                 'Detail, '
+                                                                                                                                                                                                                                                                                                 'das '
+                                                                                                                                                                                                                                                                                                 'nie '
+                                                                                                                                                                                                                                                                                                 'gemalt '
+                                                                                                                                                                                                                                                                                                 'wurde, '
+                                                                                                                                                                                                                                                                                                 'aber '
+                                                                                                                                                                                                                                                                                                 'aus '
+                                                                                                                                                                                                                                                                                                 'der '
+                                                                                                                                                                                                                                                                                                 'Nähe '
+                                                                                                                                                                                                                                                                                                 'wirkt '
+                                                                                                                                                                                                                                                                                                 'alles '
+                                                                                                                                                                                                                                                                                                 'weniger '
+                                                                                                                                                                                                                                                                                                 'verschwommen. '
+                                                                                                                                                                                                                                                                                                 'Bilder '
+                                                                                                                                                                                                                                                                                                 'gehören '
+                                                                                                                                                                                                                                                                                                 'zu '
+                                                                                                                                                                                                                                                                                                 'Modellen, '
+                                                                                                                                                                                                                                                                                                 'andere '
+                                                                                                                                                                                                                                                                                                 'Karten '
+                                                                                                                                                                                                                                                                                                 'mit '
+                                                                                                                                                                                                                                                                                                 'denselben '
+                                                                                                                                                                                                                                                                                                 'Dingen '
+                                                                                                                                                                                                                                                                                                 'bekommen '
+                                                                                                                                                                                                                                                                                                 'sie '
+                                                                                                                                                                                                                                                                                                 'auch. '
+                                                                                                                                                                                                                                                                                                 'Die '
+                                                                                                                                                                                                                                                                                                 'Dateien '
+                                                                                                                                                                                                                                                                                                 'wachsen.',
+ 'Ponds that dig themselves into the ground, and waterfalls': 'Teiche, die sich selbst in den Boden graben, '
+                                                              'und Wasserfälle',
+ 'Round shore (pond)': 'Rundes Ufer (Teich)',
+ 'Size in %': 'Größe in %',
+ 'Texture number': 'Texturnummer',
+ 'The copy stands in the same place - move it.': 'Die Kopie steht an derselben Stelle - verschiebe sie.',
+ 'The joined model is marked - move it into place.': 'Das angefügte Modell ist markiert - schiebe es an '
+                                                     'seinen Platz.',
+ 'The water pictures of the game are not in this folder; the water will be of one colour.': 'Die '
+                                                                                            'Wasserbilder '
+                                                                                            'des Spiels sind '
+                                                                                            'nicht in diesem '
+                                                                                            'Ordner; das '
+                                                                                            'Wasser wird '
+                                                                                            'einfarbig.',
+ 'The water runs (waterfall)': 'Das Wasser fließt (Wasserfall)',
+ 'The waterfall is there. Move and turn it in the 3D map, then press Save.': 'Der Wasserfall ist da. '
+                                                                             'Verschiebe und drehe ihn in '
+                                                                             'der 3D-Karte, dann Speichern.',
+ 'The whole model': 'Das ganze Modell',
+ 'There is no ground at that place.': 'An dieser Stelle ist kein Boden.',
+ 'There is no model with this number in the game folder.': 'Im Spielordner gibt es kein Modell mit dieser '
+                                                           'Nummer.',
+ 'There is no texture with this number in the game folder.': 'Im Spielordner gibt es keine Textur mit dieser '
+                                                             'Nummer.',
+ 'This model has no pieces.': 'Dieses Modell hat keine Teile.',
+ 'Turn (degrees)': 'Drehen (Grad)',
+ 'Type the number of a model (or mark an object on the map first). Click a piece in the picture or in the list, then change it. Moving parts keep moving. Right mouse button or the arrow keys turn the view. Keep it as a new model, or put it in place of the old one on every map.': 'Gib '
+                                                                                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                                                                                        'Nummer '
+                                                                                                                                                                                                                                                                                        'eines '
+                                                                                                                                                                                                                                                                                        'Modells '
+                                                                                                                                                                                                                                                                                        'ein '
+                                                                                                                                                                                                                                                                                        '(oder '
+                                                                                                                                                                                                                                                                                        'markiere '
+                                                                                                                                                                                                                                                                                        'zuerst '
+                                                                                                                                                                                                                                                                                        'ein '
+                                                                                                                                                                                                                                                                                        'Objekt '
+                                                                                                                                                                                                                                                                                        'auf '
+                                                                                                                                                                                                                                                                                        'der '
+                                                                                                                                                                                                                                                                                        'Karte). '
+                                                                                                                                                                                                                                                                                        'Klicke '
+                                                                                                                                                                                                                                                                                        'ein '
+                                                                                                                                                                                                                                                                                        'Teil '
+                                                                                                                                                                                                                                                                                        'im '
+                                                                                                                                                                                                                                                                                        'Bild '
+                                                                                                                                                                                                                                                                                        'oder '
+                                                                                                                                                                                                                                                                                        'in '
+                                                                                                                                                                                                                                                                                        'der '
+                                                                                                                                                                                                                                                                                        'Liste '
+                                                                                                                                                                                                                                                                                        'an '
+                                                                                                                                                                                                                                                                                        'und '
+                                                                                                                                                                                                                                                                                        'ändere '
+                                                                                                                                                                                                                                                                                        'es. '
+                                                                                                                                                                                                                                                                                        'Bewegliche '
+                                                                                                                                                                                                                                                                                        'Teile '
+                                                                                                                                                                                                                                                                                        'bewegen '
+                                                                                                                                                                                                                                                                                        'sich '
+                                                                                                                                                                                                                                                                                        'weiter. '
+                                                                                                                                                                                                                                                                                        'Rechte '
+                                                                                                                                                                                                                                                                                        'Maustaste '
+                                                                                                                                                                                                                                                                                        'oder '
+                                                                                                                                                                                                                                                                                        'Pfeiltasten '
+                                                                                                                                                                                                                                                                                        'drehen '
+                                                                                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                                                                                        'Ansicht. '
+                                                                                                                                                                                                                                                                                        'Behalte '
+                                                                                                                                                                                                                                                                                        'es '
+                                                                                                                                                                                                                                                                                        'als '
+                                                                                                                                                                                                                                                                                        'neues '
+                                                                                                                                                                                                                                                                                        'Modell '
+                                                                                                                                                                                                                                                                                        'oder '
+                                                                                                                                                                                                                                                                                        'setze '
+                                                                                                                                                                                                                                                                                        'es '
+                                                                                                                                                                                                                                                                                        'überall '
+                                                                                                                                                                                                                                                                                        'an '
+                                                                                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                                                                                        'Stelle '
+                                                                                                                                                                                                                                                                                        'des '
+                                                                                                                                                                                                                                                                                        'alten.',
+ 'Water and waterfalls': 'Wasser und Wasserfälle',
+ 'Water and waterfalls…': 'Wasser und Wasserfälle…',
+ 'Wear it': 'Anziehen',
+ 'Width in cells': 'Breite in Feldern',
+ 'With its pictures': 'Mit seinen Bildern',
+ 'before': 'vorher',
+ 'clear, like the sea': 'klar wie das Meer',
+ 'deep blue': 'tiefblau',
+ 'green swamp': 'grüner Sumpf',
+ 'lava red': 'lavarot',
+ 'moves': 'bewegt sich',
+ 'pond': 'Teich',
+ 'the last piece has to stay': 'das letzte Teil muss bleiben',
+ 'to the back': 'nach hinten',
+ 'to the front': 'nach vorne',
+ 'to the left': 'nach links',
+ 'to the right': 'nach rechts',
+ 'too many corners for one model': 'zu viele Ecken für ein Modell',
+ 'triangles': 'Dreiecke',
+ 'up': 'hoch',
+ 'violet magic': 'violette Magie',
+ 'waterfall': 'Wasserfall'})
+MSG.update({'Kept as model {}. Press Save to write the files.': 'Als Modell {} behalten. Drücke Speichern.',
+ 'The pond is there; {} cells under it are blocked now. Look at it in 3D, then press Save.': 'Der Teich ist '
+                                                                                             'da; {} Felder '
+                                                                                             'darunter sind '
+                                                                                             'jetzt '
+                                                                                             'gesperrt. Sieh '
+                                                                                             'ihn dir in 3D '
+                                                                                             'an, dann '
+                                                                                             'Speichern.',
+ '{} of {} pictures…': '{} von {} Bildern…',
+ '{} pictures are finer now. Look at the map in 3D, then press Save.': '{} Bilder sind jetzt feiner. Sieh '
+                                                                       'dir die Karte in 3D an, dann '
+                                                                       'Speichern.',
+ '{} pictures can become finer; the files grow by up to {} MB.': '{} Bilder können feiner werden; die '
+                                                                 'Dateien wachsen um bis zu {} MB.'})

@@ -822,6 +822,28 @@ def house_test():
             win.destroy()
 
 
+def workshop_test():
+    """Water on the open map, a model taken apart, finer textures."""
+    if getattr(app, "mp_scene", None) and app.mp_cells and app._model_files()[0]:
+        before = app.mp_scene.to_bytes()
+        win = app.open_water()
+        if win.go():
+            app.map_undo()
+            check("the pond is gone again", app.mp_scene.to_bytes() == before)
+        win.destroy()
+        app.open_finer().destroy()
+    ids = app.model_ids() if app._model_files()[0] else []
+    key = next((k for k in ids if (m := app.model_get(k)) is not None and m.objects), None)
+    win = app.open_model_workshop(key)
+    if key is not None:
+        was = win.st["edit"].to_bytes()
+        check("doubled", win.twice() and len(win.st["edit"].flat()) == len(app.model_get(key).objects) + 1)
+        win.back()
+        check("back", win.st["edit"].to_bytes() == was)
+    check("no such model", win.load(987654321) is False)
+    win.destroy()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1234,6 +1256,7 @@ step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
 step("house", house_test)
 step("team", team_test)
+step("workshop", workshop_test)
 step("event pack", event_pack_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:

@@ -12500,6 +12500,224 @@ MSG_PL.update({'Map {} is made: {} portals, {} pieces of furniture among the fav
  '{} is item {} and shows in {} poses. Press Save to write the files.': '{} to przedmiot {}, widoczny w {} '
                                                                         'pozach. Naciśnij Zapisz.'})
 
+PL.update({'A pond digs itself into the ground, gets the water picture of the game and blocks the cells under it. A waterfall stands with its foot on the ground and moves like those of the game. Undo takes all of it back at once.': 'Staw '
+                                                                                                                                                                                                                              'sam '
+                                                                                                                                                                                                                              'wkopuje '
+                                                                                                                                                                                                                              'się '
+                                                                                                                                                                                                                              'w '
+                                                                                                                                                                                                                              'ziemię, '
+                                                                                                                                                                                                                              'dostaje '
+                                                                                                                                                                                                                              'obrazek '
+                                                                                                                                                                                                                              'wody '
+                                                                                                                                                                                                                              'z '
+                                                                                                                                                                                                                              'gry '
+                                                                                                                                                                                                                              'i '
+                                                                                                                                                                                                                              'blokuje '
+                                                                                                                                                                                                                              'pola '
+                                                                                                                                                                                                                              'pod '
+                                                                                                                                                                                                                              'sobą. '
+                                                                                                                                                                                                                              'Wodospad '
+                                                                                                                                                                                                                              'stoi '
+                                                                                                                                                                                                                              'stopą '
+                                                                                                                                                                                                                              'na '
+                                                                                                                                                                                                                              'ziemi '
+                                                                                                                                                                                                                              'i '
+                                                                                                                                                                                                                              'płynie '
+                                                                                                                                                                                                                              'tak '
+                                                                                                                                                                                                                              'jak '
+                                                                                                                                                                                                                              'te '
+                                                                                                                                                                                                                              'z '
+                                                                                                                                                                                                                              'gry. '
+                                                                                                                                                                                                                              'Cofnij '
+                                                                                                                                                                                                                              'usuwa '
+                                                                                                                                                                                                                              'wszystko '
+                                                                                                                                                                                                                              'naraz.',
+ 'A workshop for 3D models: move, turn, enlarge, remove, double and paint pieces, join models': 'Warsztat '
+                                                                                                'modeli 3D: '
+                                                                                                'przesuwaj, '
+                                                                                                'obracaj, '
+                                                                                                'powiększaj, '
+                                                                                                'zdejmuj, '
+                                                                                                'powielaj i '
+                                                                                                'maluj '
+                                                                                                'części, '
+                                                                                                'łącz modele',
+ 'Another picture': 'Inny obrazek',
+ 'Change a 3D model': 'Zmień model 3D',
+ 'Change a 3D model (pieces, size, pictures)…': 'Zmień model 3D (części, rozmiar, obrazki)…',
+ 'Change it…': 'Zmień go…',
+ 'Change this piece': 'Zmień tę część',
+ 'Colour (pond)': 'Kolor (staw)',
+ 'Depth in cells (pond)': 'Długość w polach (staw)',
+ 'Double it': 'Powiel',
+ 'Every map that has this model shows the changed one then. Do it?': 'Każda mapa z tym modelem pokaże wtedy '
+                                                                     'zmieniony. Zrobić to?',
+ 'Every picture here is as large as the game has them.': 'Wszystkie obrazki są już tak duże, jak w grze '
+                                                         'można.',
+ 'Finer textures for a whole map': 'Lepsze tekstury dla całej mapy',
+ 'Finer textures for this map': 'Lepsze tekstury tej mapy',
+ 'Finer textures for this map…': 'Lepsze tekstury tej mapy…',
+ 'Height (waterfall)': 'Wysokość (wodospad)',
+ 'How deep the ground goes down (0 = not)': 'Jak głęboko opada ziemia (0 = wcale)',
+ 'How strong the water is, in %': 'Jak mocna jest woda, w %',
+ 'In place of the old one…': 'W miejsce starego…',
+ 'Join': 'Dołącz',
+ 'Join model number': 'Dołącz model numer',
+ 'Keep as a new model': 'Zachowaj jako nowy model',
+ 'Make them finer': 'Popraw je',
+ 'Middle, x (cell)': 'Środek, x (pole)',
+ 'Middle, y (cell)': 'Środek, y (pole)',
+ 'Move x': 'Przesuń x',
+ 'Nothing was changed.': 'Nic nie zmieniono.',
+ 'Own picture…': 'Własny obrazek…',
+ 'Pick from pictures…': 'Wybierz z obrazków…',
+ 'Picture for this piece': 'Obrazek dla tej części',
+ 'Pictures of the ground, houses and trees in twice the size, with clearer edges and smoother shades. No new detail appears that was not painted, but what is there looks less blurred from near. Pictures belong to models, so other maps with the same things get them, too. The files grow.': 'Obrazki '
+                                                                                                                                                                                                                                                                                                 'ziemi, '
+                                                                                                                                                                                                                                                                                                 'domów '
+                                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                                 'drzew '
+                                                                                                                                                                                                                                                                                                 'w '
+                                                                                                                                                                                                                                                                                                 'podwójnym '
+                                                                                                                                                                                                                                                                                                 'rozmiarze, '
+                                                                                                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                                                                                                 'wyraźniejszymi '
+                                                                                                                                                                                                                                                                                                 'krawędziami '
+                                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                                 'gładszymi '
+                                                                                                                                                                                                                                                                                                 'odcieniami. '
+                                                                                                                                                                                                                                                                                                 'Nie '
+                                                                                                                                                                                                                                                                                                 'pojawią '
+                                                                                                                                                                                                                                                                                                 'się '
+                                                                                                                                                                                                                                                                                                 'szczegóły, '
+                                                                                                                                                                                                                                                                                                 'których '
+                                                                                                                                                                                                                                                                                                 'nikt '
+                                                                                                                                                                                                                                                                                                 'nie '
+                                                                                                                                                                                                                                                                                                 'namalował, '
+                                                                                                                                                                                                                                                                                                 'ale '
+                                                                                                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                                                                                                 'bliska '
+                                                                                                                                                                                                                                                                                                 'całość '
+                                                                                                                                                                                                                                                                                                 'jest '
+                                                                                                                                                                                                                                                                                                 'mniej '
+                                                                                                                                                                                                                                                                                                 'rozmyta. '
+                                                                                                                                                                                                                                                                                                 'Obrazki '
+                                                                                                                                                                                                                                                                                                 'należą '
+                                                                                                                                                                                                                                                                                                 'do '
+                                                                                                                                                                                                                                                                                                 'modeli, '
+                                                                                                                                                                                                                                                                                                 'więc '
+                                                                                                                                                                                                                                                                                                 'inne '
+                                                                                                                                                                                                                                                                                                 'mapy '
+                                                                                                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                                                                                                 'tymi '
+                                                                                                                                                                                                                                                                                                 'samymi '
+                                                                                                                                                                                                                                                                                                 'rzeczami '
+                                                                                                                                                                                                                                                                                                 'też '
+                                                                                                                                                                                                                                                                                                 'je '
+                                                                                                                                                                                                                                                                                                 'dostaną. '
+                                                                                                                                                                                                                                                                                                 'Pliki '
+                                                                                                                                                                                                                                                                                                 'urosną.',
+ 'Ponds that dig themselves into the ground, and waterfalls': 'Stawy, które same wkopują się w ziemię, i '
+                                                              'wodospady',
+ 'Round shore (pond)': 'Okrągły brzeg (staw)',
+ 'Size in %': 'Rozmiar w %',
+ 'Texture number': 'Numer tekstury',
+ 'The copy stands in the same place - move it.': 'Kopia stoi w tym samym miejscu - przesuń ją.',
+ 'The joined model is marked - move it into place.': 'Dołączony model jest zaznaczony - przesuń go na '
+                                                     'miejsce.',
+ 'The water pictures of the game are not in this folder; the water will be of one colour.': 'W tym folderze '
+                                                                                            'nie ma obrazków '
+                                                                                            'wody z gry; '
+                                                                                            'woda będzie w '
+                                                                                            'jednym kolorze.',
+ 'The water runs (waterfall)': 'Woda płynie (wodospad)',
+ 'The waterfall is there. Move and turn it in the 3D map, then press Save.': 'Wodospad gotowy. Przesuń go i '
+                                                                             'obróć na mapie 3D, potem '
+                                                                             'naciśnij Zapisz.',
+ 'The whole model': 'Cały model',
+ 'There is no ground at that place.': 'W tym miejscu nie ma ziemi.',
+ 'There is no model with this number in the game folder.': 'W folderze gry nie ma modelu o tym numerze.',
+ 'There is no texture with this number in the game folder.': 'W folderze gry nie ma tekstury o tym numerze.',
+ 'This model has no pieces.': 'Ten model nie ma części.',
+ 'Turn (degrees)': 'Obrót (stopnie)',
+ 'Type the number of a model (or mark an object on the map first). Click a piece in the picture or in the list, then change it. Moving parts keep moving. Right mouse button or the arrow keys turn the view. Keep it as a new model, or put it in place of the old one on every map.': 'Wpisz '
+                                                                                                                                                                                                                                                                                        'numer '
+                                                                                                                                                                                                                                                                                        'modelu '
+                                                                                                                                                                                                                                                                                        '(albo '
+                                                                                                                                                                                                                                                                                        'najpierw '
+                                                                                                                                                                                                                                                                                        'zaznacz '
+                                                                                                                                                                                                                                                                                        'obiekt '
+                                                                                                                                                                                                                                                                                        'na '
+                                                                                                                                                                                                                                                                                        'mapie). '
+                                                                                                                                                                                                                                                                                        'Kliknij '
+                                                                                                                                                                                                                                                                                        'część '
+                                                                                                                                                                                                                                                                                        'na '
+                                                                                                                                                                                                                                                                                        'obrazku '
+                                                                                                                                                                                                                                                                                        'lub '
+                                                                                                                                                                                                                                                                                        'liście '
+                                                                                                                                                                                                                                                                                        'i '
+                                                                                                                                                                                                                                                                                        'zmień '
+                                                                                                                                                                                                                                                                                        'ją. '
+                                                                                                                                                                                                                                                                                        'Ruchome '
+                                                                                                                                                                                                                                                                                        'części '
+                                                                                                                                                                                                                                                                                        'dalej '
+                                                                                                                                                                                                                                                                                        'się '
+                                                                                                                                                                                                                                                                                        'ruszają. '
+                                                                                                                                                                                                                                                                                        'Prawy '
+                                                                                                                                                                                                                                                                                        'przycisk '
+                                                                                                                                                                                                                                                                                        'myszy '
+                                                                                                                                                                                                                                                                                        'lub '
+                                                                                                                                                                                                                                                                                        'strzałki '
+                                                                                                                                                                                                                                                                                        'obracają '
+                                                                                                                                                                                                                                                                                        'widok. '
+                                                                                                                                                                                                                                                                                        'Zachowaj '
+                                                                                                                                                                                                                                                                                        'jako '
+                                                                                                                                                                                                                                                                                        'nowy '
+                                                                                                                                                                                                                                                                                        'model '
+                                                                                                                                                                                                                                                                                        'albo '
+                                                                                                                                                                                                                                                                                        'wstaw '
+                                                                                                                                                                                                                                                                                        'w '
+                                                                                                                                                                                                                                                                                        'miejsce '
+                                                                                                                                                                                                                                                                                        'starego '
+                                                                                                                                                                                                                                                                                        'na '
+                                                                                                                                                                                                                                                                                        'wszystkich '
+                                                                                                                                                                                                                                                                                        'mapach.',
+ 'Water and waterfalls': 'Woda i wodospady',
+ 'Water and waterfalls…': 'Woda i wodospady…',
+ 'Wear it': 'Załóż',
+ 'Width in cells': 'Szerokość w polach',
+ 'With its pictures': 'Z obrazkami',
+ 'before': 'przed',
+ 'clear, like the sea': 'przezroczysta jak morze',
+ 'deep blue': 'głęboki błękit',
+ 'green swamp': 'zielone bagno',
+ 'lava red': 'czerwona jak lawa',
+ 'moves': 'rusza się',
+ 'pond': 'staw',
+ 'the last piece has to stay': 'ostatnia część musi zostać',
+ 'to the back': 'do tyłu',
+ 'to the front': 'do przodu',
+ 'to the left': 'w lewo',
+ 'to the right': 'w prawo',
+ 'too many corners for one model': 'za dużo wierzchołków jak na jeden model',
+ 'triangles': 'trójkąty',
+ 'up': 'w górę',
+ 'violet magic': 'fioletowa magia',
+ 'waterfall': 'wodospad'})
+MSG_PL.update({'Kept as model {}. Press Save to write the files.': 'Zachowano jako model {}. Naciśnij Zapisz.',
+ 'The pond is there; {} cells under it are blocked now. Look at it in 3D, then press Save.': 'Staw gotowy; '
+                                                                                             'zablokowane '
+                                                                                             'pola pod nim: '
+                                                                                             '{}. Obejrzyj '
+                                                                                             'go w 3D, potem '
+                                                                                             'naciśnij '
+                                                                                             'Zapisz.',
+ '{} of {} pictures…': 'Obrazek {} z {}…',
+ '{} pictures are finer now. Look at the map in 3D, then press Save.': 'Poprawione obrazki: {}. Obejrzyj '
+                                                                       'mapę w 3D, potem naciśnij Zapisz.',
+ '{} pictures can become finer; the files grow by up to {} MB.': 'Obrazki do poprawy: {}; pliki urosną '
+                                                                 'najwyżej o {} MB.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

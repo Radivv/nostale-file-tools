@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.70.0": ['Ponds that dig themselves into the ground, and waterfalls',
+               'A workshop for 3D models: move, turn, enlarge, remove, double and paint pieces, join models',
+               'Finer textures for a whole map'],
     "3.69.0": ['The inside of a house in one go: room, doors, furniture and somebody who lives there',
                'Clothes, hats and weapons in your colour as new items'],
     "3.68.0": ['Several people on one mod through a shared folder; you only decide about real clashes',

@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.70.0 (water, a workshop for 3D models):
+
+* **Water and waterfalls** – a pond digs itself into the ground, wears the water of the game in the colour you like and blocks the cells under it; a waterfall of any width and height. One Undo takes it back.
+* **Workshop for 3D models** – click a piece of a model and move, turn, enlarge, remove, double or paint it; put another model on it. Movements (a windmill, a boat) are kept. Checked on all 7,183 models of the game: what is not touched is written back to the byte.
+* **Finer textures** – the pictures of a map in twice the size, with clearer edges and smoother shades.
+
 New in 3.69.0 (houses inside, clothes in your colour):
 
 * **Inside of a house** – one of the game's rooms as a new map, joined to a door outside with two portals, with somebody who lives there and furniture of other rooms among your favourites.

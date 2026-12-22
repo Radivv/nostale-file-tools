@@ -14702,3 +14702,238 @@ MSG.update({'Map {} is made: {} portals, {} pieces of furniture among the favour
  'Painting {} pictures…': 'Peinture de {} images…',
  '{} is item {} and shows in {} poses. Press Save to write the files.': "{} est l'objet {} et apparaît dans "
                                                                         '{} poses. Appuyez sur Enregistrer.'})
+
+UI.update({'A pond digs itself into the ground, gets the water picture of the game and blocks the cells under it. A waterfall stands with its foot on the ground and moves like those of the game. Undo takes all of it back at once.': 'Un '
+                                                                                                                                                                                                                              'étang '
+                                                                                                                                                                                                                              'se '
+                                                                                                                                                                                                                              'creuse '
+                                                                                                                                                                                                                              'dans '
+                                                                                                                                                                                                                              'le '
+                                                                                                                                                                                                                              'sol, '
+                                                                                                                                                                                                                              'prend '
+                                                                                                                                                                                                                              "l'image "
+                                                                                                                                                                                                                              "d'eau "
+                                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                                              'jeu '
+                                                                                                                                                                                                                              'et '
+                                                                                                                                                                                                                              'bloque '
+                                                                                                                                                                                                                              'les '
+                                                                                                                                                                                                                              'cases '
+                                                                                                                                                                                                                              'dessous. '
+                                                                                                                                                                                                                              'Une '
+                                                                                                                                                                                                                              'cascade '
+                                                                                                                                                                                                                              'a '
+                                                                                                                                                                                                                              'le '
+                                                                                                                                                                                                                              'pied '
+                                                                                                                                                                                                                              'au '
+                                                                                                                                                                                                                              'sol '
+                                                                                                                                                                                                                              'et '
+                                                                                                                                                                                                                              'coule '
+                                                                                                                                                                                                                              'comme '
+                                                                                                                                                                                                                              'celles '
+                                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                                              'jeu. '
+                                                                                                                                                                                                                              'Annuler '
+                                                                                                                                                                                                                              'retire '
+                                                                                                                                                                                                                              'tout '
+                                                                                                                                                                                                                              "d'un "
+                                                                                                                                                                                                                              'coup.',
+ 'A workshop for 3D models: move, turn, enlarge, remove, double and paint pieces, join models': 'Un atelier '
+                                                                                                'de modèles '
+                                                                                                '3D : '
+                                                                                                'déplacer, '
+                                                                                                'tourner, '
+                                                                                                'agrandir, '
+                                                                                                'retirer, '
+                                                                                                'dupliquer, '
+                                                                                                'peindre des '
+                                                                                                'pièces, '
+                                                                                                'joindre des '
+                                                                                                'modèles',
+ 'Another picture': 'Une autre image',
+ 'Change a 3D model': 'Modifier un modèle 3D',
+ 'Change a 3D model (pieces, size, pictures)…': 'Modifier un modèle 3D (pièces, taille, images)…',
+ 'Change it…': 'Le modifier…',
+ 'Change this piece': 'Changer cette pièce',
+ 'Colour (pond)': 'Couleur (étang)',
+ 'Depth in cells (pond)': 'Profondeur en cases (étang)',
+ 'Double it': 'Dupliquer',
+ 'Every map that has this model shows the changed one then. Do it?': 'Toutes les cartes avec ce modèle '
+                                                                     'montreront alors le nouveau. Continuer '
+                                                                     '?',
+ 'Every picture here is as large as the game has them.': 'Toutes les images sont déjà à la taille maximale '
+                                                         'du jeu.',
+ 'Finer textures for a whole map': 'Textures plus fines pour une carte entière',
+ 'Finer textures for this map': 'Textures plus fines pour cette carte',
+ 'Finer textures for this map…': 'Textures plus fines pour cette carte…',
+ 'Height (waterfall)': 'Hauteur (cascade)',
+ 'How deep the ground goes down (0 = not)': 'Profondeur du creux (0 = aucun)',
+ 'How strong the water is, in %': "Intensité de l'eau, en %",
+ 'In place of the old one…': "À la place de l'ancien…",
+ 'Join': 'Joindre',
+ 'Join model number': 'Joindre le modèle numéro',
+ 'Keep as a new model': 'Garder comme nouveau modèle',
+ 'Make them finer': 'Les affiner',
+ 'Middle, x (cell)': 'Milieu, x (case)',
+ 'Middle, y (cell)': 'Milieu, y (case)',
+ 'Move x': 'Déplacer x',
+ 'Nothing was changed.': "Rien n'a été changé.",
+ 'Own picture…': 'Sa propre image…',
+ 'Pick from pictures…': 'Choisir parmi les images…',
+ 'Picture for this piece': 'Image pour cette pièce',
+ 'Pictures of the ground, houses and trees in twice the size, with clearer edges and smoother shades. No new detail appears that was not painted, but what is there looks less blurred from near. Pictures belong to models, so other maps with the same things get them, too. The files grow.': 'Images '
+                                                                                                                                                                                                                                                                                                 'du '
+                                                                                                                                                                                                                                                                                                 'sol, '
+                                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                                 'maisons '
+                                                                                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                                 'arbres '
+                                                                                                                                                                                                                                                                                                 'en '
+                                                                                                                                                                                                                                                                                                 'taille '
+                                                                                                                                                                                                                                                                                                 'double, '
+                                                                                                                                                                                                                                                                                                 'aux '
+                                                                                                                                                                                                                                                                                                 'bords '
+                                                                                                                                                                                                                                                                                                 'plus '
+                                                                                                                                                                                                                                                                                                 'nets '
+                                                                                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                                                                                 'aux '
+                                                                                                                                                                                                                                                                                                 'tons '
+                                                                                                                                                                                                                                                                                                 'plus '
+                                                                                                                                                                                                                                                                                                 'doux. '
+                                                                                                                                                                                                                                                                                                 'Aucun '
+                                                                                                                                                                                                                                                                                                 'détail '
+                                                                                                                                                                                                                                                                                                 'nouveau '
+                                                                                                                                                                                                                                                                                                 "n'apparaît, "
+                                                                                                                                                                                                                                                                                                 'mais '
+                                                                                                                                                                                                                                                                                                 "c'est "
+                                                                                                                                                                                                                                                                                                 'moins '
+                                                                                                                                                                                                                                                                                                 'flou '
+                                                                                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                                                                                 'près. '
+                                                                                                                                                                                                                                                                                                 'Les '
+                                                                                                                                                                                                                                                                                                 'images '
+                                                                                                                                                                                                                                                                                                 'appartiennent '
+                                                                                                                                                                                                                                                                                                 'aux '
+                                                                                                                                                                                                                                                                                                 'modèles '
+                                                                                                                                                                                                                                                                                                 ': '
+                                                                                                                                                                                                                                                                                                 'les '
+                                                                                                                                                                                                                                                                                                 'autres '
+                                                                                                                                                                                                                                                                                                 'cartes '
+                                                                                                                                                                                                                                                                                                 'les '
+                                                                                                                                                                                                                                                                                                 'reçoivent '
+                                                                                                                                                                                                                                                                                                 'aussi. '
+                                                                                                                                                                                                                                                                                                 'Les '
+                                                                                                                                                                                                                                                                                                 'fichiers '
+                                                                                                                                                                                                                                                                                                 'grossissent.',
+ 'Ponds that dig themselves into the ground, and waterfalls': 'Des étangs qui se creusent tout seuls, et des '
+                                                              'cascades',
+ 'Round shore (pond)': 'Bord arrondi (étang)',
+ 'Size in %': 'Taille en %',
+ 'Texture number': 'Numéro de texture',
+ 'The copy stands in the same place - move it.': 'La copie est au même endroit - déplacez-la.',
+ 'The joined model is marked - move it into place.': 'Le modèle joint est marqué - mettez-le en place.',
+ 'The water pictures of the game are not in this folder; the water will be of one colour.': 'Les images '
+                                                                                            "d'eau du jeu ne "
+                                                                                            'sont pas dans '
+                                                                                            'ce dossier ; '
+                                                                                            "l'eau sera "
+                                                                                            'unie.',
+ 'The water runs (waterfall)': "L'eau coule (cascade)",
+ 'The waterfall is there. Move and turn it in the 3D map, then press Save.': 'La cascade est là. Déplacez-la '
+                                                                             'et tournez-la en 3D, puis '
+                                                                             'Enregistrer.',
+ 'The whole model': 'Le modèle entier',
+ 'There is no ground at that place.': "Il n'y a pas de sol à cet endroit.",
+ 'There is no model with this number in the game folder.': 'Aucun modèle avec ce numéro dans le dossier du '
+                                                           'jeu.',
+ 'There is no texture with this number in the game folder.': 'Aucune texture avec ce numéro dans le dossier '
+                                                             'du jeu.',
+ 'This model has no pieces.': "Ce modèle n'a pas de pièces.",
+ 'Turn (degrees)': 'Tourner (degrés)',
+ 'Type the number of a model (or mark an object on the map first). Click a piece in the picture or in the list, then change it. Moving parts keep moving. Right mouse button or the arrow keys turn the view. Keep it as a new model, or put it in place of the old one on every map.': 'Tapez '
+                                                                                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                                                                                        'numéro '
+                                                                                                                                                                                                                                                                                        "d'un "
+                                                                                                                                                                                                                                                                                        'modèle '
+                                                                                                                                                                                                                                                                                        '(ou '
+                                                                                                                                                                                                                                                                                        'marquez '
+                                                                                                                                                                                                                                                                                        "d'abord "
+                                                                                                                                                                                                                                                                                        'un '
+                                                                                                                                                                                                                                                                                        'objet '
+                                                                                                                                                                                                                                                                                        'sur '
+                                                                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                                                                        'carte). '
+                                                                                                                                                                                                                                                                                        'Cliquez '
+                                                                                                                                                                                                                                                                                        'une '
+                                                                                                                                                                                                                                                                                        'pièce '
+                                                                                                                                                                                                                                                                                        'dans '
+                                                                                                                                                                                                                                                                                        "l'image "
+                                                                                                                                                                                                                                                                                        'ou '
+                                                                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                                                                        'liste, '
+                                                                                                                                                                                                                                                                                        'puis '
+                                                                                                                                                                                                                                                                                        'changez-la. '
+                                                                                                                                                                                                                                                                                        'Les '
+                                                                                                                                                                                                                                                                                        'parties '
+                                                                                                                                                                                                                                                                                        'mobiles '
+                                                                                                                                                                                                                                                                                        'continuent '
+                                                                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                                                                        'bouger. '
+                                                                                                                                                                                                                                                                                        'Bouton '
+                                                                                                                                                                                                                                                                                        'droit '
+                                                                                                                                                                                                                                                                                        'ou '
+                                                                                                                                                                                                                                                                                        'flèches '
+                                                                                                                                                                                                                                                                                        ': '
+                                                                                                                                                                                                                                                                                        'tourner '
+                                                                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                                                                        'vue. '
+                                                                                                                                                                                                                                                                                        'Gardez-le '
+                                                                                                                                                                                                                                                                                        'comme '
+                                                                                                                                                                                                                                                                                        'nouveau '
+                                                                                                                                                                                                                                                                                        'modèle '
+                                                                                                                                                                                                                                                                                        'ou '
+                                                                                                                                                                                                                                                                                        'à '
+                                                                                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                                                                                        'place '
+                                                                                                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                                                                                                        "l'ancien "
+                                                                                                                                                                                                                                                                                        'sur '
+                                                                                                                                                                                                                                                                                        'toutes '
+                                                                                                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                                                                                                        'cartes.',
+ 'Water and waterfalls': 'Eau et cascades',
+ 'Water and waterfalls…': 'Eau et cascades…',
+ 'Wear it': 'Appliquer',
+ 'Width in cells': 'Largeur en cases',
+ 'With its pictures': 'Avec ses images',
+ 'before': 'avant',
+ 'clear, like the sea': 'claire comme la mer',
+ 'deep blue': 'bleu profond',
+ 'green swamp': 'marais vert',
+ 'lava red': 'rouge lave',
+ 'moves': 'bouge',
+ 'pond': 'étang',
+ 'the last piece has to stay': 'la dernière pièce doit rester',
+ 'to the back': "vers l'arrière",
+ 'to the front': "vers l'avant",
+ 'to the left': 'vers la gauche',
+ 'to the right': 'vers la droite',
+ 'too many corners for one model': 'trop de sommets pour un seul modèle',
+ 'triangles': 'triangles',
+ 'up': 'haut',
+ 'violet magic': 'magie violette',
+ 'waterfall': 'cascade'})
+MSG.update({'Kept as model {}. Press Save to write the files.': 'Gardé comme modèle {}. Appuyez sur Enregistrer.',
+ 'The pond is there; {} cells under it are blocked now. Look at it in 3D, then press Save.': "L'étang est là "
+                                                                                             '; {} cases '
+                                                                                             'sont bloquées '
+                                                                                             'dessous. '
+                                                                                             'Regardez-le en '
+                                                                                             '3D, puis '
+                                                                                             'Enregistrer.',
+ '{} of {} pictures…': 'Image {} sur {}…',
+ '{} pictures are finer now. Look at the map in 3D, then press Save.': '{} images sont plus fines. Regardez '
+                                                                       'la carte en 3D, puis Enregistrer.',
+ '{} pictures can become finer; the files grow by up to {} MB.': '{} images peuvent être affinées ; les '
+                                                                 "fichiers grossissent d'au plus {} Mo."})

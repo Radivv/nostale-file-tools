@@ -156,6 +156,28 @@ def quick(w: int, h: int, px: bytes, nw: int, nh: int) -> tuple[int, int, bytes]
     return nw, nh, _flip(w, nw, px)
 
 
+_CLEAR = bytes(max(0, min(255, (v - 255) // 2)) for v in range(255 * 5))
+
+
+def finer(w: int, h: int, px: bytes) -> tuple[int, int, bytes]:
+    """Twice as large in both directions, with clear edges: for pictures that look blurred when seen from near."""
+    see = px[3::4]
+    solid = bytearray(px)
+    solid[3::4] = b"\xff" * (w * h)                          # the colour under see-through places counts too: the game mixes it into the edges
+    nw, nh, big = smooth(w, h, bytes(solid), w * 2, h * 2)
+    if see.count(255) != w * h:
+        cover = bytearray(b"\xff" * (w * h * 4))
+        for i in range(3):
+            cover[i::4] = see
+        big = bytearray(big)
+        big[3::4] = smooth(w, h, bytes(cover), nw, nh)[2][::4]
+        big = bytes(big)
+    _, _, soft = quick(*quick(nw, nh, big, w, h), nw, nh)
+    out = bytearray(_CLEAR[3 * a - b + 255] for a, b in zip(big, soft))         # what differs from its surroundings, half as much again
+    out[3::4] = big[3::4]
+    return nw, nh, bytes(out)
+
+
 def outline(w: int, h: int, px: bytes, color=(20, 14, 10)) -> tuple[int, int, bytes]:
     """A thin line around what is drawn, as most icons of the game have it (the picture grows by one pixel each side)."""
     W, H = w + 2, h + 2

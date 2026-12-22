@@ -234,6 +234,7 @@ class ModelMixin:
         self.button(bar, "Save PNG…", save_png, None, "Small.TButton").pack(side="right", padx=8)
         self.button(bar, "Pictures on the model…", lambda: self.open_model_pictures(key, win), None, "Small.TButton").pack(
             side="right")
+        self.button(bar, "Change it…", lambda: self.open_model_workshop(key), None, "Small.TButton").pack(side="right", padx=8)
         self.button(bar, "On which maps?", usage, None, "Small.TButton").pack(side="left")
         win.quick, win.full, win.save_png, win.save_obj, win.usage, win.texture = (
             quick, full, save_png, save_obj, usage, texture)
