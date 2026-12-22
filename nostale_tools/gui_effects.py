@@ -30,7 +30,7 @@ G = _Theme()
 
 
 class EffectsMixin:
-    EFFECT_TOOLS = [("Effects: play and change them…", "open_fx")]
+    EFFECT_TOOLS = [("Effects: play and change them…", "open_fx"), ("New effect out of pieces of others…", "open_fx_mix")]
 
     # ------------------------------------------------------------------ reading
     def effect_get(self, number: int):
@@ -201,6 +201,76 @@ class EffectsMixin:
         self._fx_users = None
         self.status.set(M(f"New effect {new} made from effect {number} - give it to a skill, then Save"))
         return new
+
+    def effect_mix(self, pieces: list[dict]) -> int:
+        """One new effect out of several: [{"id", "after" (ms), "size", "tempo", "hue", "layers": [places] or None}]. Returns its number."""
+        if not 1 <= len(pieces) <= 12:
+            raise ValueError("nothing to do")
+        for p in pieces:
+            if self.effect_get(p["id"]) is None:
+                raise ValueError(M(f"Effect {p['id']} is not in the game files or cannot be read."))
+        have = set(self._fx_numbers())
+        new = max((n for n in have if n < 60000), default=0) + 1
+        layers, first = [], None
+        for p in pieces:
+            self.effect_make(p["id"], p.get("hue", 0), 1, 1, p.get("size", 1), p.get("tempo", 1), new=new)     # pictures in another colour get numbers of their own
+            fx = self.effect_get(new)
+            first = first or fx
+            pick = p.get("layers")
+            for i, x in enumerate(fx.layers):
+                if pick is None or i in pick:
+                    x.start = max(0, x.start) + round(p.get("after", 0))
+                    layers.append(x)
+        if not layers:
+            raise ValueError(T("Nothing is left of these pieces."))
+        first.layers = layers[:250]
+        self.big_put("NSeffData.NOS", {new: first.to_bytes()}, f"new effect {new} out of {len(pieces)} pieces")
+        self._fx_users = None
+        return new
+
+    def open_fx_mix(self):
+        if not os.path.isfile(self.gpath("NSeffData.NOS")) or not os.path.isfile(self.gpath("NStgeData.NOS")):
+            messagebox.showinfo("Effects", "The effect files (NSeffData, NStgeData, NStpeData00 to 07) are not in the game folder.")
+            return None
+        rows = [(f"{k}{i}", f"{T('Piece')} {i + 1}: {T(word)}", start, None) for i in range(4) for k, word, start in (
+            ("id", "effect number", ""), ("after", "starts after (milliseconds)", 0), ("size", "size ×", 1), ("hue", "turn the colours (degrees)", 0), ("part", "only these layers (empty = all)", ""))]
+        win = self._form("New effect out of pieces of others", "For example the flash of one skill, half a second later the explosion of another in blue. The number of an effect stands in the "
+                         "effect window; its layers are counted there from 1. Then give the new effect to a skill in the same window.", rows, "900x860")
+        for i in range(4):
+            def hint(*_, i=i):
+                t = win.v[f"id{i}"].get().strip()
+                fx = self.effect_get(int(t)) if t.isdigit() else None
+                who = [n for _, n in self.effect_users().get(int(t), [])][:2] if fx else []
+                win.hint[f"id{i}"].configure(text=(M(f"{len(fx.layers)} layers, {fx.length() / 1000:.1f} s") + ("  ·  " + ", ".join(who) if who else "")) if fx else T("not in the game") if t else "")
+            win.v[f"id{i}"].trace_add("write", hint)
+
+        def go():
+            pieces = []
+            for i in range(4):
+                if not win.v[f"id{i}"].get().strip():
+                    continue
+                n = {k: self._num(win, f"{k}{i}", d, whole=k == "id") for k, d in (("id", None), ("after", 0), ("size", 1), ("hue", 0))}
+                part = win.v[f"part{i}"].get().strip()
+                if None in n.values() or not .05 <= n["size"] <= 20 or not 0 <= n["after"] <= 20000 or part and not re.fullmatch(r"[\d ,;]+", part):
+                    win.out.configure(text=M(f"Piece {i + 1} has a number that cannot be used."), fg=G.RED)
+                    return None
+                pieces.append(dict(n, layers=[int(x) - 1 for x in re.findall(r"\d+", part)] if part else None))
+            if not pieces:
+                win.out.configure(text=T("Give at least one effect."), fg=G.RED)
+                return None
+            try:
+                new = self.effect_mix(pieces)
+            except ValueError as e:
+                win.out.configure(text=str(e), fg=G.RED)
+                return None
+            win.out.configure(text=M(f"This is effect {new} now. It plays in the effect window; give it to a skill there, then press Save."), fg=G.GREEN)
+            self.open_fx(new)
+            return new
+        self.button(win.bar, "Make and play it", go, "ok", "Accent.TButton").pack(side="right")
+        self.button(win.bar, "Find effects…", lambda: self.open_fx(), None, "Small.TButton").pack(side="right", padx=8)
+        self.button(win.bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        win.go = go
+        return win
 
     def _fx_shape_copy(self, key: int, swap: dict[int, int]) -> int:
         """A copy of a shape with other pictures; returns its number."""

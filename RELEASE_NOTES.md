@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.65.0 (own specialist cards, your login picture):
+
+* **Own specialist card** – made from any card of the game: own number and name, its looks in another colour (the skin stays), and copies of all its skills with icons and effects in the same colour.
+* **New effects out of pieces** – up to four effects or single layers of them, each with its own start, size and colour.
+* **Login, loading and other big pictures** – sorted by where they appear; your picture is fitted by itself, and one button puts it on the login in every window size.
+* **How strong is this item** – a chart of everything for the same place and class.
+
 New in 3.64.0 (own pets, the tree of skills):
 
 * **Own pets and partners** – pick one to begin with, give it a name, the looks of any monster, stars and strength; the item that gives it is made too.

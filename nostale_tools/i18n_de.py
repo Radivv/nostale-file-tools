@@ -12749,3 +12749,221 @@ MSG.update({'{} is monster {}, the item that gives it is {}. Press Save to write
                                                                                    'keinen Gegenstand, gib '
                                                                                    'es über deinen Server.',
  '{} skills, {} of them on the skill bar': '{} Fähigkeiten, {} davon in der Leiste'})
+
+UI.update({'A new card made from one of the game: own number, own name, its looks in another colour, and copies of all its skills that you can change without touching the old card. The server has to know new cards; NosCore reads them from the game data.': 'Eine '
+                                                                                                                                                                                                                                                      'neue '
+                                                                                                                                                                                                                                                      'Karte '
+                                                                                                                                                                                                                                                      'aus '
+                                                                                                                                                                                                                                                      'einer '
+                                                                                                                                                                                                                                                      'des '
+                                                                                                                                                                                                                                                      'Spiels: '
+                                                                                                                                                                                                                                                      'eigene '
+                                                                                                                                                                                                                                                      'Nummer, '
+                                                                                                                                                                                                                                                      'eigener '
+                                                                                                                                                                                                                                                      'Name, '
+                                                                                                                                                                                                                                                      'Aussehen '
+                                                                                                                                                                                                                                                      'in '
+                                                                                                                                                                                                                                                      'anderer '
+                                                                                                                                                                                                                                                      'Farbe '
+                                                                                                                                                                                                                                                      'und '
+                                                                                                                                                                                                                                                      'Kopien '
+                                                                                                                                                                                                                                                      'aller '
+                                                                                                                                                                                                                                                      'Fähigkeiten, '
+                                                                                                                                                                                                                                                      'die '
+                                                                                                                                                                                                                                                      'du '
+                                                                                                                                                                                                                                                      'ändern '
+                                                                                                                                                                                                                                                      'kannst, '
+                                                                                                                                                                                                                                                      'ohne '
+                                                                                                                                                                                                                                                      'die '
+                                                                                                                                                                                                                                                      'alte '
+                                                                                                                                                                                                                                                      'anzufassen. '
+                                                                                                                                                                                                                                                      'Der '
+                                                                                                                                                                                                                                                      'Server '
+                                                                                                                                                                                                                                                      'muss '
+                                                                                                                                                                                                                                                      'sie '
+                                                                                                                                                                                                                                                      'kennen; '
+                                                                                                                                                                                                                                                      'NosCore '
+                                                                                                                                                                                                                                                      'liest '
+                                                                                                                                                                                                                                                      'sie '
+                                                                                                                                                                                                                                                      'aus '
+                                                                                                                                                                                                                                                      'den '
+                                                                                                                                                                                                                                                      'Spieldaten.',
+ 'Arena': 'Arena',
+ 'Choosing a character': 'Charakterauswahl',
+ 'Click a picture, then put your own in its place. Any size will do: it is brought to the size of the game, what sticks out is cut off evenly. Pictures of windows and buttons hold many small parts - save them, paint over them and put them back.': 'Klicke '
+                                                                                                                                                                                                                                                       'ein '
+                                                                                                                                                                                                                                                       'Bild '
+                                                                                                                                                                                                                                                       'an '
+                                                                                                                                                                                                                                                       'und '
+                                                                                                                                                                                                                                                       'setze '
+                                                                                                                                                                                                                                                       'dein '
+                                                                                                                                                                                                                                                       'eigenes '
+                                                                                                                                                                                                                                                       'ein. '
+                                                                                                                                                                                                                                                       'Jede '
+                                                                                                                                                                                                                                                       'Größe '
+                                                                                                                                                                                                                                                       'geht: '
+                                                                                                                                                                                                                                                       'Es '
+                                                                                                                                                                                                                                                       'wird '
+                                                                                                                                                                                                                                                       'angepasst, '
+                                                                                                                                                                                                                                                       'Überstehendes '
+                                                                                                                                                                                                                                                       'gleichmäßig '
+                                                                                                                                                                                                                                                       'abgeschnitten. '
+                                                                                                                                                                                                                                                       'Bilder '
+                                                                                                                                                                                                                                                       'von '
+                                                                                                                                                                                                                                                       'Fenstern '
+                                                                                                                                                                                                                                                       'und '
+                                                                                                                                                                                                                                                       'Knöpfen '
+                                                                                                                                                                                                                                                       'haben '
+                                                                                                                                                                                                                                                       'viele '
+                                                                                                                                                                                                                                                       'kleine '
+                                                                                                                                                                                                                                                       'Teile '
+                                                                                                                                                                                                                                                       '- '
+                                                                                                                                                                                                                                                       'speichern, '
+                                                                                                                                                                                                                                                       'übermalen, '
+                                                                                                                                                                                                                                                       'zurücksetzen.',
+ 'Every dot is an item for the same place and class. Yours is the large one. Upgrades, rarity and effects are not counted.': 'Jeder '
+                                                                                                                             'Punkt '
+                                                                                                                             'ist '
+                                                                                                                             'ein '
+                                                                                                                             'Gegenstand '
+                                                                                                                             'für '
+                                                                                                                             'denselben '
+                                                                                                                             'Platz '
+                                                                                                                             'und '
+                                                                                                                             'dieselbe '
+                                                                                                                             'Klasse. '
+                                                                                                                             'Deiner '
+                                                                                                                             'ist '
+                                                                                                                             'der '
+                                                                                                                             'große. '
+                                                                                                                             'Upgrades, '
+                                                                                                                             'Seltenheit '
+                                                                                                                             'und '
+                                                                                                                             'Effekte '
+                                                                                                                             'zählen '
+                                                                                                                             'nicht.',
+ 'Find effects…': 'Effekte suchen…',
+ 'For example the flash of one skill, half a second later the explosion of another in blue. The number of an effect stands in the effect window; its layers are counted there from 1. Then give the new effect to a skill in the same window.': 'Zum '
+                                                                                                                                                                                                                                                'Beispiel '
+                                                                                                                                                                                                                                                'der '
+                                                                                                                                                                                                                                                'Blitz '
+                                                                                                                                                                                                                                                'einer '
+                                                                                                                                                                                                                                                'Fähigkeit '
+                                                                                                                                                                                                                                                'und '
+                                                                                                                                                                                                                                                'eine '
+                                                                                                                                                                                                                                                'halbe '
+                                                                                                                                                                                                                                                'Sekunde '
+                                                                                                                                                                                                                                                'später '
+                                                                                                                                                                                                                                                'die '
+                                                                                                                                                                                                                                                'Explosion '
+                                                                                                                                                                                                                                                'einer '
+                                                                                                                                                                                                                                                'anderen '
+                                                                                                                                                                                                                                                'in '
+                                                                                                                                                                                                                                                'Blau. '
+                                                                                                                                                                                                                                                'Die '
+                                                                                                                                                                                                                                                'Nummer '
+                                                                                                                                                                                                                                                'steht '
+                                                                                                                                                                                                                                                'im '
+                                                                                                                                                                                                                                                'Effektfenster; '
+                                                                                                                                                                                                                                                'Ebenen '
+                                                                                                                                                                                                                                                'zählen '
+                                                                                                                                                                                                                                                'dort '
+                                                                                                                                                                                                                                                'ab '
+                                                                                                                                                                                                                                                '1. '
+                                                                                                                                                                                                                                                'Gib '
+                                                                                                                                                                                                                                                'den '
+                                                                                                                                                                                                                                                'neuen '
+                                                                                                                                                                                                                                                'Effekt '
+                                                                                                                                                                                                                                                'dort '
+                                                                                                                                                                                                                                                'einer '
+                                                                                                                                                                                                                                                'Fähigkeit.',
+ 'Give at least one effect.': 'Gib mindestens einen Effekt an.',
+ 'Give the new card a name.': 'Gib der neuen Karte einen Namen.',
+ 'How colourful': 'Wie farbig',
+ 'How strong an item is among the others, on a chart': 'Wie stark ein Gegenstand unter anderen ist, im '
+                                                       'Diagramm',
+ 'How strong is this item among the others': 'Wie stark ist dieser Gegenstand unter den anderen',
+ 'How strong is this item among the others…': 'Wie stark ist dieser Gegenstand unter den anderen…',
+ 'Leave the skin as it is': 'Haut unverändert lassen',
+ 'Loading and story': 'Laden und Geschichte',
+ 'Login and start': 'Anmeldung und Start',
+ 'Login, loading and other big pictures': 'Anmeldung, Laden und andere große Bilder',
+ 'Login, loading and other big pictures…': 'Anmeldung, Laden und andere große Bilder…',
+ 'Made from': 'Gemacht aus',
+ 'Make and play it': 'Erstellen und abspielen',
+ 'Make the card': 'Karte erstellen',
+ 'Map of the world': 'Weltkarte',
+ 'Minigames': 'Minispiele',
+ 'My picture for the login in every size…': 'Mein Anmeldebild in jeder Größe…',
+ 'Name of the new card': 'Name der neuen Karte',
+ 'New colour for its looks': 'Neue Farbe für das Aussehen',
+ 'New effect out of pieces of others': 'Neuer Effekt aus Teilen anderer',
+ 'New effect out of pieces of others…': 'Neuer Effekt aus Teilen anderer…',
+ 'New effects out of pieces of others': 'Neue Effekte aus Teilen anderer',
+ 'Nothing is left of these pieces.': 'Von diesen Teilen bleibt nichts übrig.',
+ 'Others': 'Andere',
+ 'Own specialist card': 'Eigene Spezialistenkarte',
+ 'Own specialist cards: looks, icons, effects and skills in your colour': 'Eigene Spezialistenkarten: '
+                                                                          'Aussehen, Icons, Effekte und '
+                                                                          'Fähigkeiten in deiner Farbe',
+ 'Own specialist card…': 'Eigene Spezialistenkarte…',
+ 'Painting the looks of the card… this can take a minute.': 'Das Aussehen wird gemalt… das kann eine Minute '
+                                                            'dauern.',
+ 'Painting the skills…': 'Fähigkeiten werden gemalt…',
+ 'People who talk': 'Sprechende Figuren',
+ 'Pick a weapon, armour or piece of clothing with values.': 'Wähle eine Waffe, Rüstung oder Kleidung mit '
+                                                            'Werten.',
+ 'Piece': 'Teil',
+ 'Point at a dot to see which item it is; click it to compare that one.': 'Zeige auf einen Punkt, um den '
+                                                                          'Gegenstand zu sehen; klicke, um '
+                                                                          'ihn zu vergleichen.',
+ 'Put my picture here…': 'Mein Bild hier einsetzen…',
+ 'Save as PNG…': 'Als PNG speichern…',
+ 'Specialist cards': 'Spezialistenkarten',
+ 'The files NS4BbData.NOS and NStpuData… are not in the game folder.': 'Die Dateien NS4BbData.NOS und '
+                                                                       'NStpuData… sind nicht im '
+                                                                       'Spielordner.',
+ 'The pictures of this card are not in the game folder.': 'Die Bilder dieser Karte sind nicht im '
+                                                          'Spielordner.',
+ 'The same colour for its skills: icons and effects': 'Dieselbe Farbe für die Fähigkeiten: Icons und Effekte',
+ 'There is no free number for another specialist card.': 'Es gibt keine freie Nummer für eine weitere Karte.',
+ 'There is no specialist card with skills in this game.': 'In diesem Spiel gibt es keine Karte mit '
+                                                          'Fähigkeiten.',
+ 'Turn the colours': 'Farben drehen',
+ 'Windows and buttons': 'Fenster und Knöpfe',
+ 'Your picture': 'Dein Bild',
+ 'Your picture for the login, the loading screens and the portraits': 'Dein Bild für Anmeldung, '
+                                                                      'Ladebildschirme und Porträts',
+ 'average damage': 'durchschnittlicher Schaden',
+ 'average defence': 'durchschnittliche Verteidigung',
+ 'effect number': 'Effektnummer',
+ 'not in the game': 'nicht im Spiel',
+ 'only these layers (empty = all)': 'nur diese Ebenen (leer = alle)',
+ 'size ×': 'Größe ×',
+ 'starts after (milliseconds)': 'beginnt nach (Millisekunden)',
+ 'turn the colours (degrees)': 'Farben drehen (Grad)'})
+MSG.update({'Piece {} has a number that cannot be used.': 'Teil {} hat eine unbrauchbare Zahl.',
+ 'This is effect {} now. It plays in the effect window; give it to a skill there, then press Save.': 'Das '
+                                                                                                     'ist '
+                                                                                                     'jetzt '
+                                                                                                     'Effekt '
+                                                                                                     '{}. Er '
+                                                                                                     'spielt '
+                                                                                                     'im '
+                                                                                                     'Effektfenster; '
+                                                                                                     'gib '
+                                                                                                     'ihn '
+                                                                                                     'dort '
+                                                                                                     'einer '
+                                                                                                     'Fähigkeit, '
+                                                                                                     'dann '
+                                                                                                     'Speichern.',
+ 'place {} of {} items within 5 levels': 'Platz {} von {} Gegenständen im Umkreis von 5 Stufen',
+ '{} is item {} with {} own skills and {} looks. Press Save to write the files.': '{} ist Gegenstand {} mit '
+                                                                                  '{} eigenen Fähigkeiten '
+                                                                                  'und {} Bildern. Drücke '
+                                                                                  'Speichern.',
+ '{} layers, {} s': '{} Ebenen, {} s',
+ '{} login pictures are yours now. Press Save to write the file.': '{} Anmeldebilder sind jetzt deine. '
+                                                                   'Drücke Speichern.',
+ '{} times the usual one': '{}-mal der übliche'})

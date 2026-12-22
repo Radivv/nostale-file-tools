@@ -11582,6 +11582,227 @@ MSG_PL.update({'{} is monster {}, the item that gives it is {}. Press Save to wr
                                                                                    'przez serwer.',
  '{} skills, {} of them on the skill bar': 'umiejętności: {}, w tym na pasku: {}'})
 
+PL.update({'A new card made from one of the game: own number, own name, its looks in another colour, and copies of all its skills that you can change without touching the old card. The server has to know new cards; NosCore reads them from the game data.': 'Nowa '
+                                                                                                                                                                                                                                                      'karta '
+                                                                                                                                                                                                                                                      'zrobiona '
+                                                                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                                                                      'tej '
+                                                                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                                                                      'gry: '
+                                                                                                                                                                                                                                                      'własny '
+                                                                                                                                                                                                                                                      'numer, '
+                                                                                                                                                                                                                                                      'własna '
+                                                                                                                                                                                                                                                      'nazwa, '
+                                                                                                                                                                                                                                                      'wygląd '
+                                                                                                                                                                                                                                                      'w '
+                                                                                                                                                                                                                                                      'innym '
+                                                                                                                                                                                                                                                      'kolorze '
+                                                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                                                      'kopie '
+                                                                                                                                                                                                                                                      'wszystkich '
+                                                                                                                                                                                                                                                      'umiejętności, '
+                                                                                                                                                                                                                                                      'które '
+                                                                                                                                                                                                                                                      'zmienisz '
+                                                                                                                                                                                                                                                      'bez '
+                                                                                                                                                                                                                                                      'ruszania '
+                                                                                                                                                                                                                                                      'starej '
+                                                                                                                                                                                                                                                      'karty. '
+                                                                                                                                                                                                                                                      'Serwer '
+                                                                                                                                                                                                                                                      'musi '
+                                                                                                                                                                                                                                                      'znać '
+                                                                                                                                                                                                                                                      'nową '
+                                                                                                                                                                                                                                                      'kartę; '
+                                                                                                                                                                                                                                                      'NosCore '
+                                                                                                                                                                                                                                                      'czyta '
+                                                                                                                                                                                                                                                      'je '
+                                                                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                                                                      'danych '
+                                                                                                                                                                                                                                                      'gry.',
+ 'Arena': 'Arena',
+ 'Choosing a character': 'Wybór postaci',
+ 'Click a picture, then put your own in its place. Any size will do: it is brought to the size of the game, what sticks out is cut off evenly. Pictures of windows and buttons hold many small parts - save them, paint over them and put them back.': 'Kliknij '
+                                                                                                                                                                                                                                                       'obrazek '
+                                                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                                                       'wstaw '
+                                                                                                                                                                                                                                                       'swój '
+                                                                                                                                                                                                                                                       'w '
+                                                                                                                                                                                                                                                       'jego '
+                                                                                                                                                                                                                                                       'miejsce. '
+                                                                                                                                                                                                                                                       'Rozmiar '
+                                                                                                                                                                                                                                                       'dowolny: '
+                                                                                                                                                                                                                                                       'program '
+                                                                                                                                                                                                                                                       'dopasuje '
+                                                                                                                                                                                                                                                       'go '
+                                                                                                                                                                                                                                                       'do '
+                                                                                                                                                                                                                                                       'gry '
+                                                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                                                       'równo '
+                                                                                                                                                                                                                                                       'obetnie '
+                                                                                                                                                                                                                                                       'to, '
+                                                                                                                                                                                                                                                       'co '
+                                                                                                                                                                                                                                                       'wystaje. '
+                                                                                                                                                                                                                                                       'Obrazki '
+                                                                                                                                                                                                                                                       'okien '
+                                                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                                                       'przycisków '
+                                                                                                                                                                                                                                                       'mają '
+                                                                                                                                                                                                                                                       'wiele '
+                                                                                                                                                                                                                                                       'małych '
+                                                                                                                                                                                                                                                       'części '
+                                                                                                                                                                                                                                                       '- '
+                                                                                                                                                                                                                                                       'zapisz '
+                                                                                                                                                                                                                                                       'je, '
+                                                                                                                                                                                                                                                       'przemaluj '
+                                                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                                                       'wstaw '
+                                                                                                                                                                                                                                                       'z '
+                                                                                                                                                                                                                                                       'powrotem.',
+ 'Every dot is an item for the same place and class. Yours is the large one. Upgrades, rarity and effects are not counted.': 'Każda '
+                                                                                                                             'kropka '
+                                                                                                                             'to '
+                                                                                                                             'przedmiot '
+                                                                                                                             'w '
+                                                                                                                             'to '
+                                                                                                                             'samo '
+                                                                                                                             'miejsce '
+                                                                                                                             'i '
+                                                                                                                             'dla '
+                                                                                                                             'tej '
+                                                                                                                             'samej '
+                                                                                                                             'klasy. '
+                                                                                                                             'Twój '
+                                                                                                                             'to '
+                                                                                                                             'ta '
+                                                                                                                             'duża. '
+                                                                                                                             'Ulepszenia, '
+                                                                                                                             'rzadkość '
+                                                                                                                             'i '
+                                                                                                                             'efekty '
+                                                                                                                             'się '
+                                                                                                                             'nie '
+                                                                                                                             'liczą.',
+ 'Find effects…': 'Szukaj efektów…',
+ 'For example the flash of one skill, half a second later the explosion of another in blue. The number of an effect stands in the effect window; its layers are counted there from 1. Then give the new effect to a skill in the same window.': 'Na '
+                                                                                                                                                                                                                                                'przykład '
+                                                                                                                                                                                                                                                'błysk '
+                                                                                                                                                                                                                                                'jednej '
+                                                                                                                                                                                                                                                'umiejętności, '
+                                                                                                                                                                                                                                                'a '
+                                                                                                                                                                                                                                                'pół '
+                                                                                                                                                                                                                                                'sekundy '
+                                                                                                                                                                                                                                                'później '
+                                                                                                                                                                                                                                                'wybuch '
+                                                                                                                                                                                                                                                'innej '
+                                                                                                                                                                                                                                                'na '
+                                                                                                                                                                                                                                                'niebiesko. '
+                                                                                                                                                                                                                                                'Numer '
+                                                                                                                                                                                                                                                'efektu '
+                                                                                                                                                                                                                                                'widać '
+                                                                                                                                                                                                                                                'w '
+                                                                                                                                                                                                                                                'oknie '
+                                                                                                                                                                                                                                                'efektów; '
+                                                                                                                                                                                                                                                'warstwy '
+                                                                                                                                                                                                                                                'liczą '
+                                                                                                                                                                                                                                                'się '
+                                                                                                                                                                                                                                                'tam '
+                                                                                                                                                                                                                                                'od '
+                                                                                                                                                                                                                                                '1. '
+                                                                                                                                                                                                                                                'Potem '
+                                                                                                                                                                                                                                                'w '
+                                                                                                                                                                                                                                                'tym '
+                                                                                                                                                                                                                                                'samym '
+                                                                                                                                                                                                                                                'oknie '
+                                                                                                                                                                                                                                                'daj '
+                                                                                                                                                                                                                                                'nowy '
+                                                                                                                                                                                                                                                'efekt '
+                                                                                                                                                                                                                                                'umiejętności.',
+ 'Give at least one effect.': 'Podaj przynajmniej jeden efekt.',
+ 'Give the new card a name.': 'Nadaj nowej karcie nazwę.',
+ 'How colourful': 'Nasycenie',
+ 'How strong an item is among the others, on a chart': 'Jak mocny jest przedmiot na tle innych, na wykresie',
+ 'How strong is this item among the others': 'Jak mocny jest ten przedmiot na tle innych',
+ 'How strong is this item among the others…': 'Jak mocny jest ten przedmiot na tle innych…',
+ 'Leave the skin as it is': 'Zostaw kolor skóry',
+ 'Loading and story': 'Ładowanie i fabuła',
+ 'Login and start': 'Logowanie i start',
+ 'Login, loading and other big pictures': 'Logowanie, ładowanie i inne duże obrazki',
+ 'Login, loading and other big pictures…': 'Logowanie, ładowanie i inne duże obrazki…',
+ 'Made from': 'Zrobiona z',
+ 'Make and play it': 'Zrób i odtwórz',
+ 'Make the card': 'Zrób kartę',
+ 'Map of the world': 'Mapa świata',
+ 'Minigames': 'Minigry',
+ 'My picture for the login in every size…': 'Mój obrazek logowania we wszystkich rozmiarach…',
+ 'Name of the new card': 'Nazwa nowej karty',
+ 'New colour for its looks': 'Nowy kolor wyglądu',
+ 'New effect out of pieces of others': 'Nowy efekt z kawałków innych',
+ 'New effect out of pieces of others…': 'Nowy efekt z kawałków innych…',
+ 'New effects out of pieces of others': 'Nowe efekty z kawałków innych',
+ 'Nothing is left of these pieces.': 'Z tych kawałków nic nie zostało.',
+ 'Others': 'Inne',
+ 'Own specialist card': 'Własna karta specjalisty',
+ 'Own specialist cards: looks, icons, effects and skills in your colour': 'Własne karty specjalisty: wygląd, '
+                                                                          'ikony, efekty i umiejętności w '
+                                                                          'Twoim kolorze',
+ 'Own specialist card…': 'Własna karta specjalisty…',
+ 'Painting the looks of the card… this can take a minute.': 'Maluję wygląd karty… to może potrwać minutę.',
+ 'Painting the skills…': 'Maluję umiejętności…',
+ 'People who talk': 'Postacie, które mówią',
+ 'Pick a weapon, armour or piece of clothing with values.': 'Wybierz broń, zbroję albo ubranie z '
+                                                            'wartościami.',
+ 'Piece': 'Kawałek',
+ 'Point at a dot to see which item it is; click it to compare that one.': 'Najedź na kropkę, żeby zobaczyć, '
+                                                                          'co to; kliknij, żeby porównać '
+                                                                          'tamten.',
+ 'Put my picture here…': 'Wstaw tu mój obrazek…',
+ 'Save as PNG…': 'Zapisz jako PNG…',
+ 'Specialist cards': 'Karty specjalisty',
+ 'The files NS4BbData.NOS and NStpuData… are not in the game folder.': 'W folderze gry nie ma plików '
+                                                                       'NS4BbData.NOS ani NStpuData…',
+ 'The pictures of this card are not in the game folder.': 'Obrazków tej karty nie ma w folderze gry.',
+ 'The same colour for its skills: icons and effects': 'Ten sam kolor dla umiejętności: ikony i efekty',
+ 'There is no free number for another specialist card.': 'Nie ma wolnego numeru na kolejną kartę '
+                                                         'specjalisty.',
+ 'There is no specialist card with skills in this game.': 'W tej grze nie ma karty specjalisty z '
+                                                          'umiejętnościami.',
+ 'Turn the colours': 'Obróć kolory',
+ 'Windows and buttons': 'Okna i przyciski',
+ 'Your picture': 'Twój obrazek',
+ 'Your picture for the login, the loading screens and the portraits': 'Twój obrazek na logowaniu, ekranach '
+                                                                      'ładowania i portretach',
+ 'average damage': 'średnie obrażenia',
+ 'average defence': 'średnia obrona',
+ 'effect number': 'numer efektu',
+ 'not in the game': 'nie ma w grze',
+ 'only these layers (empty = all)': 'tylko te warstwy (puste = wszystkie)',
+ 'size ×': 'rozmiar ×',
+ 'starts after (milliseconds)': 'zaczyna się po (milisekundy)',
+ 'turn the colours (degrees)': 'obrót kolorów (stopnie)'})
+MSG_PL.update({'Piece {} has a number that cannot be used.': 'Kawałek {} ma liczbę, której nie da się użyć.',
+ 'This is effect {} now. It plays in the effect window; give it to a skill there, then press Save.': 'To '
+                                                                                                     'teraz '
+                                                                                                     'efekt '
+                                                                                                     '{}. '
+                                                                                                     'Odtwarza '
+                                                                                                     'się w '
+                                                                                                     'oknie '
+                                                                                                     'efektów; '
+                                                                                                     'daj go '
+                                                                                                     'tam '
+                                                                                                     'umiejętności, '
+                                                                                                     'potem '
+                                                                                                     'naciśnij '
+                                                                                                     'Zapisz.',
+ 'place {} of {} items within 5 levels': 'miejsce {} z {} przedmiotów w zasięgu 5 poziomów',
+ '{} is item {} with {} own skills and {} looks. Press Save to write the files.': '{} to przedmiot {}, '
+                                                                                  'własne umiejętności: {}, '
+                                                                                  'wyglądy: {}. Naciśnij '
+                                                                                  'Zapisz.',
+ '{} layers, {} s': 'warstwy: {}, {} s',
+ '{} login pictures are yours now. Press Save to write the file.': 'Podmienione obrazki logowania: {}. '
+                                                                   'Naciśnij Zapisz.',
+ '{} times the usual one': '{} razy tyle, co zwykły'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

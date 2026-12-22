@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.64.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.65.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -384,7 +384,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 208. ✅ ⭐ Przymierzalnia podczas edycji.
 209. ✅ Kreator zestawu na poziom.
-210. Wykres siły na tle innych.
+210. ✅ Wykres siły na tle innych.
 211. Wędkowanie, gotowanie, rzemiosło.
 212. Sklep za monety.
 213. 🔴 Bonusy zestawów i runy.
@@ -419,11 +419,11 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 228. ✅ ⭐ Zmiana na jednej klatce przechodzi na pozostałe.
 229. Wierzchowce, fryzury, kolory włosów.
-230. Własne karty specjalisty z wyglądem i efektami.
-231. Okna gry z własnymi grafikami.
-232. Ekran logowania, ładowania, kursor.
+230. ✅ Własne karty specjalisty z wyglądem i efektami.
+231. ✅ Okna gry z własnymi grafikami.
+232. ✅ Ekran logowania, ładowania, kursor.
 233. ✅ Motyw interfejsu jednym kliknięciem.
-234. Efekty z gotowych kawałków.
+234. ✅ Efekty z gotowych kawałków.
 235. 🔴 Lepsza jakość tekstur.
 236. Edycja modelu 3D w programie.
 

@@ -116,6 +116,46 @@ def smooth(w: int, h: int, px: bytes, nw: int, nh: int) -> tuple[int, int, bytes
     return nw, nh, bytes(out)
 
 
+_SHARE = [(bytes(v * f // 32 for v in range(256)), bytes(-(-v * (32 - f) // 32) for v in range(256))) for f in range(33)]
+
+
+def _rows(w: int, h: int, px: bytes, nh: int) -> bytes:
+    """Another height: every new row is a mix of the two old ones around it."""
+    n = w * 4
+    rows, out = [px[y * n:(y + 1) * n] for y in range(h)], []
+    for y in range(nh):
+        c = max(0.0, min(h - 1.0, (y + .5) * h / nh - .5))
+        a = int(c)
+        f = round((1 - (c - a)) * 32)
+        if f == 32 or a + 1 >= h:
+            out.append(rows[a])
+            continue
+        ta, tb = _SHARE[f]
+        out.append((int.from_bytes(rows[a].translate(ta), "little") + int.from_bytes(rows[a + 1].translate(tb), "little")).to_bytes(n, "little"))
+    return b"".join(out)
+
+
+def _flip(w: int, h: int, px: bytes) -> bytes:
+    import array
+    a = array.array("I", px)
+    out = array.array("I")
+    for x in range(w):
+        out.extend(a[x::w])
+    return out.tobytes()
+
+
+def quick(w: int, h: int, px: bytes, nw: int, nh: int) -> tuple[int, int, bytes]:
+    """Any size for big pictures without transparency, much faster than smooth()."""
+    while h >= 2 * nh:                                       # halves first, or lines between the picked rows would be lost
+        px, h = _rows(w, h - h % 2, px[:w * (h - h % 2) * 4], h // 2), h // 2
+    px = _rows(w, h, px, nh)
+    px, w, h = _flip(w, nh, px), nh, w                       # now the columns are rows
+    while h >= 2 * nw:
+        px, h = _rows(w, h - h % 2, px[:w * (h - h % 2) * 4], h // 2), h // 2
+    px = _rows(w, h, px, nw)
+    return nw, nh, _flip(w, nw, px)
+
+
 def outline(w: int, h: int, px: bytes, color=(20, 14, 10)) -> tuple[int, int, bytes]:
     """A thin line around what is drawn, as most icons of the game have it (the picture grows by one pixel each side)."""
     W, H = w + 2, h + 2

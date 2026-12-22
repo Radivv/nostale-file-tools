@@ -26,7 +26,8 @@ G = _Theme()
 
 class BalanceMixin:
     BALANCE_TOOLS = [("Strength of all monsters on one chart…", "open_all_balance"), ("A group against a boss…", "open_group_fight"),
-                     ("Whole set of equipment for a level…", "open_level_set"), ("Can the story be finished?…", "open_story_check")]
+                     ("Whole set of equipment for a level…", "open_level_set"), ("Can the story be finished?…", "open_story_check"),
+                     ("How strong is this item among the others…", "open_item_chart")]
 
     # ------------------------------------------------------------------ 217
     def open_all_balance(self):
@@ -268,6 +269,69 @@ class BalanceMixin:
         self.button(win.bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
         fill()
         win.fill, win.go, win.tree, win.st = fill, go, tree, st
+        return win
+
+    # ------------------------------------------------------------------ 210
+    def item_peers(self, item: int) -> tuple[str, list[tuple[int, int, float]]]:
+        """(what is compared, [(item, level, strength)]) for everything worn in the same place by the same class."""
+        everything, me = self._all_shown("item"), self._shown("item", item)
+        if not me or not me.get("slot") or me.get("type_id") not in (0, 1, 2, 3):
+            return "", []
+        power = (("damage_min", "damage_max") if me.get("damage_max") else ("close_defence", "distance_defence", "magic_defence"))
+        mine = set(me.get("classes", ["all"]))
+        out = []
+        for v, it in everything.items():
+            if it.get("slot") == me["slot"] and it.get("heroic") == me.get("heroic") and (mine & set(it.get("classes", ["all"])) or "all" in mine):
+                p = sum(float(it.get(k) or 0) for k in power) / len(power)
+                if p > 0:
+                    out.append((int(v), int(it.get("level") or 0), p))
+        return ("average damage" if me.get("damage_max") else "average defence"), out
+
+    def open_item_chart(self, item: int | None = None):
+        if not self._need_db():
+            return None
+        win = self._form("How strong is this item among the others", "Every dot is an item for the same place and class. Yours is the large one. Upgrades, rarity and effects are not counted.",
+                         (("item", "Item number", item or self._picked("item", "20"), None),), "980x700")
+        cv = tk.Canvas(win.box, bg=G.PANEL, highlightthickness=0, height=300)
+        cv.pack(fill="both", expand=True)
+        say = tk.Label(win.box, bg=G.BG, fg=G.DIM, font=(G.UI, 9), anchor="w", text=T("Point at a dot to see which item it is; click it to compare that one."))
+        say.pack(fill="x", pady=4)
+        st = {"rows": [], "place": None}
+
+        def draw(*_):
+            cv.delete("all")
+            t = win.v["item"].get().strip()
+            what, rows = self.item_peers(int(t)) if t.isdigit() else ("", [])
+            st["rows"], me = rows, next((r for r in rows if str(r[0]) == t), None)
+            if not me:
+                win.out.configure(text=T("Pick a weapon, armour or piece of clothing with values.") if t else "", fg=G.DIM)
+                return
+            w, h = max(cv.winfo_width(), 700), max(cv.winfo_height(), 260)
+            top, high = max(r[2] for r in rows) * 1.06, max(max(r[1] for r in rows), 1)
+            px, py = lambda lv: 56 + lv / high * (w - 76), lambda p: h - 26 - p / top * (h - 44)  # noqa: E731
+            for i in range(5):
+                y = py(top * i / 4)
+                cv.create_line(52, y, w - 10, y, fill=G.LINE)
+                cv.create_text(48, y, text=f"{top * i / 4:,.0f}", anchor="e", fill=G.DIM, font=(G.UI, 8))
+            for lv in range(0, high + 1, 10):
+                cv.create_text(px(lv), h - 12, text=str(lv), fill=G.DIM, font=(G.UI, 8))
+            for v, lv, p in sorted(rows, key=lambda r: r is me):
+                r = 7 if v == me[0] else 3
+                i = cv.create_oval(px(lv) - r, py(p) - r, px(lv) + r, py(p) + r, fill=G.ACCENT if r == 7 else "#7cc4ff", outline=G.TEXT if r == 7 else "")
+                cv.tag_bind(i, "<Enter>", lambda _e, v=v, lv=lv, p=p: say.configure(fg=G.TEXT, text=f"{self._iname(v)} #{v}  ·  {T('level')} {lv}  ·  {p:,.0f}"))
+                cv.tag_bind(i, "<Button-1>", lambda _e, v=v: win.v["item"].set(str(v)))
+            near = sorted(r[2] for r in rows if abs(r[1] - me[1]) <= 5)
+            place = sum(1 for p in near if p > me[2]) + 1
+            st["place"] = (place, len(near))
+            win.out.configure(fg=G.TEXT, text=f"{T(what)}: {me[2]:,.0f}   ·   " + M(f"place {place} of {len(near)} items within 5 levels") + "   ·   " +
+                              M(f"{me[2] / near[len(near) // 2]:.2f} times the usual one"))
+        self._name_hint(win, "item", self._iname)
+        win.v["item"].trace_add("write", draw)
+        cv.bind("<Configure>", draw)
+        self.button(win.bar, "Edit…", lambda: win.v["item"].get().strip().isdigit() and self.open_editor("item", win.v["item"].get().strip()), None, "Small.TButton").pack(side="right")
+        self.button(win.bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        draw()
+        win.draw, win.st = draw, st
         return win
 
     # ------------------------------------------------------------------ 226

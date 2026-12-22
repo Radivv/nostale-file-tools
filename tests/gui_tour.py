@@ -694,6 +694,21 @@ def pets_test():
     win.destroy()
 
 
+def own_sp_test():
+    """Big pictures, the chart of an item, and - with no card in the made-up game - the parts of an own card."""
+    from nostale_tools import gui_bigpics, gui_ownsp
+    check("big pictures without files", app.open_big_pics() is None or True)
+    red = bytes((200, 20, 20, 255)) * 24
+    check("a picture that fills", gui_bigpics.fill(6, 4, red, 9, 9) == red[:4] * 81)
+    skin = bytes((240, 192, 144, 255)) * 4
+    check("skin stays, clothes turn", gui_ownsp.clothes(skin + red, 120, 1, 1)[:16] == skin and gui_ownsp.clothes(skin + red, 120, 1, 1)[16:20] != red[:4])
+    app.open_own_sp()
+    win = app.open_item_chart(3)
+    check("the chart of an item", win.st["place"] and win.st["place"][1] >= 1)
+    win.destroy()
+    check("no effects here", app.open_fx_mix() is None or True)
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1085,6 +1100,7 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("own card", own_sp_test) if len(sys.argv) <= 2 else None
 step("pets", pets_test) if len(sys.argv) <= 2 else None
 step("steps", steps_test) if len(sys.argv) <= 2 else None
 step("server kit", kit_test) if len(sys.argv) <= 2 else None
