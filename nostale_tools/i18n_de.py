@@ -14491,3 +14491,175 @@ UI.update({'Change the size': 'Größe ändern',
                                                                                                                                                                                                                                            '.bak.',
  'the point has to lie in the picture, 0 to 31': 'der Punkt muss im Bild liegen, 0 bis 31'})
 MSG.update({'{} pictures saved': '{} Bilder gespeichert'})
+
+UI.update({'A board with your own picture on the open map: a logo of your server, a notice, an arrow. A GIF moves in the game (up to 12 of its pictures are taken). See-through parts of a PNG stay see-through. The sign is drawn without the light of the map, so it is bright at night as well.': 'Eine '
+                                                                                                                                                                                                                                                                                           'Tafel '
+                                                                                                                                                                                                                                                                                           'mit '
+                                                                                                                                                                                                                                                                                           'deinem '
+                                                                                                                                                                                                                                                                                           'Bild '
+                                                                                                                                                                                                                                                                                           'auf '
+                                                                                                                                                                                                                                                                                           'der '
+                                                                                                                                                                                                                                                                                           'offenen '
+                                                                                                                                                                                                                                                                                           'Karte: '
+                                                                                                                                                                                                                                                                                           'Logo '
+                                                                                                                                                                                                                                                                                           'deines '
+                                                                                                                                                                                                                                                                                           'Servers, '
+                                                                                                                                                                                                                                                                                           'ein '
+                                                                                                                                                                                                                                                                                           'Hinweis, '
+                                                                                                                                                                                                                                                                                           'ein '
+                                                                                                                                                                                                                                                                                           'Pfeil. '
+                                                                                                                                                                                                                                                                                           'Ein '
+                                                                                                                                                                                                                                                                                           'GIF '
+                                                                                                                                                                                                                                                                                           'bewegt '
+                                                                                                                                                                                                                                                                                           'sich '
+                                                                                                                                                                                                                                                                                           'im '
+                                                                                                                                                                                                                                                                                           'Spiel '
+                                                                                                                                                                                                                                                                                           '(bis '
+                                                                                                                                                                                                                                                                                           'zu '
+                                                                                                                                                                                                                                                                                           '12 '
+                                                                                                                                                                                                                                                                                           'seiner '
+                                                                                                                                                                                                                                                                                           'Bilder). '
+                                                                                                                                                                                                                                                                                           'Durchsichtige '
+                                                                                                                                                                                                                                                                                           'Teile '
+                                                                                                                                                                                                                                                                                           'eines '
+                                                                                                                                                                                                                                                                                           'PNG '
+                                                                                                                                                                                                                                                                                           'bleiben '
+                                                                                                                                                                                                                                                                                           'durchsichtig. '
+                                                                                                                                                                                                                                                                                           'Das '
+                                                                                                                                                                                                                                                                                           'Schild '
+                                                                                                                                                                                                                                                                                           'wird '
+                                                                                                                                                                                                                                                                                           'ohne '
+                                                                                                                                                                                                                                                                                           'das '
+                                                                                                                                                                                                                                                                                           'Licht '
+                                                                                                                                                                                                                                                                                           'der '
+                                                                                                                                                                                                                                                                                           'Karte '
+                                                                                                                                                                                                                                                                                           'gezeichnet, '
+                                                                                                                                                                                                                                                                                           'es '
+                                                                                                                                                                                                                                                                                           'ist '
+                                                                                                                                                                                                                                                                                           'also '
+                                                                                                                                                                                                                                                                                           'auch '
+                                                                                                                                                                                                                                                                                           'nachts '
+                                                                                                                                                                                                                                                                                           'hell.',
+ 'All of this is copied from the maps of the game itself, so it looks and moves as there - and it stays: players see it in the game. Undo takes each step back at once.': 'All '
+                                                                                                                                                                          'das '
+                                                                                                                                                                          'ist '
+                                                                                                                                                                          'von '
+                                                                                                                                                                          'den '
+                                                                                                                                                                          'Karten '
+                                                                                                                                                                          'des '
+                                                                                                                                                                          'Spiels '
+                                                                                                                                                                          'kopiert, '
+                                                                                                                                                                          'sieht '
+                                                                                                                                                                          'also '
+                                                                                                                                                                          'aus '
+                                                                                                                                                                          'und '
+                                                                                                                                                                          'bewegt '
+                                                                                                                                                                          'sich '
+                                                                                                                                                                          'wie '
+                                                                                                                                                                          'dort '
+                                                                                                                                                                          '- '
+                                                                                                                                                                          'und '
+                                                                                                                                                                          'es '
+                                                                                                                                                                          'bleibt: '
+                                                                                                                                                                          'Spieler '
+                                                                                                                                                                          'sehen '
+                                                                                                                                                                          'es '
+                                                                                                                                                                          'im '
+                                                                                                                                                                          'Spiel. '
+                                                                                                                                                                          'Rückgängig '
+                                                                                                                                                                          'nimmt '
+                                                                                                                                                                          'jeden '
+                                                                                                                                                                          'Schritt '
+                                                                                                                                                                          'auf '
+                                                                                                                                                                          'einmal '
+                                                                                                                                                                          'zurück.',
+ 'At a place': 'An einem Ort',
+ 'At the picked things of the map': 'Bei den gewählten Dingen der Karte',
+ 'Camp fires, blue fire, smoke and lights at any place or at picked things': 'Lagerfeuer, blaues Feuer, '
+                                                                             'Rauch und Lichter an jedem Ort '
+                                                                             'oder bei gewählten Dingen',
+ 'Cell x': 'Feld x',
+ 'Cell y': 'Feld y',
+ 'Choose a picture first.': 'Wähle zuerst ein Bild.',
+ 'Choose a picture…': 'Bild wählen…',
+ 'Colour of the light (click)': 'Farbe des Lichts (klicken)',
+ 'Higher by (units)': 'Höher um (Einheiten)',
+ "How thick, in % of the game's own": 'Wie dicht, in % des Spiels',
+ 'In the air': 'In der Luft',
+ 'It looks': 'Es schaut',
+ 'Let it fall on the whole map': 'Auf die ganze Karte fallen lassen',
+ 'Lower edge above the ground': 'Unterkante über dem Boden',
+ 'One round of a GIF in seconds (0 = as it comes)': 'Eine Runde eines GIF in Sekunden (0 = wie es kommt)',
+ 'Pick things on the map first.': 'Wähle zuerst Dinge auf der Karte.',
+ 'Picture (PNG, BMP or GIF)': 'Bild (PNG, BMP oder GIF)',
+ 'Picture for the sign': 'Bild für das Schild',
+ 'Put it at the place': 'An den Ort setzen',
+ 'Put the sign up': 'Schild aufstellen',
+ 'Sign or screen with your picture': 'Schild oder Bildschirm mit deinem Bild',
+ 'Sign or screen with your picture (also a moving GIF)…': 'Schild oder Bildschirm mit deinem Bild (auch '
+                                                          'bewegtes GIF)…',
+ 'Signs with your own picture on a map: a server logo, a notice - a GIF moves in the game': 'Schilder mit '
+                                                                                            'eigenem Bild '
+                                                                                            'auf einer '
+                                                                                            'Karte: '
+                                                                                            'Serverlogo, '
+                                                                                            'Hinweis - ein '
+                                                                                            'GIF bewegt sich '
+                                                                                            'im Spiel',
+ "Snow, sparkles and bubbles over any map, or taken away - copied from the game's own maps, so players see them": 'Schnee, '
+                                                                                                                  'Funken '
+                                                                                                                  'und '
+                                                                                                                  'Blasen '
+                                                                                                                  'über '
+                                                                                                                  'jeder '
+                                                                                                                  'Karte, '
+                                                                                                                  'oder '
+                                                                                                                  'entfernt '
+                                                                                                                  '- '
+                                                                                                                  'von '
+                                                                                                                  'den '
+                                                                                                                  'Karten '
+                                                                                                                  'des '
+                                                                                                                  'Spiels '
+                                                                                                                  'kopiert, '
+                                                                                                                  'Spieler '
+                                                                                                                  'sehen '
+                                                                                                                  'sie',
+ 'Snow, sparkles, fire and lights': 'Schnee, Funken, Feuer und Lichter',
+ 'Snow, sparkles, fire and lights on this map…': 'Schnee, Funken, Feuer und Lichter auf dieser Karte…',
+ 'Take it away from this map': 'Von dieser Karte entfernen',
+ 'The 3D map turns fire, smoke and glows to the camera, as the game does': 'Die 3D-Karte dreht Feuer, Rauch '
+                                                                           'und Schein zur Kamera, wie das '
+                                                                           'Spiel',
+ 'The game files have no map with this; it cannot be copied from there.': 'Die Spieldateien haben keine '
+                                                                          'Karte damit; es kann nicht von '
+                                                                          'dort kopiert werden.',
+ 'The picture could not be used:': 'Das Bild konnte nicht verwendet werden:',
+ 'There is no picture in this file.': 'In dieser Datei ist kein Bild.',
+ 'There is none of it on this map.': 'Auf dieser Karte gibt es das nicht.',
+ 'This BMP cannot be read - save it as PNG.': 'Dieses BMP kann nicht gelesen werden - speichere es als PNG.',
+ 'Width in units (2 cells each)': 'Breite in Einheiten (je 2 Felder)',
+ 'blue fire': 'blaues Feuer',
+ 'bubbles': 'Blasen',
+ 'camp fire': 'Lagerfeuer',
+ 'cell y': 'Feld y',
+ 'fire': 'Feuer',
+ 'glow in the air': 'Schein in der Luft',
+ 'light on the ground': 'Licht auf dem Boden',
+ 'or at cell x': 'oder auf Feld x',
+ 'smoke': 'Rauch',
+ 'snow': 'Schnee',
+ 'sparkles': 'Funken'})
+MSG.update({'Done at {} places. Look at it in 3D, then press Save.': 'An {} Orten erledigt. Sieh es in 3D an, dann '
+                                                          'drücke Speichern.',
+ 'On this map now: {}': 'Jetzt auf dieser Karte: {}',
+ 'The sign stands, with {} pictures. Move and turn it in the 3D map, then press Save.': 'Das Schild steht, '
+                                                                                        'mit {} Bildern. '
+                                                                                        'Verschiebe und '
+                                                                                        'drehe es in der '
+                                                                                        '3D-Karte, dann '
+                                                                                        'drücke Speichern.',
+ '{} pieces are on the map now. Look at it in 3D, then press Save.': '{} Stück sind jetzt auf der Karte. '
+                                                                     'Sieh es in 3D an, dann drücke '
+                                                                     'Speichern.',
+ '{} pieces taken away.': '{} Stück entfernt.'})

@@ -1,0 +1,28 @@
+"""What the sky tools copy from the game, and the board of a sign. No window here, so it can be tested alone."""
+from __future__ import annotations
+
+from . import modelmake
+
+# kind: (models, which of maps.EXTRA3 has to be what, a map of the game that has it)
+AIR = {"snow": ((3746,), {1: (4, 2)}, 1), "sparkles": ((16778171, 16778172), {1: (19,)}, 1), "bubbles": ((3367,), {1: (6, 18, 9, 4)}, 124)}
+SPOT = {"fire": ((16777707,), {2: (3,)}, 53), "blue fire": ((16777707,), {2: (4,)}, 20), "smoke": ((16779023,), {6: (1,)}, 179),
+        "glow in the air": ((16778077,), {6: (1,)}, 29), "light on the ground": ((16777343,), {6: (0,), 1: (-1,), 2: (-1,)}, 6)}
+CAMP = ("light on the ground", "fire", "smoke")
+SIGN_STILL = [-1, -1, -1, 65535, 770, 771, 0]
+WAYS = ("to the front", "to the right", "to the back", "to the left")
+
+
+def fits(scene, node, spec) -> bool:
+    keys, want, _ = spec
+    return node.kind == 3 and scene.model_key(node) in keys and all(node.extra3[i] in v for i, v in want.items())
+
+
+def sign_mesh(w: float, h: float, post: float) -> modelmake.Mesh:
+    """A board that stands upright and looks to +z, its lower edge `post` above 0; the picture is on both sides."""
+    mesh = modelmake.Mesh()
+    mesh.materials["water"] = {"color": (255, 255, 255)}
+    for face, n in ((1, (0.0, 0.0, 1.0)), (-1, (0.0, 0.0, -1.0))):
+        c = lambda x, y, u, v: ((x * face, y, 0.0), (u, v), n)  # noqa: E731, B023
+        a, b, d, e = c(-w / 2, post + h, 0.0, 0.0), c(w / 2, post + h, 1.0, 0.0), c(w / 2, post, 1.0, 1.0), c(-w / 2, post, 0.0, 1.0)
+        mesh.tris += [("water", (a, e, d) if face > 0 else (a, d, e)), ("water", (a, d, b) if face > 0 else (a, b, d))]
+    return mesh

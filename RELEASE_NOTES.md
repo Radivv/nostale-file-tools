@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.74.0 (snow, fire and signs):
+
+- **Snow, sparkles and bubbles over any map** - or taken away from a map that has them (the Christmas snow of NosVille, for example). They are copies of what the game has on its own maps, as thick as there or thicker, so players see them in the game.
+- **Camp fires, blue fire, smoke and lights** at a cell or at every picked thing, in any size; lights in any colour.
+- **A sign or a screen with your own picture**: a server logo, a notice, an arrow. See-through parts stay see-through; a GIF moves in the game (up to 12 of its pictures).
+- The 3D map turns fire, smoke and glows to the camera as the game does, and shows the first picture of such a thing when moving parts are switched off.
+
 New in 3.73.0 (mouse cursors):
 
 - **The mouse cursors of the game** (inside `NostaleClientX.exe`): all ten, the four moving ones play in the window. Give one your own picture, set the point that clicks, turn the colours of all, or save them as PNG. The program keeps its size, the old one stays as `.bak`.

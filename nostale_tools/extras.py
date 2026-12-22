@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.74.0": ["Snow, sparkles and bubbles over any map, or taken away - copied from the game's own maps, so players see them",
+               'Camp fires, blue fire, smoke and lights at any place or at picked things',
+               'Signs with your own picture on a map: a server logo, a notice - a GIF moves in the game',
+               'The 3D map turns fire, smoke and glows to the camera, as the game does'],
     "3.73.0": ['Mouse cursors of the game: own pictures or other colours, the moving ones too'],
     "3.72.0": ['Bring maps to life: let water flow, lights glow and pictures change, with the 95 animations of the game or your own',
                'The 3D map now moves what the game moves: falling snow, waterfalls, lamps',

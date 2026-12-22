@@ -903,6 +903,37 @@ def cursor_test():
     app.update_dirty_bar()
 
 
+def sky_test():
+    """Snow, fire and a sign. The made-up game has no snow to copy: the window has to say so, not to break."""
+    if not getattr(app, "mp_scene", None) or not app.mp_cells:
+        return
+    before = app.mp_scene.to_bytes()
+    win = app.open_sky()
+    check("the window for snow and fire", win is not None)
+    n = win.fall()
+    check("snow, or the reason why not", n > 0 or bool(win.out.cget("text")))
+    win.put()
+    check("fire, or the reason why not", bool(win.out.cget("text")))
+    win.clear()
+    win.destroy()
+    path = os.path.join(tempfile.mkdtemp(), "sign.gif")
+    from nostale_tools import gif
+    with open(path, "wb") as f:
+        f.write(gif.encode(8, 8, [bytes((200, 40, 40, 255)) * 64, bytes((40, 200, 40, 255)) * 64]))
+    win = app.open_sign()
+    win.v["file"].set(path)
+    res = win.go()
+    check("a sign, or the reason why not", res is not None or bool(win.out.cget("text")))
+    if res:
+        check("two pictures that change", len(res["textures"]) == 2 and res["moves"] >= 0)
+    win.destroy()
+    for _ in range(12):
+        if app.mp_scene.to_bytes() == before or not app.mp_undo:
+            break
+        app.map_undo()
+    check("the map is as before", app.mp_scene.to_bytes() == before)
+
+
 def ai_test():
     """An icon and a furnished map from made-up answers of the AI, one wrong answer first; and planting."""
     def say(*answers):
@@ -1352,6 +1383,7 @@ step("event pack", event_pack_test)
 step("small tables", line_table_test)
 step("living maps", living_test)
 step("cursors", cursor_test)
+step("snow, fire, signs", sky_test)
 step("AI pictures", ai_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:

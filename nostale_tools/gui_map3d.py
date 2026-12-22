@@ -136,13 +136,24 @@ class Map3DMixin:
         self._m3_ids = out
         return out
 
+    def m3_faced(self, rows: list) -> list:
+        """Rows of things that always look at the camera get the turn that lays their picture upright."""
+        book = self.__dict__.setdefault("_m3_faces", {})
+        for r in rows:
+            if len(r) > 17:
+                if r[1] not in book:
+                    m = self.model_get(r[1])
+                    book[r[1]] = models.face_quat(m) if m is not None else None
+                r[17] = book[r[1]]
+        return rows
+
     def m3_scene(self) -> dict:
         if not getattr(self, "mp_scene", None):
             raise ValueError(T("Load the maps and open a map first."))
         objs = self._m3_objects()
         sc = self.mp_scene
         info = map3d.scene_info(sc, self.mp_cells)
-        info["objects"] = [map3d.obj_row(i, sc, t[0]) for i, t in objs.items()]
+        info["objects"] = self.m3_faced([map3d.obj_row(i, sc, t[0]) for i, t in objs.items()])
         info["anims"] = self.map_anims(objs)
         info["name"] = f"{self._map_name(self.mp_id) or T('map')}  #{self.mp_id}"
         shapes = {}
@@ -549,7 +560,7 @@ class Map3DMixin:
         self._map_obj_to_panel()
         now = self._m3_objects()
         those = {id(t[0]) for t in (new or sel)}
-        rows = [map3d.obj_row(i, sc, t[0]) for i, t in now.items() if id(t[0]) in those]
+        rows = self.m3_faced([map3d.obj_row(i, sc, t[0]) for i, t in now.items() if id(t[0]) in those])
         gone = [i for i in d.get("ids", []) if i not in now]
         return dict(self.m3_state(), changed=rows, gone=gone, added=bool(new), fresh=getattr(self, "_m3_news", {}))
 

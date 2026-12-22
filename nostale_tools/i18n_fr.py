@@ -15545,3 +15545,178 @@ UI.update({'Change the size': 'Changer la taille',
                                                                                                                                                                                                                                            '.bak.',
  'the point has to lie in the picture, 0 to 31': "le point doit être dans l'image, de 0 à 31"})
 MSG.update({'{} pictures saved': '{} images enregistrées'})
+
+UI.update({'A board with your own picture on the open map: a logo of your server, a notice, an arrow. A GIF moves in the game (up to 12 of its pictures are taken). See-through parts of a PNG stay see-through. The sign is drawn without the light of the map, so it is bright at night as well.': 'Un '
+                                                                                                                                                                                                                                                                                           'panneau '
+                                                                                                                                                                                                                                                                                           'avec '
+                                                                                                                                                                                                                                                                                           'votre '
+                                                                                                                                                                                                                                                                                           'image '
+                                                                                                                                                                                                                                                                                           'sur '
+                                                                                                                                                                                                                                                                                           'la '
+                                                                                                                                                                                                                                                                                           'carte '
+                                                                                                                                                                                                                                                                                           'ouverte '
+                                                                                                                                                                                                                                                                                           ': '
+                                                                                                                                                                                                                                                                                           'logo '
+                                                                                                                                                                                                                                                                                           'du '
+                                                                                                                                                                                                                                                                                           'serveur, '
+                                                                                                                                                                                                                                                                                           'annonce, '
+                                                                                                                                                                                                                                                                                           'flèche. '
+                                                                                                                                                                                                                                                                                           'Un '
+                                                                                                                                                                                                                                                                                           'GIF '
+                                                                                                                                                                                                                                                                                           'bouge '
+                                                                                                                                                                                                                                                                                           'en '
+                                                                                                                                                                                                                                                                                           'jeu '
+                                                                                                                                                                                                                                                                                           "(jusqu'à "
+                                                                                                                                                                                                                                                                                           '12 '
+                                                                                                                                                                                                                                                                                           'de '
+                                                                                                                                                                                                                                                                                           'ses '
+                                                                                                                                                                                                                                                                                           'images). '
+                                                                                                                                                                                                                                                                                           'Les '
+                                                                                                                                                                                                                                                                                           'parties '
+                                                                                                                                                                                                                                                                                           'transparentes '
+                                                                                                                                                                                                                                                                                           "d'un "
+                                                                                                                                                                                                                                                                                           'PNG '
+                                                                                                                                                                                                                                                                                           'le '
+                                                                                                                                                                                                                                                                                           'restent. '
+                                                                                                                                                                                                                                                                                           'Le '
+                                                                                                                                                                                                                                                                                           'panneau '
+                                                                                                                                                                                                                                                                                           'est '
+                                                                                                                                                                                                                                                                                           'dessiné '
+                                                                                                                                                                                                                                                                                           'sans '
+                                                                                                                                                                                                                                                                                           'la '
+                                                                                                                                                                                                                                                                                           'lumière '
+                                                                                                                                                                                                                                                                                           'de '
+                                                                                                                                                                                                                                                                                           'la '
+                                                                                                                                                                                                                                                                                           'carte, '
+                                                                                                                                                                                                                                                                                           'il '
+                                                                                                                                                                                                                                                                                           'est '
+                                                                                                                                                                                                                                                                                           'donc '
+                                                                                                                                                                                                                                                                                           'clair '
+                                                                                                                                                                                                                                                                                           'la '
+                                                                                                                                                                                                                                                                                           'nuit '
+                                                                                                                                                                                                                                                                                           'aussi.',
+ 'All of this is copied from the maps of the game itself, so it looks and moves as there - and it stays: players see it in the game. Undo takes each step back at once.': 'Tout '
+                                                                                                                                                                          'cela '
+                                                                                                                                                                          'est '
+                                                                                                                                                                          'copié '
+                                                                                                                                                                          'des '
+                                                                                                                                                                          'cartes '
+                                                                                                                                                                          'du '
+                                                                                                                                                                          'jeu, '
+                                                                                                                                                                          'donc '
+                                                                                                                                                                          'cela '
+                                                                                                                                                                          'a '
+                                                                                                                                                                          'le '
+                                                                                                                                                                          'même '
+                                                                                                                                                                          'aspect '
+                                                                                                                                                                          'et '
+                                                                                                                                                                          'le '
+                                                                                                                                                                          'même '
+                                                                                                                                                                          'mouvement '
+                                                                                                                                                                          '- '
+                                                                                                                                                                          'et '
+                                                                                                                                                                          'cela '
+                                                                                                                                                                          'reste '
+                                                                                                                                                                          ': '
+                                                                                                                                                                          'les '
+                                                                                                                                                                          'joueurs '
+                                                                                                                                                                          'le '
+                                                                                                                                                                          'voient '
+                                                                                                                                                                          'en '
+                                                                                                                                                                          'jeu. '
+                                                                                                                                                                          'Annuler '
+                                                                                                                                                                          'retire '
+                                                                                                                                                                          'chaque '
+                                                                                                                                                                          'étape '
+                                                                                                                                                                          "d'un "
+                                                                                                                                                                          'coup.',
+ 'At a place': 'À un endroit',
+ 'At the picked things of the map': 'Près des objets choisis de la carte',
+ 'Camp fires, blue fire, smoke and lights at any place or at picked things': 'Feux de camp, feu bleu, fumée '
+                                                                             'et lumières à tout endroit ou '
+                                                                             'près des objets choisis',
+ 'Cell x': 'Case x',
+ 'Cell y': 'Case y',
+ 'Choose a picture first.': "Choisissez d'abord une image.",
+ 'Choose a picture…': 'Choisir une image…',
+ 'Colour of the light (click)': 'Couleur de la lumière (cliquer)',
+ 'Higher by (units)': 'Plus haut de (unités)',
+ "How thick, in % of the game's own": 'Densité, en % de celle du jeu',
+ 'In the air': "Dans l'air",
+ 'It looks': 'Il regarde',
+ 'Let it fall on the whole map': 'Faire tomber sur toute la carte',
+ 'Lower edge above the ground': 'Bord inférieur au-dessus du sol',
+ 'One round of a GIF in seconds (0 = as it comes)': 'Un tour du GIF en secondes (0 = automatique)',
+ 'Pick things on the map first.': "Choisissez d'abord des objets sur la carte.",
+ 'Picture (PNG, BMP or GIF)': 'Image (PNG, BMP ou GIF)',
+ 'Picture for the sign': 'Image pour le panneau',
+ 'Put it at the place': 'Placer à cet endroit',
+ 'Put the sign up': 'Poser le panneau',
+ 'Sign or screen with your picture': 'Panneau ou écran avec votre image',
+ 'Sign or screen with your picture (also a moving GIF)…': 'Panneau ou écran avec votre image (GIF animé '
+                                                          'aussi)…',
+ 'Signs with your own picture on a map: a server logo, a notice - a GIF moves in the game': 'Panneaux avec '
+                                                                                            'votre image sur '
+                                                                                            'une carte : '
+                                                                                            'logo du '
+                                                                                            'serveur, '
+                                                                                            'annonce - un '
+                                                                                            'GIF bouge en '
+                                                                                            'jeu',
+ "Snow, sparkles and bubbles over any map, or taken away - copied from the game's own maps, so players see them": 'Neige, '
+                                                                                                                  'étincelles '
+                                                                                                                  'et '
+                                                                                                                  'bulles '
+                                                                                                                  'sur '
+                                                                                                                  'toute '
+                                                                                                                  'carte, '
+                                                                                                                  'ou '
+                                                                                                                  'retirées '
+                                                                                                                  '- '
+                                                                                                                  'copiées '
+                                                                                                                  'des '
+                                                                                                                  'cartes '
+                                                                                                                  'du '
+                                                                                                                  'jeu, '
+                                                                                                                  'visibles '
+                                                                                                                  'par '
+                                                                                                                  'les '
+                                                                                                                  'joueurs',
+ 'Snow, sparkles, fire and lights': 'Neige, étincelles, feu et lumières',
+ 'Snow, sparkles, fire and lights on this map…': 'Neige, étincelles, feu et lumières sur cette carte…',
+ 'Take it away from this map': 'Retirer de cette carte',
+ 'The 3D map turns fire, smoke and glows to the camera, as the game does': 'La carte 3D tourne le feu, la '
+                                                                           'fumée et les lueurs vers la '
+                                                                           'caméra, comme le jeu',
+ 'The game files have no map with this; it cannot be copied from there.': "Les fichiers du jeu n'ont pas de "
+                                                                          'carte avec cela ; impossible de '
+                                                                          'le copier.',
+ 'The picture could not be used:': "L'image n'a pas pu être utilisée :",
+ 'There is no picture in this file.': "Ce fichier ne contient pas d'image.",
+ 'There is none of it on this map.': "Il n'y en a pas sur cette carte.",
+ 'This BMP cannot be read - save it as PNG.': 'Ce BMP est illisible - enregistrez-le en PNG.',
+ 'Width in units (2 cells each)': 'Largeur en unités (2 cases chacune)',
+ 'blue fire': 'feu bleu',
+ 'bubbles': 'bulles',
+ 'camp fire': 'feu de camp',
+ 'cell y': 'case y',
+ 'fire': 'feu',
+ 'glow in the air': "lueur dans l'air",
+ 'light on the ground': 'lumière au sol',
+ 'or at cell x': 'ou sur la case x',
+ 'smoke': 'fumée',
+ 'snow': 'neige',
+ 'sparkles': 'étincelles'})
+MSG.update({'Done at {} places. Look at it in 3D, then press Save.': 'Fait à {} endroits. Regardez en 3D, puis appuyez '
+                                                          'sur Enregistrer.',
+ 'On this map now: {}': 'Sur cette carte maintenant : {}',
+ 'The sign stands, with {} pictures. Move and turn it in the 3D map, then press Save.': 'Le panneau est '
+                                                                                        'posé, avec {} '
+                                                                                        'images. Déplacez-le '
+                                                                                        'dans la carte 3D, '
+                                                                                        'puis appuyez sur '
+                                                                                        'Enregistrer.',
+ '{} pieces are on the map now. Look at it in 3D, then press Save.': '{} éléments sont sur la carte. '
+                                                                     'Regardez en 3D, puis appuyez sur '
+                                                                     'Enregistrer.',
+ '{} pieces taken away.': '{} éléments retirés.'})

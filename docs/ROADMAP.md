@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.73.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.74.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -482,6 +482,10 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 265. ✅ Mapa 3D rusza tym, czym rusza gra.
 266. ✅ Małe tabele: kto daje questy, zakładki sklepów, mapa świata, słowa.
 268. ✅ Kursory myszy z gry: podgląd, własny obrazek, inne kolory (także animowane).
+269. ✅ ⭐ Śnieg, iskierki i bąbelki na dowolnej mapie (albo ich zdjęcie), skopiowane z map gry.
+270. ✅ Ogniska, niebieski ogień, dym i światła w dowolnym miejscu.
+271. ✅ ⭐ Szyld albo ekran z własnym obrazkiem; GIF rusza się w grze.
+272. ✅ Mapa 3D obraca ogień i poświaty do kamery, jak gra.
 267. ✅ Sprawdzenie zapisu: porównanie wszystkich zapisanych archiwów z oryginałami.
 
 ---

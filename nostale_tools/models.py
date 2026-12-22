@@ -460,6 +460,38 @@ def picture_axes(m) -> tuple[tuple, tuple] | None:
     return (tuple(us), tuple(vs)) if any(us) or any(vs) else None
 
 
+def face_quat(m) -> list[float] | None:
+    """The turn (x, y, z, w) that lays the picture of a flat model upright into the x-y plane, looking to +z. For things that
+    always look at the camera."""
+    axes = picture_axes(m)
+    if not axes:
+        return None
+    u, v = axes
+    ln = lambda a: sum(c * c for c in a) ** .5  # noqa: E731
+    if ln(u) < 1e-9 or ln(v) < 1e-9:
+        return None
+    u = [c / ln(u) for c in u]
+    up = [-c for c in v]
+    d = sum(a * b for a, b in zip(u, up))
+    up = [a - d * b for a, b in zip(up, u)]
+    if ln(up) < 1e-9:
+        return None
+    up = [c / ln(up) for c in up]
+    n = [u[1] * up[2] - u[2] * up[1], u[2] * up[0] - u[0] * up[2], u[0] * up[1] - u[1] * up[0]]
+    r = (u, up, n)                                           # rows: what goes to x, to y, to z
+    t = r[0][0] + r[1][1] + r[2][2]
+    if t > 0:
+        s = (t + 1) ** .5 * 2
+        q = [(r[2][1] - r[1][2]) / s, (r[0][2] - r[2][0]) / s, (r[1][0] - r[0][1]) / s, s / 4]
+    else:
+        i = max(range(3), key=lambda k: r[k][k])
+        j, k = (i + 1) % 3, (i + 2) % 3
+        s = (1 + r[i][i] - r[j][j] - r[k][k]) ** .5 * 2
+        q = [0.0] * 4
+        q[i], q[j], q[k], q[3] = s / 4, (r[j][i] + r[i][j]) / s, (r[k][i] + r[i][k]) / s, (r[k][j] - r[j][k]) / s
+    return [round(c, 5) for c in q]
+
+
 def node_transform(node):
     """transform(point) for a map object (Node of maps.Scene): model space -> map space."""
     npos, nquat, ns = node.pos, node.quat, node.scale
