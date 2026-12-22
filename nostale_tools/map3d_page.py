@@ -23,7 +23,7 @@ WORDS = {
     "under": "Block the cells under it", "blocked": "Blocked cells", "portals": "Portals",
     "newportal": "New portal", "gate1": "Click where the portal should stand. Esc stops.", "gate2": "Now pick the map it leads to.",
     "gate3": "Click where the other end should stand. Esc stops.", "both": "And one back", "mapfind": "Map: name or number",
-    "gatedone": "The portal is there. Walk through it to try it.", "gomap": "Go to another map", "help": "Help", "same": "Select all of this model", "focus": "Go there",
+    "gatedone": "The portal is there. Walk through it to try it.", "gomap": "Go to another map", "help": "Help", "same": "Select all of this model", "family": "Whole tree", "plant": "Plant more of it", "planthint": "Click where they should stand (Several at once: how many). Esc stops.", "focus": "Go there",
     "h1": "Left click: select. Ctrl + click: several. Ctrl + drag: select with a box.",
     "h2": "Drag an object: move it. Shift + drag: up and down.",
     "h3": "Drag the ground: move the view. Right drag: turn the view. Wheel: closer.",
@@ -175,7 +175,7 @@ gl.bindTexture(gl.TEXTURE_2D,cellTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.t
 /* ---- changes ---- */
 let working=0;async function op(d){if(Object.keys(pend).length&&d.op!=='adjust'&&d.op!=='select'){clearTimeout(pendT);await flush()}working++;try{const r=await fetch('op',{method:'POST',body:JSON.stringify({map:S.map,ids:[...sel],...d})});if(!r.ok){toast(await r.text());await load();return null}
 const j=await r.json();rev=j.rev;S.dirty=j.dirty;if(j.reload){await load(true);return j}if(j.light)Object.assign(S,{ambient:j.light.ambient,sun:j.light.sun,fogColor:j.light.fogColor,fog:j.light.fog});
-if(j.gone)for(const i of j.gone){O.delete(i);sel.delete(i)}if(j.changed){if(j.added)sel=new Set(j.changed.map(r=>r[0]));for(const r of j.changed)O.set(r[0],row(r));await loadModels([...new Set(j.changed.map(r=>r[1]))]);regroup()}
+if(j.gone)for(const i of j.gone){O.delete(i);sel.delete(i)}if(j.changed){if(j.added&&!planting)sel=new Set(j.changed.map(r=>r[0]));for(const r of j.changed)O.set(r[0],row(r));await loadModels([...new Set(j.changed.map(r=>r[1]))]);regroup()}
 need=true;panel();return j}catch(e){toast(W.lost);return null}finally{working--}}
 async function load(keep){const r=await fetch('scene');if(!r.ok){$('load').textContent=await r.text();$('load').style.display='flex';return}const j=await r.json(),other=!S||S.map!==j.map;S=j;rev=j.rev;forget(j.fresh||{});O=new Map(j.objects.map(r=>[r[0],row(r)]));
 sel=new Set(keep&&!other?[...sel].filter(i=>O.has(i)):j.selected);if(!keep||other)$('load').style.display=other?'flex':$('load').style.display;await loadModels([...new Set(j.objects.map(r=>r[1]))]);
@@ -200,9 +200,11 @@ addEventListener('pointerup',()=>{const h=held;held=null;if(!h)return;cv.style.c
 const many={n:1,r:6,turn:1,size:20};let manyOpen=false;function manyBox(s){const d=el('details',s,{open:manyOpen});d.ontoggle=()=>manyOpen=d.open;el('summary',d,{textContent:W.many}).style.cursor='pointer';const g=el('div',d,{className:'g'});g.style.margin='6px 0';
 const f=(k,t,a)=>{el('label',g,{textContent:t,htmlFor:'m_'+k});el('input',g,{id:'m_'+k,value:many[k],oninput:e=>many[k]=Math.max(a.min,Math.min(a.max,+e.target.value||a.min)),...a})};f('n',W.count,{type:'number',min:1,max:100});f('r',W.spread,{type:'range',min:1,max:30});f('size',W.rsize+' %',{type:'number',min:0,max:80});
 const l=el('label',d,{className:'c'});el('input',l,{type:'checkbox',checked:!!many.turn,onchange:e=>many.turn=e.target.checked?1:0});el('span',l,{textContent:W.rturn})}
-function scatter(p){const pts=[],R=many.r,on=cells&&!blocked(Math.floor(p[0]*2),Math.floor(p[2]*2));for(let i=0;i<many.n;i++){let best=null,bd=-1;for(let c=0;c<12;c++){const a=Math.random()*6.2832,q=Math.sqrt(Math.random())*R,t=[p[0]+Math.cos(a)*q,p[2]+Math.sin(a)*q],d=pts.length?Math.min(...pts.map(o=>Math.hypot(o[0]-t[0],o[2]-t[1]))):9;if(on&&blocked(Math.floor(t[0]*2),Math.floor(t[1]*2)))continue;if(d>bd){bd=d;best=t}}if(!best)continue;
+function scatter(p,size=1){const pts=[],R=many.r,on=cells&&!blocked(Math.floor(p[0]*2),Math.floor(p[2]*2));for(let i=0;i<many.n;i++){let best=null,bd=-1;for(let c=0;c<12;c++){const a=Math.random()*6.2832,q=Math.sqrt(Math.random())*R,t=[p[0]+Math.cos(a)*q,p[2]+Math.sin(a)*q],d=pts.length?Math.min(...pts.map(o=>Math.hypot(o[0]-t[0],o[2]-t[1]))):9;if(on&&blocked(Math.floor(t[0]*2),Math.floor(t[1]*2)))continue;if(d>bd){bd=d;best=t}}if(!best)continue;
 camera(cv.width,cv.height);const s=xf(MVP,[best[0],p[1],best[1]]);let y=p[1],x=best[0],z=best[1];if(s[3]>0&&Math.abs(s[0])<1&&Math.abs(s[1])<1){const h=groundAt((s[0]+1)/2*cv.clientWidth,(1-s[1])/2*cv.clientHeight);if(h&&Math.hypot(h[0]-x,h[2]-z)<6)[x,y,z]=h}
-pts.push([x,y,z,many.turn?Math.random()*360:0,ghost.s*(1+(Math.random()*2-1)*many.size/100)])}return op({op:'scatter',ids:[],model:placing,items:pts.map(q=>q.map(v=>+v.toFixed(3)))})}
+pts.push([x,y,z,many.turn?Math.random()*360:0,size*(1+(Math.random()*2-1)*many.size/100)])}return pts}
+const plantAt=p=>op({op:'plant',spots:(many.n>1?scatter(p):[[p[0],p[1],p[2],many.turn?Math.random()*360:0]]).map(q=>q.slice(0,4).map(v=>+v.toFixed(3)))});
+function scatterModel(p){const pts=scatter(p,ghost.s);return op({op:'scatter',ids:[],model:placing,items:pts.map(q=>q.map(v=>+v.toFixed(3)))})}
 /* ---- putting monsters and NPCs on the map ---- */
 let being=null,mpick=null,findT=0,howMany=1,asNpc=0,findText='';
 function pickMark(id){mpick=id;if(id&&sel.size)select([]);side();panel();need=true}
@@ -258,7 +260,7 @@ el('h2',s,{textContent:W.view});r=el('div',s,{className:'r'});for(const v of['ga
 el('h2',s,{textContent:W.selected});P.none=el('div',s,{textContent:W.none});P.box=el('div',s);P.what=el('div',P.box);const g=el('div',P.box,{className:'g'});P.in={};
 for(const[k,t]of[['x','x'],['z','z'],['y',W.height],['deg',W.turn],['scale',W.size]]){const i='f_'+k;el('label',g,{textContent:t,htmlFor:i});P.in[k]=el('input',g,{type:'number',step:k==='deg'?5:.1,id:i,onkeydown:e=>{if(e.key==='Enter')applyForm()}})}
 r=el('div',P.box,{className:'r'});P.apply=el('button',r,{textContent:W.apply,onclick:applyForm});el('button',r,{textContent:'⟲ 15°',onclick:()=>op({op:'turn',deg:15})});el('button',r,{textContent:'⟳ 15°',onclick:()=>op({op:'turn',deg:-15})});
-r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.copy,onclick:copy});el('button',r,{textContent:W.delete,onclick:()=>op({op:'delete'})});el('button',r,{textContent:W.focus,onclick:focus});r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.same,onclick:same});if(cells)el('button',r,{textContent:W.under,onclick:()=>op({op:'block_under'}).then(j=>j&&toast(W.blocked+': '+(j.blocked||0)))});
+r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.copy,onclick:copy});el('button',r,{textContent:W.delete,onclick:()=>op({op:'delete'})});el('button',r,{textContent:W.focus,onclick:focus});r=el('div',P.box,{className:'r'});el('button',r,{textContent:W.same,onclick:same});el('button',r,{textContent:W.family,onclick:family});el('button',r,{textContent:W.plant,className:planting?'a':'',onclick:()=>{planting=!planting;if(planting)toast(W.planthint);cv.style.cursor=planting?'copy':'';side();panel()}});if(cells)el('button',r,{textContent:W.under,onclick:()=>op({op:'block_under'}).then(j=>j&&toast(W.blocked+': '+(j.blocked||0)))});
 el('h2',s,{textContent:W.add});r=el('div',s,{className:'r'});r.style.flexWrap='nowrap';P.num=el('input',r,{type:'number',placeholder:W.model,ariaLabel:W.model});el('button',r,{textContent:W.place,onclick:()=>P.num.value&&place(+P.num.value)}).style.whiteSpace='nowrap';
 if(S.palette.length){r=el('div',s,{className:'r'});for(const[n,m]of S.palette)el('button',r,{textContent:'★ '+n,onclick:()=>place(m)})}manyBox(s);const d=el('details',s);el('summary',d,{textContent:W.thismap}).style.cursor='pointer';P.th=el('div',d,{id:'th'});d.ontoggle=()=>d.open&&drawThumbs();
 if(cells){gates(s);beings(s)}if(S.ground){el('h2',s,{textContent:W.shape});r=el('div',s,{className:'r'});for(const k of['g_up','g_down','g_smooth','g_level'])el('button',r,{textContent:W[k],className:brush&&brush.mode===k?'a':'',onclick:()=>setBrush(k)});if(shaping())brushBox(s,W.shapehint,2,24)}if(cells){el('h2',s,{textContent:W.cells});r=el('div',s,{className:'r'});for(const k of['block','walk','safe','unsafe'])el('button',r,{textContent:W['b_'+k],className:brush&&brush.mode===k?'a':'',onclick:()=>setBrush(k)});
@@ -271,8 +273,9 @@ const opt={snap:0,pickground:0},f3=v=>+v.toFixed(3);
 function panel(){if(!P.box)return;const l=[...sel].map(i=>O.get(i)).filter(Boolean);P.none.style.display=l.length?'none':'';P.box.style.display=l.length?'':'none';P.save.textContent=W.save+(S.dirty?' ●':'');P.save.title=S.dirty?W.notsaved:'';
 if(!l.length)return;const o=l[0],one=l.length===1;P.what.textContent=one?`${W.model}: ${o.m}`:`${l.length} ${W.objects}`;for(const[k,v]of[['x',o.p[0]],['y',o.p[1]],['z',o.p[2]],['deg',heading(o.q)],['scale',o.s]]){P.in[k].value=one?f3(v):'';P.in[k].disabled=!one||(k==='scale'&&o.k===1)}P.apply.disabled=!one}
 function applyForm(){const d={op:'set'};for(const k in P.in)if(!P.in[k].disabled&&P.in[k].value!=='')d[k]=+P.in[k].value;op(d)}
+let planting=false;const family=()=>op({op:'family'}).then(j=>{if(j&&j.family)select(j.family);return j});
 function same(){const o=O.get([...sel][0]);if(o)select([...O.values()].filter(x=>x.m===o.m).map(x=>x.id))}
-function select(ids){for(const i of sel)dirtyModel((O.get(i)||{}).m);sel=new Set(ids);for(const i of sel)dirtyModel((O.get(i)||{}).m);panel();need=true;op({op:'select'})}
+function select(ids){if(planting){planting=false;cv.style.cursor=''}for(const i of sel)dirtyModel((O.get(i)||{}).m);sel=new Set(ids);for(const i of sel)dirtyModel((O.get(i)||{}).m);panel();need=true;op({op:'select'})}
 const copy=()=>sel.size&&op({op:'copy',dx:1,dz:1});async function save(){const j=await op({op:'save'});if(j&&j.saved)toast(W.saved)}
 async function place(m){setWalk(false);being=gate=null;await loadModels([m]);if(!models.get(m)){toast(W.model+' '+m+' ?');return}stopPlace();placing=m;const b=models.get(m).box,l=byModel.get(m)||[],sz=l.length?l[0].s:Math.min(1,8/Math.max(b[3]-b[0],b[4]-b[1],b[5]-b[2],.01));ghost={id:0,m,k:2,p:[...cam.t],q:[0,0,0,1],s:sz,c:[1,1,1,1]};dirtyModel(m);toast(W.placehint);cv.focus()}
 function stopPlace(){if(ghost){const m=ghost.m;ghost=null;dirtyModel(m)}placing=null}
@@ -285,14 +288,16 @@ if(m.tree)pose(m);for(const p of m.parts){place4(main.u,m,p);gl.bindTexture(gl.T
 for(let y=0;y<n;y++)im.data.set(px.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);g.putImageData(im,0,0);el('i',btn,{textContent:k})}Object.assign(cam,keep);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(t);gl.deleteRenderbuffer(d);need=true}
 /* ---- mouse and keys ---- */
 let drag=null;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('dblclick',()=>{if(!walk&&!brush&&!being&&!gate&&!planting&&placing===null&&sel.size)family()});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{if(!S)return;cv.focus();cv.setPointerCapture(e.pointerId);const[x,y]=at(e);
 if(e.button===2){drag={t:'turn',x,y};return}if(e.button===1){e.preventDefault();if(!walk)drag={t:'pan',x,y,h:cam.t[1]};return}
 if(walk){const p=groundAt(x,y);if(p)walkTo(p[0],p[2]);return}
+if(planting&&sel.size){const p=groundAt(x,y);if(p)plantAt(p);return}
 if(gate&&gate.step!==2){const p=groundAt(x,y);if(p)gateAt(p);return}
 if(being){const p=groundAt(x,y);if(p)op({op:'mark_new',ids:[],vnum:being[0],npc:asNpc,count:asNpc?1:howMany,x:Math.floor(p[0]*2),y:Math.floor(p[2]*2)}).then(j=>j&&j.placed&&toast(being?being[1]+' × '+j.placed:''));return}
 if(mpick)pickMark(null);
-if(placing!==null){const h=pickAt(x,y),p=h.at;if(p&&many.n>1)scatter(p);else if(p){const q=opt.snap?[Math.round(p[0]*2)/2,p[1],Math.round(p[2]*2)/2]:p;op({op:'add',ids:[],model:placing,x:q[0],y:q[1],z:q[2],scale:ghost.s})}return}
+if(placing!==null){const h=pickAt(x,y),p=h.at;if(p&&many.n>1)scatterModel(p);else if(p){const q=opt.snap?[Math.round(p[0]*2)/2,p[1],Math.round(p[2]*2)/2]:p;op({op:'add',ids:[],model:placing,x:q[0],y:q[1],z:q[2],scale:ghost.s})}return}
 if(brush){drag={t:'paint',mode:brush.mode,r:brush.r,seen:new Set(),pts:[]};dab(x,y);return}
 const h=pickAt(x,y),o=O.get(h.id),thing=o&&(S.shapes[o.m]!=='flat'||opt.pickground);
 if(e.ctrlKey||e.metaKey){drag={t:'box',x,y,hit:thing?o.id:0};return}
@@ -316,7 +321,7 @@ const keys=new Set();let pend={},pendT=0;function later(k,v){/* several quick pr
 for(const o of l){if(k==='dy')o.p[1]+=v;else if(k==='k'){if(o.k>1)o.s*=v}else{const r=v*Math.PI/360,q=[0,Math.sin(r),0,Math.cos(r)];o.q=qmul(q,o.q);o.p=V.add(c,qrot(q,V.sub(o.p,c)))}dirtyModel(o.m)}panel();clearTimeout(pendT);pendT=setTimeout(flush,350)}
 async function flush(){const p=pend;pend={};if(p.deg||p.dy||p.k)await op({op:'adjust',...p})}
 addEventListener('keydown',e=>{if(!S||/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(c){if(k==='z'){e.preventDefault();op({op:'undo'})}else if(k==='s'){e.preventDefault();save()}else if(k==='d'){e.preventDefault();copy()}return}
-if('wasd'.includes(k)||k.startsWith('arrow')){keys.add({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k);need=true;e.preventDefault()}else if(k==='shift')keys.add(k);else if(k==='escape'){if(walk)setWalk(false);else if(gate)setGate(null);else if(being)setBeing(null);else if(mpick)pickMark(null);else if(brush)setBrush(null);else if(placing!==null)stopPlace();else select([])}else if(k==='g')focus();else if(mpick&&(k==='delete'||k==='backspace'))goneMark();
+if('wasd'.includes(k)||k.startsWith('arrow')){keys.add({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k);need=true;e.preventDefault()}else if(k==='shift')keys.add(k);else if(k==='escape'){if(planting){planting=false;cv.style.cursor='';side();panel()}else if(walk)setWalk(false);else if(gate)setGate(null);else if(being)setBeing(null);else if(mpick)pickMark(null);else if(brush)setBrush(null);else if(placing!==null)stopPlace();else select([])}else if(k==='g')focus();else if(mpick&&(k==='delete'||k==='backspace'))goneMark();
 else if(ghost&&(k==='+'||k==='='||k==='-')){ghost.s*=k==='-'?1/1.1:1.1;dirtyModel(ghost.m)}else if(sel.size){if(k==='delete'||k==='backspace')op({op:'delete'});else if(k==='q')later('deg',5);else if(k==='e')later('deg',-5);else if(k==='r')later('dy',.1);else if(k==='f')later('dy',-.1);else if(k==='+'||k==='=')later('k',1.05);else if(k==='-')later('k',1/1.05)}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k)});addEventListener('blur',()=>keys.clear());addEventListener('resize',()=>need=true);
 let last=0,slow=0;function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(S&&walk&&cells)stepWalk(dt);else if(S&&keys.size){const v=cam.d*.9*dt,f=[-Math.sin(cam.y),0,-Math.cos(cam.y)],r=[Math.cos(cam.y),0,-Math.sin(cam.y)];let m=[0,0,0];if(keys.has('w'))m=V.add(m,f);if(keys.has('s'))m=V.sub(m,f);if(keys.has('d'))m=V.add(m,r);if(keys.has('a'))m=V.sub(m,r);cam.t=V.add(cam.t,V.mul(m,v));need=true}

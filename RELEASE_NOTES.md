@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.45.0 (whole trees):
+
+- 3D map: trees of the game are a trunk and up to thirty leaves. **Whole tree** (or a double-click) picks all of them, so a tree can be moved, turned, copied or deleted in one go.
+- 3D map: **Plant more of it** puts more of what is picked wherever you click; with *Several at once* a whole wood.
+
 New in 3.44.0 (trees for your own map):
 
 - Maps -> More -> **Decorate like another map**: pick a map you like and how many things you want. Whole trees (trunk and crown), bushes, stones and flowers of that map are spread over your own ground - beside the roads, not in the water, not on portals or monsters - and the cells under the trees are blocked.

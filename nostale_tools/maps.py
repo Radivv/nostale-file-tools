@@ -549,6 +549,56 @@ def cells_under(objects, shape_of, w: int, h: int) -> set[tuple[int, int]]:
     return out
 
 
+def crowns(objects: list[tuple[int, Node]], shape: dict[int, str]) -> dict[int, list[tuple[int, Node]]]:
+    """Many trees of the game are a trunk and up to thirty leaf models that hang in the air around it.
+    objects: [(model, node)], shape: {model: models.shape_of}. Returns {id(trunk node): [(model, node), ...]}."""
+    near: dict[tuple[int, int], list] = {}                   # squares of 8 units, so that large maps stay quick
+    for key, n in objects:
+        b = n.bounds
+        if shape.get(key) in ("tall", "large") and max(b[3] - b[0], b[5] - b[2]) < 14 and b[4] - b[1] > 1.5:
+            for i in range(int(b[0] // 8), int(b[3] // 8) + 1):
+                for j in range(int(b[2] // 8), int(b[5] // 8) + 1):
+                    near.setdefault((i, j), []).append((key, n))
+    out: dict[int, list] = {}
+    for k2, o in objects:
+        q = o.bounds
+        if max(q[3] - q[0], q[5] - q[2]) >= 14:
+            continue
+        x, z = (q[0] + q[3]) / 2, (q[2] + q[5]) / 2
+        best = None
+        for key, n in near.get((int(x // 8), int(z // 8)), ()):
+            b = n.bounds
+            if key != k2 and b[0] - .5 <= x <= b[3] + .5 and b[2] - .5 <= z <= b[5] + .5 and \
+                    b[1] + (b[4] - b[1]) * .25 < q[1] < b[4] + .5:
+                d = math.dist((x, z), ((b[0] + b[3]) / 2, (b[2] + b[5]) / 2))
+                if best is None or d < best[0]:
+                    best = d, n
+        if best:
+            out.setdefault(id(best[1]), []).append((k2, o))
+    return out
+
+
+def family(objects: list[tuple[int, Node]], shape: dict[int, str], node: Node) -> list[Node]:
+    """The whole tree an object belongs to: its trunk first. Only the object itself when it stands alone."""
+    x, z = (node.bounds[0] + node.bounds[3]) / 2, (node.bounds[2] + node.bounds[5]) / 2
+    around = [(k, n) for k, n in objects if n.kind == 2 and n.bounds[0] - 16 < x < n.bounds[3] + 16 and
+              n.bounds[2] - 16 < z < n.bounds[5] + 16]
+    found, by = crowns(around, shape), {id(n): n for _, n in around}
+    trunk = node
+    for _ in range(4):                                       # a leaf may hang on another leaf model that counts as tall
+        up = next((by[t] for t, rows in found.items() if any(o is trunk for _, o in rows)), None)
+        if up is None or up is node:
+            break
+        trunk = up
+    out, todo = [], [trunk]
+    while todo:
+        n = todo.pop(0)
+        if not any(n is m for m in out):
+            out.append(n)
+            todo += [o for _, o in found.get(id(n), [])]
+    return out
+
+
 def block_cells(cells: "Cells", where: set[tuple[int, int]], dry: bool = False) -> int:
     n = 0
     for x, y in where:

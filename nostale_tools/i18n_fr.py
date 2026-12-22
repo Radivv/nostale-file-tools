@@ -11019,3 +11019,40 @@ UI.update({'Block the cells under trees': 'Bloquer les cases sous les arbres',
                                                                                                                                                                          'annule.'})
 MSG.update({'{} things placed - look at them in the 3D map, then Save': '{} choses placées - regardez-les dans la carte '
                                                              '3D, puis Enregistrer'})
+
+UI.update({'Click where they should stand (Several at once: how many). Esc stops.': 'Cliquez où ils doivent se placer '
+                                                                          '(Plusieurs à la fois : combien). '
+                                                                          'Échap arrête.',
+ 'Double-click a tree in the 3D map to pick all of it, trunk and leaves, and plant more of it with a click - one, or a whole wood.': 'Un '
+                                                                                                                                     'double-clic '
+                                                                                                                                     'sur '
+                                                                                                                                     'un '
+                                                                                                                                     'arbre '
+                                                                                                                                     'de '
+                                                                                                                                     'la '
+                                                                                                                                     'carte '
+                                                                                                                                     '3D '
+                                                                                                                                     'le '
+                                                                                                                                     'choisit '
+                                                                                                                                     'en '
+                                                                                                                                     'entier, '
+                                                                                                                                     'tronc '
+                                                                                                                                     'et '
+                                                                                                                                     'feuilles, '
+                                                                                                                                     'et '
+                                                                                                                                     'un '
+                                                                                                                                     'clic '
+                                                                                                                                     'en '
+                                                                                                                                     'plante '
+                                                                                                                                     "d'autres "
+                                                                                                                                     '- '
+                                                                                                                                     'un '
+                                                                                                                                     'seul '
+                                                                                                                                     'ou '
+                                                                                                                                     'tout '
+                                                                                                                                     'un '
+                                                                                                                                     'bois.',
+ 'Plant more of it': "En planter d'autres",
+ 'That is too much at once.': "C'est trop à la fois.",
+ 'Whole tree': 'Arbre entier'})
+MSG.update({})

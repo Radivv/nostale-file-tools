@@ -9164,6 +9164,35 @@ PL.update({'Block the cells under trees': 'Zablokuj pola pod drzewami',
 MSG_PL.update({'{} things placed - look at them in the 3D map, then Save': 'Postawione rzeczy: {} - obejrzyj je w mapie '
                                                              '3D, potem Zapisz'})
 
+PL.update({'Click where they should stand (Several at once: how many). Esc stops.': 'Klikaj, gdzie mają stanąć (Kilka '
+                                                                          'naraz: ile sztuk). Esc kończy.',
+ 'Double-click a tree in the 3D map to pick all of it, trunk and leaves, and plant more of it with a click - one, or a whole wood.': 'Podwójne '
+                                                                                                                                     'kliknięcie '
+                                                                                                                                     'drzewa '
+                                                                                                                                     'w '
+                                                                                                                                     'mapie '
+                                                                                                                                     '3D '
+                                                                                                                                     'zaznacza '
+                                                                                                                                     'całe, '
+                                                                                                                                     'pień '
+                                                                                                                                     'i '
+                                                                                                                                     'liście, '
+                                                                                                                                     'a '
+                                                                                                                                     'kolejne '
+                                                                                                                                     'kliknięcia '
+                                                                                                                                     'sadzą '
+                                                                                                                                     'takie '
+                                                                                                                                     'same '
+                                                                                                                                     '- '
+                                                                                                                                     'jedno '
+                                                                                                                                     'albo '
+                                                                                                                                     'cały '
+                                                                                                                                     'las.',
+ 'Plant more of it': 'Posadź więcej takich',
+ 'That is too much at once.': 'To za dużo naraz.',
+ 'Whole tree': 'Całe drzewo'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

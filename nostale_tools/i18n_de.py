@@ -10196,3 +10196,36 @@ UI.update({'Block the cells under trees': 'Felder unter Bäumen sperren',
                                                                                                                                                                          'zurück.'})
 MSG.update({'{} things placed - look at them in the 3D map, then Save': '{} Dinge gesetzt - sieh sie dir in der '
                                                              '3D-Karte an, dann Speichern'})
+
+UI.update({'Click where they should stand (Several at once: how many). Esc stops.': 'Klicken, wo sie stehen sollen '
+                                                                          '(Mehrere auf einmal: wie viele). '
+                                                                          'Esc beendet.',
+ 'Double-click a tree in the 3D map to pick all of it, trunk and leaves, and plant more of it with a click - one, or a whole wood.': 'Ein '
+                                                                                                                                     'Doppelklick '
+                                                                                                                                     'auf '
+                                                                                                                                     'einen '
+                                                                                                                                     'Baum '
+                                                                                                                                     'in '
+                                                                                                                                     'der '
+                                                                                                                                     '3D-Karte '
+                                                                                                                                     'wählt '
+                                                                                                                                     'ihn '
+                                                                                                                                     'ganz, '
+                                                                                                                                     'Stamm '
+                                                                                                                                     'und '
+                                                                                                                                     'Blätter, '
+                                                                                                                                     'und '
+                                                                                                                                     'Klicks '
+                                                                                                                                     'pflanzen '
+                                                                                                                                     'mehr '
+                                                                                                                                     'davon '
+                                                                                                                                     '- '
+                                                                                                                                     'einen '
+                                                                                                                                     'oder '
+                                                                                                                                     'einen '
+                                                                                                                                     'ganzen '
+                                                                                                                                     'Wald.',
+ 'Plant more of it': 'Mehr davon pflanzen',
+ 'That is too much at once.': 'Das ist zu viel auf einmal.',
+ 'Whole tree': 'Ganzer Baum'})
+MSG.update({})

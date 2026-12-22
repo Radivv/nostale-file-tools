@@ -45,3 +45,21 @@ def test_pictures():
     for color in terrain.KINDS.values():
         w, h, px = terrain.picture(color, 1, True)
         assert (w, h, len(px)) == (128, 128, 128 * 128 * 4)
+
+
+def box(kind, x0, y0, z0, x1, y1, z1):
+    return maps.Node(kind, geom=[0, b"\xff" * 4, x0, y0, z0, x1, y1, z1, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, 1,
+                                 (x0 + x1) / 2, y0, (z0 + z1) / 2, 0, 0, 0, 32767], extra2=[1.0, 0])
+
+
+def test_a_tree_is_its_trunk_and_its_leaves():
+    trunk, other = box(2, 0, 0, 0, 1, 5, 1), box(2, 6, 0, 0, 7, 5, 1)
+    leaves = [box(2, -1 + i / 4, 3, -1, 1 + i / 4, 4, 1.5) for i in range(4)]
+    stone, far = box(2, 0, 0, 0, 1, .4, 1), box(2, 5.5, 3, 0, 7.5, 4, 1)
+    objects = [(1, trunk), (1, other), (3, stone), (2, far)] + [(2, n) for n in leaves]
+    shape = {1: "tall", 2: "small", 3: "small"}
+    for start in (trunk, leaves[2]):
+        got = maps.family(objects, shape, start)
+        assert got[0] is trunk and len(got) == 5 and not any(n is stone or n is far for n in got)
+    assert maps.family(objects, shape, stone) == [stone]
+    assert [n is far for n in maps.family(objects, shape, other)] == [False, True]

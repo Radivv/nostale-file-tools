@@ -344,6 +344,16 @@ class Map3DMixin:
                 maps.block_cells(self.mp_cells, where)
                 self._map_commit_cells()
             return dict(self.m3_state(), reload=bool(n), blocked=n)
+        if op == "family" and sel:
+            shape = {}
+            for k in set(sc.keys):
+                mo = self.model_get(k)
+                shape[k] = models.shape_of(mo) if mo is not None and mo.objects else ""
+            rows, num_of = [(sc.model_key(t[0]), t[0]) for t in objs.values()], {id(t[0]): i for i, t in objs.items()}
+            ids: list[int] = []
+            for t in sel[:60]:
+                ids += [num_of[id(n)] for n in maps.family(rows, shape, t[0]) if num_of[id(n)] not in ids]
+            return dict(self.m3_state(), family=ids)
         if op == "edit":
             v = str(int(num("vnum", 0, 1e6)))
             self.after(10, lambda: (self.deiconify(), self.lift(), self.open_editor("monster", v)))
@@ -374,6 +384,23 @@ class Map3DMixin:
             self._map_push_undo()
             new = [map3d.new_node(sc, key, m.box, num("x"), num("y"), num("z"), num("scale", .01, 100, 1.0))]
             what = f"placed model {key}"
+        elif op == "plant" and sel:
+            spots = d.get("spots") or []
+            if not 0 < len(spots) <= 200 or len(spots) * len(sel) > 6000:
+                raise ValueError(T("That is too much at once."))
+            self._map_push_undo()
+            low = min(sel, key=lambda t: t[0].bounds[1])[0]                      # what stands on the ground
+            cx, cy, cz = (low.bounds[0] + low.bounds[3]) / 2, low.pos[1], (low.bounds[2] + low.bounds[5]) / 2
+            new = []
+            for x, y, z, deg in spots:
+                one = []
+                for n, _, _ in sel:
+                    c, sib, chain = sc.paste(n, sc.model_key(n), n.pos[0] + float(x) - cx, n.pos[2] + float(z) - cz)
+                    sc.set_pos(c, chain, n.pos[0] + float(x) - cx, n.pos[1] + float(y) - cy, n.pos[2] + float(z) - cz)
+                    one.append((c, sib, chain))
+                maps.turn_group(sc, [(c, chain) for c, _, chain in one], float(deg) % 360)
+                new += one
+            what = f"planted {len(spots)} times {len(sel)} objects"
         elif op == "copy" and sel:
             self._map_push_undo()
             new = []

@@ -178,32 +178,8 @@ class TerrainMixin:
             b = nodes[0].bounds
             sides[key] = max(b[3] - b[0], b[5] - b[2]), b[4] - b[1]
             shape[key] = models.shape_of(m) if m is not None and m.objects else ""
-        big = [(key, n) for key, nodes in seen.items() if shape[key] in ("tall", "large") and sides[key][0] < 14 and sides[key][1] > 1.5
-               for n in nodes]
-        near: dict[tuple[int, int], list] = {}               # squares of 8 units, so that large maps stay quick
-        for key, n in big:
-            b = n.bounds
-            for i in range(int(b[0] // 8), int(b[3] // 8) + 1):
-                for j in range(int(b[2] // 8), int(b[5] // 8) + 1):
-                    near.setdefault((i, j), []).append((key, n))
+        friends = maps.crowns([(key, n) for key, nodes in seen.items() for n in nodes], shape)
         crowns: dict[int, int] = {}
-        friends: dict[int, list] = {}
-        for k2, nodes in seen.items():
-            if sides[k2][0] >= 14:
-                continue
-            for o in nodes:                                  # what hangs in the air belongs to the nearest trunk
-                q = o.bounds
-                x, z = (q[0] + q[3]) / 2, (q[2] + q[5]) / 2
-                best = None
-                for key, n in near.get((int(x // 8), int(z // 8)), ()):
-                    b = n.bounds
-                    if key != k2 and b[0] - .5 <= x <= b[3] + .5 and b[2] - .5 <= z <= b[5] + .5 and \
-                            b[1] + (b[4] - b[1]) * .25 < q[1] < b[4] + .5:
-                        d = math.dist((x, z), ((b[0] + b[3]) / 2, (b[2] + b[5]) / 2))
-                        if best is None or d < best[0]:
-                            best = d, n
-                if best:
-                    friends.setdefault(id(best[1]), []).append((k2, o))
         for rows in friends.values():
             for k2, _ in rows:
                 crowns[k2] = crowns.get(k2, 0) + 1
