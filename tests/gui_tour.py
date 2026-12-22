@@ -416,6 +416,21 @@ def map3d_test():
     check("3D move", abs(r["changed"][0][3] - row[3] - 2) < 0.01 and r["dirty"])
     r = json.loads(ask("op", {"op": "undo", "map": 1}))
     check("3D undo", r["reload"] and abs(app.mp_scene.objects()[0][0].pos[0] - row[3]) < 0.01)
+    from nostale_tools import world
+    n = sum(v & 1 for v in app.mp_cells.cells)
+    ask("op", {"op": "cells", "map": 1, "mode": "block", "r": 2, "pts": [[20, 20], [24, 20]]})
+    more = sum(v & 1 for v in app.mp_cells.cells)
+    ask("op", {"op": "undo", "map": 1})
+    check("3D brush", more > n and sum(v & 1 for v in app.mp_cells.cells) == n)
+    w = app._world() or json.loads(json.dumps(world.EMPTY))
+    w["npcs"].append(world.npc(1, 10, 10, 300))
+    os.makedirs(os.path.dirname(app.world_path()), exist_ok=True)
+    world.save(app.world_path(), w)
+    at = len(w["npcs"]) - 1
+    ask("op", {"op": "mark", "map": 1, "mark": f"npcs:{at}", "x": 33, "y": 44})
+    was = app._world()["npcs"][at]
+    ask("op", {"op": "undo", "map": 1})
+    check("3D marks", (was["x"], was["y"]) == (33, 44) and app._world()["npcs"][at]["x"] == 10)
 
 
 def looks_test():

@@ -117,6 +117,7 @@ the terms of service.
   models and textures in one file for another client.
 - **Comfort**: tabs in the database, records edited last on the Home page, a to-do list for the mod, own keyboard shortcuts,
   larger letters, several clients with names and a database each, records copied from one client to another.
+- **3D map**: paint where players can walk with a brush, and drag portals, monsters and NPCs of your server world into place.
 - **All maps of your server on one sheet**, joined by their portals; the website for players shows the maps with shops and portals.
 - **For players**: a double-click on a mod pack opens a small window with one button (four languages) that puts the mod on and takes
   it off. **Drop files on the window**: archives, packs, maps, models, pictures.

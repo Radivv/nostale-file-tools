@@ -8605,6 +8605,32 @@ PL.update({'Fixed: putting an object outside of the ground moved all shadows of 
                                                              'światło.'})
 MSG_PL.update({})
 
+PL.update({'3D map: paint where players can walk with a brush, and drag portals, monsters and NPCs to their place.': 'Mapa '
+                                                                                                           '3D: '
+                                                                                                           'maluj '
+                                                                                                           'pędzlem, '
+                                                                                                           'gdzie '
+                                                                                                           'da '
+                                                                                                           'się '
+                                                                                                           'chodzić, '
+                                                                                                           'i '
+                                                                                                           'przeciągaj '
+                                                                                                           'portale, '
+                                                                                                           'potwory '
+                                                                                                           'i '
+                                                                                                           'NPC '
+                                                                                                           'na '
+                                                                                                           'miejsce.',
+ 'Block': 'Zablokuj',
+ 'Drag to move it (server world)': 'Przeciągnij, żeby przesunąć (świat serwera)',
+ 'Not safe': 'Niebezpieczne',
+ 'Paint where players can walk': 'Maluj, gdzie da się chodzić',
+ 'Paint with the left button. Esc stops.': 'Maluj lewym przyciskiem. Esc kończy.',
+ 'Safe from monsters': 'Bezpieczne od potworów',
+ 'The server world was changed in the meantime.': 'Świat serwera zmienił się w międzyczasie.',
+ 'Walkable': 'Do chodzenia'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

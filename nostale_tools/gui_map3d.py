@@ -11,7 +11,7 @@ import threading
 import webbrowser
 from tkinter import messagebox
 
-from . import i18n, map3d, mappics, maps, models, zlibnos
+from . import i18n, map3d, mappics, maps, models, world, zlibnos
 from .i18n import M, T
 from .map3d_page import PAGE, WORDS
 
@@ -116,8 +116,9 @@ class Map3DMixin:
             shapes[key] = models.shape_of(m) if m is not None and m.objects else ""
         info["shapes"] = shapes
         info["shade"] = mappics.GROUND + self.mp_id if self.model_texture(mappics.GROUND + self.mp_id) else 0
-        info["marks"] = [[kind, round(x, 2), round(z, 2), self._m3_mark_name(kind, o)]
-                         for kind, x, z, o in self.map_marks(self.mp_id)]
+        info["marks"] = [[kind, round((o["x"] + .5) / maps.CELLS_PER_UNIT, 2), round((o["y"] + .5) / maps.CELLS_PER_UNIT, 2),
+                          self._m3_mark_name(kind, o), None, f"{kind}:{i}"]
+                         for kind, i, o in world.on_map(self._world() or world.EMPTY, self.mp_id)]
         info["palette"] = [[p["label"], p["model"]] for p in self.palette()]
         chosen = {id(s[0]) for s in self.map_selected()}
         info["selected"] = [i for i, t in objs.items() if id(t[0]) in chosen]
@@ -134,6 +135,19 @@ class Map3DMixin:
     def _m3_draw(self) -> None:
         self._m3_later = None
         self.map_draw()
+
+    def _m3_mark_put(self, kind: str, i: int, x: int, y: int) -> tuple[int, int]:
+        """Move a portal, monster or NPC of the server world (written at once, like in its own window). Returns the old place."""
+        w = self._world()
+        if not w or kind not in ("portals", "monsters", "npcs") or not 0 <= i < len(w[kind]) or \
+                w[kind][i].get("map") != self.mp_id:
+            raise ValueError(T("The server world was changed in the meantime."))
+        o = w[kind][i]
+        was = o["x"], o["y"]
+        o["x"], o["y"] = max(0, x), max(0, y)
+        world.save(self.world_path(), w)
+        self._m3_draw() if not getattr(self, "_m3_later", None) else None
+        return was
 
     def m3_op(self, d: dict) -> dict:
         self._m3_quiet = True
@@ -156,9 +170,29 @@ class Map3DMixin:
             self._map_mark_sel()
             self._map_obj_to_panel()
             return self.m3_state()
+        moved = self.__dict__.setdefault("_m3_moved", [])         # (steps in the undo list then, map, kind, index, x, y)
         if op == "undo":
-            self.map_undo()
+            if moved and moved[-1][:2] == (len(self.mp_undo), self.mp_id):
+                self._m3_mark_put(*moved.pop()[2:])
+            else:
+                self.map_undo()
             return dict(self.m3_state(), reload=True)
+        if op == "mark":
+            kind, _, i = str(d.get("mark", "")).partition(":")
+            was = self._m3_mark_put(kind, int(i or -1), int(num("x")), int(num("y")))
+            moved.append((len(self.mp_undo), self.mp_id, kind, int(i), *was))
+            return self.m3_state()
+        if op == "cells":
+            pts, mode = d.get("pts") or [], d.get("mode")
+            if not self.mp_cells or mode not in ("block", "walk", "safe", "unsafe") or len(pts) > 20000:
+                raise ValueError("nothing to do")
+            self._map_push_undo()
+            r = max(0, min(30, int(num("r"))))
+            if sum(self.mp_cells.paint(int(x), int(y), r, mode) for x, y in pts):
+                self._map_commit_cells()
+            else:
+                self.mp_undo.pop()
+            return self.m3_state()
         if op == "save":
             self.save_all()
             return dict(self.m3_state(), saved=not self.dirty)

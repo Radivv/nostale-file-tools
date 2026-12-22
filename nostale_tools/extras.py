@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.36.0": ['3D map: paint where players can walk with a brush, and drag portals, monsters and NPCs to their place.'],
     "3.35.0": ['Fixed: putting an object outside of the ground moved all shadows of the map in the game.',
                'Turning a whole map turns its minimap and its light too.',
                'Mod packs checked with random changes in every kind of file: what comes out of a pack is exactly what went in.'],

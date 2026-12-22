@@ -10364,3 +10364,31 @@ UI.update({'Fixed: putting an object outside of the ground moved all shadows of 
  'Turning a whole map turns its minimap and its light too.': 'Tourner une carte entière tourne aussi sa '
                                                              'mini-carte et sa lumière.'})
 MSG.update({})
+
+UI.update({'3D map: paint where players can walk with a brush, and drag portals, monsters and NPCs to their place.': 'Carte '
+                                                                                                           '3D '
+                                                                                                           ': '
+                                                                                                           'peignez '
+                                                                                                           'où '
+                                                                                                           "l'on "
+                                                                                                           'peut '
+                                                                                                           'marcher '
+                                                                                                           'et '
+                                                                                                           'faites '
+                                                                                                           'glisser '
+                                                                                                           'portails, '
+                                                                                                           'monstres '
+                                                                                                           'et '
+                                                                                                           'PNJ '
+                                                                                                           'à '
+                                                                                                           'leur '
+                                                                                                           'place.',
+ 'Block': 'Bloquer',
+ 'Drag to move it (server world)': 'Glisser pour déplacer (monde du serveur)',
+ 'Not safe': 'Non protégé',
+ 'Paint where players can walk': "Peindre où l'on peut marcher",
+ 'Paint with the left button. Esc stops.': 'Peignez avec le bouton gauche. Échap arrête.',
+ 'Safe from monsters': "À l'abri des monstres",
+ 'The server world was changed in the meantime.': 'Le monde du serveur a changé entre-temps.',
+ 'Walkable': 'Praticable'})
+MSG.update({})

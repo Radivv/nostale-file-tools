@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.36.0 (painting in the 3D map):
+
+- 3D map: choose Block, Walkable, Safe from monsters or Not safe, set the size of the brush and paint on the ground. One stroke is one step to undo.
+- 3D map: portals, monsters and NPCs of the server world can be dragged by their names; Undo works for them too.
+
 New in 3.35.0 (light stays in place):
 
 - Fixed: the light and shadow picture of a map lies over a box in the map file. Putting an object outside of the built ground made that box larger, and all shadows of the map moved in the game. The box now stays; maps edited before get a button for it under Pictures of the map.
