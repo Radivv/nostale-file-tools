@@ -556,6 +556,73 @@ def assistant_test():
     app.settings_save()
 
 
+def kit_test():
+    """The steps to an own server: every button that does not fetch or start anything."""
+    from nostale_tools import serverkit
+    d = os.path.join(HOME, "own server")
+    os.makedirs(os.path.join(d, "server", "configuration"))
+    with open(os.path.join(d, "server", "configuration", "world.yml"), "w", encoding="utf-8") as f:
+        f.write("ServerName: S1\nDisplayHost: 127.0.0.1\nConnectedAccountLimit: 100\nNoticeBoard:\n  - Hello\nAllClassAvailableOnCreate: false\n")
+    win = app.open_server_kit(d)
+    unsaved, app.dirty = app.dirty, type(app.dirty)()
+    win.do("data")
+    spin(lambda: os.path.isfile(os.path.join(d, "parser", "gamedata.json")) and str(win.dots["data"]["text"]) == "●", 30)
+    check("the data of the game", str(win.dots["data"]["text"]) == "●" and str(win.dots["build"]["text"]) == "○")
+    app.dirty = unsaved
+    f = win.settings(d)
+    f.v["name"].set("Test-1")
+    check("the settings", f.ok() and serverkit.settings(d)["name"] == "Test-1")
+    for k in ("build", "fill", "world", "start"):
+        win.do(k)
+    check("the commands", all(os.path.isfile(os.path.join(d, n)) for n in serverkit.commands(d).values()))
+    if os.name == "nt":                                      # the files themselves, with a made-up dotnet
+        import subprocess
+        env = dict(os.environ, DB_PASSWORD="x", PATH=d + os.pathsep + os.environ["PATH"])
+        with open(os.path.join(d, "dotnet.cmd"), "w") as g:
+            g.write("@echo called %*\r\n")
+
+        def cmd(n):
+            r = subprocess.run(["cmd", "/c", os.path.join(d, n)], input=b"\r\n", capture_output=True, env=env, timeout=60, cwd=d)
+            return r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+        names = serverkit.commands(d)
+        a, b = cmd(names["build"]), cmd(names["start"])
+        os.makedirs(os.path.join(d, "server", "build", "net11.0"))
+        open(os.path.join(d, "server", "build", "net11.0", "NosCore.WorldServer.dll"), "w").close()
+        c = cmd(names["fill"])
+        print("     ", a, b, c)
+        check("the commands run on Windows", "called build NosCore.sln" in a and "Build the server first" in b and "called NosCore.Parser.dll --folder" in c)
+    win.destroy()
+
+
+def balance_test():
+    """The chart of all monsters, a group against a boss, a set for a level, and the check of the story."""
+    win = app.open_all_balance()
+    win.v["factor"].set("1.1")
+    win.draw()
+    n = win.go()
+    check("the chart changes values", n == len(win.st["steps"]) or n > 0)
+    win.undo()
+    win.destroy()
+    win = app.open_group_fight()
+    win.v["boss"].set("3")
+    win.v["level"].set("30")
+    r = win.run()
+    check("a group", r["seconds"] > 0 and win.go() == win.st["want"] == app._shown("monster", 3)["hp"])
+    app.undo_record()
+    win.destroy()
+    win = app.open_level_set()
+    win.v["name"].set("Winter")
+    win.v["level"].set("40")
+    made = win.go()
+    check("a set", len(made) >= 2 and app._iname(made[0]).startswith("Winter ") and app._shown("item", made[0])["level"] == 40)
+    for _ in made:
+        app.undo_record()
+    win.destroy()
+    win = app.open_story_check()
+    check("the story", isinstance(win.found, list))
+    win.destroy()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -938,6 +1005,8 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("server kit", kit_test) if len(sys.argv) <= 2 else None
+step("balance", balance_test) if len(sys.argv) <= 2 else None
 step("assistant", assistant_test) if len(sys.argv) <= 2 else None
 step("small new", small_new_test) if len(sys.argv) <= 2 else None
 step("mods", mods_test) if len(sys.argv) <= 2 else None

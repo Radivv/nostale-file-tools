@@ -521,7 +521,7 @@ def page(pack_path: str) -> str:
             "If it differs, the file is not the one the author published.</small></p></body></html>")
 
 
-def server_export(game_data_dir: str, out_dir: str, lang: str = "uk") -> dict:
+def server_export(game_data_dir: str, out_dir: str, lang: str = "uk", all_languages: bool = False) -> dict:
     """Files in the layout the open-source server parsers read: decoded .dat files and
     _code_<lang>_*.txt in one folder, the cell grid of every map in map/<map id>, plus gamedata.json."""
     from . import gamedata
@@ -529,7 +529,8 @@ def server_export(game_data_dir: str, out_dir: str, lang: str = "uk") -> dict:
     res = {}
     res["data files"] = len(nos.unpack(os.path.join(game_data_dir, "NSgtdData.NOS"), out_dir))
     lang_arc = os.path.join(game_data_dir, f"NSlangData_{lang.upper()}.NOS")
-    res["language files"] = len(nos.unpack(lang_arc, out_dir)) if os.path.isfile(lang_arc) else 0
+    langs = sorted(glob.glob(os.path.join(game_data_dir, "NSlangData_*.NOS"))) if all_languages else [lang_arc]
+    res["language files"] = sum(len(nos.unpack(p, out_dir)) for p in langs if os.path.isfile(p))
     tc = os.path.join(game_data_dir, "NStcData.NOS")
     n = 0
     if os.path.isfile(tc):

@@ -12004,3 +12004,502 @@ MSG.update({'used so far: {} tokens': 'bisher verbraucht: {} Tokens',
                                                                                      'Hauptfenster '
                                                                                      'Speichern.',
  '{} of {} changes are ticked': '{} von {} Änderungen sind angehakt'})
+
+UI.update({'A client for your server': 'Ein Client für deinen Server',
+ 'Address': 'Adresse',
+ 'Build the server': 'Server bauen',
+ 'Data from your game': 'Daten aus deinem Spiel',
+ 'Empty folder for the server': 'Leerer Ordner für den Server',
+ 'Every class from the start': 'Jede Klasse von Anfang an',
+ 'Fetch it': 'Holen',
+ 'Fetch the server first (step 3).': 'Hole zuerst den Server (Schritt 3).',
+ 'Fetches NosCore, a free server by other people, into your folder. Do it again later to get their newest version - your settings stay.': 'Holt '
+                                                                                                                                          'NosCore, '
+                                                                                                                                          'einen '
+                                                                                                                                          'freien '
+                                                                                                                                          'Server '
+                                                                                                                                          'von '
+                                                                                                                                          'anderen '
+                                                                                                                                          'Leuten, '
+                                                                                                                                          'in '
+                                                                                                                                          'deinen '
+                                                                                                                                          'Ordner. '
+                                                                                                                                          'Später '
+                                                                                                                                          'noch '
+                                                                                                                                          'einmal '
+                                                                                                                                          'für '
+                                                                                                                                          'die '
+                                                                                                                                          'neueste '
+                                                                                                                                          'Version '
+                                                                                                                                          '- '
+                                                                                                                                          'deine '
+                                                                                                                                          'Einstellungen '
+                                                                                                                                          'bleiben.',
+ 'Fetching the server…': 'Server wird geholt…',
+ 'Fill the database': 'Datenbank füllen',
+ 'Folder of the server': 'Ordner des Servers',
+ 'For playing at home and with friends. Go from top to bottom; a green dot means the step is done. The commands are written as small .cmd files into your folder, so you can run them again without this program.': 'Zum '
+                                                                                                                                                                                                                    'Spielen '
+                                                                                                                                                                                                                    'zu '
+                                                                                                                                                                                                                    'Hause '
+                                                                                                                                                                                                                    'und '
+                                                                                                                                                                                                                    'mit '
+                                                                                                                                                                                                                    'Freunden. '
+                                                                                                                                                                                                                    'Geh '
+                                                                                                                                                                                                                    'von '
+                                                                                                                                                                                                                    'oben '
+                                                                                                                                                                                                                    'nach '
+                                                                                                                                                                                                                    'unten; '
+                                                                                                                                                                                                                    'ein '
+                                                                                                                                                                                                                    'grüner '
+                                                                                                                                                                                                                    'Punkt '
+                                                                                                                                                                                                                    'heißt '
+                                                                                                                                                                                                                    'erledigt. '
+                                                                                                                                                                                                                    'Die '
+                                                                                                                                                                                                                    'Befehle '
+                                                                                                                                                                                                                    'liegen '
+                                                                                                                                                                                                                    'als '
+                                                                                                                                                                                                                    'kleine '
+                                                                                                                                                                                                                    '.cmd-Dateien '
+                                                                                                                                                                                                                    'in '
+                                                                                                                                                                                                                    'deinem '
+                                                                                                                                                                                                                    'Ordner, '
+                                                                                                                                                                                                                    'du '
+                                                                                                                                                                                                                    'kannst '
+                                                                                                                                                                                                                    'sie '
+                                                                                                                                                                                                                    'also '
+                                                                                                                                                                                                                    'auch '
+                                                                                                                                                                                                                    'ohne '
+                                                                                                                                                                                                                    'dieses '
+                                                                                                                                                                                                                    'Programm '
+                                                                                                                                                                                                                    'starten.',
+ 'Instructions of the server': 'Anleitung des Servers',
+ 'Items, monsters, skills, quests, texts and maps out of your client - with everything you changed in it.': 'Gegenstände, '
+                                                                                                            'Monster, '
+                                                                                                            'Fähigkeiten, '
+                                                                                                            'Quests, '
+                                                                                                            'Texte '
+                                                                                                            'und '
+                                                                                                            'Karten '
+                                                                                                            'aus '
+                                                                                                            'deinem '
+                                                                                                            'Client '
+                                                                                                            '- '
+                                                                                                            'mit '
+                                                                                                            'all '
+                                                                                                            'deinen '
+                                                                                                            'Änderungen.',
+ 'Makes the database and puts the game data in. Do it again after every change of items, monsters or quests.': 'Legt '
+                                                                                                               'die '
+                                                                                                               'Datenbank '
+                                                                                                               'an '
+                                                                                                               'und '
+                                                                                                               'füllt '
+                                                                                                               'die '
+                                                                                                               'Spieldaten '
+                                                                                                               'ein. '
+                                                                                                               'Nach '
+                                                                                                               'jeder '
+                                                                                                               'Änderung '
+                                                                                                               'an '
+                                                                                                               'Gegenständen, '
+                                                                                                               'Monstern '
+                                                                                                               'oder '
+                                                                                                               'Quests '
+                                                                                                               'wiederholen.',
+ 'Name (letters and numbers, no spaces)': 'Name (Buchstaben und Zahlen, keine Leerzeichen)',
+ 'Name and settings': 'Name und Einstellungen',
+ 'Name and settings of the server': 'Name und Einstellungen des Servers',
+ 'Name, notice for the players, how many may play, address.': 'Name, Hinweis für die Spieler, wie viele '
+                                                              'spielen dürfen, Adresse.',
+ 'Not inside the game folder, please - choose another folder.': 'Bitte nicht im Spielordner - wähle einen '
+                                                                'anderen.',
+ 'Notice when a player comes in (up to 10 lines)': 'Hinweis beim Betreten (bis 10 Zeilen)',
+ 'Open the page': 'Seite öffnen',
+ 'Opens three windows: master, login and world. The first accounts are admin and test, both with the password test - change that before others can play.': 'Öffnet '
+                                                                                                                                                           'drei '
+                                                                                                                                                           'Fenster: '
+                                                                                                                                                           'Master, '
+                                                                                                                                                           'Login '
+                                                                                                                                                           'und '
+                                                                                                                                                           'World. '
+                                                                                                                                                           'Die '
+                                                                                                                                                           'ersten '
+                                                                                                                                                           'Konten '
+                                                                                                                                                           'sind '
+                                                                                                                                                           'admin '
+                                                                                                                                                           'und '
+                                                                                                                                                           'test, '
+                                                                                                                                                           'beide '
+                                                                                                                                                           'mit '
+                                                                                                                                                           'dem '
+                                                                                                                                                           'Passwort '
+                                                                                                                                                           'test '
+                                                                                                                                                           '- '
+                                                                                                                                                           'ändere '
+                                                                                                                                                           'es, '
+                                                                                                                                                           'bevor '
+                                                                                                                                                           'andere '
+                                                                                                                                                           'spielen.',
+ 'Own server from nothing, step by step': 'Eigener Server von null, Schritt für Schritt',
+ 'Own server from nothing, step by step…': 'Eigener Server von null, Schritt für Schritt…',
+ 'Players at the same time': 'Spieler gleichzeitig',
+ 'Portals, monsters, NPCs, shops, recipes and boxes you placed on the maps in this program. Without them the maps are empty.': 'Portale, '
+                                                                                                                               'Monster, '
+                                                                                                                               'NPCs, '
+                                                                                                                               'Läden, '
+                                                                                                                               'Rezepte '
+                                                                                                                               'und '
+                                                                                                                               'Kisten, '
+                                                                                                                               'die '
+                                                                                                                               'du '
+                                                                                                                               'in '
+                                                                                                                               'diesem '
+                                                                                                                               'Programm '
+                                                                                                                               'gesetzt '
+                                                                                                                               'hast. '
+                                                                                                                               'Ohne '
+                                                                                                                               'sie '
+                                                                                                                               'sind '
+                                                                                                                               'die '
+                                                                                                                               'Karten '
+                                                                                                                               'leer.',
+ 'Program .NET SDK': 'Programm .NET SDK',
+ 'Program PostgreSQL': 'Programm PostgreSQL',
+ 'Set them…': 'Einstellen…',
+ "The address is what players' clients connect to: 127.0.0.1 = only this computer, 192.168.… = your home network. For friends over the internet your router has to pass on the ports 4000 and 1337.": 'Die '
+                                                                                                                                                                                                      'Adresse, '
+                                                                                                                                                                                                      'mit '
+                                                                                                                                                                                                      'der '
+                                                                                                                                                                                                      'sich '
+                                                                                                                                                                                                      'die '
+                                                                                                                                                                                                      'Spieler '
+                                                                                                                                                                                                      'verbinden: '
+                                                                                                                                                                                                      '127.0.0.1 '
+                                                                                                                                                                                                      '= '
+                                                                                                                                                                                                      'nur '
+                                                                                                                                                                                                      'dieser '
+                                                                                                                                                                                                      'Computer, '
+                                                                                                                                                                                                      '192.168.… '
+                                                                                                                                                                                                      '= '
+                                                                                                                                                                                                      'dein '
+                                                                                                                                                                                                      'Heimnetz. '
+                                                                                                                                                                                                      'Für '
+                                                                                                                                                                                                      'Freunde '
+                                                                                                                                                                                                      'übers '
+                                                                                                                                                                                                      'Internet '
+                                                                                                                                                                                                      'muss '
+                                                                                                                                                                                                      'der '
+                                                                                                                                                                                                      'Router '
+                                                                                                                                                                                                      'die '
+                                                                                                                                                                                                      'Ports '
+                                                                                                                                                                                                      '4000 '
+                                                                                                                                                                                                      'und '
+                                                                                                                                                                                                      '1337 '
+                                                                                                                                                                                                      'weiterleiten.',
+ 'The client of the game knows only the official address. The Client Creator of NosCore makes a copy that connects to yours.': 'Der '
+                                                                                                                               'Client '
+                                                                                                                               'kennt '
+                                                                                                                               'nur '
+                                                                                                                               'die '
+                                                                                                                               'offizielle '
+                                                                                                                               'Adresse. '
+                                                                                                                               'Der '
+                                                                                                                               'Client '
+                                                                                                                               'Creator '
+                                                                                                                               'von '
+                                                                                                                               'NosCore '
+                                                                                                                               'macht '
+                                                                                                                               'eine '
+                                                                                                                               'Kopie, '
+                                                                                                                               'die '
+                                                                                                                               'sich '
+                                                                                                                               'mit '
+                                                                                                                               'deinem '
+                                                                                                                               'Server '
+                                                                                                                               'verbindet.',
+ 'The database that keeps the characters. Install it with the port 5432 and remember the password you choose.': 'Die '
+                                                                                                                'Datenbank '
+                                                                                                                'mit '
+                                                                                                                'den '
+                                                                                                                'Charakteren. '
+                                                                                                                'Installiere '
+                                                                                                                'sie '
+                                                                                                                'mit '
+                                                                                                                'Port '
+                                                                                                                '5432 '
+                                                                                                                'und '
+                                                                                                                'merke '
+                                                                                                                'dir '
+                                                                                                                'das '
+                                                                                                                'gewählte '
+                                                                                                                'Passwort.',
+ 'The server': 'Der Server',
+ 'The server is written in it. Install it once (the SDK, not the runtime), then press Check.': 'Der Server '
+                                                                                               'ist damit '
+                                                                                               'geschrieben. '
+                                                                                               'Einmal '
+                                                                                               'installieren '
+                                                                                               '(das SDK, '
+                                                                                               'nicht die '
+                                                                                               'Runtime), '
+                                                                                               'dann Prüfen '
+                                                                                               'drücken.',
+ 'The settings are written. They count from the next start of the server.': 'Die Einstellungen sind '
+                                                                            'gespeichert. Sie gelten ab dem '
+                                                                            'nächsten Start.',
+ 'Turns the source into a program. The first time takes a few minutes; it has to end without errors.': 'Macht '
+                                                                                                       'aus '
+                                                                                                       'dem '
+                                                                                                       'Quelltext '
+                                                                                                       'ein '
+                                                                                                       'Programm. '
+                                                                                                       'Beim '
+                                                                                                       'ersten '
+                                                                                                       'Mal '
+                                                                                                       'dauert '
+                                                                                                       'es '
+                                                                                                       'einige '
+                                                                                                       'Minuten; '
+                                                                                                       'es '
+                                                                                                       'muss '
+                                                                                                       'ohne '
+                                                                                                       'Fehler '
+                                                                                                       'enden.',
+ 'Write the data': 'Daten schreiben',
+ 'Writing the data of the game…': 'Spieldaten werden geschrieben…',
+ 'Your world': 'Deine Welt',
+ 'Your world is empty. Place portals, monsters and NPCs first (Maps, or Server world).': 'Deine Welt ist '
+                                                                                         'leer. Setze zuerst '
+                                                                                         'Portale, Monster '
+                                                                                         'und NPCs (Karten '
+                                                                                         'oder Serverwelt).',
+ 'between 1 and 10000 players': 'zwischen 1 und 10000 Spielern',
+ 'the address is an IP number or a name such as play.example.com': 'die Adresse ist eine IP-Nummer oder ein '
+                                                                   'Name wie play.example.com',
+ 'the name of the server may have letters, numbers, - and _ (no spaces, at most 20)': 'der Name darf '
+                                                                                      'Buchstaben, Zahlen, - '
+                                                                                      'und _ haben (keine '
+                                                                                      'Leerzeichen, '
+                                                                                      'höchstens 20)'})
+MSG.update({'The data is written: {} files, {} maps.': 'Daten geschrieben: {} Dateien, {} Karten.',
+ 'The file {} is in the folder - it is for Windows.': 'Die Datei {} liegt im Ordner - sie ist für Windows.',
+ 'The server is there: {} files.': 'Der Server ist da: {} Dateien.',
+ '{} runs in a window of its own. Wait until it says that it is done, then press Check.': '{} läuft in einem '
+                                                                                          'eigenen Fenster. '
+                                                                                          'Warte, bis es '
+                                                                                          'fertig ist, dann '
+                                                                                          'Prüfen drücken.'})
+
+UI.update({'A group against a boss': 'Eine Gruppe gegen einen Boss',
+ 'A group against a boss: how long the fight takes and how much healing it needs': 'Eine Gruppe gegen einen '
+                                                                                   'Boss: Dauer und nötige '
+                                                                                   'Heilung',
+ 'A group against a boss…': 'Eine Gruppe gegen einen Boss…',
+ 'A whole set of equipment for a level in one go': 'Eine ganze Ausrüstung für eine Stufe auf einmal',
+ 'Allowed: up to this many times off the line': 'Erlaubt: so viel Mal von der Linie weg',
+ 'Boss (monster number)': 'Boss (Monsternummer)',
+ 'Bring them into the band': 'Ins Band holen',
+ 'Can the story be finished: where a player gets stuck': 'Lässt sich die Geschichte beenden: wo ein Spieler '
+                                                         'hängen bleibt',
+ 'Can the story be finished?': 'Lässt sich die Geschichte beenden?',
+ 'Can the story be finished?…': 'Lässt sich die Geschichte beenden?…',
+ 'Copies the best equipment of that level for a class, gives it your level, your name and as much more strength as you want. The icons and looks stay those of the originals; change them in the editor.': 'Kopiert '
+                                                                                                                                                                                                           'die '
+                                                                                                                                                                                                           'beste '
+                                                                                                                                                                                                           'Ausrüstung '
+                                                                                                                                                                                                           'dieser '
+                                                                                                                                                                                                           'Stufe '
+                                                                                                                                                                                                           'für '
+                                                                                                                                                                                                           'eine '
+                                                                                                                                                                                                           'Klasse '
+                                                                                                                                                                                                           'und '
+                                                                                                                                                                                                           'gibt '
+                                                                                                                                                                                                           'ihr '
+                                                                                                                                                                                                           'deine '
+                                                                                                                                                                                                           'Stufe, '
+                                                                                                                                                                                                           'deinen '
+                                                                                                                                                                                                           'Namen '
+                                                                                                                                                                                                           'und '
+                                                                                                                                                                                                           'so '
+                                                                                                                                                                                                           'viel '
+                                                                                                                                                                                                           'mehr '
+                                                                                                                                                                                                           'Stärke, '
+                                                                                                                                                                                                           'wie '
+                                                                                                                                                                                                           'du '
+                                                                                                                                                                                                           'willst. '
+                                                                                                                                                                                                           'Icons '
+                                                                                                                                                                                                           'und '
+                                                                                                                                                                                                           'Aussehen '
+                                                                                                                                                                                                           'bleiben; '
+                                                                                                                                                                                                           'ändere '
+                                                                                                                                                                                                           'sie '
+                                                                                                                                                                                                           'im '
+                                                                                                                                                                                                           'Editor.',
+ 'Double-click a piece to leave it out.': 'Doppelklick lässt ein Teil weg.',
+ 'Every dot is a kind of monster, the line is the usual monster of each level. Red dots are far too strong or too weak for their level. Grey dots have so much or so little health that they must be raid bosses or traps: they are left alone.': 'Jeder '
+                                                                                                                                                                                                                                                  'Punkt '
+                                                                                                                                                                                                                                                  'ist '
+                                                                                                                                                                                                                                                  'ein '
+                                                                                                                                                                                                                                                  'Monster, '
+                                                                                                                                                                                                                                                  'die '
+                                                                                                                                                                                                                                                  'Linie '
+                                                                                                                                                                                                                                                  'das '
+                                                                                                                                                                                                                                                  'übliche '
+                                                                                                                                                                                                                                                  'Monster '
+                                                                                                                                                                                                                                                  'jeder '
+                                                                                                                                                                                                                                                  'Stufe. '
+                                                                                                                                                                                                                                                  'Rote '
+                                                                                                                                                                                                                                                  'sind '
+                                                                                                                                                                                                                                                  'viel '
+                                                                                                                                                                                                                                                  'zu '
+                                                                                                                                                                                                                                                  'stark '
+                                                                                                                                                                                                                                                  'oder '
+                                                                                                                                                                                                                                                  'zu '
+                                                                                                                                                                                                                                                  'schwach. '
+                                                                                                                                                                                                                                                  'Graue '
+                                                                                                                                                                                                                                                  'haben '
+                                                                                                                                                                                                                                                  'so '
+                                                                                                                                                                                                                                                  'viel '
+                                                                                                                                                                                                                                                  'oder '
+                                                                                                                                                                                                                                                  'so '
+                                                                                                                                                                                                                                                  'wenig '
+                                                                                                                                                                                                                                                  'Leben, '
+                                                                                                                                                                                                                                                  'dass '
+                                                                                                                                                                                                                                                  'es '
+                                                                                                                                                                                                                                                  'Raid-Bosse '
+                                                                                                                                                                                                                                                  'oder '
+                                                                                                                                                                                                                                                  'Fallen '
+                                                                                                                                                                                                                                                  'sein '
+                                                                                                                                                                                                                                                  'müssen: '
+                                                                                                                                                                                                                                                  'Sie '
+                                                                                                                                                                                                                                                  'bleiben, '
+                                                                                                                                                                                                                                                  'wie '
+                                                                                                                                                                                                                                                  'sie '
+                                                                                                                                                                                                                                                  'sind.',
+ 'Experience': 'Erfahrung',
+ 'From level': 'Ab Stufe',
+ 'Give the boss that health': 'Dem Boss dieses Leben geben',
+ 'Give the set a name.': 'Gib dem Set einen Namen.',
+ 'Health': 'Leben',
+ 'How long a group needs and how long the one in front stands it, with the best plain equipment of their level. Skills, upgrades, buffs and specialist cards make real players several times stronger - set the last field to how many times.': 'Wie '
+                                                                                                                                                                                                                                                'lange '
+                                                                                                                                                                                                                                                'eine '
+                                                                                                                                                                                                                                                'Gruppe '
+                                                                                                                                                                                                                                                'braucht '
+                                                                                                                                                                                                                                                'und '
+                                                                                                                                                                                                                                                'wie '
+                                                                                                                                                                                                                                                'lange '
+                                                                                                                                                                                                                                                'der '
+                                                                                                                                                                                                                                                'Vorderste '
+                                                                                                                                                                                                                                                'es '
+                                                                                                                                                                                                                                                'aushält, '
+                                                                                                                                                                                                                                                'mit '
+                                                                                                                                                                                                                                                'der '
+                                                                                                                                                                                                                                                'besten '
+                                                                                                                                                                                                                                                'einfachen '
+                                                                                                                                                                                                                                                'Ausrüstung '
+                                                                                                                                                                                                                                                'ihrer '
+                                                                                                                                                                                                                                                'Stufe. '
+                                                                                                                                                                                                                                                'Fähigkeiten, '
+                                                                                                                                                                                                                                                'Upgrades, '
+                                                                                                                                                                                                                                                'Buffs '
+                                                                                                                                                                                                                                                'und '
+                                                                                                                                                                                                                                                'Spezialistenkarten '
+                                                                                                                                                                                                                                                'machen '
+                                                                                                                                                                                                                                                'echte '
+                                                                                                                                                                                                                                                'Spieler '
+                                                                                                                                                                                                                                                'mehrfach '
+                                                                                                                                                                                                                                                'stärker '
+                                                                                                                                                                                                                                                '- '
+                                                                                                                                                                                                                                                'trag '
+                                                                                                                                                                                                                                                'ein, '
+                                                                                                                                                                                                                                                'wie '
+                                                                                                                                                                                                                                                'viel.',
+ 'Level of the players': 'Stufe der Spieler',
+ 'Make the set': 'Set erstellen',
+ 'Name in front of every piece': 'Name vor jedem Teil',
+ 'Nobody is in the group.': 'Niemand ist in der Gruppe.',
+ 'Own server from nothing, step by step, with your data and your world': 'Eigener Server von null, Schritt '
+                                                                         'für Schritt, mit deinen Daten und '
+                                                                         'deiner Welt',
+ 'Places where a player gets stuck. The official server gives some items and quests by itself, so in an unchanged game this list is not empty: look at the quests you changed or made.': 'Stellen, '
+                                                                                                                                                                                         'an '
+                                                                                                                                                                                         'denen '
+                                                                                                                                                                                         'ein '
+                                                                                                                                                                                         'Spieler '
+                                                                                                                                                                                         'hängen '
+                                                                                                                                                                                         'bleibt. '
+                                                                                                                                                                                         'Der '
+                                                                                                                                                                                         'offizielle '
+                                                                                                                                                                                         'Server '
+                                                                                                                                                                                         'gibt '
+                                                                                                                                                                                         'manche '
+                                                                                                                                                                                         'Gegenstände '
+                                                                                                                                                                                         'und '
+                                                                                                                                                                                         'Quests '
+                                                                                                                                                                                         'selbst, '
+                                                                                                                                                                                         'daher '
+                                                                                                                                                                                         'ist '
+                                                                                                                                                                                         'die '
+                                                                                                                                                                                         'Liste '
+                                                                                                                                                                                         'auch '
+                                                                                                                                                                                         'im '
+                                                                                                                                                                                         'Original '
+                                                                                                                                                                                         'nicht '
+                                                                                                                                                                                         'leer: '
+                                                                                                                                                                                         'Schau '
+                                                                                                                                                                                         'auf '
+                                                                                                                                                                                         'deine '
+                                                                                                                                                                                         'eigenen '
+                                                                                                                                                                                         'Quests.',
+ 'Point at a dot to see which monster it is; click it to edit it.': 'Zeige auf einen Punkt, um das Monster '
+                                                                    'zu sehen; klicke zum Bearbeiten.',
+ 'Put them on the line, not only into the band': 'Auf die Linie setzen, nicht nur ins Band',
+ 'Real players are stronger ×': 'Echte Spieler sind stärker ×',
+ 'Strength of all monsters on one chart': 'Stärke aller Monster in einem Diagramm',
+ 'Strength of all monsters on one chart…': 'Stärke aller Monster in einem Diagramm…',
+ 'Stronger than usual by %': 'Stärker als üblich um %',
+ 'The fight should take (minutes)': 'Der Kampf soll dauern (Minuten)',
+ 'The strength of all monsters on one chart, and one button to even it out': 'Die Stärke aller Monster in '
+                                                                             'einem Diagramm, und ein Knopf '
+                                                                             'zum Ausgleichen',
+ 'To level': 'Bis Stufe',
+ 'Whole set of equipment for a level': 'Ganze Ausrüstung für eine Stufe',
+ 'Whole set of equipment for a level…': 'Ganze Ausrüstung für eine Stufe…',
+ 'asks for a monster or NPC that is not in the game': 'verlangt ein Monster oder einen NPC, den es nicht '
+                                                      'gibt',
+ 'asks for an item that is not in the game': 'verlangt einen Gegenstand, den es nicht gibt',
+ 'copied from': 'kopiert von',
+ 'everything': 'alles',
+ 'goes round in a circle': 'dreht sich im Kreis',
+ 'leads to a map that is not in the game': 'führt auf eine Karte, die es nicht gibt',
+ 'new values': 'neue Werte',
+ 'no monster, quest, shop or box gives this item': 'kein Monster, keine Quest, kein Laden und keine Kiste '
+                                                   'gibt das',
+ 'nobody of this kind stands on a map of your server world': 'niemand davon steht auf einer Karte deiner '
+                                                             'Serverwelt',
+ 'only the name': 'nur der Name',
+ 'piece': 'Teil',
+ 'the next quest does not exist': 'die nächste Quest existiert nicht',
+ 'the next quest is already closed for a player of this level': 'die nächste Quest ist für diese Stufe schon '
+                                                                'geschlossen'})
+MSG.update({'For a fight of {} minutes the boss needs {} health.': 'Für einen Kampf von {} Minuten braucht der Boss {} '
+                                                        'Leben.',
+ 'The group does {} damage per second: the boss falls after {} min {} s.': 'Die Gruppe macht {} Schaden pro '
+                                                                           'Sekunde: Der Boss fällt nach {} '
+                                                                           'min {} s.',
+ 'The one in front stands it for {} seconds without healing.': 'Der Vorderste hält ohne Heilung {} Sekunden '
+                                                               'aus.',
+ 'To last the whole fight he needs {} health per second from healers and potions.': 'Für den ganzen Kampf '
+                                                                                    'braucht er {} Leben pro '
+                                                                                    'Sekunde von Heilern und '
+                                                                                    'Tränken.',
+ '{} monsters are outside the band, {} values would change': '{} Monster liegen außerhalb, {} Werte würden '
+                                                             'sich ändern',
+ '{} new items: numbers {} to {}. Press Save to write the files.': '{} neue Gegenstände: Nummern {} bis {}. '
+                                                                   'Drücke Speichern.',
+ '{} values changed. Look at the chart, then press Save in the main window.': '{} Werte geändert. Sieh dir '
+                                                                              'das Diagramm an, dann im '
+                                                                              'Hauptfenster Speichern.',
+ '{}: {} health, {}-{} damage': '{}: {} Leben, {}-{} Schaden'})

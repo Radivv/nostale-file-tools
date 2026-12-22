@@ -238,6 +238,11 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.61.0": ['Own server from nothing, step by step, with your data and your world',
+               'The strength of all monsters on one chart, and one button to even it out',
+               'A group against a boss: how long the fight takes and how much healing it needs',
+               'A whole set of equipment for a level in one go',
+               'Can the story be finished: where a player gets stuck'],
     "3.60.0": ['Assistant: say in your own words what should change, with your own Claude key'],
     "3.59.0": ['Switch any mod on or off, in any order',
                'A launcher for the players of your server: news, mods and start in one button',

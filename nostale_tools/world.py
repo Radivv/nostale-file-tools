@@ -149,23 +149,25 @@ def problems(world: dict, cells_of=None, item_ids=None, monster_ids=None, map_id
     return out
 
 
-def _b(v) -> str:
-    return "TRUE" if v else "FALSE"
-
-
 def to_sql(world: dict, first_id: int = 100000) -> str:
-    """INSERT statements (PostgreSQL style, NosCore names). Ids start at first_id so they do not clash."""
+    """INSERT statements (PostgreSQL style, NosCore names). Ids start at first_id (recipes and boxes: at 20000, their ids are
+    small numbers) so they do not clash with what the parser of the server made; what an earlier run put there goes first."""
+    small = 20000
     L = ["-- Made by NosTale File Tools. Table and column names follow NosCore;",
          "-- check them against your own server database before running this file.", "BEGIN;"]
+    for table, key, first in (("ShopItem", "ShopItemId", first_id), ("Shop", "ShopId", first_id), ("RecipeItem", "RecipeItemId", small),
+                              ("Recipe", "RecipeId", small), ("MapNpc", "MapNpcId", first_id), ("MapMonster", "MapMonsterId", first_id),
+                              ("Portal", "PortalId", first_id), ("RollGeneratedItem", "RollGeneratedItemId", small)):
+        L.append(f'DELETE FROM "{table}" WHERE "{key}" >= {first};')
     for i, p in enumerate(world["portals"]):
         L.append('INSERT INTO "Portal" ("PortalId","SourceMapId","SourceX","SourceY","DestinationMapId",'
                  '"DestinationX","DestinationY","Type","IsDisabled") VALUES '
                  f'({first_id + i},{p["map"]},{p["x"]},{p["y"]},{p["to_map"]},{p["to_x"]},{p["to_y"]},'
                  f'{p.get("type", -1)},FALSE);')
     for i, m in enumerate(world["monsters"]):
-        L.append('INSERT INTO "MapMonster" ("MapMonsterId","MapId","MapX","MapY","VNum","Direction","IsMoving",'
+        L.append('INSERT INTO "MapMonster" ("MapMonsterId","MapId","MapX","MapY","VNum","Direction",'
                  f'"IsDisabled") VALUES ({first_id + i},{m["map"]},{m["x"]},{m["y"]},{m["vnum"]},{m.get("dir", 2)},'
-                 f'{_b(m.get("moving", True))},FALSE);')
+                 'FALSE);')
     shop_id = item_id = first_id
     for i, n in enumerate(world["npcs"]):
         dialog = "NULL" if n.get("dialog") in (None, "") else int(n["dialog"])
@@ -177,19 +179,19 @@ def to_sql(world: dict, first_id: int = 100000) -> str:
         if shop and shop.get("items"):
             L.append(f'INSERT INTO "Shop" ("ShopId","MapNpcId","MenuType","ShopType") VALUES '
                      f'({shop_id},{first_id + i},{shop.get("menu_type", 0)},{shop.get("shop_type", 0)});')
-            for slot, v in enumerate(shop["items"]):
+            for slot, v in enumerate(shop["items"][:255]):
                 L.append('INSERT INTO "ShopItem" ("ShopItemId","ShopId","Slot","ItemVNum","Type","Color","Rare",'
                          f'"Upgrade") VALUES ({item_id},{shop_id},{slot},{v},0,0,0,0);')
                 item_id += 1
             shop_id += 1
-    part_id = first_id
+    part_id = small
     for i, r in enumerate(world["recipes"]):
         who = "NULL" if r.get("npc") is None else first_id + int(r["npc"])
         L.append('INSERT INTO "Recipe" ("RecipeId","ItemVNum","Amount","MapNpcId","IsExchange") VALUES '
-                 f'({first_id % 30000 + i},{r["item"]},{r["amount"]},{who},FALSE);')
+                 f'({small + i},{r["item"]},{r["amount"]},{who},FALSE);')
         for g in r["ingredients"]:
             L.append('INSERT INTO "RecipeItem" ("RecipeItemId","RecipeId","ItemVNum","Amount") VALUES '
-                     f'({part_id % 30000},{first_id % 30000 + i},{g["item"]},{g["amount"]});')
+                     f'({part_id},{small + i},{g["item"]},{g["amount"]});')
             part_id += 1
     rolls = [(b["box"], w, g, r) for b in world.get("boxes", []) for w, g, r in box_rows(b)]
     if rolls:
@@ -199,7 +201,7 @@ def to_sql(world: dict, first_id: int = 100000) -> str:
         L.append('INSERT INTO "RollGeneratedItem" ("RollGeneratedItemId","OriginalItemDesign","OriginalItemVNum",'
                  '"Probability","ItemGeneratedAmount","ItemGeneratedVNum","ItemGeneratedUpgrade","IsRareRandom",'
                  '"ItemGeneratedRare","MinimumOriginalItemRare","MaximumOriginalItemRare","IsSuperReward",'
-                 f'"RollGroup") VALUES ({first_id % 30000 + i},0,{box},{weight},{r["amount"]},{r["item"]},0,FALSE,'
+                 f'"RollGroup") VALUES ({small + i},0,{box},{weight},{r["amount"]},{r["item"]},0,FALSE,'
                  f'NULL,-2,8,FALSE,{group});')
     for k, v in sorted(world.get("music", {}).items(), key=lambda x: int(x[0])):
         L.append(f'UPDATE "Map" SET "Music" = {int(v)} WHERE "MapId" = {int(k)};')

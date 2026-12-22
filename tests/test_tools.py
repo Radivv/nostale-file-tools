@@ -783,7 +783,7 @@ class TalkPrizeSqlTest(unittest.TestCase):
     def test_sql_round_trip(self):
         w = world.load("/no/such/file")
         w["portals"].append(world.portal(1, 5, 5, 2, 0, 0))
-        w["monsters"] += [world.monster(1, 1, 1, 24), world.monster(2, 3, 4, 25, 5, False)]
+        w["monsters"] += [world.monster(1, 1, 1, 24), world.monster(2, 3, 4, 25, 5)]            # whether they walk is not kept by the server
         n = world.npc(1, 2, 0, 300, dialog=3)
         world.set_shop(n, [1, 2, 77], 1, 4)
         w["npcs"] += [world.npc(9, 9, 9, 301), n]

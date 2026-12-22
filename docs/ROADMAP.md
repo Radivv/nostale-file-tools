@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.60.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.61.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -383,7 +383,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 21 - przedmioty
 
 208. ✅ ⭐ Przymierzalnia podczas edycji.
-209. Kreator zestawu na poziom.
+209. ✅ Kreator zestawu na poziom.
 210. Wykres siły na tle innych.
 211. Wędkowanie, gotowanie, rzemiosło.
 212. Sklep za monety.
@@ -396,8 +396,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 215. ✅ ⭐ Kreator rajdu.
 216. Kreator czasoprzestrzeni.
-217. Wyrównanie siły potworów na wszystkich poziomach.
-218. Drużyna przeciw bossowi.
+217. ✅ Wyrównanie siły potworów na wszystkich poziomach.
+218. ✅ Drużyna przeciw bossowi.
 219. ✅ Tempo gry: godziny od 1 do 99.
 220. Drzewko umiejętności klasy.
 221. Kreator zwierzaka i partnera.
@@ -407,10 +407,10 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 23 - questy i fabuła
 
 222. ✅ ⭐ Tablica fabuły.
-223. Questy dzienne i tygodniowe.
+223. (nie da się w plikach gry: to, że quest jest dzienny, wie tylko serwer) Questy dzienne i tygodniowe.
 224. Edytor samouczka.
 225. Osiągnięcia i tytuły.
-226. Czy historię da się przejść do końca.
+226. ✅ Czy historię da się przejść do końca.
 227. ✅ Fabuła jako dokument.
 
 ---
@@ -442,7 +442,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 26 - własny serwer
 
-243. ⭐ Kreator serwera od zera.
+243. ✅ ⭐ Kreator serwera od zera.
 244. ✅ Kalendarz wydarzeń.
 245. ✅ Doświadczenie, złoto i dropy (jest: Mnożniki całej gry).
 246. 🔴 Zmiana danych na działającym serwerze.

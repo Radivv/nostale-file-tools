@@ -1,5 +1,14 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.61.0 (an own server step by step, balance):
+
+* **Own server from nothing** – ten steps with a green dot for what is done: the two programs it needs, the server (NosCore), the data of your client, name and settings, build, database, your world, start, and a client for it.
+* **Fixed: the SQL of the server world works with today's NosCore again** (the column "IsMoving" of its monsters is gone), and it can be run again and again: what an earlier run put in goes first.
+* **Strength of all monsters on one chart** – the odd ones are red; one button brings them into the band, another takes it back. Raid bosses and traps are left alone.
+* **A group against a boss** – how long the fight takes, how much healing it needs, and the health for a fight as long as you want.
+* **Whole set of equipment for a level** – weapon, armour and jewellery of a class as copies with your name, level and strength.
+* **Can the story be finished?** – quests that ask for something that does not exist or that nobody gives.
+
 New in 3.60.0 (an assistant you talk to):
 
 * **Assistant** – say in your own words what should change ("give every monster on level 50 to 60 a third more health"). It looks into the game data, makes a list with old and new values, and nothing changes before you press Apply; one button takes everything back. It needs your own Claude API key, which costs money per question.
