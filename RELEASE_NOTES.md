@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.73.0 (mouse cursors):
+
+- **The mouse cursors of the game** (inside `NostaleClientX.exe`): all ten, the four moving ones play in the window. Give one your own picture, set the point that clicks, turn the colours of all, or save them as PNG. The program keeps its size, the old one stays as `.bak`.
+
 New in 3.72.0 (maps come to life):
 
 - **Maps come to life.** The files with the animations of the maps (`NSedData`, `NSemData`, `NSesData`) are worked out: all 95 entries are read and written back byte for byte. Give any water, light, flag or tree of a map one of them, or make your own: which way it flows and how fast, from which colour to which, which pictures one after the other.

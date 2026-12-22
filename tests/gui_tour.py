@@ -883,6 +883,26 @@ def living_test():
     win.destroy()
 
 
+def cursor_test():
+    """The made-up game has no program; the made-up program of the test has two cursors."""
+    from tests.fakeexe import program
+    check("no program, no window", app.open_cursors() is None)
+    path = os.path.join(tempfile.mkdtemp(), "NostaleClientX.exe")
+    with open(path, "wb") as f:
+        f.write(program())
+    win = app.open_cursors(path)
+    was = win.now()
+    check("own picture", win.replace((64, 32, bytes((200, 30, 30, 255)) * 2048)) and win.now() != was)
+    win.pick(1)
+    check("other colours", win.colors())
+    win.v["x"].set("3")
+    check("hot spot", win.spot() in (True, False))
+    win.destroy()
+    app.raw_files.pop(path, None)
+    app.dirty.pop(path, None)
+    app.update_dirty_bar()
+
+
 def ai_test():
     """An icon and a furnished map from made-up answers of the AI, one wrong answer first; and planting."""
     def say(*answers):
@@ -1331,6 +1351,7 @@ step("workshop", workshop_test)
 step("event pack", event_pack_test)
 step("small tables", line_table_test)
 step("living maps", living_test)
+step("cursors", cursor_test)
 step("AI pictures", ai_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:

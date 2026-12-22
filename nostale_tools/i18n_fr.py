@@ -15476,3 +15476,72 @@ MSG.update({'{} pictures': '{} images',
                                                                         'Regardez-les dans la carte 3D, puis '
                                                                         'appuyez sur Enregistrer.',
  '{} things picked': '{} objets choisis'})
+
+UI.update({'Change the size': 'Changer la taille',
+ 'Changed. Close the game, then press Save.': 'Modifié. Fermez le jeu, puis appuyez sur Enregistrer.',
+ 'Hand': 'Main',
+ 'Hand, second': 'Main, deuxième',
+ 'Hand, third': 'Main, troisième',
+ 'Hot spot, x': 'Point actif, x',
+ 'Hot spot, y': 'Point actif, y',
+ 'Mouse cursors of the game': 'Curseurs de souris du jeu',
+ 'Mouse cursors of the game: own pictures or other colours, the moving ones too': 'Curseurs de souris du jeu '
+                                                                                  ": vos images ou d'autres "
+                                                                                  'couleurs, animés aussi',
+ 'Mouse cursors of the game…': 'Curseurs de souris du jeu…',
+ 'No cursors were found: NostaleClientX.exe has to lie next to the folder NostaleData.': 'Aucun curseur '
+                                                                                         'trouvé : '
+                                                                                         'NostaleClientX.exe '
+                                                                                         'doit se trouver à '
+                                                                                         'côté du dossier '
+                                                                                         'NostaleData.',
+ 'Normal': 'Normal',
+ 'Not possible': 'Impossible',
+ 'Other colours for all': 'Autres couleurs pour tous',
+ 'Own picture for the cursor': 'Votre image pour le curseur',
+ 'Pet attacks': 'Le familier attaque',
+ 'Pet walks': 'Le familier marche',
+ 'Save the cursors to folder': 'Enregistrer les curseurs dans un dossier',
+ 'Set the hot spot': 'Définir le point actif',
+ 'Talk': 'Parler',
+ 'They are inside the program of the game (NostaleClientX.exe). Pick one, give it an own picture or turn the colours of all. The picture becomes 32 x 32 points; the hot spot is the point that clicks. The old program is kept as .bak.': 'Ils '
+                                                                                                                                                                                                                                           'sont '
+                                                                                                                                                                                                                                           'dans '
+                                                                                                                                                                                                                                           'le '
+                                                                                                                                                                                                                                           'programme '
+                                                                                                                                                                                                                                           'du '
+                                                                                                                                                                                                                                           'jeu '
+                                                                                                                                                                                                                                           '(NostaleClientX.exe). '
+                                                                                                                                                                                                                                           'Choisissez-en '
+                                                                                                                                                                                                                                           'un, '
+                                                                                                                                                                                                                                           'donnez-lui '
+                                                                                                                                                                                                                                           'votre '
+                                                                                                                                                                                                                                           'image '
+                                                                                                                                                                                                                                           'ou '
+                                                                                                                                                                                                                                           'changez '
+                                                                                                                                                                                                                                           'les '
+                                                                                                                                                                                                                                           'couleurs '
+                                                                                                                                                                                                                                           'de '
+                                                                                                                                                                                                                                           'tous. '
+                                                                                                                                                                                                                                           "L'image "
+                                                                                                                                                                                                                                           'devient '
+                                                                                                                                                                                                                                           '32 '
+                                                                                                                                                                                                                                           'x '
+                                                                                                                                                                                                                                           '32 '
+                                                                                                                                                                                                                                           'points '
+                                                                                                                                                                                                                                           '; '
+                                                                                                                                                                                                                                           'le '
+                                                                                                                                                                                                                                           'point '
+                                                                                                                                                                                                                                           'actif '
+                                                                                                                                                                                                                                           'est '
+                                                                                                                                                                                                                                           'celui '
+                                                                                                                                                                                                                                           'qui '
+                                                                                                                                                                                                                                           'clique. '
+                                                                                                                                                                                                                                           "L'ancien "
+                                                                                                                                                                                                                                           'programme '
+                                                                                                                                                                                                                                           'est '
+                                                                                                                                                                                                                                           'gardé '
+                                                                                                                                                                                                                                           'en '
+                                                                                                                                                                                                                                           '.bak.',
+ 'the point has to lie in the picture, 0 to 31': "le point doit être dans l'image, de 0 à 31"})
+MSG.update({'{} pictures saved': '{} images enregistrées'})

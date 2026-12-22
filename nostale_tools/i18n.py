@@ -13185,6 +13185,73 @@ MSG_PL.update({'{} pictures': 'obrazków: {}',
                                                                         'Zapisz.',
  '{} things picked': 'Zaznaczone rzeczy: {}'})
 
+PL.update({'Change the size': 'Zmiana rozmiaru',
+ 'Changed. Close the game, then press Save.': 'Zmienione. Zamknij grę i naciśnij Zapisz.',
+ 'Hand': 'Dłoń',
+ 'Hand, second': 'Dłoń, druga',
+ 'Hand, third': 'Dłoń, trzecia',
+ 'Hot spot, x': 'Czuły punkt, x',
+ 'Hot spot, y': 'Czuły punkt, y',
+ 'Mouse cursors of the game': 'Kursory myszy z gry',
+ 'Mouse cursors of the game: own pictures or other colours, the moving ones too': 'Kursory myszy z gry: '
+                                                                                  'własne obrazki albo inne '
+                                                                                  'kolory, animowane też',
+ 'Mouse cursors of the game…': 'Kursory myszy z gry…',
+ 'No cursors were found: NostaleClientX.exe has to lie next to the folder NostaleData.': 'Nie znaleziono '
+                                                                                         'kursorów: '
+                                                                                         'NostaleClientX.exe '
+                                                                                         'musi leżeć obok '
+                                                                                         'folderu '
+                                                                                         'NostaleData.',
+ 'Normal': 'Zwykły',
+ 'Not possible': 'Nie można',
+ 'Other colours for all': 'Inne kolory dla wszystkich',
+ 'Own picture for the cursor': 'Własny obrazek kursora',
+ 'Pet attacks': 'Zwierzak atakuje',
+ 'Pet walks': 'Zwierzak idzie',
+ 'Save the cursors to folder': 'Zapisz kursory do folderu',
+ 'Set the hot spot': 'Ustaw czuły punkt',
+ 'Talk': 'Rozmowa',
+ 'They are inside the program of the game (NostaleClientX.exe). Pick one, give it an own picture or turn the colours of all. The picture becomes 32 x 32 points; the hot spot is the point that clicks. The old program is kept as .bak.': 'Siedzą '
+                                                                                                                                                                                                                                           'w '
+                                                                                                                                                                                                                                           'samym '
+                                                                                                                                                                                                                                           'programie '
+                                                                                                                                                                                                                                           'gry '
+                                                                                                                                                                                                                                           '(NostaleClientX.exe). '
+                                                                                                                                                                                                                                           'Wybierz '
+                                                                                                                                                                                                                                           'jeden '
+                                                                                                                                                                                                                                           'i '
+                                                                                                                                                                                                                                           'daj '
+                                                                                                                                                                                                                                           'mu '
+                                                                                                                                                                                                                                           'własny '
+                                                                                                                                                                                                                                           'obrazek '
+                                                                                                                                                                                                                                           'albo '
+                                                                                                                                                                                                                                           'zmień '
+                                                                                                                                                                                                                                           'kolory '
+                                                                                                                                                                                                                                           'wszystkich. '
+                                                                                                                                                                                                                                           'Obrazek '
+                                                                                                                                                                                                                                           'zmniejszy '
+                                                                                                                                                                                                                                           'się '
+                                                                                                                                                                                                                                           'do '
+                                                                                                                                                                                                                                           '32 '
+                                                                                                                                                                                                                                           'x '
+                                                                                                                                                                                                                                           '32 '
+                                                                                                                                                                                                                                           'punktów; '
+                                                                                                                                                                                                                                           'czuły '
+                                                                                                                                                                                                                                           'punkt '
+                                                                                                                                                                                                                                           'to '
+                                                                                                                                                                                                                                           'miejsce, '
+                                                                                                                                                                                                                                           'którym '
+                                                                                                                                                                                                                                           'się '
+                                                                                                                                                                                                                                           'klika. '
+                                                                                                                                                                                                                                           'Stary '
+                                                                                                                                                                                                                                           'program '
+                                                                                                                                                                                                                                           'zostaje '
+                                                                                                                                                                                                                                           'jako '
+                                                                                                                                                                                                                                           '.bak.',
+ 'the point has to lie in the picture, 0 to 31': 'punkt musi leżeć na obrazku, od 0 do 31'})
+MSG_PL.update({'{} pictures saved': 'zapisane obrazki: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

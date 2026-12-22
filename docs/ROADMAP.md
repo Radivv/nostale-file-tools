@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.72.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.73.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -126,18 +126,18 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 4 - przedmioty i ekwipunek
 
 36. ✅ ⭐🟡 Edytor skrzynek z losowymi nagrodami (co wypada, z jaką szansą, ile sztuk).
-37. 🟡 Edytor zestawów (bonus za cały set, jeśli dane są w plikach klienta).
+37. (nie ma sensu: bonus zestawu liczy serwer, w plikach klienta jest tylko opis) 🟡 Edytor zestawów (bonus za cały set, jeśli dane są w plikach klienta).
 38. ✅ 🟢 Podgląd przedmiotu w wersjach ulepszenia +0 do +10 obok siebie.
 39. ✅ 🟢 Generator serii: np. 10 broni na poziomy 10-100 z rosnącymi statystykami.
-40. 🟡 Podgląd wyglądu przedmiotu na postaci przy edycji.
+40. ✅ 🟡 Podgląd wyglądu przedmiotu na postaci przy edycji.
 41. ✅ 🟢 Kopiowanie statystyk z jednego przedmiotu na wiele zaznaczonych.
 42. ✅ 🟢 Wyszukiwarka po statystykach („broń, poziom 40-50, obrażenia powyżej 300”).
 43. ✅ 🟢 Edytor kostiumów i ich czasu ważności (7 dni, 30 dni, na stałe).
-44. 🟡 Edytor run i kamieni ulepszeń (szanse, koszty) - jeśli dane są w kliencie.
+44. (nie ma sensu: szanse liczy serwer; w kliencie ich nie ma) 🟡 Edytor run i kamieni ulepszeń (szanse, koszty) - jeśli dane są w kliencie.
 45. ✅ 🟢 Edytor jedzenia i mikstur: ile leczy, jak szybko, ograniczenia.
 46. ✅ 🟢 Lista przedmiotów bez ikony, bez opisu, bez ceny.
-47. 🟡 Edytor przedmiotów sklepu za monety (item mall) z podglądem kategorii.
-48. 🟢 Edytor wędek, ryb i nagród z łowienia (jest częściowo - dopracować).
+47. (nie ma sensu: ceny w pliku to 0 albo 999999, sklep działa przez stronę WWW; sam plik da się edytować) 🟡 Edytor przedmiotów sklepu za monety (item mall) z podglądem kategorii.
+48. ✅ 🟢 Edytor wędek, ryb i nagród z łowienia (jest częściowo - dopracować).
 49. ✅ 🟢 Grupowa zmiana poziomu wymaganego dla przedmiotów.
 50. ✅ 🟡 Kreator nowej broni krok po kroku (wygląd, statystyki, ikona, nazwa, cena).
 51. ✅ 🟡 Kreator nowego kostiumu krok po kroku.
@@ -167,14 +167,14 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 66. ✅ 🔴 Podgląd efektów umiejętności (animacje z NSeffData).
 67. ✅ 🔴 Podmiana efektu umiejętności na inny lub własny.
-68. 🟡 Edytor drzewka umiejętności klasy (co odblokowuje co).
+68. ✅ 🟡 Edytor drzewka umiejętności klasy (co odblokowuje co).
 69. ✅ 🟢 Porównanie umiejętności dwóch klas / kart specjalisty obok siebie.
 70. ✅ 🟡 Edytor kart specjalisty: umiejętności, przemiana, punkty.
 71. ✅ 🟢 Edytor buffów z opisem efektów po polsku.
 72. ✅ 🟢 Lista buffów nieużywanych przez żadną umiejętność ani przedmiot.
 73. ✅ 🟡 Kreator nowej umiejętności krok po kroku (z istniejącej).
 74. ✅ 🟢 Zmiana czasu odnowienia / kosztu MP wielu umiejętności naraz.
-75. 🟡 Podgląd ikony umiejętności w pasku gry.
+75. ✅ 🟡 Podgląd ikony umiejętności w pasku gry.
 
 ---
 
@@ -185,7 +185,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 78. ✅ 🟢 Edytor nagród questów z nazwami przedmiotów.
 79. ✅ 🟡 Kreator dialogu NPC od zera prosto z drzewka.
 80. ✅ 🟢 Sprawdzenie dialogów: przyciski prowadzące donikąd, puste strony.
-81. 🟡 Edytor aktów i scenariusza (tutorial) z podglądem.
+81. ✅ 🟡 Edytor aktów i scenariusza (tutorial) z podglądem.
 82. ✅ 🟢 Kopiowanie całej linii questów pod nowe numery.
 83. ✅ 🟢 Lista questów według poziomu - czy każdy poziom ma questy.
 84. 🟡 Edytor questów dziennych i tygodniowych.
@@ -204,7 +204,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 92. ✅ 🔴 Podgląd mapy w 3D z kamerą.
 93. ✅ 🟢 Duży PNG mapy z opisami portali i NPC (do instrukcji dla graczy).
 94. ✅ 🟡 Kopiowanie całej mapy z obiektami między klientami.
-95. 🟡 Mapa świata: punkty i połączenia.
+95. ✅ 🟡 Mapa świata: punkty i połączenia.
 96. ✅ 🟢 Lustrzane kopie fragmentów pól do chodzenia (bez obiektów).
 97. ✅ 🟡 Wyrównanie obiektów do siatki i do siebie (równe rzędy płotów, drzew).
 98. ✅ 🟢 Ulubione obiekty: własna paleta najczęściej wstawianych modeli.
@@ -218,10 +218,10 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 9 - grafika, ikony, interfejs
 
 103. 🟡 Podgląd okien interfejsu gry z tekstami.
-104. 🟡 Podmiana ekranu ładowania i logowania w kilku krokach.
+104. ✅ 🟡 Podmiana ekranu ładowania i logowania w kilku krokach.
 105. ✅ 🟢 Paczki ikon: eksport / import grupy ikon z opisem.
 106. ✅ 🟢 Edytor obrazków: zaznaczanie, kopiuj / wklej fragment, lustro, powiększenie.
-107. 🟡 Kursor myszy gry - podgląd i podmiana (jeśli w plikach klienta).
+107. ✅ 🟡 Kursor myszy gry - podgląd i podmiana (jeśli w plikach klienta).
 108. ✅ 🟢 Ikona nowego przedmiotu z szablonu ramki + Twój obrazek.
 109. ✅ 🟢 Wyszukiwanie podobnych ikon (te same kolory / kształt).
 110. ✅ 🟢 Eksport wszystkich ikon jednej kategorii do folderu z nazwami przedmiotów.
@@ -260,7 +260,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 129. ✅ ⭐🟡 Pełny eksport do NosCore jednym przyciskiem (dane, świat, sklepy, dialogi).
 130. 🟡 Eksport do innych serwerów open source (gdy formaty publiczne, licencje pozwalają).
-131. 🟡 Trasy NPC: rysowanie ścieżki chodzenia.
+131. ✅ 🟡 Trasy NPC: rysowanie ścieżki chodzenia.
 132. ✅ 🟡 Planer eventów: kalendarz bossów i mnożników z eksportem.
 133. ✅ 🟢 Strefy potworów zapisane jako strefy (do edycji później).
 134. 🟡 Import świata z bazy serwera z powrotem do programu (dopracować).
@@ -291,15 +291,15 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 149. ✅ 🟢 Ostatnio edytowane rekordy na stronie Start.
 150. ✅ 🟢 Własne skróty klawiszowe.
 151. ✅ 🟢 Większe czcionki / tryb dla słabszego wzroku.
-152. 🟡 Cofanie zmian w całym programie jedną historią.
+152. ✅ 🟡 Cofanie zmian w całym programie jedną historią.
 153. ✅ 🟢 Autozapis kopii roboczej co kilka minut.
 154. ✅ 🟢 Przeciągnij i upuść pliki na okno programu.
-155. 🟡 Jeszcze szybszy obraz mapy.
+155. ✅ 🟡 Jeszcze szybszy obraz mapy.
 156. ✅ 🟢 Kolory bez restartu.
 157. ✅ 🟢 Notatki do projektu (lista zadań moda) w programie.
 158. ✅ 🟢 Kilka folderów gry (klienci) i szybkie przełączanie.
 159. ✅ 🟢 Ostrzeżenie przed zamknięciem gry, gdy ma otwarte pliki.
-160. 🟡 Praca na dwóch monitorach: okna edytorów w osobnych oknach systemu.
+160. ✅ 🟡 Praca na dwóch monitorach: okna edytorów w osobnych oknach systemu.
 161. ✅ 🟢 Kopiuj / wklej rekordy między dwoma klientami.
 
 ---
@@ -307,7 +307,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 15 - pomoc i nauka
 
 162. ✅ 🟢 Podpowiedź przy każdym polu edytora: co to robi w grze.
-163. 🟢 Krótkie GIF-y w instrukcji przy każdym zadaniu.
+163. ✅ 🟢 Krótkie GIF-y w instrukcji przy każdym zadaniu.
 164. ✅ 🟢 Instrukcja po niemiecku i francusku.
 165. ✅ 🟢 Przykładowy mod „od zera do serwera” jako paczka do nauki (bez plików gry).
 166. ✅ 🟢 FAQ - najczęstsze pytania.
@@ -322,7 +322,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 170. 🟡 Podział dużych plików programu na mniejsze.
 171. ✅ 🟢 Sprawdzanie stylu i błędów kodu na GitHubie.
 172. 🟢 Podpisany .exe (mniej ostrzeżeń Windowsa) - *płatne, Twoja decyzja*.
-173. 🟢 Strona projektu ze zrzutami i filmem.
+173. ✅ 🟢 Strona projektu ze zrzutami i filmem.
 174. 🟢 Lista licencji wszystkich użytych fragmentów (jest - pilnować przy nowych).
 175. 🟡 Wersja programu w jednym pliku dla Linuxa (AppImage).
 176. ✅ 🟢 Zgłaszanie błędów z programu z dołączonym zrzutem ekranu (za zgodą).
@@ -481,6 +481,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 264. ✅ ⭐ Ożywianie map: pliki NSedData, NSemData i NSesData rozszyfrowane (kolory, płynięcie, obrazek po obrazku), własne animacje.
 265. ✅ Mapa 3D rusza tym, czym rusza gra.
 266. ✅ Małe tabele: kto daje questy, zakładki sklepów, mapa świata, słowa.
+268. ✅ Kursory myszy z gry: podgląd, własny obrazek, inne kolory (także animowane).
 267. ✅ Sprawdzenie zapisu: porównanie wszystkich zapisanych archiwów z oryginałami.
 
 ---
