@@ -9607,3 +9607,14 @@ UI.update({'3D map: paint where players can walk with a brush, and drag portals,
  'The server world was changed in the meantime.': 'Die Serverwelt wurde inzwischen geändert.',
  'Walkable': 'Begehbar'})
 MSG.update({})
+
+UI.update({'Monsters and NPCs of the server world stand in the 3D map with their own moving pictures.': 'Monster und '
+                                                                                              'NPCs der '
+                                                                                              'Serverwelt '
+                                                                                              'stehen mit '
+                                                                                              'ihren '
+                                                                                              'bewegten '
+                                                                                              'Bildern in '
+                                                                                              'der 3D-Karte.',
+ 'Pictures of monsters': 'Bilder der Monster'})
+MSG.update({})

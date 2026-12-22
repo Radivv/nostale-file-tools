@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.37.0 (monsters in the 3D map):
+
+- 3D map: every monster and NPC of the server world stands on the map with its animated picture and its name. Drag it by the name; switch the pictures off under Show.
+
 New in 3.36.0 (painting in the 3D map):
 
 - 3D map: choose Block, Walkable, Safe from monsters or Not safe, set the size of the brush and paint on the ground. One stroke is one step to undo.

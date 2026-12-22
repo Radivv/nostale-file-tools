@@ -8631,6 +8631,16 @@ PL.update({'3D map: paint where players can walk with a brush, and drag portals,
  'Walkable': 'Do chodzenia'})
 MSG_PL.update({})
 
+PL.update({'Monsters and NPCs of the server world stand in the 3D map with their own moving pictures.': 'Potwory i NPC '
+                                                                                              'świata '
+                                                                                              'serwera stoją '
+                                                                                              'w mapie 3D ze '
+                                                                                              'swoimi '
+                                                                                              'ruchomymi '
+                                                                                              'obrazkami.',
+ 'Pictures of monsters': 'Obrazki potworów'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

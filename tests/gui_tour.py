@@ -427,6 +427,8 @@ def map3d_test():
     os.makedirs(os.path.dirname(app.world_path()), exist_ok=True)
     world.save(app.world_path(), w)
     at = len(w["npcs"]) - 1
+    pic = ask("mon/1")
+    check("3D monster picture", isinstance(pic, bytes) and pic[:4] == b"GIF8")
     ask("op", {"op": "mark", "map": 1, "mark": f"npcs:{at}", "x": 33, "y": 44})
     was = app._world()["npcs"][at]
     ask("op", {"op": "undo", "map": 1})

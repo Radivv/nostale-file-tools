@@ -126,6 +126,21 @@ class CharMixin:
             return None
         return min(mine, key=lambda i: (i & 255 != 2, (i >> 8) & 255, i & 255))
 
+    def monster_gif(self, vnum) -> bytes | None:
+        """A monster or NPC standing, as an animated picture with a see-through background."""
+        cache = self.__dict__.setdefault("_mon_gifs", {})
+        if vnum not in cache:
+            data, look, looks = None, self.monster_look(vnum), self.looks_get(False)
+            if look is not None and looks is not None:
+                try:
+                    w, h, pics = zlibnos.compose(looks.frames(look))
+                    order = [i for i in looks.order(look)[0] if i < len(pics)] or list(range(len(pics)))
+                    data = gif.encode(w, h, [pics[i] for i in order][:24], 140) if pics and w and h else None
+                except Exception:  # noqa: BLE001  - the sprite file is not there
+                    data = None
+            cache[vnum] = data
+        return cache[vnum]
+
     def monster_photo(self, vnum, box: int = 64):
         cache = self.__dict__.setdefault("_mon_photos", {})
         if vnum not in cache:

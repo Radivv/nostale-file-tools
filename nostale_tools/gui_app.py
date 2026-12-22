@@ -80,7 +80,7 @@ class AppMixin:
         self.recent_add(folder)
         self.cache.clear()
         self.pending.clear()
-        for name in ("_looks", "_models", "_model_tex", "_model_thumbs", "_mon_photos", "_model_col"):
+        for name in ("_looks", "_models", "_model_tex", "_model_thumbs", "_mon_photos", "_mon_gifs", "_model_col"):
             self.__dict__.pop(name, None)
         self._model_ids = self._model_use = self._sound_cache = self._look_items = self._my_changes = None
         self.mp_entries_stu, self.mp_entries_tc, self.mp_scene = {}, {}, None

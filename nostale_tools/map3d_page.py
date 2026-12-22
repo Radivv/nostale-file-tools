@@ -5,7 +5,7 @@ WORDS = {
     "Try Edge or Chrome.", "lost": "The program was closed.", "view": "View", "game": "Like in the game", "top": "From above",
     "fit": "Whole map", "layers": "Show", "tall": "Trees, poles and walls", "large": "Houses and rocks",
     "small": "Small things", "flat": "Ground, water and paths", "effects": "Effects", "moving": "Moving parts", "grid": "Walkable cells",
-    "marks": "Portals, monsters, NPCs", "shade": "Shadows on the ground", "light": "Light of the map", "slow": "Moving parts are off now: this computer draws them too slowly.", "fog": "Fog", "selected": "Selected",
+    "marks": "Portals, monsters, NPCs", "figures": "Pictures of monsters", "shade": "Shadows on the ground", "light": "Light of the map", "slow": "Moving parts are off now: this computer draws them too slowly.", "fog": "Fog", "selected": "Selected",
     "none": "Click an object on the map.", "height": "height", "turn": "turn °", "size": "size", "apply": "Apply",
     "copy": "Copy", "delete": "Delete", "undo": "Undo", "save": "Save", "add": "Add objects",
     "model": "Model number", "place": "Put it on the map", "placehint": "Click where it should stand. Esc stops.",
@@ -24,7 +24,7 @@ WORDS = {
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>3D</title><style>
 :root{--bg:#121419;--p:#1b1e25;--f:#232731;--l:#2f3440;--t:#e8eaee;--d:#9aa1ad;--a:#d6aa4c}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:13px "Segoe UI",system-ui,sans-serif;overflow:hidden}
-#w{display:flex;height:100%}#v{flex:1;position:relative;min-width:0}canvas#c{width:100%;height:100%;display:block;outline:none}
+#w{display:flex;height:100%}#v{flex:1;position:relative;min-width:0;overflow:hidden}canvas#c{width:100%;height:100%;display:block;outline:none}
 #s{width:288px;background:var(--p);border-left:1px solid var(--l);overflow-y:auto;padding:14px}
 h1{font-size:16px;margin:0 0 2px;color:var(--a)}h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--d);margin:18px 0 6px;font-weight:600}
 button{background:var(--f);color:var(--t);border:0;padding:7px 10px;font:inherit;cursor:pointer;border-radius:3px}button:hover{background:var(--l)}
@@ -35,7 +35,8 @@ input[type=number],input[type=text],select{width:100%;background:var(--f);border
 input[type=checkbox]{accent-color:var(--a)}#info{color:var(--d)}#toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:70%}
 #toast.on{opacity:1}#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);font-size:16px;color:var(--d);padding:20px;text-align:center}
 #pos{position:absolute;left:10px;bottom:8px;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}#box{position:absolute;border:1.5px dashed var(--a);display:none;pointer-events:none}
-#marks span{position:absolute;transform:translate(-50%,-100%);font-size:11px;padding:1px 5px;border-radius:3px;white-space:nowrap;pointer-events:auto;cursor:grab;user-select:none;touch-action:none;background:#000a}
+#marks span{position:absolute;transform:translate(-50%,-100%);font-size:11px;padding:1px 5px;border-radius:3px;white-space:nowrap;pointer-events:auto;cursor:grab;user-select:none;touch-action:none;display:flex;flex-direction:column;align-items:center}
+#marks b{font-weight:400;background:#000a;padding:1px 5px;border-radius:3px;order:-1}#marks img{image-rendering:pixelated;pointer-events:none}
 #th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#th button{padding:0;aspect-ratio:1;position:relative;overflow:hidden}#th canvas{width:100%;height:100%;display:block}
 #th i{position:absolute;left:3px;bottom:2px;font:10px sans-serif;color:var(--d);text-shadow:0 0 3px #000}#help p{margin:4px 0;color:var(--d)}
 </style></head><body><div id="w"><div id="v"><canvas id="c" tabindex="0"></canvas><div id="marks"></div><div id="box"></div>
@@ -93,7 +94,7 @@ const main=prog(VS,FS),pick=prog(VS,PS);
 /* ---- data ---- */
 let S=null,O=new Map(),models=new Map(),rev=-1,sel=new Set(),cells=null,cellTex=null,ghost=null,placing=null,need=true,busy=0;
 const tex=new Map(),aniso=gl.getExtension('EXT_texture_filter_anisotropic');
-const show={tall:1,large:1,small:1,flat:1,effects:1,moving:1,grid:0,marks:1,shade:1,light:0,fog:0};
+const show={tall:1,large:1,small:1,flat:1,effects:1,moving:1,grid:0,marks:1,figures:1,shade:1,light:0,fog:0};
 function texture(id){let t=tex.get(id);if(t)return t.t;t={t:gl.createTexture(),ok:false};tex.set(id,t);const h=Math.imul(id,2654435761)>>>8;
 gl.bindTexture(gl.TEXTURE_2D,t.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([110+(h&63),120+(h>>8&63),100+(h>>16&63),255]));
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
@@ -172,7 +173,9 @@ else{cam.t=[...ctr];cam.d=34;cam.x=.79;cam.y=0;const p=S.selected&&O.get(S.selec
 function focus(){const l=[...sel].map(i=>O.get(i)).filter(Boolean);if(!l.length)return;cam.t=V.mul(l.reduce((s,o)=>V.add(s,o.p),[0,0,0]),1/l.length);cam.d=Math.min(cam.d,24);need=true}
 const names={portals:'#7cc4ff',monsters:'#ff8f7a',npcs:'#5fd38a'};function marks(){const box=$('marks');if(!show.marks||!S.marks.length){if(box.firstChild)box.replaceChildren();return}const w=cv.clientWidth,h=cv.clientHeight,l=[];
 for(const m of S.marks){const y=m[4]==null?(m[4]=ground(m[1],m[2])):m[4],q=xf(MVP,[m[1],y+1,m[2]]);if(q[3]>0&&Math.abs(q[0])<1&&Math.abs(q[1])<1)l.push([q[3],q,m])}l.sort((a,b)=>a[0]-b[0]);l.length=Math.min(l.length,120);
-while(box.children.length<l.length)el('span',box,{onpointerdown:e=>{const m=e.currentTarget.mark;if(e.button||!m[5]||brush||placing!==null)return;e.preventDefault();held={m,was:m.slice()};cv.style.cursor='grabbing'}});while(box.children.length>l.length)box.lastChild.remove();l.forEach(([d,q,m],i)=>{const e=box.children[i];e.style.left=(q[0]+1)/2*w+'px';e.style.top=(1-q[1])/2*h+'px';e.mark=m;e.title=W.markhint;e.style.color=names[m[0]]||'#fff';if(e.textContent!==m[3])e.textContent=m[3]})}
+while(box.children.length<l.length)mark1(box);while(box.children.length>l.length)box.lastChild.remove();l.forEach(([d,q,m],i)=>{const e=box.children[i];e.style.left=(q[0]+1)/2*w+'px';e.style.top=(1-q[1])/2*h+'px';e.mark=m;e.title=W.markhint;e.style.color=names[m[0]]||'#fff';if(e.lastChild.textContent!==m[3])e.lastChild.textContent=m[3];
+const i2=e.firstChild,v=show.figures&&m[6]&&!nopic.has(m[6])?m[6]:0;if(i2.v!==v){i2.v=v;i2.style.display=v?'':'none';if(v)i2.src='mon/'+v}if(v&&i2.naturalHeight){const k=Math.min(6,h/(2*Math.tan(.39)*q[3])/38);i2.style.width=i2.naturalWidth*k+'px'}})}
+const nopic=new Set();function mark1(box){const e=el('span',box,{onpointerdown:e=>{const m=e.currentTarget.mark;if(e.button||!m[5]||brush||placing!==null)return;e.preventDefault();held={m,was:m.slice()};cv.style.cursor='grabbing'}}),im=el('img',e,{alt:'',draggable:false});im.onerror=()=>{nopic.add(im.v);im.style.display='none';im.v=0};im.onload=()=>{need=true};el('b',e)}
 function ground(x,z){let b=null,bd=1e9;for(const o of O.values())if(o.k!==3&&S.shapes[o.m]==='small'){const d=(o.p[0]-x)**2+(o.p[2]-z)**2;if(d<bd){bd=d;b=o.p[1]}}return b===null?0:b}
 /* ---- portals, monsters and NPCs can be moved by their names ---- */
 let held=null,heldT=0;addEventListener('pointermove',e=>{if(!held||heldT)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top+14;heldT=requestAnimationFrame(()=>{heldT=0;if(!held)return;const p=groundAt(x,y);if(p){held.on=true;held.m[1]=Math.floor(p[0]*2)/2+.25;held.m[2]=Math.floor(p[2]*2)/2+.25;held.m[4]=p[1];need=true}})});

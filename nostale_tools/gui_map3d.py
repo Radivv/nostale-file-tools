@@ -72,6 +72,11 @@ class Map3DMixin:
             if not img or not img[0]:
                 raise KeyError(name)
             return "image/png", zlibnos.png(*img)
+        if name.startswith("mon/"):
+            pic = self._on_main(lambda: self.monster_gif(int(name[4:])))
+            if not pic:
+                raise KeyError(name)
+            return "image/gif", pic
         if name == "cells":
             body = self._on_main(lambda: bytes(self.mp_cells.cells) if self.mp_cells else b"")
             return "application/octet-stream", body
@@ -117,7 +122,7 @@ class Map3DMixin:
         info["shapes"] = shapes
         info["shade"] = mappics.GROUND + self.mp_id if self.model_texture(mappics.GROUND + self.mp_id) else 0
         info["marks"] = [[kind, round((o["x"] + .5) / maps.CELLS_PER_UNIT, 2), round((o["y"] + .5) / maps.CELLS_PER_UNIT, 2),
-                          self._m3_mark_name(kind, o), None, f"{kind}:{i}"]
+                          self._m3_mark_name(kind, o), None, f"{kind}:{i}", int(o.get("vnum") or 0)]
                          for kind, i, o in world.on_map(self._world() or world.EMPTY, self.mp_id)]
         info["palette"] = [[p["label"], p["model"]] for p in self.palette()]
         chosen = {id(s[0]) for s in self.map_selected()}
