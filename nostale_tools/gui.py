@@ -43,6 +43,7 @@ from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_comfort import ComfortMixin
 from .gui_update import UpdateMixin
+from .gui_help import HelpMixin
 from .gui_looks import LooksMixin
 from .gui_packs import PacksMixin
 from .gui_pictures import PicturesMixin
@@ -175,7 +176,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -721,7 +722,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         d["n"] += 1
         d["what"].append(what)
         self.update_dirty_bar()
-        self.status.set(f"Changed {what} in {os.path.basename(path)} - press Save to write it to the file.")
+        self.status.set(f"Changed {M(what)} in {os.path.basename(path)} - press Save to write it to the file.")
 
     def update_dirty_bar(self) -> None:
         if not self.dirty:
@@ -2452,8 +2453,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         self.db_box.pack(fill="both", expand=True)
         self.db_tree = self.tree(self.db_box, ("id", "value", "name"), (80, 80, 300))
         self.db_empty = tk.Label(self.db_box, bg=PANEL, fg=DIM, font=(UI, 11), justify="center",
-                                 text="No database yet.\n\nChoose a language and press  Build  -\n"
-                                      "it takes a few seconds and is remembered for next time.")
+                                 text=T("No database yet.\n\nChoose a language and press  Build  -\n"
+                                        "it takes a few seconds and is remembered for next time."))
         self.db_empty.place(relx=0, rely=0, relwidth=1, relheight=1)
 
         top = tk.Frame(det, bg=PANEL)
@@ -2937,7 +2938,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
             t_desc.grid(row=1, column=1, sticky="we", padx=8, pady=3)
         grid = self.card(win)
         grid.pack(fill="x", padx=18, pady=10)
-        widgets = {}
+        widgets, spots = {}, []
         half = (len(fields) + 1) // 2
         for i, (fid, label, fkind, _, _, extra) in enumerate(fields):
             if fid not in old:
@@ -2945,23 +2946,26 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
             r, c = i % half, (i // half) * 2
             if fkind == "flag":
                 var = tk.BooleanVar(value=old[fid])
-                tk.Checkbutton(grid, text=T(label), variable=var, bg=PANEL, fg=TEXT, selectcolor=FIELD,
-                               activebackground=PANEL, activeforeground=TEXT, font=(UI, 10),
-                               highlightthickness=0).grid(row=r, column=c, columnspan=2, sticky="w", padx=12, pady=2)
+                box = tk.Checkbutton(grid, text=T(label), variable=var, bg=PANEL, fg=TEXT, selectcolor=FIELD,
+                                     activebackground=PANEL, activeforeground=TEXT, font=(UI, 10), highlightthickness=0)
+                box.grid(row=r, column=c, columnspan=2, sticky="w", padx=12, pady=2)
             else:
-                tk.Label(grid, text=T(label), bg=PANEL, fg=DIM, font=(UI, 9)).grid(row=r, column=c, sticky="w",
-                                                                                padx=(12, 6), pady=3)
+                lab = tk.Label(grid, text=T(label), bg=PANEL, fg=DIM, font=(UI, 9))
+                lab.grid(row=r, column=c, sticky="w", padx=(12, 6), pady=3)
+                spots.append((lab, fid))
                 if fkind == "choice":
                     var = tk.StringVar(value=extra.get(old[fid], str(old[fid])))
                     var.set(T(extra[old[fid]]) if old[fid] in extra else str(old[fid]))
-                    ttk.Combobox(grid, textvariable=var, values=[T(x) for x in extra.values()], state="readonly",
-                                 width=max(10, min(40, max(len(T(x)) for x in extra.values()))),
-                                 ).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
+                    box = ttk.Combobox(grid, textvariable=var, values=[T(x) for x in extra.values()], state="readonly",
+                                       width=max(10, min(40, max(len(T(x)) for x in extra.values()))))
                 else:
                     shown = old[fid]
                     var = tk.StringVar(value=f"{shown:g}" if isinstance(shown, float) else str(shown))
-                    ttk.Entry(grid, textvariable=var, width=12).grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
+                    box = ttk.Entry(grid, textvariable=var, width=12)
+                box.grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
+            spots.append((box, fid))
             widgets[fid] = var
+        self.field_help(win, win, kind, spots).pack(fill="x", padx=18)
         if kind == "prize":
             tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left", wraplength=560,
                      text=T("Which numbers are used depends on the kind: an amount, a percentage and a level, or item "
@@ -4183,6 +4187,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                     "archive", "Ghost.TButton").pack(side="left", padx=(0, 6))
         self.button(links, "Releases", lambda: webbrowser.open(
             "https://github.com/Radivv/nostale-file-tools/releases"), "export", "Ghost.TButton").pack(side="left")
+        self.button(links, "Words and questions…", self.open_help, "info", "Ghost.TButton").pack(side="left", padx=(6, 0))
         tk.Label(links, text=T("Language"), bg=PANEL, fg=DIM, font=(UI, 9)).pack(side="left", padx=(18, 6))
         lang_box = ttk.Combobox(links, state="readonly", width=10, values=list(i18n.LANGUAGES.values()))
         lang_box.set(i18n.LANGUAGES.get(i18n.LANG, "English"))

@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.30.0 (help):
+
+- Every field of the editors explains itself in one sentence when the mouse rests on it.
+- Show me how: five guides (make a new item, change a price, monster drops, 3D map, mod pack). A small window gives the step and a golden frame shows the button; the guide notices by itself when a step is done.
+- Words and questions: a glossary in simple words and the most common questions, with a search field.
+- Manual in English, German and French next to the Polish one.
+- The database is built in the language of the program by default.
+
 New in 3.29.0 (game updates and map pictures):
 
 - New in the game: after an update the Home page says so, and one list shows what was added, changed or taken away - records, item icons, maps, monster pictures, models, textures.

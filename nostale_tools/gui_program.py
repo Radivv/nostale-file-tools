@@ -156,7 +156,11 @@ class ProgramMixin:
             tk.Label(box, text=T(head), bg=G.PANEL, fg=G.TEXT, font=(G.UI, 11, "bold"), anchor="w").pack(fill="x")
             tk.Label(box, text=T(text), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9), anchor="w", justify="left",
                      wraplength=500).pack(fill="x")
-        self.button(win, "Start", win.destroy, None, "Accent.TButton").pack(pady=12)
+        row = tk.Frame(win, bg=G.BG)
+        row.pack(pady=12)
+        self.button(row, "Show me how…", lambda: (win.destroy(), self.open_show_me()), None, "Small.TButton").pack(
+            side="left", padx=6)
+        self.button(row, "Start", win.destroy, None, "Accent.TButton").pack(side="left", padx=6)
         return win
 
     def open_whats_new(self, since: str | None = None):

@@ -312,6 +312,39 @@ def update_test():
     close_all()
 
 
+def help_test():
+    """Field hints, the glossary, and a guide that follows what is really done."""
+    app.show("home")
+    app.jump("items", "2")
+    app.open_editor("item", "2")
+    ed = app._editor
+    spin(seconds=0.2)
+    box = next(w for f in ed.winfo_children() for w in f.winfo_children()
+               if w.winfo_class() == "TEntry" and "price" in ed.widgets and str(w.cget("textvariable")) == str(ed.widgets["price"]))
+    was = ed.help_line.cget("text")
+    box.event_generate("<Enter>")
+    check("a field explains itself", ed.help_line.cget("text") != was)
+    ed.destroy()
+    win = app.open_help("bak")
+    check("words and questions", win.found >= 2)
+    close_all()
+    app.show("home")
+    app.guide_start("Change a price or a number")
+    app.show("database")
+    spin(seconds=0.6)
+    app.open_editor("item", "2")
+    spin(seconds=0.6)
+    check("the guide points at Apply", app.live["at"] == 4 and bool(app.live["frame"]))
+    app._editor.widgets["price"].set("777")
+    app._editor.do_save()
+    spin(seconds=0.6)
+    check("the guide points at Save", app.live["at"] == 5 and bool(app.live["frame"]))
+    answers.update(askyesno=True)
+    app.discard_all()
+    app.guide_stop()
+    close_all()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -469,6 +502,7 @@ def comfort_test():
 step("tour", tour)
 step("comfort", comfort_test) if len(sys.argv) <= 2 else None
 step("update", update_test) if len(sys.argv) <= 2 else None
+step("help", help_test) if len(sys.argv) <= 2 else None
 step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)

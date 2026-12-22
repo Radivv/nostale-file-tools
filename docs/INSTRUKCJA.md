@@ -1,5 +1,7 @@
 # NosTale File Tools - instrukcja po polsku
 
+[English](MANUAL.md) · [Deutsch](MANUAL.de.md) · [Français](MANUAL.fr.md)
+
 Krótko i po kolei: jak zainstalować program i jak zrobić w nim najczęstsze rzeczy.
 Wszystkie zmiany najpierw czekają w programie - do plików gry trafiają dopiero po kliknięciu **Zapisz**,
 a stary plik zostaje obok jako `.bak`.
@@ -11,7 +13,8 @@ a stary plik zostaje obok jako `.bak`.
 1. Wejdź na stronę [Releases](https://github.com/Radivv/nostale-file-tools/releases/latest).
 2. Pobierz **NosTaleFileTools-Setup.exe** (instalator: skrót w menu Start i na pulpicie, odinstalowanie
    w Panelu sterowania) albo samo **NosTaleFileTools.exe** (bez instalacji - po prostu uruchamiasz).
-3. Przy pierwszym starcie program pokaże cztery kroki na start.
+3. Przy pierwszym starcie program pokaże cztery kroki na start. Potem **Pokaż mi, jak…** prowadzi przez całe zadanie: złota
+   ramka pokazuje, który przycisk nacisnąć.
 
 Nowa wersja: na stronie **O programie** pojawi się przycisk z numerem wersji. Jedno kliknięcie pobiera ją
 i podmienia program sam (przed tym zapisz zmiany).
@@ -32,7 +35,7 @@ i podmienia program sam (przed tym zapisz zmiany).
 ![Baza danych](db_monster.png)
 
 1. **Baza danych**, wybierz kategorię po lewej i kliknij rekord.
-2. **Edytuj…** - zmieniasz liczby i nazwę, **Zastosuj**, potem **Zapisz** na dole.
+2. **Edytuj…** - zmieniasz liczby i nazwę (najedź myszką na pole, żeby przeczytać, co robi), **Zastosuj**, potem **Zapisz** na dole.
 3. Wiele rekordów naraz: **Edytuj wiele rekordów w tabeli** - kliknij dwa razy liczbę i wpisz nową.
 4. Potwór na inny poziom: **Przenieś potwora na inny poziom** - reszta przelicza się sama.
 
@@ -133,5 +136,7 @@ z dropami, mapami i sklepami.
   użytkownika jest z niego usuwana).
 - **Cofnięcie zmian:** Ctrl + Z w mapach i rekordach, **Historia zmian** (także jednego rekordu), kopie plików
   gry albo pliki `.bak`.
+
+- **Słowniczek i pytania** (Narzędzia) - co znaczą słowa takie jak *vnum* albo *BCard* i odpowiedzi na częste pytania.
 
 Program nie zawiera żadnych plików gry. Używaj go do swoich modów i serwerów tam, gdzie to dozwolone.

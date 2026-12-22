@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.30.0": ['Help inside the program: rest the mouse on a field to read what it does, words and questions, and guides that show the next button.',
+               'The manual is now in English, German and French too.'],
     "3.29.0": ['New after a game update: icons, maps, monsters, models and records in one list, and a notice on the Home page when the game was updated.',
                'Minimap, light and shadows of every map: look, draw new ones, replace. New maps get them too.',
                'A whole map with its models and textures in one file, for another client.',

@@ -7303,6 +7303,836 @@ MSG_PL.update({'From {} to {}': 'Od {} do {}',
                                                                                                                                       'mimo '
                                                                                                                                       'to?'})
 
+PL.update({'3D models of the maps and the textures on them. Minimaps are here too.': 'Modele 3D z map i tekstury na '
+                                                                           'nich. Tu są też minimapy.',
+ 'A card that changes the look and gives new skills. It is an item with its own set of skills.': 'Karta, '
+                                                                                                 'która '
+                                                                                                 'zmienia '
+                                                                                                 'wygląd i '
+                                                                                                 'daje nowe '
+                                                                                                 'umiejętności. '
+                                                                                                 'To '
+                                                                                                 'przedmiot '
+                                                                                                 'z własnym '
+                                                                                                 'zestawem '
+                                                                                                 'umiejętności.',
+ 'A flat picture of a character or monster, with many frames for walking and fighting.': 'Płaski obrazek '
+                                                                                         'postaci albo '
+                                                                                         'potwora, z wieloma '
+                                                                                         'klatkami chodzenia '
+                                                                                         'i walki.',
+ 'A small file with only what you changed. Someone else can put it on their client.': 'Mały plik tylko z '
+                                                                                      'tym, co zmieniłeś. '
+                                                                                      'Ktoś inny może '
+                                                                                      'nałożyć go na swojego '
+                                                                                      'klienta.',
+ 'A spot on a map that takes the player to another map. Portals belong to the server.': 'Miejsce na mapie, '
+                                                                                        'które przenosi na '
+                                                                                        'inną mapę. Portale '
+                                                                                        'należą do serwera.',
+ 'Above this level it is not offered.': 'Powyżej tego poziomu niedostępne.',
+ 'After this many hours the item is gone. 0 = it stays.': 'Po tylu godzinach przedmiot znika. 0 = zostaje na '
+                                                          'zawsze.',
+ 'All names and descriptions, one file per language.': 'Wszystkie nazwy i opisy, jeden plik na język.',
+ 'An effect that stays on a character for some time: stronger, slower, poisoned. The files call it a card.': 'Efekt, '
+                                                                                                             'który '
+                                                                                                             'trwa '
+                                                                                                             'na '
+                                                                                                             'postaci '
+                                                                                                             'przez '
+                                                                                                             'jakiś '
+                                                                                                             'czas: '
+                                                                                                             'silniejsza, '
+                                                                                                             'wolniejsza, '
+                                                                                                             'zatruta. '
+                                                                                                             'W '
+                                                                                                             'plikach '
+                                                                                                             'nazywa '
+                                                                                                             'się '
+                                                                                                             'kartą.',
+ 'An item a monster leaves behind, with a chance in %. The server decides, the client files only list it.': 'Przedmiot, '
+                                                                                                            'który '
+                                                                                                            'zostawia '
+                                                                                                            'potwór, '
+                                                                                                            'z '
+                                                                                                            'szansą '
+                                                                                                            'w '
+                                                                                                            '%. '
+                                                                                                            'Decyduje '
+                                                                                                            'serwer, '
+                                                                                                            'pliki '
+                                                                                                            'klienta '
+                                                                                                            'mają '
+                                                                                                            'tylko '
+                                                                                                            'listę.',
+ 'Archive (.NOS)': 'Archiwum (.NOS)',
+ 'Before the first save the original file is kept as .bak, and Backups can put everything back. Try your changes on a copy of the client first: Tools - Make a working copy.': 'Przed '
+                                                                                                                                                                               'pierwszym '
+                                                                                                                                                                               'zapisem '
+                                                                                                                                                                               'oryginał '
+                                                                                                                                                                               'zostaje '
+                                                                                                                                                                               'jako '
+                                                                                                                                                                               '.bak, '
+                                                                                                                                                                               'a '
+                                                                                                                                                                               'Kopie '
+                                                                                                                                                                               'klienta '
+                                                                                                                                                                               'przywrócą '
+                                                                                                                                                                               'wszystko. '
+                                                                                                                                                                               'Najlepiej '
+                                                                                                                                                                               'próbuj '
+                                                                                                                                                                               'zmian '
+                                                                                                                                                                               'na '
+                                                                                                                                                                               'kopii '
+                                                                                                                                                                               'klienta: '
+                                                                                                                                                                               'Zrób '
+                                                                                                                                                                               'kopię '
+                                                                                                                                                                               'roboczą.',
+ 'Before the first save the program puts the untouched file next to the new one, with .bak at the end.': 'Przed '
+                                                                                                         'pierwszym '
+                                                                                                         'zapisem '
+                                                                                                         'program '
+                                                                                                         'odkłada '
+                                                                                                         'nietknięty '
+                                                                                                         'plik '
+                                                                                                         'obok '
+                                                                                                         'nowego, '
+                                                                                                         'z '
+                                                                                                         'końcówką '
+                                                                                                         '.bak.',
+ 'Below this level it is not offered.': 'Poniżej tego poziomu niedostępne.',
+ 'Best cellon stone that can go into this jewellery.': 'Najlepszy kamień cellon, jaki można włożyć w tę '
+                                                       'biżuterię.',
+ 'Buffs of one group replace each other, so only the strongest works.': 'Buffy z jednej grupy zastępują się, '
+                                                                        'działa tylko najsilniejszy.',
+ 'Can I use this on the official server?': 'Czy mogę tego używać na oficjalnym serwerze?',
+ 'Cell of that place, left to right.': 'Pole tego miejsca, od lewej.',
+ 'Cell of that place, top to bottom.': 'Pole tego miejsca, od góry.',
+ 'Chance in % for that next buff.': 'Szansa w % na ten następny buff.',
+ 'Chance in % that a hit is critical.': 'Szansa w %, że trafienie będzie krytyczne.',
+ 'Client and server': 'Klient i serwer',
+ 'Close the game before you save.': 'Zamknij grę przed zapisem.',
+ 'Conversation shown when it is finished.': 'Rozmowa po ukończeniu.',
+ 'Conversation shown when the quest is taken.': 'Rozmowa przy wzięciu questa.',
+ 'Drop': 'Drop',
+ 'Effect line (BCard)': 'Linia efektu (BCard)',
+ 'Every item, monster, skill, buff and quest has its own number. The game and the server only talk about numbers; the name is just a text next to it.': 'Każdy '
+                                                                                                                                                        'przedmiot, '
+                                                                                                                                                        'potwór, '
+                                                                                                                                                        'umiejętność, '
+                                                                                                                                                        'buff '
+                                                                                                                                                        'i '
+                                                                                                                                                        'quest '
+                                                                                                                                                        'ma '
+                                                                                                                                                        'swój '
+                                                                                                                                                        'numer. '
+                                                                                                                                                        'Gra '
+                                                                                                                                                        'i '
+                                                                                                                                                        'serwer '
+                                                                                                                                                        'rozmawiają '
+                                                                                                                                                        'tylko '
+                                                                                                                                                        'numerami, '
+                                                                                                                                                        'a '
+                                                                                                                                                        'nazwa '
+                                                                                                                                                        'to '
+                                                                                                                                                        'tekst '
+                                                                                                                                                        'obok.',
+ 'Every language file has its own set of letters. The English file does not know Polish letters, so the program writes plain ones there.': 'Każdy '
+                                                                                                                                           'plik '
+                                                                                                                                           'językowy '
+                                                                                                                                           'ma '
+                                                                                                                                           'swój '
+                                                                                                                                           'zestaw '
+                                                                                                                                           'liter. '
+                                                                                                                                           'Plik '
+                                                                                                                                           'angielski '
+                                                                                                                                           'nie '
+                                                                                                                                           'zna '
+                                                                                                                                           'polskich '
+                                                                                                                                           'liter, '
+                                                                                                                                           'więc '
+                                                                                                                                           'program '
+                                                                                                                                           'wpisuje '
+                                                                                                                                           'tam '
+                                                                                                                                           'zwykłe.',
+ 'Every map is divided into small squares. Each one says: you can walk here, or not.': 'Każda mapa jest '
+                                                                                       'podzielona na małe '
+                                                                                       'kwadraty. Każdy '
+                                                                                       'mówi: tu można '
+                                                                                       'chodzić albo nie.',
+ 'Experience a player gets for the kill, before server rates.': 'Doświadczenie za zabicie, przed mnożnikami '
+                                                                'serwera.',
+ 'Fire and water hurt each other more, and so do light and dark.': 'Ogień i woda mocniej się ranią, tak samo '
+                                                                   'światło i ciemność.',
+ 'From how many cells away it sees a player.': 'Z ilu pól widzi gracza.',
+ 'Good, neutral or bad. Potions and skills that take away bad effects look at this.': 'Dobry, neutralny albo '
+                                                                                      'zły. Patrzą na to '
+                                                                                      'mikstury i '
+                                                                                      'umiejętności '
+                                                                                      'zdejmujące złe '
+                                                                                      'efekty.',
+ 'Home - Create mod pack makes one small file. They open it with Apply mod pack and see every change before it goes in.': 'Start '
+                                                                                                                          '- '
+                                                                                                                          'Utwórz '
+                                                                                                                          'paczkę '
+                                                                                                                          'modów '
+                                                                                                                          'robi '
+                                                                                                                          'jeden '
+                                                                                                                          'mały '
+                                                                                                                          'plik. '
+                                                                                                                          'Otwierają '
+                                                                                                                          'go '
+                                                                                                                          'przez '
+                                                                                                                          'Nałóż '
+                                                                                                                          'paczkę '
+                                                                                                                          'modów '
+                                                                                                                          'i '
+                                                                                                                          'widzą '
+                                                                                                                          'każdą '
+                                                                                                                          'zmianę, '
+                                                                                                                          'zanim '
+                                                                                                                          'wejdzie.',
+ 'How do I add something completely new?': 'Jak dodać coś całkiem nowego?',
+ 'How do I give my changes to friends?': 'Jak dać moje zmiany znajomym?',
+ 'How do I take one change back?': 'Jak cofnąć jedną zmianę?',
+ 'How far away the target may be.': 'Jak daleko może być cel.',
+ 'How long it works. 0 usually means until it is taken off.': 'Jak długo działa. 0 zwykle znaczy: aż '
+                                                              'zostanie zdjęty.',
+ 'How long the character stands still before it works.': 'Jak długo postać stoi, zanim umiejętność zadziała.',
+ 'How many cellon stones fit in.': 'Ile kamieni cellon się mieści.',
+ 'How many cells around the target are hit too. 0 = only the target.': 'Ile pól wokół celu też dostaje. 0 = '
+                                                                       'tylko cel.',
+ 'How many cells it takes up in the Miniland, left to right.': 'Ile pól zajmuje w Mini-Landzie na szerokość.',
+ 'How many cells it takes up in the Miniland, top to bottom.': 'Ile pól zajmuje w Mini-Landzie na wysokość.',
+ 'How many the player has to kill, collect or bring.': 'Ile gracz ma zabić, zebrać albo przynieść.',
+ 'How much stronger a critical hit is, in %.': 'O ile % mocniejsze jest trafienie krytyczne.',
+ 'How often attacks hit. It works against the dodge of the other side.': 'Jak często ataki trafiają. Działa '
+                                                                         'przeciwko unikowi przeciwnika.',
+ 'How often attacks miss. Magic always hits.': 'Jak często ataki chybiają. Magia trafia zawsze.',
+ 'How strong the element is, in %. Without it the element does nothing.': 'Siła żywiołu w %. Bez niej żywioł '
+                                                                          'nic nie robi.',
+ 'I changed a price, but nothing is different in the game. Why?': 'Zmieniłem cenę, a w grze nic się nie '
+                                                                  'zmieniło. Dlaczego?',
+ 'Icons of items, skills and buffs.': 'Ikony przedmiotów, umiejętności i buffów.',
+ 'Is this safe for my game?': 'Czy to bezpieczne dla mojej gry?',
+ 'It attacks on its own when a player comes near.': 'Sam atakuje, gdy gracz podejdzie.',
+ 'It opens in Edge, Chrome or your usual browser and needs a graphics card with WebGL. Try another browser.': 'Otwiera '
+                                                                                                              'się '
+                                                                                                              'w '
+                                                                                                              'Edge, '
+                                                                                                              'Chrome '
+                                                                                                              'albo '
+                                                                                                              'zwykłej '
+                                                                                                              'przeglądarce '
+                                                                                                              'i '
+                                                                                                              'potrzebuje '
+                                                                                                              'karty '
+                                                                                                              'graficznej '
+                                                                                                              'z '
+                                                                                                              'WebGL. '
+                                                                                                              'Spróbuj '
+                                                                                                              'innej '
+                                                                                                              'przeglądarki.',
+ 'Item that is used up each time (0 = none).': 'Przedmiot zużywany przy każdym użyciu (0 = żaden).',
+ 'Its level is a hero level, so only heroes can use it.': 'Jego poziom to poziom bohatera, więc używają go '
+                                                          'tylko bohaterowie.',
+ 'Job experience a player gets for the kill.': 'Doświadczenie zawodu za zabicie.',
+ 'Job level a player needs.': 'Poziom zawodu potrzebny graczowi.',
+ 'Letters like ą or ż turn into plain ones.': 'Litery ą, ż zamieniają się w zwykłe.',
+ 'Life points. For a monster type the final number, the tool works out the rest.': 'Punkty życia. Przy '
+                                                                                   'potworze wpisz końcową '
+                                                                                   'liczbę, program policzy '
+                                                                                   'resztę.',
+ 'Mana taken each time it is used.': 'Mana zabierana przy każdym użyciu.',
+ 'Map with the place the quest arrow points at.': 'Mapa z miejscem, na które wskazuje strzałka questa.',
+ 'Mod pack (.ntmod)': 'Paczka modów (.ntmod)',
+ 'My changes are gone after I started the launcher.': 'Moje zmiany zniknęły po uruchomieniu launchera.',
+ 'NPC shops buy it.': 'Sklepy NPC go skupują.',
+ 'NSgtdData': 'NSgtdData',
+ 'NSipData': 'NSipData',
+ 'NSlangData': 'NSlangData',
+ 'NStgData and NStpData': 'NStgData i NStpData',
+ 'NStuData and NStcData': 'NStuData i NStcData',
+ 'Number (vnum)': 'Numer (vnum)',
+ 'Number from the list of prizes. The Prizes button opens that list.': 'Numer z listy nagród. Przycisk '
+                                                                       'Nagrody otwiera tę listę.',
+ 'Number of the animation shown around the character.': 'Numer animacji pokazywanej wokół postaci.',
+ 'Number of the pet or partner that must be in the team.': 'Numer zwierzaka albo partnera, który musi być w '
+                                                           'drużynie.',
+ 'Number of the picture in NSipData. Gallery shows all icons with their numbers.': 'Numer obrazka w '
+                                                                                   'NSipData. Galeria '
+                                                                                   'pokazuje wszystkie ikony '
+                                                                                   'z numerami.',
+ 'Number that tells the server what happens when it is used. Copy it from an item that already does that.': 'Numer '
+                                                                                                            'mówiący '
+                                                                                                            'serwerowi, '
+                                                                                                            'co '
+                                                                                                            'się '
+                                                                                                            'dzieje '
+                                                                                                            'przy '
+                                                                                                            'użyciu. '
+                                                                                                            'Skopiuj '
+                                                                                                            'go '
+                                                                                                            'z '
+                                                                                                            'przedmiotu, '
+                                                                                                            'który '
+                                                                                                            'już '
+                                                                                                            'to '
+                                                                                                            'robi.',
+ 'One large file with many small ones inside, like a zip. The game keeps nearly everything in these.': 'Jeden '
+                                                                                                       'duży '
+                                                                                                       'plik '
+                                                                                                       'z '
+                                                                                                       'wieloma '
+                                                                                                       'małymi '
+                                                                                                       'w '
+                                                                                                       'środku, '
+                                                                                                       'jak '
+                                                                                                       'zip. '
+                                                                                                       'Gra '
+                                                                                                       'trzyma '
+                                                                                                       'w '
+                                                                                                       'nich '
+                                                                                                       'prawie '
+                                                                                                       'wszystko.',
+ 'One number that says which classes may use an item. The numbers of the classes are added up.': 'Jedna '
+                                                                                                 'liczba '
+                                                                                                 'mówiąca, '
+                                                                                                 'które '
+                                                                                                 'klasy mogą '
+                                                                                                 'używać '
+                                                                                                 'przedmiotu. '
+                                                                                                 'Liczby '
+                                                                                                 'klas się '
+                                                                                                 'dodaje.',
+ 'One sentence of what an item, skill or buff does, kept as a type and a few numbers. The program shows it in words.': 'Jedno '
+                                                                                                                       'zdanie '
+                                                                                                                       'o '
+                                                                                                                       'tym, '
+                                                                                                                       'co '
+                                                                                                                       'robi '
+                                                                                                                       'przedmiot, '
+                                                                                                                       'umiejętność '
+                                                                                                                       'lub '
+                                                                                                                       'buff, '
+                                                                                                                       'zapisane '
+                                                                                                                       'jako '
+                                                                                                                       'typ '
+                                                                                                                       'i '
+                                                                                                                       'kilka '
+                                                                                                                       'liczb. '
+                                                                                                                       'Program '
+                                                                                                                       'pokazuje '
+                                                                                                                       'je '
+                                                                                                                       'słowami.',
+ 'Original (.bak)': 'Oryginał (.bak)',
+ 'Players can give it to each other and sell it in the bazaar.': 'Gracze mogą go sobie dawać i wystawiać na '
+                                                                 'bazarze.',
+ 'Players can throw it on the ground.': 'Gracz może wyrzucić go na ziemię.',
+ 'Points it gives or costs in the Miniland.': 'Punkty, które daje albo kosztuje w Mini-Landzie.',
+ 'Points taken from the skill bar limit when the skill is learned.': 'Punkty CP, które zabiera ta '
+                                                                     'umiejętność po nauczeniu.',
+ 'Points used up by skills.': 'Punkty zużywane przez umiejętności.',
+ 'Prices, damage, drops and chances are counted by the server. The client only shows them. On your own server make the same change there: Export for server.': 'Ceny, '
+                                                                                                                                                               'obrażenia, '
+                                                                                                                                                               'dropy '
+                                                                                                                                                               'i '
+                                                                                                                                                               'szanse '
+                                                                                                                                                               'liczy '
+                                                                                                                                                               'serwer. '
+                                                                                                                                                               'Klient '
+                                                                                                                                                               'tylko '
+                                                                                                                                                               'je '
+                                                                                                                                                               'pokazuje. '
+                                                                                                                                                               'Na '
+                                                                                                                                                               'własnym '
+                                                                                                                                                               'serwerze '
+                                                                                                                                                               'zrób '
+                                                                                                                                                               'tę '
+                                                                                                                                                               'samą '
+                                                                                                                                                               'zmianę: '
+                                                                                                                                                               'Eksport '
+                                                                                                                                                               'dla '
+                                                                                                                                                               'serwera.',
+ 'Reputation a player needs.': 'Reputacja potrzebna graczowi.',
+ 'Second number of the goal, for example the monster that drops the item.': 'Druga liczba celu, np. potwór, '
+                                                                            'z którego wypada przedmiot.',
+ 'Specialist card (SP)': 'Karta specjalisty (SP)',
+ 'Specialist points the player gets back.': 'Punkty specjalisty, które gracz odzyskuje.',
+ 'Sprite': 'Sprite',
+ 'Start from a copy: pick something similar and press New from this. It gets its own number and name, then you change the rest.': 'Zacznij '
+                                                                                                                                  'od '
+                                                                                                                                  'kopii: '
+                                                                                                                                  'wybierz '
+                                                                                                                                  'coś '
+                                                                                                                                  'podobnego '
+                                                                                                                                  'i '
+                                                                                                                                  'naciśnij '
+                                                                                                                                  'Nowy '
+                                                                                                                                  'z '
+                                                                                                                                  'tego. '
+                                                                                                                                  'Dostanie '
+                                                                                                                                  'własny '
+                                                                                                                                  'numer '
+                                                                                                                                  'i '
+                                                                                                                                  'nazwę, '
+                                                                                                                                  'a '
+                                                                                                                                  'resztę '
+                                                                                                                                  'zmienisz.',
+ 'Tab of the item shop it is shown in.': 'Zakładka sklepu, w której się pokazuje.',
+ 'Takes away damage from bows and other far attacks.': 'Zmniejsza obrażenia od łuków i ataków z daleka.',
+ 'Takes away damage from magic.': 'Zmniejsza obrażenia od magii.',
+ 'Takes away damage from swords and other close attacks.': 'Zmniejsza obrażenia od mieczy i innych ataków z '
+                                                           'bliska.',
+ 'Takes away this many % of dark damage.': 'O tyle % zmniejsza obrażenia od ciemności.',
+ 'Takes away this many % of fire damage.': 'O tyle % zmniejsza obrażenia od ognia.',
+ 'Takes away this many % of light damage.': 'O tyle % zmniejsza obrażenia od światła.',
+ 'Takes away this many % of water damage.': 'O tyle % zmniejsza obrażenia od wody.',
+ 'The + it has from the start. 0 is normal.': 'Ulepszenie (+), z którym przedmiot się pojawia. Normalnie 0.',
+ 'The 3D map does not open.': 'Mapa 3D się nie otwiera.',
+ 'The buff given when all members are out together.': 'Buff dawany, gdy wszyscy członkowie są razem.',
+ 'The client is the game on your computer: pictures, names, maps. The server counts everything: damage, drops, money. A change in one often needs the same change in the other.': 'Klient '
+                                                                                                                                                                                  'to '
+                                                                                                                                                                                  'gra '
+                                                                                                                                                                                  'na '
+                                                                                                                                                                                  'Twoim '
+                                                                                                                                                                                  'komputerze: '
+                                                                                                                                                                                  'obrazki, '
+                                                                                                                                                                                  'nazwy, '
+                                                                                                                                                                                  'mapy. '
+                                                                                                                                                                                  'Serwer '
+                                                                                                                                                                                  'wszystko '
+                                                                                                                                                                                  'liczy: '
+                                                                                                                                                                                  'obrażenia, '
+                                                                                                                                                                                  'dropy, '
+                                                                                                                                                                                  'pieniądze. '
+                                                                                                                                                                                  'Zmiana '
+                                                                                                                                                                                  'w '
+                                                                                                                                                                                  'jednym '
+                                                                                                                                                                                  'często '
+                                                                                                                                                                                  'wymaga '
+                                                                                                                                                                                  'tej '
+                                                                                                                                                                                  'samej '
+                                                                                                                                                                                  'w '
+                                                                                                                                                                                  'drugim.',
+ 'The launcher checks the files and puts the originals back. Tools - After a game update puts your changes in again.': 'Launcher '
+                                                                                                                       'sprawdza '
+                                                                                                                       'pliki '
+                                                                                                                       'i '
+                                                                                                                       'przywraca '
+                                                                                                                       'oryginały. '
+                                                                                                                       'Narzędzia '
+                                                                                                                       '- '
+                                                                                                                       'Po '
+                                                                                                                       'aktualizacji '
+                                                                                                                       'gry '
+                                                                                                                       'wstawi '
+                                                                                                                       'Twoje '
+                                                                                                                       'zmiany '
+                                                                                                                       'jeszcze '
+                                                                                                                       'raz.',
+ 'The level it has or needs: for gear the level of the wearer, for a monster its own level.': 'Poziom '
+                                                                                              'rzeczy: przy '
+                                                                                              'ekwipunku '
+                                                                                              'poziom '
+                                                                                              'noszącego, '
+                                                                                              'przy potworze '
+                                                                                              'jego własny.',
+ 'The maps: where the objects stand, and where you can walk.': 'Mapy: gdzie stoją obiekty i gdzie da się '
+                                                               'chodzić.',
+ 'The number that goes with the effect: an amount, a buff, a map… It depends on the effect.': 'Liczba do '
+                                                                                              'efektu: '
+                                                                                              'ilość, buff, '
+                                                                                              'mapa… Zależy '
+                                                                                              'od efektu.',
+ 'The numbers of the game: items, monsters, skills, quests.': 'Liczby gry: przedmioty, potwory, '
+                                                              'umiejętności, questy.',
+ 'The official game does not allow changed files and can block the account. The tool is meant for your own server, for looking things up and for learning.': 'Oficjalna '
+                                                                                                                                                             'gra '
+                                                                                                                                                             'nie '
+                                                                                                                                                             'pozwala '
+                                                                                                                                                             'na '
+                                                                                                                                                             'zmienione '
+                                                                                                                                                             'pliki '
+                                                                                                                                                             'i '
+                                                                                                                                                             'może '
+                                                                                                                                                             'zablokować '
+                                                                                                                                                             'konto. '
+                                                                                                                                                             'Program '
+                                                                                                                                                             'jest '
+                                                                                                                                                             'do '
+                                                                                                                                                             'własnego '
+                                                                                                                                                             'serwera, '
+                                                                                                                                                             'sprawdzania '
+                                                                                                                                                             'rzeczy '
+                                                                                                                                                             'i '
+                                                                                                                                                             'nauki.',
+ 'The player must have finished that quest.': 'Gracz musi mieć ukończony tamten quest.',
+ 'The program is not signed (a certificate costs money every year). It is open source: anyone can read the code and build the program themselves.': 'Program '
+                                                                                                                                                    'nie '
+                                                                                                                                                    'jest '
+                                                                                                                                                    'podpisany '
+                                                                                                                                                    '(certyfikat '
+                                                                                                                                                    'kosztuje '
+                                                                                                                                                    'co '
+                                                                                                                                                    'roku). '
+                                                                                                                                                    'Kod '
+                                                                                                                                                    'jest '
+                                                                                                                                                    'otwarty: '
+                                                                                                                                                    'każdy '
+                                                                                                                                                    'może '
+                                                                                                                                                    'go '
+                                                                                                                                                    'przeczytać '
+                                                                                                                                                    'i '
+                                                                                                                                                    'sam '
+                                                                                                                                                    'zbudować '
+                                                                                                                                                    'program.',
+ 'The program proposes the next free one. A later game update could use the same number, so some people start much higher, for example at 20000.': 'Program '
+                                                                                                                                                   'proponuje '
+                                                                                                                                                   'następny '
+                                                                                                                                                   'wolny. '
+                                                                                                                                                   'Późniejsza '
+                                                                                                                                                   'aktualizacja '
+                                                                                                                                                   'gry '
+                                                                                                                                                   'może '
+                                                                                                                                                   'użyć '
+                                                                                                                                                   'tego '
+                                                                                                                                                   'samego, '
+                                                                                                                                                   'dlatego '
+                                                                                                                                                   'niektórzy '
+                                                                                                                                                   'zaczynają '
+                                                                                                                                                   'dużo '
+                                                                                                                                                   'wyżej, '
+                                                                                                                                                   'np. '
+                                                                                                                                                   'od '
+                                                                                                                                                   '20000.',
+ 'The program says a file is in use.': 'Program mówi, że plik jest używany.',
+ 'The quest that starts by itself after this one.': 'Quest, który sam zaczyna się po tym.',
+ 'The strongest hit before critical hits and skills are added.': 'Najsilniejsze uderzenie, zanim dojdą '
+                                                                 'krytyki i umiejętności.',
+ 'The weakest hit. Every hit lands somewhere between min and max.': 'Najsłabsze uderzenie. Każde trafienie '
+                                                                    'mieści się między min a max.',
+ 'Third number of the goal. Many quests do not use it.': 'Trzecia liczba celu. Wiele questów jej nie używa.',
+ 'This skill is a better version of that one and takes its place.': 'Ta umiejętność to lepsza wersja tamtej '
+                                                                    'i ją zastępuje.',
+ 'Time after which it comes back. The server can have its own number.': 'Po jakim czasie wraca. Serwer może '
+                                                                        'mieć własną liczbę.',
+ 'Time before the effect begins.': 'Czas, zanim efekt zacznie działać.',
+ 'Time until it can be used again.': 'Czas do ponownego użycia.',
+ 'Tools - History of changes: pick the line and take it back. In the database, right after an edit, Ctrl + Z works too.': 'Narzędzia '
+                                                                                                                          '- '
+                                                                                                                          'Historia '
+                                                                                                                          'zmian: '
+                                                                                                                          'zaznacz '
+                                                                                                                          'linię '
+                                                                                                                          'i '
+                                                                                                                          'cofnij '
+                                                                                                                          'ją. '
+                                                                                                                          'W '
+                                                                                                                          'bazie '
+                                                                                                                          'zaraz '
+                                                                                                                          'po '
+                                                                                                                          'zmianie '
+                                                                                                                          'działa '
+                                                                                                                          'też '
+                                                                                                                          'Ctrl '
+                                                                                                                          '+ '
+                                                                                                                          'Z.',
+ 'Usually the monster, item or NPC the quest is about.': 'Zwykle potwór, przedmiot albo NPC, o którego '
+                                                         'chodzi.',
+ 'Walk grid (cells)': 'Pola do chodzenia',
+ 'Walking speed. A player without a mount has about 11.': 'Szybkość chodzenia. Gracz bez wierzchowca ma '
+                                                          'około 11.',
+ 'What an NPC shop asks for it in gold. Players sell it for much less.': 'Tyle złota chce za to NPC w '
+                                                                         'sklepie. Gracz przy sprzedaży '
+                                                                         'dostaje dużo mniej.',
+ 'What it costs in the item shop.': 'Ile kosztuje w sklepie.',
+ 'What the numbers below give: gold, items, experience…': 'Co dają liczby poniżej: złoto, przedmioty, '
+                                                          'doświadczenie…',
+ 'What the player has to do: kill, collect, talk, go somewhere. It decides what the goal numbers mean.': 'Co '
+                                                                                                         'gracz '
+                                                                                                         'ma '
+                                                                                                         'zrobić: '
+                                                                                                         'zabić, '
+                                                                                                         'zebrać, '
+                                                                                                         'porozmawiać, '
+                                                                                                         'dojść. '
+                                                                                                         'Od '
+                                                                                                         'tego '
+                                                                                                         'zależy '
+                                                                                                         'znaczenie '
+                                                                                                         'liczb '
+                                                                                                         'celu.',
+ 'When this buff ends, it gives this next one.': 'Gdy ten buff się skończy, daje następny.',
+ 'Where the team bonus works.': 'Gdzie działa premia drużyny.',
+ 'Whether it is aimed at an enemy, at yourself or at everyone around. Copy it from a skill that works the way you want.': 'Czy '
+                                                                                                                          'celuje '
+                                                                                                                          'się '
+                                                                                                                          'we '
+                                                                                                                          'wroga, '
+                                                                                                                          'w '
+                                                                                                                          'siebie '
+                                                                                                                          'czy '
+                                                                                                                          'we '
+                                                                                                                          'wszystkich '
+                                                                                                                          'dookoła. '
+                                                                                                                          'Skopiuj '
+                                                                                                                          'z '
+                                                                                                                          'umiejętności, '
+                                                                                                                          'która '
+                                                                                                                          'działa '
+                                                                                                                          'tak, '
+                                                                                                                          'jak '
+                                                                                                                          'chcesz.',
+ 'Which group the specialist card belongs to. Leave it as in the card you copied.': 'Do jakiej grupy należy '
+                                                                                    'karta specjalisty. '
+                                                                                    'Zostaw jak w kopiowanej '
+                                                                                    'karcie.',
+ "Which look of the game's monsters it uses. Two monsters can share one.": 'Którego wyglądu potwora z gry '
+                                                                           'używa. Dwa potwory mogą mieć ten '
+                                                                           'sam.',
+ 'Which numbers are safe for new things?': 'Jakie numery są bezpieczne dla nowych rzeczy?',
+ 'Who gets the bonus.': 'Kto dostaje premię.',
+ 'Who is hit: enemies, your group, everyone. Copy it from a skill that works the way you want.': 'Kogo '
+                                                                                                 'trafia: '
+                                                                                                 'wrogów, '
+                                                                                                 'Twoją '
+                                                                                                 'grupę, '
+                                                                                                 'wszystkich. '
+                                                                                                 'Skopiuj z '
+                                                                                                 'umiejętności, '
+                                                                                                 'która '
+                                                                                                 'działa '
+                                                                                                 'tak, jak '
+                                                                                                 'chcesz.',
+ 'Who learns it. Numbers from 32 up belong to specialist cards.': 'Kto się jej uczy. Numery od 32 w górę to '
+                                                                  'karty specjalistów.',
+ 'Who may use it: 0 everyone, 1 adventurer, 2 swordsman, 4 archer, 8 mage, 16 martial artist. Add the numbers up, for example 6 = swordsman and archer.': 'Kto '
+                                                                                                                                                          'może '
+                                                                                                                                                          'tego '
+                                                                                                                                                          'używać: '
+                                                                                                                                                          '0 '
+                                                                                                                                                          'wszyscy, '
+                                                                                                                                                          '1 '
+                                                                                                                                                          'poszukiwacz '
+                                                                                                                                                          'przygód, '
+                                                                                                                                                          '2 '
+                                                                                                                                                          'szermierz, '
+                                                                                                                                                          '4 '
+                                                                                                                                                          'łucznik, '
+                                                                                                                                                          '8 '
+                                                                                                                                                          'mag, '
+                                                                                                                                                          '16 '
+                                                                                                                                                          'mistrz '
+                                                                                                                                                          'walki. '
+                                                                                                                                                          'Liczby '
+                                                                                                                                                          'się '
+                                                                                                                                                          'dodaje, '
+                                                                                                                                                          'np. '
+                                                                                                                                                          '6 '
+                                                                                                                                                          '= '
+                                                                                                                                                          'szermierz '
+                                                                                                                                                          'i '
+                                                                                                                                                          'łucznik.',
+ 'Windows warns about the program.': 'Windows ostrzega przed programem.'})
+MSG_PL.update({})
+
+PL.update({'Change a map in 3D': 'Zmień mapę w 3D',
+ 'Change a price or a number': 'Zmień cenę albo liczbę',
+ 'Change the numbers, then press Apply.': 'Zmień liczby i naciśnij „Zastosuj”.',
+ 'Choose Items on the left.': 'Wybierz po lewej „Przedmioty”.',
+ 'Choose Monsters on the left.': 'Wybierz po lewej „Potwory”.',
+ 'Choose what you want to change on the left: items, monsters, skills or buffs.': 'Wybierz po lewej, co '
+                                                                                  'chcesz zmienić '
+                                                                                  '(przedmioty, potwory, '
+                                                                                  'umiejętności, buffy), i '
+                                                                                  'kliknij rekord na liście.',
+ 'Common questions': 'Częste pytania',
+ 'Done!': 'Gotowe!',
+ 'Every change shows up here too. When you are done, press Save.': 'Każda zmiana pojawia się też tutaj. Na '
+                                                                   'koniec naciśnij „Zapisz”.',
+ 'Find your monster with the search field and click it.': 'Znajdź potwora polem szukania i kliknij go.',
+ 'Give your changes to a friend': 'Daj swoje zmiany znajomemu',
+ 'Help inside the program: rest the mouse on a field to read what it does, words and questions, and guides that show the next button.': 'Pomoc '
+                                                                                                                                        'w '
+                                                                                                                                        'programie: '
+                                                                                                                                        'najedź '
+                                                                                                                                        'myszką '
+                                                                                                                                        'na '
+                                                                                                                                        'pole, '
+                                                                                                                                        'żeby '
+                                                                                                                                        'przeczytać, '
+                                                                                                                                        'co '
+                                                                                                                                        'robi, '
+                                                                                                                                        'słowniczek '
+                                                                                                                                        'z '
+                                                                                                                                        'pytaniami '
+                                                                                                                                        'i '
+                                                                                                                                        'przewodniki, '
+                                                                                                                                        'które '
+                                                                                                                                        'pokazują '
+                                                                                                                                        'następny '
+                                                                                                                                        'przycisk.',
+ 'Here is your new item. Change the price, the damage or whatever you like: rest the mouse on a field to read what it does. Then press Apply.': 'To '
+                                                                                                                                                'Twój '
+                                                                                                                                                'nowy '
+                                                                                                                                                'przedmiot. '
+                                                                                                                                                'Zmień '
+                                                                                                                                                'cenę, '
+                                                                                                                                                'obrażenia, '
+                                                                                                                                                'co '
+                                                                                                                                                'chcesz: '
+                                                                                                                                                'najedź '
+                                                                                                                                                'myszką '
+                                                                                                                                                'na '
+                                                                                                                                                'pole, '
+                                                                                                                                                'żeby '
+                                                                                                                                                'przeczytać, '
+                                                                                                                                                'co '
+                                                                                                                                                'robi. '
+                                                                                                                                                'Potem '
+                                                                                                                                                'naciśnij '
+                                                                                                                                                '„Zastosuj”.',
+ 'In the drop list add a line with the item number, the chance in % and the amount, for example: 2 5 1. Then press Apply.': 'Na '
+                                                                                                                            'liście '
+                                                                                                                            'dropów '
+                                                                                                                            'dopisz '
+                                                                                                                            'linię: '
+                                                                                                                            'numer '
+                                                                                                                            'przedmiotu, '
+                                                                                                                            'szansa '
+                                                                                                                            'w '
+                                                                                                                            '% '
+                                                                                                                            'i '
+                                                                                                                            'ilość, '
+                                                                                                                            'np. '
+                                                                                                                            '2 '
+                                                                                                                            '5 '
+                                                                                                                            '1. '
+                                                                                                                            'Potem '
+                                                                                                                            'naciśnij '
+                                                                                                                            '„Zastosuj”.',
+ 'Let a monster drop an item': 'Dodaj potworowi drop',
+ 'Make a new item': 'Zrób nowy przedmiot',
+ 'Nothing found.': 'Nic nie znaleziono.',
+ 'Open the Database page.': 'Otwórz stronę Baza danych.',
+ 'Open the Home page.': 'Otwórz stronę Start.',
+ 'Open the Maps page.': 'Otwórz stronę Mapy.',
+ 'Pick a map in the list.': 'Wybierz mapę z listy.',
+ 'Pick what you want to do. A small window tells you each step, and a golden frame shows what to press. You do it yourself, with your own files.': 'Wybierz, '
+                                                                                                                                                   'co '
+                                                                                                                                                   'chcesz '
+                                                                                                                                                   'zrobić. '
+                                                                                                                                                   'Małe '
+                                                                                                                                                   'okno '
+                                                                                                                                                   'podaje '
+                                                                                                                                                   'każdy '
+                                                                                                                                                   'krok, '
+                                                                                                                                                   'a '
+                                                                                                                                                   'złota '
+                                                                                                                                                   'ramka '
+                                                                                                                                                   'pokazuje, '
+                                                                                                                                                   'co '
+                                                                                                                                                   'nacisnąć. '
+                                                                                                                                                   'Robisz '
+                                                                                                                                                   'to '
+                                                                                                                                                   'sam, '
+                                                                                                                                                   'na '
+                                                                                                                                                   'swoich '
+                                                                                                                                                   'plikach.',
+ 'Press 3D map. It opens in its own window: click an object and drag it, turn it with Q and E.': 'Naciśnij '
+                                                                                                 '„Mapa 3D”. '
+                                                                                                 'Otworzy '
+                                                                                                 'się w '
+                                                                                                 'osobnym '
+                                                                                                 'oknie: '
+                                                                                                 'kliknij '
+                                                                                                 'obiekt i '
+                                                                                                 'przeciągnij '
+                                                                                                 'go, '
+                                                                                                 'obracaj '
+                                                                                                 'klawiszami '
+                                                                                                 'Q i E.',
+ 'Press Build once. The program reads all names, icons and numbers of your game. This takes a moment.': 'Naciśnij '
+                                                                                                        'raz '
+                                                                                                        '„Zbuduj”. '
+                                                                                                        'Program '
+                                                                                                        'wczyta '
+                                                                                                        'wszystkie '
+                                                                                                        'nazwy, '
+                                                                                                        'ikony '
+                                                                                                        'i '
+                                                                                                        'liczby '
+                                                                                                        'z '
+                                                                                                        'Twojej '
+                                                                                                        'gry. '
+                                                                                                        'To '
+                                                                                                        'chwilę '
+                                                                                                        'potrwa.',
+ 'Press Create mod pack, give it a name and choose where to keep the file. Your friend opens it with Apply mod pack.': 'Naciśnij '
+                                                                                                                       '„Utwórz '
+                                                                                                                       'paczkę '
+                                                                                                                       'modów”, '
+                                                                                                                       'podaj '
+                                                                                                                       'nazwę '
+                                                                                                                       'i '
+                                                                                                                       'miejsce '
+                                                                                                                       'na '
+                                                                                                                       'plik. '
+                                                                                                                       'Znajomy '
+                                                                                                                       'otworzy '
+                                                                                                                       'go '
+                                                                                                                       'przez '
+                                                                                                                       '„Nałóż '
+                                                                                                                       'paczkę '
+                                                                                                                       'modów”.',
+ 'Press Edit.': 'Naciśnij „Edytuj”.',
+ 'Press New from this. Give the copy a number and a name.': 'Naciśnij „Nowy z tego”. Podaj numer i nazwę dla '
+                                                            'kopii.',
+ 'Press Save in the bar at the bottom. Close the game before you do.': 'Naciśnij „Zapisz” na pasku na dole. '
+                                                                       'Przedtem zamknij grę.',
+ 'Rest the mouse on a field to read what it does.': 'Najedź myszką na pole, żeby przeczytać, co robi.',
+ 'Show me how': 'Pokaż mi, jak',
+ 'Show me how…': 'Pokaż mi, jak…',
+ 'That is all. Show me how has more of these, and History of changes takes anything back.': 'To wszystko. '
+                                                                                            'Więcej jest w '
+                                                                                            '„Pokaż mi, '
+                                                                                            'jak”, a '
+                                                                                            '„Historia '
+                                                                                            'zmian” cofnie '
+                                                                                            'każdą zmianę.',
+ 'The manual is now in English, German and French too.': 'Instrukcja jest teraz też po angielsku, niemiecku '
+                                                         'i francusku.',
+ 'Type a word into the search field and click an item that is close to what you want.': 'Wpisz słowo w pole '
+                                                                                        'szukania i kliknij '
+                                                                                        'przedmiot podobny '
+                                                                                        'do tego, który '
+                                                                                        'chcesz zrobić.',
+ 'What the words mean': 'Co znaczą te słowa',
+ 'Words and questions': 'Słowniczek i pytania',
+ 'Words and questions…': 'Słowniczek i pytania…'})
+MSG_PL.update({'Step {} of {}': 'Krok {} z {}'})
+
+PL.update({'No database yet.\n\nChoose a language and press  Build  -\nit takes a few seconds and is remembered for next time.': 'Nie '
+                                                                                                                       'ma '
+                                                                                                                       'jeszcze '
+                                                                                                                       'bazy '
+                                                                                                                       'danych.\n'
+                                                                                                                       '\n'
+                                                                                                                       'Wybierz '
+                                                                                                                       'język '
+                                                                                                                       'i '
+                                                                                                                       'naciśnij  '
+                                                                                                                       'Zbuduj  '
+                                                                                                                       '-\n'
+                                                                                                                       'trwa '
+                                                                                                                       'to '
+                                                                                                                       'kilka '
+                                                                                                                       'sekund '
+                                                                                                                       'i '
+                                                                                                                       'zostaje '
+                                                                                                                       'zapamiętane.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -162,6 +162,8 @@ class ComfortMixin:
         if self.news_waiting():
             self.button(box, "The game was updated: what is new…", self.open_news, "warn", "Accent.TButton").pack(
                 side="left", padx=(0, 10))
+        if not self.db or not self.marks().recent:                 # nothing done here yet
+            self.button(box, "Show me how…", self.open_show_me, "ok", "Small.TButton").pack(side="left", padx=(0, 10))
         if not self.db:
             return
         rows = [(k, v) for k, v in self.marks().recent if k in gameedit.KINDS][:4]
@@ -357,6 +359,9 @@ class ComfortMixin:
             if os.path.isfile(os.path.join(d, "items.txt")):
                 self.load_db(d, code)
                 return True
+        have = [i for i, (c, _) in enumerate(G.LANGS) if os.path.isfile(self.gpath(f"NSlangData_{c.upper()}.NOS"))]
+        if have:                                              # names in the language of the program when the client has it
+            self.db_lang_box.current(next((i for i in have if G.LANGS[i][0] == i18n.LANG), have[0]))
         self.db = {}
         self.gd = {"items": {}, "monsters": {}, "skills": {}, "buffs": {}}
         self.items_by, self.mon_by, self.icon_of, self.slot_of = {}, {}, {}, {}

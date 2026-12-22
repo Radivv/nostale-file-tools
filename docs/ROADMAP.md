@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.29.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.30.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -33,7 +33,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    przełączanie klientów (158), kopiowanie rekordów między klientami (161).
 10. ✅ **Nowa wersja gry i mapy**: nowości po aktualizacji (32), ostrzeżenie na starcie (34), porównanie krajów (35), minimapa (87),
    mapa między klientami (94).
-11. **Pomoc**: podpowiedź przy polach edytora (162), słowniczek (168), częste pytania (166), przewodnik na żywo (167), instrukcja
+11. ✅ **Pomoc**: podpowiedź przy polach edytora (162), słowniczek (168), częste pytania (166), przewodnik na żywo (167), instrukcja
     po niemiecku i francusku (164).
 12. **Porządki**: przejrzenie całego kodu pod kątem błędów, szybkość, sprawdzanie kodu na GitHubie (171), poranne podsumowanie.
 
@@ -274,13 +274,13 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 15 - pomoc i nauka
 
-162. 🟢 Podpowiedź przy każdym polu edytora: co to robi w grze.
+162. ✅ 🟢 Podpowiedź przy każdym polu edytora: co to robi w grze.
 163. 🟢 Krótkie GIF-y w instrukcji przy każdym zadaniu.
-164. 🟢 Instrukcja po niemiecku i francusku.
+164. ✅ 🟢 Instrukcja po niemiecku i francusku.
 165. 🟢 Przykładowy mod „od zera do serwera” jako paczka do nauki (bez plików gry).
-166. 🟢 FAQ - najczęstsze pytania.
-167. 🟢 Przewodnik w programie: „pokaż mi, jak zrobić nowy przedmiot” krok po kroku na żywo.
-168. 🟢 Słownik pojęć (vnum, BCard, sprite, NStu ...) prostymi słowami.
+166. ✅ 🟢 FAQ - najczęstsze pytania.
+167. ✅ 🟢 Przewodnik w programie: „pokaż mi, jak zrobić nowy przedmiot” krok po kroku na żywo.
+168. ✅ 🟢 Słownik pojęć (vnum, BCard, sprite, NStu ...) prostymi słowami.
 
 ---
 

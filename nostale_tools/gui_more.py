@@ -46,7 +46,7 @@ class MoreMixin:
                 out += ([None] if out else []) + [None if t is None else (t[0], getattr(self, t[1])) for t in ls]
             return out
         cut = self.STAGE4_TOOLS.index(None)
-        items = [("Find a tool…", self.open_tool_search), None,
+        items = [("Find a tool…", self.open_tool_search)] + group(self.HELP_TOOLS) + [None,
                  ("Check my mod and the game", group(self.STAGE2_TOOLS, self.REPORT_TOOLS, self.REPORT2_TOOLS)),
                  ("Items", group(self.STAGE4_TOOLS[:cut])), ("Monsters and maps", group(self.STAGE4_TOOLS[cut + 1:])),
                  ("Skills and buffs", group(self.SKILL_TOOLS)), ("Pictures and icons", group(self.PICTURE_TOOLS)),

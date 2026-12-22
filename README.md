@@ -109,6 +109,8 @@ the terms of service.
   everything the server needs. The website for players shows maps, shops and where monsters live.
 - **Mod packs with versions** (Tools → *Mod packs*): what is new, author, several pictures, packs a pack needs, several packs
   joined into one with a say in every clash, the list of packs on your client, and a finished website for GitHub Pages.
+- **Help inside the program**: rest the mouse on a field to read what it does, words and questions, and guides that put a golden
+  frame around the next button to press.
 - **After a game update**: a notice on the Home page and one list with everything new - records, icons, maps, monsters,
   models; two clients (countries, versions) side by side.
 - **Minimap, light and shadows of a map**: look, draw new ones from the 3D models or the walk grid, replace; a whole map with its
@@ -194,6 +196,8 @@ the terms of service.
   (About → Language).
 
 **Po polsku: [instrukcja krok po kroku](docs/INSTRUKCJA.md) · [plan dalszej pracy](docs/ROADMAP.md).**
+
+**Manual: [English](docs/MANUAL.md) · [Polski](docs/INSTRUKCJA.md) · [Deutsch](docs/MANUAL.de.md) · [Français](docs/MANUAL.fr.md)**
 
 **New here? Follow [Your own item, from nothing to the server](docs/TUTORIAL.md)**
 ([Polski](docs/TUTORIAL.pl.md) · [Deutsch](docs/TUTORIAL.de.md) · [Français](docs/TUTORIAL.fr.md)).
