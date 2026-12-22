@@ -673,6 +673,27 @@ def steps_test():
     app.save_all(rebuild_db=False)
 
 
+def pets_test():
+    """An own pet with the item that gives it, and the tree of skills."""
+    win = app.open_pet_maker()
+    check("nothing without a name", win.go() is None)
+    new, item = app.make_pet(1, 2, "Snowy", look=2, times={"hp": 2})
+    check("a pet", app._mname(new) in ("Snowy", f"#{new}") and app.ai_name("monster", new) == "Snowy" and app._shown("monster", new)["hp"] > app._shown("monster", 1)["hp"]
+          and app.ai_name("item", item) == "Snowy")
+    app.undo_record()
+    app.undo_record()
+    win.destroy()
+    win = app.open_skill_tree()
+    n = win.st["tree"]["nodes"]
+    check("the tree of skills", len(n) >= 1)
+    was = n[0]["level"]
+    win.set_level(n[0]["id"], was + 3)
+    win.draw()
+    check("another level", next(x for x in win.st["tree"]["nodes"] if x["id"] == n[0]["id"])["level"] == was + 3)
+    app.undo_record()
+    win.destroy()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1064,6 +1085,7 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("pets", pets_test) if len(sys.argv) <= 2 else None
 step("steps", steps_test) if len(sys.argv) <= 2 else None
 step("server kit", kit_test) if len(sys.argv) <= 2 else None
 step("balance", balance_test) if len(sys.argv) <= 2 else None

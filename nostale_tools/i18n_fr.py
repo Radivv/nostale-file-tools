@@ -13616,3 +13616,104 @@ UI.update({'A mod catalogue out of web pages, and a page of its own for every mo
 MSG.update({'Take back the last {} steps?': 'Annuler les {} dernières étapes ?',
  '{} mods from {} pages': '{} mods de {} pages',
  '{} steps taken back': '{} étapes annulées'})
+
+UI.update({'A line leads from a skill to the ones that replace or strengthen it. The number is the level at which it can be learned: turn the wheel with Ctrl over a skill to change it. Click a skill to edit everything else.': 'Une '
+                                                                                                                                                                                                                        'ligne '
+                                                                                                                                                                                                                        'mène '
+                                                                                                                                                                                                                        "d'une "
+                                                                                                                                                                                                                        'compétence '
+                                                                                                                                                                                                                        'à '
+                                                                                                                                                                                                                        'celles '
+                                                                                                                                                                                                                        'qui '
+                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                        'remplacent '
+                                                                                                                                                                                                                        'ou '
+                                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                                        'renforcent. '
+                                                                                                                                                                                                                        'Le '
+                                                                                                                                                                                                                        'nombre '
+                                                                                                                                                                                                                        'est '
+                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                        'niveau '
+                                                                                                                                                                                                                        "d'apprentissage "
+                                                                                                                                                                                                                        ': '
+                                                                                                                                                                                                                        'molette '
+                                                                                                                                                                                                                        'avec '
+                                                                                                                                                                                                                        'Ctrl '
+                                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                        'changer. '
+                                                                                                                                                                                                                        'Cliquez '
+                                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                                        'modifier '
+                                                                                                                                                                                                                        'le '
+                                                                                                                                                                                                                        'reste.',
+ 'Class or card': 'Classe ou carte',
+ 'Draw again': 'Redessiner',
+ 'Looks like monster number (empty = as it is)': 'Ressemble au monstre numéro (vide = tel quel)',
+ 'Make it': 'Créer',
+ 'One of the numbers cannot be used: stars 0 to 5, speed 0 to 59, the others above 0.': 'Un nombre ne '
+                                                                                        'convient pas : '
+                                                                                        'étoiles 0 à 5, '
+                                                                                        'vitesse 0 à 59, les '
+                                                                                        'autres au-dessus de '
+                                                                                        '0.',
+ 'Own pet or partner': 'Son propre animal ou partenaire',
+ 'Own pet or partner…': 'Son propre animal ou partenaire…',
+ 'Own pets and partners with the item that gives them': "Ses propres animaux et partenaires, avec l'objet "
+                                                        'qui les donne',
+ 'Pick a pet on the left and give the new one a name.': 'Choisissez un animal à gauche et donnez un nom au '
+                                                        'nouveau.',
+ 'Pick a pet on the left to begin with. The new one gets its own number, its name in every language and an item that gives it. How it fights and grows comes from the pet you picked; the server decides what a pet can learn.': 'Choisissez '
+                                                                                                                                                                                                                                 'à '
+                                                                                                                                                                                                                                 'gauche '
+                                                                                                                                                                                                                                 'un '
+                                                                                                                                                                                                                                 'animal '
+                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                 'départ. '
+                                                                                                                                                                                                                                 'Le '
+                                                                                                                                                                                                                                 'nouveau '
+                                                                                                                                                                                                                                 'reçoit '
+                                                                                                                                                                                                                                 'son '
+                                                                                                                                                                                                                                 'numéro, '
+                                                                                                                                                                                                                                 'son '
+                                                                                                                                                                                                                                 'nom '
+                                                                                                                                                                                                                                 'dans '
+                                                                                                                                                                                                                                 'chaque '
+                                                                                                                                                                                                                                 'langue '
+                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                 "l'objet "
+                                                                                                                                                                                                                                 'qui '
+                                                                                                                                                                                                                                 'le '
+                                                                                                                                                                                                                                 'donne. '
+                                                                                                                                                                                                                                 'Sa '
+                                                                                                                                                                                                                                 'façon '
+                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                 'combattre '
+                                                                                                                                                                                                                                 'vient '
+                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                 "l'original "
+                                                                                                                                                                                                                                 '; '
+                                                                                                                                                                                                                                 'le '
+                                                                                                                                                                                                                                 'serveur '
+                                                                                                                                                                                                                                 'décide '
+                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                 'ce '
+                                                                                                                                                                                                                                 "qu'il "
+                                                                                                                                                                                                                                 'peut '
+                                                                                                                                                                                                                                 'apprendre.',
+ 'Skills of a class as a tree': "Compétences d'une classe en arbre",
+ 'Skills of a class as a tree…': "Compétences d'une classe en arbre…",
+ 'Speed (0 = as it is)': 'Vitesse (0 = telle quelle)',
+ 'Stars': 'Étoiles',
+ 'The skills of a class or card as a tree': "Les compétences d'une classe ou carte en arbre",
+ 'no item': 'aucun objet'})
+MSG.update({'{} is monster {}, the item that gives it is {}. Press Save to write the files.': '{} est le monstre {}, '
+                                                                                   "l'objet qui le donne est "
+                                                                                   '{}. Appuyez sur '
+                                                                                   'Enregistrer.',
+ '{} is monster {}. The pet you picked has no item, so give it with your server.': '{} est le monstre {}. '
+                                                                                   "L'animal choisi n'a pas "
+                                                                                   "d'objet, donnez-le avec "
+                                                                                   'votre serveur.',
+ '{} skills, {} of them on the skill bar': '{} compétences, dont {} dans la barre'})

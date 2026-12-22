@@ -12648,3 +12648,104 @@ UI.update({'A mod catalogue out of web pages, and a page of its own for every mo
 MSG.update({'Take back the last {} steps?': 'Die letzten {} Schritte zurücknehmen?',
  '{} mods from {} pages': '{} Mods von {} Seiten',
  '{} steps taken back': '{} Schritte zurückgenommen'})
+
+UI.update({'A line leads from a skill to the ones that replace or strengthen it. The number is the level at which it can be learned: turn the wheel with Ctrl over a skill to change it. Click a skill to edit everything else.': 'Eine '
+                                                                                                                                                                                                                        'Linie '
+                                                                                                                                                                                                                        'führt '
+                                                                                                                                                                                                                        'von '
+                                                                                                                                                                                                                        'einer '
+                                                                                                                                                                                                                        'Fähigkeit '
+                                                                                                                                                                                                                        'zu '
+                                                                                                                                                                                                                        'denen, '
+                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                        'sie '
+                                                                                                                                                                                                                        'ersetzen '
+                                                                                                                                                                                                                        'oder '
+                                                                                                                                                                                                                        'verstärken. '
+                                                                                                                                                                                                                        'Die '
+                                                                                                                                                                                                                        'Zahl '
+                                                                                                                                                                                                                        'ist '
+                                                                                                                                                                                                                        'die '
+                                                                                                                                                                                                                        'Stufe '
+                                                                                                                                                                                                                        'zum '
+                                                                                                                                                                                                                        'Lernen: '
+                                                                                                                                                                                                                        'Mausrad '
+                                                                                                                                                                                                                        'mit '
+                                                                                                                                                                                                                        'Strg '
+                                                                                                                                                                                                                        'ändert '
+                                                                                                                                                                                                                        'sie. '
+                                                                                                                                                                                                                        'Klicke '
+                                                                                                                                                                                                                        'eine '
+                                                                                                                                                                                                                        'Fähigkeit '
+                                                                                                                                                                                                                        'an, '
+                                                                                                                                                                                                                        'um '
+                                                                                                                                                                                                                        'den '
+                                                                                                                                                                                                                        'Rest '
+                                                                                                                                                                                                                        'zu '
+                                                                                                                                                                                                                        'bearbeiten.',
+ 'Class or card': 'Klasse oder Karte',
+ 'Draw again': 'Neu zeichnen',
+ 'Looks like monster number (empty = as it is)': 'Sieht aus wie Monster Nummer (leer = wie es ist)',
+ 'Make it': 'Erstellen',
+ 'One of the numbers cannot be used: stars 0 to 5, speed 0 to 59, the others above 0.': 'Eine Zahl passt '
+                                                                                        'nicht: Sterne 0 bis '
+                                                                                        '5, Tempo 0 bis 59, '
+                                                                                        'die anderen über 0.',
+ 'Own pet or partner': 'Eigenes Haustier oder Partner',
+ 'Own pet or partner…': 'Eigenes Haustier oder Partner…',
+ 'Own pets and partners with the item that gives them': 'Eigene Haustiere und Partner mit dem Gegenstand '
+                                                        'dazu',
+ 'Pick a pet on the left and give the new one a name.': 'Wähle links ein Haustier und gib dem neuen einen '
+                                                        'Namen.',
+ 'Pick a pet on the left to begin with. The new one gets its own number, its name in every language and an item that gives it. How it fights and grows comes from the pet you picked; the server decides what a pet can learn.': 'Wähle '
+                                                                                                                                                                                                                                 'links '
+                                                                                                                                                                                                                                 'ein '
+                                                                                                                                                                                                                                 'Haustier '
+                                                                                                                                                                                                                                 'als '
+                                                                                                                                                                                                                                 'Anfang. '
+                                                                                                                                                                                                                                 'Das '
+                                                                                                                                                                                                                                 'neue '
+                                                                                                                                                                                                                                 'bekommt '
+                                                                                                                                                                                                                                 'eine '
+                                                                                                                                                                                                                                 'eigene '
+                                                                                                                                                                                                                                 'Nummer, '
+                                                                                                                                                                                                                                 'seinen '
+                                                                                                                                                                                                                                 'Namen '
+                                                                                                                                                                                                                                 'in '
+                                                                                                                                                                                                                                 'jeder '
+                                                                                                                                                                                                                                 'Sprache '
+                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                 'einen '
+                                                                                                                                                                                                                                 'Gegenstand, '
+                                                                                                                                                                                                                                 'der '
+                                                                                                                                                                                                                                 'es '
+                                                                                                                                                                                                                                 'gibt. '
+                                                                                                                                                                                                                                 'Wie '
+                                                                                                                                                                                                                                 'es '
+                                                                                                                                                                                                                                 'kämpft '
+                                                                                                                                                                                                                                 'und '
+                                                                                                                                                                                                                                 'wächst, '
+                                                                                                                                                                                                                                 'kommt '
+                                                                                                                                                                                                                                 'vom '
+                                                                                                                                                                                                                                 'gewählten; '
+                                                                                                                                                                                                                                 'was '
+                                                                                                                                                                                                                                 'es '
+                                                                                                                                                                                                                                 'lernen '
+                                                                                                                                                                                                                                 'kann, '
+                                                                                                                                                                                                                                 'entscheidet '
+                                                                                                                                                                                                                                 'der '
+                                                                                                                                                                                                                                 'Server.',
+ 'Skills of a class as a tree': 'Fähigkeiten einer Klasse als Baum',
+ 'Skills of a class as a tree…': 'Fähigkeiten einer Klasse als Baum…',
+ 'Speed (0 = as it is)': 'Tempo (0 = wie es ist)',
+ 'Stars': 'Sterne',
+ 'The skills of a class or card as a tree': 'Die Fähigkeiten einer Klasse oder Karte als Baum',
+ 'no item': 'kein Gegenstand'})
+MSG.update({'{} is monster {}, the item that gives it is {}. Press Save to write the files.': '{} ist Monster {}, der '
+                                                                                   'Gegenstand dazu ist {}. '
+                                                                                   'Drücke Speichern.',
+ '{} is monster {}. The pet you picked has no item, so give it with your server.': '{} ist Monster {}. Das '
+                                                                                   'gewählte Haustier hat '
+                                                                                   'keinen Gegenstand, gib '
+                                                                                   'es über deinen Server.',
+ '{} skills, {} of them on the skill bar': '{} Fähigkeiten, {} davon in der Leiste'})

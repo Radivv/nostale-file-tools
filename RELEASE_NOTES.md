@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.64.0 (own pets, the tree of skills):
+
+* **Own pets and partners** – pick one to begin with, give it a name, the looks of any monster, stars and strength; the item that gives it is made too.
+* **Skills as a tree** – what follows what for every class and specialist card, with levels you change with the mouse wheel.
+* Maps next door no longer lie on top of each other when a map has a wide plate of snow or water under it.
+
 New in 3.63.0 (one history for everything, a mod catalogue):
 
 * **One history for everything** – items, monsters, texts, pictures, maps and sounds in one list with the time; go back to any step, also after saving. Ctrl+Shift+Z takes one step back.

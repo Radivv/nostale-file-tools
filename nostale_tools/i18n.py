@@ -11488,6 +11488,100 @@ MSG_PL.update({'Take back the last {} steps?': 'Cofnąć ostatnie kroki ({})?',
  '{} mods from {} pages': 'mody: {}, strony: {}',
  '{} steps taken back': 'cofnięte kroki: {}'})
 
+PL.update({'A line leads from a skill to the ones that replace or strengthen it. The number is the level at which it can be learned: turn the wheel with Ctrl over a skill to change it. Click a skill to edit everything else.': 'Linia '
+                                                                                                                                                                                                                        'prowadzi '
+                                                                                                                                                                                                                        'od '
+                                                                                                                                                                                                                        'umiejętności '
+                                                                                                                                                                                                                        'do '
+                                                                                                                                                                                                                        'tych, '
+                                                                                                                                                                                                                        'które '
+                                                                                                                                                                                                                        'ją '
+                                                                                                                                                                                                                        'zastępują '
+                                                                                                                                                                                                                        'albo '
+                                                                                                                                                                                                                        'wzmacniają. '
+                                                                                                                                                                                                                        'Liczba '
+                                                                                                                                                                                                                        'to '
+                                                                                                                                                                                                                        'poziom, '
+                                                                                                                                                                                                                        'na '
+                                                                                                                                                                                                                        'którym '
+                                                                                                                                                                                                                        'można '
+                                                                                                                                                                                                                        'się '
+                                                                                                                                                                                                                        'jej '
+                                                                                                                                                                                                                        'nauczyć: '
+                                                                                                                                                                                                                        'zmienisz '
+                                                                                                                                                                                                                        'ją '
+                                                                                                                                                                                                                        'kółkiem '
+                                                                                                                                                                                                                        'myszy '
+                                                                                                                                                                                                                        'z '
+                                                                                                                                                                                                                        'Ctrl. '
+                                                                                                                                                                                                                        'Kliknij '
+                                                                                                                                                                                                                        'umiejętność, '
+                                                                                                                                                                                                                        'żeby '
+                                                                                                                                                                                                                        'edytować '
+                                                                                                                                                                                                                        'resztę.',
+ 'Class or card': 'Klasa albo karta',
+ 'Draw again': 'Narysuj jeszcze raz',
+ 'Looks like monster number (empty = as it is)': 'Wygląda jak potwór numer (puste = bez zmian)',
+ 'Make it': 'Zrób',
+ 'One of the numbers cannot be used: stars 0 to 5, speed 0 to 59, the others above 0.': 'Któraś liczba nie '
+                                                                                        'pasuje: gwiazdki '
+                                                                                        '0-5, szybkość 0-59, '
+                                                                                        'pozostałe większe '
+                                                                                        'od 0.',
+ 'Own pet or partner': 'Własny zwierzak albo partner',
+ 'Own pet or partner…': 'Własny zwierzak albo partner…',
+ 'Own pets and partners with the item that gives them': 'Własne zwierzaki i partnerzy z przedmiotem, który '
+                                                        'ich daje',
+ 'Pick a pet on the left and give the new one a name.': 'Wybierz zwierzaka po lewej i nadaj nowemu nazwę.',
+ 'Pick a pet on the left to begin with. The new one gets its own number, its name in every language and an item that gives it. How it fights and grows comes from the pet you picked; the server decides what a pet can learn.': 'Wybierz '
+                                                                                                                                                                                                                                 'po '
+                                                                                                                                                                                                                                 'lewej '
+                                                                                                                                                                                                                                 'zwierzaka '
+                                                                                                                                                                                                                                 'na '
+                                                                                                                                                                                                                                 'początek. '
+                                                                                                                                                                                                                                 'Nowy '
+                                                                                                                                                                                                                                 'dostanie '
+                                                                                                                                                                                                                                 'własny '
+                                                                                                                                                                                                                                 'numer, '
+                                                                                                                                                                                                                                 'nazwę '
+                                                                                                                                                                                                                                 'w '
+                                                                                                                                                                                                                                 'każdym '
+                                                                                                                                                                                                                                 'języku '
+                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                 'przedmiot, '
+                                                                                                                                                                                                                                 'który '
+                                                                                                                                                                                                                                 'go '
+                                                                                                                                                                                                                                 'daje. '
+                                                                                                                                                                                                                                 'To, '
+                                                                                                                                                                                                                                 'jak '
+                                                                                                                                                                                                                                 'walczy '
+                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                 'rośnie, '
+                                                                                                                                                                                                                                 'bierze '
+                                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                                 'wybranego; '
+                                                                                                                                                                                                                                 'czego '
+                                                                                                                                                                                                                                 'może '
+                                                                                                                                                                                                                                 'się '
+                                                                                                                                                                                                                                 'nauczyć, '
+                                                                                                                                                                                                                                 'decyduje '
+                                                                                                                                                                                                                                 'serwer.',
+ 'Skills of a class as a tree': 'Umiejętności klasy jako drzewko',
+ 'Skills of a class as a tree…': 'Umiejętności klasy jako drzewko…',
+ 'Speed (0 = as it is)': 'Szybkość (0 = bez zmian)',
+ 'Stars': 'Gwiazdki',
+ 'The skills of a class or card as a tree': 'Umiejętności klasy albo karty jako drzewko',
+ 'no item': 'brak przedmiotu'})
+MSG_PL.update({'{} is monster {}, the item that gives it is {}. Press Save to write the files.': '{} to potwór {}, a '
+                                                                                   'przedmiot, który go '
+                                                                                   'daje, to {}. Naciśnij '
+                                                                                   'Zapisz.',
+ '{} is monster {}. The pet you picked has no item, so give it with your server.': '{} to potwór {}. Wybrany '
+                                                                                   'zwierzak nie ma '
+                                                                                   'przedmiotu, więc daj go '
+                                                                                   'przez serwer.',
+ '{} skills, {} of them on the skill bar': 'umiejętności: {}, w tym na pasku: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -9,7 +9,8 @@ from .i18n import M, T
 
 def _ground_box(sc) -> list[float]:
     """[x0, y0, z0, x1, y1, z1] of everything a map draws as ground."""
-    boxes = [n.bounds for n, _, _ in sc.objects() if n.kind == 1] or [sc.scene_bounds]
+    big = lambda b: min(b[3] - b[0], b[5] - b[2]) > 20 and b[4] - b[1] < .3 * min(b[3] - b[0], b[5] - b[2])  # noqa: E731  a plate of snow or water under everything
+    boxes = [n.bounds for n, _, _ in sc.objects() if n.kind == 1 or n.kind == 2 and big(n.bounds)] or [sc.scene_bounds]
     return [min(b[i] for b in boxes) for i in range(3)] + [max(b[i] for b in boxes) for i in range(3, 6)]
 
 

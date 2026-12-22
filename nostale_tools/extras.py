@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.64.0": ['Own pets and partners with the item that gives them',
+               'The skills of a class or card as a tree'],
     "3.63.0": ['One history for everything: go back to any step, on every page and even after saving (Ctrl+Shift+Z)',
                'A mod catalogue out of web pages, and a page of its own for every mod',
                'The maps next door around the open map in 3D',

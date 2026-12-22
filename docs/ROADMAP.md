@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.63.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.64.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -399,8 +399,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 217. ✅ Wyrównanie siły potworów na wszystkich poziomach.
 218. ✅ Drużyna przeciw bossowi.
 219. ✅ Tempo gry: godziny od 1 do 99.
-220. Drzewko umiejętności klasy.
-221. Kreator zwierzaka i partnera.
+220. ✅ Drzewko umiejętności klasy.
+221. ✅ Kreator zwierzaka i partnera.
 
 ---
 
