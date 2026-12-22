@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.67.0 (events in one go, ranking page):
+
+* **A whole event in one go** – Christmas, Halloween, Easter, summer or your server's birthday: a coin of its own, monsters that drop it, an NPC who swaps coins for things, a title in the colour of the event and an entry in the calendar. One click ends it.
+* **My last change on other records too** – the same value or the same percentage on as many items, monsters or skills as you like.
+* **Ranking page** – players, families, arena and how many players are on which map, written by the database every few minutes (checked on PostgreSQL 16 with NosCore's tables).
+* A new icon shows in the database at once.
+
 New in 3.66.0 (own time-spaces, titles, things for coins):
 
 * **Own time-space** – put rooms on a grid, open the ways between them, add monsters, a second wave, levers, dialogs, extra time and prizes. The result is a script for the `instances` folder of a NosCore server and the SQL for the stone that leads in. The program checks that every room can be reached. (Written after NosCore's own scripts; not yet run on a live server.)

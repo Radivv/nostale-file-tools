@@ -754,6 +754,33 @@ def time_space_test():
     world.save(app.world_path(), json.loads(was))
 
 
+def event_pack_test():
+    """An event and its end, the last change on another record, the ranking files."""
+    from nostale_tools import gameedit as ge
+    win = app.open_event_pack()
+    win.v["like"].set("2")
+    win.v["npc"].set("")
+    win.v["title"].set("")
+    win.v["start"].set("2026-12-24 18:00")
+    made = win.go()
+    _, dat = app.dat_file("monster.dat")
+    check("a coin", made and str(made["coin"]) in app.dat_file("Item.dat")[1].index)
+    check("who drops it", all(any(d[0] == made["coin"] for d in ge.get_drops(dat, v)) for v in made["drops"]))
+    n = win.end()
+    check("the event is over", n == len(made["drops"]) and not any(d[0] == made["coin"] for v in made["drops"] for d in ge.get_drops(dat, v)))
+    win.destroy()
+    snap = app.snap_record("item", 2)
+    app._set_values("item", 2, {"price": 777})
+    app.push_undo(snap)
+    win = app.open_repeat()
+    win.v["to"].set("3")
+    check("again on another item", win.go() == [3] and app._shown("item", 3)["price"] == 777)
+    win.destroy()
+    win = app.open_ranking()
+    check("ranking files", len(win.go(tempfile.mkdtemp())) == 2)
+    win.destroy()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1164,6 +1191,7 @@ step("help", help_test) if len(sys.argv) <= 2 else None
 step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
+step("event pack", event_pack_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:
     print("\n" + e)

@@ -12051,6 +12051,218 @@ MSG_PL.update({'Bonus {} needs a whole number.': 'Bonus {} potrzebuje liczby ca�
  'line {}: write it as  item amount = price': 'linia {}: napisz tak:  przedmiot ilość = cena',
  '{} things to exchange at {}': 'Rzeczy do wymiany: {}, u {}'})
 
+PL.update({'A coin of an event:': 'Moneta z wydarzenia:',
+ 'A page with the best players, the families, the arena and how many players are on which map. The database writes it itself every few minutes; put ranking.html on your website or send it to your players. Accounts of game masters are left out. Made for a NosCore server on this computer.': 'Strona '
+                                                                                                                                                                                                                                                                                                  'z '
+                                                                                                                                                                                                                                                                                                  'najlepszymi '
+                                                                                                                                                                                                                                                                                                  'graczami, '
+                                                                                                                                                                                                                                                                                                  'rodzinami, '
+                                                                                                                                                                                                                                                                                                  'areną '
+                                                                                                                                                                                                                                                                                                  'i '
+                                                                                                                                                                                                                                                                                                  'liczbą '
+                                                                                                                                                                                                                                                                                                  'graczy '
+                                                                                                                                                                                                                                                                                                  'na '
+                                                                                                                                                                                                                                                                                                  'mapach. '
+                                                                                                                                                                                                                                                                                                  'Baza '
+                                                                                                                                                                                                                                                                                                  'danych '
+                                                                                                                                                                                                                                                                                                  'sama '
+                                                                                                                                                                                                                                                                                                  'pisze '
+                                                                                                                                                                                                                                                                                                  'ją '
+                                                                                                                                                                                                                                                                                                  'co '
+                                                                                                                                                                                                                                                                                                  'kilka '
+                                                                                                                                                                                                                                                                                                  'minut; '
+                                                                                                                                                                                                                                                                                                  'wrzuć '
+                                                                                                                                                                                                                                                                                                  'ranking.html '
+                                                                                                                                                                                                                                                                                                  'na '
+                                                                                                                                                                                                                                                                                                  'swoją '
+                                                                                                                                                                                                                                                                                                  'stronę '
+                                                                                                                                                                                                                                                                                                  'albo '
+                                                                                                                                                                                                                                                                                                  'wyślij '
+                                                                                                                                                                                                                                                                                                  'graczom. '
+                                                                                                                                                                                                                                                                                                  'Konta '
+                                                                                                                                                                                                                                                                                                  'mistrzów '
+                                                                                                                                                                                                                                                                                                  'gry '
+                                                                                                                                                                                                                                                                                                  'są '
+                                                                                                                                                                                                                                                                                                  'pominięte. '
+                                                                                                                                                                                                                                                                                                  'Dla '
+                                                                                                                                                                                                                                                                                                  'serwera '
+                                                                                                                                                                                                                                                                                                  'NosCore '
+                                                                                                                                                                                                                                                                                                  'na '
+                                                                                                                                                                                                                                                                                                  'tym '
+                                                                                                                                                                                                                                                                                                  'komputerze.',
+ 'A whole event in one go': 'Całe wydarzenie za jednym razem',
+ 'A whole event in one go: coin, drops, exchange at an NPC, title, calendar': 'Całe wydarzenie za jednym '
+                                                                              'razem: moneta, łupy, wymiana '
+                                                                              'u NPC, tytuł, kalendarz',
+ 'A whole event in one go: coin, drops, exchange, title…': 'Całe wydarzenie za jednym razem: moneta, łupy, '
+                                                           'wymiana, tytuł…',
+ 'Arena wins': 'Wygrane na arenie',
+ 'As of': 'Stan na',
+ 'Birthday of the server': 'Urodziny serwera',
+ 'Birthday token': 'Urodzinowy żeton',
+ 'Chance of a coin in %': 'Szansa na monetę w %',
+ 'Change': 'Zmiana',
+ 'Change the numbers of an item, monster or skill first; then come back here.': 'Najpierw zmień liczby '
+                                                                                'przedmiotu, potwora albo '
+                                                                                'umiejętności, potem wróć '
+                                                                                'tutaj.',
+ 'Child of the sun': 'Dziecko słońca',
+ 'Christmas': 'Boże Narodzenie',
+ 'Christmas star': 'Świąteczna gwiazdka',
+ 'Deaths': 'Śmierci',
+ 'Do it': 'Zrób to',
+ 'Done. Start ranking.cmd in that folder and leave its window open; the page is ranking.html beside it.': 'Gotowe. '
+                                                                                                          'Uruchom '
+                                                                                                          'ranking.cmd '
+                                                                                                          'w '
+                                                                                                          'tym '
+                                                                                                          'folderze '
+                                                                                                          'i '
+                                                                                                          'zostaw '
+                                                                                                          'jego '
+                                                                                                          'okno '
+                                                                                                          'otwarte; '
+                                                                                                          'strona '
+                                                                                                          'to '
+                                                                                                          'ranking.html '
+                                                                                                          'obok.',
+ 'Easter': 'Wielkanoc',
+ 'Easter egg coin': 'Wielkanocna pisanka',
+ 'Egg hunter': 'Łowca pisanek',
+ 'Event': 'Wydarzenie',
+ 'Families': 'Rodziny',
+ 'Folder for the page': 'Folder na stronę',
+ 'Fresh every … minutes': 'Odświeżanie co … minut',
+ 'Friend of Santa': 'Przyjaciel Mikołaja',
+ 'Frontier and arena': 'Akt 4 i arena',
+ 'Give the coin a name.': 'Nadaj monecie nazwę.',
+ 'Halloween': 'Halloween',
+ 'Hero level': 'Poziom bohatera',
+ 'How': 'Jak',
+ 'How many rows': 'Ile wierszy',
+ 'Kills': 'Zabójstwa',
+ 'Lasts days': 'Trwa dni',
+ 'Make the event': 'Zrób wydarzenie',
+ 'Makes a coin of its own, lets monsters of the chosen levels drop it, puts an NPC on a map who swaps coins for things, adds a title in the colour of the event and writes it into the calendar. When the event is over, one click takes it out again; coins and titles stay with the players.': 'Robi '
+                                                                                                                                                                                                                                                                                                 'własną '
+                                                                                                                                                                                                                                                                                                 'monetę, '
+                                                                                                                                                                                                                                                                                                 'dodaje '
+                                                                                                                                                                                                                                                                                                 'ją '
+                                                                                                                                                                                                                                                                                                 'do '
+                                                                                                                                                                                                                                                                                                 'łupów '
+                                                                                                                                                                                                                                                                                                 'potworów '
+                                                                                                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                                                                                                 'wybranych '
+                                                                                                                                                                                                                                                                                                 'poziomów, '
+                                                                                                                                                                                                                                                                                                 'stawia '
+                                                                                                                                                                                                                                                                                                 'na '
+                                                                                                                                                                                                                                                                                                 'mapie '
+                                                                                                                                                                                                                                                                                                 'NPC, '
+                                                                                                                                                                                                                                                                                                 'który '
+                                                                                                                                                                                                                                                                                                 'wymienia '
+                                                                                                                                                                                                                                                                                                 'monety '
+                                                                                                                                                                                                                                                                                                 'na '
+                                                                                                                                                                                                                                                                                                 'rzeczy, '
+                                                                                                                                                                                                                                                                                                 'dodaje '
+                                                                                                                                                                                                                                                                                                 'tytuł '
+                                                                                                                                                                                                                                                                                                 'w '
+                                                                                                                                                                                                                                                                                                 'kolorze '
+                                                                                                                                                                                                                                                                                                 'wydarzenia '
+                                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                                 'wpisuje '
+                                                                                                                                                                                                                                                                                                 'je '
+                                                                                                                                                                                                                                                                                                 'do '
+                                                                                                                                                                                                                                                                                                 'kalendarza. '
+                                                                                                                                                                                                                                                                                                 'Po '
+                                                                                                                                                                                                                                                                                                 'wydarzeniu '
+                                                                                                                                                                                                                                                                                                 'jedno '
+                                                                                                                                                                                                                                                                                                 'kliknięcie '
+                                                                                                                                                                                                                                                                                                 'to '
+                                                                                                                                                                                                                                                                                                 'wszystko '
+                                                                                                                                                                                                                                                                                                 'usuwa; '
+                                                                                                                                                                                                                                                                                                 'monety '
+                                                                                                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                                                                                                 'tytuły '
+                                                                                                                                                                                                                                                                                                 'zostają '
+                                                                                                                                                                                                                                                                                                 'u '
+                                                                                                                                                                                                                                                                                                 'graczy.',
+ 'Members': 'Członkowie',
+ 'Monsters of the levels': 'Potwory z poziomów',
+ 'My last change on other records too': 'Moja ostatnia zmiana także na innych',
+ 'My last change on other records too…': 'Moja ostatnia zmiana także na innych…',
+ 'NPC stands on: map, x, y': 'NPC stoi na: mapa, x, y',
+ 'Name of the coin': 'Nazwa monety',
+ 'No event is running.': 'Nie trwa żadne wydarzenie.',
+ 'Nobody yet.': 'Jeszcze nikogo.',
+ 'On the numbers (4, 5, 10-12)': 'Na numerach (4, 5, 10-12)',
+ 'Pick a change you made and the records that get it as well. Percent is good for whole groups: raise the attack of one sword by a fifth, and the others grow by a fifth, too.': 'Wybierz '
+                                                                                                                                                                                 'zmianę, '
+                                                                                                                                                                                 'którą '
+                                                                                                                                                                                 'zrobiłeś, '
+                                                                                                                                                                                 'i '
+                                                                                                                                                                                 'rekordy, '
+                                                                                                                                                                                 'które '
+                                                                                                                                                                                 'też '
+                                                                                                                                                                                 'ją '
+                                                                                                                                                                                 'dostaną. '
+                                                                                                                                                                                 'Procenty '
+                                                                                                                                                                                 'są '
+                                                                                                                                                                                 'dobre '
+                                                                                                                                                                                 'dla '
+                                                                                                                                                                                 'całych '
+                                                                                                                                                                                 'grup: '
+                                                                                                                                                                                 'podnieś '
+                                                                                                                                                                                 'atak '
+                                                                                                                                                                                 'jednego '
+                                                                                                                                                                                 'miecza '
+                                                                                                                                                                                 'o '
+                                                                                                                                                                                 'jedną '
+                                                                                                                                                                                 'piątą, '
+                                                                                                                                                                                 'a '
+                                                                                                                                                                                 'pozostałe '
+                                                                                                                                                                                 'też '
+                                                                                                                                                                                 'urosną '
+                                                                                                                                                                                 'o '
+                                                                                                                                                                                 'jedną '
+                                                                                                                                                                                 'piątą.',
+ 'Players (when last saved)': 'Gracze (przy ostatnim zapisie)',
+ 'Pumpkin coin': 'Dyniowa moneta',
+ 'Ranking': 'Ranking',
+ 'Ranking page of my server': 'Strona z rankingiem mojego serwera',
+ 'Ranking page of my server…': 'Strona z rankingiem mojego serwera…',
+ 'Ranking page of your server: players, families, arena, who is where': 'Strona z rankingiem serwera: '
+                                                                        'gracze, rodziny, arena, kto gdzie '
+                                                                        'jest',
+ 'Show on which maps players are': 'Pokaż, na których mapach są gracze',
+ 'Summer': 'Lato',
+ 'Summer shell': 'Letnia muszelka',
+ 'Terror of the night': 'Postrach nocy',
+ 'The NPC looks like number': 'NPC wygląda jak numer',
+ 'The coin is made from item': 'Moneta zrobiona z przedmiotu',
+ 'The title costs coins': 'Tytuł kosztuje monet',
+ 'This event is over': 'To wydarzenie się skończyło',
+ 'Title (empty = none)': 'Tytuł (puste = bez)',
+ 'Title of the page': 'Tytuł strony',
+ 'Veteran': 'Weteran',
+ 'What else can be had for coins - one per line:  item  amount = coins': 'Co jeszcze można mieć za monety - '
+                                                                         'jedna rzecz w linii:  przedmiot  '
+                                                                         'ilość = monety',
+ 'Where players are': 'Gdzie są gracze',
+ 'Write the files…': 'Zapisz pliki…',
+ 'Your last change on many other records, as a value or in percent': 'Twoja ostatnia zmiana na wielu innych '
+                                                                     'rekordach, jako wartość albo w '
+                                                                     'procentach',
+ 'as many percent more or less': 'o tyle samo procent więcej lub mniej',
+ 'the same new values': 'te same nowe wartości'})
+MSG_PL.update({'Collect: {}': 'Zbieraj: {}',
+ 'Item {} does not exist.': 'Przedmiot {} nie istnieje.',
+ 'This line cannot be read: {}': 'Tej linii nie da się odczytać: {}',
+ '{} is item {}; {} monsters drop it. Press Save to write the files.': '{} to przedmiot {}; daje go {} '
+                                                                       'potworów. Naciśnij Zapisz.',
+ '{} is over: {} monsters drop no coins any more. Press Save.': '{}: koniec, {} potworów nie daje już monet. '
+                                                                'Naciśnij Zapisz.',
+ '{} records changed': 'Zmienione rekordy: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

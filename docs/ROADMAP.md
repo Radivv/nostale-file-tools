@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.66.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.67.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -445,10 +445,10 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 243. ✅ ⭐ Kreator serwera od zera.
 244. ✅ Kalendarz wydarzeń.
 245. ✅ Doświadczenie, złoto i dropy (jest: Mnożniki całej gry).
-246. 🔴 Zmiana danych na działającym serwerze.
-247. Panel gracza i ranking.
-248. Mapa online.
-249. Paczki wydarzeń.
+246. (nie da się bez zmian w samym serwerze: NosCore czyta dane tylko przy starcie) Zmiana danych na działającym serwerze.
+247. ✅ Panel gracza i ranking.
+248. ✅ Mapa online.
+249. ✅ Paczki wydarzeń.
 250. ✅ Kopie bazy serwera.
 
 ---
@@ -471,7 +471,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 259. Okna na drugi monitor.
 260. Szybsze duże mapy i galerie.
 261. Podgląd na telefonie.
-262. Nagrywanie czynności.
+262. ✅ Nagrywanie czynności.
 263. Filmiki w instrukcji.
 
 ---

@@ -14222,3 +14222,222 @@ MSG.update({'Bonus {} needs a whole number.': 'Le bonus {} demande un nombre ent
                                                                 'Appuyez sur Enregistrer.',
  'line {}: write it as  item amount = price': 'ligne {} : écrivez  objet quantité = prix',
  '{} things to exchange at {}': '{} objets à échanger chez {}'})
+
+UI.update({'A coin of an event:': "Une pièce de l'événement :",
+ 'A page with the best players, the families, the arena and how many players are on which map. The database writes it itself every few minutes; put ranking.html on your website or send it to your players. Accounts of game masters are left out. Made for a NosCore server on this computer.': 'Une '
+                                                                                                                                                                                                                                                                                                  'page '
+                                                                                                                                                                                                                                                                                                  'avec '
+                                                                                                                                                                                                                                                                                                  'les '
+                                                                                                                                                                                                                                                                                                  'meilleurs '
+                                                                                                                                                                                                                                                                                                  'joueurs, '
+                                                                                                                                                                                                                                                                                                  'les '
+                                                                                                                                                                                                                                                                                                  'familles, '
+                                                                                                                                                                                                                                                                                                  "l'arène "
+                                                                                                                                                                                                                                                                                                  'et '
+                                                                                                                                                                                                                                                                                                  'le '
+                                                                                                                                                                                                                                                                                                  'nombre '
+                                                                                                                                                                                                                                                                                                  'de '
+                                                                                                                                                                                                                                                                                                  'joueurs '
+                                                                                                                                                                                                                                                                                                  'par '
+                                                                                                                                                                                                                                                                                                  'carte. '
+                                                                                                                                                                                                                                                                                                  'La '
+                                                                                                                                                                                                                                                                                                  'base '
+                                                                                                                                                                                                                                                                                                  "l'écrit "
+                                                                                                                                                                                                                                                                                                  'elle-même '
+                                                                                                                                                                                                                                                                                                  'toutes '
+                                                                                                                                                                                                                                                                                                  'les '
+                                                                                                                                                                                                                                                                                                  'quelques '
+                                                                                                                                                                                                                                                                                                  'minutes '
+                                                                                                                                                                                                                                                                                                  '; '
+                                                                                                                                                                                                                                                                                                  'mettez '
+                                                                                                                                                                                                                                                                                                  'ranking.html '
+                                                                                                                                                                                                                                                                                                  'sur '
+                                                                                                                                                                                                                                                                                                  'votre '
+                                                                                                                                                                                                                                                                                                  'site. '
+                                                                                                                                                                                                                                                                                                  'Les '
+                                                                                                                                                                                                                                                                                                  'comptes '
+                                                                                                                                                                                                                                                                                                  'des '
+                                                                                                                                                                                                                                                                                                  'maîtres '
+                                                                                                                                                                                                                                                                                                  'du '
+                                                                                                                                                                                                                                                                                                  'jeu '
+                                                                                                                                                                                                                                                                                                  'sont '
+                                                                                                                                                                                                                                                                                                  'exclus. '
+                                                                                                                                                                                                                                                                                                  'Pour '
+                                                                                                                                                                                                                                                                                                  'un '
+                                                                                                                                                                                                                                                                                                  'serveur '
+                                                                                                                                                                                                                                                                                                  'NosCore '
+                                                                                                                                                                                                                                                                                                  'sur '
+                                                                                                                                                                                                                                                                                                  'cet '
+                                                                                                                                                                                                                                                                                                  'ordinateur.',
+ 'A whole event in one go': "Un événement entier d'un coup",
+ 'A whole event in one go: coin, drops, exchange at an NPC, title, calendar': "Un événement entier d'un coup "
+                                                                              ': pièce, butin, échange, '
+                                                                              'titre, calendrier',
+ 'A whole event in one go: coin, drops, exchange, title…': "Un événement entier d'un coup : pièce, butin, "
+                                                           'échange, titre…',
+ 'Arena wins': 'Victoires en arène',
+ 'As of': 'État au',
+ 'Birthday of the server': 'Anniversaire du serveur',
+ 'Birthday token': "Jeton d'anniversaire",
+ 'Chance of a coin in %': "Chance d'une pièce en %",
+ 'Change': 'Modification',
+ 'Change the numbers of an item, monster or skill first; then come back here.': "Changez d'abord les nombres "
+                                                                                "d'un objet, monstre ou "
+                                                                                'compétence, puis revenez '
+                                                                                'ici.',
+ 'Child of the sun': 'Enfant du soleil',
+ 'Christmas': 'Noël',
+ 'Christmas star': 'Étoile de Noël',
+ 'Deaths': 'Morts',
+ 'Do it': 'Faire',
+ 'Done. Start ranking.cmd in that folder and leave its window open; the page is ranking.html beside it.': 'Terminé. '
+                                                                                                          'Lancez '
+                                                                                                          'ranking.cmd '
+                                                                                                          'dans '
+                                                                                                          'ce '
+                                                                                                          'dossier '
+                                                                                                          'et '
+                                                                                                          'laissez '
+                                                                                                          'sa '
+                                                                                                          'fenêtre '
+                                                                                                          'ouverte '
+                                                                                                          '; '
+                                                                                                          'la '
+                                                                                                          'page '
+                                                                                                          'est '
+                                                                                                          'ranking.html '
+                                                                                                          'à '
+                                                                                                          'côté.',
+ 'Easter': 'Pâques',
+ 'Easter egg coin': 'Œuf de Pâques',
+ 'Egg hunter': "Chasseur d'œufs",
+ 'Event': 'Événement',
+ 'Families': 'Familles',
+ 'Folder for the page': 'Dossier pour la page',
+ 'Fresh every … minutes': 'Mise à jour toutes les … minutes',
+ 'Friend of Santa': 'Ami du Père Noël',
+ 'Frontier and arena': 'Acte 4 et arène',
+ 'Give the coin a name.': 'Donnez un nom à la pièce.',
+ 'Halloween': 'Halloween',
+ 'Hero level': 'Niveau héroïque',
+ 'How': 'Comment',
+ 'How many rows': 'Combien de lignes',
+ 'Kills': 'Victimes',
+ 'Lasts days': 'Dure (jours)',
+ 'Make the event': "Créer l'événement",
+ 'Makes a coin of its own, lets monsters of the chosen levels drop it, puts an NPC on a map who swaps coins for things, adds a title in the colour of the event and writes it into the calendar. When the event is over, one click takes it out again; coins and titles stay with the players.': 'Crée '
+                                                                                                                                                                                                                                                                                                 'une '
+                                                                                                                                                                                                                                                                                                 'pièce, '
+                                                                                                                                                                                                                                                                                                 'la '
+                                                                                                                                                                                                                                                                                                 'fait '
+                                                                                                                                                                                                                                                                                                 'tomber '
+                                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                                 'monstres '
+                                                                                                                                                                                                                                                                                                 'des '
+                                                                                                                                                                                                                                                                                                 'niveaux '
+                                                                                                                                                                                                                                                                                                 'choisis, '
+                                                                                                                                                                                                                                                                                                 'place '
+                                                                                                                                                                                                                                                                                                 'un '
+                                                                                                                                                                                                                                                                                                 'PNJ '
+                                                                                                                                                                                                                                                                                                 'qui '
+                                                                                                                                                                                                                                                                                                 'échange '
+                                                                                                                                                                                                                                                                                                 'les '
+                                                                                                                                                                                                                                                                                                 'pièces, '
+                                                                                                                                                                                                                                                                                                 'ajoute '
+                                                                                                                                                                                                                                                                                                 'un '
+                                                                                                                                                                                                                                                                                                 'titre '
+                                                                                                                                                                                                                                                                                                 'à '
+                                                                                                                                                                                                                                                                                                 'la '
+                                                                                                                                                                                                                                                                                                 'couleur '
+                                                                                                                                                                                                                                                                                                 'de '
+                                                                                                                                                                                                                                                                                                 "l'événement "
+                                                                                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                                                                                 "l'inscrit "
+                                                                                                                                                                                                                                                                                                 'au '
+                                                                                                                                                                                                                                                                                                 'calendrier. '
+                                                                                                                                                                                                                                                                                                 'Ensuite, '
+                                                                                                                                                                                                                                                                                                 'un '
+                                                                                                                                                                                                                                                                                                 'clic '
+                                                                                                                                                                                                                                                                                                 'retire '
+                                                                                                                                                                                                                                                                                                 'tout '
+                                                                                                                                                                                                                                                                                                 '; '
+                                                                                                                                                                                                                                                                                                 'pièces '
+                                                                                                                                                                                                                                                                                                 'et '
+                                                                                                                                                                                                                                                                                                 'titres '
+                                                                                                                                                                                                                                                                                                 'restent '
+                                                                                                                                                                                                                                                                                                 'aux '
+                                                                                                                                                                                                                                                                                                 'joueurs.',
+ 'Members': 'Membres',
+ 'Monsters of the levels': 'Monstres des niveaux',
+ 'My last change on other records too': "Ma dernière modification sur d'autres",
+ 'My last change on other records too…': "Ma dernière modification sur d'autres…",
+ 'NPC stands on: map, x, y': 'Le PNJ est sur : carte, x, y',
+ 'Name of the coin': 'Nom de la pièce',
+ 'No event is running.': 'Aucun événement en cours.',
+ 'Nobody yet.': 'Encore personne.',
+ 'On the numbers (4, 5, 10-12)': 'Sur les numéros (4, 5, 10-12)',
+ 'Pick a change you made and the records that get it as well. Percent is good for whole groups: raise the attack of one sword by a fifth, and the others grow by a fifth, too.': 'Choisissez '
+                                                                                                                                                                                 'une '
+                                                                                                                                                                                 'de '
+                                                                                                                                                                                 'vos '
+                                                                                                                                                                                 'modifications '
+                                                                                                                                                                                 'et '
+                                                                                                                                                                                 'les '
+                                                                                                                                                                                 'fiches '
+                                                                                                                                                                                 'qui '
+                                                                                                                                                                                 'la '
+                                                                                                                                                                                 'reçoivent '
+                                                                                                                                                                                 'aussi. '
+                                                                                                                                                                                 'Le '
+                                                                                                                                                                                 'pourcentage '
+                                                                                                                                                                                 'convient '
+                                                                                                                                                                                 'aux '
+                                                                                                                                                                                 'groupes '
+                                                                                                                                                                                 ': '
+                                                                                                                                                                                 '+20 '
+                                                                                                                                                                                 '% '
+                                                                                                                                                                                 'sur '
+                                                                                                                                                                                 'une '
+                                                                                                                                                                                 'épée, '
+                                                                                                                                                                                 '+20 '
+                                                                                                                                                                                 '% '
+                                                                                                                                                                                 'sur '
+                                                                                                                                                                                 'les '
+                                                                                                                                                                                 'autres.',
+ 'Players (when last saved)': 'Joueurs (à la dernière sauvegarde)',
+ 'Pumpkin coin': 'Pièce citrouille',
+ 'Ranking': 'Classement',
+ 'Ranking page of my server': 'Page de classement de mon serveur',
+ 'Ranking page of my server…': 'Page de classement de mon serveur…',
+ 'Ranking page of your server: players, families, arena, who is where': 'Page de classement de votre serveur '
+                                                                        ': joueurs, familles, arène, qui est '
+                                                                        'où',
+ 'Show on which maps players are': 'Montrer sur quelles cartes sont les joueurs',
+ 'Summer': 'Été',
+ 'Summer shell': "Coquillage d'été",
+ 'Terror of the night': 'Terreur de la nuit',
+ 'The NPC looks like number': 'Le PNJ ressemble au numéro',
+ 'The coin is made from item': "La pièce est faite de l'objet",
+ 'The title costs coins': 'Le titre coûte (pièces)',
+ 'This event is over': 'Cet événement est fini',
+ 'Title (empty = none)': 'Titre (vide = aucun)',
+ 'Title of the page': 'Titre de la page',
+ 'Veteran': 'Vétéran',
+ 'What else can be had for coins - one per line:  item  amount = coins': "Ce qu'on obtient aussi contre des "
+                                                                         'pièces - un par ligne :  objet  '
+                                                                         'quantité = pièces',
+ 'Where players are': 'Où sont les joueurs',
+ 'Write the files…': 'Écrire les fichiers…',
+ 'Your last change on many other records, as a value or in percent': 'Votre dernière modification sur '
+                                                                     "d'autres fiches, en valeur ou en "
+                                                                     'pourcentage',
+ 'as many percent more or less': 'du même pourcentage en plus ou en moins',
+ 'the same new values': 'les mêmes nouvelles valeurs'})
+MSG.update({'Collect: {}': 'Collectez : {}',
+ 'Item {} does not exist.': "L'objet {} n'existe pas.",
+ 'This line cannot be read: {}': 'Ligne illisible : {}',
+ '{} is item {}; {} monsters drop it. Press Save to write the files.': "{} est l'objet {} ; {} monstres le "
+                                                                       'donnent. Appuyez sur Enregistrer.',
+ '{} is over: {} monsters drop no coins any more. Press Save.': '{} est fini : {} monstres ne donnent plus '
+                                                                'de pièces. Appuyez sur Enregistrer.',
+ '{} records changed': '{} fiches modifiées'})

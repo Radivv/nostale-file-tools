@@ -51,6 +51,7 @@ from .gui_events import EventsMixin
 from .gui_assistant import AssistantMixin
 from .gui_bigpics import BigPicsMixin
 from .gui_timespace import TimeSpaceMixin
+from .gui_stage9 import Stage9Mixin
 from .gui_balance import BalanceMixin
 from .gui_itemtree import ItemTreeMixin
 from .gui_mods import ModsMixin
@@ -200,7 +201,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -2709,6 +2710,9 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
         icon = self.icon_of.get(vnum)
         if icon is None:
             return None
+        if os.path.abspath(self.gpath("NSipData.NOS")) in self.cache:       # opened for changes: a new icon is only there
+            pic = self.icon_picture(int(icon))
+            return self.photo(*pic, 64) if pic else None
         if self.icon_archive is None and os.path.isfile(self.gpath("NSipData.NOS")):
             try:
                 kind, entries = zlibnos.read_archive(self.gpath("NSipData.NOS"))

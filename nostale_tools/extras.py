@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.67.0": ['A whole event in one go: coin, drops, exchange at an NPC, title, calendar',
+               'Your last change on many other records, as a value or in percent',
+               'Ranking page of your server: players, families, arena, who is where'],
     "3.66.0": ['Own time-spaces, room by room: monsters, levers, doors, prizes',
                'Own titles for players with colour and bonuses',
                'Things for coins: an exchange at an NPC',

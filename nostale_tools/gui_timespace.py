@@ -7,7 +7,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import effects, gameedit, gamedata, i18n, timespace, world, zlibnos
+from . import datedit, effects, gameedit, gamedata, i18n, timespace, world, zlibnos
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -349,20 +349,23 @@ class TimeSpaceMixin:
         for i, row in enumerate(rows):
             t, var, a = bonuses[i] if i < len(bonuses) else (0, 0, 0)
             effects.write(dat, row, [t, a, 0, var, 0])
-        _, key = gameedit.text_keys("item", dat.record(new))
-        if key.startswith("zts"):
-            for lc, _ in G.LANGS:
-                lp, lf = self.lang_file(lc, "Item")
-                if lf is not None:
-                    try:
-                        lf.set(key, about)
-                    except UnicodeEncodeError:
-                        lf.set(key, about.encode(lf.encoding, "replace").decode(lf.encoding))
-                    self.mark_dirty(lp, f"title {new}")
+        self.item_about(new, about)
         self.mark_dirty(path, f"new title {new}")
         self.push_undo(snap)
         self.refresh_records("item", [new])
         return new
+
+    def item_about(self, item: int, about: str) -> None:
+        """The description of an item, the same in every language of the client."""
+        _, key = gameedit.text_keys("item", self.dat_file(self.kind_file("item"))[1].record(item))
+        for lc, _ in G.LANGS if key.startswith("zts") else ():
+            lp, lf = self.lang_file(lc, "Item")
+            if lf is not None:
+                try:
+                    lf.set(key, about)
+                except UnicodeEncodeError:
+                    lf.set(key, datedit.plain(about, lf.encoding))
+                self.mark_dirty(lp, f"description of {item}")
 
     def open_title_maker(self):
         if not self._need_db():
@@ -549,13 +552,19 @@ class TimeSpaceMixin:
         win.go, win.text, win.look, win.load, win.world = go, box, look, load, w
         return win
 
-    def coin_dialog_hint(self, npc: dict) -> str:
-        """Does the dialog of this NPC open the window?"""
+    def exchange_dialogs(self) -> list[int]:
+        """Dialogs with an answer that opens the crafting or exchange window."""
         try:
             talk = self.talk_file()[1]
         except Exception:  # noqa: BLE001 - no dialogs here
+            return []
+        return [n for n, a, b in talk.dialogs() if any(re.search(rf"n_run\s+{PRODUCTION}\b", line) for line in talk.lines[a:b])]
+
+    def coin_dialog_hint(self, npc: dict) -> str:
+        """Does the dialog of this NPC open the window?"""
+        found = self.exchange_dialogs()
+        if not found:
             return ""
-        found = [n for n, a, b in talk.dialogs() if any(re.search(rf"n_run\s+{PRODUCTION}\b", line) for line in talk.lines[a:b])]
         if npc.get("dialog") in found:
             return T("The dialog of this NPC opens the window.")
-        return M(f"The dialog of this NPC does not open the window. Dialogs that do: {', '.join(map(str, found[:12])) or '-'}")
+        return M(f"The dialog of this NPC does not open the window. Dialogs that do: {', '.join(map(str, found[:12]))}")
