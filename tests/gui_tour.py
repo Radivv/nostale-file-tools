@@ -462,6 +462,7 @@ def map3d_test():
     ask("op", {"op": "undo", "map": 1})
     check("3D portals", done["placed"] == 2 and p1 == p0 + 2 and len(app._world()["portals"]) == p0)
     check("3D list of maps", [r[0] for r in json.loads(ask("maps/1"))][:1] == [1])
+    check("3D small map and walker", str(ask("mini/1"))[2:6] == "\\x89" and (ask("me/2049") or b"") is not None)
     check("3D no such map", isinstance(ask("op", {"op": "goto", "map": 1, "to": 99999}), Exception))
     ask("op", {"op": "goto", "map": 1, "to": 1})
 

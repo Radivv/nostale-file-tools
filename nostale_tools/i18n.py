@@ -8885,6 +8885,33 @@ PL.update({'And one back': 'I powrotny',
  'The portal is there. Walk through it to try it.': 'Portal gotowy. Przejdź przez niego, żeby sprawdzić.'})
 MSG_PL.update({})
 
+PL.update({'A small map in the corner of the 3D map: see where you are, click to go there. Save the view as a picture, and choose which class walks over the map.': 'Mała '
+                                                                                                                                                          'mapa '
+                                                                                                                                                          'w '
+                                                                                                                                                          'rogu '
+                                                                                                                                                          'mapy '
+                                                                                                                                                          '3D: '
+                                                                                                                                                          'widać, '
+                                                                                                                                                          'gdzie '
+                                                                                                                                                          'jesteś, '
+                                                                                                                                                          'kliknięcie '
+                                                                                                                                                          'przenosi. '
+                                                                                                                                                          'Widok '
+                                                                                                                                                          'zapiszesz '
+                                                                                                                                                          'jako '
+                                                                                                                                                          'obrazek, '
+                                                                                                                                                          'a '
+                                                                                                                                                          'po '
+                                                                                                                                                          'mapie '
+                                                                                                                                                          'może '
+                                                                                                                                                          'chodzić '
+                                                                                                                                                          'wybrana '
+                                                                                                                                                          'klasa.',
+ 'Save as picture': 'Zapisz jako obrazek',
+ 'Small map': 'Mała mapa',
+ 'Who walks': 'Kto chodzi'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -150,7 +150,7 @@ class CharMixin:
             try:
                 if looks is not None and look in looks.by_id and all(looks.entry(k) for k in looks.parts(look)):
                     w, h, pics = zlibnos.compose(looks.frames(look))
-                    data = gif.encode(w, h, pics, 90 if look >> 8 == 8 else 500) if pics and w and h else None
+                    data = gif.encode(w, h, pics, 90 if look >> 8 & 255 == 8 else 500) if pics and w and h else None
             except Exception:  # noqa: BLE001  - the sprite file is not there
                 data = None
             cache[key] = data

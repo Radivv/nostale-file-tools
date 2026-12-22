@@ -12,7 +12,7 @@ import webbrowser
 from tkinter import messagebox
 from urllib.parse import unquote
 
-from . import i18n, map3d, mappics, maps, models, servertools, world, zlibnos
+from . import i18n, map3d, mappics, maps, models, servertools, sprites, world, zlibnos
 from .i18n import M, T
 from .map3d_page import PAGE, WORDS
 
@@ -56,7 +56,9 @@ class Map3DMixin:
         if name == "":
             words = {k: T(v) for k, v in WORDS.items()}
             moods = {k: T(v[0]) for k, v in maps.MOODS.items()}
-            boot = json.dumps({"words": words, "moods": moods}, ensure_ascii=False).replace("<", "\\u003c")
+            who = [[c << 16, T(sprites.CLASSES[c])] for c in sprites.CLASSES] + \
+                  [[(c | 128) << 16, T(sprites.CLASSES[c]) + " · 2"] for c in sprites.CLASSES]
+            boot = json.dumps({"words": words, "moods": moods, "who": who}, ensure_ascii=False).replace("<", "\\u003c")
             return "text/html; charset=utf-8", PAGE.replace("/*BOOT*/null", boot).encode()
         if name == "scene":
             return JSON, json.dumps(self._on_main(self.m3_scene), ensure_ascii=False).encode()
@@ -85,6 +87,11 @@ class Map3DMixin:
             return "image/gif", pic
         if name.startswith("find/"):
             return JSON, json.dumps(self._on_main(lambda: self.m3_find(unquote(name[5:]))), ensure_ascii=False).encode()
+        if name.startswith("mini/"):
+            pic = self._on_main(lambda: self.map_small_png(int(name[5:]), 192))
+            if not pic:
+                raise KeyError(name)
+            return "image/png", pic
         if name.startswith("maps/"):
             return JSON, json.dumps(self._on_main(lambda: self.m3_maps(unquote(name[5:]))), ensure_ascii=False).encode()
         if name == "cells":
@@ -153,6 +160,10 @@ class Map3DMixin:
                 out.append([int(r[0]), str(r[2]), r[1]])
                 if len(out) >= 24:
                     break
+        if not out and q.isdigit():                          # the database was not built: the number is enough
+            _, dat = self.dat_file("monster.dat")
+            if q in dat.index:
+                out.append([int(q), f"#{q}", (dat.record(q).get("LEVEL") or ["?"])[0]])
         return out
 
     def m3_maps(self, text: str) -> list[list]:

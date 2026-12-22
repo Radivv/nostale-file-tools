@@ -103,6 +103,7 @@ Wiatraki, śnieg i lampy ruszają się jak w grze, a ziemia ma prawdziwe świat�
 
 **Malowanie w 3D**: w mapie 3D wybierz „Zablokuj”, „Do chodzenia”, „Bezpieczne od potworów” albo „Niebezpieczne” i maluj lewym
 przyciskiem (Esc kończy). Potwory i NPC świata serwera stoją na mapie ze swoimi obrazkami; razem z portalami przeciągasz je za nazwy. **Potwory i NPC** w panelu: wpisz nazwę, ile sztuk, kliknij na mapie.
+   Mała mapa w rogu pokazuje, gdzie jesteś - kliknięcie przenosi. **Zapisz jako obrazek** robi zdjęcie widoku.
    **Nowy portal**: kliknij, gdzie ma stać, wybierz mapę po nazwie, kliknij drugi koniec. **Przejdź na inną mapę** otwiera dowolną mapę w tym samym oknie.
    **Chodź po mapie**: postać idzie tam, gdzie klikniesz (albo W A S D), ściany zatrzymują, portale przenoszą na następną mapę.
 

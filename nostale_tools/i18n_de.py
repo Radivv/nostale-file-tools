@@ -9894,3 +9894,38 @@ UI.update({'And one back': 'Und eins zurück',
  'Portals': 'Portale',
  'The portal is there. Walk through it to try it.': 'Das Portal steht. Lauf hindurch, um es zu testen.'})
 MSG.update({})
+
+UI.update({'A small map in the corner of the 3D map: see where you are, click to go there. Save the view as a picture, and choose which class walks over the map.': 'Eine '
+                                                                                                                                                          'kleine '
+                                                                                                                                                          'Karte '
+                                                                                                                                                          'in '
+                                                                                                                                                          'der '
+                                                                                                                                                          'Ecke '
+                                                                                                                                                          'der '
+                                                                                                                                                          '3D-Karte: '
+                                                                                                                                                          'sehen, '
+                                                                                                                                                          'wo '
+                                                                                                                                                          'man '
+                                                                                                                                                          'ist, '
+                                                                                                                                                          'und '
+                                                                                                                                                          'mit '
+                                                                                                                                                          'einem '
+                                                                                                                                                          'Klick '
+                                                                                                                                                          'hingehen. '
+                                                                                                                                                          'Die '
+                                                                                                                                                          'Ansicht '
+                                                                                                                                                          'als '
+                                                                                                                                                          'Bild '
+                                                                                                                                                          'speichern '
+                                                                                                                                                          'und '
+                                                                                                                                                          'wählen, '
+                                                                                                                                                          'welche '
+                                                                                                                                                          'Klasse '
+                                                                                                                                                          'über '
+                                                                                                                                                          'die '
+                                                                                                                                                          'Karte '
+                                                                                                                                                          'läuft.',
+ 'Save as picture': 'Als Bild speichern',
+ 'Small map': 'Kleine Karte',
+ 'Who walks': 'Wer läuft'})
+MSG.update({})

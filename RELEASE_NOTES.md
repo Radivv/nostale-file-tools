@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.41.0 (a small map in the 3D map):
+
+- 3D map: a small map in the corner with all portals, monsters and NPCs. Click or drag on it to go there; while walking, a click sends the character there.
+- 3D map: **Save as picture**, and a choice of who walks (every class, both looks).
+
 New in 3.40.0 (portals in the 3D map):
 
 - 3D map: **New portal**. Click where it should stand, pick the map it leads to by name, click where the other end should stand. With one tick you also get the way back. Then walk through it.

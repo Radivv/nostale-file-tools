@@ -10693,3 +10693,40 @@ UI.update({'And one back': 'Et un retour',
  'Portals': 'Portails',
  'The portal is there. Walk through it to try it.': "Le portail est là. Traversez-le pour l'essayer."})
 MSG.update({})
+
+UI.update({'A small map in the corner of the 3D map: see where you are, click to go there. Save the view as a picture, and choose which class walks over the map.': 'Une '
+                                                                                                                                                          'petite '
+                                                                                                                                                          'carte '
+                                                                                                                                                          'dans '
+                                                                                                                                                          'le '
+                                                                                                                                                          'coin '
+                                                                                                                                                          'de '
+                                                                                                                                                          'la '
+                                                                                                                                                          'carte '
+                                                                                                                                                          '3D '
+                                                                                                                                                          ': '
+                                                                                                                                                          'voyez '
+                                                                                                                                                          'où '
+                                                                                                                                                          'vous '
+                                                                                                                                                          'êtes, '
+                                                                                                                                                          'cliquez '
+                                                                                                                                                          'pour '
+                                                                                                                                                          'y '
+                                                                                                                                                          'aller. '
+                                                                                                                                                          'Enregistrez '
+                                                                                                                                                          'la '
+                                                                                                                                                          'vue '
+                                                                                                                                                          'comme '
+                                                                                                                                                          'image '
+                                                                                                                                                          'et '
+                                                                                                                                                          'choisissez '
+                                                                                                                                                          'quelle '
+                                                                                                                                                          'classe '
+                                                                                                                                                          'marche '
+                                                                                                                                                          'sur '
+                                                                                                                                                          'la '
+                                                                                                                                                          'carte.',
+ 'Save as picture': 'Enregistrer comme image',
+ 'Small map': 'Petite carte',
+ 'Who walks': 'Qui marche'})
+MSG.update({})
