@@ -16,9 +16,29 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import maps, models
 
 
+def tree_of(m) -> tuple[list, float]:
+    """([[parent, position, turn, size, {"p": times + values, "q": ..., "s": ...}]], seconds of one round) of a model with
+    moving parts. Turns as drawing programs write them."""
+    turn = lambda q: [round(-q[0] / 32767, 5), round(-q[1] / 32767, 5), round(-q[2] / 32767, 5), round(q[3] / 32767, 5)]
+    rows, last = [], 0
+    for o in m.objects:
+        pos, quat, scale = o["own"]
+        moves = {}
+        for short, name in (("p", "pos"), ("q", "quat"), ("s", "scale")):
+            keys = o.get("moves", {}).get(name)
+            if keys:
+                last = max(last, keys[-1][0])
+                moves[short] = [[round(t / models.TICKS, 4), *(turn(v) if short == "q" else [round(x, 5) for x in v])]
+                                for t, v in keys]
+        rows.append([-1 if o["parent"] is None else o["parent"], [round(x, 5) for x in pos], turn(quat),
+                     [round(x, 5) for x in scale], moves])
+    return rows, round(last / models.TICKS, 4)
+
+
 def build_models(keys, model_of) -> tuple[dict, bytes]:
-    """({key: {"parts": [[texture, first vertex, count]], "box": [...]}}, vertices) - 9 x f32 per vertex:
-    position, normal, uv, 0; triangles without an index, models one after the other."""
+    """({key: {"parts": [[texture, first vertex, count]], "box": [...]}}, vertices) - 8 x f32 per vertex:
+    position, normal, uv; triangles without an index, models one after the other. Models with moving parts also have
+    "tree" and "time" (tree_of), the number of the object at the end of every part, and corners that are not placed yet."""
     meta: dict = {}
     out = array("f")
     n = 0
@@ -29,8 +49,9 @@ def build_models(keys, model_of) -> tuple[dict, bytes]:
             m = None
         if m is None or not m.objects:
             continue
-        by_tex: dict[int, array] = {}
-        for tex, (a, b, c), uvs in models.triangles(m):
+        by_tex: dict = {}
+        moving = any("moves" in o for o in m.objects)
+        for tex, (a, b, c), uvs in models.loose_triangles(m) if moving else models.triangles(m):
             ux, uy, uz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
             vx, vy, vz = c[0] - a[0], c[1] - a[1], c[2] - a[2]
             nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
@@ -42,11 +63,13 @@ def build_models(keys, model_of) -> tuple[dict, bytes]:
         parts = []
         for tex, buf in by_tex.items():
             count = len(buf) // 8
-            parts.append([tex, n, count])
+            parts.append([tex[0], n, count, tex[1]] if moving else [tex, n, count])
             out.extend(buf)
             n += count
         if parts:
             meta[str(key)] = {"parts": parts, "box": [round(x, 4) for x in m.box]}
+            if moving:
+                meta[str(key)]["tree"], meta[str(key)]["time"] = tree_of(m)
     if struct.pack("=H", 1) != struct.pack("<H", 1):          # the page reads little endian
         out.byteswap()
     return meta, out.tobytes()

@@ -1,5 +1,16 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.31.0 (moving 3D map, big check-up):
+
+- 3D map: moving models (115 of them: windmills, snow, lamps, doors) really move, and the ground shows the light and shadow picture of the map. Both can be switched off under Show.
+- The 3D model format is now read to the last byte on every model of the game: moving parts and parts that hang on other parts. About 100 models were drawn only in part before.
+- Weapons: critical damage is shown and can be edited (it was wrongly listed on armour, where the same place is the fire resistance).
+- Monster form: the numbers you see are the numbers you get, also when you change the level; XP and job XP can be raised from 0.
+- Mod packs: new pictures, maps and textures are put where the game looks for them. Archives written by an older version are put in order at the next save.
+- NPC dialogs open 30 times faster.
+- A damaged or half-copied game file is named, with advice what to do.
+- Written archives are now the same as the original to the last byte when nothing was changed, for every archive of the game.
+
 New in 3.30.0 (help):
 
 - Every field of the editors explains itself in one sentence when the mouse rests on it.

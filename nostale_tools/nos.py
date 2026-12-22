@@ -97,16 +97,33 @@ def decode(entry: Entry) -> bytes:
     return decode_lst(entry.data) if entry.data else b""
 
 
+class Damaged(ValueError):
+    """A game file that is empty, cut off or not what its name says."""
+
+    def __init__(self, path: str) -> None:
+        super().__init__(f"{os.path.basename(path)} is damaged or was not copied completely.")
+        self.path = path
+
+
 def read_archive(path: str) -> Iterator[Entry]:
     """Yield every file of a .NOS archive (still encoded)."""
     with open(path, "rb") as f:
         data = f.read()
+    try:
+        yield from _entries(data)
+    except (struct.error, UnicodeDecodeError) as e:
+        raise Damaged(path) from e
+
+
+def _entries(data: bytes) -> Iterator[Entry]:
     count = struct.unpack_from("<i", data, 0)[0]
     pos = 4
     for _ in range(count):
         number, name_len = struct.unpack_from("<ii", data, pos); pos += 8
         name = data[pos:pos + name_len].decode("latin-1"); pos += name_len
         is_dat, size = struct.unpack_from("<ii", data, pos); pos += 8
+        if name_len < 0 or size < 0 or pos + size > len(data):
+            raise struct.error("cut off")
         yield Entry(number, name, bool(is_dat), data[pos:pos + size])
         pos += size
 

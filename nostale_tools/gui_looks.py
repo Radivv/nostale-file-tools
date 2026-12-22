@@ -127,10 +127,9 @@ class LooksMixin:
             p, _, es = self._read_any(self.gpath(files[(new[k] // sprites.PER_FILE) % 32]))
             e = zlibnos.ZEntry(id=new[k], date=es[0].date if es else 0, size=0, packed=0, compressed=True, raw=b"")
             zlibnos.set_data(e, looktools.recolor_frames(data, hue, saturation, brightness))
-            es.append(e)
+            zlibnos.place(es, e)
             touched.add(p)
         for p in touched:
-            self._read_any(p)[2].sort(key=lambda e: e.id)
             self.mark_dirty(p, f"new look: {len(src)} sprites")
         new_skin = max(e["id"] >> 16 for e in entries) + 1
         entries.extend(looktools.copy_skin(entries, skin, new_skin, new))

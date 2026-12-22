@@ -16,6 +16,7 @@ from tkinter import messagebox
 from . import __version__, extras, i18n
 from .extras import WHATS_NEW, private
 from .i18n import M, T
+from .nos import Damaged
 
 messagebox = i18n.Boxes(messagebox)
 
@@ -184,6 +185,10 @@ class ProgramMixin:
 
     # ------------------------------------------------------------------ errors
     def report_callback_exception(self, exc, val, tb):
+        if isinstance(val, Damaged):                             # not a mistake of the program: say what to do
+            messagebox.showerror("Damaged file", f"{val}\n\nPut a copy back (Copies of the game files), or let the launcher "
+                                 f"repair the game.")
+            return
         text = "".join(traceback.format_exception(exc, val, tb))
         sys.stderr.write(text)
         self.error_report(text)

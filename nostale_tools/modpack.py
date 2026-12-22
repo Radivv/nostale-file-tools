@@ -312,8 +312,8 @@ def apply(pack_path: str, game_root: str, backup: bool = True) -> dict:
                     data = z.read(f"bin/{rel}/{fid}")
                     e = by.get(fid)
                     if e is None:
-                        e = zlibnos.ZEntry(fid, date, 0, 0, comp, b"")
-                        entries.append(e)
+                        e = by[fid] = zlibnos.ZEntry(fid, date, 0, 0, comp, b"")
+                        zlibnos.place(entries, e)
                     zlibnos.set_data(e, data)
                     n += 1
                 zlibnos.write_archive(path + ".tmp", header, entries)

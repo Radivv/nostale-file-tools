@@ -115,7 +115,7 @@ ITEM_FIELDS = [
     ("type", "Type", ""), ("slot", "Slot", ""), ("classes", "Class", ""), ("attack_type", "Made for", ""),
     ("level", "Level", ""), ("job_level", "Job level", ""), ("sex", "Gender", ""),
     ("_", "Stats", ""), ("damage_min", "Damage min", ""), ("damage_max", "Damage max", ""),
-    ("hit_rate", "Hit rate", ""), ("critical_luck", "Critical chance", "{} %"), ("critical_rate", "Critical", "{} %"),
+    ("hit_rate", "Hit rate", ""), ("critical_luck", "Critical chance", "{} %"), ("critical_rate", "Critical damage", "{} %"),
     ("close_defence", "Melee defence", ""), ("distance_defence", "Ranged defence", ""),
     ("magic_defence", "Magic defence", ""), ("dodge", "Dodge", ""), ("hp", "HP", ""), ("mp", "MP", ""),
     ("element", "Element", ""), ("element_rate", "Element rate", ""), ("fire_resistance", "Fire resist.", ""),
@@ -1461,8 +1461,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         raw = zlibnos.encode_frames([(w, h, 0, 0, rgba)])
         e = zlibnos.ZEntry(id=number, date=like.date, size=0, packed=0, compressed=like.compressed, raw=b"")
         zlibnos.set_data(e, raw)
-        self.ga_all.append(e)
-        self.ga_all.sort(key=lambda x: x.id)
+        zlibnos.place(self.ga_all, e)
         if self.icon_archive:
             self.icon_archive[1][number] = e
         self.mark_dirty(self.ga_path, f"new icon #{number}")

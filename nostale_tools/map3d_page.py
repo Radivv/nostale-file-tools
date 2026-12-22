@@ -4,8 +4,8 @@ WORDS = {
     "title": "3D map", "loading": "Loading the map…", "nogl": "This browser cannot draw 3D (WebGL 2 is missing). "
     "Try Edge or Chrome.", "lost": "The program was closed.", "view": "View", "game": "Like in the game", "top": "From above",
     "fit": "Whole map", "layers": "Show", "tall": "Trees, poles and walls", "large": "Houses and rocks",
-    "small": "Small things", "flat": "Ground, water and paths", "effects": "Effects", "grid": "Walkable cells",
-    "marks": "Portals, monsters, NPCs", "light": "Light of the map", "fog": "Fog", "selected": "Selected",
+    "small": "Small things", "flat": "Ground, water and paths", "effects": "Effects", "moving": "Moving parts", "grid": "Walkable cells",
+    "marks": "Portals, monsters, NPCs", "shade": "Shadows on the ground", "light": "Light of the map", "slow": "Moving parts are off now: this computer draws them too slowly.", "fog": "Fog", "selected": "Selected",
     "none": "Click an object on the map.", "height": "height", "turn": "turn °", "size": "size", "apply": "Apply",
     "copy": "Copy", "delete": "Delete", "undo": "Undo", "save": "Save", "add": "Add objects",
     "model": "Model number", "place": "Put it on the map", "placehint": "Click where it should stand. Esc stops.",
@@ -64,16 +64,17 @@ const xf=(m,p)=>{const w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[(m[0]*p[0]+
 const VS=`#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec2 t;
 layout(location=3) in vec4 ip;layout(location=4) in vec4 iq;layout(location=5) in vec4 ic;layout(location=6) in vec2 ii;
-uniform mat4 M;out vec3 N;out vec2 T;out vec4 C;out vec3 P;flat out vec2 I;
+uniform mat4 M,A;out vec3 N;out vec2 T;out vec4 C;out vec3 P;flat out vec2 I;
 vec3 r(vec4 q,vec3 v){vec3 a=2.*cross(q.xyz,v);return v+q.w*a+cross(q.xyz,a);}
-void main(){P=r(iq,p*ip.w)+ip.xyz;N=r(iq,n);T=t;C=ic;I=ii;gl_Position=M*vec4(P,1.);}`;
+void main(){P=r(iq,(A*vec4(p,1.)).xyz*ip.w)+ip.xyz;N=r(iq,mat3(A)*n);T=t;C=ic;I=ii;gl_Position=M*vec4(P,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec3 N;in vec2 T;in vec4 C;in vec3 P;flat in vec2 I;uniform sampler2D X;uniform sampler2D G;
-uniform vec3 amb,sun,fogC,eye;uniform vec2 fog;uniform vec4 opt;uniform vec2 gs;uniform float fx;out vec4 o;
+uniform vec3 amb,sun,fogC,eye;uniform vec2 fog;uniform vec4 opt;uniform vec2 gs;uniform float fx,fl;uniform sampler2D L;uniform vec4 lb;out vec4 o;
 void main(){vec4 x=texture(X,T);if(fx<.5&&x.a<.4)discard;if(fx>.5&&x.a<.02)discard;vec3 c=x.rgb*C.rgb;
 vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
 if(fx<.5){if(opt.x>.5){float l=max(dot(n,normalize(vec3(-.35,.85,.45))),0.);c*=min(amb+sun*(.32+.62*l),vec3(1.35));}
 else c*=.62+.42*max(dot(n,normalize(vec3(-.35,.85,.45))),0.);
+if(opt.w>.5&&fl>.5&&n.y>.2){vec2 h=vec2((P.x-lb.x)/(lb.z-lb.x),(lb.w-P.z)/(lb.w-lb.y));if(h.x>0.&&h.y>0.&&h.x<1.&&h.y<1.)c*=texture(L,h).rgb;}
 if(opt.z>.5&&n.y>.35){vec2 g=P.xz*2.;if(g.x>=0.&&g.y>=0.&&g.x<gs.x&&g.y<gs.y){int v=int(texelFetch(G,ivec2(g),0).r*255.+.5);
 vec2 e=abs(fract(g)-.5);float ln=step(.45,max(e.x,e.y))*.18;vec3 k=(v&1)==1?vec3(.95,.2,.16):(v&8)==8?vec3(.25,.85,.5):vec3(.95,.9,.7);
 c=mix(c,k,((v&1)==1?.42:(v&8)==8?.25:.1)+ln);}}
@@ -90,7 +91,7 @@ const main=prog(VS,FS),pick=prog(VS,PS);
 /* ---- data ---- */
 let S=null,O=new Map(),models=new Map(),rev=-1,sel=new Set(),cells=null,cellTex=null,ghost=null,placing=null,need=true,busy=0;
 const tex=new Map(),aniso=gl.getExtension('EXT_texture_filter_anisotropic');
-const show={tall:1,large:1,small:1,flat:1,effects:1,grid:0,marks:1,light:0,fog:0};
+const show={tall:1,large:1,small:1,flat:1,effects:1,moving:1,grid:0,marks:1,shade:1,light:0,fog:0};
 function texture(id){let t=tex.get(id);if(t)return t.t;t={t:gl.createTexture(),ok:false};tex.set(id,t);const h=Math.imul(id,2654435761)>>>8;
 gl.bindTexture(gl.TEXTURE_2D,t.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([110+(h&63),120+(h>>8&63),100+(h>>16&63),255]));
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
@@ -110,8 +111,15 @@ const dirtyModel=k=>{const m=models.get(k);if(m)m.dirty=true;need=true};
 const byModel=new Map();function regroup(){byModel.clear();for(const o of O.values()){let l=byModel.get(o.m);if(!l)byModel.set(o.m,l=[]);l.push(o)}for(const m of models.values())if(m)m.dirty=true;need=true}
 function fill(k,m){const l=(byModel.get(k)||[]).filter(visible);if(ghost&&ghost.m===k)l.push(ghost);l.sort((a,b)=>(a.k===3)-(b.k===3)||(a.add||0)-(b.add||0));const f=new Float32Array(l.length*14);
 l.forEach((o,i)=>f.set([...o.p,o.s,...o.q,...o.c,o.id,o===ghost?2:sel.has(o.id)?1:0],i*14));m.nfx=l.filter(o=>o.k===3).length;m.n=l.length-m.nfx;m.nadd=l.filter(o=>o.k===3&&o.add).length;
-m.data=f;gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);m.dirty=false}
+m.gr=S.shapes[k]==='flat'||l.some(o=>o.k===1);m.data=f;gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);m.dirty=false}
 function instOff(m,first){gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);[[3,4,0],[4,4,16],[5,4,32],[6,2,48]].forEach(([i,c,o])=>gl.vertexAttribPointer(i,c,gl.FLOAT,false,56,first*56+o))}
+/* ---- moving parts: every object of such a model has its own matrix, made anew for the time shown ---- */
+const ID=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);let clock=0;
+function at4(k,t,q){let i=0;while(i<k.length-1&&k[i+1][0]<=t)i++;const a=k[i],b=k[Math.min(i+1,k.length-1)],w=b[0]>a[0]?Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))):0;
+let s=1;if(q){let d=0;for(let j=1;j<5;j++)d+=a[j]*b[j];if(d<0)s=-1}const o=[];for(let j=1;j<a.length;j++)o.push(a[j]*(1-w)+b[j]*w*s);if(q){const l=Math.hypot(...o)||1;return o.map(v=>v/l)}return o}
+function pose(m){const t=m.time&&show.moving?clock%m.time:0;m.pose=[];for(const[par,p0,q0,s0,mv]of m.tree){const p=mv.p?at4(mv.p,t):p0,q=mv.q?at4(mv.q,t,1):q0,s=mv.s?at4(mv.s,t):s0,o=new Float32Array(16);
+[[1,0,0],[0,1,0],[0,0,1]].forEach((e,i)=>{const v=qrot(q,V.mul(e,s[i]));o.set(v,i*4)});o.set([...p,1],12);m.pose.push(par<0?o:mmul(m.pose[par],o))}}
+const place4=(u,m,p)=>gl.uniformMatrix4fv(u.A,false,p.length>3?m.pose[p[3]]:ID);
 /* ---- camera ---- */
 const cam={t:[40,0,40],d:60,y:0,x:.85};let eye=[0,0,0],MVP=new Float32Array(16),INV=new Float32Array(16);
 function camera(w,h){const cp=Math.cos(cam.x),f=[cp*Math.sin(cam.y),Math.sin(cam.x),cp*Math.cos(cam.y)];eye=V.add(cam.t,V.mul(f,cam.d));
@@ -122,13 +130,13 @@ function ray(mx,my){const x=mx/cv.clientWidth*2-1,y=1-my/cv.clientHeight*2,a=xf(
 function onPlane(mx,my,h){const[a,d]=ray(mx,my);if(Math.abs(d[1])<1e-5)return null;const k=(h-a[1])/d[1];return k>0&&k<5000?V.add(a,V.mul(d,k)):null}
 /* ---- drawing ---- */
 function drawAll(P,picking){gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.M,false,MVP);gl.uniform1i(P.u.X,0);gl.activeTexture(gl.TEXTURE0);
-for(const[k,m]of models){if(!m)continue;if(m.dirty)fill(k,m);if(!m.n)continue;gl.bindVertexArray(m.vao);instOff(m,0);for(const p of m.parts){gl.bindTexture(gl.TEXTURE_2D,texture(p[0]));gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],m.n)}}}
+for(const[k,m]of models){if(!m)continue;if(m.dirty)fill(k,m);if(!m.n)continue;gl.uniform1f(P.u.fl||null,m.gr?1:0);gl.bindVertexArray(m.vao);instOff(m,0);if(m.tree)pose(m);for(const p of m.parts){place4(P.u,m,p);gl.bindTexture(gl.TEXTURE_2D,texture(p[0]));gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],m.n)}}}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(2,cv.clientWidth*dpr|0),h=Math.max(2,cv.clientHeight*dpr|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
 camera(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);const bg=show.fog?S.fogColor.map(v=>v/255):[.07,.08,.1];gl.clearColor(...bg,1);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.useProgram(main.p);const u=main.u;gl.uniform3fv(u.amb,S.ambient.map(v=>v/255));gl.uniform3fv(u.sun,S.sun.map(v=>v/255));gl.uniform3fv(u.fogC,S.fogColor.map(v=>v/255));gl.uniform2fv(u.fog,S.fog);gl.uniform3fv(u.eye,eye);
-gl.uniform4f(u.opt,show.light,show.fog,show.grid&&cellTex?1:0,0);gl.uniform2fv(u.gs,S.cells||[0,0]);gl.uniform1i(u.G,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,cellTex||texture(-1));gl.uniform1f(u.fx,0);drawAll(main);
-gl.uniform1f(u.fx,1);gl.enable(gl.BLEND);gl.depthMask(false);for(const m of models.values()){if(!m||!m.nfx)continue;gl.bindVertexArray(m.vao);
-for(const[first,n,dst]of[[m.n,m.nfx-m.nadd,gl.ONE_MINUS_SRC_ALPHA],[m.n+m.nfx-m.nadd,m.nadd,gl.ONE]])if(n){instOff(m,first);gl.blendFunc(gl.SRC_ALPHA,dst);for(const p of m.parts){const x=texture(p[0]);if(!tex.get(p[0]).ok)continue;gl.bindTexture(gl.TEXTURE_2D,x);gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],n)}}}
+const lt=S.shade?texture(S.shade):null;gl.uniform4f(u.opt,show.light,show.fog,show.grid&&cellTex?1:0,show.shade&&lt&&tex.get(S.shade).ok?1:0);gl.uniform4f(u.lb,S.bounds[0],S.bounds[2],S.bounds[3],S.bounds[5]);gl.uniform1i(u.L,2);if(lt){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,lt)}gl.uniform2fv(u.gs,S.cells||[0,0]);gl.uniform1i(u.G,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,cellTex||texture(-1));gl.uniform1f(u.fx,0);drawAll(main);
+gl.uniform1f(u.fx,1);gl.enable(gl.BLEND);gl.depthMask(false);for(const m of models.values()){if(!m||!m.nfx)continue;if(m.tree)pose(m);gl.bindVertexArray(m.vao);
+for(const[first,n,dst]of[[m.n,m.nfx-m.nadd,gl.ONE_MINUS_SRC_ALPHA],[m.n+m.nfx-m.nadd,m.nadd,gl.ONE]])if(n){instOff(m,first);gl.blendFunc(gl.SRC_ALPHA,dst);for(const p of m.parts){const x=texture(p[0]);if(!tex.get(p[0]).ok)continue;place4(u,m,p);gl.bindTexture(gl.TEXTURE_2D,x);gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],n)}}}
 gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);marks()}
 /* ---- what is under the mouse ---- */
 let pf=null;function pickAt(mx,my){const w=cv.width,h=cv.height;if(!pf||pf.w!==w||pf.h!==h){if(pf){gl.deleteFramebuffer(pf.f);gl.deleteTexture(pf.a);gl.deleteTexture(pf.b);gl.deleteRenderbuffer(pf.d)}pf={w,h,f:gl.createFramebuffer(),a:gl.createTexture(),b:gl.createTexture(),d:gl.createRenderbuffer()};
@@ -185,7 +193,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.C
 const keep={...cam,t:[...cam.t]},px=new Uint8Array(n*n*4),keys=[...byModel.keys()].filter(k=>models.get(k)).sort((a,b)=>byModel.get(b).length-byModel.get(a).length);
 for(const k of keys){const m=models.get(k),b=m.box,c=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2],R=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2||1;Object.assign(cam,{t:c,d:R*2.6,y:.6,x:.5});camera(1,1);gl.viewport(0,0,n,n);gl.clearColor(.137,.153,.192,1);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.useProgram(main.p);gl.uniformMatrix4fv(main.u.M,false,MVP);gl.uniform4f(main.u.opt,0,0,0,0);gl.uniform1f(main.u.fx,0);gl.uniform1i(main.u.X,0);gl.activeTexture(gl.TEXTURE0);gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,0,1,0,0,0,1,1,1,1,1,0,0]),gl.DYNAMIC_DRAW);instOff(m,0);
-for(const p of m.parts){gl.bindTexture(gl.TEXTURE_2D,texture(p[0]));gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],1)}m.dirty=true;gl.readPixels(0,0,n,n,gl.RGBA,gl.UNSIGNED_BYTE,px);const btn=el('button',P.th,{title:`${W.model} ${k}`,onclick:()=>place(k)}),c2=el('canvas',btn,{width:n,height:n}),g=c2.getContext('2d'),im=g.createImageData(n,n);
+if(m.tree)pose(m);for(const p of m.parts){place4(main.u,m,p);gl.bindTexture(gl.TEXTURE_2D,texture(p[0]));gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],1)}m.dirty=true;gl.readPixels(0,0,n,n,gl.RGBA,gl.UNSIGNED_BYTE,px);const btn=el('button',P.th,{title:`${W.model} ${k}`,onclick:()=>place(k)}),c2=el('canvas',btn,{width:n,height:n}),g=c2.getContext('2d'),im=g.createImageData(n,n);
 for(let y=0;y<n;y++)im.data.set(px.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);g.putImageData(im,0,0);el('i',btn,{textContent:k})}Object.assign(cam,keep);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(t);gl.deleteRenderbuffer(d);need=true}
 /* ---- mouse and keys ---- */
 let drag=null;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -215,9 +223,11 @@ addEventListener('keydown',e=>{if(!S||/INPUT|SELECT/.test(e.target.tagName))retu
 if('wasd'.includes(k)||k.startsWith('arrow')){keys.add({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k);need=true;e.preventDefault()}else if(k==='escape'){if(placing!==null)stopPlace();else select([])}else if(k==='g')focus();
 else if(ghost&&(k==='+'||k==='='||k==='-')){ghost.s*=k==='-'?1/1.1:1.1;dirtyModel(ghost.m)}else if(sel.size){if(k==='delete'||k==='backspace')op({op:'delete'});else if(k==='q')later('deg',5);else if(k==='e')later('deg',-5);else if(k==='r')later('dy',.1);else if(k==='f')later('dy',-.1);else if(k==='+'||k==='=')later('k',1.05);else if(k==='-')later('k',1/1.05)}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k)});addEventListener('blur',()=>keys.clear());addEventListener('resize',()=>need=true);
-let last=0;function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(S&&keys.size){const v=cam.d*.9*dt,f=[-Math.sin(cam.y),0,-Math.cos(cam.y)],r=[Math.cos(cam.y),0,-Math.sin(cam.y)];let m=[0,0,0];if(keys.has('w'))m=V.add(m,f);if(keys.has('s'))m=V.sub(m,f);if(keys.has('d'))m=V.add(m,r);if(keys.has('a'))m=V.sub(m,r);cam.t=V.add(cam.t,V.mul(m,v));need=true}
+let last=0,slow=0;function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(S&&keys.size){const v=cam.d*.9*dt,f=[-Math.sin(cam.y),0,-Math.cos(cam.y)],r=[Math.cos(cam.y),0,-Math.sin(cam.y)];let m=[0,0,0];if(keys.has('w'))m=V.add(m,f);if(keys.has('s'))m=V.sub(m,f);if(keys.has('d'))m=V.add(m,r);if(keys.has('a'))m=V.sub(m,r);cam.t=V.add(cam.t,V.mul(m,v));need=true}
+if(S&&show.moving&&!drag&&!busy){for(const m of models.values())if(m&&m.tree&&(m.n||m.nfx)){if(t-clock*1000>30){clock=t/1000;need=true}
+slow=dt>.09?slow+1:0;if(slow>25){show.moving=0;toast(W.slow);side();panel()}break}}
 if(S&&need){need=false;draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 let fails=0;setInterval(async()=>{if(!S||drag||working||Object.keys(pend).length)return;try{const j=await(await fetch('rev')).json();fails=0;if(drag||working||Object.keys(pend).length)return;if(j.map!==S.map||j.rev!==rev)await load(j.map===S.map);else if(j.dirty!==S.dirty){S.dirty=j.dirty;panel()}}catch(e){if(++fails===3)toast(W.lost)}},1000);
-window.T3={get S(){return S},get O(){return O},get sel(){return sel},get busy(){return busy},cam,show,op,select,place,view,pickAt,draw:()=>{need=false;draw()},redraw:()=>{need=true},xy:p=>{camera(cv.width,cv.height);const q=xf(MVP,p);return[(q[0]+1)/2*cv.clientWidth,(1-q[1])/2*cv.clientHeight]}};
+window.T3={get S(){return S},moving:k=>!!(models.get(k)||{}).tree,get O(){return O},get sel(){return sel},get busy(){return busy},cam,show,op,select,place,view,pickAt,draw:()=>{need=false;draw()},redraw:()=>{need=true},xy:p=>{camera(cv.width,cv.height);const q=xf(MVP,p);return[(q[0]+1)/2*cv.clientWidth,(1-q[1])/2*cv.clientHeight]}};
 load().catch(e=>{$('load').textContent=String(e)});
 </script></body></html>"""

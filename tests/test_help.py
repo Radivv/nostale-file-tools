@@ -15,3 +15,31 @@ def test_help_is_translated():
     texts = list(helptexts.FIELDS.values()) + [t for row in helptexts.GLOSSARY + helptexts.FAQ for t in row]
     for table in (i18n.PL, i18n_de.UI, i18n_fr.UI):
         assert [t for t in texts if t not in table] == []
+
+
+def test_dialogs_stay_right_after_changes():
+    from nostale_tools import npctalk
+    f = npctalk.TalkFile("\r".join(["% 1", "t zts1e", "% 2", "t zts2e", "~", ""]).encode())
+    assert f.title_key(2) == "zts2e" and f.span(1) == (0, 2)
+    f.duplicate(1, 9)
+    assert f.title_key(9) == "zts1e" and [n for n, _, _ in f.dialogs()] == [1, 2, 9]
+    f.put_in(1, ["t zts7e"])
+    assert f.title_key(1) == "zts7e" and f.title_key(2) == "zts2e"
+    f.remove(1)
+    assert [n for n, _, _ in f.dialogs()] == [2, 9]
+
+
+def test_a_cut_file_is_named(tmp_path):
+    import pytest
+
+    from nostale_tools import nos, zlibnos
+
+    from . import fakegame
+    data = fakegame.make(str(tmp_path))
+    for name, read in (("NSgtdData.NOS", lambda p: list(nos.read_archive(p))), ("NSipData.NOS", zlibnos.read_archive)):
+        whole = open(f"{data}/{name}", "rb").read()
+        for size in (30, len(whole) // 2, len(whole) - 3):
+            with open(f"{data}/{name}", "wb") as f:
+                f.write(whole[:size])
+            with pytest.raises(nos.Damaged, match=name):
+                read(f"{data}/{name}")

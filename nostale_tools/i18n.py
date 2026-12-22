@@ -8133,6 +8133,110 @@ PL.update({'No database yet.\n\nChoose a language and press  Build  -\nit takes 
                                                                                                                        'zapamiętane.'})
 MSG_PL.update({})
 
+PL.update({'Damaged file': 'Uszkodzony plik'})
+MSG_PL.update({'{} is damaged or was not copied completely.\n\nPut a copy back (Copies of the game files), or let the launcher repair the game.': '{} '
+                                                                                                                                    'jest '
+                                                                                                                                    'uszkodzony '
+                                                                                                                                    'albo '
+                                                                                                                                    'nie '
+                                                                                                                                    'skopiował '
+                                                                                                                                    'się '
+                                                                                                                                    'do '
+                                                                                                                                    'końca.\n'
+                                                                                                                                    '\n'
+                                                                                                                                    'Przywróć '
+                                                                                                                                    'kopię '
+                                                                                                                                    '(Kopie '
+                                                                                                                                    'plików '
+                                                                                                                                    'gry) '
+                                                                                                                                    'albo '
+                                                                                                                                    'pozwól '
+                                                                                                                                    'launcherowi '
+                                                                                                                                    'naprawić '
+                                                                                                                                    'grę.'})
+
+PL.update({'Critical damage': 'Obrażenia krytyczne',
+ 'Critical damage %': 'Obrażenia krytyczne %',
+ 'Fixed: a new level no longer moves the HP, damage and XP that you see in the monster form, and XP can be raised from 0.': 'Naprawione: '
+                                                                                                                            'zmiana '
+                                                                                                                            'poziomu '
+                                                                                                                            'nie '
+                                                                                                                            'rusza '
+                                                                                                                            'już '
+                                                                                                                            'PŻ, '
+                                                                                                                            'obrażeń '
+                                                                                                                            'i '
+                                                                                                                            'XP '
+                                                                                                                            'widocznych '
+                                                                                                                            'w '
+                                                                                                                            'formularzu '
+                                                                                                                            'potwora, '
+                                                                                                                            'a '
+                                                                                                                            'XP '
+                                                                                                                            'można '
+                                                                                                                            'podnieść '
+                                                                                                                            'z '
+                                                                                                                            '0.',
+ 'Fixed: new pictures and maps from a mod pack were put at the end of the file, where the game may not find them.': 'Naprawione: '
+                                                                                                                    'nowe '
+                                                                                                                    'obrazki '
+                                                                                                                    'i '
+                                                                                                                    'mapy '
+                                                                                                                    'z '
+                                                                                                                    'paczki '
+                                                                                                                    'modów '
+                                                                                                                    'trafiały '
+                                                                                                                    'na '
+                                                                                                                    'koniec '
+                                                                                                                    'pliku, '
+                                                                                                                    'gdzie '
+                                                                                                                    'gra '
+                                                                                                                    'może '
+                                                                                                                    'ich '
+                                                                                                                    'nie '
+                                                                                                                    'znaleźć.',
+ 'Fixed: weapons show their critical damage; it was missing before and stood on armour.': 'Naprawione: broń '
+                                                                                          'pokazuje '
+                                                                                          'obrażenia '
+                                                                                          'krytyczne; '
+                                                                                          'wcześniej ich '
+                                                                                          'brakowało, a pole '
+                                                                                          'było przy '
+                                                                                          'zbrojach.',
+ 'NPC dialogs open 30 times faster, and a damaged game file is named with advice.': 'Dialogi NPC otwierają '
+                                                                                    'się 30 razy szybciej, a '
+                                                                                    'uszkodzony plik gry '
+                                                                                    'jest wskazany z nazwy '
+                                                                                    'razem z poradą.'})
+MSG_PL.update({})
+
+PL.update({'Fixed: about 100 3D models were drawn only in part.': 'Naprawione: około 100 modeli 3D było rysowanych '
+                                                        'tylko częściowo.',
+ 'Moving parts': 'Ruchome części',
+ 'Moving parts are off now: this computer draws them too slowly.': 'Ruchome części są teraz wyłączone: ten '
+                                                                   'komputer rysuje je zbyt wolno.',
+ 'Shadows on the ground': 'Cienie na ziemi',
+ 'The 3D map moves: windmills, snow and lamps turn as in the game, and the ground has its real light and shadows.': 'Mapa '
+                                                                                                                    '3D '
+                                                                                                                    'się '
+                                                                                                                    'rusza: '
+                                                                                                                    'wiatraki, '
+                                                                                                                    'śnieg '
+                                                                                                                    'i '
+                                                                                                                    'lampy '
+                                                                                                                    'działają '
+                                                                                                                    'jak '
+                                                                                                                    'w '
+                                                                                                                    'grze, '
+                                                                                                                    'a '
+                                                                                                                    'ziemia '
+                                                                                                                    'ma '
+                                                                                                                    'prawdziwe '
+                                                                                                                    'światło '
+                                                                                                                    'i '
+                                                                                                                    'cienie.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

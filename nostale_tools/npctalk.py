@@ -34,12 +34,16 @@ class TalkFile:
     def __init__(self, data: bytes) -> None:
         self.lines = data.decode("latin-1").split(SEP)
         self.changed = False
+        self._spans: dict[int, tuple[int, int]] | None = None
+        self._dialogs: list[tuple[int, int, int]] = []
 
     def to_bytes(self) -> bytes:
         return SEP.join(self.lines).encode("latin-1")
 
     def dialogs(self) -> list[tuple[int, int, int]]:
-        """(number, first line, line after the last) of every dialog."""
+        """(number, first line, line after the last) of every dialog (kept until a line changes)."""
+        if self._spans is not None:
+            return list(self._dialogs)
         starts = []
         for i, line in enumerate(self.lines):
             if line.startswith("% "):
@@ -50,13 +54,16 @@ class TalkFile:
         end_all = len(self.lines)
         while end_all and self.lines[end_all - 1].strip() in ("", "~"):
             end_all -= 1
-        return [(n, i, starts[k + 1][1] if k + 1 < len(starts) else end_all) for k, (n, i) in enumerate(starts)]
+        self._dialogs = [(n, i, starts[k + 1][1] if k + 1 < len(starts) else end_all)
+                         for k, (n, i) in enumerate(starts)]
+        self._spans = {n: (a, b) for n, a, b in reversed(self._dialogs)}
+        return list(self._dialogs)
 
     def span(self, number: int) -> tuple[int, int]:
-        for n, a, b in self.dialogs():
-            if n == number:
-                return a, b
-        raise KeyError(f"dialog {number} not found")
+        self.dialogs()
+        if number not in self._spans:
+            raise KeyError(f"dialog {number} not found")
+        return self._spans[number]
 
     def title_key(self, number: int) -> str:
         a, b = self.span(number)
@@ -69,7 +76,7 @@ class TalkFile:
     def set_line(self, i: int, raw: str) -> None:
         if self.lines[i] != raw:
             self.lines[i] = raw
-            self.changed = True
+            self.changed, self._spans = True, None
 
     def set_action(self, i: int, action: str) -> None:
         """Change what a button does (the part after the text key), e.g. ". n_talk 2 0"."""
@@ -80,13 +87,17 @@ class TalkFile:
 
     def insert(self, i: int, raw: str) -> None:
         self.lines.insert(i, raw)
-        self.changed = True
+        self.changed, self._spans = True, None
+
+    def put_in(self, i: int, rows: list[str]) -> None:
+        self.lines[i:i] = rows
+        self.changed, self._spans = True, None
 
     def delete(self, i: int) -> None:
         if parse(self.lines[i])["kind"] == "dialog":
             raise ValueError("delete the whole dialog instead")
         del self.lines[i]
-        self.changed = True
+        self.changed, self._spans = True, None
 
     def keys_of(self, number: int) -> list[str]:
         a, b = self.span(number)
@@ -112,12 +123,12 @@ class TalkFile:
         ds = self.dialogs()
         end = ds[-1][2] if ds else len(self.lines)
         self.lines[end:end] = block
-        self.changed = True
+        self.changed, self._spans = True, None
 
     def remove(self, number: int) -> None:
         a, b = self.span(number)
         del self.lines[a:b]
-        self.changed = True
+        self.changed, self._spans = True, None
 
 
 def graph(lines: list[str]) -> tuple[dict[int, dict], list[tuple[int, str, str, int | None]]]:

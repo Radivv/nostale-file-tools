@@ -117,6 +117,7 @@ the terms of service.
   models and textures in one file for another client.
 - **Comfort**: tabs in the database, records edited last on the Home page, a to-do list for the mod, own keyboard shortcuts,
   larger letters, several clients with names and a database each, records copied from one client to another.
+- **Moving 3D map** with the real light and shadows of every map; damaged game files are named instead of a crash.
 - **3D map** (Maps page → *3D map*): the open map in its own window, with textures, light and fog. Fly over it, click and
   drag objects, turn, lift, resize, copy, delete and add them, show the walkable cells on the ground. It is the same map as
   in the flat editor, with one undo and one Save. The page runs on your computer only and needs no internet.

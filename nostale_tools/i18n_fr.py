@@ -9804,3 +9804,124 @@ UI.update({'No database yet.\n\nChoose a language and press  Build  -\nit takes 
                                                                                                                        'en '
                                                                                                                        'mémoire.'})
 MSG.update({})
+
+UI.update({'Damaged file': 'Fichier endommagé'})
+MSG.update({'{} is damaged or was not copied completely.\n\nPut a copy back (Copies of the game files), or let the launcher repair the game.': '{} '
+                                                                                                                                    'est '
+                                                                                                                                    'endommagé '
+                                                                                                                                    'ou '
+                                                                                                                                    "n'a "
+                                                                                                                                    'pas '
+                                                                                                                                    'été '
+                                                                                                                                    'copié '
+                                                                                                                                    'entièrement.\n'
+                                                                                                                                    '\n'
+                                                                                                                                    'Remettez '
+                                                                                                                                    'une '
+                                                                                                                                    'copie '
+                                                                                                                                    '(Copies '
+                                                                                                                                    'des '
+                                                                                                                                    'fichiers '
+                                                                                                                                    'du '
+                                                                                                                                    'jeu) '
+                                                                                                                                    'ou '
+                                                                                                                                    'laissez '
+                                                                                                                                    'le '
+                                                                                                                                    'lanceur '
+                                                                                                                                    'réparer '
+                                                                                                                                    'le '
+                                                                                                                                    'jeu.'})
+
+UI.update({'Critical damage': 'Dégâts critiques',
+ 'Critical damage %': 'Dégâts critiques %',
+ 'Fixed: a new level no longer moves the HP, damage and XP that you see in the monster form, and XP can be raised from 0.': 'Corrigé '
+                                                                                                                            ': '
+                                                                                                                            'un '
+                                                                                                                            'nouveau '
+                                                                                                                            'niveau '
+                                                                                                                            'ne '
+                                                                                                                            'change '
+                                                                                                                            'plus '
+                                                                                                                            'les '
+                                                                                                                            'PV, '
+                                                                                                                            'dégâts '
+                                                                                                                            'et '
+                                                                                                                            'XP '
+                                                                                                                            'du '
+                                                                                                                            'formulaire '
+                                                                                                                            'de '
+                                                                                                                            'monstre, '
+                                                                                                                            'et '
+                                                                                                                            "l'XP "
+                                                                                                                            'peut '
+                                                                                                                            'être '
+                                                                                                                            'relevée '
+                                                                                                                            'depuis '
+                                                                                                                            '0.',
+ 'Fixed: new pictures and maps from a mod pack were put at the end of the file, where the game may not find them.': 'Corrigé '
+                                                                                                                    ': '
+                                                                                                                    'les '
+                                                                                                                    'nouvelles '
+                                                                                                                    'images '
+                                                                                                                    'et '
+                                                                                                                    'cartes '
+                                                                                                                    "d'un "
+                                                                                                                    'pack '
+                                                                                                                    'étaient '
+                                                                                                                    'mises '
+                                                                                                                    'en '
+                                                                                                                    'fin '
+                                                                                                                    'de '
+                                                                                                                    'fichier, '
+                                                                                                                    'où '
+                                                                                                                    'le '
+                                                                                                                    'jeu '
+                                                                                                                    'peut '
+                                                                                                                    'ne '
+                                                                                                                    'pas '
+                                                                                                                    'les '
+                                                                                                                    'trouver.',
+ 'Fixed: weapons show their critical damage; it was missing before and stood on armour.': 'Corrigé : les '
+                                                                                          'armes montrent '
+                                                                                          'leurs dégâts '
+                                                                                          'critiques ; ils '
+                                                                                          'manquaient et '
+                                                                                          'figuraient sur '
+                                                                                          'les armures.',
+ 'NPC dialogs open 30 times faster, and a damaged game file is named with advice.': 'Les dialogues des PNJ '
+                                                                                    "s'ouvrent 30 fois plus "
+                                                                                    'vite, et un fichier de '
+                                                                                    'jeu endommagé est nommé '
+                                                                                    'avec un conseil.'})
+MSG.update({})
+
+UI.update({'Fixed: about 100 3D models were drawn only in part.': "Corrigé : une centaine de modèles 3D n'étaient "
+                                                        "dessinés qu'en partie.",
+ 'Moving parts': 'Parties mobiles',
+ 'Moving parts are off now: this computer draws them too slowly.': 'Les parties mobiles sont coupées : cet '
+                                                                   'ordinateur les dessine trop lentement.',
+ 'Shadows on the ground': 'Ombres au sol',
+ 'The 3D map moves: windmills, snow and lamps turn as in the game, and the ground has its real light and shadows.': 'La '
+                                                                                                                    'carte '
+                                                                                                                    '3D '
+                                                                                                                    'bouge '
+                                                                                                                    ': '
+                                                                                                                    'moulins, '
+                                                                                                                    'neige '
+                                                                                                                    'et '
+                                                                                                                    'lampes '
+                                                                                                                    'comme '
+                                                                                                                    'dans '
+                                                                                                                    'le '
+                                                                                                                    'jeu, '
+                                                                                                                    'et '
+                                                                                                                    'le '
+                                                                                                                    'sol '
+                                                                                                                    'a '
+                                                                                                                    'sa '
+                                                                                                                    'vraie '
+                                                                                                                    'lumière '
+                                                                                                                    'et '
+                                                                                                                    'ses '
+                                                                                                                    'ombres.'})
+MSG.update({})

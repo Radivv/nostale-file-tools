@@ -33,15 +33,17 @@ RACES = {0: "Low level (plant, animal…)", 1: "High level", 2: "Furry", 3: "Peo
 BUFF_TYPES = {0: "Good", 1: "Neutral", 2: "Bad"}
 CLASSES = [(1, "Adventurer"), (2, "Swordsman"), (4, "Archer"), (8, "Mage"), (16, "Martial artist")]
 
-# where each item type keeps its values on the DATA line (NosCore ItemParser.DataLayout)
+# where each item type keeps its values on the DATA line (NosCore ItemParser.DataLayout;
+# the critical damage is on weapons - 7 is 0 on every armour of the game, and fire resistance there)
 _USABLE = {"effect": 2, "effect_value": 4}
 _CONSUMABLE = {"hp": 2, "mp": 4}
 _MINILAND = {"miniland_points": 2, "effect_value": 8, "width": 9, "height": 10}
 _JEWEL = {"level": 2}
 LAYOUT = {
-    0: {"level": 2, "damage_min": 3, "damage_max": 4, "hit_rate": 5, "critical_luck": 6, "basic_upgrade": 10},
-    1: {"level": 2, "close_defence": 3, "distance_defence": 4, "magic_defence": 5, "dodge": 6,
+    0: {"level": 2, "damage_min": 3, "damage_max": 4, "hit_rate": 5, "critical_luck": 6,
         "critical_rate": 7, "basic_upgrade": 10},
+    1: {"level": 2, "close_defence": 3, "distance_defence": 4, "magic_defence": 5, "dodge": 6,
+        "basic_upgrade": 10},
     2: {"level": 2, "close_defence": 3, "distance_defence": 4, "magic_defence": 5, "dodge": 6},
     3: _JEWEL,
     4: {"element": 3, "element_rate": 4, "speed": 5, "sp_type": 13, "job_level": 20, "reputation": 21},

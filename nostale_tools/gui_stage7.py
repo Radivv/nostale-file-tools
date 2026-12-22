@@ -326,7 +326,7 @@ class Stage7Mixin:
         rows = questtools.dialog_lines(new, d, key)
         ds = talk.dialogs()
         end = ds[-1][2] if ds else len(talk.lines)
-        talk.lines[end:end] = rows
+        talk.put_in(end, rows)
         talk.changed = True
         self.mark_dirty(path, f"new dialog {new}")
         for _lc, lp, _lf in lfs:

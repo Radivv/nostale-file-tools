@@ -26,15 +26,7 @@ def part_offsets(data: bytes) -> list[tuple[int, int]]:
     for _ in range(groups):
         p += 2 + struct.unpack_from("<H", data, p)[0] * 2
     try:
-        count = struct.unpack_from("<H", data, p)[0]
-        p += 2
-        for _ in range(count):
-            parts = struct.unpack_from("<H", data, p + 38)[0]
-            p += 40
-            for _ in range(parts):
-                out.append((p, struct.unpack_from("<i", data, p)[0]))
-                p += 7
-            p += 2
+        models.read_objects(data, p + 2, struct.unpack_from("<H", data, p)[0], None, [], out)
     except struct.error:
         pass
     return out

@@ -13,7 +13,7 @@ own PNG writer.
 Container layout (little endian):
     16 bytes  header text, e.g. "NT Data 24"
     int32     file count
-    1 byte    separator
+    1 byte    1 when the ids are simply 0, 1, 2 … (so in every archive of the game), otherwise 0
     per file: int32 id, int32 offset
     at offset: int32 date, int32 size, int32 packed size, 1 byte compressed, then the data
     (zlib when compressed)
@@ -25,6 +25,8 @@ import struct
 import zlib
 from dataclasses import dataclass
 from typing import Iterator
+
+from .nos import Damaged
 
 HEADER_SIZE = 0x10
 
@@ -84,6 +86,15 @@ def read_archive(path: str) -> tuple[int, list[ZEntry]]:
     kind = kind_of(buf[:HEADER_SIZE])
     if not kind:
         raise ValueError("not a compressed NosTale archive")
+    if kind == 102:
+        raise ValueError("this file is a list of positions for the pictures, there is nothing to open in it")
+    try:
+        return kind, _entries(buf)
+    except struct.error as e:
+        raise Damaged(path) from e
+
+
+def _entries(buf: bytes) -> list[ZEntry]:
     count = struct.unpack_from("<i", buf, HEADER_SIZE)[0]
     pos = HEADER_SIZE + 4 + 1
     out = []
@@ -91,9 +102,11 @@ def read_archive(path: str) -> tuple[int, list[ZEntry]]:
         fid, off = struct.unpack_from("<ii", buf, pos)
         pos += 8
         date, size, packed = struct.unpack_from("<iii", buf, off)
+        if off < 0 or packed < 0 or off + 13 + packed > len(buf):
+            raise struct.error("cut off")
         compressed = buf[off + 12] != 0
         out.append(ZEntry(fid, date, size, packed, compressed, buf[off + 13:off + 13 + packed]))
-    return kind, out
+    return out
 
 
 # ---------- images ----------
@@ -362,15 +375,31 @@ def set_data(e: ZEntry, data: bytes) -> None:
     e.size, e.packed = len(data), len(e.raw)
 
 
+def place(entries: list[ZEntry], e: ZEntry) -> None:
+    """Put a new entry where its number belongs: the game looks numbers up in a sorted list, one at the end would not be
+    found. (Some official archives have empty entries with the number 0 in the middle; those stay where they are.)"""
+    at = len(entries)
+    while at and entries[at - 1].id > e.id:
+        at -= 1
+    while at and entries[at - 1].id == 0 < e.id and any(x.id > e.id for x in entries[:at]):
+        at = next(i for i, x in enumerate(entries) if x.id > e.id)
+    entries.insert(at, e)
+
+
 def write_archive(path: str, header: bytes, entries: list[ZEntry]) -> None:
     """Write a compressed archive (layout as in OnexExplorer's NosZlibOpener::encrypt)."""
     first = HEADER_SIZE + 4 + 1 + 8 * len(entries)
+    real = [e.id for e in entries if e.id]
+    if real != sorted(real):                         # put in at the end by a mod pack of an older version: repair it
+        entries[:] = [e for e in entries if e.id == 0] + sorted(
+            (e for e in entries if e.id), key=lambda e: e.id)
+    plain = all(e.id == i for i, e in enumerate(entries)) and len(entries) > 0
     table, body = bytearray(), bytearray()
     for e in entries:
         table += struct.pack("<ii", e.id, first + len(body))
         body += struct.pack("<iii", e.date, e.size, len(e.raw)) + bytes([int(e.compressed)]) + e.raw
     with open(path, "wb") as f:
-        f.write(header[:HEADER_SIZE].ljust(HEADER_SIZE, b"\0") + struct.pack("<i", len(entries)) + b"\0"
+        f.write(header[:HEADER_SIZE].ljust(HEADER_SIZE, b"\0") + struct.pack("<i", len(entries)) + bytes([plain])
                 + bytes(table) + bytes(body))
 
 

@@ -62,3 +62,35 @@ def test_news(tmp_path):
     zlibnos.set_data(entries[-1], entries[0].data() + b"\0")
     zlibnos.write_archive(path, head, entries)
     assert news.diff(news.kept(first["path"]), news.contents(data)) == [("map", "new", 9, "NStuData.NOS")]
+
+
+def test_new_entries_go_where_the_game_looks():
+    def e(i):
+        return zlibnos.ZEntry(i, 0, 0, 0, False, b"")
+    rows = [e(i) for i in (0, 32, 64, 0, 96, 0, 128)]
+    for new, want in ((80, [0, 32, 64, 0, 80, 96, 0, 128]), (200, [0, 32, 64, 0, 80, 96, 0, 128, 200]),
+                      (10, [0, 10, 32, 64, 0, 80, 96, 0, 128, 200])):
+        zlibnos.place(rows, e(new))
+        assert [x.id for x in rows] == want
+
+
+def test_the_mark_for_plain_numbering(tmp_path):
+    p = str(tmp_path / "a.NOS")
+    for ids, mark in (((0, 1, 2), 1), ((0, 1, 3), 0)):
+        zlibnos.write_archive(p, b"NT Data 16", [zlibnos.ZEntry(i, 0, 1, 1, False, b"x") for i in ids])
+        assert open(p, "rb").read()[20] == mark and [x.id for x in zlibnos.read_archive(p)[1]] == list(ids)
+
+
+def test_moving_models_and_children_are_read():
+    from nostale_tools import map3d, models
+    node = lambda x, keys=b"", kids=0: struct.pack("<3f4h3f", x, 0, 0, 0, 0, 0, 32767, 1, 1, 1) + struct.pack("<H", 0) + \
+        struct.pack("<H", len(keys) // 10) + keys + struct.pack("<H", 0) + struct.pack("<H", 1) + \
+        struct.pack("<iBH", 7, 0, 0) + struct.pack("<H", kids)
+    head = model(7)[:model(7).rindex(struct.pack("<H", 1) + struct.pack("<3f", 0, 0, 0))]
+    turn = b"".join(struct.pack("<H4h", t, 0, q, 0, w) for t, q, w in ((0, 0, 32767), (2400, 32767, 0)))
+    data = head + struct.pack("<H", 2) + node(5, turn, 1) + node(2) + node(9)
+    m = models.Model(data)
+    assert [o["pos"][0] for o in m.objects] == [5, 7, 9] and [o["parent"] for o in m.objects] == [None, 0, None]
+    assert m.objects[0]["moves"]["quat"][1][0] == 2400 and len(mapbox.part_offsets(data)) == 3
+    meta, body = map3d.build_models([1], lambda _k: m)
+    assert meta["1"]["time"] == 0.5 and [p[3] for p in meta["1"]["parts"]] == [0, 1, 2] and len(body) == 3 * 3 * 32

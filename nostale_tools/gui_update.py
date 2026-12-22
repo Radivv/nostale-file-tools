@@ -284,8 +284,7 @@ class UpdateMixin:
             if e is None:
                 like = entries[0] if entries else None
                 e = zlibnos.ZEntry(key, like.date if like else 0, len(data), 0, bool(like and like.compressed), b"")
-                at = next((i for i, x in enumerate(entries) if x.id > key), len(entries))
-                entries.insert(at, e)
+                zlibnos.place(entries, e)
                 by[key] = e
             zlibnos.set_data(e, data)
         for cache in ("_models", "_model_tex", "_model_thumbs", "_model_col"):

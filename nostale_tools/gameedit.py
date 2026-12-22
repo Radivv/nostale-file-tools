@@ -15,7 +15,7 @@ from . import gamedata
 from .datedit import DatFile
 
 LABELS = {"level": "Level", "damage_min": "Damage min", "damage_max": "Damage max", "hit_rate": "Hit rate",
-          "critical_luck": "Critical chance %", "critical_rate": "Critical %", "basic_upgrade": "Upgrade +",
+          "critical_luck": "Critical chance %", "critical_rate": "Critical damage %", "basic_upgrade": "Upgrade +",
           "close_defence": "Melee defence", "distance_defence": "Ranged defence", "magic_defence": "Magic defence",
           "dodge": "Dodge", "element": "Element (0-4)", "element_rate": "Element rate", "speed": "Speed",
           "sp_type": "SP type", "job_level": "Job level", "reputation": "Reputation", "effect": "Effect id",
@@ -111,11 +111,13 @@ def apply(dat: DatFile, vnum, fields: list, old: dict, new: dict, shown_fn=None)
     changed = []
     todo_derived = []
     for fid, _, kind, key, c, extra in fields:
-        if fid not in new or fid not in old or new[fid] == old[fid]:
+        if fid not in new or fid not in old:
             continue
         v = new[fid]
         if kind == "derived":
             todo_derived.append((fid, key, c, v))
+            continue
+        if v == old[fid]:
             continue
         if kind == "flag":
             raw = (0 if v else 1) if extra else (1 if v else 0)
@@ -125,11 +127,16 @@ def apply(dat: DatFile, vnum, fields: list, old: dict, new: dict, shown_fn=None)
             raw = int(v)
         dat.set(vnum, key, c, raw)
         changed.append(fid)
-    if todo_derived:
-        shown = shown_fn(dat.record(vnum)) if shown_fn else {}
-        for fid, key, c, v in todo_derived:
-            raw = _int(dat.get(vnum, key, c))
-            dat.set(vnum, key, c, raw + int(v) - int(shown.get(fid, raw)))
+    shown = shown_fn(dat.record(vnum)) if shown_fn and todo_derived else {}
+    for fid, key, c, v in todo_derived:          # the numbers of the form are final: a new level must not move them
+        raw = _int(dat.get(vnum, key, c))
+        if int(v) == int(shown.get(fid, raw)):
+            continue
+        dat.set(vnum, key, c, raw + int(v) - int(shown.get(fid, raw)))
+        if shown_fn and int(shown_fn(dat.record(vnum)).get(fid, v)) != int(v):
+            dat.set(vnum, key, c, 0)             # the old value was cut off at 0: count from the plain formula
+            dat.set(vnum, key, c, int(v) - int(shown_fn(dat.record(vnum)).get(fid, 0)))
+        if v != old[fid]:
             changed.append(fid)
     return changed
 

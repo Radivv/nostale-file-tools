@@ -173,7 +173,7 @@ render(); detail();
 """
 
 ITEM_STATS = [("level", "Level"), ("price", "Price"), ("damage_min", "Damage min"), ("damage_max", "Damage max"),
-              ("hit_rate", "Hit rate"), ("critical_luck", "Critical chance %"), ("critical_rate", "Critical %"),
+              ("hit_rate", "Hit rate"), ("critical_luck", "Critical chance %"), ("critical_rate", "Critical damage %"),
               ("close_defence", "Melee defence"), ("distance_defence", "Ranged defence"),
               ("magic_defence", "Magic defence"), ("dodge", "Dodge"), ("fire_resistance", "Fire resistance"),
               ("water_resistance", "Water resistance"), ("light_resistance", "Light resistance"),

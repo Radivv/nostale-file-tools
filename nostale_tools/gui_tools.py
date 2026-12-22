@@ -817,8 +817,7 @@ class ToolsMixin:
             copy = zlibnos.ZEntry(id=new, date=e.date, size=e.size, packed=e.packed, compressed=e.compressed,
                                   raw=e.raw)
             entries = self.cache[path][1]
-            entries.append(copy)
-            entries.sort(key=lambda x: x.id)
+            zlibnos.place(entries, copy)
             table[new] = copy
             self.mark_dirty(path, f"new map {new}")
         if not getattr(self, "_map_pictures_off", False):

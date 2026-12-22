@@ -11,7 +11,7 @@ import threading
 import webbrowser
 from tkinter import messagebox
 
-from . import i18n, map3d, maps, models, zlibnos
+from . import i18n, map3d, mappics, maps, models, zlibnos
 from .i18n import M, T
 from .map3d_page import PAGE, WORDS
 
@@ -115,6 +115,7 @@ class Map3DMixin:
             m = self.model_get(key)
             shapes[key] = models.shape_of(m) if m is not None and m.objects else ""
         info["shapes"] = shapes
+        info["shade"] = mappics.GROUND + self.mp_id if self.model_texture(mappics.GROUND + self.mp_id) else 0
         info["marks"] = [[kind, round(x, 2), round(z, 2), self._m3_mark_name(kind, o)]
                          for kind, x, z, o in self.map_marks(self.mp_id)]
         info["palette"] = [[p["label"], p["model"]] for p in self.palette()]

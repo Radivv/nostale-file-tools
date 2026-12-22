@@ -98,7 +98,7 @@ albo „Brzmieć jak inny”. Własny MP3 wczytujesz przez „Nowy dźwięk w pa
 **Mapa 3D**: przycisk **Mapa 3D** na stronie Mapy otwiera tę samą mapę w osobnym oknie. Lewy przycisk zaznacza
 i przeciąga obiekty, prawy obraca widok, kółko przybliża, **W A S D** to lot. **Q / E** obraca obiekt, **R / F** podnosi
 i opuszcza, **+ / -** zmienia wielkość, **Ctrl + D** kopiuje, **Delete** usuwa, **Ctrl + Z** cofa, **Ctrl + S** zapisuje.
-Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
+Wiatraki, śnieg i lampy ruszają się jak w grze, a ziemia ma prawdziwe światło (wyłączysz to w „Pokaż”). Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
 
 **Obrazki mapy** (Mapy → Więcej): minimapa, światło i cienie na ziemi, światło na postaciach. Program narysuje nową minimapę
 z modeli 3D albo z pól do chodzenia, możesz też wstawić własny obrazek.

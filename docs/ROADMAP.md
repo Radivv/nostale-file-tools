@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.30.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.31.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -35,7 +35,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    mapa między klientami (94).
 11. ✅ **Pomoc**: podpowiedź przy polach edytora (162), słowniczek (168), częste pytania (166), przewodnik na żywo (167), instrukcja
     po niemiecku i francusku (164).
-12. **Porządki**: przejrzenie całego kodu pod kątem błędów, szybkość, sprawdzanie kodu na GitHubie (171), poranne podsumowanie.
+12. ✅ **Porządki**: przejrzenie całego kodu pod kątem błędów, szybkość, sprawdzanie kodu na GitHubie (171), poranne podsumowanie.
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 

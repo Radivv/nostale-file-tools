@@ -12,16 +12,68 @@ index part reads to the byte on every one).  Layout after zlib, little endian:
     n * 3 i8   normals
     u16        group count, then per group: u16 index count + u16 indices (triangle list)
     u16        object count, then per object:
-                   3 f32 position, 4 i16 rotation (quaternion, 32767 = 1.0), 3 f32 scale, 6 bytes,
-                   u16 part count, per part: i32 texture (entry of NStpData, -1 = none; top byte = flags),
-                   u8 flag, u16 group number
-               (42 bytes + 7 per part; a few bytes after the last object are not understood and not needed)
+                   3 f32 position, 4 i16 rotation (quaternion, 32767 = 1.0), 3 f32 scale,
+                   u16 + that many moves   (u16 time, 3 f32 position),
+                   u16 + that many turns   (u16 time, 4 i16 rotation),
+                   u16 + that many sizes   (u16 time, 3 f32 scale),        time: 4800 = one second
+                   u16 + that many parts   (i32 texture of NStpData, -1 = none; u8 flag; u16 group number),
+                   u16 + that many objects of the same kind that hang on this one
+               (read to the last byte on every model)
 
 Archives are picked by the id: NStgData0<id % 4>, NStpData<id % 32 in hex>.
 """
 from __future__ import annotations
 
 import struct
+
+
+TICKS = 4800                                               # of the times in moving models, per second
+
+
+def read_objects(data: bytes, p: int, count: int, parent: int | None, out: list[dict], offsets: list | None = None) -> int:
+    """Read `count` objects at p into out (children after their parent). offsets gets (place, texture) of every part."""
+    for _ in range(count):
+        o = {"pos": struct.unpack_from("<3f", data, p), "quat": struct.unpack_from("<4h", data, p + 12),
+             "scale": struct.unpack_from("<3f", data, p + 20), "parts": [], "parent": parent}
+        p += 32
+        for name, fmt in (("pos", "<H3f"), ("quat", "<H4h"), ("scale", "<H3f")):
+            n = struct.unpack_from("<H", data, p)[0]
+            p += 2
+            size = struct.calcsize(fmt)
+            if n:
+                keys = [struct.unpack_from(fmt, data, p + i * size) for i in range(n)]
+                o.setdefault("moves", {})[name] = [(k[0], k[1:]) for k in keys]
+            p += n * size
+        n = struct.unpack_from("<H", data, p)[0]
+        p += 2
+        for i in range(n):
+            tex, flag, group = struct.unpack_from("<iBH", data, p)
+            o["parts"].append((tex, flag, group))
+            if offsets is not None:
+                offsets.append((p, tex))
+            p += 7
+        n = struct.unpack_from("<H", data, p)[0]
+        p += 2
+        o["own"] = (o["pos"], o["quat"], o["scale"])
+        if parent is not None:
+            o["pos"], o["quat"], o["scale"] = hang(out[parent], o["own"])
+        out.append(o)
+        p = read_objects(data, p, n, len(out) - 1, out, offsets)
+    return p
+
+
+def hang(parent: dict, own) -> tuple:
+    """(position, rotation, scale) of something that hangs on a parent, in the space of the model."""
+    (px, py, pz), pq, (sx, sy, sz) = parent["pos"], parent["quat"], parent["scale"]
+    (x, y, z), q, (a, b, c) = own
+    dx, dy, dz = rotate(pq, (x * sx, y * sy, z * sz))
+    ax, ay, az, aw = (v / 32767.0 for v in pq)
+    bx, by, bz, bw = (v / 32767.0 for v in q)
+    ax, ay, az, bx, by, bz = -ax, -ay, -az, -bx, -by, -bz          # rotate() uses the opposite turn
+    r = (aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx,
+         aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz)
+    quat = tuple(max(-32767, min(32767, round(v * 32767))) for v in (-r[0], -r[1], -r[2], r[3]))
+    return (px + dx, py + dy, pz + dz), quat, (a * sx, b * sy, c * sz)
 
 
 class Model:
@@ -40,24 +92,11 @@ class Model:
             ni = struct.unpack_from("<H", data, p)[0]
             self.groups.append(struct.unpack_from(f"<{ni}H", data, p + 2))
             p += 2 + ni * 2
-        self.objects: list[dict] = []
+        self.objects: list[dict] = []                      # children too, already moved along with their parent
         try:
             count = struct.unpack_from("<H", data, p)[0]
-            p += 2
-            for _ in range(count):
-                x, y, z = struct.unpack_from("<3f", data, p)
-                quat = struct.unpack_from("<4h", data, p + 12)
-                scale = struct.unpack_from("<3f", data, p + 20)
-                parts_n = struct.unpack_from("<H", data, p + 38)[0]
-                p += 40
-                parts = []
-                for _ in range(parts_n):
-                    tex, flag, group = struct.unpack_from("<iBH", data, p)
-                    p += 7
-                    parts.append((tex, flag, group))
-                p += 2
-                self.objects.append({"pos": (x, y, z), "quat": quat, "scale": scale, "parts": parts})
-        except struct.error:                              # unknown tail: keep what was read
+            read_objects(data, p + 2, count, None, self.objects)
+        except struct.error:                              # cut off: keep what was read
             pass
 
     def textures(self) -> set[int]:
@@ -207,6 +246,16 @@ def triangles(m: Model):
             for t in range(0, len(idx) - 2, 3):
                 i0, i1, i2 = idx[t], idx[t + 1], idx[t + 2]
                 yield tex, (pts[i0], pts[i1], pts[i2]), (m.uv[i0], m.uv[i1], m.uv[i2])
+
+
+def loose_triangles(m: Model):
+    """Like triangles(), but with corners as the file has them, before their object is placed, and (texture, object)."""
+    for i, obj in enumerate(m.objects):
+        for tex, _flag, group in obj["parts"]:
+            idx = m.groups[group] if group < len(m.groups) else ()
+            for t in range(0, len(idx) - 2, 3):
+                three = idx[t:t + 3]
+                yield (tex, i), tuple(m.pos[k] for k in three), tuple(m.uv[k] for k in three)
 
 
 def _view(yaw: float, pitch: float):
