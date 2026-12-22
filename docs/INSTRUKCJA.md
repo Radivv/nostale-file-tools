@@ -157,3 +157,9 @@ z dropami, mapami i sklepami. „Wszystkie mapy na jednej planszy” pokazuje ca
 - **Słowniczek i pytania** (Narzędzia) - co znaczą słowa takie jak *vnum* albo *BCard* i odpowiedzi na częste pytania.
 
 Program nie zawiera żadnych plików gry. Używaj go do swoich modów i serwerów tam, gdzie to dozwolone.
+
+## Efekty umiejętności
+
+Narzędzia → Umiejętności i buffy → **Efekty: odtwarzanie i zmiana…** (najlepiej z zaznaczoną umiejętnością). Szukasz po nazwie
+umiejętności albo numerze, obracasz myszą, zwalniasz suwakiem. **Nowe kolory**: ustaw kolor, rozmiar i tempo, naciśnij **Zrób z tego
+nowy efekt**, wpisz numer umiejętności i **Daj umiejętności**. Na koniec **Zapisz** w głównym oknie.

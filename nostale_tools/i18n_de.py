@@ -10319,3 +10319,90 @@ UI.update({'Heights from a picture…': 'Höhen aus einem Bild…',
  'Own ground from a height picture: white is high, black is low.': 'Eigener Boden aus einem Höhenbild: Weiß '
                                                                    'ist hoch, Schwarz ist tief.'})
 MSG.update({})
+
+UI.update({'All': 'Alle',
+ 'As before': 'Wie vorher',
+ 'Background': 'Hintergrund',
+ 'Brightness': 'Helligkeit',
+ 'Done. Press Save in the program to write it to the game.': 'Fertig. Drücke Speichern im Programm, um es '
+                                                             'ins Spiel zu schreiben.',
+ 'Drag: turn. Wheel: closer. Space: stop and go.': 'Ziehen: drehen. Rad: näher. Leertaste: anhalten und '
+                                                   'weiter.',
+ 'Effects: play and change them…': 'Effekte: abspielen und ändern…',
+ 'Faster %': 'Schneller %',
+ 'Floor': 'Boden',
+ 'Give it to a skill': 'Einer Fertigkeit geben',
+ 'Hit': 'Treffer',
+ 'Its pictures': 'Seine Bilder',
+ 'Layers': 'Ebenen',
+ 'Loading…': 'Lädt…',
+ 'Make a new effect of it': 'Neuen Effekt daraus machen',
+ 'Make your own effects: other colours, size and speed, other pictures, and give them to a skill. The old effect stays as it is.': 'Eigene '
+                                                                                                                                   'Effekte '
+                                                                                                                                   'machen: '
+                                                                                                                                   'andere '
+                                                                                                                                   'Farben, '
+                                                                                                                                   'Größe '
+                                                                                                                                   'und '
+                                                                                                                                   'Tempo, '
+                                                                                                                                   'andere '
+                                                                                                                                   'Bilder, '
+                                                                                                                                   'und '
+                                                                                                                                   'einer '
+                                                                                                                                   'Fertigkeit '
+                                                                                                                                   'geben. '
+                                                                                                                                   'Der '
+                                                                                                                                   'alte '
+                                                                                                                                   'Effekt '
+                                                                                                                                   'bleibt.',
+ 'New colours': 'Neue Farben',
+ 'New effect': 'Neuer Effekt',
+ 'No skill uses it.': 'Keine Fertigkeit benutzt ihn.',
+ 'On the target': 'Auf dem Ziel',
+ 'Parts': 'Teile',
+ 'Pause': 'Pause',
+ 'Person for comparison': 'Figur zum Vergleich',
+ 'Replace with a PNG…': 'Durch ein PNG ersetzen…',
+ 'See the effects of skills and buffs play in 3D, all 3,553 of them: turn them, slow them down, look at single parts.': 'Die '
+                                                                                                                        'Effekte '
+                                                                                                                        'der '
+                                                                                                                        'Fertigkeiten '
+                                                                                                                        'und '
+                                                                                                                        'Buffs '
+                                                                                                                        'in '
+                                                                                                                        '3D '
+                                                                                                                        'ansehen, '
+                                                                                                                        'alle '
+                                                                                                                        '3.553: '
+                                                                                                                        'drehen, '
+                                                                                                                        'verlangsamen, '
+                                                                                                                        'einzelne '
+                                                                                                                        'Teile '
+                                                                                                                        'ansehen.',
+ 'Skill, effect number': 'Fertigkeit, Effektnummer',
+ 'Some pictures are not in the game folder.': 'Einige Bilder sind nicht im Spielordner.',
+ 'Strength': 'Sättigung',
+ 'The effect files (NSeffData, NStgeData, NStpeData00 to 07) are not in the game folder.': 'Die '
+                                                                                           'Effektdateien '
+                                                                                           '(NSeffData, '
+                                                                                           'NStgeData, '
+                                                                                           'NStpeData00 bis '
+                                                                                           '07) sind nicht '
+                                                                                           'im Spielordner.',
+ 'The effects open in their own window.': 'Die Effekte öffnen sich in einem eigenen Fenster.',
+ 'The new effect gets its own pictures, so the old one stays as it is.': 'Der neue Effekt bekommt eigene '
+                                                                         'Bilder, der alte bleibt wie er '
+                                                                         'ist.',
+ 'There are no free picture numbers.': 'Es gibt keine freien Bildnummern.',
+ 'Used by': 'Benutzt von',
+ 'Where in the skill': 'Wo in der Fertigkeit',
+ 'While casting': 'Beim Wirken'})
+MSG.update({'Effect {} is not in the game files or cannot be read.': 'Effekt {} ist nicht in den Spieldateien oder '
+                                                          'nicht lesbar.',
+ 'New effect {} made from effect {} - give it to a skill, then Save': 'Neuer Effekt {} aus Effekt {} gemacht '
+                                                                      '- gib ihn einer Fertigkeit, dann '
+                                                                      'Speichern',
+ 'Skill {} has effect {} now - press Save to write it to the files': 'Fertigkeit {} hat jetzt Effekt {} - '
+                                                                     'drücke Speichern, um es in die Dateien '
+                                                                     'zu schreiben',
+ 'Skill {} is not in the game files.': 'Fertigkeit {} ist nicht in den Spieldateien.'})

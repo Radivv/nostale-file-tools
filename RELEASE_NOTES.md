@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.48.0 (effects of skills in 3D):
+
+- **Effects of skills in 3D** (Tools -> Skills and buffs -> Effects). All 3,553 effects of the game play in their own window: search by the name of a skill, turn, zoom, slow down, stop, look at the start and the hit alone. The format was worked out for this version and every effect of the game is written back byte for byte.
+- **Your own effects**: other colours, size and speed, or your own pictures. The new effect gets its own number and its own pictures, the old one stays as it is. One button gives it to a skill, while casting or on the target.
+- 3D map: people and monsters have the right size now (they were twice too large).
+
 New in 3.47.0 (shops from the 3D map):
 
 - 3D map: a picked NPC has a button for its shop and dialog. The server world opens with that NPC.

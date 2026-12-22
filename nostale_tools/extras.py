@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.48.0": ['See the effects of skills and buffs play in 3D, all 3,553 of them: turn them, slow them down, look at single parts.',
+               'Make your own effects: other colours, size and speed, other pictures, and give them to a skill. The old effect stays as it is.'],
     "3.47.0": ['Shop and dialog of an NPC straight from the 3D map: the server world opens with that NPC picked. Fixed: deleting an NPC in the 3D map mixed up which NPC has which recipe, and an open server world window could undo changes made in the 3D map.',
                'Own ground from a height picture: white is high, black is low.'],
     "3.46.0": ['Shape the ground of any map of the game in the 3D map, not only your own: paths and patches follow, trees and houses go up and down with it, and other maps stay as they are.'],

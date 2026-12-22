@@ -11160,3 +11160,96 @@ UI.update({'Heights from a picture…': 'Hauteurs depuis une image…',
  'Own ground from a height picture: white is high, black is low.': "Un sol à partir d'une image de hauteurs "
                                                                    ': blanc est haut, noir est bas.'})
 MSG.update({})
+
+UI.update({'All': 'Toutes',
+ 'As before': 'Comme avant',
+ 'Background': 'Fond',
+ 'Brightness': 'Luminosité',
+ 'Done. Press Save in the program to write it to the game.': "C'est fait. Appuyez sur Enregistrer dans le "
+                                                             "programme pour l'écrire dans le jeu.",
+ 'Drag: turn. Wheel: closer. Space: stop and go.': 'Glisser : tourner. Molette : plus près. Espace : pause '
+                                                   'et reprise.',
+ 'Effects: play and change them…': 'Effets : lire et modifier…',
+ 'Faster %': 'Plus vite %',
+ 'Floor': 'Plancher',
+ 'Give it to a skill': 'Le donner à une compétence',
+ 'Hit': 'Impact',
+ 'Its pictures': 'Ses images',
+ 'Layers': 'Couches',
+ 'Loading…': 'Chargement…',
+ 'Make a new effect of it': 'En faire un nouvel effet',
+ 'Make your own effects: other colours, size and speed, other pictures, and give them to a skill. The old effect stays as it is.': 'Faites '
+                                                                                                                                   'vos '
+                                                                                                                                   'propres '
+                                                                                                                                   'effets '
+                                                                                                                                   ': '
+                                                                                                                                   'autres '
+                                                                                                                                   'couleurs, '
+                                                                                                                                   'taille '
+                                                                                                                                   'et '
+                                                                                                                                   'vitesse, '
+                                                                                                                                   'autres '
+                                                                                                                                   'images, '
+                                                                                                                                   'et '
+                                                                                                                                   'donnez-les '
+                                                                                                                                   'à '
+                                                                                                                                   'une '
+                                                                                                                                   'compétence. '
+                                                                                                                                   "L'ancien "
+                                                                                                                                   'effet '
+                                                                                                                                   'reste.',
+ 'New colours': 'Nouvelles couleurs',
+ 'New effect': 'Nouvel effet',
+ 'No skill uses it.': "Aucune compétence ne l'utilise.",
+ 'On the target': 'Sur la cible',
+ 'Parts': 'Parties',
+ 'Pause': 'Pause',
+ 'Person for comparison': 'Personnage pour comparer',
+ 'Replace with a PNG…': 'Remplacer par un PNG…',
+ 'See the effects of skills and buffs play in 3D, all 3,553 of them: turn them, slow them down, look at single parts.': 'Voir '
+                                                                                                                        'les '
+                                                                                                                        'effets '
+                                                                                                                        'des '
+                                                                                                                        'compétences '
+                                                                                                                        'et '
+                                                                                                                        'des '
+                                                                                                                        'buffs '
+                                                                                                                        'en '
+                                                                                                                        '3D, '
+                                                                                                                        'tous '
+                                                                                                                        'les '
+                                                                                                                        '3 '
+                                                                                                                        '553 '
+                                                                                                                        ': '
+                                                                                                                        'tournez-les, '
+                                                                                                                        'ralentissez-les, '
+                                                                                                                        'regardez '
+                                                                                                                        'chaque '
+                                                                                                                        'partie.',
+ 'Skill, effect number': "Compétence, numéro d'effet",
+ 'Some pictures are not in the game folder.': 'Certaines images ne sont pas dans le dossier du jeu.',
+ 'Strength': 'Intensité',
+ 'The effect files (NSeffData, NStgeData, NStpeData00 to 07) are not in the game folder.': 'Les fichiers '
+                                                                                           "d'effets "
+                                                                                           '(NSeffData, '
+                                                                                           'NStgeData, '
+                                                                                           'NStpeData00 à '
+                                                                                           '07) ne sont pas '
+                                                                                           'dans le dossier '
+                                                                                           'du jeu.',
+ 'The effects open in their own window.': "Les effets s'ouvrent dans leur propre fenêtre.",
+ 'The new effect gets its own pictures, so the old one stays as it is.': 'Le nouvel effet reçoit ses propres '
+                                                                         "images, l'ancien reste tel quel.",
+ 'There are no free picture numbers.': "Il n'y a plus de numéros d'image libres.",
+ 'Used by': 'Utilisé par',
+ 'Where in the skill': 'Où dans la compétence',
+ 'While casting': "Pendant l'incantation"})
+MSG.update({'Effect {} is not in the game files or cannot be read.': "L'effet {} n'est pas dans les fichiers du jeu ou "
+                                                          'est illisible.',
+ 'New effect {} made from effect {} - give it to a skill, then Save': 'Nouvel effet {} fait à partir de '
+                                                                      "l'effet {} - donnez-le à une "
+                                                                      'compétence, puis Enregistrer',
+ 'Skill {} has effect {} now - press Save to write it to the files': "La compétence {} a maintenant l'effet "
+                                                                     '{} - appuyez sur Enregistrer pour '
+                                                                     "l'écrire dans les fichiers",
+ 'Skill {} is not in the game files.': "La compétence {} n'est pas dans les fichiers du jeu."})
