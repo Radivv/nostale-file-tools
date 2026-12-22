@@ -10722,3 +10722,55 @@ UI.update({'3D map, rows: a fence, wall or road along a line, corner after corne
  'Sets (a house with all that belongs to it)': 'Sets (ein Haus mit allem, was dazugehört)',
  'This set is not there any more.': 'Dieses Set gibt es nicht mehr.'})
 MSG.update({'A set has 1 to {} objects (no ground).': 'Ein Set hat 1 bis {} Objekte (ohne Boden).', 'Set {}': 'Set {}'})
+
+UI.update({'3D map: monsters come alive. They wander, chase and hit back with the values of the game; fight them with the skills of your class and see XP per hour and drops.': '3D-Karte: '
+                                                                                                                                                                      'Monster '
+                                                                                                                                                                      'werden '
+                                                                                                                                                                      'lebendig. '
+                                                                                                                                                                      'Sie '
+                                                                                                                                                                      'wandern, '
+                                                                                                                                                                      'jagen '
+                                                                                                                                                                      'und '
+                                                                                                                                                                      'schlagen '
+                                                                                                                                                                      'mit '
+                                                                                                                                                                      'den '
+                                                                                                                                                                      'Werten '
+                                                                                                                                                                      'des '
+                                                                                                                                                                      'Spiels '
+                                                                                                                                                                      'zurück; '
+                                                                                                                                                                      'bekämpfe '
+                                                                                                                                                                      'sie '
+                                                                                                                                                                      'mit '
+                                                                                                                                                                      'den '
+                                                                                                                                                                      'Fertigkeiten '
+                                                                                                                                                                      'deiner '
+                                                                                                                                                                      'Klasse '
+                                                                                                                                                                      'und '
+                                                                                                                                                                      'sieh '
+                                                                                                                                                                      'XP '
+                                                                                                                                                                      'pro '
+                                                                                                                                                                      'Stunde '
+                                                                                                                                                                      'und '
+                                                                                                                                                                      'Beute.',
+ '3D map: new shadows from the objects after houses were moved.': '3D-Karte: neue Schatten aus den Objekten, '
+                                                                  'nachdem Häuser versetzt wurden.',
+ 'A rough estimate without upgrades, dodging and critical hits. Nothing of it is saved.': 'Eine grobe '
+                                                                                          'Schätzung ohne '
+                                                                                          'Aufwertungen, '
+                                                                                          'Ausweichen und '
+                                                                                          'kritische '
+                                                                                          'Treffer. Nichts '
+                                                                                          'davon wird '
+                                                                                          'gespeichert.',
+ 'Beaten': 'Besiegt',
+ 'Click a monster to attack it, or use the skills. They hit back.': 'Ein Monster anklicken, um es '
+                                                                    'anzugreifen, oder die Fertigkeiten '
+                                                                    'nutzen. Sie schlagen zurück.',
+ 'Monsters come alive': 'Monster zum Leben erwecken',
+ 'New shadows from the objects': 'Neue Schatten aus den Objekten',
+ 'Stop the fight': 'Kampf beenden',
+ 'There are no monsters on this map yet. Put some down below.': 'Auf dieser Karte gibt es noch keine '
+                                                                'Monster. Setze unten einige.',
+ 'Try it out': 'Ausprobieren',
+ 'You lost. Up again in 3 seconds.': 'Verloren. In 3 Sekunden geht es weiter.'})
+MSG.update({})

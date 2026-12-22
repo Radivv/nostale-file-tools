@@ -9651,6 +9651,52 @@ PL.update({'3D map, rows: a fence, wall or road along a line, corner after corne
 MSG_PL.update({'A set has 1 to {} objects (no ground).': 'Zestaw ma od 1 do {} obiektów (bez ziemi).',
  'Set {}': 'Zestaw {}'})
 
+PL.update({'3D map: monsters come alive. They wander, chase and hit back with the values of the game; fight them with the skills of your class and see XP per hour and drops.': 'Mapa '
+                                                                                                                                                                      '3D: '
+                                                                                                                                                                      'potwory '
+                                                                                                                                                                      'ożywają. '
+                                                                                                                                                                      'Chodzą, '
+                                                                                                                                                                      'gonią '
+                                                                                                                                                                      'i '
+                                                                                                                                                                      'oddają, '
+                                                                                                                                                                      'z '
+                                                                                                                                                                      'wartościami '
+                                                                                                                                                                      'z '
+                                                                                                                                                                      'gry; '
+                                                                                                                                                                      'walczysz '
+                                                                                                                                                                      'z '
+                                                                                                                                                                      'nimi '
+                                                                                                                                                                      'umiejętnościami '
+                                                                                                                                                                      'swojej '
+                                                                                                                                                                      'klasy '
+                                                                                                                                                                      'i '
+                                                                                                                                                                      'widzisz '
+                                                                                                                                                                      'XP '
+                                                                                                                                                                      'na '
+                                                                                                                                                                      'godzinę '
+                                                                                                                                                                      'oraz '
+                                                                                                                                                                      'dropy.',
+ '3D map: new shadows from the objects after houses were moved.': 'Mapa 3D: nowe cienie z obiektów po '
+                                                                  'przestawieniu domów.',
+ 'A rough estimate without upgrades, dodging and critical hits. Nothing of it is saved.': 'Przybliżone '
+                                                                                          'obliczenia bez '
+                                                                                          'ulepszeń, uników '
+                                                                                          'i trafień '
+                                                                                          'krytycznych. Nic '
+                                                                                          'z tego się nie '
+                                                                                          'zapisuje.',
+ 'Beaten': 'Pokonane',
+ 'Click a monster to attack it, or use the skills. They hit back.': 'Kliknij potwora, żeby go zaatakować, '
+                                                                    'albo użyj umiejętności. Potwory oddają.',
+ 'Monsters come alive': 'Ożyw potwory',
+ 'New shadows from the objects': 'Nowe cienie z obiektów',
+ 'Stop the fight': 'Zakończ walkę',
+ 'There are no monsters on this map yet. Put some down below.': 'Na tej mapie nie ma jeszcze potworów. '
+                                                                'Postaw kilka niżej w panelu.',
+ 'Try it out': 'Wypróbuj',
+ 'You lost. Up again in 3 seconds.': 'Przegrana. Wstajesz za 3 sekundy.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

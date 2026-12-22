@@ -11597,3 +11597,57 @@ UI.update({'3D map, rows: a fence, wall or road along a line, corner after corne
  'This set is not there any more.': "Cet ensemble n'existe plus."})
 MSG.update({'A set has 1 to {} objects (no ground).': 'Un ensemble a de 1 à {} objets (sans sol).',
  'Set {}': 'Ensemble {}'})
+
+UI.update({'3D map: monsters come alive. They wander, chase and hit back with the values of the game; fight them with the skills of your class and see XP per hour and drops.': 'Carte '
+                                                                                                                                                                      '3D '
+                                                                                                                                                                      ': '
+                                                                                                                                                                      'les '
+                                                                                                                                                                      'monstres '
+                                                                                                                                                                      'prennent '
+                                                                                                                                                                      'vie. '
+                                                                                                                                                                      'Ils '
+                                                                                                                                                                      'errent, '
+                                                                                                                                                                      'poursuivent '
+                                                                                                                                                                      'et '
+                                                                                                                                                                      'ripostent '
+                                                                                                                                                                      'avec '
+                                                                                                                                                                      'les '
+                                                                                                                                                                      'valeurs '
+                                                                                                                                                                      'du '
+                                                                                                                                                                      'jeu '
+                                                                                                                                                                      '; '
+                                                                                                                                                                      'combattez-les '
+                                                                                                                                                                      'avec '
+                                                                                                                                                                      'les '
+                                                                                                                                                                      'compétences '
+                                                                                                                                                                      'de '
+                                                                                                                                                                      'votre '
+                                                                                                                                                                      'classe '
+                                                                                                                                                                      'et '
+                                                                                                                                                                      'voyez '
+                                                                                                                                                                      "l'XP "
+                                                                                                                                                                      'par '
+                                                                                                                                                                      'heure '
+                                                                                                                                                                      'et '
+                                                                                                                                                                      'le '
+                                                                                                                                                                      'butin.',
+ '3D map: new shadows from the objects after houses were moved.': "Carte 3D : nouvelles ombres d'après les "
+                                                                  'objets après avoir déplacé des maisons.',
+ 'A rough estimate without upgrades, dodging and critical hits. Nothing of it is saved.': 'Estimation '
+                                                                                          'grossière sans '
+                                                                                          'améliorations, '
+                                                                                          'esquives ni coups '
+                                                                                          'critiques. Rien '
+                                                                                          "n'est enregistré.",
+ 'Beaten': 'Vaincus',
+ 'Click a monster to attack it, or use the skills. They hit back.': "Cliquez un monstre pour l'attaquer, ou "
+                                                                    'utilisez les compétences. Ils '
+                                                                    'ripostent.',
+ 'Monsters come alive': 'Animer les monstres',
+ 'New shadows from the objects': "Nouvelles ombres d'après les objets",
+ 'Stop the fight': 'Arrêter le combat',
+ 'There are no monsters on this map yet. Put some down below.': "Il n'y a pas encore de monstres sur cette "
+                                                                'carte. Placez-en plus bas.',
+ 'Try it out': 'Essayer',
+ 'You lost. Up again in 3 seconds.': 'Perdu. Debout dans 3 secondes.'})
+MSG.update({})

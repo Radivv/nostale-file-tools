@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.53.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.54.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -355,7 +355,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 188. ✅ ⭐ Zapisanie fragmentu mapy i wklejenie go na innej.
 189. ✅ Płot, mur i droga rysowane linią.
 190. Malowanie podłoża na mapach gry.
-191. Cienie liczone same po przestawieniu domów.
+191. ✅ Cienie liczone same po przestawieniu domów.
 192. Zmiana pory roku całej mapy.
 193. Widok przed i po z suwakiem.
 194. Historia zmian mapy z powrotem do dowolnego kroku.
@@ -371,8 +371,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 200. ✅ ⭐ Umiejętności z efektami na mapie 3D.
 201. ✅ Muzyka i dźwięki przy chodzeniu.
-202. Potwory chodzą, gonią i atakują na próbę.
-203. Próbna walka.
+202. ✅ Potwory chodzą, gonią i atakują na próbę.
+203. ✅ Próbna walka.
 204. Rozmowa z NPC i sklep po kliknięciu.
 205. Quest na próbę bez gry.
 206. Jazda na wierzchowcu.

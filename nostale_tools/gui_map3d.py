@@ -422,9 +422,10 @@ class Map3DMixin:
             if not pts or not pic:
                 raise ValueError("nothing to do")
             b = sc.scene_bounds
-            new = mappics.brush_light(*pic[:3], (b[0], b[2], b[3], b[5]), pts, num("r", .5, 60, 5), d.get("mode") == "dark")
+            new = self.map_shadows() if d.get("mode") == "auto" else mappics.brush_light(*pic[:3], (b[0], b[2], b[3], b[5]), pts, num("r", .5, 60, 5), d.get("mode") == "dark")
             self._map_push_undo(True)
-            if not self.map_pic_put(mappics.GROUND, pic[0], pic[1], new, fmt=2):
+            size = (256, 256) if d.get("mode") == "auto" else pic[:2]
+            if not self.map_pic_put(mappics.GROUND, *size, new, fmt=3 if size[0] == 256 and d.get("mode") == "auto" else 2):
                 self.mp_undo.pop()
                 raise ValueError("nothing to do")
             self.m3_fresh(mappics.GROUND + self.mp_id)

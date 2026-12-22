@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 
-from . import gameedit, skilltools, world
+from . import calc, effects, gameedit, gif, skilltools, world, zlibnos
 from .i18n import T
 
 
@@ -28,6 +28,8 @@ class WalkMixin:
                 continue
             when = dict(snd.moments(2, int(v))) if snd else {}
             out.append({"id": int(v), "name": self._any_name("skill", v) or f"#{v}", "cast": fx[0], "hit": fx[1], "time": s["cast_time_seconds"],
+                        "cool": s["cooldown_seconds"], "area": s["area"], "dmg": sum(
+                            r["values"][2] // 4 for r in effects.read(dat, "skill", v) if r["values"][0] in (3, 7) and r["values"][2] > 0),
                         "range": s["range"], "self": s["range"] == 0, "sounds": [when.get(i, -1) for i in (0, 1, 2)],
                         "icon": int(e[0]) if e and e[0].isdigit() else 0})
         return {"owner": key, "owners": [[k, T(names[k][0])] for k in keys], "skills": out[:36]}
@@ -70,12 +72,90 @@ class WalkMixin:
         if name.startswith("snd/"):
             body = self._on_main(lambda: self.m3_sound(name[4:]))
             return "audio/wav" if body[:4] == b"RIFF" else "audio/ogg" if body[:4] == b"OggS" else "audio/mpeg", body
+        if name.startswith("mobpic/"):
+            v, pose, way = (int(x) for x in name[7:].split("/"))
+            pic = self._on_main(lambda: self.m3_mob_gif(v, pose, way))
+            if not pic:
+                raise KeyError(name)
+            return "image/gif", pic
+        if name.startswith("mob/"):
+            return "application/json", json.dumps(self._on_main(lambda: self.m3_mob(int(name[4:]))), ensure_ascii=False).encode()
+        if name.startswith("hero/"):
+            a, b = (int(x) for x in name[5:].split("/"))
+            return "application/json", json.dumps(self._on_main(lambda: self.m3_hero(a, b)), ensure_ascii=False).encode()
         if name == "music":
             return "application/json", json.dumps(self._on_main(self.m3_music), ensure_ascii=False).encode()
         if name.startswith("icon/"):
-            from . import zlibnos
             img = self._on_main(lambda: self.icon_picture(int(name[5:])))
             if not img:
                 raise KeyError(name)
             return "image/png", zlibnos.png(*img[:3])
         return None
+
+    # ------------------------------------------------------------------ monsters that live
+    def m3_mob(self, vnum: int) -> dict:
+        s = self._shown("monster", vnum)
+        if not s:
+            raise KeyError(vnum)
+        snd = self.soundmap_get()
+        when = dict(snd.moments(0, vnum)) if snd else {}
+        name = self.name_fn("item") if self.db else (lambda v: "")
+        return {"hp": max(1, s["hp"]), "speed": max(1, s["speed"]), "aggressive": s["aggressive"], "notice": s["notice_range"],
+                "range": s["attack_range"], "pause": s["attack_cooldown_seconds"], "min": s["damage_min"], "max": max(s["damage_min"], s["damage_max"]),
+                "kind": {"Ranged": 1, "Magic": 2}.get(s["attack_type"], 0), "xp": s["xp"], "respawn": s["respawn_seconds"],
+                "defence": [s["close_defence"], s["distance_defence"], s["magic_defence"]],
+                "drops": [[name(d["item"]) or f"#{d['item']}", d["chance_percent"], d["amount"]] for d in s.get("drops", [])],
+                "sounds": [when.get(i, -1) for i in (0, 1, 2)]}
+
+    def m3_hero(self, cls: int, level: int) -> dict:
+        """The walker with the best plain weapon and armour of his level (no upgrades), and a round number of HP."""
+        cls, level = cls if cls in calc.CLASSES else 0, max(1, min(99, level))
+        best: dict = {}
+        if not getattr(self, "_m3_gear", None) or self._m3_gear[0] != id(self.dat_file("Item.dat")[1]):
+            self._m3_gear = (id(self.dat_file("Item.dat")[1]), [s for s in self._all_shown("item").values() if s.get("slot") in (
+                "Weapon", "Main weapon", "Armour", "Armor") or s.get("damage_max") or s.get("close_defence")])
+        for s in self._m3_gear[1]:
+            if s.get("heroic") or (s.get("level") or 0) > level or not self._m3_wears(s, cls):
+                continue
+            if s.get("damage_max") and s["damage_max"] > best.get("w", {}).get("damage_max", 0) and str(s.get("attack_type", "")).lower() in (
+                    "", calc.ATTACK[cls]):
+                best["w"] = s
+            elif not s.get("damage_max") and (s.get("close_defence") or 0) > best.get("a", {}).get("close_defence", 0):
+                best["a"] = s
+        w, a = best.get("w", {}), best.get("a", {})
+        base = calc.base_attack(cls, level)
+        name = self.name_fn("item") if self.db else (lambda v: "")
+        return {"min": base + (w.get("damage_min") or 0), "max": base + (w.get("damage_max") or 0), "kind": {"melee": 0, "ranged": 1, "magic": 2}[
+            calc.ATTACK[cls]], "guard": [int(a.get(k) or 0) for k in ("close_defence", "distance_defence", "magic_defence")],
+            "hp": round((180 + level * 38 + level * level * .9) * (1.25 if cls in (1, 4) else .8 if cls == 3 else 1)),
+            "weapon": (name(w["vnum"]) or f"#{w['vnum']}") if w else ""}
+
+    @staticmethod
+    def _m3_wears(s: dict, cls: int) -> bool:
+        c = s.get("classes")
+        if not c:
+            return True
+        have = c if isinstance(c, (list, tuple, set)) else str(c).split(",")
+        words = {str(x).strip().lower() for x in have}
+        return "all" in words or calc.CLASSES[cls].lower() in words or str(cls) in words
+
+    def m3_mob_gif(self, vnum: int, pose: int, way: int) -> bytes | None:
+        """A monster in a pose (2 stands, 4 lies dead, 8 walks, 10 hits, 11 is hurt), seen from a side."""
+        cache = self.__dict__.setdefault("_mon_gifs", {})
+        key = (vnum, pose, way)
+        if key not in cache:
+            data, skin, looks = None, self.monster_skin(vnum), self.looks_get(False)
+            if skin is not None and skin >= 0 and looks is not None:
+                tries = [(pose, way), (pose, 0), (pose, 2), (2, way), (2, 2), (2, 0)]
+                look = next((i for p, d in tries if (i := skin << 16 | p << 8 | d) in looks.by_id), None)
+                look = look if look is not None else self.monster_look(vnum)
+                if look is not None:
+                    try:
+                        w, h, pics = zlibnos.compose(looks.frames(look))
+                        order = [i for i in looks.order(look)[0] if i < len(pics)] or list(range(len(pics)))
+                        data = gif.encode(w, h, [pics[i] for i in order][:24], 110 if pose == 8 else 90 if pose in (10, 11) else 140) \
+                            if pics and w and h else None
+                    except Exception:  # noqa: BLE001  - the sprite file is not there
+                        data = None
+            cache[key] = data
+        return cache[key]

@@ -465,6 +465,8 @@ def map3d_test():
         check("3D sets", len(put["changed"]) == len(ids_) == len(own[-1]["rows"]) and app.mp_scene.to_bytes() == s0)
         ask("op", {"op": "set_drop", "map": 1, "set": int(own[-1]["id"][4:])})
         check("3D sets gone", len(json.loads(ask("sets/own"))) == len(own) - 1 and isinstance(json.loads(ask("sets/1")), list))
+    mob, hero = json.loads(ask("mob/1")), json.loads(ask("hero/1/30"))
+    check("3D monsters alive", mob["hp"] > 0 and hero["max"] >= hero["min"] > 0 and isinstance(ask("mobpic/1/8/2"), bytes))
     bar = json.loads(ask("skills/w65536"))
     check("3D skill bar", isinstance(bar["skills"], list) and bar["owner"] in [o[0] for o in bar["owners"]] and isinstance(json.loads(ask("music")), list))
     check("3D find", any(r[0] == 1 for r in json.loads(ask("find/1"))))

@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.54.0 (monsters come alive on the 3D map):
+
+- **3D map, try it out**: while you walk, "Monsters come alive" lets the monsters of your server world wander, notice you, chase and hit, with the HP, damage, speed and range of the game (and your changes to them). You fight with the skill bar or by clicking a monster, as a character of a level you choose with the best plain weapon of that level. XP per hour and drops are counted. It is a rough estimate and nothing of it is saved.
+- **3D map, new shadows from the objects**: draws the shadows of the whole map again after you moved houses or put new ones down.
+
 New in 3.53.0 (buildings of every map as sets, fences along a line):
 
 - **3D map, sets**: choose a map and see its buildings as small pictures, each with the trees, stairs, lamps and garlands that belong to it. Pick one, it follows the mouse, Q / E turn it, a click puts it down and blocks the cells below. Own sets: select what you like, give it a name, and it can be put on every map.
