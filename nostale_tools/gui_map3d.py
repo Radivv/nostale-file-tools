@@ -12,7 +12,7 @@ import webbrowser
 from tkinter import messagebox
 from urllib.parse import unquote
 
-from . import i18n, map3d, mappics, maps, models, world, zlibnos
+from . import i18n, map3d, mappics, maps, models, servertools, world, zlibnos
 from .i18n import M, T
 from .map3d_page import PAGE, WORDS
 
@@ -85,6 +85,8 @@ class Map3DMixin:
             return "image/gif", pic
         if name.startswith("find/"):
             return JSON, json.dumps(self._on_main(lambda: self.m3_find(unquote(name[5:]))), ensure_ascii=False).encode()
+        if name.startswith("maps/"):
+            return JSON, json.dumps(self._on_main(lambda: self.m3_maps(unquote(name[5:]))), ensure_ascii=False).encode()
         if name == "cells":
             body = self._on_main(lambda: bytes(self.mp_cells.cells) if self.mp_cells else b"")
             return "application/octet-stream", body
@@ -152,6 +154,33 @@ class Map3DMixin:
                 if len(out) >= 24:
                     break
         return out
+
+    def m3_maps(self, text: str) -> list[list]:
+        """Maps for the portal window of the page: [[number, name]]."""
+        q, out = text.strip().lower(), []
+        for mid in sorted(getattr(self, "mp_entries_stu", {})):
+            name = str(self._map_name(mid) or "")
+            if not q or q == str(mid) or q in name.lower():
+                out.append([mid, name or f"#{mid}"])
+                if len(out) >= 40:
+                    break
+        return out
+
+    def _m3_portal_new(self, a: tuple[int, int, int], b: tuple[int, int, int], both: bool) -> list[dict]:
+        """A portal from a = (map, x, y) to b, and one back. Players come out beside the other portal, not on it."""
+        w = self._world() or json.loads(json.dumps(world.EMPTY))
+        ca, cb = self.world_cells(a[0]), self.world_cells(b[0])
+        if ca is None or cb is None:
+            raise ValueError(T("This map is not in the game files."))
+        a, b = ((m, *(servertools.walkable_near(c, x, y) or (None, None))) for (m, x, y), c in ((a, ca), (b, cb)))
+        if None in a or None in b:
+            raise ValueError(T("There is no free walkable cell here."))
+        la = servertools.walkable_near(ca, a[1], a[2], 4) or a[1:]
+        lb = servertools.walkable_near(cb, b[1], b[2], 4) or b[1:]
+        new = [world.portal(*a, b[0], *lb)] + ([world.portal(*b, a[0], *la)] if both else [])
+        w["portals"] += new
+        self._m3_world_put(w)
+        return new
 
     def _m3_mark_new(self, kind: str, vnum: int, x: int, y: int, count: int) -> list[dict]:
         """New monsters around a point of the open map, or one NPC."""
@@ -252,6 +281,11 @@ class Map3DMixin:
             kind = "npcs" if d.get("npc") else "monsters"
             new = self._m3_mark_new(kind, int(num("vnum", 0, 1e6)), int(num("x")), int(num("y")), int(num("count", 1, 200, 1)))
             moved.append((len(self.mp_undo), self.mp_id, "new", kind, new))
+            return dict(self.m3_state(), reload=True, placed=len(new))
+        if op == "portal_new":
+            a = [int(num(k, 0, 1e6)) for k in ("map1", "x1", "y1")]
+            new = self._m3_portal_new(tuple(a), (self.mp_id, int(num("x")), int(num("y"))), bool(d.get("both")))
+            moved.append((len(self.mp_undo), self.mp_id, "new", "portals", new))
             return dict(self.m3_state(), reload=True, placed=len(new))
         if op == "mark_gone":
             kind, _, i = str(d.get("mark", "")).partition(":")

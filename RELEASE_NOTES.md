@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.40.0 (portals in the 3D map):
+
+- 3D map: **New portal**. Click where it should stand, pick the map it leads to by name, click where the other end should stand. With one tick you also get the way back. Then walk through it.
+- 3D map: go to any other map without leaving the page. Portals are drawn as a ring on the ground.
+
 New in 3.39.0 (walk over the maps):
 
 - 3D map: **Walk on the map**. The adventurer of your own game walks where you click (or with W A S D, Shift is faster), walls and water stop him as in the walk grid, and portals of the server world take you to the next map. The quickest way to see whether a map works.

@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.40.0": ['Make portals in the 3D map: click one end, pick the map, click the other end. The page can also open any other map by its name.'],
     "3.39.0": ['Walk over a map in the 3D view like in the game: click where to go or use W A S D, walls stop you, and portals of the server world take you to the next map.',
                'Put monsters and NPCs on the map in the 3D view: find them by name, choose how many, click. Pick one to copy or delete it.'],
     "3.38.0": ['An example mod made from your own game, step by step: a sword with its own icon, a boss with its own colour that drops it, a place on a map and a pack for friends. One button takes it all back.'],

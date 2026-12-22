@@ -10655,3 +10655,41 @@ UI.update({'As NPC': 'Comme PNJ',
                                                                                                                                                                  'carte '
                                                                                                                                                                  'suivante.'})
 MSG.update({})
+
+UI.update({'And one back': 'Et un retour',
+ 'Click where the other end should stand. Esc stops.': "Cliquez où l'autre bout doit se trouver. Échap "
+                                                       'arrête.',
+ 'Click where the portal should stand. Esc stops.': 'Cliquez où le portail doit se trouver. Échap arrête.',
+ 'Go to another map': 'Aller sur une autre carte',
+ 'Make portals in the 3D map: click one end, pick the map, click the other end. The page can also open any other map by its name.': 'Des '
+                                                                                                                                    'portails '
+                                                                                                                                    'dans '
+                                                                                                                                    'la '
+                                                                                                                                    'carte '
+                                                                                                                                    '3D '
+                                                                                                                                    ': '
+                                                                                                                                    'cliquez '
+                                                                                                                                    'un '
+                                                                                                                                    'bout, '
+                                                                                                                                    'choisissez '
+                                                                                                                                    'la '
+                                                                                                                                    'carte, '
+                                                                                                                                    'cliquez '
+                                                                                                                                    "l'autre "
+                                                                                                                                    'bout. '
+                                                                                                                                    'La '
+                                                                                                                                    'page '
+                                                                                                                                    'ouvre '
+                                                                                                                                    'aussi '
+                                                                                                                                    'toute '
+                                                                                                                                    'autre '
+                                                                                                                                    'carte '
+                                                                                                                                    'par '
+                                                                                                                                    'son '
+                                                                                                                                    'nom.',
+ 'Map: name or number': 'Carte : nom ou numéro',
+ 'New portal': 'Nouveau portail',
+ 'Now pick the map it leads to.': 'Choisissez maintenant la carte où il mène.',
+ 'Portals': 'Portails',
+ 'The portal is there. Walk through it to try it.': "Le portail est là. Traversez-le pour l'essayer."})
+MSG.update({})

@@ -9859,3 +9859,38 @@ UI.update({'As NPC': 'Als NPC',
                                                                                                                                                                  'nächste '
                                                                                                                                                                  'Karte.'})
 MSG.update({})
+
+UI.update({'And one back': 'Und eins zurück',
+ 'Click where the other end should stand. Esc stops.': 'Klick dorthin, wo das andere Ende stehen soll. Esc '
+                                                       'bricht ab.',
+ 'Click where the portal should stand. Esc stops.': 'Klick dorthin, wo das Portal stehen soll. Esc bricht '
+                                                    'ab.',
+ 'Go to another map': 'Zu einer anderen Karte gehen',
+ 'Make portals in the 3D map: click one end, pick the map, click the other end. The page can also open any other map by its name.': 'Portale '
+                                                                                                                                    'in '
+                                                                                                                                    'der '
+                                                                                                                                    '3D-Karte: '
+                                                                                                                                    'ein '
+                                                                                                                                    'Ende '
+                                                                                                                                    'anklicken, '
+                                                                                                                                    'Karte '
+                                                                                                                                    'wählen, '
+                                                                                                                                    'anderes '
+                                                                                                                                    'Ende '
+                                                                                                                                    'anklicken. '
+                                                                                                                                    'Die '
+                                                                                                                                    'Seite '
+                                                                                                                                    'öffnet '
+                                                                                                                                    'auch '
+                                                                                                                                    'jede '
+                                                                                                                                    'andere '
+                                                                                                                                    'Karte '
+                                                                                                                                    'nach '
+                                                                                                                                    'ihrem '
+                                                                                                                                    'Namen.',
+ 'Map: name or number': 'Karte: Name oder Nummer',
+ 'New portal': 'Neues Portal',
+ 'Now pick the map it leads to.': 'Wähle jetzt die Karte, auf die es führt.',
+ 'Portals': 'Portale',
+ 'The portal is there. Walk through it to try it.': 'Das Portal steht. Lauf hindurch, um es zu testen.'})
+MSG.update({})

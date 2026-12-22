@@ -8854,6 +8854,37 @@ PL.update({'As NPC': 'Jako NPC',
                                                                                                                                                                  'mapę.'})
 MSG_PL.update({})
 
+PL.update({'And one back': 'I powrotny',
+ 'Click where the other end should stand. Esc stops.': 'Kliknij, gdzie ma stać drugi koniec. Esc przerywa.',
+ 'Click where the portal should stand. Esc stops.': 'Kliknij, gdzie ma stać portal. Esc przerywa.',
+ 'Go to another map': 'Przejdź na inną mapę',
+ 'Make portals in the 3D map: click one end, pick the map, click the other end. The page can also open any other map by its name.': 'Portale '
+                                                                                                                                    'w '
+                                                                                                                                    'mapie '
+                                                                                                                                    '3D: '
+                                                                                                                                    'kliknij '
+                                                                                                                                    'jeden '
+                                                                                                                                    'koniec, '
+                                                                                                                                    'wybierz '
+                                                                                                                                    'mapę, '
+                                                                                                                                    'kliknij '
+                                                                                                                                    'drugi '
+                                                                                                                                    'koniec. '
+                                                                                                                                    'Można '
+                                                                                                                                    'też '
+                                                                                                                                    'otworzyć '
+                                                                                                                                    'dowolną '
+                                                                                                                                    'inną '
+                                                                                                                                    'mapę '
+                                                                                                                                    'po '
+                                                                                                                                    'nazwie.',
+ 'Map: name or number': 'Mapa: nazwa lub numer',
+ 'New portal': 'Nowy portal',
+ 'Now pick the map it leads to.': 'Teraz wybierz mapę, na którą prowadzi.',
+ 'Portals': 'Portale',
+ 'The portal is there. Walk through it to try it.': 'Portal gotowy. Przejdź przez niego, żeby sprawdzić.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
