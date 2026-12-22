@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.32.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.33.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -40,8 +40,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 ### Druga część nocy (nowe cele)
 
 13. ✅ **Własne modele 3D**: import OBJ i STL do gry (180), obrazki na modelu z podglądem (111), prawdziwe rozmiary tekstur.
-14. **Pewność na różnych komputerach**: polskie litery i spacje w folderze (11), folder tylko do odczytu (12), wieloletnie pliki.
-15. **Paczka dla graczy**: jeden plik, który sam nakłada moda (144); przeciąganie plików na okno programu (154).
+14. ✅ **Pewność na różnych komputerach**: polskie litery i spacje w folderze (11), folder tylko do odczytu (12), wieloletnie pliki.
+15. ✅ **Paczka dla graczy**: jeden plik, który sam nakłada moda (144); przeciąganie plików na okno programu (154).
 16. **Świat serwera na jednej mapie** (137): wszystkie mapy z portalami, ścieżki NPC (131).
 17. **Przykładowy mod do nauki** (165) i ruchome obrazki w instrukcji (163).
 
@@ -61,8 +61,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 8. 🟡 Test na pełnym kliencie: wszystkie 32 pliki sprite'ów, wszystkie mapy, wszystkie tekstury - czas i pamięć.
 9. 🟢 Test na starszym komputerze (słaby procesor, mało pamięci) - co trzeba przyspieszyć.
 10. 🟢 Test na Windows 10 i Windows 11, różne skalowania ekranu (100 %, 125 %, 150 %).
-11. 🟢 Test z polskimi literami w ścieżce folderu gry (np. „Pulpit\Gry\NosTale ś”).
-12. 🟢 Test z folderem gry tylko do odczytu (Program Files) - jasny komunikat, co zrobić.
+11. ✅ 🟢 Test z polskimi literami w ścieżce folderu gry (np. „Pulpit\Gry\NosTale ś”).
+12. ✅ 🟢 Test z folderem gry tylko do odczytu (Program Files) - jasny komunikat, co zrobić.
 13. 🟢 Sprawdzenie wszystkich tłumaczeń (PL, DE, FR) - brakujące napisy w oknach.
 14. 🟡 Test wersji na Linuxa na kilku systemach (Ubuntu, Mint, Fedora).
 15. 🟢 Lista znanych problemów na stronie projektu.
@@ -254,7 +254,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 141. ✅ 🟡 Paczki zależne: paczka B wymaga A.
 142. ✅ 🟢 Podpis autora w paczce widoczny przed nałożeniem.
 143. ✅ 🟡 Aktualizacja paczki u graczy: tylko różnica.
-144. 🟢 Instalator paczki dla graczy z opisem PL / EN.
+144. ✅ 🟢 Instalator paczki dla graczy z opisem PL / EN.
 145. ✅ 🟢 Podgląd zrzutów ekranu w paczce (galeria obrazków moda).
 146. ✅ 🟡 Łączenie dwóch paczek w jedną (z rozwiązaniem zderzeń).
 147. ✅ 🟢 Wersjonowanie paczek (1.0, 1.1 ...) z listą zmian.
@@ -269,7 +269,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 151. ✅ 🟢 Większe czcionki / tryb dla słabszego wzroku.
 152. 🟡 Cofanie zmian w całym programie jedną historią.
 153. ✅ 🟢 Autozapis kopii roboczej co kilka minut.
-154. 🟢 Przeciągnij i upuść pliki na okno programu.
+154. ✅ 🟢 Przeciągnij i upuść pliki na okno programu.
 155. 🟡 Jeszcze szybszy obraz mapy.
 156. 🟢 Kolory bez restartu.
 157. ✅ 🟢 Notatki do projektu (lista zadań moda) w programie.

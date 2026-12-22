@@ -19,6 +19,7 @@ OutputBaseFilename=NosTaleFileTools-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+ChangesAssociations=yes
 UninstallDisplayIcon={app}\NosTaleFileTools.exe
 LicenseFile=LICENSE
 
@@ -33,6 +34,13 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "dist\NosTaleFileTools.exe"; DestDir: "{app}"; Flags: ignoreversion
+
+[Registry]
+; a mod pack opens with a double-click
+Root: HKCU; Subkey: "Software\Classes\.ntmod"; ValueType: string; ValueData: "NosTaleFileTools.Pack"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\NosTaleFileTools.Pack"; ValueType: string; ValueData: "NosTale mod pack"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\NosTaleFileTools.Pack\DefaultIcon"; ValueType: string; ValueData: "{app}\NosTaleFileTools.exe,0"
+Root: HKCU; Subkey: "Software\Classes\NosTaleFileTools.Pack\shell\open\command"; ValueType: string; ValueData: """{app}\NosTaleFileTools.exe"" ""%1"""
 
 [Icons]
 Name: "{group}\NosTale File Tools"; Filename: "{app}\NosTaleFileTools.exe"

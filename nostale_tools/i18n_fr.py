@@ -10040,3 +10040,158 @@ MSG.update({'Your model is number {} now - press Save to write it to the files':
  'model {}': 'modèle {}',
  'texture {}': 'texture {}',
  'the model has {} corners, the game allows {}': 'le modèle a {} sommets, le jeu en permet {}'})
+
+UI.update({})
+MSG.update({'Windows does not let programs write into this folder:\n{}\n\nStart the program as administrator, or copy the game out of Program Files and choose the copy. Your changes are kept until then.': 'Windows '
+                                                                                                                                                                                                  "n'autorise "
+                                                                                                                                                                                                  'pas '
+                                                                                                                                                                                                  'les '
+                                                                                                                                                                                                  'programmes '
+                                                                                                                                                                                                  'à '
+                                                                                                                                                                                                  'écrire '
+                                                                                                                                                                                                  'dans '
+                                                                                                                                                                                                  'ce '
+                                                                                                                                                                                                  'dossier '
+                                                                                                                                                                                                  ':\n'
+                                                                                                                                                                                                  '{}\n'
+                                                                                                                                                                                                  '\n'
+                                                                                                                                                                                                  'Lancez '
+                                                                                                                                                                                                  'le '
+                                                                                                                                                                                                  'programme '
+                                                                                                                                                                                                  'en '
+                                                                                                                                                                                                  'administrateur, '
+                                                                                                                                                                                                  'ou '
+                                                                                                                                                                                                  'copiez '
+                                                                                                                                                                                                  'le '
+                                                                                                                                                                                                  'jeu '
+                                                                                                                                                                                                  'hors '
+                                                                                                                                                                                                  'de '
+                                                                                                                                                                                                  'Program '
+                                                                                                                                                                                                  'Files '
+                                                                                                                                                                                                  'et '
+                                                                                                                                                                                                  'choisissez '
+                                                                                                                                                                                                  'la '
+                                                                                                                                                                                                  'copie. '
+                                                                                                                                                                                                  'Vos '
+                                                                                                                                                                                                  'changements '
+                                                                                                                                                                                                  'sont '
+                                                                                                                                                                                                  'gardés '
+                                                                                                                                                                                                  'en '
+                                                                                                                                                                                                  'attendant.'})
+
+UI.update({'Close the game first. The original files are kept, so the mod can be taken off again.': "Fermez d'abord le "
+                                                                                          'jeu. Les fichiers '
+                                                                                          "d'origine sont "
+                                                                                          'gardés, le mod '
+                                                                                          'peut donc être '
+                                                                                          'retiré.',
+ 'Game': 'Jeu',
+ 'Install': 'Installer',
+ 'Mod packs for players: a double-click on a pack opens a small window with one button, in four languages.': 'Packs '
+                                                                                                             'de '
+                                                                                                             'mods '
+                                                                                                             'pour '
+                                                                                                             'les '
+                                                                                                             'joueurs '
+                                                                                                             ': '
+                                                                                                             'un '
+                                                                                                             'double-clic '
+                                                                                                             'ouvre '
+                                                                                                             'une '
+                                                                                                             'petite '
+                                                                                                             'fenêtre '
+                                                                                                             'avec '
+                                                                                                             'un '
+                                                                                                             'seul '
+                                                                                                             'bouton, '
+                                                                                                             'en '
+                                                                                                             'quatre '
+                                                                                                             'langues.',
+ 'One moment…': 'Un instant…',
+ 'Open the whole program': 'Ouvrir le programme complet',
+ 'Take it off': 'Retirer',
+ 'The files cannot be written. Close the game and the launcher, or start this program as administrator, and try again.': 'Impossible '
+                                                                                                                         "d'écrire "
+                                                                                                                         'les '
+                                                                                                                         'fichiers. '
+                                                                                                                         'Fermez '
+                                                                                                                         'le '
+                                                                                                                         'jeu '
+                                                                                                                         'et '
+                                                                                                                         'le '
+                                                                                                                         'lanceur, '
+                                                                                                                         'ou '
+                                                                                                                         'lancez '
+                                                                                                                         'ce '
+                                                                                                                         'programme '
+                                                                                                                         'en '
+                                                                                                                         'administrateur, '
+                                                                                                                         'puis '
+                                                                                                                         'réessayez.',
+ 'The game is running. Close it first, then press Yes.': "Le jeu est lancé. Fermez-le d'abord, puis cliquez "
+                                                         'sur Oui.',
+ 'The mod is off. The original files are back.': "Le mod est retiré. Les fichiers d'origine sont revenus.",
+ 'The mod is on. Start the game.': 'Le mod est installé. Lancez le jeu.',
+ 'no .bak - left as it is': 'pas de .bak - inchangé',
+ 'original put back': 'original remis'})
+MSG.update({})
+
+UI.update({'Drop files on the window: archives, packs, maps, models, pictures or a game folder.': 'Déposez des '
+                                                                                        'fichiers sur la '
+                                                                                        'fenêtre : archives, '
+                                                                                        'packs, cartes, '
+                                                                                        'modèles, images ou '
+                                                                                        'un dossier de jeu.',
+ 'To replace a picture: click it in the Gallery first, then drop your file on the window.': 'Pour remplacer '
+                                                                                            'une image : '
+                                                                                            'cliquez dessus '
+                                                                                            'dans la '
+                                                                                            'galerie, puis '
+                                                                                            'déposez votre '
+                                                                                            'fichier sur la '
+                                                                                            'fenêtre.',
+ 'When a folder is protected by Windows the program says so, and a failed save leaves no half files behind.': 'Si '
+                                                                                                              'un '
+                                                                                                              'dossier '
+                                                                                                              'est '
+                                                                                                              'protégé '
+                                                                                                              'par '
+                                                                                                              'Windows, '
+                                                                                                              'le '
+                                                                                                              'programme '
+                                                                                                              'le '
+                                                                                                              'dit, '
+                                                                                                              'et '
+                                                                                                              'un '
+                                                                                                              'enregistrement '
+                                                                                                              'raté '
+                                                                                                              'ne '
+                                                                                                              'laisse '
+                                                                                                              'pas '
+                                                                                                              'de '
+                                                                                                              'fichier '
+                                                                                                              'à '
+                                                                                                              'moitié '
+                                                                                                              'écrit.',
+ 'You can drop here: .NOS, mod packs, maps, records, OBJ and STL models, pictures and a game folder.': 'Vous '
+                                                                                                       'pouvez '
+                                                                                                       'déposer '
+                                                                                                       'ici '
+                                                                                                       ': '
+                                                                                                       '.NOS, '
+                                                                                                       'packs '
+                                                                                                       'de '
+                                                                                                       'mods, '
+                                                                                                       'cartes, '
+                                                                                                       'enregistrements, '
+                                                                                                       'modèles '
+                                                                                                       'OBJ '
+                                                                                                       'et '
+                                                                                                       'STL, '
+                                                                                                       'images '
+                                                                                                       'et '
+                                                                                                       'un '
+                                                                                                       'dossier '
+                                                                                                       'de '
+                                                                                                       'jeu.'})
+MSG.update({'{} change applied': '{} changement appliqué', '{} changes applied': '{} changements appliqués'})

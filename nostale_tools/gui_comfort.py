@@ -9,7 +9,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import gameedit, i18n
+from . import gameedit, i18n, windrop
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -455,6 +455,53 @@ class ComfortMixin:
         if out:
             self.status.set("Copied. Switch to the other client (My clients) and choose Paste the copied records.")
         return out
+
+    # ------------------------------------------------------------------ 154: files dropped on the window
+    def drop_start(self) -> None:
+        try:
+            self.drop_target = windrop.DropTarget(self, self.dropped)
+        except Exception as e:  # noqa: BLE001  - only a convenience, the program works without it
+            print("drag and drop:", e)
+
+    def dropped(self, paths: list[str]) -> str:
+        """Do the usual thing with files dropped on the window. Returns what it was."""
+        path = paths[0]
+        ext = os.path.splitext(path)[1].lower()
+        self.lift()
+        if os.path.isdir(path):
+            inner = os.path.join(path, "NostaleData")
+            if os.path.isdir(inner) or os.path.isfile(os.path.join(path, "NSgtdData.NOS")):
+                self.use_game_dir(inner if os.path.isdir(inner) else path)
+                self.show("home")
+                return "game"
+        elif ext == ".nos":
+            self.show("explorer")
+            self.open_archive(path)
+            return "archive"
+        elif ext == ".ntmod":
+            if self._need_saved():
+                self.modpack_preview(path)
+            return "pack"
+        elif ext == ".ntmap":
+            self.map_box_load(path)
+            return "map"
+        elif ext == ".ntrec":
+            if self._need_db():
+                self.import_records(path)
+            return "records"
+        elif ext in (".obj", ".stl"):
+            self.open_own_model(path)
+            return "model"
+        elif ext in (".png", ".bmp"):
+            if self.current == "gallery" and getattr(self, "ga_sel_entry", None):
+                self._dropped_picture = path
+                self.gallery_replace()
+                self._dropped_picture = ""
+                return "picture"
+            self.status.set(T("To replace a picture: click it in the Gallery first, then drop your file on the window."))
+            return "hint"
+        self.status.set(T("You can drop here: .NOS, mod packs, maps, records, OBJ and STL models, pictures and a game folder."))
+        return ""
 
     def records_paste(self, on_taken=None):
         if not os.path.isfile(self._record_clip()):

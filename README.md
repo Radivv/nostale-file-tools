@@ -117,6 +117,8 @@ the terms of service.
   models and textures in one file for another client.
 - **Comfort**: tabs in the database, records edited last on the Home page, a to-do list for the mod, own keyboard shortcuts,
   larger letters, several clients with names and a database each, records copied from one client to another.
+- **For players**: a double-click on a mod pack opens a small window with one button (four languages) that puts the mod on and takes
+  it off. **Drop files on the window**: archives, packs, maps, models, pictures.
 - **Own 3D models**: an `.obj` or `.stl` file becomes a model of the game, with its pictures or a colour; swap the pictures on any
   model and see the result on it.
 - **Moving 3D map** with the real light and shadows of every map; damaged game files are named instead of a crash.

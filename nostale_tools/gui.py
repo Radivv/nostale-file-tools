@@ -244,6 +244,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         self.after(300, self.load_plugins)
         self.after(900, self.update_notice)
         self.after(4000, self.versions_auto)
+        self.after(700, self.drop_start)
         self.safety_start()
 
     # ======================================================== look
@@ -400,6 +401,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
 
     def destroy(self) -> None:
         self._gone = True
+        if getattr(self, "drop_target", None):
+            self.drop_target.stop()
         if getattr(self, "_poll_id", None):
             self.after_cancel(self._poll_id)
         if getattr(self, "m3_server", None):
@@ -742,6 +745,17 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
 
     def _write(self, path: str, target: str) -> None:
         tmp = target + ".tmp"
+        try:
+            self._write_tmp(path, tmp)
+            os.replace(tmp, target)
+        except BaseException:                            # full disk, no permission: leave no half file behind
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+            raise
+
+    def _write_tmp(self, path: str, tmp: str) -> None:
         if path in self.raw_files:
             with open(tmp, "wb") as f:
                 f.write(self.raw_files[path])
@@ -752,12 +766,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                 zlibnos.write_archive(tmp, zlibnos.header_of(path), entries)
             else:
                 nos.write_archive(tmp, entries, nos.trailer(path))
-            try:
-                safety.verify(tmp, kind, entries)
-            except Exception:
-                os.remove(tmp)
-                raise
-        os.replace(tmp, target)
+            safety.verify(tmp, kind, entries)
 
     def save_all(self, rebuild_db: bool = True) -> None:
         done, rebuild = [], False
@@ -776,14 +785,20 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                 # an update replaced the file since our last save: the old .bak is from the previous game version
                 if not os.path.exists(backup) or patchguard.is_replaced(CACHE, self.game_dir.get(), path):
                     shutil.copy2(path, backup)
-                self._note_history(path)
+                note = self._note_history(path)
                 self._my_changes = None
                 self._write(path, path)
+                note()
                 if os.path.dirname(os.path.abspath(path)) == os.path.abspath(self.game_dir.get()):
                     patchguard.note_saved(CACHE, self.game_dir.get(), path)
             except PermissionError:
-                messagebox.showerror("Cannot save", f"{os.path.basename(path)} is in use or read-only.\n\n"
-                                     "Close the game (and the launcher) and press Save again.")
+                if safety.can_write(os.path.dirname(path)):
+                    messagebox.showerror("Cannot save", f"{os.path.basename(path)} is in use or read-only.\n\n"
+                                         "Close the game (and the launcher) and press Save again.")
+                else:
+                    messagebox.showerror("Cannot save", f"Windows does not let programs write into this folder:\n"
+                                         f"{os.path.dirname(path)}\n\nStart the program as administrator, or copy the game "
+                                         f"out of Program Files and choose the copy. Your changes are kept until then.")
                 break
             except Exception as e:  # noqa: BLE001
                 messagebox.showerror("Cannot save", f"{os.path.basename(path)}:\n\n{e}")
@@ -825,17 +840,26 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
     def history_path(self) -> str:
         return history.path_for(CACHE, self.game_dir.get())
 
-    def _note_history(self, path: str) -> None:
-        """Before a text archive is overwritten: remember which records and lines are about to change."""
+    def _note_history(self, path: str):
+        """Before a text archive is overwritten: which records and lines are about to change. Returns a function that
+        writes them into the history - to be called when the save has worked."""
+        nothing = lambda: None  # noqa: E731
         try:
             if path in self.raw_files or path not in self.cache or self.cache[path][0]:
-                return
+                return nothing
             self.flush_pending(path)
             changes = history.diff_entries(list(nos.read_archive(path)), self.cache[path][1])
             note = "; ".join(dict.fromkeys(self.dirty.get(path, {}).get("what", [])))[:300]
-            history.add(self.history_path(), os.path.basename(path), changes, note)
         except Exception as e:  # noqa: BLE001  - the history must never stop a save
             print("history:", e)
+            return nothing
+
+        def write() -> None:
+            try:
+                history.add(self.history_path(), os.path.basename(path), changes, note)
+            except Exception as e:  # noqa: BLE001
+                print("history:", e)
+        return write
 
     def save_as(self) -> None:
         if len(self.dirty) != 1:
@@ -870,7 +894,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         self.status.set("Changes discarded.")
 
     def read_picture_file(self, title: str):
-        path = filedialog.askopenfilename(title=title, filetypes=[("Pictures", "*.png *.bmp"), ("All files", "*.*")])
+        path, self._dropped_picture = getattr(self, "_dropped_picture", ""), ""
+        path = path or filedialog.askopenfilename(title=title, filetypes=[("Pictures", "*.png *.bmp"), ("All files", "*.*")])
         if not path:
             return None
         data = open(path, "rb").read()
@@ -3900,7 +3925,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         root = os.path.dirname(self.game_dir.get())
         self.busy(True, "Applying the mod pack…")
         self._pack_path = path
-        self.run_bg("applypack", lambda: modpack.apply(path, root))
+        self.run_bg("applypack", lambda: patchguard.pack_on(CACHE, root, path))
 
     def _done_applypack(self, result, err) -> None:
         self.busy(False)
@@ -4232,53 +4257,19 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                 w.bind("<Button-1>", lambda e, u=url: webbrowser.open(u))
 
 
-def apply_pack_only(pack: str, game_root: str | None = None) -> int:
-    """`NosTaleFileTools.exe --apply pack.ntmod [game folder]`: put a mod pack on the game, with message boxes."""
-    root = tk.Tk()
-    root.withdraw()
-    try:
-        man = modpack.describe(pack)
-    except Exception as e:  # noqa: BLE001
-        messagebox.showerror("Mod pack", f"This is not a mod pack.\n\n{e}")
-        return 1
-    if not game_root:
-        found = next((d for d in DEFAULT_DIRS if os.path.isdir(d)), None)
-        game_root = os.path.dirname(found) if found else None
-    if not game_root or not os.path.isdir(os.path.join(game_root, "NostaleData")):
-        game_root = filedialog.askdirectory(title=M("Choose your game folder (the one with NostaleData inside)"))
-        if game_root and os.path.basename(game_root.rstrip("/\\")).lower() == "nostaledata":
-            game_root = os.path.dirname(game_root.rstrip("/\\"))
-    if not game_root or not os.path.isdir(os.path.join(game_root, "NostaleData")):
-        messagebox.showerror("Not found", "The NostaleData folder was not found there.")
-        return 1
-    text = f"{man.get('name', 'Mod pack')} {man.get('version', '')}".strip() + (f"  ({man['author']})" if man.get("author") else "")
-    if modpack.programs(man):
-        text += "\n\n⚠ " + T("This pack changes a program file. Only put it on when you trust the author") + ": " + ", ".join(
-            modpack.programs(man))
-    if man.get("description"):
-        text += "\n\n" + man["description"]
-    if not messagebox.askyesno("Apply mod pack", f"{text}\n\nGame folder: {game_root}\n\nOriginals are kept as .bak. "
-                               "Close the game first. Apply it?"):
-        return 0
-    try:
-        res = modpack.apply(pack, game_root)
-    except PermissionError as e:
-        messagebox.showerror("Mod pack failed", f"{e}\n\nIf the game is running, close it and try again.")
-        return 1
-    except Exception as e:  # noqa: BLE001
-        messagebox.showerror("Mod pack failed", str(e))
-        return 1
-    messagebox.showinfo("Mod pack", "Done.\n\n" + "\n".join(f"{k.split('/')[-1]}: {v}" for k, v in res.items()))
-    return 0
-
-
 def main() -> int:
     if "--apply" in sys.argv:
         rest = sys.argv[sys.argv.index("--apply") + 1:]
         if rest:
-            return apply_pack_only(rest[0], rest[1] if len(rest) > 1 else None)
-    app = App()
+            from .gui_player import Player
+            return Player(rest[0], rest[1] if len(rest) > 1 else None).run()
     arg = sys.argv[-1] if len(sys.argv) > 1 else ""
+    if arg.lower().endswith(modpack.EXT) and os.path.isfile(arg):           # a pack was double-clicked
+        from .gui_player import Player
+        if Player(arg).run() != 2:
+            return 0
+        arg = ""
+    app = App()
     if arg.lower().endswith(".nos") and os.path.isfile(arg):
         app.show("explorer")
         app.open_archive(arg)

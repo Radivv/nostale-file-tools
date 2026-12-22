@@ -16,7 +16,7 @@ faulthandler.dump_traceback_later(420, exit=True)
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 os.environ["NOSTALE_TOOLS_LANG"] = LANG
-HOME = tempfile.mkdtemp()
+HOME = tempfile.mkdtemp(prefix="Gry ś ż ")          # spaces and Polish letters, as in many game folders
 os.environ["HOME"] = os.environ["USERPROFILE"] = HOME
 
 import tkinter as tk  # noqa: E402
@@ -345,6 +345,41 @@ def help_test():
     close_all()
 
 
+def player_test():
+    """The small window for players: a pack goes on and comes off again."""
+    import shutil
+    import time
+
+    from nostale_tools import modpack
+    from nostale_tools.gui_player import Player
+    root = os.path.join(HOME, "player")
+    shutil.copytree(os.path.dirname(DATA), root, ignore=shutil.ignore_patterns("*.bak"))
+    data = os.path.join(root, "NostaleData", "NSipData.NOS")
+    was = open(data, "rb").read()
+    shutil.copy(data, data + ".bak")
+    head, icons = zlibnos.header_of(data), zlibnos.read_archive(data)[1]
+    zlibnos.set_data(icons[0], icons[1].data())
+    zlibnos.write_archive(data, head, icons)
+    pack = os.path.join(HOME, "mód.ntmod")
+    modpack.create(modpack.find_pairs(root), pack, "Test", "me", description="An icon")
+    shutil.move(data + ".bak", data)
+    p = Player(pack, os.path.join(root, "NostaleData"))
+
+    def go(fn):
+        fn()
+        end = time.time() + 20
+        while str(p.b_on["state"]) == "disabled" and time.time() < end:
+            p.root.update()
+            time.sleep(0.02)
+        return open(data, "rb").read()
+    check("a player puts the mod on", go(p.install) != was)
+    check("and takes it off", go(p.remove) == was)
+    p.language("de")
+    check("in another language", str(p.b_on["text"]) == "Installieren")
+    p.language(LANG)
+    p.root.destroy()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -500,6 +535,26 @@ def comfort_test():
 
 
 step("tour", tour)
+def drop_test():
+    """Files dropped on the window - on Windows with the message the Explorer sends."""
+    from nostale_tools import windrop
+    got = []
+    real, app.dropped = app.dropped, lambda paths: got.append(paths) or real(paths)
+    if sys.platform == "win32":
+        app.drop_start() if not getattr(app, "drop_target", None) else None
+        app.drop_target.fn = app.dropped
+        windrop.pretend(app.drop_target, [app.gpath("NSipData.NOS"), "C:\\ś ż.txt"])
+    else:
+        app.dropped([app.gpath("NSipData.NOS"), "x"])
+    spin(lambda: bool(got) and app.ex_path.endswith("NSipData.NOS"))
+    check("a dropped archive opens", bool(got) and len(got[0]) == 2 and app.ex_path.endswith("NSipData.NOS"))
+    print("     dropped:", got)
+    check("a dropped picture without a target", real([os.path.join(HOME, "x.png")]) in ("hint", "picture"))
+    del app.dropped
+
+
+step("player", player_test) if len(sys.argv) <= 2 else None
+step("drop", drop_test) if len(sys.argv) <= 2 else None
 step("comfort", comfort_test) if len(sys.argv) <= 2 else None
 step("update", update_test) if len(sys.argv) <= 2 else None
 step("help", help_test) if len(sys.argv) <= 2 else None

@@ -170,3 +170,36 @@ def reapply(ch: dict, obj) -> None:
 
 __all__ = ["launcher_files", "note_saved", "replaced", "is_replaced", "stale_backups", "accept", "update_changes",
            "summary", "lost", "reapply", "DatFile", "LangFile"]
+
+
+def pack_on(cache: str, game_root: str, pack: str) -> dict:
+    """Put a mod pack on, with backups that are right after a game update too: a .bak from before the update would bring
+    an old game file back when the mod is taken off, so it is dropped first. Returns {file: what happened}."""
+    from . import modpack
+    data_dir = os.path.join(game_root, "NostaleData")
+    files = [os.path.basename(rel) for rel in modpack.describe(pack)["files"]]
+    stale = [n for n in replaced(cache, data_dir) if n in files]
+    if stale:
+        accept(cache, data_dir, stale)
+    res = modpack.apply(pack, game_root)
+    for n in files:
+        path = os.path.join(data_dir, n)
+        if os.path.isfile(path):
+            note_saved(cache, data_dir, path)
+    return res
+
+
+def pack_off(cache: str, game_root: str, pack: str) -> dict:
+    """Take a mod pack off. A file that a game update has replaced since is the new game file already and stays."""
+    from . import modpack
+    data_dir = os.path.join(game_root, "NostaleData")
+    files = [os.path.basename(rel) for rel in modpack.describe(pack)["files"]]
+    stale = [n for n in replaced(cache, data_dir) if n in files]
+    if stale:
+        accept(cache, data_dir, stale)
+    res = modpack.uninstall(pack, game_root)
+    for n in files:
+        path = os.path.join(data_dir, n)
+        if os.path.isfile(path):
+            note_saved(cache, data_dir, path)
+    return res

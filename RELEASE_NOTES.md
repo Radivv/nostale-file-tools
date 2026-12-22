@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.33.0 (for players, drag and drop):
+
+- For players: a mod pack opens with a double-click (after the installer) or with "Install mod.bat" of the players' folder. One small window: name, picture, description, game folder, Install, Take it off. English, Polish, German, French.
+- Taking a mod off is right after a game update too: an old backup from before the update is never put back.
+- Drag and drop on the window: .NOS, mod packs, maps, records, OBJ / STL, pictures (onto the picture picked in the Gallery), a game folder.
+- Saving into a folder that Windows protects (Program Files): a clear message what to do; your changes stay. The history only lists saves that worked.
+- Tested in folders with spaces and Polish letters.
+
 New in 3.32.0 (own 3D models):
 
 - Own 3D model from a file: OBJ (with its MTL and PNG pictures) or STL. Choose the height on the map, give every surface a picture or a colour, look at it from all sides, and put it into the game as a new model or in place of an existing one. Very detailed files are made simpler by themselves.

@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.33.0": ['Mod packs for players: a double-click on a pack opens a small window with one button, in four languages.',
+               'Drop files on the window: archives, packs, maps, models, pictures or a game folder.',
+               'When a folder is protected by Windows the program says so, and a failed save leaves no half files behind.'],
     "3.32.0": ['Own 3D models: an OBJ or STL file (also from CAD or for 3D printing) becomes a model of the game, with your picture or colour.',
                'Pictures on a model: swap them and see the result on the model at once.',
                'Fixed: textures that repeat on a surface were stretched on many 3D models.'],

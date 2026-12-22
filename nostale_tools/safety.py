@@ -24,6 +24,18 @@ def signature(path: str) -> list | None:
     return [st.st_size, st.st_mtime_ns]
 
 
+def can_write(folder: str) -> bool:
+    """Whether a new file can be made in a folder (os.access says yes for Program Files on Windows)."""
+    name = os.path.join(folder, f".rgtest{os.getpid()}")
+    try:
+        with open(name, "wb"):
+            pass
+        os.remove(name)
+        return True
+    except OSError:
+        return False
+
+
 def verify(path: str, kind: int, entries: list) -> None:
     """Read an archive that was just written and compare it with what should be in it."""
     if kind:

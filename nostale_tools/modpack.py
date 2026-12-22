@@ -545,7 +545,7 @@ def server_export(game_data_dir: str, out_dir: str, lang: str = "uk") -> dict:
 
 
 KIT_BAT = """@echo off
-rem Puts the mod on your game. Close the game first.
+rem Opens the window that puts the mod on your game. Close the game first.
 cd /d "%~dp0"
 if not exist NosTaleFileTools.exe (
   echo NosTaleFileTools.exe is missing. Download it from
@@ -556,6 +556,14 @@ if not exist NosTaleFileTools.exe (
 )
 start "" NosTaleFileTools.exe --apply "{pack}"
 """
+
+
+KIT_TEXT = (
+    ("English", "By", "How to install", ("Close the game.", "Double-click  Install mod.bat",
+     "Check the game folder and press Install."), "The same window takes the mod off again: press Take it off."),
+    ("Polski", "Autor:", "Jak zainstalować", ("Zamknij grę.", "Kliknij dwa razy  Install mod.bat",
+     "Sprawdź folder gry i naciśnij Zainstaluj."), "To samo okno zdejmuje moda: naciśnij Zdejmij."),
+)
 
 
 def make_kit(pack_path: str, out_dir: str, exe_path: str | None = None) -> list[str]:
@@ -571,18 +579,16 @@ def make_kit(pack_path: str, out_dir: str, exe_path: str | None = None) -> list[
     with open(os.path.join(out_dir, "Install mod.bat"), "w", encoding="ascii", errors="replace", newline="\r\n") as f:
         f.write(KIT_BAT.format(pack=name))
     lines = [info.get("name", "Mod pack"), "=" * len(info.get("name", "Mod pack")), ""]
-    if info.get("author"):
-        lines += [f"By {info['author']}", ""]
+    for word, by, how, steps, end in KIT_TEXT:
+        lines += [f"--- {word} ---", ""]
+        if info.get("author"):
+            lines += [f"{by} {info['author']}", ""]
+        lines += [how] + [f"{i}. {t}" for i, t in enumerate(steps, 1)] + ["", end, ""]
     if info.get("description"):
-        lines += [info["description"], ""]
-    lines += ["How to install", "--------------", "1. Close the game.", "2. Double-click  Install mod.bat",
-              "3. Choose your game folder if you are asked, and confirm.", "",
-              "The files that change are first kept as .bak copies next to the originals.",
-              "To remove the mod, rename those .bak files back.", ""]
+        lines[3:3] = [info["description"], ""]
     if not exe_path:
-        lines += ["NosTaleFileTools.exe must be in this folder. Get it from",
-                  "https://github.com/Radivv/nostale-file-tools/releases/latest", ""]
-    with open(os.path.join(out_dir, "README.txt"), "w", encoding="utf-8", newline="\r\n") as f:
+        lines += ["NosTaleFileTools.exe:  https://github.com/Radivv/nostale-file-tools/releases/latest", ""]
+    with open(os.path.join(out_dir, "README.txt"), "w", encoding="utf-8-sig", newline="\r\n") as f:
         f.write("\n".join(lines))
     if exe_path and os.path.isfile(exe_path):
         shutil.copy2(exe_path, os.path.join(out_dir, "NosTaleFileTools.exe"))

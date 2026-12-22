@@ -119,6 +119,8 @@ z dropami, mapami i sklepami.
 - **Utwórz paczkę modów…** - wszystkie Twoje zmiany w jednym małym pliku `.ntmod`.
 - **Paczki ▾**: obejrzyj paczkę przed nałożeniem, przetestuj ją na kopii klienta, zrób mniejszą paczkę
   (tylko teksty, tylko dane, tylko obrazki), stronę-galerię paczek albo zdejmij paczkę z powrotem.
+- **Dla graczy**: zainstalowany program otwiera paczkę `.ntmod` podwójnym kliknięciem: małe okno, jeden przycisk „Zainstaluj”, drugi „Zdejmij”.
+- **Przeciągnij i upuść**: paczkę, plik `.NOS`, mapę, model OBJ / STL albo obrazek możesz po prostu upuścić na okno programu.
 - **Nałóż paczkę modów…** - przed nałożeniem widzisz każdą zmianę; oryginały zostają jako `.bak`.
 
 ## 9. Wygoda pracy
