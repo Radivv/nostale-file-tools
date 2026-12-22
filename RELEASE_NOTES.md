@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.53.0 (buildings of every map as sets, fences along a line):
+
+- **3D map, sets**: choose a map and see its buildings as small pictures, each with the trees, stairs, lamps and garlands that belong to it. Pick one, it follows the mouse, Q / E turn it, a click puts it down and blocks the cells below. Own sets: select what you like, give it a name, and it can be put on every map.
+- **3D map, rows**: select one piece of a fence, wall or road, click where the row begins and then corner after corner.
+
 New in 3.52.0 (skills with effects and sounds on the 3D map):
 
 - **3D map, skills**: while you walk, a skill bar with the icons of the game shows the skills of every class and specialist card. Click one or press 1-9: the casting effect plays on the walker, the hit on the nearest monster (or in front of him), with the sounds of the game. Your own effects can be tried this way too.

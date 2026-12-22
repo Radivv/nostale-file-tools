@@ -45,6 +45,7 @@ from .gui_comfort import ComfortMixin
 from .gui_update import UpdateMixin
 from .gui_report import ReportProblemMixin
 from .gui_walk import WalkMixin
+from .gui_sets import SetsMixin
 from .gui_timeline import TimelineMixin
 from .gui_effects import EffectsMixin
 from .gui_terrain import TerrainMixin
@@ -183,7 +184,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")

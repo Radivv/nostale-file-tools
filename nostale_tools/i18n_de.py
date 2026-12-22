@@ -10640,3 +10640,85 @@ UI.update({'3D map: music of the game while you walk.': '3D-Karte: Musik des Spi
  'This skill has no effect picture.': 'Diese Fertigkeit hat kein Effektbild.',
  'Volume': 'Lautstärke'})
 MSG.update({})
+
+UI.update({'3D map, rows: a fence, wall or road along a line, corner after corner, turned and spaced by itself.': '3D-Karte, '
+                                                                                                        'Reihen: '
+                                                                                                        'ein '
+                                                                                                        'Zaun, '
+                                                                                                        'eine '
+                                                                                                        'Mauer '
+                                                                                                        'oder '
+                                                                                                        'ein '
+                                                                                                        'Weg '
+                                                                                                        'entlang '
+                                                                                                        'einer '
+                                                                                                        'Linie, '
+                                                                                                        'Ecke '
+                                                                                                        'für '
+                                                                                                        'Ecke, '
+                                                                                                        'von '
+                                                                                                        'selbst '
+                                                                                                        'gedreht '
+                                                                                                        'und '
+                                                                                                        'verteilt.',
+ '3D map, sets: put any building of any map of the game - with its trees, stairs and lamps - on your map with one click, or keep your own sets.': '3D-Karte, '
+                                                                                                                                                  'Sets: '
+                                                                                                                                                  'jedes '
+                                                                                                                                                  'Gebäude '
+                                                                                                                                                  'jeder '
+                                                                                                                                                  'Karte '
+                                                                                                                                                  'des '
+                                                                                                                                                  'Spiels '
+                                                                                                                                                  '- '
+                                                                                                                                                  'mit '
+                                                                                                                                                  'Bäumen, '
+                                                                                                                                                  'Treppen '
+                                                                                                                                                  'und '
+                                                                                                                                                  'Lampen '
+                                                                                                                                                  '- '
+                                                                                                                                                  'mit '
+                                                                                                                                                  'einem '
+                                                                                                                                                  'Klick '
+                                                                                                                                                  'auf '
+                                                                                                                                                  'die '
+                                                                                                                                                  'eigene '
+                                                                                                                                                  'Karte '
+                                                                                                                                                  'setzen '
+                                                                                                                                                  'oder '
+                                                                                                                                                  'eigene '
+                                                                                                                                                  'Sets '
+                                                                                                                                                  'behalten.',
+ 'Buildings of a map': 'Gebäude einer Karte',
+ 'Click where it should stand. Q / E turn it, Esc stops.': 'Klicken, wo es stehen soll. Q / E drehen, Esc '
+                                                           'beendet.',
+ 'Click where the row begins, then click corner after corner. Esc stops.': 'Den Anfang der Reihe anklicken, '
+                                                                           'dann Ecke für Ecke. Esc beendet.',
+ 'Keep as a set': 'Als Set behalten',
+ 'Kept. It can be put on every map now.': 'Behalten. Es kann jetzt auf jede Karte gesetzt werden.',
+ 'My sets': 'Meine Sets',
+ 'Name of the set': 'Name des Sets',
+ 'Now click where it should go.': 'Jetzt klicken, wohin sie gehen soll.',
+ 'Row along a line': 'Reihe entlang einer Linie',
+ 'Select objects (a house: With what belongs to it) and keep them here as a set. It works on every map.': 'Objekte '
+                                                                                                          'auswählen '
+                                                                                                          '(ein '
+                                                                                                          'Haus: '
+                                                                                                          'Mit '
+                                                                                                          'allem, '
+                                                                                                          'was '
+                                                                                                          'dazugehört) '
+                                                                                                          'und '
+                                                                                                          'hier '
+                                                                                                          'als '
+                                                                                                          'Set '
+                                                                                                          'behalten. '
+                                                                                                          'Es '
+                                                                                                          'geht '
+                                                                                                          'auf '
+                                                                                                          'jeder '
+                                                                                                          'Karte.',
+ 'Select one piece of the fence, wall or road first.': 'Zuerst ein Stück des Zauns, der Mauer oder des Wegs '
+                                                       'auswählen.',
+ 'Sets (a house with all that belongs to it)': 'Sets (ein Haus mit allem, was dazugehört)',
+ 'This set is not there any more.': 'Dieses Set gibt es nicht mehr.'})
+MSG.update({'A set has 1 to {} objects (no ground).': 'Ein Set hat 1 bis {} Objekte (ohne Boden).', 'Set {}': 'Set {}'})

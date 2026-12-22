@@ -455,6 +455,16 @@ def map3d_test():
     ask("op", {"op": "undo", "map": 1})
     check("3D place and delete monsters", n1 == [n0[0] + got_["placed"], n0[1]] and got_["placed"] > 0 and n2[1] == n0[1] - 1 and
           have() == n0)
+    ids_ = [r[0] for r in json.loads(ask("scene"))["objects"] if r[2] == 2][:3]
+    s0 = app.mp_scene.to_bytes()
+    if ids_:
+        ask("op", {"op": "set_keep", "map": 1, "ids": ids_, "name": "Test"})
+        own = json.loads(ask("sets/own"))
+        put = json.loads(ask("op", {"op": "set_put", "map": 1, "ids": [], "set": own[-1]["id"], "x": 9, "y": 0, "z": 9, "deg": 90}))
+        ask("op", {"op": "undo", "map": 1})
+        check("3D sets", len(put["changed"]) == len(ids_) == len(own[-1]["rows"]) and app.mp_scene.to_bytes() == s0)
+        ask("op", {"op": "set_drop", "map": 1, "set": int(own[-1]["id"][4:])})
+        check("3D sets gone", len(json.loads(ask("sets/own"))) == len(own) - 1 and isinstance(json.loads(ask("sets/1")), list))
     bar = json.loads(ask("skills/w65536"))
     check("3D skill bar", isinstance(bar["skills"], list) and bar["owner"] in [o[0] for o in bar["owners"]] and isinstance(json.loads(ask("music")), list))
     check("3D find", any(r[0] == 1 for r in json.loads(ask("find/1"))))

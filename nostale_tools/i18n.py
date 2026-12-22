@@ -9569,6 +9569,88 @@ PL.update({'3D map: music of the game while you walk.': 'Mapa 3D: muzyka gry pod
  'Volume': 'Głośność'})
 MSG_PL.update({})
 
+PL.update({'3D map, rows: a fence, wall or road along a line, corner after corner, turned and spaced by itself.': 'Mapa '
+                                                                                                        '3D, '
+                                                                                                        'rzędy: '
+                                                                                                        'płot, '
+                                                                                                        'mur '
+                                                                                                        'albo '
+                                                                                                        'droga '
+                                                                                                        'wzdłuż '
+                                                                                                        'linii, '
+                                                                                                        'narożnik '
+                                                                                                        'po '
+                                                                                                        'narożniku; '
+                                                                                                        'obrót '
+                                                                                                        'i '
+                                                                                                        'odstępy '
+                                                                                                        'same '
+                                                                                                        'się '
+                                                                                                        'dobierają.',
+ '3D map, sets: put any building of any map of the game - with its trees, stairs and lamps - on your map with one click, or keep your own sets.': 'Mapa '
+                                                                                                                                                  '3D, '
+                                                                                                                                                  'zestawy: '
+                                                                                                                                                  'dowolny '
+                                                                                                                                                  'budynek '
+                                                                                                                                                  'z '
+                                                                                                                                                  'dowolnej '
+                                                                                                                                                  'mapy '
+                                                                                                                                                  'gry '
+                                                                                                                                                  '- '
+                                                                                                                                                  'z '
+                                                                                                                                                  'drzewami, '
+                                                                                                                                                  'schodami '
+                                                                                                                                                  'i '
+                                                                                                                                                  'lampami '
+                                                                                                                                                  '- '
+                                                                                                                                                  'stawiasz '
+                                                                                                                                                  'na '
+                                                                                                                                                  'swojej '
+                                                                                                                                                  'mapie '
+                                                                                                                                                  'jednym '
+                                                                                                                                                  'kliknięciem '
+                                                                                                                                                  'albo '
+                                                                                                                                                  'zapisujesz '
+                                                                                                                                                  'własne '
+                                                                                                                                                  'zestawy.',
+ 'Buildings of a map': 'Budynki z mapy',
+ 'Click where it should stand. Q / E turn it, Esc stops.': 'Kliknij, gdzie ma stać. Q / E obracają, Esc '
+                                                           'kończy.',
+ 'Click where the row begins, then click corner after corner. Esc stops.': 'Kliknij początek rzędu, potem '
+                                                                           'kolejne narożniki. Esc kończy.',
+ 'Keep as a set': 'Zapisz jako zestaw',
+ 'Kept. It can be put on every map now.': 'Zapisane. Możesz go teraz postawić na każdej mapie.',
+ 'My sets': 'Moje zestawy',
+ 'Name of the set': 'Nazwa zestawu',
+ 'Now click where it should go.': 'Teraz kliknij, dokąd ma iść.',
+ 'Row along a line': 'Rząd wzdłuż linii',
+ 'Select objects (a house: With what belongs to it) and keep them here as a set. It works on every map.': 'Zaznacz '
+                                                                                                          'obiekty '
+                                                                                                          '(dom: '
+                                                                                                          'Razem '
+                                                                                                          'z '
+                                                                                                          'tym, '
+                                                                                                          'co '
+                                                                                                          'do '
+                                                                                                          'niego '
+                                                                                                          'należy) '
+                                                                                                          'i '
+                                                                                                          'zapisz '
+                                                                                                          'je '
+                                                                                                          'tutaj '
+                                                                                                          'jako '
+                                                                                                          'zestaw. '
+                                                                                                          'Działa '
+                                                                                                          'na '
+                                                                                                          'każdej '
+                                                                                                          'mapie.',
+ 'Select one piece of the fence, wall or road first.': 'Najpierw zaznacz jeden kawałek płotu, muru albo '
+                                                       'drogi.',
+ 'Sets (a house with all that belongs to it)': 'Zestawy (dom ze wszystkim, co do niego należy)',
+ 'This set is not there any more.': 'Tego zestawu już nie ma.'})
+MSG_PL.update({'A set has 1 to {} objects (no ground).': 'Zestaw ma od 1 do {} obiektów (bez ziemi).',
+ 'Set {}': 'Zestaw {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

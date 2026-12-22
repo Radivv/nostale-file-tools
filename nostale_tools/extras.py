@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.53.0": ['3D map, sets: put any building of any map of the game - with its trees, stairs and lamps - on your map with one click, or keep your own sets.',
+               '3D map, rows: a fence, wall or road along a line, corner after corner, turned and spaced by itself.'],
     "3.52.0": ['3D map: the walker casts the skills of every class and card - with the real effects and sounds of the game, by click or with the keys 1-9.',
                '3D map: music of the game while you walk.'],
     "3.51.0": ['Report a problem: a window with a picture of the program that you can add; you see everything before you send it yourself on GitHub.',

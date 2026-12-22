@@ -11504,3 +11504,96 @@ UI.update({'3D map: music of the game while you walk.': 'Carte 3D : musique du j
  'This skill has no effect picture.': "Cette compétence n'a pas d'image d'effet.",
  'Volume': 'Volume'})
 MSG.update({})
+
+UI.update({'3D map, rows: a fence, wall or road along a line, corner after corner, turned and spaced by itself.': 'Carte '
+                                                                                                        '3D, '
+                                                                                                        'rangées '
+                                                                                                        ': '
+                                                                                                        'une '
+                                                                                                        'clôture, '
+                                                                                                        'un '
+                                                                                                        'mur '
+                                                                                                        'ou '
+                                                                                                        'une '
+                                                                                                        'route '
+                                                                                                        'le '
+                                                                                                        'long '
+                                                                                                        "d'une "
+                                                                                                        'ligne, '
+                                                                                                        'coin '
+                                                                                                        'après '
+                                                                                                        'coin, '
+                                                                                                        'tourné '
+                                                                                                        'et '
+                                                                                                        'espacé '
+                                                                                                        'tout '
+                                                                                                        'seul.',
+ '3D map, sets: put any building of any map of the game - with its trees, stairs and lamps - on your map with one click, or keep your own sets.': 'Carte '
+                                                                                                                                                  '3D, '
+                                                                                                                                                  'ensembles '
+                                                                                                                                                  ': '
+                                                                                                                                                  'placez '
+                                                                                                                                                  "d'un "
+                                                                                                                                                  'clic '
+                                                                                                                                                  "n'importe "
+                                                                                                                                                  'quel '
+                                                                                                                                                  'bâtiment '
+                                                                                                                                                  'de '
+                                                                                                                                                  "n'importe "
+                                                                                                                                                  'quelle '
+                                                                                                                                                  'carte '
+                                                                                                                                                  'du '
+                                                                                                                                                  'jeu '
+                                                                                                                                                  '- '
+                                                                                                                                                  'avec '
+                                                                                                                                                  'ses '
+                                                                                                                                                  'arbres, '
+                                                                                                                                                  'escaliers '
+                                                                                                                                                  'et '
+                                                                                                                                                  'lampes '
+                                                                                                                                                  '- '
+                                                                                                                                                  'ou '
+                                                                                                                                                  'gardez '
+                                                                                                                                                  'vos '
+                                                                                                                                                  'propres '
+                                                                                                                                                  'ensembles.',
+ 'Buildings of a map': "Bâtiments d'une carte",
+ 'Click where it should stand. Q / E turn it, Esc stops.': 'Cliquez où il doit être. Q / E le tournent, '
+                                                           'Échap arrête.',
+ 'Click where the row begins, then click corner after corner. Esc stops.': 'Cliquez le début de la rangée, '
+                                                                           'puis coin après coin. Échap '
+                                                                           'arrête.',
+ 'Keep as a set': 'Garder comme ensemble',
+ 'Kept. It can be put on every map now.': 'Gardé. Il peut maintenant être placé sur toute carte.',
+ 'My sets': 'Mes ensembles',
+ 'Name of the set': "Nom de l'ensemble",
+ 'Now click where it should go.': 'Cliquez maintenant où elle doit aller.',
+ 'Row along a line': "Rangée le long d'une ligne",
+ 'Select objects (a house: With what belongs to it) and keep them here as a set. It works on every map.': 'Sélectionnez '
+                                                                                                          'des '
+                                                                                                          'objets '
+                                                                                                          '(une '
+                                                                                                          'maison '
+                                                                                                          ': '
+                                                                                                          'Avec '
+                                                                                                          'ce '
+                                                                                                          'qui '
+                                                                                                          'en '
+                                                                                                          'fait '
+                                                                                                          'partie) '
+                                                                                                          'et '
+                                                                                                          'gardez-les '
+                                                                                                          'ici '
+                                                                                                          'comme '
+                                                                                                          'ensemble. '
+                                                                                                          'Il '
+                                                                                                          'marche '
+                                                                                                          'sur '
+                                                                                                          'toute '
+                                                                                                          'carte.',
+ 'Select one piece of the fence, wall or road first.': "Sélectionnez d'abord un morceau de clôture, de mur "
+                                                       'ou de route.',
+ 'Sets (a house with all that belongs to it)': 'Ensembles (une maison avec tout ce qui en fait partie)',
+ 'This set is not there any more.': "Cet ensemble n'existe plus."})
+MSG.update({'A set has 1 to {} objects (no ground).': 'Un ensemble a de 1 à {} objets (sans sol).',
+ 'Set {}': 'Ensemble {}'})

@@ -97,6 +97,8 @@ class Map3DMixin:
             return "image/png", pic
         if name.startswith("maps/"):
             return JSON, json.dumps(self._on_main(lambda: self.m3_maps(unquote(name[5:]))), ensure_ascii=False).encode()
+        if name.startswith("sets/"):
+            return JSON, json.dumps(self._on_main(lambda: self.m3_sets(name[5:])), ensure_ascii=False).encode()
         if name == "cells":
             body = self._on_main(lambda: bytes(self.mp_cells.cells) if self.mp_cells else b"")
             return "application/octet-stream", body
@@ -427,7 +429,18 @@ class Map3DMixin:
                 raise ValueError("nothing to do")
             self.m3_fresh(mappics.GROUND + self.mp_id)
             return dict(self.m3_state(), fresh=self._m3_news)
-        if op == "scatter":
+        if op == "set_keep":
+            self.set_keep(sel, str(d.get("name") or ""))
+            return self.m3_state()
+        if op == "set_drop":
+            self.set_drop(int(d["set"]))
+            return self.m3_state()
+        if op == "set_put":
+            self.set_nodes(str(d["set"]))                    # a set that is gone must not leave a step to undo
+            self._map_push_undo()
+            new = self.set_put(str(d["set"]), num("x"), num("y"), num("z"), num("deg", -36000, 36000))
+            what = f"placed a set of {len(new)} objects"
+        elif op == "scatter":
             key, items = int(d["model"]), d.get("items") or []
             m = self.model_get(key)
             if m is None or not m.objects:
