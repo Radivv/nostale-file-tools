@@ -79,6 +79,7 @@ class AppMixin:
         self.game_dir.set(folder)
         self.recent_add(folder)
         self.cache.clear()
+        self.steps_forget()
         self.pending.clear()
         for name in ("_looks", "_models", "_model_tex", "_model_thumbs", "_mon_photos", "_mon_gifs", "_model_col"):
             self.__dict__.pop(name, None)
@@ -339,6 +340,7 @@ class AppMixin:
                                  "launcher) and try again.")
             return None
         self.cache.clear()
+        self.steps_forget()
         self.pending.clear()
         self.files_changed()
         self.pack_note(path, on=False)
@@ -386,6 +388,7 @@ class AppMixin:
             messagebox.showerror("Mod pack failed", f"{err}\n\nIf the game is running, close it and try again.")
             return
         self.cache.clear()
+        self.steps_forget()
         self.pending.clear()
         self.files_changed()
         for p in getattr(self, "_many_paths", []):

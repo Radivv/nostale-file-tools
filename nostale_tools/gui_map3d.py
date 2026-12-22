@@ -99,6 +99,8 @@ class Map3DMixin:
             return JSON, json.dumps(self._on_main(lambda: self.m3_maps(unquote(name[5:]))), ensure_ascii=False).encode()
         if name.startswith("grounds/"):
             return JSON, json.dumps(self._on_main(lambda: self.ground_kinds(int(name[8:])))).encode()
+        if name.startswith("near/"):
+            return JSON, json.dumps(self._on_main(lambda: self.map_near(name[5:]), 60)).encode()
         if name in ("check", "steps"):
             fn = {"check": self.map_check, "steps": self.map_steps}[name]
             return JSON, json.dumps(self._on_main(fn, 120), ensure_ascii=False).encode()

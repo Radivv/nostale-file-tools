@@ -15,7 +15,7 @@ from .i18n import M, T
 messagebox = i18n.Boxes(messagebox)
 ZOOMS = (100, 115, 130, 150)
 TAKEN_KEYS = {"Control-s", "Control-z", "Control-y", "Control-f", "Control-k", "Control-c", "Control-v", "Control-x", "Control-a",
-              "Control-t", "Control-w", "F1", "F5"} | {f"Control-Key-{i}" for i in range(1, 9)}
+              "Control-Shift-Z", "Control-t", "Control-w", "F1", "F5"} | {f"Control-Key-{i}" for i in range(1, 9)}
 
 
 class _Theme:

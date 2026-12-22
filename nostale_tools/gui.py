@@ -54,6 +54,7 @@ from .gui_itemtree import ItemTreeMixin
 from .gui_mods import ModsMixin
 from .gui_spread import SpreadMixin
 from .gui_serverkit import ServerKitMixin
+from .gui_steps import StepsMixin
 from .gui_season import SeasonMixin
 from .gui_fitting import FittingMixin
 from .gui_mapwork import MapWorkMixin
@@ -195,7 +196,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -737,6 +738,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
             else:
                 kind, entries = 0, list(nos.read_archive(path))
             self.cache[path] = (kind, entries)
+            self.steps_begin(path)
         kind, entries = self.cache[path]
         return path, kind, entries
 
@@ -745,6 +747,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
         d = self.dirty.setdefault(path, {"n": 0, "what": []})
         d["n"] += 1
         d["what"].append(what)
+        self.steps_note(path, what)
         self.update_dirty_bar()
         self.status.set(f"Changed {M(what)} in {os.path.basename(path)} - press Save to write it to the file.")
 
@@ -824,6 +827,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
                 messagebox.showerror("Cannot save", f"{os.path.basename(path)}:\n\n{e}")
                 break
             self.file_sigs[path] = safety.signature(path)
+            self.steps_saved(path)
             done.append(os.path.basename(path))
             rebuild |= bool(re.match(r"NS(gtd|lang)Data", os.path.basename(path)))
             del self.dirty[path]
@@ -906,6 +910,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
             for k in [k for k in self.pending if k[0] == path]:
                 del self.pending[k]
             del self.dirty[path]
+        self.steps_forget()
         self.update_dirty_bar()
         self.unsaved_drop()
         self.files_changed()
@@ -1687,6 +1692,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
         c.bind("<Motion>", self._map_coords)
         self.bind_all("<Control-z>", lambda e: self.map_undo() if self.current == "maps" else (
             self.undo_record() if self.current == "database" and not isinstance(e.widget, (tk.Text, tk.Entry)) else None))
+        self.bind_all("<Control-Shift-Z>", lambda _e: self.steps_back_one())
         self.bind_all("<Control-y>", lambda e: self.redo_record() if self.current == "database" and not isinstance(
             e.widget, (tk.Text, tk.Entry)) else None)
         hint_row = tk.Frame(mid, bg=BG)
@@ -3976,6 +3982,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
             messagebox.showerror("Mod pack failed", f"{err}\n\nIf the game is running, close it and try again.")
             return
         self.cache.clear()
+        self.steps_forget()
         self.pending.clear()
         self.raw_files.clear()
         self.files_changed()

@@ -1927,6 +1927,7 @@ class ToolsMixin:
                                      "launcher) and try again.", parent=win)
                 return None
             self.cache.clear()
+            self.steps_forget()
             self.pending.clear()
             self.dirty.clear()
             self.raw_files.clear()

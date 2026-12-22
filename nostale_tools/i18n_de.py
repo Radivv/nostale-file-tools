@@ -12520,3 +12520,131 @@ UI.update({'Next quest': 'Nächste Quest',
                                                          'über die 3D-Karte laufen',
  'skip': 'überspringen'})
 MSG.update({})
+
+UI.update({'A mod catalogue out of web pages, and a page of its own for every mod': 'Ein Mod-Katalog aus Webseiten und '
+                                                                          'eine eigene Seite für jeden Mod',
+ 'Add page': 'Seite hinzufügen',
+ 'Click a mod to read about it.': 'Klicke einen Mod an, um mehr zu lesen.',
+ 'Everything I did (go back to any step)': 'Alles, was ich getan habe (zu jedem Schritt zurück)',
+ 'Everything I did (go back to any step)…': 'Alles, was ich getan habe (zu jedem Schritt zurück)…',
+ 'Fetching the maps next door…': 'Nachbarkarten werden geholt…',
+ 'Get it…': 'Holen…',
+ 'Go back to a copy': 'Zu einer Sicherung zurück',
+ 'Keep a copy of the characters': 'Charaktere sichern',
+ 'Maps next door': 'Nachbarkarten',
+ 'Mod catalogue (from web pages)': 'Mod-Katalog (von Webseiten)',
+ 'Mod catalogue (from web pages)…': 'Mod-Katalog (von Webseiten)…',
+ 'Mods from the web pages you add here - there is no central list and nobody checks them, so add only pages of people you trust. Your own page: "Website with my packs" makes one that works here.': 'Mods '
+                                                                                                                                                                                                     'von '
+                                                                                                                                                                                                     'Seiten, '
+                                                                                                                                                                                                     'die '
+                                                                                                                                                                                                     'du '
+                                                                                                                                                                                                     'hier '
+                                                                                                                                                                                                     'hinzufügst '
+                                                                                                                                                                                                     '- '
+                                                                                                                                                                                                     'es '
+                                                                                                                                                                                                     'gibt '
+                                                                                                                                                                                                     'keine '
+                                                                                                                                                                                                     'zentrale '
+                                                                                                                                                                                                     'Liste '
+                                                                                                                                                                                                     'und '
+                                                                                                                                                                                                     'niemand '
+                                                                                                                                                                                                     'prüft '
+                                                                                                                                                                                                     'sie, '
+                                                                                                                                                                                                     'also '
+                                                                                                                                                                                                     'nur '
+                                                                                                                                                                                                     'Seiten '
+                                                                                                                                                                                                     'von '
+                                                                                                                                                                                                     'Leuten, '
+                                                                                                                                                                                                     'denen '
+                                                                                                                                                                                                     'du '
+                                                                                                                                                                                                     'vertraust. '
+                                                                                                                                                                                                     '„Webseite '
+                                                                                                                                                                                                     'mit '
+                                                                                                                                                                                                     'meinen '
+                                                                                                                                                                                                     'Paketen“ '
+                                                                                                                                                                                                     'macht '
+                                                                                                                                                                                                     'eine '
+                                                                                                                                                                                                     'eigene, '
+                                                                                                                                                                                                     'die '
+                                                                                                                                                                                                     'hier '
+                                                                                                                                                                                                     'funktioniert.',
+ 'No portal of your server world leads from here to another map.': 'Kein Portal deiner Serverwelt führt von '
+                                                                   'hier auf eine andere Karte.',
+ 'One history for everything: go back to any step, on every page and even after saving (Ctrl+Shift+Z)': 'Ein '
+                                                                                                        'Verlauf '
+                                                                                                        'für '
+                                                                                                        'alles: '
+                                                                                                        'zu '
+                                                                                                        'jedem '
+                                                                                                        'Schritt '
+                                                                                                        'zurück, '
+                                                                                                        'auf '
+                                                                                                        'jeder '
+                                                                                                        'Seite '
+                                                                                                        'und '
+                                                                                                        'auch '
+                                                                                                        'nach '
+                                                                                                        'dem '
+                                                                                                        'Speichern '
+                                                                                                        '(Strg+Umschalt+Z)',
+ 'One step back, whatever it was': 'Einen Schritt zurück, was es auch war',
+ 'Only to look at: click a portal to go there and change something.': 'Nur zum Ansehen: Um dort etwas zu '
+                                                                      'ändern, wechsle auf die Karte.',
+ 'Own server: keep copies of the characters and go back to one': 'Eigener Server: Charaktere sichern und '
+                                                                 'zurückholen',
+ 'Pick a mod first.': 'Wähle zuerst einen Mod.',
+ 'Put it there': 'Dort hinstellen',
+ 'Put the address of a mod page above and press Add page.': 'Trage oben die Adresse einer Mod-Seite ein und '
+                                                            'drücke Seite hinzufügen.',
+ 'Remove this page': 'Diese Seite entfernen',
+ 'Take them away': 'Wegnehmen',
+ 'The maps next door around the open map in 3D': 'Die Nachbarkarten um die offene Karte in 3D',
+ 'The newest step is on top - items, monsters, texts, pictures, maps and sounds in one list. It also works after saving: then the files have to be saved once more. Not in the list: your server world and notes of this program.': 'Der '
+                                                                                                                                                                                                                                    'neueste '
+                                                                                                                                                                                                                                    'Schritt '
+                                                                                                                                                                                                                                    'steht '
+                                                                                                                                                                                                                                    'oben '
+                                                                                                                                                                                                                                    '- '
+                                                                                                                                                                                                                                    'Gegenstände, '
+                                                                                                                                                                                                                                    'Monster, '
+                                                                                                                                                                                                                                    'Texte, '
+                                                                                                                                                                                                                                    'Bilder, '
+                                                                                                                                                                                                                                    'Karten '
+                                                                                                                                                                                                                                    'und '
+                                                                                                                                                                                                                                    'Klänge '
+                                                                                                                                                                                                                                    'in '
+                                                                                                                                                                                                                                    'einer '
+                                                                                                                                                                                                                                    'Liste. '
+                                                                                                                                                                                                                                    'Es '
+                                                                                                                                                                                                                                    'geht '
+                                                                                                                                                                                                                                    'auch '
+                                                                                                                                                                                                                                    'nach '
+                                                                                                                                                                                                                                    'dem '
+                                                                                                                                                                                                                                    'Speichern: '
+                                                                                                                                                                                                                                    'Dann '
+                                                                                                                                                                                                                                    'noch '
+                                                                                                                                                                                                                                    'einmal '
+                                                                                                                                                                                                                                    'speichern. '
+                                                                                                                                                                                                                                    'Nicht '
+                                                                                                                                                                                                                                    'dabei: '
+                                                                                                                                                                                                                                    'deine '
+                                                                                                                                                                                                                                    'Serverwelt '
+                                                                                                                                                                                                                                    'und '
+                                                                                                                                                                                                                                    'Notizen '
+                                                                                                                                                                                                                                    'des '
+                                                                                                                                                                                                                                    'Programms.',
+ 'Where the portals lead': 'Wohin die Portale führen',
+ 'above': 'oben',
+ 'below': 'unten',
+ 'from page': 'von Seite',
+ 'have it': 'vorhanden',
+ 'here': 'hier',
+ 'on the left': 'links',
+ 'on the right': 'rechts',
+ 'other version': 'andere Version',
+ 'this list is too big': 'diese Liste ist zu groß',
+ 'this list was made by a newer version of the program': 'diese Liste stammt von einer neueren Version'})
+MSG.update({'Take back the last {} steps?': 'Die letzten {} Schritte zurücknehmen?',
+ '{} mods from {} pages': '{} Mods von {} Seiten',
+ '{} steps taken back': '{} Schritte zurückgenommen'})

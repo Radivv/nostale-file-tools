@@ -105,6 +105,8 @@ class SafetyMixin:
                 self.cache[path] = zlibnos.read_archive(x["copy"])
             else:
                 self.cache[path] = (0, list(nos.read_archive(x["copy"])))
+            if path in self.cache:
+                self.steps_begin(path)
             self.file_sigs[path] = x["sig"]
             self.dirty[path] = {"n": x["n"], "what": list(x["what"])}
         self.files_changed()

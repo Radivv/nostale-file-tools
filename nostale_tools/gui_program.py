@@ -37,7 +37,8 @@ G = _Theme()
 SIMPLE_HIDE = ("explorer", "search", "splash")
 SIMPLE_TOOLS = ["Is my mod ready?…", "New quest step by step…", "New monster step by step…", "Copy a whole set of records…",
                 "Edit many records in a table…", "Texts of the game window (buttons, menus, messages)…",
-                "Copies of the game files (before big changes)…", "Find a tool…", "What is new…"]
+                "Copies of the game files (before big changes)…", "Mods with switches…", "Mod catalogue (from web pages)…", "Everything I did (go back to any step)…",
+                "Own server from nothing, step by step…", "Find a tool…", "What is new…"]
 
 
 class ProgramMixin:

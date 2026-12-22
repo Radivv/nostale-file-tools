@@ -7,6 +7,12 @@ from . import groundpaint, map3d, maps, modelmake, models, terrain, world
 from .i18n import M, T
 
 
+def _ground_box(sc) -> list[float]:
+    """[x0, y0, z0, x1, y1, z1] of everything a map draws as ground."""
+    boxes = [n.bounds for n, _, _ in sc.objects() if n.kind == 1] or [sc.scene_bounds]
+    return [min(b[i] for b in boxes) for i in range(3)] + [max(b[i] for b in boxes) for i in range(3, 6)]
+
+
 class MapWorkMixin:
     # ------------------------------------------------------------------ the ground as triangles
     def ground_surface(self, layers: bool = True) -> terrain.Surface | None:
@@ -188,6 +194,49 @@ class MapWorkMixin:
                                 "ids": [], "mine": False})
         out.sort(key=lambda r: not r["mine"])
         return [dict(r, at=[round(float(v), 2) for v in r["at"]]) for r in out[:200]]
+
+    # ------------------------------------------------------------------ the maps next door
+    def map_near(self, ask: str) -> list[dict]:
+        """[{map, name, objects}] beside the open map. ask: "portals", or a number and a side ("12/e"): n(orth) e s w."""
+        me, cells = self.mp_id, self.mp_cells
+        if not cells:
+            raise ValueError(T("This map has no walk grid."))
+        W0, H0 = cells.w / maps.CELLS_PER_UNIT, cells.h / maps.CELLS_PER_UNIT
+        want: dict[int, tuple[str, float | None, float | None]] = {}
+        if ask == "portals":
+            w = self._world() or world.EMPTY
+            for p in w.get("portals", []):
+                if p.get("map") == me and p.get("to_map") != me and p["to_map"] not in want:
+                    x, y = p["x"] / maps.CELLS_PER_UNIT, p["y"] / maps.CELLS_PER_UNIT
+                    side = min((("w", x), ("e", W0 - x), ("n", y), ("s", H0 - y)), key=lambda t: t[1])[0]
+                    here, there = (y, p["to_y"]) if side in "we" else (x, p["to_x"])
+                    want[p["to_map"]] = (side, here, there / maps.CELLS_PER_UNIT)
+        else:
+            m, _, side = ask.partition("/")
+            if side not in ("n", "e", "s", "w"):
+                raise ValueError("nothing to do")
+            want[int(m)] = (side, None, None)
+        out = []
+        for mid, (side, here, there) in list(want.items())[:6]:
+            other = self.world_cells(mid)
+            if mid not in self.mp_entries_stu or mid == me or not other:
+                if ask != "portals":
+                    raise ValueError(T("This map is not in the game files."))
+                continue
+            sc = maps.Scene(self.mp_entries_stu[mid].data())
+            w1, h1 = other.w / maps.CELLS_PER_UNIT, other.h / maps.CELLS_PER_UNIT
+            # both maps are drawn wider than players can walk, so they stand ground against ground
+            a, b = _ground_box(self.mp_scene), _ground_box(sc)
+            long0, long1 = (H0, h1) if side in "we" else (W0, w1)
+            along = (here - there) if here is not None else (long0 - long1) / 2
+            dx, dz = {"w": (a[0] - b[3], along), "e": (a[3] - b[0], along), "n": (along, a[2] - b[5]), "s": (along, a[5] - b[2])}[side]
+            rows = []
+            for n, _, _ in sc.objects():
+                r = map3d.obj_row(0, sc, n)
+                r[3], r[5] = round(r[3] + dx, 4), round(r[5] + dz, 4)
+                rows.append(r)
+            out.append({"map": mid, "name": f"{self._map_name(mid) or T('map')} #{mid}", "objects": rows[:20000], "at": [dx, dz]})
+        return out
 
     # ------------------------------------------------------------------ steps
     def map_steps(self) -> list[str]:

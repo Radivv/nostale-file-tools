@@ -197,6 +197,17 @@ def commands(folder: str) -> dict[str, str]:
                   'start "Login" dotnet NosCore.LoginServer.dll\r\n' + wait.format(port=4000, name="Login") +
                   'start "World" dotnet NosCore.WorldServer.dll\r\n' + wait.format(port=1337, name="World") +
                   'echo The server is running. Stop the window "World" with Ctrl+C, so that it saves the characters.\r\npause\r\n')}
+    tool = lambda n: os.path.join(os.path.dirname(ps), n + (".exe" if ps.lower().endswith(".exe") else "")) if os.path.dirname(ps) else n  # noqa: E731
+    pw = 'set "PGPASSWORD=%DB_PASSWORD%"\r\n'
+    files["backup"] = ("5 keep a copy.cmd", head + ask + pw + 'if not exist copies mkdir copies\r\n'
+                       'for /f %%T in (\'powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd_HH-mm"\') do set "NOW=%%T"\r\n'
+                       f'"{tool("pg_dump")}" -h localhost -U postgres -Fc -f "copies\\%NOW%.dump" noscore\r\n'
+                       'if errorlevel 1 (echo No copy was made.) else (echo The copy is copies\\%NOW%.dump)\r\npause\r\n')
+    files["restore"] = ("6 go back to a copy.cmd", head + 'echo The characters and everything else become what they were in the copy. Stop the server first.\r\n'
+                        'echo.\r\ndir /b /o-n copies\\*.dump\r\necho.\r\nset /p "WHICH=Name of the copy (nothing = stop): "\r\nif not defined WHICH exit /b 0\r\n'
+                        'if not exist "copies\\%WHICH%" (echo There is no such copy. & pause & exit /b 1)\r\n' + ask + pw +
+                        f'"{tool("pg_restore")}" -h localhost -U postgres -d noscore --clean --if-exists --single-transaction "copies\\%WHICH%"\r\n'
+                        'if errorlevel 1 (echo Nothing was changed.) else (echo Done.)\r\npause\r\n')
     os.makedirs(folder, exist_ok=True)
     for name, text in files.values():
         with open(os.path.join(folder, name), "w", encoding="utf-8", newline="") as f:

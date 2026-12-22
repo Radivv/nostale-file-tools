@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.63.0 (one history for everything, a mod catalogue):
+
+* **One history for everything** – items, monsters, texts, pictures, maps and sounds in one list with the time; go back to any step, also after saving. Ctrl+Shift+Z takes one step back.
+* **Mod catalogue** – add the web pages of people you trust, see their mods with picture and version, and put them on with a switch. "Website with my packs" now makes such a page, with a page of its own for every mod.
+* **Maps next door** – in the 3D map the neighbours stand around the open map, where the portals lead or where you put them.
+* **Own server** – copies of the characters, and going back to one.
+
 New in 3.62.0 (quests on trial in the 3D map):
 
 * **Try a quest out in the 3D map** – pick a quest for this map or search any; hunting, collecting, talking and going somewhere count, then the reward and the next quest.

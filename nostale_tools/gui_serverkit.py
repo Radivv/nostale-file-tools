@@ -189,6 +189,8 @@ class ServerKitMixin:
         self.button(bar, "Check", check, None, "Accent.TButton").pack(side="right")
         self.button(bar, "Instructions of the server", lambda: webbrowser.open(serverkit.PAGES["help"]), None, "Small.TButton").pack(side="right", padx=8)
         self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        self.button(bar, "Keep a copy of the characters", lambda: run("backup"), None, "Small.TButton").pack(side="left", padx=8)
+        self.button(bar, "Go back to a copy", lambda: run("restore"), None, "Small.TButton").pack(side="left")
         win.do, win.check, win.result, win.settings, win.out, win.dots, win.v_dir = do, check, result, settings, out, dots, v_dir
         if v_dir.get():
             check()

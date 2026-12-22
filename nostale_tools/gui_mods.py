@@ -7,7 +7,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import i18n, launcher, modpack, modswitch, safety
+from . import i18n, launcher, modpack, modswitch, safety, zlibnos
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -22,7 +22,7 @@ G = _Theme()
 
 
 class ModsMixin:
-    MOD_TOOLS = [("Mods with switches…", "open_mod_switches"), ("Launcher for the players of my server…", "open_launcher_maker")]
+    MOD_TOOLS = [("Mods with switches…", "open_mod_switches"), ("Mod catalogue (from web pages)…", "open_mod_shop"), ("Launcher for the players of my server…", "open_launcher_maker")]
 
     # ------------------------------------------------------------------ 253: switches
     def open_mod_switches(self):
@@ -180,6 +180,7 @@ class ModsMixin:
         win = getattr(self, "_mods_win", None)
         if not err:
             self.cache.clear()
+            self.steps_forget()
             self.pending.clear()
             self.raw_files.clear()
             self.files_changed(keep=win)
@@ -187,6 +188,145 @@ class ModsMixin:
                 self.build_db()
         if win is not None and win.winfo_exists():
             win.done(res, err)
+
+    # ------------------------------------------------------------------ 252: a catalogue out of web pages
+    def open_mod_shop(self):
+        s = self.settings()
+        win = self.tool_window("Mod catalogue (from web pages)", "940x700")
+        tk.Label(win, text=T("Mod catalogue (from web pages)"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("Mods from the web pages you add here - there is no central list and nobody checks them, so add only pages of people you trust. Your own page: "
+                             "\"Website with my packs\" makes one that works here."), bg=G.BG, fg=G.DIM, font=(G.UI, 9), wraplength=self.z(900), justify="left").pack(
+            anchor="w", padx=16)
+        row = tk.Frame(win, bg=G.BG)
+        row.pack(fill="x", padx=16, pady=8)
+        v_url = tk.StringVar()
+        ttk.Entry(row, textvariable=v_url, width=60).pack(side="left", fill="x", expand=True)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        note = tk.Label(win, text="", bg=G.BG, fg=G.DIM, font=(G.UI, 10), anchor="w", justify="left", wraplength=self.z(900))
+        note.pack(side="bottom", fill="x", padx=16)
+        low = self.card(win)
+        low.pack(side="bottom", fill="x", padx=16, pady=(0, 6))
+        pic = tk.Label(low, bg=G.PANEL)
+        pic.pack(side="left", padx=10, pady=10)
+        text = tk.Label(low, text=T("Click a mod to read about it."), bg=G.PANEL, fg=G.TEXT, font=(G.UI, 10), anchor="nw", justify="left", wraplength=self.z(640), height=7)
+        text.pack(side="left", fill="both", expand=True, padx=(0, 10), pady=10)
+        box = tk.Frame(win, bg=G.BG)
+        box.pack(fill="both", expand=True, padx=16, pady=(0, 6))
+        tree = self.tree(box, ("mod", "version", "author", "from page", "here"), (280, 80, 150, 220, 110), icon_col=False)
+        st = {"shops": {}, "rows": [], "wait": 0}
+        root = os.path.dirname(os.path.abspath(self.game_dir.get().rstrip("/\\")))
+
+        def draw():
+            have = {m["name"].lower(): m for m in modswitch.load(G.CACHE, root)["mods"]}
+            tree.delete(*tree.get_children())
+            st["rows"] = [(shop, m) for shop in st["shops"].values() for m in shop["mods"]]
+            for i, (shop, m) in enumerate(st["rows"]):
+                mine = have.get(m["name"].lower())
+                tree.insert("", "end", iid=str(i), values=(m["name"], m.get("version", ""), m.get("author", ""), shop.get("title", ""),
+                                                          "" if not mine else T("have it") if mine["version"] == m.get("version", "") else T("other version")))
+            pages = s.get("mod_pages", [])
+            note.configure(fg=G.DIM, text=M(f"{len(st['rows'])} mods from {len(st['shops'])} pages") if pages else T("Put the address of a mod page above and press Add page."))
+
+        def ask(kind, fn):
+            self._shop_win = win
+            st["wait"] += 1
+            self.run_bg("shop", lambda: (kind, *fn()))
+
+        def load():
+            for url in s.get("mod_pages", []):
+                def fetch(url=url):
+                    try:
+                        return url, launcher.fetch_shop(url)
+                    except Exception as e:  # noqa: BLE001 - one page that does not answer must not hide the others
+                        return url, e
+                ask("page", fetch)
+
+        def add(url=None):
+            url = (url or v_url.get()).strip()
+            try:
+                url = launcher.shop_address(url)
+            except ValueError as e:
+                note.configure(text=T(str(e)), fg=G.RED)
+                return False
+            pages = s.setdefault("mod_pages", [])
+            if url not in pages:
+                pages.append(url)
+                self.settings_save()
+            v_url.set("")
+            note.configure(text=T("One moment…"), fg=G.TEXT)
+            load()
+            return True
+
+        def drop():
+            if not tree.selection():
+                return
+            url = st["rows"][int(tree.selection()[0])][0]["url"]
+            s["mod_pages"] = [u for u in s.get("mod_pages", []) if u != url]
+            st["shops"].pop(url, None)
+            self.settings_save()
+            draw()
+
+        def pick(_e=None):
+            if not tree.selection():
+                return
+            shop, m = st["rows"][int(tree.selection()[0])]
+            text.configure(text=f"{m['name']} {m.get('version', '')}  ·  {m.get('author', '')}  ·  {int(m.get('size', 0)) / 1e6:.1f} MB\n\n{str(m.get('description', ''))[:600]}")
+            pic.configure(image="")
+            if m.get("picture"):
+                ask("picture", lambda: (m["sha256"], launcher.fetch_picture(shop["url"], m)))
+
+        def put():
+            if not tree.selection():
+                note.configure(text=T("Pick a mod first."), fg=G.RED)
+                return
+            shop, m = st["rows"][int(tree.selection()[0])]
+            if m.get("programs") and not messagebox.askyesno("Mod pack", T("This pack changes a program file. Only put it on when you trust the author") + ": " +
+                                                             ", ".join(map(str, m["programs"])), parent=win):
+                return
+            note.configure(text=T("Fetching") + f"  {m['name']}…", fg=G.TEXT)
+            ask("mod", lambda: (m["name"], launcher.fetch_mod(G.CACHE, shop, m)))
+
+        def answer(res, err):
+            st["wait"] -= 1
+            if err:
+                note.configure(text=T(str(err)), fg=G.RED)
+                return
+            kind, what, got = res
+            if kind == "page":
+                if isinstance(got, Exception):
+                    note.configure(text=f"{what}: {T(str(got))}", fg=G.RED)
+                    return
+                st["shops"][what] = got
+                draw()
+            elif kind == "picture":
+                try:
+                    w, h, px = zlibnos.read_png(got)
+                    k = min(1.0, 220 / w, 150 / h)
+                    w2, h2 = max(1, int(w * k)), max(1, int(h * k))
+                    pic.image = self.photo(w2, h2, zlibnos.resize(w, h, px, w2, h2) if k < 1 else px, 220)
+                    pic.configure(image=pic.image)
+                except Exception:  # noqa: BLE001 - a JPEG or a broken picture: the text is enough
+                    pass
+            else:
+                win.destroy()
+                sw = self.open_mod_switches()
+                sw.add([got])
+        self.button(row, "Add page", add, None, "Small.TButton").pack(side="left", padx=(8, 0))
+        self.button(bar, "Get it…", put, None, "Accent.TButton").pack(side="right")
+        self.button(bar, "Remove this page", drop, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        tree.bind("<<TreeviewSelect>>", pick)
+        tree.bind("<Double-1>", lambda _e: put())
+        draw()
+        load()
+        win.add, win.put, win.pick, win.answer, win.tree, win.st, win.note, win.drop = add, put, pick, answer, tree, st, note, drop
+        return win
+
+    def _done_shop(self, res, err) -> None:
+        win = getattr(self, "_shop_win", None)
+        if win is not None and win.winfo_exists():
+            win.answer(res, err)
 
     # ------------------------------------------------------------------ 251: the launcher for players
     def open_launcher_maker(self):

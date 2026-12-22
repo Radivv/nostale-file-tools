@@ -52,6 +52,33 @@ def local(folder: str) -> dict | None:
         return None
 
 
+def shop_address(url: str) -> str:
+    """The address of the list of a mod page; an address on GitHub Pages or the page itself will do."""
+    url = url.strip()
+    url = url if url.endswith(".json") else re.sub(r"(index\.html)?$", "", url, count=1).rstrip("/") + "/mods.json"
+    return address(url)
+
+
+def fetch_shop(url: str, opener=None) -> dict:
+    """{"title", "mods": [...]} of somebody's mod page (made with "Website with my packs")."""
+    url = shop_address(url)
+    with _open(url, opener) as r:
+        raw = r.read(3_000_001)
+    if len(raw) > 3_000_000:
+        raise ValueError("this list is too big")
+    d = json.loads(raw.decode("utf-8-sig"))
+    if not isinstance(d, dict) or int(d.get("format", 1)) > FORMAT:
+        raise ValueError("this list was made by a newer version of the program")
+    d["mods"] = [m for m in d.get("mods", []) if isinstance(m, dict) and re.fullmatch(r"[0-9a-f]{64}", str(m.get("sha256", ""))) and m.get("file") and m.get("name")][:2000]
+    d["url"] = url
+    return d
+
+
+def fetch_mod(cache: str, shop: dict, mod: dict, progress=None, opener=None) -> str:
+    path = os.path.join(cache, "mods", "downloads", mod["sha256"][:24] + modpack.EXT)
+    return fetch_file(urllib.parse.urljoin(shop["url"], mod["file"]), path, mod["sha256"], progress, opener)
+
+
 def _open(url: str, opener=None):
     r = (opener or urllib.request.urlopen)(urllib.request.Request(url, headers={"User-Agent": "nostale-file-tools", "Cache-Control": "no-cache"}), timeout=30)
     address(r.geturl() if r.geturl().endswith(".json") else r.geturl() + ".json")     # a redirect may not leave https either

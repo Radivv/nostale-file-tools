@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.63.0": ['One history for everything: go back to any step, on every page and even after saving (Ctrl+Shift+Z)',
+               'A mod catalogue out of web pages, and a page of its own for every mod',
+               'The maps next door around the open map in 3D',
+               'Own server: keep copies of the characters and go back to one'],
     "3.62.0": ['Try a quest out inside the 3D map: hunt, talk, get the reward',
                'Walk over the 3D map as any specialist card or mount'],
     "3.61.0": ['Own server from nothing, step by step, with your data and your world',

@@ -439,7 +439,8 @@ def mods_test():
     app.files_changed()
 
     out = os.path.join(HOME, "launcher")
-    os.makedirs(out)
+    os.makedirs(os.path.join(out, "website"))
+    modpack.gallery_site(packs, os.path.join(out, "website", "mods"), "My mods")
 
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **k):
@@ -449,6 +450,16 @@ def mods_test():
             pass
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    app.settings().pop("mod_pages", None)
+    win = app.open_mod_shop()
+    check("only a safe page", not win.add("http://example.com"))
+    win.add(f"http://127.0.0.1:{srv.server_port}/mods/index.html")
+    spin(lambda: len(win.st["rows"]) == 2, 15)
+    win.tree.selection_set("0")
+    win.put()
+    spin(lambda: not win.winfo_exists(), 15)
+    check("a mod out of the catalogue", len(app._tool_win.mods()) >= 1 and app._tool_win.mods()[-1]["on"])
+    app._tool_win.destroy()
     win = app.open_launcher_maker()
     win.v["name"].set("Test Server")
     win.v["url"].set("http://example.com")
@@ -623,6 +634,45 @@ def balance_test():
     win.destroy()
 
 
+def steps_test():
+    """One history for everything: an item, its name, a new item and a picture; before and after saving."""
+    from nostale_tools import gameedit
+    app.steps_forget()
+    app.dirty.clear()
+    files = {p: [getattr(e, "raw", None) or getattr(e, "data") for e in es] for p, (_, es) in app.cache.items()}
+    price = app._shown("item", 2)["price"]
+    app._set_values("item", 2, {"price": 4321})
+    one = app.steps_take()
+    check("a step is kept", bool(one) and app.steps_take() is None)
+    path, lf = app.lang_file(app.db_lang or "uk", "Item")
+    key = gameedit.text_keys("item", app.dat_file("Item.dat")[1].record(2))[0]
+    lf.set(key, "Other Sword")
+    app.mark_dirty(path, "a name")
+    app.steps_take()
+    app._after_game_edit("item", "2")
+    new = app._next_free("item")
+    app.copy_record("item", 2, new)
+    app._after_game_edit("item", str(new))
+    app.steps_take()
+    icons = app.icons_open()
+    zlibnos.set_data(icons[1][1], icons[1][2].data())
+    app.mark_dirty(icons[0], "an icon")
+    app.steps_take()
+    win = app.open_steps()
+    check("four steps in the list", len(win.rows) == 4 and "an icon" not in str(win.rows[1]))
+    app.steps_back(2)
+    check("two back", str(new) not in app.dat_file("Item.dat")[1].index and app._iname(2) == "Other Sword" and str(new) not in app.items_by)
+    app.save_all(rebuild_db=False)
+    check("saved", not app.dirty)
+    app.steps_back(1)
+    check("back after saving", app._iname(2) != "Other Sword" and bool(app.dirty) and app._shown("item", 2)["price"] == 4321)
+    app.steps_back(5)
+    check("all as it was", app._shown("item", 2)["price"] == price and all(
+        [getattr(e, "raw", None) or getattr(e, "data") for e in app.cache[p][1]] == old for p, old in files.items() if p in app.cache and os.path.basename(p) != "NSgtdData.NOS"
+        and "lang" not in p.lower()))
+    app.save_all(rebuild_db=False)
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -716,6 +766,11 @@ def map3d_test():
     w["npcs"].pop()
     world.save(app.world_path(), w)
     check("3D map as before", isinstance(json.loads(ask("before")), list))
+    try:
+        nb = json.loads(ask("near/portals"))
+        check("3D maps next door", isinstance(nb, list))
+    except Exception as e:  # noqa: BLE001
+        check(f"3D maps next door: {e}", False)
     found = json.loads(ask("quests/"))
     some = found or json.loads(ask("quests/1"))
     q = json.loads(ask(f"quest/{some[0][0]}"))
@@ -1009,6 +1064,7 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("steps", steps_test) if len(sys.argv) <= 2 else None
 step("server kit", kit_test) if len(sys.argv) <= 2 else None
 step("balance", balance_test) if len(sys.argv) <= 2 else None
 step("assistant", assistant_test) if len(sys.argv) <= 2 else None

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime
 import glob
+import hashlib
 import json
 import os
 import shutil
@@ -487,7 +488,6 @@ def fingerprint(pack_path: str) -> str:
     """SHA-256 over the contents of a pack (names and data, in order): the same pack always gives the same
     code, so players can check that nobody changed it on the way.  Not a signature - it proves nothing about
     who made the pack."""
-    import hashlib
     h = hashlib.sha256()
     with zipfile.ZipFile(pack_path) as z:
         for name in sorted(z.namelist()):
@@ -900,10 +900,37 @@ def gallery_site(pack_paths: list[str], out_dir: str, title: str = "Mod packs") 
     os.makedirs(os.path.join(out_dir, "packs"), exist_ok=True)
     text = gallery(pack_paths, title)
     files = ["index.html", ".nojekyll"]
+    listed = []
     for p in pack_paths:
         base = re.sub(r"[^A-Za-z0-9._-]+", "_", os.path.basename(p))
         shutil.copy2(p, os.path.join(out_dir, "packs", base))
         files.append("packs/" + base)
+        try:
+            man = describe(p)
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+            continue
+        own = page(p)
+        for i, (name, data) in enumerate(picture_list(p)[:6]):
+            pic = f"{base}.{i}{'.png' if name.lower().endswith('.png') else '.jpg'}"
+            with open(os.path.join(out_dir, "packs", pic), "wb") as f:
+                f.write(data)
+            files.append("packs/" + pic)
+            if not i:
+                own = own.replace(f'src="{html.escape(name)}"', f'src="{html.escape(pic)}"')
+                man["_pic"] = "packs/" + pic
+        own = own.replace("<h2>What it changes</h2>", f'<p><a href="{html.escape(base)}" download style="display:inline-block;background:#d6aa4c;color:#1a1406;'
+                          'padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600">Download</a></p><h2>What it changes</h2>', 1)
+        with open(os.path.join(out_dir, "packs", base + ".html"), "w", encoding="utf-8") as f:
+            f.write(own)
+        files.append(f"packs/{base}.html")
+        text = text.replace(f'<h2>{html.escape(man.get("name", "Mod pack"))} {html.escape(man.get("version", ""))}</h2>',
+                            f'<h2><a style="color:inherit" href="packs/{html.escape(base)}.html">{html.escape(man.get("name", "Mod pack"))}</a> '
+                            f'{html.escape(man.get("version", ""))}</h2>')
+        with open(p, "rb") as f:
+            code = hashlib.sha256(f.read()).hexdigest()
+        listed.append({"name": man.get("name", "Mod pack"), "version": man.get("version", ""), "author": man.get("author", ""),
+                       "description": man.get("description", "")[:600], "file": "packs/" + base, "page": f"packs/{base}.html", "picture": man.get("_pic", ""),
+                       "sha256": code, "size": os.path.getsize(p), "programs": programs(man)})
         b = html.escape(os.path.basename(p))
         text = text.replace(f"<b>{b}</b>", f'<a class="dl" href="packs/{html.escape(base)}" download>{b}</a>')
     text = text.replace("</style>", ".dl{display:inline-block;background:#d6aa4c;color:#1a1406;padding:6px 12px;border-radius:6px;"
@@ -912,4 +939,7 @@ def gallery_site(pack_paths: list[str], out_dir: str, title: str = "Mod packs") 
         f.write(text)
     with open(os.path.join(out_dir, ".nojekyll"), "w", encoding="ascii"):
         pass
+    with open(os.path.join(out_dir, "mods.json"), "w", encoding="utf-8") as f:      # what the mod catalogue of this program reads
+        json.dump({"format": 1, "title": title, "mods": listed}, f, ensure_ascii=False, indent=1)
+    files.append("mods.json")
     return files
