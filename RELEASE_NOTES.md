@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.72.0 (maps come to life):
+
+- **Maps come to life.** The files with the animations of the maps (`NSedData`, `NSemData`, `NSesData`) are worked out: all 95 entries are read and written back byte for byte. Give any water, light, flag or tree of a map one of them, or make your own: which way it flows and how fast, from which colour to which, which pictures one after the other.
+- **The 3D map moves what the game moves**: snow falls over NosVille, waterfalls run, lamps glow.
+- **Small tables** that could only be edited as raw text: who gives which quest, tabs of the shops, places on the world map, words of the typing game.
+- The gallery draws in small steps and no longer stops the window (up to five seconds before with large pictures).
+- Checked: many changes saved to a copy of a whole game folder, every archive compared with its original - nothing but the changes differs.
+
 New in 3.71.0 (icons and maps from a description):
 
 - **An icon from a description** and **a map furnished from a description**: both work with your own Claude key. The map tool shows its steps as a list; you untick what you do not want, and "Take back" undoes all of it.

@@ -844,6 +844,45 @@ def workshop_test():
     win.destroy()
 
 
+def line_table_test():
+    """The small line files, when the made-up game has them."""
+    win = app.open_line_tables()
+    if win is None:
+        return
+    for word in win.words:
+        win.v_kind.set(word)
+        rows = win.st["tree"].get_children()
+        check("rows of " + word, len(rows) > 0)
+        path, t = app.line_table(win.st["kind"])
+        before = t.to_bytes()
+        win.st["tree"].selection_set(rows[0])
+        check("a new row", win.copy() is not None and len(t.rows()) == len(rows) + 1)
+        check("back", win.undo() and t.to_bytes() == before)
+    win.destroy()
+
+
+def living_test():
+    """An animation of the game and an own one on a thing of the map, and back."""
+    if not getattr(app, "mp_scene", None):
+        return
+    app.mp_multi, app.mp_sel = [], next((o for o in app.mp_scene.objects() if o[0].kind in (2, 3)), None)
+    win = app.open_living()
+    check("the window for living maps", win is not None)
+    if app.mp_sel:
+        before = app.mp_scene.to_bytes()
+        for word in win.words:
+            win.v_kind.set(word)
+            win.tree.selection_set(win.tree.get_children()[0])
+            check("given: " + word, win.use() > 0)
+            app.map_undo()
+            check("taken back", app.mp_scene.to_bytes() == before)
+            app.mp_sel = next(o for o in app.mp_scene.objects() if o[0].kind in (2, 3))
+        win.v_kind.set(list(win.words)[0])
+        check("an own glow", win.glow() is not None)
+        app.map_undo()
+    win.destroy()
+
+
 def ai_test():
     """An icon and a furnished map from made-up answers of the AI, one wrong answer first; and planting."""
     def say(*answers):
@@ -1290,6 +1329,8 @@ step("house", house_test)
 step("team", team_test)
 step("workshop", workshop_test)
 step("event pack", event_pack_test)
+step("small tables", line_table_test)
+step("living maps", living_test)
 step("AI pictures", ai_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:

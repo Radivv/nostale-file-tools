@@ -143,6 +143,7 @@ class Map3DMixin:
         sc = self.mp_scene
         info = map3d.scene_info(sc, self.mp_cells)
         info["objects"] = [map3d.obj_row(i, sc, t[0]) for i, t in objs.items()]
+        info["anims"] = self.map_anims(objs)
         info["name"] = f"{self._map_name(self.mp_id) or T('map')}  #{self.mp_id}"
         shapes = {}
         for key in set(sc.keys):

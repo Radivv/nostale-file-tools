@@ -444,6 +444,22 @@ def write_obj(path: str, items, texture_of=None, png=None) -> dict:
     return {"vertices": nv, "triangles": nt, "textures": textures}
 
 
+def picture_axes(m) -> tuple[tuple, tuple] | None:
+    """Where the picture lies on a model: the way its u and its v grow in model space (not one long), or None when there is no picture."""
+    us, vs = [0.0] * 3, [0.0] * 3
+    for _tex, (a, b, c), ((u0, v0), (u1, v1), (u2, v2)) in triangles(m):
+        du1, dv1, du2, dv2 = u1 - u0, v1 - v0, u2 - u0, v2 - v0
+        det = du1 * dv2 - du2 * dv1
+        if abs(det) < 1e-9:
+            continue
+        s = 1 if det > 0 else -1
+        for i in range(3):
+            e1, e2 = b[i] - a[i], c[i] - a[i]
+            us[i] += s * (e1 * dv2 - e2 * dv1)
+            vs[i] += s * (e2 * du1 - e1 * du2)
+    return (tuple(us), tuple(vs)) if any(us) or any(vs) else None
+
+
 def node_transform(node):
     """transform(point) for a map object (Node of maps.Scene): model space -> map space."""
     npos, nquat, ns = node.pos, node.quat, node.scale

@@ -113,9 +113,9 @@ const xf=(m,p)=>{const w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[(m[0]*p[0]+
 const VS=`#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec2 t;
 layout(location=3) in vec4 ip;layout(location=4) in vec4 iq;layout(location=5) in vec4 ic;layout(location=6) in vec2 ii;
-uniform mat4 M,A;out vec3 N;out vec2 T;out vec4 C;out vec3 P;flat out vec2 I;
+uniform mat4 M,A;uniform vec4 ut;uniform vec3 us;uniform vec2 uo;out vec3 N;out vec2 T;out vec4 C;out vec3 P;flat out vec2 I;
 vec3 r(vec4 q,vec3 v){vec3 a=2.*cross(q.xyz,v);return v+q.w*a+cross(q.xyz,a);}
-void main(){P=r(iq,(A*vec4(p,1.)).xyz*ip.w)+ip.xyz;N=r(iq,mat3(A)*n);T=t;C=ic;I=ii;gl_Position=M*vec4(P,1.);}`;
+void main(){P=r(iq,(A*vec4(p,1.)).xyz*ip.w*(1.+us))+ip.xyz;N=r(iq,mat3(A)*n);T=t+uo;C=ic*(1.-ut);I=ii;gl_Position=M*vec4(P,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec3 N;in vec2 T;in vec4 C;in vec3 P;flat in vec2 I;uniform sampler2D X;uniform sampler2D G;
 uniform vec3 amb,sun,fogC,eye;uniform vec2 fog;uniform vec4 opt;uniform vec2 gs;uniform float fx,fl;uniform sampler2D L;uniform vec4 lb;out vec4 o;
@@ -154,12 +154,12 @@ for(const k of part){const m=meta[k];if(!m){models.set(k,null);continue}const va
 [[0,3,0],[1,3,12],[2,2,24]].forEach(([i,c,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,c,gl.FLOAT,false,32,o)});gl.bindBuffer(gl.ARRAY_BUFFER,ib);
 [[3,4,0],[4,4,16],[5,4,32],[6,2,48]].forEach(([i,c,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,c,gl.FLOAT,false,56,o);gl.vertexAttribDivisor(i,1)});gl.bindVertexArray(null);
 for(const p of m.parts)texture(p[0]);models.set(k,{...m,vao,ib,n:0,nfx:0,dirty:true})}$('load').textContent=W.loading+' '+Math.round(100*Math.min(1,(a+40)/keys.length))+'%'}}
-const row=r=>({id:r[0],m:r[1],k:r[2],p:[r[3],r[4],r[5]],q:[r[6],r[7],r[8],r[9]],s:r[10],c:[r[11]/255,r[12]/255,r[13]/255,r[14]/255],add:r[15]});
+const row=r=>({id:r[0],m:r[1],k:r[2],p:[r[3],r[4],r[5]],q:[r[6],r[7],r[8],r[9]],s:r[10],c:[r[11]/255,r[12]/255,r[13]/255,r[14]/255],add:r[15],an:r[16]});
 const layerOf=o=>o.k===3?'effects':(S.shapes[o.m]||'small'),visible=o=>!!show[layerOf(o)];
 const dirtyModel=k=>{const m=models.get(k);if(m)m.dirty=true;need=true};
 let near=[];const byModel=new Map();function regroup(){byModel.clear();for(const o of near.length&&!wasO?[...O.values(),...near.flatMap(n=>n.rows)]:O.values()){let l=byModel.get(o.m);if(!l)byModel.set(o.m,l=[]);l.push(o)}for(const m of models.values())if(m)m.dirty=true;need=true}
-function fill(k,m){const l=(byModel.get(k)||[]).filter(visible);if(ghost&&ghost.m===k)l.push(ghost);if(ghosts.length&&!picking_)for(const o of ghosts)if(o.m===k)l.push(o);l.sort((a,b)=>(a.k===3)-(b.k===3)||(a.add||0)-(b.add||0));const f=new Float32Array(l.length*14);
-l.forEach((o,i)=>f.set([...o.p,o.s,...o.q,...o.c,o.id,o===ghost||o.id===0&&!o.near?2:sel.has(o.id)?1:0],i*14));m.nfx=l.filter(o=>o.k===3).length;m.n=l.length-m.nfx;m.nadd=l.filter(o=>o.k===3&&o.add).length;
+function fill(k,m){const l=(byModel.get(k)||[]).filter(visible);if(ghost&&ghost.m===k)l.push(ghost);if(ghosts.length&&!picking_)for(const o of ghosts)if(o.m===k)l.push(o);l.sort((a,b)=>(a.k===3)-(b.k===3)||(a.add||0)-(b.add||0)||String(a.an||"").localeCompare(String(b.an||"")));const f=new Float32Array(l.length*14);
+l.forEach((o,i)=>f.set([...o.p,o.s,...o.q,...o.c,o.id,o===ghost||o.id===0&&!o.near?2:sel.has(o.id)?1:0],i*14));m.nfx=l.filter(o=>o.k===3).length;m.n=l.length-m.nfx;m.nadd=l.filter(o=>o.k===3&&o.add).length;m.runs=[];l.forEach((o,i)=>{if(o.k!==3)return;const r=m.runs[m.runs.length-1],a=String(o.an||"");if(r&&r[2]===!!o.add&&r[3]===a)r[1]++;else m.runs.push([i,1,!!o.add,a,o.an])});m.lives=m.runs.some(r=>r[4]);
 m.gr=S.shapes[k]==='flat'||l.some(o=>o.k===1);m.data=f;gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);m.dirty=false}
 function instOff(m,first){gl.bindBuffer(gl.ARRAY_BUFFER,m.ib);[[3,4,0],[4,4,16],[5,4,32],[6,2,48]].forEach(([i,c,o])=>gl.vertexAttribPointer(i,c,gl.FLOAT,false,56,first*56+o))}
 /* ---- moving parts: every object of such a model has its own matrix, made anew for the time shown ---- */
@@ -169,6 +169,11 @@ let s=1;if(q){let d=0;for(let j=1;j<5;j++)d+=a[j]*b[j];if(d<0)s=-1}const o=[];fo
 function pose(m){const t=m.time&&show.moving?clock%m.time:0;m.pose=[];for(const[par,p0,q0,s0,mv]of m.tree){const p=mv.p?at4(mv.p,t):p0,q=mv.q?at4(mv.q,t,1):q0,s=mv.s?at4(mv.s,t):s0,o=new Float32Array(16);
 [[1,0,0],[0,1,0],[0,0,1]].forEach((e,i)=>{const v=qrot(q,V.mul(e,s[i]));o.set(v,i*4)});o.set([...p,1],12);m.pose.push(par<0?o:mmul(m.pose[par],o))}}
 const place4=(u,m,p)=>gl.uniformMatrix4fv(u.A,false,p.length>3?m.pose[p[3]]:ID);
+/* ---- what the game moves on its maps: colours, sliding pictures, pictures one after the other ---- */
+const step4=(k,t)=>{let i=0;while(i<k.length-1&&k[i+1][0]<=t)i++;return k[i][1]};
+function live(u,an){let t=[0,0,0,0],s=[0,0,0],o=[0,0],p=0;if(an&&S.anims&&show.moving){const at=(k,n)=>S.anims[k][n],c=at('color',an[0]),m=at('move',an[1]),x=at('pictures',an[2]);
+if(c&&c.k.length)t=at4(c.k,clock%c.T).map(v=>1-v/255);if(m&&m.k.length)o=at4(m.k,clock%m.T);if(m&&m.s)s=at4(m.s,clock%m.T).map(v=>v-1);if(x&&x.k.length)p=step4(x.k,clock%x.T)}
+gl.uniform4fv(u.ut,t);gl.uniform3fv(u.us,s);gl.uniform2fv(u.uo,o);return p}
 /* ---- camera ---- */
 const cam={t:[40,0,40],d:60,y:0,x:.85};let eye=[0,0,0],MVP=new Float32Array(16),INV=new Float32Array(16);
 function camera(w,h){const cp=Math.cos(cam.x),f=[cp*Math.sin(cam.y),Math.sin(cam.x),cp*Math.cos(cam.y)];eye=V.add(cam.t,V.mul(f,cam.d));
@@ -186,7 +191,7 @@ camera(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);const b
 gl.useProgram(main.p);const u=main.u;gl.uniform3fv(u.amb,S.ambient.map(v=>v/255));gl.uniform3fv(u.sun,S.sun.map(v=>v/255));gl.uniform3fv(u.fogC,S.fogColor.map(v=>v/255));gl.uniform2fv(u.fog,S.fog);gl.uniform3fv(u.eye,eye);
 const lt=S.shade?texture(S.shade):null;gl.uniform4f(u.opt,show.light,show.fog,show.grid&&cellTex?1:0,show.shade&&lt&&tex.get(S.shade).ok?1:0);gl.uniform4f(u.lb,S.bounds[0],S.bounds[2],S.bounds[3],S.bounds[5]);gl.uniform1i(u.L,2);if(lt){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,lt)}gl.uniform2fv(u.gs,S.cells||[0,0]);gl.uniform1i(u.G,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,cellTex||texture(-1));gl.uniform1f(u.fx,0);drawAll(main);
 gl.uniform1f(u.fx,1);gl.enable(gl.BLEND);gl.depthMask(false);for(const m of models.values()){if(!m||!m.nfx)continue;if(m.tree)pose(m);gl.bindVertexArray(m.vao);
-for(const[first,n,dst]of[[m.n,m.nfx-m.nadd,gl.ONE_MINUS_SRC_ALPHA],[m.n+m.nfx-m.nadd,m.nadd,gl.ONE]])if(n){instOff(m,first);gl.blendFunc(gl.SRC_ALPHA,dst);for(const p of m.parts){const x=texture(p[0]);if(!tex.get(p[0]).ok)continue;place4(u,m,p);gl.bindTexture(gl.TEXTURE_2D,x);gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],n)}}}
+for(const[first,n,add,,an]of m.runs){instOff(m,first);gl.blendFunc(gl.SRC_ALPHA,add?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);const px=live(u,an);for(const p of m.parts){let id=px||p[0],x=texture(id);if(!tex.get(id).ok){if(!px)continue;id=p[0];x=texture(id);if(!tex.get(id).ok)continue}place4(u,m,p);gl.bindTexture(gl.TEXTURE_2D,x);gl.drawArraysInstanced(gl.TRIANGLES,p[1],p[2],n)}}}live(u);
 if(FX.live.length){const f=V.norm(V.sub(eye,cam.t));FX.draw(performance.now(),[cam.r,V.cross(f,cam.r),f])}gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);marks();drawPlay();drawMini()}
 /* ---- what is under the mouse ---- */
 let pf=null;function pickAt(mx,my){const w=cv.width,h=cv.height;if(!pf||pf.w!==w||pf.h!==h){if(pf){gl.deleteFramebuffer(pf.f);gl.deleteTexture(pf.a);gl.deleteTexture(pf.b);gl.deleteRenderbuffer(pf.d)}pf={w,h,f:gl.createFramebuffer(),a:gl.createTexture(),b:gl.createTexture(),d:gl.createRenderbuffer()};
@@ -360,7 +365,7 @@ if('wasd'.includes(k)||k.startsWith('arrow')){keys.add({arrowup:'w',arrowdown:'s
 else if(ghost&&(k==='+'||k==='='||k==='-')){ghost.s*=k==='-'?1/1.1:1.1;dirtyModel(ghost.m)}else if(sel.size){if(k==='delete'||k==='backspace')op({op:'delete'});else if(k==='q')later('deg',5);else if(k==='e')later('deg',-5);else if(k==='r')later('dy',.1);else if(k==='f')later('dy',-.1);else if(k==='+'||k==='=')later('k',1.05);else if(k==='-')later('k',1/1.05)}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}[k]||k)});addEventListener('blur',()=>keys.clear());addEventListener('resize',()=>need=true);
 let last=0,slow=0;function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(S&&walk&&cells){stepWalk(dt);stepTalk();stepPlay(dt);questGo()}else if(S&&keys.size){const v=cam.d*.9*dt,f=[-Math.sin(cam.y),0,-Math.cos(cam.y)],r=[Math.cos(cam.y),0,-Math.sin(cam.y)];let m=[0,0,0];if(keys.has('w'))m=V.add(m,f);if(keys.has('s'))m=V.sub(m,f);if(keys.has('d'))m=V.add(m,r);if(keys.has('a'))m=V.sub(m,r);cam.t=V.add(cam.t,V.mul(m,v));need=true}
-if(S&&show.moving&&!drag&&!busy){for(const m of models.values())if(m&&m.tree&&(m.n||m.nfx)){if(t-clock*1000>30){clock=t/1000;need=true}
+if(S&&show.moving&&!drag&&!busy){for(const m of models.values())if(m&&(m.tree&&(m.n||m.nfx)||m.lives)){if(t-clock*1000>30){clock=t/1000;need=true}
 slow=dt>.09?slow+1:0;if(slow>25){show.moving=0;toast(W.slow);side();panel()}break}}
 if(S){stepFilm(dt);stepSky(dt)}if(S&&need){need=false;draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 let fails=0;setInterval(async()=>{if(!S||drag||working||wasO||Object.keys(pend).length)return;try{const j=await(await fetch('rev')).json();fails=0;if(drag||working||Object.keys(pend).length)return;if(j.map!==S.map||j.rev!==rev)await load(j.map===S.map);else if(j.dirty!==S.dirty){S.dirty=j.dirty;panel()}}catch(e){if(++fails===3)toast(W.lost)}},1000);

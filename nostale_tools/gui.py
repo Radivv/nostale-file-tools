@@ -22,6 +22,7 @@ import threading
 import time
 import tkinter as tk
 import webbrowser
+import zlib
 from tkinter import filedialog, messagebox, ttk, simpledialog
 
 from . import (__version__, client, compare, pictools, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
@@ -53,6 +54,8 @@ from .gui_bigpics import BigPicsMixin
 from .gui_timespace import TimeSpaceMixin
 from .gui_stage9 import Stage9Mixin
 from .gui_house import HouseMixin
+from .gui_living import LivingMixin
+from .gui_tables import TableMixin
 from .gui_water import WaterMixin
 from .gui_aidraw import AiDrawMixin
 from .gui_finer import FinerMixin
@@ -207,7 +210,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage10Mixin, ModelEditMixin, FinerMixin, AiDrawMixin, WaterMixin, HouseMixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage10Mixin, ModelEditMixin, FinerMixin, AiDrawMixin, LivingMixin, TableMixin, WaterMixin, HouseMixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -391,13 +394,13 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
 
     def photo(self, w: int, h: int, rgba: bytes, box: int) -> tk.PhotoImage:
         """PhotoImage scaled by whole steps to fit a box."""
-        p = tk.PhotoImage(data=base64.b64encode(zlibnos.png(w, h, rgba)).decode())
         side = max(w, h, 1)
-        if side * 2 <= box:
-            p = p.zoom(max(1, min(6, box // side)))
-        elif side > box:
-            p = p.subsample(-(-side // box))
-        return p
+        if side > box and len(rgba) >= w * h * 4:            # every n-th point is taken before Tk gets it: large pictures take a tenth of the time
+            n, points = -(-side // box), memoryview(bytes(rgba)).cast("I")
+            rgba = b"".join(points[y * w:(y + 1) * w][::n].tobytes() for y in range(0, h, n))
+            w, h = -(-w // n), -(-h // n)
+        p = tk.PhotoImage(data=base64.b64encode(zlibnos.png(w, h, rgba)).decode())
+        return p.zoom(max(1, min(6, box // side))) if side * 2 <= box else p
 
     def busy(self, on: bool, text: str = "") -> None:
         if on:
@@ -1418,23 +1421,31 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
         c.configure(scrollregion=(0, 0, cols * cw, rows * chh + 10))
         c.yview_moveto(0)
         self._ga_job = getattr(self, "_ga_job", 0) + 1
-        job = self._ga_job
+        job, seen = self._ga_job, self.__dict__.setdefault("_ga_seen", {})
 
         def draw(i: int = 0) -> None:
             if job != self._ga_job:
                 return
-            for k in range(i, min(i + 16, len(items))):
+            until, k = time.perf_counter() + .03, i          # a slice of time, not of pictures: a large one takes long
+            while k < len(items) and (k == i or time.perf_counter() < until):
                 e = items[k]
                 x, y = 6 + (k % cols) * cw, 6 + (k // cols) * chh
                 tag = f"t{k}"
                 c.create_rectangle(x + 3, y + 3, x + cw - 3, y + chh - 3, fill=_c("#20242c"), outline=_c("#20242c"),
                                    width=2, tags=(tag, f"bg{k}"))
-                try:
-                    img = zlibnos.image(self.ga_kind, e.data())
-                except Exception:  # noqa: BLE001
-                    img = None
-                if img and img[0] and img[1]:
-                    p = self.photo(img[0], img[1], img[2], box)
+                key = (self.ga_path, e.id, box, zlib.crc32(e.raw))
+                img, p = seen.get(key, (None, None))
+                if key not in seen:
+                    try:
+                        full = zlibnos.image(self.ga_kind, e.data())
+                    except Exception:  # noqa: BLE001
+                        full = None
+                    img = full[:2] if full else None
+                    p = self.photo(*full, box) if full and full[0] and full[1] else None
+                    seen[key] = img, p
+                    while len(seen) > 500:
+                        seen.pop(next(iter(seen)))
+                if p:
                     self.ga_thumbs.append(p)
                     c.create_image(x + cw // 2, y + 10 + box // 2, image=p, tags=(tag,))
                 c.create_text(x + cw // 2, y + chh - 28, text=f"#{e.id}", fill=ACCENT, font=(UI, 8, "bold"),
@@ -1447,8 +1458,9 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
                     c.create_text(x + cw // 2, y + chh - 14, text=f"{img[0]}×{img[1]}", fill=FAINT,
                                   font=(UI, 8), tags=(tag,))
                 c.tag_bind(tag, "<Button-1>", lambda ev, e=e, k=k: self.gallery_select(e, k))
-            if i + 16 < len(items):
-                self.after(1, lambda: draw(i + 16))
+                k += 1
+            if k < len(items):
+                self.after(1, lambda: draw(k))
         draw()
 
     def gallery_select(self, e, k: int) -> None:

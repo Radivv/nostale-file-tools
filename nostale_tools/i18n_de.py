@@ -14088,3 +14088,336 @@ UI.update({'Big maps are drawn faster; short films in the help menu': 'Große Ka
                                                                   'kurze Filme im Hilfemenü',
  'Short films (web page)…': 'Kurze Filme (Webseite)…'})
 MSG.update({})
+
+UI.update({'this file is a list of positions for the pictures, there is nothing to open in it': 'diese Datei ist eine '
+                                                                                      'Liste von '
+                                                                                      'Bildpositionen, es '
+                                                                                      'gibt darin nichts zu '
+                                                                                      'öffnen'})
+MSG.update({})
+
+UI.update({'Add an option to jewellery': 'Schmuck eine Option geben',
+ 'Alchemy': 'Alchemie',
+ 'An NPC stands here with every side quest that starts with him (kind 1), or with the start of a part of the main story (kind 0: part, step, level, map). The client marks him from that level on. Whether he really hands the quest out is up to the server.': 'Ein '
+                                                                                                                                                                                                                                                                'NPC '
+                                                                                                                                                                                                                                                                'steht '
+                                                                                                                                                                                                                                                                'hier '
+                                                                                                                                                                                                                                                                'mit '
+                                                                                                                                                                                                                                                                'jeder '
+                                                                                                                                                                                                                                                                'Nebenquest, '
+                                                                                                                                                                                                                                                                'die '
+                                                                                                                                                                                                                                                                'bei '
+                                                                                                                                                                                                                                                                'ihm '
+                                                                                                                                                                                                                                                                'beginnt '
+                                                                                                                                                                                                                                                                '(Art '
+                                                                                                                                                                                                                                                                '1), '
+                                                                                                                                                                                                                                                                'oder '
+                                                                                                                                                                                                                                                                'mit '
+                                                                                                                                                                                                                                                                'dem '
+                                                                                                                                                                                                                                                                'Beginn '
+                                                                                                                                                                                                                                                                'eines '
+                                                                                                                                                                                                                                                                'Teils '
+                                                                                                                                                                                                                                                                'der '
+                                                                                                                                                                                                                                                                'Hauptgeschichte '
+                                                                                                                                                                                                                                                                '(Art '
+                                                                                                                                                                                                                                                                '0: '
+                                                                                                                                                                                                                                                                'Teil, '
+                                                                                                                                                                                                                                                                'Schritt, '
+                                                                                                                                                                                                                                                                'Stufe, '
+                                                                                                                                                                                                                                                                'Karte). '
+                                                                                                                                                                                                                                                                'Der '
+                                                                                                                                                                                                                                                                'Client '
+                                                                                                                                                                                                                                                                'markiert '
+                                                                                                                                                                                                                                                                'ihn '
+                                                                                                                                                                                                                                                                'ab '
+                                                                                                                                                                                                                                                                'dieser '
+                                                                                                                                                                                                                                                                'Stufe. '
+                                                                                                                                                                                                                                                                'Ob '
+                                                                                                                                                                                                                                                                'er '
+                                                                                                                                                                                                                                                                'die '
+                                                                                                                                                                                                                                                                'Quest '
+                                                                                                                                                                                                                                                                'wirklich '
+                                                                                                                                                                                                                                                                'vergibt, '
+                                                                                                                                                                                                                                                                'entscheidet '
+                                                                                                                                                                                                                                                                'der '
+                                                                                                                                                                                                                                                                'Server.',
+ 'Appraise relics': 'Relikte schätzen',
+ 'Armour': 'Rüstungen',
+ 'Bank': 'Bank',
+ 'Bet on rarity': 'Seltenheit setzen',
+ 'Card protection scroll': 'Kartenschutzrolle',
+ 'Card upgrade scroll': 'Schriftrolle für Karten',
+ 'Carve runes': 'Runen schnitzen',
+ 'Change the look of a costume': 'Kostümaussehen ändern',
+ 'Changed. Press Save to write the files.': 'Geändert. Drücke Speichern, um die Dateien zu schreiben.',
+ 'Combine resistance': 'Resistenz verbinden',
+ 'Cooking': 'Kochen',
+ 'Delete row': 'Zeile löschen',
+ 'Double-click a value to change it.': 'Doppelklicke einen Wert, um ihn zu ändern.',
+ 'Education': 'Ausbildung',
+ 'Equipment': 'Ausrüstung',
+ 'Every kind of shop shows up to six tabs. Your server says which kind of shop an NPC has (ShopType); the tabs come from here. Empty the last tab to take it away.': 'Jede '
+                                                                                                                                                                     'Ladenart '
+                                                                                                                                                                     'zeigt '
+                                                                                                                                                                     'bis '
+                                                                                                                                                                     'zu '
+                                                                                                                                                                     'sechs '
+                                                                                                                                                                     'Reiter. '
+                                                                                                                                                                     'Der '
+                                                                                                                                                                     'Server '
+                                                                                                                                                                     'sagt, '
+                                                                                                                                                                     'welche '
+                                                                                                                                                                     'Ladenart '
+                                                                                                                                                                     'ein '
+                                                                                                                                                                     'NPC '
+                                                                                                                                                                     'hat '
+                                                                                                                                                                     '(ShopType); '
+                                                                                                                                                                     'die '
+                                                                                                                                                                     'Reiter '
+                                                                                                                                                                     'kommen '
+                                                                                                                                                                     'von '
+                                                                                                                                                                     'hier. '
+                                                                                                                                                                     'Leere '
+                                                                                                                                                                     'den '
+                                                                                                                                                                     'letzten '
+                                                                                                                                                                     'Reiter, '
+                                                                                                                                                                     'um '
+                                                                                                                                                                     'ihn '
+                                                                                                                                                                     'zu '
+                                                                                                                                                                     'entfernen.',
+ 'Family warehouse': 'Familienlager',
+ 'Fishing shop': 'Angelladen',
+ 'Food': 'Essen',
+ 'Fuse partner cards': 'Partnerkarten verschmelzen',
+ 'Fuse specialist wings': 'Spezialistenflügel verschmelzen',
+ 'General goods': 'Gemischtwaren',
+ 'Gloves and shoes': 'Handschuhe und Schuhe',
+ 'Hardcore raid tokens': 'Marken für Hardcore-Raids',
+ 'Jewellery': 'Schmuck',
+ 'Letters without accents, please.': 'Bitte Buchstaben ohne Akzente.',
+ 'Lilith': 'Lilith',
+ 'Magic goods': 'Magische Waren',
+ 'Make buildings': 'Gebäude herstellen',
+ 'Make minerals': 'Mineralien herstellen',
+ 'Make shell powder': 'Muschelpulver herstellen',
+ 'Maps and their place on the world map': 'Karten und ihr Ort auf der Weltkarte',
+ 'Maps with the numbers from - to belong to that place of the world map; -1 = nowhere. The name is a text key. What the mark (DATA) does is not known for sure.': 'Karten '
+                                                                                                                                                                  'mit '
+                                                                                                                                                                  'den '
+                                                                                                                                                                  'Nummern '
+                                                                                                                                                                  'von '
+                                                                                                                                                                  '- '
+                                                                                                                                                                  'bis '
+                                                                                                                                                                  'gehören '
+                                                                                                                                                                  'zu '
+                                                                                                                                                                  'diesem '
+                                                                                                                                                                  'Ort '
+                                                                                                                                                                  'der '
+                                                                                                                                                                  'Weltkarte; '
+                                                                                                                                                                  '-1 '
+                                                                                                                                                                  '= '
+                                                                                                                                                                  'nirgends. '
+                                                                                                                                                                  'Der '
+                                                                                                                                                                  'Name '
+                                                                                                                                                                  'ist '
+                                                                                                                                                                  'ein '
+                                                                                                                                                                  'Textschlüssel. '
+                                                                                                                                                                  'Was '
+                                                                                                                                                                  'die '
+                                                                                                                                                                  'Marke '
+                                                                                                                                                                  '(DATA) '
+                                                                                                                                                                  'bewirkt, '
+                                                                                                                                                                  'ist '
+                                                                                                                                                                  'nicht '
+                                                                                                                                                                  'sicher '
+                                                                                                                                                                  'bekannt.',
+ 'Miniland': 'Miniland',
+ 'New row like this one': 'Neue Zeile wie diese',
+ 'NosDollar shop': 'NosDollar-Laden',
+ 'Partner equipment': 'Partnerausrüstung',
+ 'Perfect a card': 'Karte perfektionieren',
+ 'Protected bet on rarity': 'Geschützt Seltenheit setzen',
+ 'Protected upgrade': 'Geschütztes Aufwerten',
+ 'Rainbow shop': 'Regenbogenladen',
+ 'Reputation goods: armour': 'Für Ansehen: Rüstungen',
+ 'Reputation goods: gloves and shoes': 'Für Ansehen: Handschuhe und Schuhe',
+ 'Reputation goods: jewellery': 'Für Ansehen: Schmuck',
+ 'Reputation goods: weapons': 'Für Ansehen: Waffen',
+ 'Reward for crests': 'Belohnung für Wappen',
+ 'Small tables of the game': 'Kleine Tabellen des Spiels',
+ 'Small tables of the game to edit: who gives which quest, tabs of the shops, places on the world map, words of the mini game': 'Kleine '
+                                                                                                                                'Tabellen '
+                                                                                                                                'zum '
+                                                                                                                                'Bearbeiten: '
+                                                                                                                                'Questgeber, '
+                                                                                                                                'Ladenreiter, '
+                                                                                                                                'Orte '
+                                                                                                                                'der '
+                                                                                                                                'Weltkarte, '
+                                                                                                                                'Wörter '
+                                                                                                                                'des '
+                                                                                                                                'Minispiels',
+ 'Small tables: quest givers, shop tabs, world map, words…': 'Kleine Tabellen: Questgeber, Ladenreiter, '
+                                                             'Weltkarte, Wörter…',
+ 'Smith': 'Schmied',
+ 'Tabs of the shops': 'Reiter der Läden',
+ 'Take items apart': 'Gegenstände zerlegen',
+ 'Take materials apart': 'Material zerlegen',
+ "Tamer's shop": 'Laden des Dompteurs',
+ 'Tattoo patterns': 'Tattoo-Vorlagen',
+ 'Tattoos': 'Tattoos',
+ 'The gallery no longer stops the window, and pages you have seen come back at once': 'Die Galerie hält das '
+                                                                                      'Fenster nicht mehr '
+                                                                                      'an, gesehene Seiten '
+                                                                                      'kommen sofort',
+ 'The short list inside the client; the server has its own.': 'Die kurze Liste im Client; der Server hat '
+                                                              'seine eigene.',
+ 'The value was not taken:': 'Der Wert wurde nicht übernommen:',
+ 'The words players have to type in the mini game. Letters without accents.': 'Die Wörter, die Spieler im '
+                                                                              'Minispiel tippen. Buchstaben '
+                                                                              'ohne Akzente.',
+ 'These tables are not in the game folder.': 'Diese Tabellen sind nicht im Spielordner.',
+ 'Upgrade a card': 'Karte aufwerten',
+ 'Upgrade a fairy': 'Fee aufwerten',
+ 'Upgrade equipment': 'Ausrüstung aufwerten',
+ 'Upgrade shell effects': 'Muscheleffekte aufwerten',
+ 'Upgrade tattoos': 'Tattoos aufwerten',
+ 'Weapons': 'Waffen',
+ 'Who gives which quest': 'Wer welche Quest gibt',
+ 'Words of the typing game': 'Wörter des Tippspiels',
+ 'Words players cannot write': 'Wörter, die Spieler nicht schreiben können',
+ 'a new row': 'eine neue Zeile',
+ 'a whole number is needed': 'eine ganze Zahl wird gebraucht',
+ 'a word is needed': 'ein Wort wird gebraucht',
+ 'fill the cell before it first': 'fülle zuerst die Zelle davor',
+ 'from map': 'von Karte',
+ 'in words': 'in Worten',
+ 'main story, part': 'Hauptgeschichte, Teil',
+ 'mark': 'Marke',
+ 'npc': 'NPC',
+ 'one value': 'ein Wert',
+ 'one word without blanks is needed': 'ein Wort ohne Leerzeichen wird gebraucht',
+ 'tab 1': 'Reiter 1',
+ 'tab 2': 'Reiter 2',
+ 'tab 3': 'Reiter 3',
+ 'tab 4': 'Reiter 4',
+ 'tab 5': 'Reiter 5',
+ 'tab 6': 'Reiter 6',
+ 'the last row has to stay': 'die letzte Zeile muss bleiben',
+ 'this row has no mark': 'diese Zeile hat keine Marke',
+ 'world map': 'Weltkarte'})
+MSG.update({'{} rows deleted': '{} Zeilen gelöscht'})
+
+UI.update({'All things of this kind on the map': 'Alle Dinge dieser Art auf der Karte',
+ 'Bring a map to life': 'Karte beleben',
+ 'Bring a map to life: flowing water, glowing lights…': 'Karte beleben: fließendes Wasser, leuchtende '
+                                                        'Lichter…',
+ 'Bring maps to life: let water flow, lights glow and pictures change, with the 95 animations of the game or your own': 'Karten '
+                                                                                                                        'beleben: '
+                                                                                                                        'fließendes '
+                                                                                                                        'Wasser, '
+                                                                                                                        'leuchtende '
+                                                                                                                        'Lichter, '
+                                                                                                                        'wechselnde '
+                                                                                                                        'Bilder '
+                                                                                                                        '- '
+                                                                                                                        'mit '
+                                                                                                                        'den '
+                                                                                                                        '95 '
+                                                                                                                        'Animationen '
+                                                                                                                        'des '
+                                                                                                                        'Spiels '
+                                                                                                                        'oder '
+                                                                                                                        'eigenen',
+ 'Flow and size': 'Fließen und Größe',
+ 'Give it to the picked things': 'Den gewählten Dingen geben',
+ 'Let it breathe': 'Atmen lassen',
+ 'Let it flow': 'Fließen lassen',
+ 'Let it glow': 'Leuchten lassen',
+ 'Let them change': 'Wechseln lassen',
+ 'Make your own': 'Eigene machen',
+ 'Nothing that can move is picked. Click water, a light, a flag or a tree on the map.': 'Nichts Bewegliches '
+                                                                                        'ist gewählt. Klicke '
+                                                                                        'Wasser, ein Licht, '
+                                                                                        'eine Flagge oder '
+                                                                                        'einen Baum auf der '
+                                                                                        'Karte an.',
+ 'Pick an animation in the list.': 'Wähle eine Animation in der Liste.',
+ 'Pick something with a picture first.': 'Wähle zuerst etwas mit einem Bild.',
+ 'Pick things on the map (also in the 3D map), then an animation. The game has many ready ones; below you make your own. Walls, houses and the ground cannot move; trees and other single things become effects: they are drawn without light and shadow.': 'Wähle '
+                                                                                                                                                                                                                                                            'Dinge '
+                                                                                                                                                                                                                                                            'auf '
+                                                                                                                                                                                                                                                            'der '
+                                                                                                                                                                                                                                                            'Karte '
+                                                                                                                                                                                                                                                            '(auch '
+                                                                                                                                                                                                                                                            'in '
+                                                                                                                                                                                                                                                            'der '
+                                                                                                                                                                                                                                                            '3D-Karte), '
+                                                                                                                                                                                                                                                            'dann '
+                                                                                                                                                                                                                                                            'eine '
+                                                                                                                                                                                                                                                            'Animation. '
+                                                                                                                                                                                                                                                            'Das '
+                                                                                                                                                                                                                                                            'Spiel '
+                                                                                                                                                                                                                                                            'hat '
+                                                                                                                                                                                                                                                            'viele '
+                                                                                                                                                                                                                                                            'fertige; '
+                                                                                                                                                                                                                                                            'unten '
+                                                                                                                                                                                                                                                            'machst '
+                                                                                                                                                                                                                                                            'du '
+                                                                                                                                                                                                                                                            'eigene. '
+                                                                                                                                                                                                                                                            'Wände, '
+                                                                                                                                                                                                                                                            'Häuser '
+                                                                                                                                                                                                                                                            'und '
+                                                                                                                                                                                                                                                            'der '
+                                                                                                                                                                                                                                                            'Boden '
+                                                                                                                                                                                                                                                            'können '
+                                                                                                                                                                                                                                                            'sich '
+                                                                                                                                                                                                                                                            'nicht '
+                                                                                                                                                                                                                                                            'bewegen; '
+                                                                                                                                                                                                                                                            'Bäume '
+                                                                                                                                                                                                                                                            'und '
+                                                                                                                                                                                                                                                            'andere '
+                                                                                                                                                                                                                                                            'einzelne '
+                                                                                                                                                                                                                                                            'Dinge '
+                                                                                                                                                                                                                                                            'werden '
+                                                                                                                                                                                                                                                            'zu '
+                                                                                                                                                                                                                                                            'Effekten: '
+                                                                                                                                                                                                                                                            'Sie '
+                                                                                                                                                                                                                                                            'werden '
+                                                                                                                                                                                                                                                            'ohne '
+                                                                                                                                                                                                                                                            'Licht '
+                                                                                                                                                                                                                                                            'und '
+                                                                                                                                                                                                                                                            'Schatten '
+                                                                                                                                                                                                                                                            'gezeichnet.',
+ 'Picture after picture': 'Bild für Bild',
+ 'Stand still': 'Stillstehen',
+ 'The 3D map now moves what the game moves: falling snow, waterfalls, lamps': 'Die 3D-Karte bewegt, was das '
+                                                                              'Spiel bewegt: Schnee, '
+                                                                              'Wasserfälle, Lampen',
+ 'The animation files (NSedData, NSemData, NSesData) are not in the game folder.': 'Die Animationsdateien '
+                                                                                   '(NSedData, NSemData, '
+                                                                                   'NSesData) sind nicht im '
+                                                                                   'Spielordner.',
+ 'The picture of this thing cannot run that way.': 'Das Bild auf diesem Ding kann nicht so laufen.',
+ 'There is no such texture:': 'Diese Textur gibt es nicht:',
+ 'a time from 0.05 to 600 seconds is needed': 'eine Zeit von 0,05 bis 600 Sekunden wird gebraucht',
+ 'and back in seconds': 'und zurück in Sekunden',
+ 'another size': 'andere Größe',
+ 'down': 'nach unten',
+ 'flows': 'fließt',
+ 'from colour': 'von Farbe',
+ 'grows and shrinks': 'wächst und schrumpft',
+ 'grows to percent': 'wächst auf Prozent',
+ 'in seconds': 'in Sekunden',
+ 'numbers of the textures, in order': 'Nummern der Texturen der Reihe nach',
+ 'on this map': 'auf dieser Karte',
+ 'once around in seconds': 'eine Runde in Sekunden',
+ 'pictures are needed': 'Bilder werden gebraucht',
+ 'strength %': 'Stärke %',
+ 'sways': 'schwankt',
+ 'to colour': 'zu Farbe'})
+MSG.update({'{} pictures': '{} Bilder',
+ '{} things have it now. Look at them in the 3D map, then press Save.': '{} Dinge haben es jetzt. Sieh sie '
+                                                                        'in der 3D-Karte an, dann drücke '
+                                                                        'Speichern.',
+ '{} things picked': '{} Dinge gewählt'})

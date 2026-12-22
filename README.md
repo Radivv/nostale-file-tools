@@ -288,11 +288,12 @@ The database is built once per language (a few seconds) and kept in `~/.nostale_
 | `NStuData` | What stands on each map: objects, light, fog, camera | **map editor** |
 | `NStcData` | Map cells (walkable / blocked / safe zone) | **map editor**, picture → PNG |
 | `NSmpData`, `NSppData` (+ `NSmnData`, `NSpnData`, `NSmcData`, `NSpcData`) | Monster, NPC and player sprites and their animations | frames → PNG, play, **replace a frame** |
-| `NStgData`, `NSeffData` and the rest | 3D geometry, effects | list and extract raw data |
+| `NStgData` | 3D models | **pieces, size, pictures**, OBJ / STL in and out |
+| `NSeffData`, `NStgeData` | Effects of skills and items and their shapes | play, **colour, size, speed, mix** |
+| `NSedData`, `NSemData`, `NSesData` | What moves on the maps: glowing colours, flowing water, picture after picture | **read, give to things on a map, make new ones** |
 | `EWSF.EWS` | Start-up (splash) pictures | extract |
 
-3D geometry and effects are listed and extracted as raw files; decoding them is not done yet. Sprites
-are shown frame by frame - putting a whole player together from its eight layers is not done. [taletool](https://github.com/imxeno/taletool) supports them (see its licence below).
+The formats were worked out by comparing the files; nothing of the game is in this repository.
 
 ## Command line
 

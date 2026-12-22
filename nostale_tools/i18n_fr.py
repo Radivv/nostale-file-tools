@@ -15108,3 +15108,371 @@ UI.update({'Big maps are drawn faster; short films in the help menu': 'Les grand
                                                                   "; films courts dans le menu d'aide",
  'Short films (web page)…': 'Films courts (page web)…'})
 MSG.update({})
+
+UI.update({'this file is a list of positions for the pictures, there is nothing to open in it': 'ce fichier est une '
+                                                                                      'liste de positions '
+                                                                                      "des images, il n'y a "
+                                                                                      'rien à ouvrir'})
+MSG.update({})
+
+UI.update({'Add an option to jewellery': 'Ajouter une option aux bijoux',
+ 'Alchemy': 'Alchimie',
+ 'An NPC stands here with every side quest that starts with him (kind 1), or with the start of a part of the main story (kind 0: part, step, level, map). The client marks him from that level on. Whether he really hands the quest out is up to the server.': 'Un '
+                                                                                                                                                                                                                                                                'PNJ '
+                                                                                                                                                                                                                                                                'figure '
+                                                                                                                                                                                                                                                                'ici '
+                                                                                                                                                                                                                                                                'avec '
+                                                                                                                                                                                                                                                                'chaque '
+                                                                                                                                                                                                                                                                'quête '
+                                                                                                                                                                                                                                                                'secondaire '
+                                                                                                                                                                                                                                                                'qui '
+                                                                                                                                                                                                                                                                'commence '
+                                                                                                                                                                                                                                                                'chez '
+                                                                                                                                                                                                                                                                'lui '
+                                                                                                                                                                                                                                                                '(type '
+                                                                                                                                                                                                                                                                '1), '
+                                                                                                                                                                                                                                                                'ou '
+                                                                                                                                                                                                                                                                'avec '
+                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                'début '
+                                                                                                                                                                                                                                                                "d'une "
+                                                                                                                                                                                                                                                                'partie '
+                                                                                                                                                                                                                                                                'de '
+                                                                                                                                                                                                                                                                "l'histoire "
+                                                                                                                                                                                                                                                                'principale '
+                                                                                                                                                                                                                                                                '(type '
+                                                                                                                                                                                                                                                                '0 '
+                                                                                                                                                                                                                                                                ': '
+                                                                                                                                                                                                                                                                'partie, '
+                                                                                                                                                                                                                                                                'étape, '
+                                                                                                                                                                                                                                                                'niveau, '
+                                                                                                                                                                                                                                                                'carte). '
+                                                                                                                                                                                                                                                                'Le '
+                                                                                                                                                                                                                                                                'client '
+                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                'signale '
+                                                                                                                                                                                                                                                                'à '
+                                                                                                                                                                                                                                                                'partir '
+                                                                                                                                                                                                                                                                'de '
+                                                                                                                                                                                                                                                                'ce '
+                                                                                                                                                                                                                                                                'niveau. '
+                                                                                                                                                                                                                                                                "C'est "
+                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                'serveur '
+                                                                                                                                                                                                                                                                'qui '
+                                                                                                                                                                                                                                                                'décide '
+                                                                                                                                                                                                                                                                "s'il "
+                                                                                                                                                                                                                                                                'donne '
+                                                                                                                                                                                                                                                                'vraiment '
+                                                                                                                                                                                                                                                                'la '
+                                                                                                                                                                                                                                                                'quête.',
+ 'Appraise relics': 'Expertiser des reliques',
+ 'Armour': 'Armures',
+ 'Bank': 'Banque',
+ 'Bet on rarity': 'Pari sur la rareté',
+ 'Card protection scroll': 'Parchemin de protection de carte',
+ 'Card upgrade scroll': "Parchemin d'amélioration de carte",
+ 'Carve runes': 'Graver des runes',
+ 'Change the look of a costume': "Changer l'aspect d'un costume",
+ 'Changed. Press Save to write the files.': 'Modifié. Appuyez sur Enregistrer pour écrire les fichiers.',
+ 'Combine resistance': 'Combiner les résistances',
+ 'Cooking': 'Cuisine',
+ 'Delete row': 'Supprimer la ligne',
+ 'Double-click a value to change it.': 'Double-cliquez sur une valeur pour la changer.',
+ 'Education': 'Éducation',
+ 'Equipment': 'Équipement',
+ 'Every kind of shop shows up to six tabs. Your server says which kind of shop an NPC has (ShopType); the tabs come from here. Empty the last tab to take it away.': 'Chaque '
+                                                                                                                                                                     'type '
+                                                                                                                                                                     'de '
+                                                                                                                                                                     'boutique '
+                                                                                                                                                                     'affiche '
+                                                                                                                                                                     "jusqu'à "
+                                                                                                                                                                     'six '
+                                                                                                                                                                     'onglets. '
+                                                                                                                                                                     'Le '
+                                                                                                                                                                     'serveur '
+                                                                                                                                                                     'dit '
+                                                                                                                                                                     'quel '
+                                                                                                                                                                     'type '
+                                                                                                                                                                     'de '
+                                                                                                                                                                     'boutique '
+                                                                                                                                                                     'a '
+                                                                                                                                                                     'un '
+                                                                                                                                                                     'PNJ '
+                                                                                                                                                                     '(ShopType) '
+                                                                                                                                                                     '; '
+                                                                                                                                                                     'les '
+                                                                                                                                                                     'onglets '
+                                                                                                                                                                     'viennent '
+                                                                                                                                                                     "d'ici. "
+                                                                                                                                                                     'Videz '
+                                                                                                                                                                     'le '
+                                                                                                                                                                     'dernier '
+                                                                                                                                                                     'onglet '
+                                                                                                                                                                     'pour '
+                                                                                                                                                                     "l'enlever.",
+ 'Family warehouse': 'Entrepôt de famille',
+ 'Fishing shop': 'Boutique de pêche',
+ 'Food': 'Nourriture',
+ 'Fuse partner cards': 'Fusionner les cartes de partenaire',
+ 'Fuse specialist wings': 'Fusionner les ailes de spécialiste',
+ 'General goods': 'Articles divers',
+ 'Gloves and shoes': 'Gants et chaussures',
+ 'Hardcore raid tokens': 'Jetons de raid difficile',
+ 'Jewellery': 'Bijoux',
+ 'Letters without accents, please.': "Lettres sans accents, s'il vous plaît.",
+ 'Lilith': 'Lilith',
+ 'Magic goods': 'Articles magiques',
+ 'Make buildings': 'Fabriquer des bâtiments',
+ 'Make minerals': 'Fabriquer des minéraux',
+ 'Make shell powder': 'Fabriquer de la poudre de coquillage',
+ 'Maps and their place on the world map': 'Les cartes et leur place sur la carte du monde',
+ 'Maps with the numbers from - to belong to that place of the world map; -1 = nowhere. The name is a text key. What the mark (DATA) does is not known for sure.': 'Les '
+                                                                                                                                                                  'cartes '
+                                                                                                                                                                  'numérotées '
+                                                                                                                                                                  'de '
+                                                                                                                                                                  '- '
+                                                                                                                                                                  'à '
+                                                                                                                                                                  'appartiennent '
+                                                                                                                                                                  'à '
+                                                                                                                                                                  'cet '
+                                                                                                                                                                  'endroit '
+                                                                                                                                                                  'de '
+                                                                                                                                                                  'la '
+                                                                                                                                                                  'carte '
+                                                                                                                                                                  'du '
+                                                                                                                                                                  'monde '
+                                                                                                                                                                  '; '
+                                                                                                                                                                  '-1 '
+                                                                                                                                                                  '= '
+                                                                                                                                                                  'nulle '
+                                                                                                                                                                  'part. '
+                                                                                                                                                                  'Le '
+                                                                                                                                                                  'nom '
+                                                                                                                                                                  'est '
+                                                                                                                                                                  'une '
+                                                                                                                                                                  'clé '
+                                                                                                                                                                  'de '
+                                                                                                                                                                  'texte. '
+                                                                                                                                                                  "L'effet "
+                                                                                                                                                                  'de '
+                                                                                                                                                                  'la '
+                                                                                                                                                                  'marque '
+                                                                                                                                                                  '(DATA) '
+                                                                                                                                                                  "n'est "
+                                                                                                                                                                  'pas '
+                                                                                                                                                                  'connu '
+                                                                                                                                                                  'avec '
+                                                                                                                                                                  'certitude.',
+ 'Miniland': 'Mini-pays',
+ 'New row like this one': 'Nouvelle ligne comme celle-ci',
+ 'NosDollar shop': 'Boutique NosDollar',
+ 'Partner equipment': 'Équipement de partenaire',
+ 'Perfect a card': 'Perfectionner une carte',
+ 'Protected bet on rarity': 'Pari protégé sur la rareté',
+ 'Protected upgrade': 'Amélioration protégée',
+ 'Rainbow shop': 'Boutique arc-en-ciel',
+ 'Reputation goods: armour': 'Réputation : armures',
+ 'Reputation goods: gloves and shoes': 'Réputation : gants et chaussures',
+ 'Reputation goods: jewellery': 'Réputation : bijoux',
+ 'Reputation goods: weapons': 'Réputation : armes',
+ 'Reward for crests': 'Récompense pour blasons',
+ 'Small tables of the game': 'Petites tables du jeu',
+ 'Small tables of the game to edit: who gives which quest, tabs of the shops, places on the world map, words of the mini game': 'Petites '
+                                                                                                                                'tables '
+                                                                                                                                'à '
+                                                                                                                                'modifier '
+                                                                                                                                ': '
+                                                                                                                                'donneurs '
+                                                                                                                                'de '
+                                                                                                                                'quêtes, '
+                                                                                                                                'onglets '
+                                                                                                                                'des '
+                                                                                                                                'boutiques, '
+                                                                                                                                'lieux '
+                                                                                                                                'de '
+                                                                                                                                'la '
+                                                                                                                                'carte '
+                                                                                                                                'du '
+                                                                                                                                'monde, '
+                                                                                                                                'mots '
+                                                                                                                                'du '
+                                                                                                                                'mini-jeu',
+ 'Small tables: quest givers, shop tabs, world map, words…': 'Petites tables : donneurs de quêtes, onglets '
+                                                             'des boutiques, carte du monde, mots…',
+ 'Smith': 'Forgeron',
+ 'Tabs of the shops': 'Onglets des boutiques',
+ 'Take items apart': 'Démonter des objets',
+ 'Take materials apart': 'Démonter des matériaux',
+ "Tamer's shop": 'Boutique du dompteur',
+ 'Tattoo patterns': 'Motifs de tatouage',
+ 'Tattoos': 'Tatouages',
+ 'The gallery no longer stops the window, and pages you have seen come back at once': 'La galerie ne bloque '
+                                                                                      'plus la fenêtre, les '
+                                                                                      'pages déjà vues '
+                                                                                      'reviennent aussitôt',
+ 'The short list inside the client; the server has its own.': 'La courte liste du client ; le serveur a la '
+                                                              'sienne.',
+ 'The value was not taken:': "La valeur n'a pas été prise :",
+ 'The words players have to type in the mini game. Letters without accents.': 'Les mots à taper dans le '
+                                                                              'mini-jeu. Lettres sans '
+                                                                              'accents.',
+ 'These tables are not in the game folder.': 'Ces tables ne sont pas dans le dossier du jeu.',
+ 'Upgrade a card': 'Améliorer une carte',
+ 'Upgrade a fairy': 'Améliorer une fée',
+ 'Upgrade equipment': "Améliorer l'équipement",
+ 'Upgrade shell effects': 'Améliorer les effets de coquillage',
+ 'Upgrade tattoos': 'Améliorer les tatouages',
+ 'Weapons': 'Armes',
+ 'Who gives which quest': 'Qui donne quelle quête',
+ 'Words of the typing game': 'Mots du jeu de frappe',
+ 'Words players cannot write': 'Mots que les joueurs ne peuvent pas écrire',
+ 'a new row': 'une nouvelle ligne',
+ 'a whole number is needed': 'il faut un nombre entier',
+ 'a word is needed': 'il faut un mot',
+ 'fill the cell before it first': "remplissez d'abord la cellule précédente",
+ 'from map': 'de la carte',
+ 'in words': 'en clair',
+ 'main story, part': 'histoire principale, partie',
+ 'mark': 'marque',
+ 'npc': 'PNJ',
+ 'one value': 'une valeur',
+ 'one word without blanks is needed': 'il faut un mot sans espace',
+ 'tab 1': 'onglet 1',
+ 'tab 2': 'onglet 2',
+ 'tab 3': 'onglet 3',
+ 'tab 4': 'onglet 4',
+ 'tab 5': 'onglet 5',
+ 'tab 6': 'onglet 6',
+ 'the last row has to stay': 'la dernière ligne doit rester',
+ 'this row has no mark': "cette ligne n'a pas de marque",
+ 'world map': 'carte du monde'})
+MSG.update({'{} rows deleted': '{} lignes supprimées'})
+
+UI.update({'All things of this kind on the map': 'Tous les objets de ce type sur la carte',
+ 'Bring a map to life': 'Animer une carte',
+ 'Bring a map to life: flowing water, glowing lights…': 'Animer une carte : eau qui coule, lumières qui '
+                                                        'brillent…',
+ 'Bring maps to life: let water flow, lights glow and pictures change, with the 95 animations of the game or your own': 'Animer '
+                                                                                                                        'les '
+                                                                                                                        'cartes '
+                                                                                                                        ': '
+                                                                                                                        'eau '
+                                                                                                                        'qui '
+                                                                                                                        'coule, '
+                                                                                                                        'lumières, '
+                                                                                                                        'images '
+                                                                                                                        'qui '
+                                                                                                                        'changent '
+                                                                                                                        '- '
+                                                                                                                        'avec '
+                                                                                                                        'les '
+                                                                                                                        '95 '
+                                                                                                                        'animations '
+                                                                                                                        'du '
+                                                                                                                        'jeu '
+                                                                                                                        'ou '
+                                                                                                                        'les '
+                                                                                                                        'vôtres',
+ 'Flow and size': 'Écoulement et taille',
+ 'Give it to the picked things': 'Donner aux objets choisis',
+ 'Let it breathe': 'Faire respirer',
+ 'Let it flow': 'Faire couler',
+ 'Let it glow': 'Faire briller',
+ 'Let them change': 'Les faire changer',
+ 'Make your own': 'Créer la vôtre',
+ 'Nothing that can move is picked. Click water, a light, a flag or a tree on the map.': 'Rien de mobile '
+                                                                                        "n'est choisi. "
+                                                                                        'Cliquez sur de '
+                                                                                        "l'eau, une lumière, "
+                                                                                        'un drapeau ou un '
+                                                                                        'arbre sur la carte.',
+ 'Pick an animation in the list.': 'Choisissez une animation dans la liste.',
+ 'Pick something with a picture first.': "Choisissez d'abord un objet avec une image.",
+ 'Pick things on the map (also in the 3D map), then an animation. The game has many ready ones; below you make your own. Walls, houses and the ground cannot move; trees and other single things become effects: they are drawn without light and shadow.': 'Choisissez '
+                                                                                                                                                                                                                                                            'des '
+                                                                                                                                                                                                                                                            'objets '
+                                                                                                                                                                                                                                                            'sur '
+                                                                                                                                                                                                                                                            'la '
+                                                                                                                                                                                                                                                            'carte '
+                                                                                                                                                                                                                                                            '(aussi '
+                                                                                                                                                                                                                                                            'dans '
+                                                                                                                                                                                                                                                            'la '
+                                                                                                                                                                                                                                                            'carte '
+                                                                                                                                                                                                                                                            '3D), '
+                                                                                                                                                                                                                                                            'puis '
+                                                                                                                                                                                                                                                            'une '
+                                                                                                                                                                                                                                                            'animation. '
+                                                                                                                                                                                                                                                            'Le '
+                                                                                                                                                                                                                                                            'jeu '
+                                                                                                                                                                                                                                                            'en '
+                                                                                                                                                                                                                                                            'a '
+                                                                                                                                                                                                                                                            'beaucoup '
+                                                                                                                                                                                                                                                            '; '
+                                                                                                                                                                                                                                                            'en '
+                                                                                                                                                                                                                                                            'bas '
+                                                                                                                                                                                                                                                            'vous '
+                                                                                                                                                                                                                                                            'créez '
+                                                                                                                                                                                                                                                            'la '
+                                                                                                                                                                                                                                                            'vôtre. '
+                                                                                                                                                                                                                                                            'Les '
+                                                                                                                                                                                                                                                            'murs, '
+                                                                                                                                                                                                                                                            'les '
+                                                                                                                                                                                                                                                            'maisons '
+                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                            'le '
+                                                                                                                                                                                                                                                            'sol '
+                                                                                                                                                                                                                                                            'ne '
+                                                                                                                                                                                                                                                            'bougent '
+                                                                                                                                                                                                                                                            'pas '
+                                                                                                                                                                                                                                                            '; '
+                                                                                                                                                                                                                                                            'les '
+                                                                                                                                                                                                                                                            'arbres '
+                                                                                                                                                                                                                                                            'et '
+                                                                                                                                                                                                                                                            'autres '
+                                                                                                                                                                                                                                                            'objets '
+                                                                                                                                                                                                                                                            'seuls '
+                                                                                                                                                                                                                                                            'deviennent '
+                                                                                                                                                                                                                                                            'des '
+                                                                                                                                                                                                                                                            'effets '
+                                                                                                                                                                                                                                                            ': '
+                                                                                                                                                                                                                                                            'ils '
+                                                                                                                                                                                                                                                            'sont '
+                                                                                                                                                                                                                                                            'dessinés '
+                                                                                                                                                                                                                                                            'sans '
+                                                                                                                                                                                                                                                            'lumière '
+                                                                                                                                                                                                                                                            'ni '
+                                                                                                                                                                                                                                                            'ombre.',
+ 'Picture after picture': 'Image par image',
+ 'Stand still': 'Immobiliser',
+ 'The 3D map now moves what the game moves: falling snow, waterfalls, lamps': 'La carte 3D anime ce que le '
+                                                                              'jeu anime : neige, cascades, '
+                                                                              'lampes',
+ 'The animation files (NSedData, NSemData, NSesData) are not in the game folder.': 'Les fichiers '
+                                                                                   "d'animations (NSedData, "
+                                                                                   'NSemData, NSesData) ne '
+                                                                                   'sont pas dans le dossier '
+                                                                                   'du jeu.',
+ 'The picture of this thing cannot run that way.': "L'image de cet objet ne peut pas aller dans ce sens.",
+ 'There is no such texture:': "Cette texture n'existe pas :",
+ 'a time from 0.05 to 600 seconds is needed': 'il faut un temps de 0,05 à 600 secondes',
+ 'and back in seconds': 'et retour en secondes',
+ 'another size': 'autre taille',
+ 'down': 'vers le bas',
+ 'flows': 'coule',
+ 'from colour': 'de la couleur',
+ 'grows and shrinks': 'grandit et rétrécit',
+ 'grows to percent': 'grandit à pour cent',
+ 'in seconds': 'en secondes',
+ 'numbers of the textures, in order': "numéros des textures, dans l'ordre",
+ 'on this map': 'sur cette carte',
+ 'once around in seconds': 'un tour en secondes',
+ 'pictures are needed': 'il faut des images',
+ 'strength %': 'force %',
+ 'sways': 'oscille',
+ 'to colour': 'à la couleur'})
+MSG.update({'{} pictures': '{} images',
+ '{} things have it now. Look at them in the 3D map, then press Save.': "{} objets l'ont maintenant. "
+                                                                        'Regardez-les dans la carte 3D, puis '
+                                                                        'appuyez sur Enregistrer.',
+ '{} things picked': '{} objets choisis'})

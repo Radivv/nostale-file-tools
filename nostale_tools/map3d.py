@@ -80,9 +80,10 @@ def obj_row(i: int, scene, n) -> list:
     x, y, z, w = (v / 32767.0 for v in n.quat)
     b, g, r, a = n.color
     p = n.pos
+    live = n.extra3 and any(v != -1 for v in n.extra3[:3])
     return [i, scene.model_key(n), n.kind, round(p[0], 4), round(p[1], 4), round(p[2], 4),
             round(-x, 5), round(-y, 5), round(-z, 5), round(w, 5), round(n.scale, 5), r, g, b, a,
-            1 if n.extra3 and n.extra3[5] != 771 else 0]
+            1 if n.extra3 and n.extra3[5] != 771 else 0, *([list(n.extra3[:3])] if live else [])]
 
 
 def scene_info(scene, cells=None) -> dict:

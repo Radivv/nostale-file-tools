@@ -12859,6 +12859,332 @@ PL.update({'Big maps are drawn faster; short films in the help menu': 'Duże map
  'Short films (web page)…': 'Krótkie filmy (strona WWW)…'})
 MSG_PL.update({})
 
+PL.update({'this file is a list of positions for the pictures, there is nothing to open in it': 'ten plik to lista '
+                                                                                      'położeń obrazków, nie '
+                                                                                      'ma w nim czego '
+                                                                                      'otwierać'})
+MSG_PL.update({})
+
+PL.update({'Add an option to jewellery': 'Dodawanie opcji do biżuterii',
+ 'Alchemy': 'Alchemia',
+ 'An NPC stands here with every side quest that starts with him (kind 1), or with the start of a part of the main story (kind 0: part, step, level, map). The client marks him from that level on. Whether he really hands the quest out is up to the server.': 'NPC '
+                                                                                                                                                                                                                                                                'stoi '
+                                                                                                                                                                                                                                                                'tu '
+                                                                                                                                                                                                                                                                'przy '
+                                                                                                                                                                                                                                                                'każdym '
+                                                                                                                                                                                                                                                                'queście '
+                                                                                                                                                                                                                                                                'pobocznym, '
+                                                                                                                                                                                                                                                                'który '
+                                                                                                                                                                                                                                                                'się '
+                                                                                                                                                                                                                                                                'u '
+                                                                                                                                                                                                                                                                'niego '
+                                                                                                                                                                                                                                                                'zaczyna '
+                                                                                                                                                                                                                                                                '(rodzaj '
+                                                                                                                                                                                                                                                                '1), '
+                                                                                                                                                                                                                                                                'albo '
+                                                                                                                                                                                                                                                                'przy '
+                                                                                                                                                                                                                                                                'początku '
+                                                                                                                                                                                                                                                                'części '
+                                                                                                                                                                                                                                                                'głównej '
+                                                                                                                                                                                                                                                                'fabuły '
+                                                                                                                                                                                                                                                                '(rodzaj '
+                                                                                                                                                                                                                                                                '0: '
+                                                                                                                                                                                                                                                                'część, '
+                                                                                                                                                                                                                                                                'krok, '
+                                                                                                                                                                                                                                                                'poziom, '
+                                                                                                                                                                                                                                                                'mapa). '
+                                                                                                                                                                                                                                                                'Klient '
+                                                                                                                                                                                                                                                                'oznacza '
+                                                                                                                                                                                                                                                                'go '
+                                                                                                                                                                                                                                                                'od '
+                                                                                                                                                                                                                                                                'tego '
+                                                                                                                                                                                                                                                                'poziomu. '
+                                                                                                                                                                                                                                                                'O '
+                                                                                                                                                                                                                                                                'tym, '
+                                                                                                                                                                                                                                                                'czy '
+                                                                                                                                                                                                                                                                'naprawdę '
+                                                                                                                                                                                                                                                                'da '
+                                                                                                                                                                                                                                                                'questa, '
+                                                                                                                                                                                                                                                                'decyduje '
+                                                                                                                                                                                                                                                                'serwer.',
+ 'Appraise relics': 'Wycena reliktów',
+ 'Armour': 'Zbroje',
+ 'Bank': 'Bank',
+ 'Bet on rarity': 'Losowanie rzadkości',
+ 'Card protection scroll': 'Zwój ochrony karty',
+ 'Card upgrade scroll': 'Zwój ulepszenia karty',
+ 'Carve runes': 'Rzeźbienie run',
+ 'Change the look of a costume': 'Zmiana wyglądu stroju',
+ 'Changed. Press Save to write the files.': 'Zmienione. Naciśnij Zapisz, żeby zapisać pliki.',
+ 'Combine resistance': 'Łączenie odporności',
+ 'Cooking': 'Gotowanie',
+ 'Delete row': 'Usuń wiersz',
+ 'Double-click a value to change it.': 'Kliknij wartość dwa razy, żeby ją zmienić.',
+ 'Education': 'Nauka',
+ 'Equipment': 'Ekwipunek',
+ 'Every kind of shop shows up to six tabs. Your server says which kind of shop an NPC has (ShopType); the tabs come from here. Empty the last tab to take it away.': 'Każdy '
+                                                                                                                                                                     'rodzaj '
+                                                                                                                                                                     'sklepu '
+                                                                                                                                                                     'ma '
+                                                                                                                                                                     'do '
+                                                                                                                                                                     'sześciu '
+                                                                                                                                                                     'zakładek. '
+                                                                                                                                                                     'Serwer '
+                                                                                                                                                                     'mówi, '
+                                                                                                                                                                     'jaki '
+                                                                                                                                                                     'rodzaj '
+                                                                                                                                                                     'sklepu '
+                                                                                                                                                                     'ma '
+                                                                                                                                                                     'NPC '
+                                                                                                                                                                     '(ShopType), '
+                                                                                                                                                                     'a '
+                                                                                                                                                                     'zakładki '
+                                                                                                                                                                     'biorą '
+                                                                                                                                                                     'się '
+                                                                                                                                                                     'stąd. '
+                                                                                                                                                                     'Wyczyść '
+                                                                                                                                                                     'ostatnią '
+                                                                                                                                                                     'zakładkę, '
+                                                                                                                                                                     'żeby '
+                                                                                                                                                                     'ją '
+                                                                                                                                                                     'usunąć.',
+ 'Family warehouse': 'Magazyn rodziny',
+ 'Fishing shop': 'Sklep wędkarski',
+ 'Food': 'Jedzenie',
+ 'Fuse partner cards': 'Łączenie kart partnera',
+ 'Fuse specialist wings': 'Łączenie skrzydeł specjalisty',
+ 'General goods': 'Różne towary',
+ 'Gloves and shoes': 'Rękawice i buty',
+ 'Hardcore raid tokens': 'Żetony trudnych rajdów',
+ 'Jewellery': 'Biżuteria',
+ 'Letters without accents, please.': 'Proszę litery bez polskich znaków.',
+ 'Lilith': 'Lilith',
+ 'Magic goods': 'Rzeczy magiczne',
+ 'Make buildings': 'Wytwarzanie budowli',
+ 'Make minerals': 'Wytwarzanie minerałów',
+ 'Make shell powder': 'Wytwarzanie proszku z muszli',
+ 'Maps and their place on the world map': 'Mapy i ich miejsce na mapie świata',
+ 'Maps with the numbers from - to belong to that place of the world map; -1 = nowhere. The name is a text key. What the mark (DATA) does is not known for sure.': 'Mapy '
+                                                                                                                                                                  'o '
+                                                                                                                                                                  'numerach '
+                                                                                                                                                                  'od '
+                                                                                                                                                                  '- '
+                                                                                                                                                                  'do '
+                                                                                                                                                                  'należą '
+                                                                                                                                                                  'do '
+                                                                                                                                                                  'tego '
+                                                                                                                                                                  'miejsca '
+                                                                                                                                                                  'na '
+                                                                                                                                                                  'mapie '
+                                                                                                                                                                  'świata; '
+                                                                                                                                                                  '-1 '
+                                                                                                                                                                  '= '
+                                                                                                                                                                  'nigdzie. '
+                                                                                                                                                                  'Nazwa '
+                                                                                                                                                                  'to '
+                                                                                                                                                                  'klucz '
+                                                                                                                                                                  'tekstu. '
+                                                                                                                                                                  'Co '
+                                                                                                                                                                  'robi '
+                                                                                                                                                                  'znacznik '
+                                                                                                                                                                  '(DATA), '
+                                                                                                                                                                  'nie '
+                                                                                                                                                                  'wiadomo '
+                                                                                                                                                                  'na '
+                                                                                                                                                                  'pewno.',
+ 'Miniland': 'Minikraina',
+ 'New row like this one': 'Nowy wiersz na wzór tego',
+ 'NosDollar shop': 'Sklep za NosDolary',
+ 'Partner equipment': 'Ekwipunek partnera',
+ 'Perfect a card': 'Doskonalenie karty',
+ 'Protected bet on rarity': 'Losowanie rzadkości z ochroną',
+ 'Protected upgrade': 'Ulepszanie z ochroną',
+ 'Rainbow shop': 'Tęczowy sklep',
+ 'Reputation goods: armour': 'Za reputację: zbroje',
+ 'Reputation goods: gloves and shoes': 'Za reputację: rękawice i buty',
+ 'Reputation goods: jewellery': 'Za reputację: biżuteria',
+ 'Reputation goods: weapons': 'Za reputację: broń',
+ 'Reward for crests': 'Nagrody za herby',
+ 'Small tables of the game': 'Małe tabele gry',
+ 'Small tables of the game to edit: who gives which quest, tabs of the shops, places on the world map, words of the mini game': 'Małe '
+                                                                                                                                'tabele '
+                                                                                                                                'gry '
+                                                                                                                                'do '
+                                                                                                                                'edycji: '
+                                                                                                                                'kto '
+                                                                                                                                'daje '
+                                                                                                                                'jaki '
+                                                                                                                                'quest, '
+                                                                                                                                'zakładki '
+                                                                                                                                'sklepów, '
+                                                                                                                                'miejsca '
+                                                                                                                                'na '
+                                                                                                                                'mapie '
+                                                                                                                                'świata, '
+                                                                                                                                'słowa '
+                                                                                                                                'z '
+                                                                                                                                'minigry',
+ 'Small tables: quest givers, shop tabs, world map, words…': 'Małe tabele: kto daje questy, zakładki '
+                                                             'sklepów, mapa świata, słowa…',
+ 'Smith': 'Kowal',
+ 'Tabs of the shops': 'Zakładki sklepów',
+ 'Take items apart': 'Rozkładanie przedmiotów',
+ 'Take materials apart': 'Rozkładanie materiałów',
+ "Tamer's shop": 'Sklep tresera',
+ 'Tattoo patterns': 'Wzory tatuaży',
+ 'Tattoos': 'Tatuaże',
+ 'The gallery no longer stops the window, and pages you have seen come back at once': 'Galeria nie zacina '
+                                                                                      'już okna, a obejrzane '
+                                                                                      'strony wracają od '
+                                                                                      'razu',
+ 'The short list inside the client; the server has its own.': 'Krótka lista w samym kliencie; serwer ma '
+                                                              'własną.',
+ 'The value was not taken:': 'Wartość nie została przyjęta:',
+ 'The words players have to type in the mini game. Letters without accents.': 'Słowa, które gracz wpisuje w '
+                                                                              'minigrze. Litery bez polskich '
+                                                                              'znaków.',
+ 'These tables are not in the game folder.': 'Tych tabel nie ma w folderze gry.',
+ 'Upgrade a card': 'Ulepszanie karty',
+ 'Upgrade a fairy': 'Ulepszanie wróżki',
+ 'Upgrade equipment': 'Ulepszanie ekwipunku',
+ 'Upgrade shell effects': 'Ulepszanie efektów muszli',
+ 'Upgrade tattoos': 'Ulepszanie tatuaży',
+ 'Weapons': 'Broń',
+ 'Who gives which quest': 'Kto daje jaki quest',
+ 'Words of the typing game': 'Słowa z gry w pisanie',
+ 'Words players cannot write': 'Słowa, których gracz nie napisze',
+ 'a new row': 'nowy wiersz',
+ 'a whole number is needed': 'potrzebna jest liczba całkowita',
+ 'a word is needed': 'potrzebne jest słowo',
+ 'fill the cell before it first': 'najpierw wypełnij komórkę przed nią',
+ 'from map': 'od mapy',
+ 'in words': 'słowami',
+ 'main story, part': 'główna fabuła, część',
+ 'mark': 'znacznik',
+ 'npc': 'npc',
+ 'one value': 'jedna wartość',
+ 'one word without blanks is needed': 'potrzebne jest jedno słowo bez spacji',
+ 'tab 1': 'zakładka 1',
+ 'tab 2': 'zakładka 2',
+ 'tab 3': 'zakładka 3',
+ 'tab 4': 'zakładka 4',
+ 'tab 5': 'zakładka 5',
+ 'tab 6': 'zakładka 6',
+ 'the last row has to stay': 'ostatni wiersz musi zostać',
+ 'this row has no mark': 'ten wiersz nie ma znacznika',
+ 'world map': 'mapa świata'})
+MSG_PL.update({'{} rows deleted': 'usunięte wiersze: {}'})
+
+PL.update({'All things of this kind on the map': 'Wszystkie takie rzeczy na mapie',
+ 'Bring a map to life': 'Ożyw mapę',
+ 'Bring a map to life: flowing water, glowing lights…': 'Ożyw mapę: płynąca woda, migające światła…',
+ 'Bring maps to life: let water flow, lights glow and pictures change, with the 95 animations of the game or your own': 'Ożywianie '
+                                                                                                                        'map: '
+                                                                                                                        'płynąca '
+                                                                                                                        'woda, '
+                                                                                                                        'migające '
+                                                                                                                        'światła, '
+                                                                                                                        'zmieniające '
+                                                                                                                        'się '
+                                                                                                                        'obrazki '
+                                                                                                                        '- '
+                                                                                                                        '95 '
+                                                                                                                        'animacji '
+                                                                                                                        'z '
+                                                                                                                        'gry '
+                                                                                                                        'albo '
+                                                                                                                        'własne',
+ 'Flow and size': 'Płynięcie i rozmiar',
+ 'Give it to the picked things': 'Daj zaznaczonym rzeczom',
+ 'Let it breathe': 'Niech pulsuje',
+ 'Let it flow': 'Niech płynie',
+ 'Let it glow': 'Niech świeci',
+ 'Let them change': 'Niech się zmieniają',
+ 'Make your own': 'Zrób własną',
+ 'Nothing that can move is picked. Click water, a light, a flag or a tree on the map.': 'Nie zaznaczono '
+                                                                                        'niczego, co może '
+                                                                                        'się ruszać. Kliknij '
+                                                                                        'na mapie wodę, '
+                                                                                        'światło, flagę albo '
+                                                                                        'drzewo.',
+ 'Pick an animation in the list.': 'Wybierz animację z listy.',
+ 'Pick something with a picture first.': 'Najpierw zaznacz coś, co ma obrazek.',
+ 'Pick things on the map (also in the 3D map), then an animation. The game has many ready ones; below you make your own. Walls, houses and the ground cannot move; trees and other single things become effects: they are drawn without light and shadow.': 'Zaznacz '
+                                                                                                                                                                                                                                                            'rzeczy '
+                                                                                                                                                                                                                                                            'na '
+                                                                                                                                                                                                                                                            'mapie '
+                                                                                                                                                                                                                                                            '(można '
+                                                                                                                                                                                                                                                            'też '
+                                                                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                                                                            'mapie '
+                                                                                                                                                                                                                                                            '3D), '
+                                                                                                                                                                                                                                                            'potem '
+                                                                                                                                                                                                                                                            'wybierz '
+                                                                                                                                                                                                                                                            'animację. '
+                                                                                                                                                                                                                                                            'Gra '
+                                                                                                                                                                                                                                                            'ma '
+                                                                                                                                                                                                                                                            'wiele '
+                                                                                                                                                                                                                                                            'gotowych; '
+                                                                                                                                                                                                                                                            'niżej '
+                                                                                                                                                                                                                                                            'zrobisz '
+                                                                                                                                                                                                                                                            'własną. '
+                                                                                                                                                                                                                                                            'Ściany, '
+                                                                                                                                                                                                                                                            'domy '
+                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                            'ziemia '
+                                                                                                                                                                                                                                                            'nie '
+                                                                                                                                                                                                                                                            'mogą '
+                                                                                                                                                                                                                                                            'się '
+                                                                                                                                                                                                                                                            'ruszać; '
+                                                                                                                                                                                                                                                            'drzewa '
+                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                            'inne '
+                                                                                                                                                                                                                                                            'pojedyncze '
+                                                                                                                                                                                                                                                            'rzeczy '
+                                                                                                                                                                                                                                                            'zamieniają '
+                                                                                                                                                                                                                                                            'się '
+                                                                                                                                                                                                                                                            'w '
+                                                                                                                                                                                                                                                            'efekty: '
+                                                                                                                                                                                                                                                            'gra '
+                                                                                                                                                                                                                                                            'rysuje '
+                                                                                                                                                                                                                                                            'je '
+                                                                                                                                                                                                                                                            'bez '
+                                                                                                                                                                                                                                                            'światła '
+                                                                                                                                                                                                                                                            'i '
+                                                                                                                                                                                                                                                            'cienia.',
+ 'Picture after picture': 'Obrazek po obrazku',
+ 'Stand still': 'Zatrzymaj',
+ 'The 3D map now moves what the game moves: falling snow, waterfalls, lamps': 'Mapa 3D rusza tym, czym rusza '
+                                                                              'gra: padający śnieg, '
+                                                                              'wodospady, lampy',
+ 'The animation files (NSedData, NSemData, NSesData) are not in the game folder.': 'Plików z animacjami '
+                                                                                   '(NSedData, NSemData, '
+                                                                                   'NSesData) nie ma w '
+                                                                                   'folderze gry.',
+ 'The picture of this thing cannot run that way.': 'Obrazek na tej rzeczy nie może płynąć w tę stronę.',
+ 'There is no such texture:': 'Nie ma takiej tekstury:',
+ 'a time from 0.05 to 600 seconds is needed': 'potrzebny jest czas od 0,05 do 600 sekund',
+ 'and back in seconds': 'i z powrotem w sekundach',
+ 'another size': 'inny rozmiar',
+ 'down': 'w dół',
+ 'flows': 'płynie',
+ 'from colour': 'od koloru',
+ 'grows and shrinks': 'rośnie i maleje',
+ 'grows to percent': 'rośnie do procent',
+ 'in seconds': 'w sekundach',
+ 'numbers of the textures, in order': 'numery tekstur po kolei',
+ 'on this map': 'na tej mapie',
+ 'once around in seconds': 'jeden obieg w sekundach',
+ 'pictures are needed': 'potrzebne są obrazki',
+ 'strength %': 'siła %',
+ 'sways': 'kołysze się',
+ 'to colour': 'do koloru'})
+MSG_PL.update({'{} pictures': 'obrazków: {}',
+ '{} things have it now. Look at them in the 3D map, then press Save.': 'Mają to teraz rzeczy: {}. Obejrzyj '
+                                                                        'je w mapie 3D, potem naciśnij '
+                                                                        'Zapisz.',
+ '{} things picked': 'Zaznaczone rzeczy: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.72.0": ['Bring maps to life: let water flow, lights glow and pictures change, with the 95 animations of the game or your own',
+               'The 3D map now moves what the game moves: falling snow, waterfalls, lamps',
+               'Small tables of the game to edit: who gives which quest, tabs of the shops, places on the world map, words of the mini game',
+               'The gallery no longer stops the window, and pages you have seen come back at once'],
     "3.71.0": ['Icons from a description, drawn by the AI with your own key',
                'Furnish a map from a description: season, light, ponds, trees and flowers as a list you can untick',
                'Plant trees and flowers of another map on any map',

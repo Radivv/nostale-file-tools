@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.71.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.72.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -469,10 +469,19 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 257. ✅ ⭐ Test w prawdziwej grze jednym przyciskiem.
 258. ✅ Tryb dla początkujących.
 259. ✅ Okna na drugi monitor.
-260. Szybsze duże mapy i galerie.
+260. ✅ Szybsze duże mapy i galerie.
 261. ✅ Podgląd na telefonie.
 262. ✅ Nagrywanie czynności.
 263. ✅ Filmiki w instrukcji.
+
+---
+
+## Etap 29 - reszta plików gry
+
+264. ✅ ⭐ Ożywianie map: pliki NSedData, NSemData i NSesData rozszyfrowane (kolory, płynięcie, obrazek po obrazku), własne animacje.
+265. ✅ Mapa 3D rusza tym, czym rusza gra.
+266. ✅ Małe tabele: kto daje questy, zakładki sklepów, mapa świata, słowa.
+267. ✅ Sprawdzenie zapisu: porównanie wszystkich zapisanych archiwów z oryginałami.
 
 ---
 

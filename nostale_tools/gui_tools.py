@@ -136,7 +136,7 @@ class ToolsMixin:
                             ("Block the cells under objects…", self.map_block_under),
                             ("Monster heat map…", self.map_heat), ("Big picture with grid and labels…", self.map_print),
                             ("Where players cannot get…", self.map_reach),
-                            ("Turn the whole map…", self.map_turn), ("New empty map…", self.map_new_empty), (self.HOUSE_TOOLS[0][0], self.open_house_maker), (self.WATER_TOOLS[0][0], self.open_water), (self.PLANT_TOOLS[0][0], self.open_plant), (self.AIDRAW_TOOLS[1][0], self.open_ai_map), (self.FINER_TOOLS[0][0], self.open_finer), (self.WORKSHOP_TOOLS[0][0], self.open_model_workshop),
+                            ("Turn the whole map…", self.map_turn), ("New empty map…", self.map_new_empty), (self.HOUSE_TOOLS[0][0], self.open_house_maker), (self.LIVING_TOOLS[0][0], self.open_living), (self.WATER_TOOLS[0][0], self.open_water), (self.PLANT_TOOLS[0][0], self.open_plant), (self.AIDRAW_TOOLS[1][0], self.open_ai_map), (self.FINER_TOOLS[0][0], self.open_finer), (self.WORKSHOP_TOOLS[0][0], self.open_model_workshop),
                             ("Own ground for this map…", self.open_own_ground),
                             ("Decorate like another map…", self.open_decorate),
                             ("Copy the walk grid of a box…", self.map_cells_copy),

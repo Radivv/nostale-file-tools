@@ -181,7 +181,7 @@ def make(folder: str) -> str:
     files = {"BCard.dat": _dat(bc), "act_desc.dat": act.encode(), "Card.dat": _dat(cards), "Item.dat": _dat(items), "monster.dat": _dat(mons),
              "npctalk.dat": talk.encode(), "Skill.dat": _dat(skills), "quest.dat": quests.encode(),
              "qstprize.dat": prizes.encode(), "tutorial.dat": tut.encode(), "MapIDData.dat": mapid.encode(),
-             "MapPointData.dat": point.encode(), "uk_nosmall.dat": mall.encode(), "pl_nosmall.dat": mall.encode(),
+             "MapPointData.dat": point.encode(), "qstnpc.dat": b"#x\r1 1 1 0 5\r2 0 1 1 9 1\r~\r", "shoptype.dat": b"#x\r1 14\r2 1 2 3\r~\r", "uk_nosmall.dat": mall.encode(), "pl_nosmall.dat": mall.encode(),
              "team.dat": team.encode(), "fish.dat": fish.encode()}
     nos.write_archive(os.path.join(data, "NSgtdData.NOS"),
                       [nos.Entry(i, n, True, nos.encode(True, b)) for i, (n, b) in enumerate(files.items())])
@@ -191,6 +191,9 @@ def make(folder: str) -> str:
                 f"zts{k}e\t{v}\r" for k, v in enumerate(rows, 1)).encode(enc)))
             for i, (table, rows) in enumerate(sorted(texts.items()))])
     _z(os.path.join(data, "NSipData.NOS"), b"NT Data 24", {v: icon(v) for v in range(1, 12)})
+    from nostale_tools import animfile
+    for no, a in ((20, animfile.colors([(255, 255, 255, 255), (255, 90, 0, 90)], 1.5)), (21, animfile.slide(0, -1, 5)), (22, animfile.pictures([1, 2], 1))):
+        _z(os.path.join(data, animfile.FILES[a.kind]), f"NT Data {no}".encode(), {0: animfile.write(a)})
     _z(os.path.join(data, "NStuData.NOS"), b"NT Data 02", {1: scene(1), 2: scene(2)})
     for m in (1, 2):                    # minimap, light on the ground, light on people
         _z(os.path.join(data, f"NStpData{m:02X}.NOS"), b"NT Data 07",
