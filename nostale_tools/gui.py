@@ -49,6 +49,7 @@ from .gui_sets import SetsMixin
 from .gui_story import StoryMixin
 from .gui_events import EventsMixin
 from .gui_fitting import FittingMixin
+from .gui_mapwork import MapWorkMixin
 from .gui_timeline import TimelineMixin
 from .gui_effects import EffectsMixin
 from .gui_terrain import TerrainMixin
@@ -187,7 +188,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, EventsMixin, FittingMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, EventsMixin, FittingMixin, MapWorkMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -2286,6 +2287,8 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Eve
         self.m3_touch()
         zlibnos.set_data(self.mp_entries_stu[self.mp_id], self.mp_scene.to_bytes())
         self.mark_dirty(self.mp_stu_path, f"map {self.mp_id}: {what}")
+        if self.mp_undo:
+            self.__dict__.setdefault("_map_words", {})[id(self.mp_undo[-1])] = what
         if getattr(self, "_m3_quiet", False):        # the change came from the 3D page: draw here when it is calm
             if getattr(self, "_m3_later", None):
                 self.after_cancel(self._m3_later)

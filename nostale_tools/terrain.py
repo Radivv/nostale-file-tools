@@ -82,11 +82,11 @@ def reshape(how: str, points, r: float, corners: list[tuple[float, float, float]
 class Surface:
     """Triangles of some ground, to ask how high it is at a place."""
 
-    def __init__(self, corners, triangles, size: float = 3.0):
+    def __init__(self, corners, triangles, size: float = 3.0, most: float = 40):
         self.c, self.size, self.near = corners, size, {}
         for t in triangles:
             xs, zs = [corners[i][0] for i in t], [corners[i][2] for i in t]
-            if max(xs) - min(xs) > 40 or max(zs) - min(zs) > 40:
+            if max(xs) - min(xs) > most or max(zs) - min(zs) > most:
                 continue
             for a in range(int(min(xs) // size), int(max(xs) // size) + 1):
                 for b in range(int(min(zs) // size), int(max(zs) // size) + 1):

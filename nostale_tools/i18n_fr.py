@@ -12159,3 +12159,72 @@ UI.update({'For your server: a raid in one go and a calendar of events with a pa
                                                                                                                  'vos '
                                                                                                                  'joueurs.'})
 MSG.update({})
+
+UI.update({'3D map: look for mistakes (things that hang in the air, places nobody can reach) and go back to any step.': 'Carte '
+                                                                                                              '3D '
+                                                                                                              ': '
+                                                                                                              'cherchez '
+                                                                                                              'les '
+                                                                                                              'erreurs '
+                                                                                                              '(objets '
+                                                                                                              'qui '
+                                                                                                              'flottent, '
+                                                                                                              'endroits '
+                                                                                                              'inaccessibles) '
+                                                                                                              'et '
+                                                                                                              'revenez '
+                                                                                                              'à '
+                                                                                                              "n'importe "
+                                                                                                              'quelle '
+                                                                                                              'étape.',
+ '3D map: paint the ground with every ground of the game - snow onto a meadow, a path of sand, a field.': 'Carte '
+                                                                                                          '3D '
+                                                                                                          ': '
+                                                                                                          'peignez '
+                                                                                                          'le '
+                                                                                                          'sol '
+                                                                                                          'avec '
+                                                                                                          "n'importe "
+                                                                                                          'quel '
+                                                                                                          'sol '
+                                                                                                          'du '
+                                                                                                          'jeu '
+                                                                                                          '- '
+                                                                                                          'neige '
+                                                                                                          'sur '
+                                                                                                          'un '
+                                                                                                          'pré, '
+                                                                                                          'chemin '
+                                                                                                          'de '
+                                                                                                          'sable, '
+                                                                                                          'champ.',
+ 'Check and go back': 'Vérifier et revenir',
+ 'Grounds of map': 'Sols de la carte',
+ 'Look for mistakes': 'Chercher les erreurs',
+ 'Looking…': 'Recherche…',
+ 'Mistakes on this map': 'Erreurs sur cette carte',
+ 'Nothing was changed yet.': "Rien n'a encore été changé.",
+ 'Nothing wrong was found.': "Rien d'anormal trouvé.",
+ 'Paint the ground': 'Peindre le sol',
+ 'Paint with the left button. It lies on the ground like the paths of the game. Esc stops.': 'Peignez avec '
+                                                                                             'le bouton '
+                                                                                             'gauche. Cela '
+                                                                                             'repose sur le '
+                                                                                             'sol comme les '
+                                                                                             'chemins du '
+                                                                                             'jeu. Échap '
+                                                                                             'arrête.',
+ 'Show the grounds of this map': 'Montrer les sols de cette carte',
+ 'Take back everything up to here': "Annuler tout jusqu'ici",
+ 'There is no ground here that can be painted.': "Il n'y a pas ici de sol à peindre.",
+ 'What I did (go back to any step)': "Ce que j'ai fait (revenir à une étape)",
+ 'a change': 'un changement',
+ 'cannot be reached from the portals': 'inaccessible depuis les portails',
+ 'is below the ground': 'est sous le sol',
+ 'places to look at': 'endroits à regarder',
+ 'stands on a blocked cell': 'se trouve sur une case bloquée',
+ 'stands where there is no ground': "se trouve là où il n'y a pas de sol"})
+MSG.update({'hangs {} above the ground': 'flotte {} au-dessus du sol',
+ 'model {} is not in the game files': "le modèle {} n'est pas dans les fichiers du jeu",
+ 'no ground under about {} walkable cells': 'pas de sol sous environ {} cases praticables',
+ '{} walkable cells nobody can get to': "{} cases praticables où personne n'arrive"})

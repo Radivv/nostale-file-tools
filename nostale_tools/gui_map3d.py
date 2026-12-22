@@ -97,6 +97,11 @@ class Map3DMixin:
             return "image/png", pic
         if name.startswith("maps/"):
             return JSON, json.dumps(self._on_main(lambda: self.m3_maps(unquote(name[5:]))), ensure_ascii=False).encode()
+        if name.startswith("grounds/"):
+            return JSON, json.dumps(self._on_main(lambda: self.ground_kinds(int(name[8:])))).encode()
+        if name in ("check", "steps"):
+            fn = {"check": self.map_check, "steps": self.map_steps}[name]
+            return JSON, json.dumps(self._on_main(fn, 120), ensure_ascii=False).encode()
         if name.startswith("sets/"):
             return JSON, json.dumps(self._on_main(lambda: self.m3_sets(name[5:])), ensure_ascii=False).encode()
         if name == "cells":
@@ -430,6 +435,10 @@ class Map3DMixin:
                 raise ValueError("nothing to do")
             self.m3_fresh(mappics.GROUND + self.mp_id)
             return dict(self.m3_state(), fresh=self._m3_news)
+        if op == "back":
+            self.map_back(int(num("n", 1, 30, 1)))
+            moved[:] = [m for m in moved if m[0] <= len(self.mp_undo)]
+            return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}))
         if op == "set_keep":
             self.set_keep(sel, str(d.get("name") or ""))
             return self.m3_state()
@@ -441,6 +450,12 @@ class Map3DMixin:
             self._map_push_undo()
             new = self.set_put(str(d["set"]), num("x"), num("y"), num("z"), num("deg", -36000, 36000))
             what = f"placed a set of {len(new)} objects"
+        elif op == "paint":
+            pts = [(float(x), float(y), float(z)) for x, y, z in (d.get("pts") or [])[:600]]
+            if not pts:
+                raise ValueError("nothing to do")
+            new = [self.ground_paint(int(d["tex"]), int(d["model"]), pts, num("r", .5, 40, 4))]
+            what = "painted the ground"
         elif op == "scatter":
             key, items = int(d["model"]), d.get("items") or []
             m = self.model_get(key)
@@ -530,7 +545,7 @@ class Map3DMixin:
         those = {id(t[0]) for t in (new or sel)}
         rows = [map3d.obj_row(i, sc, t[0]) for i, t in now.items() if id(t[0]) in those]
         gone = [i for i in d.get("ids", []) if i not in now]
-        return dict(self.m3_state(), changed=rows, gone=gone, added=bool(new))
+        return dict(self.m3_state(), changed=rows, gone=gone, added=bool(new), fresh=getattr(self, "_m3_news", {}))
 
     # ------------------------------------------------------------------ opening it
     def open_map3d(self, browser: bool = True) -> str | None:

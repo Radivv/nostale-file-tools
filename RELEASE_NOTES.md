@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.57.0 (paint the ground, look for mistakes, go back to any step):
+
+- **3D map, paint the ground**: choose one of the grounds of this map or of any other map and paint it with a brush. It becomes a thin sheet that follows hills and has an uneven edge like the paths of the game, and it repeats as finely as on the map it comes from.
+- **3D map, mistakes**: a list of things that hang in the air, lie below the ground or stand where there is none, of monsters and portals on blocked cells, of walkable places nobody can reach and of holes in the ground. A click goes there and selects it.
+- **3D map, what I did**: the last steps with a name; a click takes back everything up to there.
+
 New in 3.56.0 (story board, raid in one go, calendar of events):
 
 - **Story board** (Tools -> Quests and dialogs): all quests as cards on one large sheet. Arrows show what follows; drag the gold dot of a card to another card to link them, or cut a line. Task, goals, prizes and what the NPCs say are beside it, search goes over everything, and a whole line can be copied as text.

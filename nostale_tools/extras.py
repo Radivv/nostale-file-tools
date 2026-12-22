@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.57.0": ['3D map: paint the ground with every ground of the game - snow onto a meadow, a path of sand, a field.',
+               '3D map: look for mistakes (things that hang in the air, places nobody can reach) and go back to any step.'],
     "3.56.0": ['Story board: all quests of the game as cards on one large sheet, with arrows for what follows. Drag an arrow to another card to change the line; the texts of the NPCs are beside it.',
                'The editor shows the item on a character, or the monster, while you type. Click the picture to turn it.',
                'For your server: a raid in one go and a calendar of events with a page and a calendar file for your players.',

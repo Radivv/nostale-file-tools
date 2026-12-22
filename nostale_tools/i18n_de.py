@@ -11245,3 +11245,67 @@ UI.update({'For your server: a raid in one go and a calendar of events with a pa
                                                                                                                  'deine '
                                                                                                                  'Spieler.'})
 MSG.update({})
+
+UI.update({'3D map: look for mistakes (things that hang in the air, places nobody can reach) and go back to any step.': '3D-Karte: '
+                                                                                                              'Fehler '
+                                                                                                              'suchen '
+                                                                                                              '(Dinge, '
+                                                                                                              'die '
+                                                                                                              'in '
+                                                                                                              'der '
+                                                                                                              'Luft '
+                                                                                                              'hängen, '
+                                                                                                              'unerreichbare '
+                                                                                                              'Stellen) '
+                                                                                                              'und '
+                                                                                                              'zu '
+                                                                                                              'jedem '
+                                                                                                              'Schritt '
+                                                                                                              'zurückgehen.',
+ '3D map: paint the ground with every ground of the game - snow onto a meadow, a path of sand, a field.': '3D-Karte: '
+                                                                                                          'den '
+                                                                                                          'Boden '
+                                                                                                          'mit '
+                                                                                                          'jedem '
+                                                                                                          'Boden '
+                                                                                                          'des '
+                                                                                                          'Spiels '
+                                                                                                          'bemalen '
+                                                                                                          '- '
+                                                                                                          'Schnee '
+                                                                                                          'auf '
+                                                                                                          'eine '
+                                                                                                          'Wiese, '
+                                                                                                          'ein '
+                                                                                                          'Sandweg, '
+                                                                                                          'ein '
+                                                                                                          'Feld.',
+ 'Check and go back': 'Prüfen und zurück',
+ 'Grounds of map': 'Böden der Karte',
+ 'Look for mistakes': 'Fehler suchen',
+ 'Looking…': 'Suche…',
+ 'Mistakes on this map': 'Fehler auf dieser Karte',
+ 'Nothing was changed yet.': 'Noch nichts geändert.',
+ 'Nothing wrong was found.': 'Nichts Falsches gefunden.',
+ 'Paint the ground': 'Boden malen',
+ 'Paint with the left button. It lies on the ground like the paths of the game. Esc stops.': 'Mit der linken '
+                                                                                             'Taste malen. '
+                                                                                             'Es liegt auf '
+                                                                                             'dem Boden wie '
+                                                                                             'die Wege des '
+                                                                                             'Spiels. Esc '
+                                                                                             'beendet.',
+ 'Show the grounds of this map': 'Böden dieser Karte zeigen',
+ 'Take back everything up to here': 'Alles bis hierhin zurücknehmen',
+ 'There is no ground here that can be painted.': 'Hier ist kein Boden, der sich bemalen lässt.',
+ 'What I did (go back to any step)': 'Was ich getan habe (zurück zu jedem Schritt)',
+ 'a change': 'eine Änderung',
+ 'cannot be reached from the portals': 'ist von den Portalen nicht erreichbar',
+ 'is below the ground': 'ist unter dem Boden',
+ 'places to look at': 'Stellen zum Ansehen',
+ 'stands on a blocked cell': 'steht auf einem gesperrten Feld',
+ 'stands where there is no ground': 'steht, wo kein Boden ist'})
+MSG.update({'hangs {} above the ground': 'hängt {} über dem Boden',
+ 'model {} is not in the game files': 'Modell {} ist nicht in den Spieldateien',
+ 'no ground under about {} walkable cells': 'kein Boden unter etwa {} begehbaren Feldern',
+ '{} walkable cells nobody can get to': '{} begehbare Felder, zu denen niemand kommt'})
