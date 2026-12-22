@@ -10774,3 +10774,58 @@ UI.update({'3D map: monsters come alive. They wander, chase and hit back with th
  'Try it out': 'Ausprobieren',
  'You lost. Up again in 3 seconds.': 'Verloren. In 3 Sekunden geht es weiter.'})
 MSG.update({})
+
+UI.update({'3D map: NPCs talk and sell. Click one while you walk and see his dialog, page by page, and his shop with icons and prices.': '3D-Karte: '
+                                                                                                                               'NPCs '
+                                                                                                                               'reden '
+                                                                                                                               'und '
+                                                                                                                               'verkaufen. '
+                                                                                                                               'Klicke '
+                                                                                                                               'beim '
+                                                                                                                               'Gehen '
+                                                                                                                               'einen '
+                                                                                                                               'an '
+                                                                                                                               'und '
+                                                                                                                               'sieh '
+                                                                                                                               'seinen '
+                                                                                                                               'Dialog, '
+                                                                                                                               'Seite '
+                                                                                                                               'für '
+                                                                                                                               'Seite, '
+                                                                                                                               'und '
+                                                                                                                               'seinen '
+                                                                                                                               'Laden '
+                                                                                                                               'mit '
+                                                                                                                               'Icons '
+                                                                                                                               'und '
+                                                                                                                               'Preisen.',
+ '3D map: snow, rain or falling leaves, the map as it was before your changes, and short films of the map.': '3D-Karte: '
+                                                                                                             'Schnee, '
+                                                                                                             'Regen '
+                                                                                                             'oder '
+                                                                                                             'fallende '
+                                                                                                             'Blätter, '
+                                                                                                             'die '
+                                                                                                             'Karte '
+                                                                                                             'vor '
+                                                                                                             'deinen '
+                                                                                                             'Änderungen '
+                                                                                                             'und '
+                                                                                                             'kurze '
+                                                                                                             'Filme '
+                                                                                                             'der '
+                                                                                                             'Karte.',
+ 'As it was before': 'Wie es vorher war',
+ 'Back to my map': 'Zurück zu meiner Karte',
+ 'Falling leaves': 'Fallende Blätter',
+ 'Make a film': 'Einen Film machen',
+ 'Rain': 'Regen',
+ 'Stop the film': 'Film beenden',
+ 'The film is in your downloads.': 'Der Film ist in den Downloads.',
+ 'The server does this.': 'Das macht der Server.',
+ 'This browser cannot make films.': 'Dieser Browser kann keine Filme machen.',
+ 'This is how the map is in the file. Nothing can be changed here.': 'So ist die Karte in der Datei. Hier '
+                                                                     'kann nichts geändert werden.',
+ 'Weather': 'Wetter',
+ 'says and sells nothing yet.': 'sagt und verkauft noch nichts.'})
+MSG.update({})

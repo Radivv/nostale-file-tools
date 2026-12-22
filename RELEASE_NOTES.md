@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.55.0 (NPCs talk and sell on the 3D map, weather, films):
+
+- **3D map, NPCs**: click an NPC while you walk: the walker goes to him, and his dialog opens with the texts of the game. Buttons that lead to another page work, and so does his shop with icons, names and prices.
+- **3D map, weather**: snow, rain or falling leaves over the picture (only for the eyes, not written to the game).
+- **3D map, as it was before**: one button shows the map as it is in the file, a second click brings your changes back.
+- **3D map, film**: the camera flies once around the middle of the view and the film lands in your downloads. While you walk, it records your walk.
+
 New in 3.54.0 (monsters come alive on the 3D map):
 
 - **3D map, try it out**: while you walk, "Monsters come alive" lets the monsters of your server world wander, notice you, chase and hit, with the HP, damage, speed and range of the game (and your changes to them). You fight with the skill bar or by clicking a monster, as a character of a level you choose with the best plain weapon of that level. XP per hour and drops are counted. It is a rough estimate and nothing of it is saved.

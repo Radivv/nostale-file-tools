@@ -11651,3 +11651,67 @@ UI.update({'3D map: monsters come alive. They wander, chase and hit back with th
  'Try it out': 'Essayer',
  'You lost. Up again in 3 seconds.': 'Perdu. Debout dans 3 secondes.'})
 MSG.update({})
+
+UI.update({'3D map: NPCs talk and sell. Click one while you walk and see his dialog, page by page, and his shop with icons and prices.': 'Carte '
+                                                                                                                               '3D '
+                                                                                                                               ': '
+                                                                                                                               'les '
+                                                                                                                               'PNJ '
+                                                                                                                               'parlent '
+                                                                                                                               'et '
+                                                                                                                               'vendent. '
+                                                                                                                               'Cliquez-en '
+                                                                                                                               'un '
+                                                                                                                               'pendant '
+                                                                                                                               'la '
+                                                                                                                               'marche '
+                                                                                                                               'et '
+                                                                                                                               'voyez '
+                                                                                                                               'son '
+                                                                                                                               'dialogue, '
+                                                                                                                               'page '
+                                                                                                                               'par '
+                                                                                                                               'page, '
+                                                                                                                               'et '
+                                                                                                                               'sa '
+                                                                                                                               'boutique '
+                                                                                                                               'avec '
+                                                                                                                               'icônes '
+                                                                                                                               'et '
+                                                                                                                               'prix.',
+ '3D map: snow, rain or falling leaves, the map as it was before your changes, and short films of the map.': 'Carte '
+                                                                                                             '3D '
+                                                                                                             ': '
+                                                                                                             'neige, '
+                                                                                                             'pluie '
+                                                                                                             'ou '
+                                                                                                             'feuilles '
+                                                                                                             'qui '
+                                                                                                             'tombent, '
+                                                                                                             'la '
+                                                                                                             'carte '
+                                                                                                             'avant '
+                                                                                                             'vos '
+                                                                                                             'changements '
+                                                                                                             'et '
+                                                                                                             'de '
+                                                                                                             'courts '
+                                                                                                             'films '
+                                                                                                             'de '
+                                                                                                             'la '
+                                                                                                             'carte.',
+ 'As it was before': 'Comme avant',
+ 'Back to my map': 'Retour à ma carte',
+ 'Falling leaves': 'Feuilles qui tombent',
+ 'Make a film': 'Faire un film',
+ 'Rain': 'Pluie',
+ 'Stop the film': 'Arrêter le film',
+ 'The film is in your downloads.': 'Le film est dans vos téléchargements.',
+ 'The server does this.': "C'est le serveur qui fait cela.",
+ 'This browser cannot make films.': 'Ce navigateur ne peut pas faire de films.',
+ 'This is how the map is in the file. Nothing can be changed here.': "Voici la carte telle qu'elle est dans "
+                                                                     'le fichier. Rien ne peut être changé '
+                                                                     'ici.',
+ 'Weather': 'Météo',
+ 'says and sells nothing yet.': 'ne dit et ne vend encore rien.'})
+MSG.update({})

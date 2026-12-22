@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 
-from . import calc, effects, gameedit, gif, skilltools, world, zlibnos
+from . import calc, effects, gameedit, gif, map3d, maps, npctalk, skilltools, world, zlibnos
 from .i18n import T
 
 
@@ -83,6 +83,10 @@ class WalkMixin:
         if name.startswith("hero/"):
             a, b = (int(x) for x in name[5:].split("/"))
             return "application/json", json.dumps(self._on_main(lambda: self.m3_hero(a, b)), ensure_ascii=False).encode()
+        if name.startswith("npc/"):
+            return "application/json", json.dumps(self._on_main(lambda: self.m3_npc(int(name[4:]))), ensure_ascii=False).encode()
+        if name == "before":
+            return "application/json", json.dumps(self._on_main(self.m3_before)).encode()
         if name == "music":
             return "application/json", json.dumps(self._on_main(self.m3_music), ensure_ascii=False).encode()
         if name.startswith("icon/"):
@@ -159,3 +163,41 @@ class WalkMixin:
                         data = None
             cache[key] = data
         return cache[key]
+
+    # ------------------------------------------------------------------ talking and shopping
+    def m3_npc(self, i: int) -> dict:
+        """What an NPC of the server world says and sells: {name, title, pages: {number: {text, buttons}}, shop}."""
+        w = self._world() or world.EMPTY
+        if not 0 <= i < len(w["npcs"]):
+            raise KeyError(i)
+        n, out = w["npcs"][i], {"title": "", "pages": {}, "shop": []}
+        out["name"] = self._mname(n["vnum"])
+        if n.get("dialog") is not None:
+            _, talk = self.talk_file()
+            lf = self.lang_file(self.db_lang or "uk", "npctalk")[1]
+            if lf is not None and any(d[0] == n["dialog"] for d in talk.dialogs()):
+                a, b = talk.span(n["dialog"])
+                out["title"], cur = lf.get(talk.title_key(n["dialog"])), None
+                for line in talk.lines[a + 1:b]:
+                    p = npctalk.parse(line)
+                    if p["kind"] == "page":
+                        cur = out["pages"].setdefault(p["rest"].split()[0] if p["rest"] else "0", {"text": [], "buttons": []})
+                    elif cur is not None and p["kind"] == "text":
+                        cur["text"].append(lf.get(p["key"]).replace("[n]", "\n"))
+                    elif cur is not None and p["kind"] == "button":
+                        cur["buttons"].append([lf.get(p["key"]), p["rest"].split()])
+        name = self.name_fn("item") if self.db else (lambda v: "")
+        for v in (n.get("shop") or {}).get("items", []):
+            s = self._shown("item", v) or {}
+            out["shop"].append([v, name(v) or f"#{v}", s.get("price") or 0, s.get("icon") or 0])
+        return out
+
+    def m3_before(self) -> list[list]:
+        """The objects of the open map as they are in the file on the disk (the .bak when there is one)."""
+        path = self.mp_stu_path
+        path = path + ".bak" if os.path.isfile(path + ".bak") else path
+        data = self._lookup().data(path, self.mp_id)
+        if not data:
+            return []
+        sc = maps.Scene(data)
+        return [map3d.obj_row(i + 1, sc, n) for i, (n, _, _) in enumerate(sc.objects())]

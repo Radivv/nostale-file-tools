@@ -9697,6 +9697,60 @@ PL.update({'3D map: monsters come alive. They wander, chase and hit back with th
  'You lost. Up again in 3 seconds.': 'Przegrana. Wstajesz za 3 sekundy.'})
 MSG_PL.update({})
 
+PL.update({'3D map: NPCs talk and sell. Click one while you walk and see his dialog, page by page, and his shop with icons and prices.': 'Mapa '
+                                                                                                                               '3D: '
+                                                                                                                               'NPC '
+                                                                                                                               'rozmawiają '
+                                                                                                                               'i '
+                                                                                                                               'sprzedają. '
+                                                                                                                               'Kliknij '
+                                                                                                                               'go '
+                                                                                                                               'podczas '
+                                                                                                                               'chodzenia '
+                                                                                                                               'i '
+                                                                                                                               'zobacz '
+                                                                                                                               'jego '
+                                                                                                                               'dialog, '
+                                                                                                                               'strona '
+                                                                                                                               'po '
+                                                                                                                               'stronie, '
+                                                                                                                               'oraz '
+                                                                                                                               'sklep '
+                                                                                                                               'z '
+                                                                                                                               'ikonami '
+                                                                                                                               'i '
+                                                                                                                               'cenami.',
+ '3D map: snow, rain or falling leaves, the map as it was before your changes, and short films of the map.': 'Mapa '
+                                                                                                             '3D: '
+                                                                                                             'śnieg, '
+                                                                                                             'deszcz '
+                                                                                                             'albo '
+                                                                                                             'spadające '
+                                                                                                             'liście, '
+                                                                                                             'mapa '
+                                                                                                             'sprzed '
+                                                                                                             'Twoich '
+                                                                                                             'zmian '
+                                                                                                             'i '
+                                                                                                             'krótkie '
+                                                                                                             'filmy '
+                                                                                                             'z '
+                                                                                                             'mapy.',
+ 'As it was before': 'Jak było przedtem',
+ 'Back to my map': 'Wróć do mojej mapy',
+ 'Falling leaves': 'Spadające liście',
+ 'Make a film': 'Nagraj film',
+ 'Rain': 'Deszcz',
+ 'Stop the film': 'Zakończ film',
+ 'The film is in your downloads.': 'Film jest w Pobranych.',
+ 'The server does this.': 'To robi serwer.',
+ 'This browser cannot make films.': 'Ta przeglądarka nie potrafi nagrywać filmów.',
+ 'This is how the map is in the file. Nothing can be changed here.': 'Tak mapa wygląda w pliku. Tutaj nic '
+                                                                     'nie można zmienić.',
+ 'Weather': 'Pogoda',
+ 'says and sells nothing yet.': 'nic jeszcze nie mówi ani nie sprzedaje.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
