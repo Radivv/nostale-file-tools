@@ -9793,3 +9793,69 @@ UI.update({'A boss': 'Ein Boss',
  'Yourself: Tools → New look of a monster (other colours).': 'Selbst: Werkzeuge → Neues Aussehen eines '
                                                              'Monsters (andere Farben).'})
 MSG.update({'Monster {} on map 1': 'Monster {} auf Karte 1', 'New look #{}': 'Neues Aussehen #{}'})
+
+UI.update({'As NPC': 'Als NPC',
+ 'Click where to go, or W A S D. Shift: faster. Portals work. Esc stops.': 'Klick auf das Ziel oder W A S D. '
+                                                                           'Umschalt: schneller. Portale '
+                                                                           'gehen. Esc beendet.',
+ 'Drag to move it, click to pick it (server world)': 'Ziehen zum Verschieben, klicken zum Auswählen '
+                                                     '(Serverwelt)',
+ 'Put monsters and NPCs on the map in the 3D view: find them by name, choose how many, click. Pick one to copy or delete it.': 'Monster '
+                                                                                                                               'und '
+                                                                                                                               'NPCs '
+                                                                                                                               'in '
+                                                                                                                               'der '
+                                                                                                                               '3D-Ansicht '
+                                                                                                                               'auf '
+                                                                                                                               'die '
+                                                                                                                               'Karte '
+                                                                                                                               'setzen: '
+                                                                                                                               'nach '
+                                                                                                                               'Namen '
+                                                                                                                               'suchen, '
+                                                                                                                               'Anzahl '
+                                                                                                                               'wählen, '
+                                                                                                                               'klicken. '
+                                                                                                                               'Einen '
+                                                                                                                               'auswählen, '
+                                                                                                                               'um '
+                                                                                                                               'ihn '
+                                                                                                                               'zu '
+                                                                                                                               'kopieren '
+                                                                                                                               'oder '
+                                                                                                                               'zu '
+                                                                                                                               'löschen.',
+ 'There is no free walkable cell here.': 'Hier ist kein freies begehbares Feld.',
+ 'This map is not in the game files.': 'Diese Karte ist nicht in den Spieldateien.',
+ 'This place is outside of the map.': 'Dieser Ort liegt außerhalb der Karte.',
+ 'Walk on the map': 'Über die Karte laufen',
+ 'Walk over a map in the 3D view like in the game: click where to go or use W A S D, walls stop you, and portals of the server world take you to the next map.': 'In '
+                                                                                                                                                                 'der '
+                                                                                                                                                                 '3D-Ansicht '
+                                                                                                                                                                 'über '
+                                                                                                                                                                 'eine '
+                                                                                                                                                                 'Karte '
+                                                                                                                                                                 'laufen '
+                                                                                                                                                                 'wie '
+                                                                                                                                                                 'im '
+                                                                                                                                                                 'Spiel: '
+                                                                                                                                                                 'Ziel '
+                                                                                                                                                                 'anklicken '
+                                                                                                                                                                 'oder '
+                                                                                                                                                                 'W '
+                                                                                                                                                                 'A '
+                                                                                                                                                                 'S '
+                                                                                                                                                                 'D, '
+                                                                                                                                                                 'Wände '
+                                                                                                                                                                 'halten '
+                                                                                                                                                                 'auf, '
+                                                                                                                                                                 'und '
+                                                                                                                                                                 'Portale '
+                                                                                                                                                                 'der '
+                                                                                                                                                                 'Serverwelt '
+                                                                                                                                                                 'führen '
+                                                                                                                                                                 'auf '
+                                                                                                                                                                 'die '
+                                                                                                                                                                 'nächste '
+                                                                                                                                                                 'Karte.'})
+MSG.update({})

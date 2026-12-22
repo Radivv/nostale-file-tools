@@ -141,6 +141,21 @@ class CharMixin:
             cache[vnum] = data
         return cache[vnum]
 
+    def walker_gif(self, look: int) -> bytes | None:
+        """The adventurer standing or walking (pose << 8 | direction), for the walk through the 3D map."""
+        cache = self.__dict__.setdefault("_mon_gifs", {})
+        key = ("me", look)
+        if key not in cache:
+            data, looks = None, self.looks_get(True)
+            try:
+                if looks is not None and look in looks.by_id and all(looks.entry(k) for k in looks.parts(look)):
+                    w, h, pics = zlibnos.compose(looks.frames(look))
+                    data = gif.encode(w, h, pics, 90 if look >> 8 == 8 else 500) if pics and w and h else None
+            except Exception:  # noqa: BLE001  - the sprite file is not there
+                data = None
+            cache[key] = data
+        return cache[key]
+
     def monster_photo(self, vnum, box: int = 64):
         cache = self.__dict__.setdefault("_mon_photos", {})
         if vnum not in cache:

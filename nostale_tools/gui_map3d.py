@@ -10,6 +10,7 @@ import sys
 import threading
 import webbrowser
 from tkinter import messagebox
+from urllib.parse import unquote
 
 from . import i18n, map3d, mappics, maps, models, world, zlibnos
 from .i18n import M, T
@@ -77,6 +78,13 @@ class Map3DMixin:
             if not pic:
                 raise KeyError(name)
             return "image/gif", pic
+        if name.startswith("me/"):
+            pic = self._on_main(lambda: self.walker_gif(int(name[3:])))
+            if not pic:
+                raise KeyError(name)
+            return "image/gif", pic
+        if name.startswith("find/"):
+            return JSON, json.dumps(self._on_main(lambda: self.m3_find(unquote(name[5:]))), ensure_ascii=False).encode()
         if name == "cells":
             body = self._on_main(lambda: bytes(self.mp_cells.cells) if self.mp_cells else b"")
             return "application/octet-stream", body
@@ -122,13 +130,65 @@ class Map3DMixin:
         info["shapes"] = shapes
         info["shade"] = mappics.GROUND + self.mp_id if self.model_texture(mappics.GROUND + self.mp_id) else 0
         info["marks"] = [[kind, round((o["x"] + .5) / maps.CELLS_PER_UNIT, 2), round((o["y"] + .5) / maps.CELLS_PER_UNIT, 2),
-                          self._m3_mark_name(kind, o), None, f"{kind}:{i}", int(o.get("vnum") or 0)]
+                          self._m3_mark_name(kind, o), None, f"{kind}:{i}", int(o.get("vnum") or 0), self._m3_way(o) if kind == "portals" else None]
                          for kind, i, o in world.on_map(self._world() or world.EMPTY, self.mp_id)]
         info["palette"] = [[p["label"], p["model"]] for p in self.palette()]
         chosen = {id(s[0]) for s in self.map_selected()}
         info["selected"] = [i for i, t in objs.items() if id(t[0]) in chosen]
         info.update(self.m3_state())
         return info
+
+    def _m3_way(self, o: dict) -> list[int]:
+        """Where a portal leads from this map: [map, x, y]. A portal is stored once and can be used from both ends only when
+        the server world has a second one, so the far end of a one-way portal is not offered."""
+        return [int(o.get(k) or 0) for k in ("to_map", "to_x", "to_y")] if o.get("map") == self.mp_id else []
+
+    def m3_find(self, text: str) -> list[list]:
+        """Monsters and NPCs for the search field of the page: [[number, name, level]]."""
+        q, out = text.strip().lower(), []
+        for r in getattr(self, "mon_by", {}).values():
+            if not q or q == str(r[0]) or q in str(r[2]).lower():
+                out.append([int(r[0]), str(r[2]), r[1]])
+                if len(out) >= 24:
+                    break
+        return out
+
+    def _m3_mark_new(self, kind: str, vnum: int, x: int, y: int, count: int) -> list[dict]:
+        """New monsters around a point of the open map, or one NPC."""
+        w = self._world() or json.loads(json.dumps(world.EMPTY))
+        cells = self.mp_cells
+        if cells is None or not (0 <= x < cells.w and 0 <= y < cells.h):
+            raise ValueError(T("This place is outside of the map."))
+        if kind == "npcs":
+            new = [world.npc(self.mp_id, x, y, vnum)]
+        elif count > 1:
+            r = 2 + int(count ** .5 * 1.5)
+            taken = {(o["x"], o["y"]) for o in w["monsters"] if o.get("map") == self.mp_id}
+            new = world.spawn_zone(cells, self.mp_id, (x - r, y - r, x + r, y + r), vnum, count, len(w["monsters"]), taken)
+        else:
+            new = [world.monster(self.mp_id, x, y, vnum)]
+        if not new:
+            raise ValueError(T("There is no free walkable cell here."))
+        w[kind] += new
+        self._m3_world_put(w)
+        return new
+
+    def _m3_world_put(self, w: dict) -> None:
+        os.makedirs(os.path.dirname(self.world_path()), exist_ok=True)
+        world.save(self.world_path(), w)
+        self._m3_draw()
+
+    def _m3_marks_back(self, step: tuple) -> None:
+        """Undo of placed or deleted monsters, NPCs and portals."""
+        what, kind, objs = step
+        w = self._world() or json.loads(json.dumps(world.EMPTY))
+        if what == "new":
+            for o in objs:
+                if o in w[kind]:
+                    del w[kind][len(w[kind]) - 1 - w[kind][::-1].index(o)]
+        else:
+            w[kind] += objs
+        self._m3_world_put(w)
 
     def _m3_mark_name(self, kind: str, o: dict) -> str:
         if kind == "portals":
@@ -178,7 +238,8 @@ class Map3DMixin:
         moved = self.__dict__.setdefault("_m3_moved", [])         # (steps in the undo list then, map, kind, index, x, y)
         if op == "undo":
             if moved and moved[-1][:2] == (len(self.mp_undo), self.mp_id):
-                self._m3_mark_put(*moved.pop()[2:])
+                step = moved.pop()[2:]
+                self._m3_marks_back(step) if step[0] in ("new", "gone") else self._m3_mark_put(*step)
             else:
                 self.map_undo()
             return dict(self.m3_state(), reload=True)
@@ -187,6 +248,26 @@ class Map3DMixin:
             was = self._m3_mark_put(kind, int(i or -1), int(num("x")), int(num("y")))
             moved.append((len(self.mp_undo), self.mp_id, kind, int(i), *was))
             return self.m3_state()
+        if op == "mark_new":
+            kind = "npcs" if d.get("npc") else "monsters"
+            new = self._m3_mark_new(kind, int(num("vnum", 0, 1e6)), int(num("x")), int(num("y")), int(num("count", 1, 200, 1)))
+            moved.append((len(self.mp_undo), self.mp_id, "new", kind, new))
+            return dict(self.m3_state(), reload=True, placed=len(new))
+        if op == "mark_gone":
+            kind, _, i = str(d.get("mark", "")).partition(":")
+            w = self._world()
+            i = int(i or -1)
+            if not w or kind not in ("portals", "monsters", "npcs") or not 0 <= i < len(w[kind]) or w[kind][i].get("map") != self.mp_id:
+                raise ValueError(T("The server world was changed in the meantime."))
+            moved.append((len(self.mp_undo), self.mp_id, "gone", kind, [w[kind].pop(i)]))
+            self._m3_world_put(w)
+            return dict(self.m3_state(), reload=True)
+        if op == "goto":
+            mid = int(num("to", 0, 1e6))
+            if mid not in getattr(self, "mp_entries_stu", {}):
+                raise ValueError(T("This map is not in the game files."))
+            self.map_open(mid)
+            return dict(self.m3_state(), reload=True)
         if op == "cells":
             pts, mode = d.get("pts") or [], d.get("mode")
             if not self.mp_cells or mode not in ("block", "walk", "safe", "unsafe") or len(pts) > 20000:

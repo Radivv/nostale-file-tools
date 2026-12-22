@@ -8795,6 +8795,65 @@ PL.update({'A boss': 'Boss',
                                                              'kolory).'})
 MSG_PL.update({'Monster {} on map 1': 'Potwór {} na mapie 1', 'New look #{}': 'Nowy wygląd #{}'})
 
+PL.update({'As NPC': 'Jako NPC',
+ 'Click where to go, or W A S D. Shift: faster. Portals work. Esc stops.': 'Kliknij, dokąd iść, albo W A S '
+                                                                           'D. Shift: szybciej. Portale '
+                                                                           'działają. Esc kończy.',
+ 'Drag to move it, click to pick it (server world)': 'Przeciągnij, żeby przesunąć, kliknij, żeby zaznaczyć '
+                                                     '(świat serwera)',
+ 'Put monsters and NPCs on the map in the 3D view: find them by name, choose how many, click. Pick one to copy or delete it.': 'Stawianie '
+                                                                                                                               'potworów '
+                                                                                                                               'i '
+                                                                                                                               'NPC '
+                                                                                                                               'na '
+                                                                                                                               'mapie '
+                                                                                                                               'w '
+                                                                                                                               'widoku '
+                                                                                                                               '3D: '
+                                                                                                                               'znajdź '
+                                                                                                                               'po '
+                                                                                                                               'nazwie, '
+                                                                                                                               'wybierz '
+                                                                                                                               'ile, '
+                                                                                                                               'kliknij. '
+                                                                                                                               'Zaznaczonego '
+                                                                                                                               'skopiujesz '
+                                                                                                                               'albo '
+                                                                                                                               'usuniesz.',
+ 'There is no free walkable cell here.': 'Nie ma tu wolnego pola do chodzenia.',
+ 'This map is not in the game files.': 'Tej mapy nie ma w plikach gry.',
+ 'This place is outside of the map.': 'To miejsce jest poza mapą.',
+ 'Walk on the map': 'Chodź po mapie',
+ 'Walk over a map in the 3D view like in the game: click where to go or use W A S D, walls stop you, and portals of the server world take you to the next map.': 'Chodzenie '
+                                                                                                                                                                 'po '
+                                                                                                                                                                 'mapie '
+                                                                                                                                                                 'w '
+                                                                                                                                                                 'widoku '
+                                                                                                                                                                 '3D '
+                                                                                                                                                                 'jak '
+                                                                                                                                                                 'w '
+                                                                                                                                                                 'grze: '
+                                                                                                                                                                 'kliknij, '
+                                                                                                                                                                 'dokąd '
+                                                                                                                                                                 'iść, '
+                                                                                                                                                                 'albo '
+                                                                                                                                                                 'użyj '
+                                                                                                                                                                 'W '
+                                                                                                                                                                 'A '
+                                                                                                                                                                 'S '
+                                                                                                                                                                 'D, '
+                                                                                                                                                                 'ściany '
+                                                                                                                                                                 'zatrzymują, '
+                                                                                                                                                                 'a '
+                                                                                                                                                                 'portale '
+                                                                                                                                                                 'świata '
+                                                                                                                                                                 'serwera '
+                                                                                                                                                                 'przenoszą '
+                                                                                                                                                                 'na '
+                                                                                                                                                                 'następną '
+                                                                                                                                                                 'mapę.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

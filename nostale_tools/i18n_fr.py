@@ -10583,3 +10583,75 @@ UI.update({'A boss': 'Un boss',
  'Yourself: Tools → New look of a monster (other colours).': "Vous-même : Outils → Nouvelle apparence d'un "
                                                              'monstre (autres couleurs).'})
 MSG.update({'Monster {} on map 1': 'Monstre {} sur la carte 1', 'New look #{}': 'Nouvelle apparence #{}'})
+
+UI.update({'As NPC': 'Comme PNJ',
+ 'Click where to go, or W A S D. Shift: faster. Portals work. Esc stops.': 'Cliquez où aller, ou W A S D. '
+                                                                           'Maj : plus vite. Les portails '
+                                                                           'marchent. Échap arrête.',
+ 'Drag to move it, click to pick it (server world)': 'Glisser pour déplacer, cliquer pour choisir (monde du '
+                                                     'serveur)',
+ 'Put monsters and NPCs on the map in the 3D view: find them by name, choose how many, click. Pick one to copy or delete it.': 'Placer '
+                                                                                                                               'des '
+                                                                                                                               'monstres '
+                                                                                                                               'et '
+                                                                                                                               'des '
+                                                                                                                               'PNJ '
+                                                                                                                               'en '
+                                                                                                                               'vue '
+                                                                                                                               '3D '
+                                                                                                                               ': '
+                                                                                                                               'cherchez '
+                                                                                                                               'par '
+                                                                                                                               'nom, '
+                                                                                                                               'choisissez '
+                                                                                                                               'combien, '
+                                                                                                                               'cliquez. '
+                                                                                                                               'Choisissez-en '
+                                                                                                                               'un '
+                                                                                                                               'pour '
+                                                                                                                               'le '
+                                                                                                                               'copier '
+                                                                                                                               'ou '
+                                                                                                                               'le '
+                                                                                                                               'supprimer.',
+ 'There is no free walkable cell here.': "Il n'y a pas de case libre où marcher ici.",
+ 'This map is not in the game files.': "Cette carte n'est pas dans les fichiers du jeu.",
+ 'This place is outside of the map.': 'Cet endroit est hors de la carte.',
+ 'Walk on the map': 'Marcher sur la carte',
+ 'Walk over a map in the 3D view like in the game: click where to go or use W A S D, walls stop you, and portals of the server world take you to the next map.': 'Marcher '
+                                                                                                                                                                 'sur '
+                                                                                                                                                                 'une '
+                                                                                                                                                                 'carte '
+                                                                                                                                                                 'en '
+                                                                                                                                                                 'vue '
+                                                                                                                                                                 '3D '
+                                                                                                                                                                 'comme '
+                                                                                                                                                                 'dans '
+                                                                                                                                                                 'le '
+                                                                                                                                                                 'jeu '
+                                                                                                                                                                 ': '
+                                                                                                                                                                 'cliquez '
+                                                                                                                                                                 'où '
+                                                                                                                                                                 'aller '
+                                                                                                                                                                 'ou '
+                                                                                                                                                                 'utilisez '
+                                                                                                                                                                 'W '
+                                                                                                                                                                 'A '
+                                                                                                                                                                 'S '
+                                                                                                                                                                 'D, '
+                                                                                                                                                                 'les '
+                                                                                                                                                                 'murs '
+                                                                                                                                                                 'arrêtent, '
+                                                                                                                                                                 'et '
+                                                                                                                                                                 'les '
+                                                                                                                                                                 'portails '
+                                                                                                                                                                 'du '
+                                                                                                                                                                 'monde '
+                                                                                                                                                                 'du '
+                                                                                                                                                                 'serveur '
+                                                                                                                                                                 'mènent '
+                                                                                                                                                                 'à '
+                                                                                                                                                                 'la '
+                                                                                                                                                                 'carte '
+                                                                                                                                                                 'suivante.'})
+MSG.update({})

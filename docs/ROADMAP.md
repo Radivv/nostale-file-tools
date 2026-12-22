@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.38.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.39.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -47,7 +47,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 18. ✅ **Malowanie i świat serwera w mapie 3D**: pędzel pól do chodzenia, przeciąganie portali, potworów i NPC.
 19. ✅ **Potwory w mapie 3D**: potwory i NPC świata serwera stoją na mapie ze swoimi ruchomymi obrazkami.
 20. ✅ **Przykładowy mod do nauki** (165): osiem kroków od miecza do paczki, z Twojej własnej gry, z cofaniem jednym przyciskiem.
-21. Ruchome obrazki w instrukcji (163).
+21. ✅ **Chodzenie po mapie 3D i stawianie potworów w mapie 3D**: klik = postać idzie, ściany zatrzymują, portale przenoszą; potwory i NPC po nazwie, ile sztuk, kopiowanie, usuwanie.
+22. Ruchome obrazki w instrukcji (163).
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 

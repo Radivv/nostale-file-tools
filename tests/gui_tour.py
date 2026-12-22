@@ -443,6 +443,21 @@ def map3d_test():
     was = app._world()["npcs"][at]
     ask("op", {"op": "undo", "map": 1})
     check("3D marks", (was["x"], was["y"]) == (33, 44) and app._world()["npcs"][at]["x"] == 10)
+    have = lambda: [len(app._world()[k]) for k in ("monsters", "npcs")]  # noqa: E731
+    n0 = have()
+    i = next(i for i, v in enumerate(app.mp_cells.cells) if not v & 1)
+    x, y = i % app.mp_cells.w, i // app.mp_cells.w
+    got_ = json.loads(ask("op", {"op": "mark_new", "map": 1, "vnum": 1, "x": x, "y": y, "count": 3}))
+    n1 = have()
+    ask("op", {"op": "mark_gone", "map": 1, "mark": f"npcs:{at}"})
+    n2 = have()
+    ask("op", {"op": "undo", "map": 1})
+    ask("op", {"op": "undo", "map": 1})
+    check("3D place and delete monsters", n1 == [n0[0] + got_["placed"], n0[1]] and got_["placed"] > 0 and n2[1] == n0[1] - 1 and
+          have() == n0)
+    check("3D find", any(r[0] == 1 for r in json.loads(ask("find/1"))))
+    check("3D no such map", isinstance(ask("op", {"op": "goto", "map": 1, "to": 99999}), Exception))
+    ask("op", {"op": "goto", "map": 1, "to": 1})
 
 
 def looks_test():

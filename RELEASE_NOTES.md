@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.39.0 (walk over the maps):
+
+- 3D map: **Walk on the map**. The adventurer of your own game walks where you click (or with W A S D, Shift is faster), walls and water stop him as in the walk grid, and portals of the server world take you to the next map. The quickest way to see whether a map works.
+- 3D map: put monsters and NPCs on the map. Find them by name or number, choose how many, click. Click one to pick it, then copy or delete it. Everything can be undone.
+
 New in 3.38.0 (an example mod to learn from):
 
 - Tools -> Make an example mod: a small mod from zero to the pack, made from your own game in eight steps: a sword, its own icon, better values, a boss, its own colour, the drop, a place on a map, the pack. After each step you can look at the result in the program, and every step says how to do the same yourself. One button takes everything back.

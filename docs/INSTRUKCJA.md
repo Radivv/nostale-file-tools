@@ -102,7 +102,8 @@ i opuszcza, **+ / -** zmienia wielkość, **Ctrl + D** kopiuje, **Delete** usuwa
 Wiatraki, śnieg i lampy ruszają się jak w grze, a ziemia ma prawdziwe światło (wyłączysz to w „Pokaż”). Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
 
 **Malowanie w 3D**: w mapie 3D wybierz „Zablokuj”, „Do chodzenia”, „Bezpieczne od potworów” albo „Niebezpieczne” i maluj lewym
-przyciskiem (Esc kończy). Potwory i NPC świata serwera stoją na mapie ze swoimi obrazkami; razem z portalami przeciągasz je za nazwy.
+przyciskiem (Esc kończy). Potwory i NPC świata serwera stoją na mapie ze swoimi obrazkami; razem z portalami przeciągasz je za nazwy. **Potwory i NPC** w panelu: wpisz nazwę, ile sztuk, kliknij na mapie.
+   **Chodź po mapie**: postać idzie tam, gdzie klikniesz (albo W A S D), ściany zatrzymują, portale przenoszą na następną mapę.
 
 **Własny model 3D**: Mapy → Więcej → „Własny model 3D z pliku (OBJ, STL)…”. Wybierz plik (może być STL z CAD-a albo do druku 3D),
 wpisz wysokość na mapie, nadaj kolor albo obrazek i naciśnij „Wstaw do gry”. Model stanie na otwartej mapie i można go
