@@ -50,6 +50,8 @@ PAGE = """<!DOCTYPE html>
   h3 { font-size:14px; color:var(--dim); margin:16px 0 4px; text-transform:uppercase; letter-spacing:.04em; }
   a.ref { color:var(--blue); text-decoration:none; } a.ref:hover { text-decoration:underline; }
   footer { color:#5f6672; font-size:12px; padding:0 20px 30px; max-width:1300px; margin:0 auto; }
+a{color:#7cc4ff}.mapbox{position:relative;width:256px;height:256px;margin:12px 0}.mapbox img{display:block;border-radius:4px}
+.dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #000a;background:#7cc4ff}.dot.shop{background:#d6aa4c}
 </style>
 </head>
 <body>
@@ -148,6 +150,14 @@ function links(d, title, rows) {
 function mapDetail(d, r) {
   d.appendChild(el("h2", null, r.name || "Map " + r.id));
   d.appendChild(el("div", "sub", "Map #" + r.id));
+  if (r.pic) {
+    const box = el("div", "mapbox"), im = new Image(); im.src = "maps/" + r.id + ".png"; im.alt = ""; im.width = im.height = 256; box.appendChild(im);
+    const dot = (x, y, cls, text) => { if (!r.size) return; const s = el("span", "dot " + cls); s.title = text; s.style.left = 100 * x / r.size[0] + "%"; s.style.top = 100 * y / r.size[1] + "%"; box.appendChild(s); };
+    for (const x of r.to) dot(x[1], x[2], "way", (mapBy.get(x[0]) || {}).name || "Map " + x[0]);
+    for (const n of r.npcs) if (n.goods.length) dot(n.x, n.y, "shop", n.name);
+    d.appendChild(box);
+    if (DATA.world) { const a = el("a", null, "The whole world on one sheet"); a.href = "world.svg"; a.target = "_blank"; const p = el("p"); p.appendChild(a); d.appendChild(p); }
+  }
   links(d, "Leads to", r.to.map(x => ["map", x[0], (mapBy.get(x[0]) || {}).name, x[1] + ", " + x[2]]));
   links(d, "Monsters", r.monsters.map(x => ["monster", x[0], (monBy.get(x[0]) || {}).name, "×" + x[1]]));
   for (const n of r.npcs) {
@@ -165,8 +175,9 @@ for (const k of ["items", "monsters", "maps"]) $("t-" + k).onclick = () => setTa
 $("t-maps").hidden = !maps.length;
 $("q").oninput = () => { shown = 200; render(); };
 $("more").onclick = () => { shown += 400; render(); };
-addEventListener("hashchange", () => { const m = location.hash.match(/^#(item|monster|map)/); if (m && m[1] + "s" !== tab) setTab(m[1] + "s"); detail(); });
-render(); detail();
+const followHash = () => { const m = location.hash.match(/^#(item|monster|map)/); if (m && m[1] + "s" !== tab) setTab(m[1] + "s"); detail(); };
+addEventListener("hashchange", followHash);
+render(); followHash();
 </script>
 </body>
 </html>
@@ -233,8 +244,8 @@ def collect(gd: dict) -> dict:
     return {"items": items, "monsters": monsters}
 
 
-def build(out_dir: str, title: str, data: dict, icon_png=None, footer: str = "") -> dict:
-    """Write the site. icon_png(icon id) -> PNG bytes or None (icons are skipped when it is None)."""
+def build(out_dir: str, title: str, data: dict, icon_png=None, footer: str = "", map_png=None, world_svg: str = "") -> dict:
+    """Write the site. icon_png(icon id) and map_png(map id) -> PNG bytes or None (left out when they are None)."""
     os.makedirs(out_dir, exist_ok=True)
     n_icons = 0
     if icon_png:
@@ -245,7 +256,17 @@ def build(out_dir: str, title: str, data: dict, icon_png=None, footer: str = "")
                 with open(os.path.join(out_dir, "icons", f"{ident}.png"), "wb") as f:
                     f.write(png)
                 n_icons += 1
-    payload = dict(data, icons=bool(n_icons))
+    for m in data.get("maps", []):
+        png = map_png(m["id"]) if map_png else None
+        if png:
+            os.makedirs(os.path.join(out_dir, "maps"), exist_ok=True)
+            with open(os.path.join(out_dir, "maps", f"{int(m['id'])}.png"), "wb") as f:
+                f.write(png)
+            m["pic"] = 1
+    if world_svg:
+        with open(os.path.join(out_dir, "world.svg"), "w", encoding="utf-8") as f:
+            f.write(world_svg)
+    payload = dict(data, icons=bool(n_icons), world=bool(world_svg))
     with open(os.path.join(out_dir, "data.js"), "w", encoding="utf-8") as f:
         f.write("const DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
     page = PAGE.replace("__TITLE__", html.escape(title)).replace(

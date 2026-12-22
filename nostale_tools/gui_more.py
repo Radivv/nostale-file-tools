@@ -10,7 +10,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import (calc, datedit, extras, gameedit, gif, pixels, history, i18n, modpack, names, nos, plugins, scripts, site, sprites,
+from . import (calc, datedit, extras, gameedit, gif, pixels, history, i18n, modpack, names, nos, plugins, scripts, site, sprites, worldmap,
                translate, zlibnos)
 from .i18n import T
 
@@ -525,7 +525,12 @@ class MoreMixin:
         self.busy(True, "Writing the website…")
         self.update()
         try:
-            res = site.build(out, title or "My server", data, icon_png)
+            size_of = lambda m: (lambda c: (c.w, c.h) if c else None)(self.world_cells(m))  # noqa: E731
+            for m in data.get("maps", []):
+                m["size"] = size_of(m["id"])
+            sheet = worldmap.svg(w, size_of, self._map_name, self.map_small_png, title or "My server") \
+                if w and w["portals"] else ""
+            res = site.build(out, title or "My server", data, icon_png, map_png=self.map_small_png, world_svg=sheet)
         finally:
             self.busy(False)
         self.status.set(f"Website written to {out}: {res['items']:,} items, {res['monsters']:,} monsters, "

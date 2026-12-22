@@ -8,7 +8,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import i18n, itemtools, maps, modpack, servertools, world
+from . import i18n, itemtools, mappics, maps, modpack, servertools, world, worldmap, zlibnos
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -24,10 +24,104 @@ G = _Theme()
 
 class ServerMixin:
     SERVER_TOOLS = [("Server world: portals, monsters, shops…", "open_world"), ("Two portals that lead to each other…", "open_two_way"),
-                    ("Portals without a way back…", "open_one_way"), ("NPC from a template…", "open_npc_template"),
+                    ("Portals without a way back…", "open_one_way"), ("All maps on one sheet…", "open_world_sheet"), ("NPC from a template…", "open_npc_template"),
                     ("Zones of monsters…", "open_zones"), ("Quest from an NPC…", "open_quest_giver"), None,
                     ("How long players save for equipment…", "open_saving"),
                     ("Everything for the server in one folder…", "export_server_all")]
+
+    # ------------------------------------------------------------------ 137: all maps of the world on one sheet
+    def map_small_png(self, mid: int, side: int = 128) -> bytes | None:
+        """The minimap of the game for a map, or its walk grid when there is none."""
+        pic = self.map_pic_get(mappics.MINIMAP, mid)
+        if not pic or not pic[0]:
+            cells = self.world_cells(mid)
+            if not cells:
+                return None
+            pic = side, side, mappics.from_cells(cells, side=side)
+        w, h, px = pic
+        return zlibnos.png(side, side, px if (w, h) == (side, side) else mappics.square(w, h, px, side))
+
+    def open_world_sheet(self):
+        world_ = self._world()
+        if not world_ or not world_["portals"]:
+            messagebox.showinfo("Server world", "The server world has no portals yet (Tools - Server world, or import the SQL of "
+                                "your server there).")
+            return None
+        win = self.tool_window("All maps on one sheet", "1100x740")
+        tk.Label(win, text=T("All maps on one sheet"), bg=G.BG, fg=G.ACCENT, font=(G.UI, 13, "bold")).pack(
+            anchor="w", padx=16, pady=(12, 0))
+        tk.Label(win, text=T("Every map stands on the side of its neighbour where the portal is. Blue: there and back. Red: one way "
+                             "only. Double-click opens the map, drag to move around, wheel to zoom."), bg=G.BG, fg=G.DIM,
+                 font=(G.UI, 9), wraplength=1050, justify="left").pack(anchor="w", padx=16)
+        bar = tk.Frame(win, bg=G.BG)
+        bar.pack(side="bottom", fill="x", padx=16, pady=12)
+        cv = tk.Canvas(win, bg=G.FIELD, highlightthickness=0)
+        cv.pack(fill="both", expand=True, padx=16, pady=8)
+        sizes: dict[int, tuple | None] = {}
+
+        def size_of(m):
+            if m not in sizes:
+                c = self.world_cells(m)
+                sizes[m] = (c.w, c.h) if c else None
+            return sizes[m]
+        win.cells = worldmap.layout(world_, size_of)
+        win.box, win.pics, win.photos, win.canvas = 96, {}, {}, cv
+        gap = 40
+
+        def draw():
+            cv.delete("all")
+            box = win.box
+            for m, (cx, cy) in win.cells.items():
+                x, y = cx * (box + gap) + gap, cy * (box + gap) + gap
+                tag = f"m{m}"
+                cv.create_rectangle(x - 1, y - 1, x + box + 1, y + box + 1, fill=G.PANEL, outline=G.DIM, tags=(tag,))
+                if (m, box) not in win.photos:
+                    if m not in win.pics:
+                        png = self.map_small_png(m)
+                        win.pics[m] = zlibnos.read_png(png) if png else None
+                    p = win.pics[m]
+                    win.photos[(m, box)] = self.photo(*(p if box == p[0] else (box, box, zlibnos.resize(*p, box, box))), box) \
+                        if p else None
+                if win.photos[(m, box)]:
+                    cv.create_image(x, y, image=win.photos[(m, box)], anchor="nw", tags=(tag,))
+                if box >= 48:
+                    cv.create_text(x + box / 2, y + box + 5, text=f"{(self._map_name(m) or '')[:18]}  #{m}", fill=G.TEXT,
+                                   font=(G.UI, 8), anchor="n", width=box + gap - 4, tags=(tag,))
+                cv.tag_bind(tag, "<Double-Button-1>", lambda _e, m=m: self.news_show((T("map"), "", m, "", "")))
+            for (a, b), e in worldmap.links(world_).items():
+                p0 = worldmap.point(win.cells[a], e["at"].get(a), size_of(a), box, gap)
+                p1 = worldmap.point(win.cells[b], e["at"].get(b), size_of(b), box, gap)
+                both = len(e["ways"]) > 1
+                first, last = (p0, p1) if (a, b) in e["ways"] else (p1, p0)
+                cv.create_line(*first, *last, fill="#7cc4ff" if both else "#ff8f7a", width=2, dash=() if both else (6, 4),
+                               arrow="both" if both else "last")
+            cv.configure(scrollregion=cv.bbox("all"))
+
+        def zoom(e):
+            step = 1 if (getattr(e, "delta", 0) > 0 or getattr(e, "num", 0) == 4) else -1
+            order = [24, 48, 72, 96, 128, 192]
+            at = max(0, min(len(order) - 1, order.index(win.box) + step))
+            if order[at] != win.box:
+                win.box = order[at]
+                draw()
+
+        def save(path=None):
+            path = path or filedialog.asksaveasfilename(defaultextension=".svg", initialfile="world.svg",
+                                                        filetypes=[("SVG", "*.svg")], parent=win)
+            if path:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(worldmap.svg(world_, size_of, self._map_name, self.map_small_png, T("All maps on one sheet")))
+                self.status.set(f"Saved {os.path.basename(path)}")
+            return path
+        cv.bind("<ButtonPress-1>", lambda e: cv.scan_mark(e.x, e.y))
+        cv.bind("<B1-Motion>", lambda e: cv.scan_dragto(e.x, e.y, gain=1))
+        for ev in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            cv.bind(ev, zoom)
+        self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        self.button(bar, "Save as a picture (SVG)…", save, "export", "Accent.TButton").pack(side="right")
+        win.save, win.zoom, win.draw = save, zoom, draw
+        draw()
+        return win
 
     # ------------------------------------------------------------------ shared
     def world_cells(self, map_id: int):

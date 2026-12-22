@@ -112,7 +112,7 @@ z modeli 3D albo z pól do chodzenia, możesz też wstawić własny obrazek.
 
 **Serwer**: w **Narzędzia → Serwer** ustawisz portale w obie strony, sprzedawców z szablonów, strefy potworów i questa od NPC.
 „Wszystko dla serwera w jednym folderze” zapisuje komplet plików, a „Strona internetowa z Twoją bazą” robi stronę dla graczy
-z dropami, mapami i sklepami.
+z dropami, mapami i sklepami. „Wszystkie mapy na jednej planszy” pokazuje cały świat serwera połączony portalami.
 
 ## 8. Paczki modów
 

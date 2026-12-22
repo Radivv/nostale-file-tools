@@ -27,7 +27,7 @@ from tkinter import filedialog, messagebox, ttk, simpledialog
 from . import (__version__, client, compare, pictools, datedit, gamedata, gameedit, icons, maps, modpack, names, nos, splash, sprites,
                zlibnos)
 
-from . import safety, backup, bulk, checks, effects, history, i18n, mappoints, patchguard, refs, transfer, world
+from . import safety, backup, bulk, checks, effects, history, i18n, mappics, mappoints, patchguard, refs, transfer, world
 from .gui_app import AppMixin
 from .gui_chars import CharMixin
 from .gui_db import DbMixin
@@ -3418,7 +3418,9 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                     ph = win.thumbs.get(mid)
                     if ph is None:
                         try:
-                            w, h, px = maps.thumb(maps.Cells(self.mp_entries_tc[mid].data()), pic)
+                            mini = self.map_pic_get(mappics.MINIMAP, mid)          # the game's own minimap when it is there
+                            w, h, px = (pic, pic, mappics.square(*mini, pic)) if mini and mini[0] else maps.thumb(
+                                maps.Cells(self.mp_entries_tc[mid].data()), pic)
                             ph = tk.PhotoImage(data=base64.b64encode(zlibnos.png(w, h, px)).decode())
                         except Exception:  # noqa: BLE001
                             ph = False

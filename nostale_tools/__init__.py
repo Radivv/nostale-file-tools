@@ -1,2 +1,2 @@
 """Tools for NosTale client data files."""
-__version__ = "3.33.0"
+__version__ = "3.34.0"

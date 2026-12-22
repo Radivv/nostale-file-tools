@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.34.0": ['All maps of your server world on one sheet, joined by their portals; the website for players shows the maps too.',
+               'The overview of the maps shows the real minimaps of the game.',
+               'The program now takes care of updates and restarts itself without a helper file; every new version is started, installed and updated on a real Windows before it is published.'],
     "3.33.0": ['Mod packs for players: a double-click on a pack opens a small window with one button, in four languages.',
                'Drop files on the window: archives, packs, maps, models, pictures or a game folder.',
                'When a folder is protected by Windows the program says so, and a failed save leaves no half files behind.'],

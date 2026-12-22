@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.34.0 (the whole world on one sheet):
+
+- All maps on one sheet: every map of the server world stands on the side of its neighbour where the portal is, with names and arrows; portals that lead only one way are red. Double-click opens the map. Save it as one picture (SVG) for your players.
+- Website for players: every map page has its picture with shops and portals, and a link to the sheet of the whole world.
+- Overview of the maps with the real minimaps.
+- One-click update and "start again" (colours, letter size) of the .exe rewritten: it works in folders with Polish letters and no longer needs a batch file. If the update button of an older version does not work, download this version once by hand.
+- Every new .exe and installer is now started, installed, updated and removed on a real Windows before it is published.
+
 New in 3.33.0 (for players, drag and drop):
 
 - For players: a mod pack opens with a double-click (after the installer) or with "Install mod.bat" of the players' folder. One small window: name, picture, description, game folder, Install, Take it off. English, Polish, German, French.
