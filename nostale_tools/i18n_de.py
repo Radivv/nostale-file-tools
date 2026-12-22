@@ -12967,3 +12967,260 @@ MSG.update({'Piece {} has a number that cannot be used.': 'Teil {} hat eine unbr
  '{} login pictures are yours now. Press Save to write the file.': '{} Anmeldebilder sind jetzt deine. '
                                                                    'Drücke Speichern.',
  '{} times the usual one': '{}-mal der übliche'})
+
+UI.update({'A title is an item: the player uses it once and can then show it above the name. Pick one of the game to start from, give it your own name, colour and up to three bonuses. The colour is taken from the numbers titles of the game have; look at it in the game before you hand it out.': 'Ein '
+                                                                                                                                                                                                                                                                                             'Titel '
+                                                                                                                                                                                                                                                                                             'ist '
+                                                                                                                                                                                                                                                                                             'ein '
+                                                                                                                                                                                                                                                                                             'Gegenstand: '
+                                                                                                                                                                                                                                                                                             'einmal '
+                                                                                                                                                                                                                                                                                             'benutzt, '
+                                                                                                                                                                                                                                                                                             'kann '
+                                                                                                                                                                                                                                                                                             'er '
+                                                                                                                                                                                                                                                                                             'über '
+                                                                                                                                                                                                                                                                                             'dem '
+                                                                                                                                                                                                                                                                                             'Namen '
+                                                                                                                                                                                                                                                                                             'gezeigt '
+                                                                                                                                                                                                                                                                                             'werden. '
+                                                                                                                                                                                                                                                                                             'Wähle '
+                                                                                                                                                                                                                                                                                             'einen '
+                                                                                                                                                                                                                                                                                             'Titel '
+                                                                                                                                                                                                                                                                                             'als '
+                                                                                                                                                                                                                                                                                             'Vorlage, '
+                                                                                                                                                                                                                                                                                             'gib '
+                                                                                                                                                                                                                                                                                             'ihm '
+                                                                                                                                                                                                                                                                                             'Namen, '
+                                                                                                                                                                                                                                                                                             'Farbe '
+                                                                                                                                                                                                                                                                                             'und '
+                                                                                                                                                                                                                                                                                             'bis '
+                                                                                                                                                                                                                                                                                             'zu '
+                                                                                                                                                                                                                                                                                             'drei '
+                                                                                                                                                                                                                                                                                             'Boni. '
+                                                                                                                                                                                                                                                                                             'Die '
+                                                                                                                                                                                                                                                                                             'Farbe '
+                                                                                                                                                                                                                                                                                             'stammt '
+                                                                                                                                                                                                                                                                                             'aus '
+                                                                                                                                                                                                                                                                                             'den '
+                                                                                                                                                                                                                                                                                             'Zahlen '
+                                                                                                                                                                                                                                                                                             'der '
+                                                                                                                                                                                                                                                                                             'Titel '
+                                                                                                                                                                                                                                                                                             'des '
+                                                                                                                                                                                                                                                                                             'Spiels; '
+                                                                                                                                                                                                                                                                                             'sieh '
+                                                                                                                                                                                                                                                                                             'sie '
+                                                                                                                                                                                                                                                                                             'dir '
+                                                                                                                                                                                                                                                                                             'im '
+                                                                                                                                                                                                                                                                                             'Spiel '
+                                                                                                                                                                                                                                                                                             'an, '
+                                                                                                                                                                                                                                                                                             'bevor '
+                                                                                                                                                                                                                                                                                             'du '
+                                                                                                                                                                                                                                                                                             'ihn '
+                                                                                                                                                                                                                                                                                             'verteilst.',
+ 'At this NPC': 'Bei diesem NPC',
+ 'Bonus 1': 'Bonus 1',
+ 'Bonus 2': 'Bonus 2',
+ 'Bonus 3': 'Bonus 3',
+ 'Click a room or an empty square.': 'Klicke einen Raum oder ein leeres Feld an.',
+ 'Click an empty square to put a room there and a room to change it. Click the line between two rooms to open or close the way. The result is a script for the folder “instances” of a NosCore server and the stone that leads in.': 'Klicke '
+                                                                                                                                                                                                                                     'ein '
+                                                                                                                                                                                                                                     'leeres '
+                                                                                                                                                                                                                                     'Feld '
+                                                                                                                                                                                                                                     'für '
+                                                                                                                                                                                                                                     'einen '
+                                                                                                                                                                                                                                     'neuen '
+                                                                                                                                                                                                                                     'Raum '
+                                                                                                                                                                                                                                     'an, '
+                                                                                                                                                                                                                                     'einen '
+                                                                                                                                                                                                                                     'Raum '
+                                                                                                                                                                                                                                     'zum '
+                                                                                                                                                                                                                                     'Ändern. '
+                                                                                                                                                                                                                                     'Ein '
+                                                                                                                                                                                                                                     'Klick '
+                                                                                                                                                                                                                                     'auf '
+                                                                                                                                                                                                                                     'die '
+                                                                                                                                                                                                                                     'Grenze '
+                                                                                                                                                                                                                                     'zweier '
+                                                                                                                                                                                                                                     'Räume '
+                                                                                                                                                                                                                                     'öffnet '
+                                                                                                                                                                                                                                     'oder '
+                                                                                                                                                                                                                                     'schließt '
+                                                                                                                                                                                                                                     'den '
+                                                                                                                                                                                                                                     'Weg. '
+                                                                                                                                                                                                                                     'Das '
+                                                                                                                                                                                                                                     'Ergebnis '
+                                                                                                                                                                                                                                     'ist '
+                                                                                                                                                                                                                                     'ein '
+                                                                                                                                                                                                                                     'Skript '
+                                                                                                                                                                                                                                     'für '
+                                                                                                                                                                                                                                     'den '
+                                                                                                                                                                                                                                     'Ordner '
+                                                                                                                                                                                                                                     '„instances“ '
+                                                                                                                                                                                                                                     'eines '
+                                                                                                                                                                                                                                     'NosCore-Servers '
+                                                                                                                                                                                                                                     'und '
+                                                                                                                                                                                                                                     'der '
+                                                                                                                                                                                                                                     'Stein, '
+                                                                                                                                                                                                                                     'der '
+                                                                                                                                                                                                                                     'hineinführt.',
+ 'Colour of the title': 'Farbe des Titels',
+ 'Delete this time-space?': 'Diesen Raum-Zeit-Riss löschen?',
+ 'Dialog on entering (number)': 'Dialog beim Betreten (Nummer)',
+ 'Everybody gets': 'Jeder bekommt',
+ 'Everything fits. Save the script for the server.': 'Alles passt. Speichere das Skript für den Server.',
+ 'Everything the fishing spots of the game give: fish and other finds, with the fishing level, the maps and the chance.': 'Alles, '
+                                                                                                                                                                                            'was '
+                                                                                                                                                                                            'die '
+                                                                                                                                                                                            'Angelplätze '
+                                                                                                                                                                                            'geben: '
+                                                                                                                                                                                            'Fische '
+                                                                                                                                                                                            'und '
+                                                                                                                                                                                            'Fundstücke '
+                                                                                                                                                                                            'mit '
+                                                                                                                                                                                            'Angelstufe, '
+                                                                                                                                                                                            'Karten '
+                                                                                                                                                                                            'und '
+                                                                                                                                                                                            'Chance. '
+                                                                                                                                                                                            'Die '
+                                                                                                                                                                                            'Plätze '
+                                                                                                                                                                                            'selbst '
+                                                                                                                                                                                            'änderst '
+                                                                                                                                                                                            'du '
+                                                                                                                                                                                            'in '
+                                                                                                                                                                                            'der '
+                                                                                                                                                                                            'Datenbank '
+                                                                                                                                                                                            'unter '
+                                                                                                                                                                                            '„Angeln“.',
+ 'First put this right:': 'Bringe zuerst das in Ordnung:',
+ 'Folder “instances” of the server': 'Ordner „instances“ des Servers',
+ 'Give the time-space a name.': 'Gib dem Raum-Zeit-Riss einen Namen.',
+ 'Give the title a name.': 'Gib dem Titel einen Namen.',
+ 'Gold for each kill': 'Gold pro Monster',
+ 'Item {} does not exist.': 'Gegenstand {} gibt es nicht.',
+ 'Its doors are': 'Seine Türen sind',
+ 'Keep in the server world': 'In der Serverwelt behalten',
+ 'Lever at x, y (empty = middle)': 'Hebel bei x, y (leer = Mitte)',
+ 'Lives': 'Leben',
+ 'Lives go from 0 to 255 and the time has to be longer than nothing.': 'Leben gehen von 0 bis 255 und die '
+                                                                       'Zeit muss größer als null sein.',
+ 'Make the title': 'Titel erstellen',
+ 'Map of the room': 'Karte des Raums',
+ 'Monsters: number amount, or number amount x y': 'Monster: Nummer Menge oder Nummer Menge x y',
+ 'Name of the title': 'Name des Titels',
+ 'Needed to enter (item amount, …)': 'Zum Betreten nötig (Gegenstand Menge, …)',
+ 'New time-space': 'Neuer Raum-Zeit-Riss',
+ 'No room has the way out.': 'Kein Raum hat den Ausgang.',
+ 'No way leads to these rooms: {}': 'Zu diesen Räumen führt kein Weg: {}',
+ 'One of these is drawn': 'Eines davon wird gezogen',
+ 'Own time-space': 'Eigener Raum-Zeit-Riss',
+ 'Own time-space, room by room (server)…': 'Eigener Raum-Zeit-Riss, Raum für Raum (Server)…',
+ 'Own time-spaces, room by room: monsters, levers, doors, prizes': 'Eigene Raum-Zeit-Risse, Raum für Raum: '
+                                                                   'Monster, Hebel, Türen, Preise',
+ 'Own title for players': 'Eigener Titel für Spieler',
+ 'Own title for players…': 'Eigener Titel für Spieler…',
+ 'Own titles for players with colour and bonuses': 'Eigene Titel für Spieler mit Farbe und Boni',
+ 'Paid with (item number)': 'Bezahlt mit (Gegenstandsnummer)',
+ 'Player': 'Spieler',
+ 'Players start here': 'Hier starten die Spieler',
+ 'Remove the room': 'Raum entfernen',
+ 'Room {} has a second group but no first one.': 'Raum {} hat eine zweite Gruppe, aber keine erste.',
+ 'Room {} opens when its monsters are dead, but it has none.': 'Raum {} öffnet, wenn seine Monster tot sind, '
+                                                               'hat aber keine.',
+ 'Room {}: map {} does not exist.': 'Raum {}: Karte {} gibt es nicht.',
+ 'Room {}: monster {} does not exist.': 'Raum {}: Monster {} gibt es nicht.',
+ 'Room {}: {}, {} is a blocked cell.': 'Raum {}: {}, {} ist ein blockiertes Feld.',
+ 'Save the script for the server…': 'Skript für den Server speichern…',
+ 'Second group, when the first is almost dead': 'Zweite Gruppe, wenn die erste fast tot ist',
+ 'Seconds added when done': 'Zusätzliche Sekunden danach',
+ 'Some lines cannot be read. They are named on the right.': 'Einige Zeilen sind unlesbar. Sie stehen rechts.',
+ 'Special prize': 'Sonderpreis',
+ 'The dialog of this NPC opens the window.': 'Der Dialog dieses NPC öffnet das Fenster.',
+ 'The levels have to lie between 1 and 99.': 'Die Stufen müssen zwischen 1 und 99 liegen.',
+ 'The player opens a window at the NPC and pays with things instead of gold: coins of an event, tokens of a raid, anything you can carry. Write one thing per line:  item  amount = price.  A line may ask for more than one kind:  1012 5 = 2481 20 + 1013 1.  NosCore calls this an exchange.': 'Der '
+                                                                                                                                                                                                                                                                                                  'Spieler '
+                                                                                                                                                                                                                                                                                                  'öffnet '
+                                                                                                                                                                                                                                                                                                  'beim '
+                                                                                                                                                                                                                                                                                                  'NPC '
+                                                                                                                                                                                                                                                                                                  'ein '
+                                                                                                                                                                                                                                                                                                  'Fenster '
+                                                                                                                                                                                                                                                                                                  'und '
+                                                                                                                                                                                                                                                                                                  'zahlt '
+                                                                                                                                                                                                                                                                                                  'mit '
+                                                                                                                                                                                                                                                                                                  'Dingen '
+                                                                                                                                                                                                                                                                                                  'statt '
+                                                                                                                                                                                                                                                                                                  'Gold: '
+                                                                                                                                                                                                                                                                                                  'Eventmünzen, '
+                                                                                                                                                                                                                                                                                                  'Raid-Marken, '
+                                                                                                                                                                                                                                                                                                  'allem '
+                                                                                                                                                                                                                                                                                                  'Möglichen. '
+                                                                                                                                                                                                                                                                                                  'Eine '
+                                                                                                                                                                                                                                                                                                  'Sache '
+                                                                                                                                                                                                                                                                                                  'pro '
+                                                                                                                                                                                                                                                                                                  'Zeile:  '
+                                                                                                                                                                                                                                                                                                  'Gegenstand  '
+                                                                                                                                                                                                                                                                                                  'Menge '
+                                                                                                                                                                                                                                                                                                  '= '
+                                                                                                                                                                                                                                                                                                  'Preis.  '
+                                                                                                                                                                                                                                                                                                  'Auch '
+                                                                                                                                                                                                                                                                                                  'mehrere '
+                                                                                                                                                                                                                                                                                                  'Arten '
+                                                                                                                                                                                                                                                                                                  'sind '
+                                                                                                                                                                                                                                                                                                  'möglich:  '
+                                                                                                                                                                                                                                                                                                  '1012 '
+                                                                                                                                                                                                                                                                                                  '5 '
+                                                                                                                                                                                                                                                                                                  '= '
+                                                                                                                                                                                                                                                                                                  '2481 '
+                                                                                                                                                                                                                                                                                                  '20 '
+                                                                                                                                                                                                                                                                                                  '+ '
+                                                                                                                                                                                                                                                                                                  '1013 '
+                                                                                                                                                                                                                                                                                                  '1.  '
+                                                                                                                                                                                                                                                                                                  'In '
+                                                                                                                                                                                                                                                                                                  'NosCore '
+                                                                                                                                                                                                                                                                                                  'heißt '
+                                                                                                                                                                                                                                                                                                  'das '
+                                                                                                                                                                                                                                                                                                  'Tausch.',
+ 'The server world has no NPCs yet. Put one on a map first (“NPC from a template”).': 'Die Serverwelt hat '
+                                                                                      'noch keine NPCs. '
+                                                                                      'Stelle zuerst einen '
+                                                                                      'auf eine Karte („NPC '
+                                                                                      'aus einer Vorlage“).',
+ 'The stone stands on map': 'Der Stein steht auf Karte',
+ 'The way out is here': 'Hier ist der Ausgang',
+ 'There is no room yet. Click a square of the grid.': 'Es gibt noch keinen Raum. Klicke ein Feld an.',
+ 'Things for coins': 'Dinge für Münzen',
+ 'Things for coins (exchange at an NPC, server)…': 'Dinge für Münzen (Tausch beim NPC, Server)…',
+ 'Things for coins: an exchange at an NPC': 'Dinge für Münzen: ein Tausch beim NPC',
+ 'This NPC also crafts things. NosCore shows either crafting or an exchange - use another NPC.': 'Dieser NPC '
+                                                                                                 'stellt '
+                                                                                                 'auch Dinge '
+                                                                                                 'her. '
+                                                                                                 'NosCore '
+                                                                                                 'zeigt '
+                                                                                                 'entweder '
+                                                                                                 'Herstellung '
+                                                                                                 'oder '
+                                                                                                 'Tausch - '
+                                                                                                 'nimm einen '
+                                                                                                 'anderen '
+                                                                                                 'NPC.',
+ 'This game has no titles to start from.': 'Dieses Spiel hat keine Titel als Vorlage.',
+ 'Where every fish bites': 'Wo welcher Fisch beißt',
+ 'Where every fish bites, with level, map and chance': 'Wo welcher Fisch beißt, mit Stufe, Karte und Chance',
+ 'Where every fish bites…': 'Wo welcher Fisch beißt…',
+ 'always open': 'immer offen',
+ 'at x, y': 'bei x, y',
+ 'how much': 'wie viel',
+ 'when its monsters are dead': 'offen, wenn die Monster tot sind',
+ 'when the lever is pulled': 'offen, wenn der Hebel gezogen ist'})
+MSG.update({'Bonus {} needs a whole number.': 'Bonus {} braucht eine ganze Zahl.',
+ 'Room {}': 'Raum {}',
+ 'Saved {} and {}. Run the second one on the database, then restart the server.': '{} und {} gespeichert. '
+                                                                                  'Führe die zweite in der '
+                                                                                  'Datenbank aus und starte '
+                                                                                  'den Server neu.',
+ 'The dialog of this NPC does not open the window. Dialogs that do: {}': 'Der Dialog dieses NPC öffnet das '
+                                                                         'Fenster nicht. Dialoge, die es '
+                                                                         'tun: {}',
+ 'The title {} is item {} now. Press Save to write the files.': 'Der Titel {} ist jetzt Gegenstand {}. '
+                                                                'Drücke Speichern.',
+ 'line {}: write it as  item amount = price': 'Zeile {}: schreibe  Gegenstand Menge = Preis',
+ '{} things to exchange at {}': '{} Dinge zum Tauschen bei {}'})

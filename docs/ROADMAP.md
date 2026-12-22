@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.65.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.66.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -385,8 +385,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 208. ✅ ⭐ Przymierzalnia podczas edycji.
 209. ✅ Kreator zestawu na poziom.
 210. ✅ Wykres siły na tle innych.
-211. Wędkowanie, gotowanie, rzemiosło.
-212. Sklep za monety.
+211. ✅ Wędkowanie, gotowanie, rzemiosło.
+212. ✅ Sklep za monety.
 213. 🔴 Bonusy zestawów i runy.
 214. ✅ Drzewko: z czego i do czego.
 
@@ -395,7 +395,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 22 - potwory i walka
 
 215. ✅ ⭐ Kreator rajdu.
-216. Kreator czasoprzestrzeni.
+216. ✅ Kreator czasoprzestrzeni.
 217. ✅ Wyrównanie siły potworów na wszystkich poziomach.
 218. ✅ Drużyna przeciw bossowi.
 219. ✅ Tempo gry: godziny od 1 do 99.
@@ -408,8 +408,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 222. ✅ ⭐ Tablica fabuły.
 223. (nie da się w plikach gry: to, że quest jest dzienny, wie tylko serwer) Questy dzienne i tygodniowe.
-224. Edytor samouczka.
-225. Osiągnięcia i tytuły.
+224. ✅ Edytor samouczka.
+225. ✅ Osiągnięcia i tytuły.
 226. ✅ Czy historię da się przejść do końca.
 227. ✅ Fabuła jako dokument.
 

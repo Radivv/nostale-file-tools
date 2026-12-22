@@ -188,7 +188,7 @@ def to_sql(world: dict, first_id: int = 100000) -> str:
     for i, r in enumerate(world["recipes"]):
         who = "NULL" if r.get("npc") is None else first_id + int(r["npc"])
         L.append('INSERT INTO "Recipe" ("RecipeId","ItemVNum","Amount","MapNpcId","IsExchange") VALUES '
-                 f'({small + i},{r["item"]},{r["amount"]},{who},FALSE);')
+                 f'({small + i},{r["item"]},{r["amount"]},{who},{"TRUE" if r.get("exchange") else "FALSE"});')
         for g in r["ingredients"]:
             L.append('INSERT INTO "RecipeItem" ("RecipeItemId","RecipeId","ItemVNum","Amount") VALUES '
                      f'({part_id},{small + i},{g["item"]},{g["amount"]});')
@@ -285,6 +285,8 @@ def recipes_to_text(world: dict) -> str:
         line = f"{r['item']} {r['amount']} : " + ", ".join(f"{g['item']} {g['amount']}" for g in r["ingredients"])
         if r.get("npc") is not None:
             line += f" @ {r['npc'] + 1}"
+        if r.get("exchange"):
+            line += " exchange"
         out.append(line)
     return "\n".join(out)
 
@@ -296,7 +298,8 @@ def recipes_from_text(text: str) -> list[dict]:
         if not line:
             continue
         try:
-            who = None
+            who, swap = None, line.endswith("exchange")
+            line = line.removesuffix("exchange")
             if "@" in line:
                 line, at = line.rsplit("@", 1)
                 who = int(at.strip()) - 1
@@ -309,7 +312,7 @@ def recipes_from_text(text: str) -> list[dict]:
                     parts.append((int(c[0]), int(c[1]) if len(c) > 1 else 1))
             if not parts:
                 raise ValueError
-            out.append(recipe(int(lp[0]), int(lp[1]) if len(lp) > 1 else 1, parts, who))
+            out.append(recipe(int(lp[0]), int(lp[1]) if len(lp) > 1 else 1, parts, who) | ({"exchange": True} if swap else {}))
         except (ValueError, IndexError):
             raise ValueError(f"line {n}: write it as  item amount : ingredient amount, ingredient amount") from None
     return out
@@ -326,7 +329,8 @@ _COLS = {  # our name: the column names servers use (NosCore, OpenNos)
                "dir": ("Direction", "Position"), "dialog": ("Dialog",)},
     "Shop": {"id": ("ShopId",), "npc": ("MapNpcId",), "menu_type": ("MenuType",), "shop_type": ("ShopType",)},
     "ShopItem": {"shop": ("ShopId",), "slot": ("Slot",), "item": ("ItemVNum",)},
-    "Recipe": {"id": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",), "npc": ("MapNpcId",)},
+    "Recipe": {"id": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",), "npc": ("MapNpcId",),
+               "exchange": ("IsExchange",)},
     "RecipeItem": {"recipe": ("RecipeId",), "item": ("ItemVNum",), "amount": ("Amount",)},
     "RollGeneratedItem": {"box": ("OriginalItemVNum",), "weight": ("Probability",), "group": ("RollGroup",),
                           "item": ("ItemGeneratedVNum",), "amount": ("ItemGeneratedAmount",)},
@@ -441,6 +445,8 @@ def from_sql(text: str) -> tuple[dict, list[str]]:
     for r in raw["Recipe"]:
         if parts.get(r["id"]):
             w["recipes"].append(recipe(n(r["item"]), n(r["amount"], 1), parts[r["id"]], npc_at.get(r["npc"])))
+            if r["exchange"] is True:
+                w["recipes"][-1]["exchange"] = True
     boxes: dict = {}
     for i, r in enumerate(raw["RollGeneratedItem"]):
         group = ("one", i) if r["group"] is None else n(r["group"])        # older servers have no groups

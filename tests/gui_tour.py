@@ -6,6 +6,7 @@ get back changes.  Needs a screen (on Linux: xvfb-run).  Ends with an error when
 from __future__ import annotations
 
 import faulthandler
+import json
 import os
 import sys
 import tempfile
@@ -709,6 +710,50 @@ def own_sp_test():
     check("no effects here", app.open_fx_mix() is None or True)
 
 
+def time_space_test():
+    """A time-space of two rooms, a title without titles in the made-up game, and things for coins."""
+    from nostale_tools import world
+    win = app.open_time_space()
+    win.click(2.5, 3.5)
+    win.click(3.5, 3.5)
+    check("two rooms with a door", win.st["ts"]["doors"] == [[0, 1]])
+    win.last()
+    for r in win.st["ts"]["rooms"]:
+        r["map"] = 1
+    win.rv["map"].set("1")
+    win.v["title"].set("Żółty las")
+    win.texts["monsters"].insert("1.0", "1 2")
+    win.rv["opens"].set(i18n.T("when its monsters are dead"))
+    win.take()
+    out = tempfile.mkdtemp()
+    made = win.save(out)
+    check("the script", made and "OnCleared(r => r.OpenDoor(door2To1).OpenDoor(wayOut))" in open(made[0], encoding="utf-8").read())
+    win.click(2.95, 3.5)
+    check("a door is closed with a click", win.st["ts"]["doors"] == [])
+    win.drop()
+    win.destroy()
+    app.open_title_maker()
+    try:
+        app.open_fish_list()
+    except Exception as e:  # noqa: BLE001
+        check("fish", isinstance(e, (KeyError, FileNotFoundError)))
+    w = world.load(app.world_path())
+    was = json.dumps(w)
+    w["npcs"].append(world.npc(1, 2, 2, 1))
+    world.save(app.world_path(), w)
+    win = app.open_coin_shop()
+    win.v["npc"].set(win.v["npc"].get().replace("1.", "1.", 1))
+    win.v["coin"].set("2")
+    win.text.delete("1.0", "end")
+    win.text.insert("1.0", "1 5 = 20\n1 = ")
+    check("a bad line", win.go() is None)
+    win.text.delete("1.0", "end")
+    win.text.insert("1.0", "1 5 = 20")
+    check("an exchange", win.go() == 1 and any(r.get("exchange") for r in world.load(app.world_path())["recipes"]))
+    win.destroy()
+    world.save(app.world_path(), json.loads(was))
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1100,6 +1145,7 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("time space", time_space_test)
 step("own card", own_sp_test) if len(sys.argv) <= 2 else None
 step("pets", pets_test) if len(sys.argv) <= 2 else None
 step("steps", steps_test) if len(sys.argv) <= 2 else None

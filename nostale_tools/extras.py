@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.66.0": ['Own time-spaces, room by room: monsters, levers, doors, prizes',
+               'Own titles for players with colour and bonuses',
+               'Things for coins: an exchange at an NPC',
+               'Where every fish bites, with level, map and chance'],
     "3.65.0": ['Own specialist cards: looks, icons, effects and skills in your colour',
                'New effects out of pieces of others',
                'Your picture for the login, the loading screens and the portraits',

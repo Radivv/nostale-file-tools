@@ -50,6 +50,7 @@ from .gui_story import StoryMixin
 from .gui_events import EventsMixin
 from .gui_assistant import AssistantMixin
 from .gui_bigpics import BigPicsMixin
+from .gui_timespace import TimeSpaceMixin
 from .gui_balance import BalanceMixin
 from .gui_itemtree import ItemTreeMixin
 from .gui_mods import ModsMixin
@@ -199,7 +200,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")

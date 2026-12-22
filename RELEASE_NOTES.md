@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.66.0 (own time-spaces, titles, things for coins):
+
+* **Own time-space** – put rooms on a grid, open the ways between them, add monsters, a second wave, levers, dialogs, extra time and prizes. The result is a script for the `instances` folder of a NosCore server and the SQL for the stone that leads in. The program checks that every room can be reached. (Written after NosCore's own scripts; not yet run on a live server.)
+* **Own title** – name, colour, description and up to three bonuses, made from a title of the game.
+* **Things for coins** – an NPC that swaps items for coins, tokens or anything else.
+* **Where every fish bites** – all catches with level, maps, chance and price.
+
 New in 3.65.0 (own specialist cards, your login picture):
 
 * **Own specialist card** – made from any card of the game: own number and name, its looks in another colour (the skin stays), and copies of all its skills with icons and effects in the same colour.
