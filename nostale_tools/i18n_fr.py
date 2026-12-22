@@ -11464,3 +11464,43 @@ UI.update({'Light and dark colours change at once, without a new start.': 'Les c
                                                                               'fenêtre (vérifiez que rien de '
                                                                               "privé n'y figure)"})
 MSG.update({})
+
+UI.update({'3D map: music of the game while you walk.': 'Carte 3D : musique du jeu pendant la marche.',
+ '3D map: the walker casts the skills of every class and card - with the real effects and sounds of the game, by click or with the keys 1-9.': 'Carte '
+                                                                                                                                               '3D '
+                                                                                                                                               ': '
+                                                                                                                                               'le '
+                                                                                                                                               'personnage '
+                                                                                                                                               'lance '
+                                                                                                                                               'les '
+                                                                                                                                               'compétences '
+                                                                                                                                               'de '
+                                                                                                                                               'chaque '
+                                                                                                                                               'classe '
+                                                                                                                                               'et '
+                                                                                                                                               'carte '
+                                                                                                                                               '- '
+                                                                                                                                               'avec '
+                                                                                                                                               'les '
+                                                                                                                                               'vrais '
+                                                                                                                                               'effets '
+                                                                                                                                               'et '
+                                                                                                                                               'sons '
+                                                                                                                                               'du '
+                                                                                                                                               'jeu, '
+                                                                                                                                               "d'un "
+                                                                                                                                               'clic '
+                                                                                                                                               'ou '
+                                                                                                                                               'avec '
+                                                                                                                                               'les '
+                                                                                                                                               'touches '
+                                                                                                                                               '1-9.',
+ 'Click or 1-9: the walker casts it on the nearest monster, or in front of him.': 'Cliquez ou 1-9 : le '
+                                                                                  'personnage la lance sur '
+                                                                                  'le monstre le plus '
+                                                                                  'proche, ou devant lui.',
+ 'No music': 'Pas de musique',
+ 'Sounds of skills': 'Sons des compétences',
+ 'This skill has no effect picture.': "Cette compétence n'a pas d'image d'effet.",
+ 'Volume': 'Volume'})
+MSG.update({})

@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.52.0 (skills with effects and sounds on the 3D map):
+
+- **3D map, skills**: while you walk, a skill bar with the icons of the game shows the skills of every class and specialist card. Click one or press 1-9: the casting effect plays on the walker, the hit on the nearest monster (or in front of him), with the sounds of the game. Your own effects can be tried this way too.
+- **3D map, music**: pick a piece of music that plays while you walk; the one your server world gives to the map stands first.
+
 New in 3.51.0 (report a problem with a picture, colours change at once):
 
 - **Report a problem** (About page and Tools menu, also after an error): write what happened, add a picture of the window if you like (Windows), and the page on GitHub opens with the text in it. Nothing is sent by the program itself, and your user name is taken out of paths.

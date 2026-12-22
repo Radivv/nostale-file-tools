@@ -455,6 +455,8 @@ def map3d_test():
     ask("op", {"op": "undo", "map": 1})
     check("3D place and delete monsters", n1 == [n0[0] + got_["placed"], n0[1]] and got_["placed"] > 0 and n2[1] == n0[1] - 1 and
           have() == n0)
+    bar = json.loads(ask("skills/w65536"))
+    check("3D skill bar", isinstance(bar["skills"], list) and bar["owner"] in [o[0] for o in bar["owners"]] and isinstance(json.loads(ask("music")), list))
     check("3D find", any(r[0] == 1 for r in json.loads(ask("find/1"))))
     p0 = len(app._world()["portals"])
     done = json.loads(ask("op", {"op": "portal_new", "map": 1, "map1": 1, "x1": x, "y1": y, "x": x, "y": y, "both": 1}))

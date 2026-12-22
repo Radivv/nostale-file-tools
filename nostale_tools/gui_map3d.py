@@ -65,6 +65,8 @@ class Map3DMixin:
             return JSON, json.dumps(self._on_main(self.m3_scene), ensure_ascii=False).encode()
         if name == "rev":
             return JSON, json.dumps(self.m3_state()).encode()
+        if got := self.m3_walk_ask(name):
+            return got
         if name.startswith("models/"):
             keys = [int(k) for k in name[7:].split(",") if k]
             meta, data_ = self.m3_models(keys)

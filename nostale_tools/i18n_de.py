@@ -10603,3 +10603,40 @@ UI.update({'Light and dark colours change at once, without a new start.': 'Helle
                                                                               '(prüfe, ob etwas Privates '
                                                                               'darauf ist)'})
 MSG.update({})
+
+UI.update({'3D map: music of the game while you walk.': '3D-Karte: Musik des Spiels beim Gehen.',
+ '3D map: the walker casts the skills of every class and card - with the real effects and sounds of the game, by click or with the keys 1-9.': '3D-Karte: '
+                                                                                                                                               'Die '
+                                                                                                                                               'Figur '
+                                                                                                                                               'wirkt '
+                                                                                                                                               'die '
+                                                                                                                                               'Fertigkeiten '
+                                                                                                                                               'jeder '
+                                                                                                                                               'Klasse '
+                                                                                                                                               'und '
+                                                                                                                                               'Karte '
+                                                                                                                                               '- '
+                                                                                                                                               'mit '
+                                                                                                                                               'den '
+                                                                                                                                               'echten '
+                                                                                                                                               'Effekten '
+                                                                                                                                               'und '
+                                                                                                                                               'Klängen '
+                                                                                                                                               'des '
+                                                                                                                                               'Spiels, '
+                                                                                                                                               'per '
+                                                                                                                                               'Klick '
+                                                                                                                                               'oder '
+                                                                                                                                               'mit '
+                                                                                                                                               'den '
+                                                                                                                                               'Tasten '
+                                                                                                                                               '1-9.',
+ 'Click or 1-9: the walker casts it on the nearest monster, or in front of him.': 'Klicken oder 1-9: Die '
+                                                                                  'Figur wirkt sie auf das '
+                                                                                  'nächste Monster oder vor '
+                                                                                  'sich.',
+ 'No music': 'Keine Musik',
+ 'Sounds of skills': 'Klänge der Fertigkeiten',
+ 'This skill has no effect picture.': 'Diese Fertigkeit hat kein Effektbild.',
+ 'Volume': 'Lautstärke'})
+MSG.update({})

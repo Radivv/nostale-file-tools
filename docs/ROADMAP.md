@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.51.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.52.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -64,8 +64,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 35. ✅ **Zgłoszenie błędu ze zrzutem ekranu** (176), za zgodą i bez danych prywatnych.
 36. ✅ **Kolory bez restartu** (156): jasny i ciemny wygląd zmienia się od razu.
 37. ✅ **Drugie duże sprawdzanie**: wszystkie nowe okna i mapa 3D na wielu mapach, losowe zmiany i cofanie.
-38. **Efekty na mapie 3D**: postać idąca po mapie rzuca umiejętność i widać jej efekt.
-39. **Dźwięki i muzyka na mapie 3D**: przy chodzeniu gra muzyka mapy.
+38. ✅ **Efekty na mapie 3D**: postać idąca po mapie rzuca umiejętność i widać jej efekt.
+39. ✅ **Dźwięki i muzyka na mapie 3D**: przy chodzeniu gra muzyka mapy.
 40. **Wierzchowce i fryzury** w oknie wyglądu postaci (118, 120).
 41. **Kalendarz wydarzeń** na własny serwer (132).
 
@@ -346,6 +346,133 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 184. 🟡 Wspólna praca kilku osób nad jednym modem (synchronizacja zmian).
 185. 🔴 Podgląd gry na żywo: zmiana w programie → od razu widać w uruchomionej grze (prywatny serwer).
 186. 🟡 Asystent AI w programie: „zrób mi zestaw broni na poziom 50” (z Twoim kluczem).
+
+---
+
+## Etap 19 - mapa 3D: budowanie
+
+187. ⭐ Zestawy (dom z ogrodem, targ, obóz) do postawienia jednym kliknięciem.
+188. ⭐ Zapisanie fragmentu mapy i wklejenie go na innej.
+189. Płot, mur i droga rysowane linią.
+190. Malowanie podłoża na mapach gry.
+191. Cienie liczone same po przestawieniu domów.
+192. Zmiana pory roku całej mapy.
+193. Widok przed i po z suwakiem.
+194. Historia zmian mapy z powrotem do dowolnego kroku.
+195. Kilka map obok siebie (przejścia).
+196. 🔴 Woda i wodospady.
+197. Film z przelotu kamery.
+198. Wnętrza domów z mebli gry.
+199. Sprawdzanie mapy: dziury, wiszące obiekty, miejsca bez wyjścia.
+
+---
+
+## Etap 20 - życie na mapie
+
+200. ✅ ⭐ Umiejętności z efektami na mapie 3D.
+201. ✅ Muzyka i dźwięki przy chodzeniu.
+202. Potwory chodzą, gonią i atakują na próbę.
+203. Próbna walka.
+204. Rozmowa z NPC i sklep po kliknięciu.
+205. Quest na próbę bez gry.
+206. Jazda na wierzchowcu.
+207. Pogoda.
+
+---
+
+## Etap 21 - przedmioty
+
+208. ⭐ Przymierzalnia podczas edycji.
+209. Kreator zestawu na poziom.
+210. Wykres siły na tle innych.
+211. Wędkowanie, gotowanie, rzemiosło.
+212. Sklep za monety.
+213. 🔴 Bonusy zestawów i runy.
+214. Drzewko: z czego i do czego.
+
+---
+
+## Etap 22 - potwory i walka
+
+215. ⭐ Kreator rajdu.
+216. Kreator czasoprzestrzeni.
+217. Wyrównanie siły potworów na wszystkich poziomach.
+218. Drużyna przeciw bossowi.
+219. Tempo gry: godziny od 1 do 99.
+220. Drzewko umiejętności klasy.
+221. Kreator zwierzaka i partnera.
+
+---
+
+## Etap 23 - questy i fabuła
+
+222. ⭐ Tablica fabuły.
+223. Questy dzienne i tygodniowe.
+224. Edytor samouczka.
+225. Osiągnięcia i tytuły.
+226. Czy historię da się przejść do końca.
+227. Fabuła jako dokument.
+
+---
+
+## Etap 24 - grafika
+
+228. ⭐ Zmiana na jednej klatce przechodzi na pozostałe.
+229. Wierzchowce, fryzury, kolory włosów.
+230. Własne karty specjalisty z wyglądem i efektami.
+231. Okna gry z własnymi grafikami.
+232. Ekran logowania, ładowania, kursor.
+233. Motyw interfejsu jednym kliknięciem.
+234. Efekty z gotowych kawałków.
+235. 🔴 Lepsza jakość tekstur.
+236. Edycja modelu 3D w programie.
+
+---
+
+## Etap 25 - asystent AI (własny klucz)
+
+237. ⭐ Polecenia po polsku.
+238. Questy i dialogi.
+239. Tłumaczenie moda.
+240. Ikony z opisu.
+241. Dekorowanie mapy z opisu.
+242. Wyjaśnianie przedmiotów i efektów.
+
+---
+
+## Etap 26 - własny serwer
+
+243. ⭐ Kreator serwera od zera.
+244. Kalendarz wydarzeń.
+245. Doświadczenie, złoto i dropy suwakami.
+246. 🔴 Zmiana danych na działającym serwerze.
+247. Panel gracza i ranking.
+248. Mapa online.
+249. Paczki wydarzeń.
+250. Kopie bazy serwera.
+
+---
+
+## Etap 27 - paczki i gracze
+
+251. ⭐ Launcher dla graczy.
+252. Katalog modów w programie.
+253. Mody przełącznikami.
+254. Strona moda.
+255. Praca kilku osób.
+
+---
+
+## Etap 28 - wygoda
+
+256. ⭐ Jedna historia cofania.
+257. ⭐ Test w prawdziwej grze jednym przyciskiem.
+258. Tryb dla początkujących.
+259. Okna na drugi monitor.
+260. Szybsze duże mapy i galerie.
+261. Podgląd na telefonie.
+262. Nagrywanie czynności.
+263. Filmiki w instrukcji.
 
 ---
 

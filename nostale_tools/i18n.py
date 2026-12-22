@@ -9538,6 +9538,37 @@ PL.update({'Light and dark colours change at once, without a new start.': 'Jasne
                                                                               'nim nic prywatnego)'})
 MSG_PL.update({})
 
+PL.update({'3D map: music of the game while you walk.': 'Mapa 3D: muzyka gry podczas chodzenia.',
+ '3D map: the walker casts the skills of every class and card - with the real effects and sounds of the game, by click or with the keys 1-9.': 'Mapa '
+                                                                                                                                               '3D: '
+                                                                                                                                               'postać '
+                                                                                                                                               'rzuca '
+                                                                                                                                               'umiejętności '
+                                                                                                                                               'każdej '
+                                                                                                                                               'klasy '
+                                                                                                                                               'i '
+                                                                                                                                               'karty '
+                                                                                                                                               '- '
+                                                                                                                                               'z '
+                                                                                                                                               'prawdziwymi '
+                                                                                                                                               'efektami '
+                                                                                                                                               'i '
+                                                                                                                                               'dźwiękami '
+                                                                                                                                               'gry, '
+                                                                                                                                               'kliknięciem '
+                                                                                                                                               'albo '
+                                                                                                                                               'klawiszami '
+                                                                                                                                               '1-9.',
+ 'Click or 1-9: the walker casts it on the nearest monster, or in front of him.': 'Kliknij albo naciśnij '
+                                                                                  '1-9: postać rzuca ją na '
+                                                                                  'najbliższego potwora albo '
+                                                                                  'przed siebie.',
+ 'No music': 'Bez muzyki',
+ 'Sounds of skills': 'Dźwięki umiejętności',
+ 'This skill has no effect picture.': 'Ta umiejętność nie ma obrazka efektu.',
+ 'Volume': 'Głośność'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
