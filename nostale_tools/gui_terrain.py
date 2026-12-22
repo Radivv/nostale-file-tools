@@ -441,7 +441,7 @@ class TerrainMixin:
                           ("ponds", "Ponds", "1", None), ("roads", "Roads", T("Across"), [T(k) for k in terrain.ROADS]),
                           ("seed", "Number of the pattern", "1", None),
                           ("clean", "Take away the ground that is there now", True, bool)), "820x760")
-        win.file = None
+        win.file = win.relief = None
         cv = tk.Label(win.box, bg=G.FIELD)
         cv.pack()
         kinds, ways = {T(k): k for k in terrain.KINDS}, {T(k): k for k in terrain.ROADS}
@@ -451,7 +451,7 @@ class TerrainMixin:
             if None in num.values():
                 return None
             return terrain.Ground(*size, max(0, min(12, num["hills"])), max(4, min(200, num["wide"])), max(0, min(12, num["edge"])),
-                                  max(0, min(12, num["ponds"])), ways.get(win.v["roads"].get(), "None"), num["seed"])
+                                  max(0, min(12, num["ponds"])), ways.get(win.v["roads"].get(), "None"), num["seed"], win.relief)
 
         def picture():
             if win.file:
@@ -480,18 +480,32 @@ class TerrainMixin:
         def other():
             win.v["seed"].set(str(random.randrange(1, 100000)))
 
-        def choose(path=None):
+        def read(path):
             path = path or filedialog.askopenfilename(title=T("Picture"), filetypes=[("PNG / BMP", "*.png *.bmp")], parent=win)
             if not path:
-                return
+                return None
             with open(path, "rb") as f:
                 data = f.read()
             pic = bmp_rgba(data) if data[:2] == b"BM" else zlibnos.read_png(data)
             if not pic:
                 messagebox.showerror("Picture", "This picture cannot be read. Use a PNG or BMP file.", parent=win)
-                return
-            win.file = modelmake.fitting(*pic)
-            draw()
+                return None
+            return pic[:3]
+
+        def choose(path=None):
+            pic = read(path)
+            if pic:
+                win.file = modelmake.fitting(*pic)
+                draw()
+
+        def heights(path=None):
+            pic = read(path)
+            if pic:
+                win.relief = pic
+                win.v["edge"].set("0")
+                if self._num(win, "hills", 0, False) < 3:
+                    win.v["hills"].set("8")
+                draw()
 
         def put():
             g = ready()
@@ -513,6 +527,7 @@ class TerrainMixin:
         self.button(win.bar, "Own picture for the ground…", choose, "image", "Small.TButton").pack(side="left", padx=8)
         self.button(win.bar, "Put it on the map", put, "ok", "Accent.TButton").pack(side="right")
         self.button(win.bar, "Another one", other, None, "Small.TButton").pack(side="right", padx=8)
-        win.draw, win.put, win.choose, win.other = draw, put, choose, other
+        self.button(win.bar, "Heights from a picture…", heights, "maps", "Small.TButton").pack(side="left")
+        win.draw, win.put, win.choose, win.other, win.heights = draw, put, choose, other, heights
         draw()
         return win

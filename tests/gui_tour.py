@@ -483,6 +483,27 @@ def map3d_test():
     spin(lambda: app.guide_editor() is not None)
     check("3D opens the editor", app.guide_editor() is not None)
     app.guide_editor().destroy()
+    # a recipe names its NPC by the place in the list: deleting one in the 3D map and taking it back must keep that right
+    w = app._world()
+    w["recipes"].append(world.recipe(1, 1, [(2, 3)], at))
+    w["npcs"].append(world.npc(1, 12, 12, 301))
+    w["recipes"].append(world.recipe(1, 1, [(2, 3)], at + 1))
+    world.save(app.world_path(), w)
+    ask("op", {"op": "mark_gone", "map": 1, "mark": f"npcs:{at}"})
+    mid_way = [r["npc"] for r in app._world()["recipes"][-2:]]
+    ask("op", {"op": "undo", "map": 1})
+    check("3D recipes keep their NPC", mid_way == [None, at] and [r["npc"] for r in app._world()["recipes"][-2:]] == [at, at + 1])
+    ask("op", {"op": "world", "map": 1, "ids": [], "mark": f"npcs:{at}"})
+    spin(lambda: getattr(app, "world_win", None) is not None and app.world_win.winfo_exists() and
+         app.world_win.st["sel"] == ("npcs", at))
+    check("3D opens the NPC in the server world", app.world_win.st["sel"] == ("npcs", at))
+    ask("op", {"op": "mark", "map": 1, "mark": f"npcs:{at}", "x": 21, "y": 22})
+    check("the open window shows the move", app.world_win.W["npcs"][at]["x"] == 21)
+    app.world_win.st["dirty"] = True
+    check("unsaved work in it is safe", isinstance(ask("op", {"op": "mark", "map": 1, "mark": f"npcs:{at}", "x": 1, "y": 1}),
+                                                   Exception) and app._world()["npcs"][at]["x"] == 21)
+    app.world_win.destroy()
+    app.world_win = None
     check("3D no such map", isinstance(ask("op", {"op": "goto", "map": 1, "to": 99999}), Exception))
     ask("op", {"op": "goto", "map": 1, "to": 1})
 

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.46.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.47.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -58,6 +58,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 29. ✅ **Udekoruj jak inna mapa**: całe drzewa (pień z koroną), krzaki i drobiazgi z wybranej mapy rozrzucone po własnym terenie, obok dróg i nie w wodzie.
 30. ✅ **Całe drzewa w mapie 3D**: podwójne kliknięcie zaznacza pień razem z liśćmi, „Posadź więcej takich” sadzi kolejne.
 31. ✅ **Kształtowanie terenu na każdej mapie gry**: pędzel działa też na oryginalnych mapach; ścieżki leżące na ziemi idą za nią, inne mapy zostają bez zmian.
+32. ✅ **Sklep i dialog NPC wprost z mapy 3D**, teren z obrazka wysokości, naprawione przepisy NPC i otwarte okno świata serwera.
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 

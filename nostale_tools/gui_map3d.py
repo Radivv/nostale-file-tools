@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import threading
+import tkinter as tk
 import webbrowser
 from tkinter import messagebox
 from urllib.parse import unquote
@@ -216,9 +217,45 @@ class Map3DMixin:
         return new
 
     def _m3_world_put(self, w: dict) -> None:
+        self._m3_world_save(w)
+        self._m3_draw()
+
+    def _m3_world_save(self, w: dict) -> None:
+        """Write the server world; its own window, when open, shows the same afterwards and must not undo it on saving."""
+        win = getattr(self, "world_win", None)
+        try:
+            win = win if win is not None and win.winfo_exists() else None
+        except tk.TclError:
+            win = None
+        if win is not None and win.st["dirty"]:
+            raise ValueError(T("The window Server world has changes that are not saved. Save or close it first."))
         os.makedirs(os.path.dirname(self.world_path()), exist_ok=True)
         world.save(self.world_path(), w)
-        self._m3_draw()
+        if win is not None:
+            win.W.clear()
+            win.W.update(world.load(self.world_path()))
+            win.st["sel"] = None
+            win.load_map()
+
+    def world_show(self, mid: int, kind: str, i: int):
+        """The window of the server world with one thing on a map picked."""
+        win = getattr(self, "world_win", None)
+        try:
+            alive = win is not None and win.winfo_exists()
+        except tk.TclError:
+            alive = False
+        if not alive:
+            self.open_world()
+            if getattr(self, "world_win", None) is None:
+                return None
+            self.after(300, lambda: self.world_show(mid, kind, i))      # it draws its map a moment after it opens
+            return self.world_win
+        win.v_map.set(str(mid))
+        win.load_map()
+        if kind in ("portals", "monsters", "npcs") and 0 <= i < len(win.W[kind]):
+            win.pick(kind, i)
+        win.lift()
+        return win
 
     def _m3_marks_back(self, step: tuple) -> None:
         """Undo of placed or deleted monsters, NPCs and portals."""
@@ -227,9 +264,10 @@ class Map3DMixin:
         if what == "new":
             for o in objs:
                 if o in w[kind]:
-                    del w[kind][len(w[kind]) - 1 - w[kind][::-1].index(o)]
+                    world.take_out(w, kind, len(w[kind]) - 1 - w[kind][::-1].index(o))
         else:
-            w[kind] += objs
+            for i, (o, lost) in objs:
+                world.put_in(w, kind, i, o, lost)
         self._m3_world_put(w)
 
     def _m3_mark_name(self, kind: str, o: dict) -> str:
@@ -252,7 +290,7 @@ class Map3DMixin:
         o = w[kind][i]
         was = o["x"], o["y"]
         o["x"], o["y"] = max(0, x), max(0, y)
-        world.save(self.world_path(), w)
+        self._m3_world_save(w)
         self._m3_draw() if not getattr(self, "_m3_later", None) else None
         return was
 
@@ -306,9 +344,14 @@ class Map3DMixin:
             i = int(i or -1)
             if not w or kind not in ("portals", "monsters", "npcs") or not 0 <= i < len(w[kind]) or w[kind][i].get("map") != self.mp_id:
                 raise ValueError(T("The server world was changed in the meantime."))
-            moved.append((len(self.mp_undo), self.mp_id, "gone", kind, [w[kind].pop(i)]))
+            gone = world.take_out(w, kind, i)
             self._m3_world_put(w)
+            moved.append((len(self.mp_undo), self.mp_id, "gone", kind, [(i, gone)]))
             return dict(self.m3_state(), reload=True)
+        if op == "world":
+            kind, _, i = str(d.get("mark", "")).partition(":")
+            self.after(10, lambda: self.world_show(self.mp_id, kind, int(i or -1)))
+            return self.m3_state()
         if op == "goto":
             mid = int(num("to", 0, 1e6))
             if mid not in getattr(self, "mp_entries_stu", {}):

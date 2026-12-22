@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.47.0 (shops from the 3D map):
+
+- 3D map: a picked NPC has a button for its shop and dialog. The server world opens with that NPC.
+- Own ground: **Heights from a picture** (PNG or BMP) - white is high, black is low.
+- Fixed: deleting an NPC in the 3D map could give recipes to the wrong NPC. Fixed: an open *Server world* window and the 3D map now always show the same, and neither can undo the work of the other.
+
 New in 3.46.0 (hills on every map):
 
 - 3D map: **Shape the ground** works on every map of the game now. Raise a hill in NosVille, dig a hollow, smooth or level a place. The thin paths and patches on the ground follow it, trees (trunk and leaves together) and houses go with it, and the map gets its own copies of the ground models, so other maps that use the same ones stay as they are. Everything can be undone.

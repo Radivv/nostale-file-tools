@@ -9229,6 +9229,57 @@ PL.update({'Shape the ground of any map of the game in the 3D map, not only your
  'There is no ground here that can be shaped.': 'Nie ma tu ziemi, którą da się kształtować.'})
 MSG_PL.update({})
 
+PL.update({'It opens in the window of the program.': 'Otwiera się w oknie programu.',
+ 'Shop and dialog of an NPC straight from the 3D map: the server world opens with that NPC picked. Fixed: deleting an NPC in the 3D map mixed up which NPC has which recipe, and an open server world window could undo changes made in the 3D map.': 'Sklep '
+                                                                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                                                                      'dialog '
+                                                                                                                                                                                                                                                      'NPC '
+                                                                                                                                                                                                                                                      'prosto '
+                                                                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                                                                      'mapy '
+                                                                                                                                                                                                                                                      '3D: '
+                                                                                                                                                                                                                                                      'świat '
+                                                                                                                                                                                                                                                      'serwera '
+                                                                                                                                                                                                                                                      'otwiera '
+                                                                                                                                                                                                                                                      'się '
+                                                                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                                                                      'zaznaczonym '
+                                                                                                                                                                                                                                                      'NPC. '
+                                                                                                                                                                                                                                                      'Naprawione: '
+                                                                                                                                                                                                                                                      'usunięcie '
+                                                                                                                                                                                                                                                      'NPC '
+                                                                                                                                                                                                                                                      'w '
+                                                                                                                                                                                                                                                      'mapie '
+                                                                                                                                                                                                                                                      '3D '
+                                                                                                                                                                                                                                                      'myliło, '
+                                                                                                                                                                                                                                                      'który '
+                                                                                                                                                                                                                                                      'NPC '
+                                                                                                                                                                                                                                                      'ma '
+                                                                                                                                                                                                                                                      'który '
+                                                                                                                                                                                                                                                      'przepis, '
+                                                                                                                                                                                                                                                      'a '
+                                                                                                                                                                                                                                                      'otwarte '
+                                                                                                                                                                                                                                                      'okno '
+                                                                                                                                                                                                                                                      'świata '
+                                                                                                                                                                                                                                                      'serwera '
+                                                                                                                                                                                                                                                      'mogło '
+                                                                                                                                                                                                                                                      'cofnąć '
+                                                                                                                                                                                                                                                      'zmiany '
+                                                                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                                                                      'mapy '
+                                                                                                                                                                                                                                                      '3D.',
+ 'Shop, dialog…': 'Sklep, dialog…',
+ 'The window Server world has changes that are not saved. Save or close it first.': 'Okno Świat serwera ma '
+                                                                                    'niezapisane zmiany. '
+                                                                                    'Najpierw je zapisz albo '
+                                                                                    'zamknij.'})
+MSG_PL.update({})
+
+PL.update({'Heights from a picture…': 'Wysokości z obrazka…',
+ 'Own ground from a height picture: white is high, black is low.': 'Własny teren z obrazka wysokości: białe '
+                                                                   'jest wysoko, czarne nisko.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

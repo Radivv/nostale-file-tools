@@ -66,6 +66,32 @@ def set_shop(n: dict, items: list[int], menu_type: int = 0, shop_type: int = 0) 
                  "items": [int(v) for v in items]} if items else None
 
 
+def take_out(world: dict, kind: str, i: int) -> tuple[dict, list[int]]:
+    """Remove a portal, monster or NPC. Recipes name their NPC by its place in the list, so they are kept right.
+    Returns (the object, places of the recipes that lost their NPC) for put_in."""
+    o, lost = world[kind].pop(i), []
+    if kind == "npcs":
+        for at, r in enumerate(world.get("recipes", [])):
+            if r.get("npc") == i:
+                r["npc"] = None
+                lost.append(at)
+            elif r.get("npc") is not None and r["npc"] > i:
+                r["npc"] -= 1
+    return o, lost
+
+
+def put_in(world: dict, kind: str, i: int, o: dict, lost=()) -> None:
+    """The opposite of take_out."""
+    i = min(i, len(world[kind]))
+    world[kind].insert(i, o)
+    if kind == "npcs":
+        for at, r in enumerate(world.get("recipes", [])):
+            if r.get("npc") is not None and r["npc"] >= i:
+                r["npc"] += 1
+            elif at in lost and r.get("npc") is None:
+                r["npc"] = i
+
+
 def recipe(item, amount, ingredients: list[tuple[int, int]], npc_index=None) -> dict:
     """ingredients: (item number, amount). npc_index: position of the NPC in world["npcs"] that crafts it."""
     return {"item": int(item), "amount": int(amount), "npc": npc_index,

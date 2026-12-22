@@ -1069,13 +1069,7 @@ class ToolsMixin:
             if not st["sel"]:
                 return
             kind, i = st["sel"]
-            del W[kind][i]
-            if kind == "npcs":
-                for r in W["recipes"]:
-                    if r.get("npc") == i:
-                        r["npc"] = None
-                    elif r.get("npc") is not None and r["npc"] > i:
-                        r["npc"] -= 1
+            world.take_out(W, kind, i)
             st["sel"] = None
             touched()
             redraw()
@@ -1190,6 +1184,7 @@ class ToolsMixin:
                     W[k] = now[k]
             world.save(self.world_path(), W)
             st["dirty"] = False
+            self.m3_touch()
             redraw()
             self.status.set(f"Server world saved to {self.world_path()}")
 
@@ -1286,6 +1281,12 @@ class ToolsMixin:
         win.after(150, load_map)
         win.W, win.st, win.cv, win.v_tool, win.v_new, win.v_map = W, st, cv, v_tool, v_new, v_map
         win.load_map, win.down, win.drag, win.up, win.apply_form, win.fvars = load_map, down, drag, up, apply_form, fvars
+
+        def pick(kind, i):
+            st["sel"] = (kind, i)
+            redraw()
+            show_form()
+        win.pick = pick
         win.save, win.check, win.recipes, win.delete_sel, win.export = save, check, recipes, delete_sel, export
         self.world_win = win
 

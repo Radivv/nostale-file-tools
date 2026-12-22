@@ -115,14 +115,14 @@ class Surface:
 
 class Ground:
     def __init__(self, width: float, depth: float, hills: float = 1.0, wide: float = 16.0, edge: float = 2.5, ponds: int = 1,
-                 roads: str = "Across", seed: int = 1):
+                 roads: str = "Across", seed: int = 1, relief: tuple | None = None):
         self.w, self.d = float(width), float(depth)
         self.step = STEP
         while self.w * self.d / self.step ** 2 > 40000:
             self.step *= 2
         self.tile = max(TILE, self.step * 8)
         rnd = random.Random(seed)
-        self.seed, self.edge = seed, edge
+        self.seed, self.edge, self.hills, self.relief = seed, edge, hills, relief
         self.roads = self._roads(rnd, roads)
         self.ponds = self._ponds(rnd, ponds)
         self.nx, self.nz = math.ceil(self.w / self.step), math.ceil(self.d / self.step)
@@ -222,9 +222,20 @@ class Ground:
     def to_road(self, x: float, z: float) -> float:
         return min((math.dist((x, z), p) for line in self.roads for p in line), default=99.0)
 
+    def _gray(self, u: float, v: float) -> float:
+        """Brightness of the height picture at a place, 0 to 1, smooth between its points."""
+        w, h, px = self.relief
+        a, b = min(max(u * w - .5, 0), w - 1), min(max(v * h - .5, 0), h - 1)
+        i, j = int(a), int(b)
+        i2, j2, fa, fb = min(i + 1, w - 1), min(j + 1, h - 1), a - i, b - j
+        q = (lambda x, y: (px[(y * w + x) * 4] * 3 + px[(y * w + x) * 4 + 1] * 6 + px[(y * w + x) * 4 + 2]) / 2550)
+        return (q(i, j) * (1 - fa) + q(i2, j) * fa) * (1 - fb) + (q(i, j2) * (1 - fa) + q(i2, j2) * fa) * fb
+
     def _height(self, x: float, z: float, waves) -> float:
         v = sum(a * math.sin(f * (x * math.cos(t) + z * math.sin(t)) + p) * math.cos(f * (z * math.cos(t) - x * math.sin(t)) + q)
                 for a, p, q, f, t in waves)
+        if self.relief:
+            v = self.hills * self._gray(x / self.w, z / self.d)
         rim = min(x, z, self.w - x, self.d - z)
         near = min(1.0, .2 + self.to_road(x, z) / 8)
         v = v * near + max(0.0, 1 - rim / 6) ** 2 * self.edge * min(1.0, near * 1.2 - .1)

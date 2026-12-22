@@ -82,3 +82,9 @@ def test_what_is_below():
     assert s.under(2, 9, 2)[0] == 2 and s.under(2, 1, 2)[0] == 0 and s.under(2, 9, 2, but=(4, 7))[0] == 0
     h, t, part = s.under(9, 9, 9)
     assert abs(h - 4) < 1e-6 and abs(sum(part) - 1) < 1e-9 and s.under(50, 9, 50) is None
+
+
+def test_heights_from_a_picture():
+    px = b"".join(bytes((v, v, v, 255)) for _ in range(20) for v in (0, 0, 0, 0, 0, 255, 255, 255, 255, 255))
+    g = terrain.Ground(60, 60, 8, 16, 0, 0, "None", 1, (10, 20, px))
+    assert abs(g.at(10, 30)) < .01 and abs(g.at(50, 30) - 8 ) < .01 and 0 < g.at(30, 30) < 8

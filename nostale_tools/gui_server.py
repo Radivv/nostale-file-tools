@@ -140,6 +140,7 @@ class ServerMixin:
 
     def _world_saved(self, w: dict, text: str, win=None) -> None:
         world.save(self.world_path(), w)
+        self.m3_touch()
         self.status.set(text)
         if win is not None:
             win.out.configure(text=text, fg=G.GREEN)

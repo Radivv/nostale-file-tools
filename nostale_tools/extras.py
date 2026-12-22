@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.47.0": ['Shop and dialog of an NPC straight from the 3D map: the server world opens with that NPC picked. Fixed: deleting an NPC in the 3D map mixed up which NPC has which recipe, and an open server world window could undo changes made in the 3D map.',
+               'Own ground from a height picture: white is high, black is low.'],
     "3.46.0": ['Shape the ground of any map of the game in the 3D map, not only your own: paths and patches follow, trees and houses go up and down with it, and other maps stay as they are.'],
     "3.45.0": ['Double-click a tree in the 3D map to pick all of it, trunk and leaves, and plant more of it with a click - one, or a whole wood.'],
     "3.44.0": ['Decorate your own ground like a map you know: whole trees, bushes and flowers of that map are spread beside the roads, not in the water.'],
