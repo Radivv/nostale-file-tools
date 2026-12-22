@@ -9618,3 +9618,178 @@ UI.update({'Monsters and NPCs of the server world stand in the 3D map with their
                                                                                               'der 3D-Karte.',
  'Pictures of monsters': 'Bilder der Monster'})
 MSG.update({})
+
+UI.update({'A boss': 'Ein Boss',
+ 'A copy of a monster: five levels higher, with ten times the HP and its own name.': 'Eine Kopie eines '
+                                                                                     'Monsters: fünf Level '
+                                                                                     'höher, zehnmal so '
+                                                                                     'viele HP und ein '
+                                                                                     'eigener Name.',
+ 'A copy of a sword of your game with its own number and its own name in every language.': 'Eine Kopie eines '
+                                                                                           'Schwerts aus '
+                                                                                           'deinem Spiel mit '
+                                                                                           'eigener Nummer '
+                                                                                           'und eigenem '
+                                                                                           'Namen in jeder '
+                                                                                           'Sprache.',
+ 'A line in its drop list: the new sword with a chance of 25 %.': 'Eine Zeile in seiner Drop-Liste: das neue '
+                                                                  'Schwert mit 25 % Chance.',
+ 'A new sword': 'Ein neues Schwert',
+ 'A pack for friends': 'Ein Paket für Freunde',
+ 'A place on a map': 'Ein Platz auf einer Karte',
+ 'A small mod from zero to the pack for friends, made from your own game. Do it step by step and look at each thing in the program. Nothing is written into the game until you press Save, and you can take everything back.': 'Ein '
+                                                                                                                                                                                                                               'kleiner '
+                                                                                                                                                                                                                               'Mod '
+                                                                                                                                                                                                                               'von '
+                                                                                                                                                                                                                               'null '
+                                                                                                                                                                                                                               'bis '
+                                                                                                                                                                                                                               'zum '
+                                                                                                                                                                                                                               'Paket '
+                                                                                                                                                                                                                               'für '
+                                                                                                                                                                                                                               'Freunde, '
+                                                                                                                                                                                                                               'gemacht '
+                                                                                                                                                                                                                               'aus '
+                                                                                                                                                                                                                               'deinem '
+                                                                                                                                                                                                                               'eigenen '
+                                                                                                                                                                                                                               'Spiel. '
+                                                                                                                                                                                                                               'Geh '
+                                                                                                                                                                                                                               'Schritt '
+                                                                                                                                                                                                                               'für '
+                                                                                                                                                                                                                               'Schritt '
+                                                                                                                                                                                                                               'vor '
+                                                                                                                                                                                                                               'und '
+                                                                                                                                                                                                                               'sieh '
+                                                                                                                                                                                                                               'dir '
+                                                                                                                                                                                                                               'jede '
+                                                                                                                                                                                                                               'Sache '
+                                                                                                                                                                                                                               'im '
+                                                                                                                                                                                                                               'Programm '
+                                                                                                                                                                                                                               'an. '
+                                                                                                                                                                                                                               'Nichts '
+                                                                                                                                                                                                                               'kommt '
+                                                                                                                                                                                                                               'ins '
+                                                                                                                                                                                                                               'Spiel, '
+                                                                                                                                                                                                                               'bevor '
+                                                                                                                                                                                                                               'du '
+                                                                                                                                                                                                                               'Speichern '
+                                                                                                                                                                                                                               'drückst, '
+                                                                                                                                                                                                                               'und '
+                                                                                                                                                                                                                               'alles '
+                                                                                                                                                                                                                               'lässt '
+                                                                                                                                                                                                                               'sich '
+                                                                                                                                                                                                                               'zurücknehmen.',
+ 'All of it in one file. Others put it on with Apply mod pack.': 'Alles in einer Datei. Andere spielen sie '
+                                                                 'mit Mod-Paket anwenden ein.',
+ 'All steps at once': 'Alle Schritte auf einmal',
+ 'An example mod made from your own game, step by step: a sword with its own icon, a boss with its own colour that drops it, a place on a map and a pack for friends. One button takes it all back.': 'Ein '
+                                                                                                                                                                                                      'Beispiel-Mod '
+                                                                                                                                                                                                      'aus '
+                                                                                                                                                                                                      'deinem '
+                                                                                                                                                                                                      'eigenen '
+                                                                                                                                                                                                      'Spiel, '
+                                                                                                                                                                                                      'Schritt '
+                                                                                                                                                                                                      'für '
+                                                                                                                                                                                                      'Schritt: '
+                                                                                                                                                                                                      'ein '
+                                                                                                                                                                                                      'Schwert '
+                                                                                                                                                                                                      'mit '
+                                                                                                                                                                                                      'eigenem '
+                                                                                                                                                                                                      'Icon, '
+                                                                                                                                                                                                      'ein '
+                                                                                                                                                                                                      'Boss '
+                                                                                                                                                                                                      'in '
+                                                                                                                                                                                                      'eigener '
+                                                                                                                                                                                                      'Farbe, '
+                                                                                                                                                                                                      'der '
+                                                                                                                                                                                                      'es '
+                                                                                                                                                                                                      'fallen '
+                                                                                                                                                                                                      'lässt, '
+                                                                                                                                                                                                      'ein '
+                                                                                                                                                                                                      'Platz '
+                                                                                                                                                                                                      'auf '
+                                                                                                                                                                                                      'einer '
+                                                                                                                                                                                                      'Karte '
+                                                                                                                                                                                                      'und '
+                                                                                                                                                                                                      'ein '
+                                                                                                                                                                                                      'Paket '
+                                                                                                                                                                                                      'für '
+                                                                                                                                                                                                      'Freunde. '
+                                                                                                                                                                                                      'Ein '
+                                                                                                                                                                                                      'Knopf '
+                                                                                                                                                                                                      'nimmt '
+                                                                                                                                                                                                      'alles '
+                                                                                                                                                                                                      'zurück.',
+ 'Do the next step': 'Nächsten Schritt machen',
+ 'Example mod': 'Beispiel-Mod',
+ 'Half as much damage on top, and a higher price.': 'Anderthalbmal so viel Schaden und ein höherer Preis.',
+ 'Its own colour': 'Eine eigene Farbe',
+ 'Its own icon': 'Ein eigenes Icon',
+ 'Make an example mod…': 'Beispiel-Mod machen…',
+ 'No monster was found in the game files.': 'In den Spieldateien wurde kein Monster gefunden.',
+ 'No weapon was found in the game files.': 'In den Spieldateien wurde keine Waffe gefunden.',
+ 'Save or discard your own changes first, so that the example does not mix with them.': 'Speichere oder '
+                                                                                        'verwirf zuerst '
+                                                                                        'deine eigenen '
+                                                                                        'Änderungen, damit '
+                                                                                        'sich das Beispiel '
+                                                                                        'nicht mit ihnen '
+                                                                                        'mischt.',
+ 'Skipped: the pictures for it are not on this computer.': 'Übersprungen: die Bilder dafür sind nicht auf '
+                                                           'diesem Computer.',
+ 'Stronger than before': 'Stärker als vorher',
+ 'Take everything back': 'Alles zurücknehmen',
+ 'The boss drops the sword': 'Der Boss lässt das Schwert fallen',
+ 'The boss stands on map 1 of the server world. This part is for a server of your own.': 'Der Boss steht auf '
+                                                                                         'Karte 1 der '
+                                                                                         'Serverwelt. Dieser '
+                                                                                         'Teil ist für einen '
+                                                                                         'eigenen Server.',
+ 'The example is already saved in the game. Take it back under Tools → History of changes, or with Restore on the Home page.': 'Das '
+                                                                                                                               'Beispiel '
+                                                                                                                               'ist '
+                                                                                                                               'schon '
+                                                                                                                               'im '
+                                                                                                                               'Spiel '
+                                                                                                                               'gespeichert. '
+                                                                                                                               'Nimm '
+                                                                                                                               'es '
+                                                                                                                               'unter '
+                                                                                                                               'Werkzeuge '
+                                                                                                                               '→ '
+                                                                                                                               'Verlauf '
+                                                                                                                               'der '
+                                                                                                                               'Änderungen '
+                                                                                                                               'zurück '
+                                                                                                                               'oder '
+                                                                                                                               'mit '
+                                                                                                                               'Wiederherstellen '
+                                                                                                                               'auf '
+                                                                                                                               'der '
+                                                                                                                               'Startseite.',
+ 'The example was taken back.': 'Das Beispiel wurde zurückgenommen.',
+ 'The old icon in gold, added to the icon file as a new picture.': 'Das alte Icon in Gold, als neues Bild in '
+                                                                   'die Icon-Datei gelegt.',
+ 'The pictures of the monster in another colour, as a new look.': 'Die Bilder des Monsters in einer anderen '
+                                                                  'Farbe, als neues Aussehen.',
+ 'The window for the pack opens. Give it a name and choose where to keep it.': 'Das Fenster für das Paket '
+                                                                               'öffnet sich. Gib ihm einen '
+                                                                               'Namen und wähle, wo es '
+                                                                               'liegen soll.',
+ 'Yourself: Database → Items → Edit.': 'Selbst: Datenbank → Gegenstände → Bearbeiten.',
+ 'Yourself: Database → Items → New from this.': 'Selbst: Datenbank → Gegenstände → Neu aus diesem.',
+ 'Yourself: Database → Monsters → Edit → drop list.': 'Selbst: Datenbank → Monster → Bearbeiten → '
+                                                      'Drop-Liste.',
+ 'Yourself: Database → Monsters → New from this, then Edit.': 'Selbst: Datenbank → Monster → Neu aus diesem, '
+                                                              'dann Bearbeiten.',
+ 'Yourself: Gallery → icons → change the colours, or Tools → Icon from your own picture.': 'Selbst: Galerie '
+                                                                                           '→ Icons → Farben '
+                                                                                           'ändern, oder '
+                                                                                           'Werkzeuge → Icon '
+                                                                                           'aus eigenem '
+                                                                                           'Bild.',
+ 'Yourself: Home → Create mod pack.': 'Selbst: Start → Mod-Paket erstellen.',
+ 'Yourself: Maps → paint monsters, or drag them in the 3D map.': 'Selbst: Karten → Monster setzen, oder in '
+                                                                 'der 3D-Karte ziehen.',
+ 'Yourself: Tools → New look of a monster (other colours).': 'Selbst: Werkzeuge → Neues Aussehen eines '
+                                                             'Monsters (andere Farben).'})
+MSG.update({'Monster {} on map 1': 'Monster {} auf Karte 1', 'New look #{}': 'Neues Aussehen #{}'})

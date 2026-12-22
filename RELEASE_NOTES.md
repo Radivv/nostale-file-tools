@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.38.0 (an example mod to learn from):
+
+- Tools -> Make an example mod: a small mod from zero to the pack, made from your own game in eight steps: a sword, its own icon, better values, a boss, its own colour, the drop, a place on a map, the pack. After each step you can look at the result in the program, and every step says how to do the same yourself. One button takes everything back.
+
 New in 3.37.0 (monsters in the 3D map):
 
 - 3D map: every monster and NPC of the server world stands on the map with its animated picture and its name. Drag it by the name; switch the pictures off under Show.

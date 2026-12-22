@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.37.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.38.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -46,7 +46,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 17. ✅ **Duże sprawdzanie losowymi testami**: paczki modów, edycja map i rekordów na prawdziwych plikach, wszystko co wyjdzie naprawione.
 18. ✅ **Malowanie i świat serwera w mapie 3D**: pędzel pól do chodzenia, przeciąganie portali, potworów i NPC.
 19. ✅ **Potwory w mapie 3D**: potwory i NPC świata serwera stoją na mapie ze swoimi ruchomymi obrazkami.
-20. **Przykładowy mod do nauki** (165) i ruchome obrazki w instrukcji (163).
+20. ✅ **Przykładowy mod do nauki** (165): osiem kroków od miecza do paczki, z Twojej własnej gry, z cofaniem jednym przyciskiem.
+21. Ruchome obrazki w instrukcji (163).
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 
@@ -288,7 +289,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 162. ✅ 🟢 Podpowiedź przy każdym polu edytora: co to robi w grze.
 163. 🟢 Krótkie GIF-y w instrukcji przy każdym zadaniu.
 164. ✅ 🟢 Instrukcja po niemiecku i francusku.
-165. 🟢 Przykładowy mod „od zera do serwera” jako paczka do nauki (bez plików gry).
+165. ✅ 🟢 Przykładowy mod „od zera do serwera” jako paczka do nauki (bez plików gry).
 166. ✅ 🟢 FAQ - najczęstsze pytania.
 167. ✅ 🟢 Przewodnik w programie: „pokaż mi, jak zrobić nowy przedmiot” krok po kroku na żywo.
 168. ✅ 🟢 Słownik pojęć (vnum, BCard, sprite, NStu ...) prostymi słowami.

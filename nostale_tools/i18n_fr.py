@@ -10403,3 +10403,183 @@ UI.update({'Monsters and NPCs of the server world stand in the 3D map with their
                                                                                               'animées.',
  'Pictures of monsters': 'Images des monstres'})
 MSG.update({})
+
+UI.update({'A boss': 'Un boss',
+ 'A copy of a monster: five levels higher, with ten times the HP and its own name.': "Une copie d'un monstre "
+                                                                                     ': cinq niveaux de '
+                                                                                     'plus, dix fois plus de '
+                                                                                     'PV et son propre nom.',
+ 'A copy of a sword of your game with its own number and its own name in every language.': "Une copie d'une "
+                                                                                           'épée de votre '
+                                                                                           'jeu, avec son '
+                                                                                           'propre numéro et '
+                                                                                           'son propre nom '
+                                                                                           'dans chaque '
+                                                                                           'langue.',
+ 'A line in its drop list: the new sword with a chance of 25 %.': 'Une ligne dans sa liste de drops : la '
+                                                                  'nouvelle épée avec 25 % de chance.',
+ 'A new sword': 'Une nouvelle épée',
+ 'A pack for friends': 'Un pack pour les amis',
+ 'A place on a map': 'Une place sur une carte',
+ 'A small mod from zero to the pack for friends, made from your own game. Do it step by step and look at each thing in the program. Nothing is written into the game until you press Save, and you can take everything back.': 'Un '
+                                                                                                                                                                                                                               'petit '
+                                                                                                                                                                                                                               'mod '
+                                                                                                                                                                                                                               'de '
+                                                                                                                                                                                                                               'zéro '
+                                                                                                                                                                                                                               "jusqu'au "
+                                                                                                                                                                                                                               'pack '
+                                                                                                                                                                                                                               'pour '
+                                                                                                                                                                                                                               'les '
+                                                                                                                                                                                                                               'amis, '
+                                                                                                                                                                                                                               'fait '
+                                                                                                                                                                                                                               'à '
+                                                                                                                                                                                                                               'partir '
+                                                                                                                                                                                                                               'de '
+                                                                                                                                                                                                                               'votre '
+                                                                                                                                                                                                                               'propre '
+                                                                                                                                                                                                                               'jeu. '
+                                                                                                                                                                                                                               'Avancez '
+                                                                                                                                                                                                                               'pas '
+                                                                                                                                                                                                                               'à '
+                                                                                                                                                                                                                               'pas '
+                                                                                                                                                                                                                               'et '
+                                                                                                                                                                                                                               'regardez '
+                                                                                                                                                                                                                               'chaque '
+                                                                                                                                                                                                                               'chose '
+                                                                                                                                                                                                                               'dans '
+                                                                                                                                                                                                                               'le '
+                                                                                                                                                                                                                               'programme. '
+                                                                                                                                                                                                                               'Rien '
+                                                                                                                                                                                                                               "n'est "
+                                                                                                                                                                                                                               'écrit '
+                                                                                                                                                                                                                               'dans '
+                                                                                                                                                                                                                               'le '
+                                                                                                                                                                                                                               'jeu '
+                                                                                                                                                                                                                               'avant '
+                                                                                                                                                                                                                               'Enregistrer, '
+                                                                                                                                                                                                                               'et '
+                                                                                                                                                                                                                               'vous '
+                                                                                                                                                                                                                               'pouvez '
+                                                                                                                                                                                                                               'tout '
+                                                                                                                                                                                                                               'annuler.',
+ 'All of it in one file. Others put it on with Apply mod pack.': 'Tout dans un seul fichier. Les autres '
+                                                                 "l'installent avec Appliquer un pack.",
+ 'All steps at once': "Toutes les étapes d'un coup",
+ 'An example mod made from your own game, step by step: a sword with its own icon, a boss with its own colour that drops it, a place on a map and a pack for friends. One button takes it all back.': 'Un '
+                                                                                                                                                                                                      'mod '
+                                                                                                                                                                                                      "d'exemple "
+                                                                                                                                                                                                      'fait '
+                                                                                                                                                                                                      'à '
+                                                                                                                                                                                                      'partir '
+                                                                                                                                                                                                      'de '
+                                                                                                                                                                                                      'votre '
+                                                                                                                                                                                                      'propre '
+                                                                                                                                                                                                      'jeu, '
+                                                                                                                                                                                                      'pas '
+                                                                                                                                                                                                      'à '
+                                                                                                                                                                                                      'pas '
+                                                                                                                                                                                                      ': '
+                                                                                                                                                                                                      'une '
+                                                                                                                                                                                                      'épée '
+                                                                                                                                                                                                      'avec '
+                                                                                                                                                                                                      'sa '
+                                                                                                                                                                                                      'propre '
+                                                                                                                                                                                                      'icône, '
+                                                                                                                                                                                                      'un '
+                                                                                                                                                                                                      'boss '
+                                                                                                                                                                                                      "d'une "
+                                                                                                                                                                                                      'autre '
+                                                                                                                                                                                                      'couleur '
+                                                                                                                                                                                                      'qui '
+                                                                                                                                                                                                      'la '
+                                                                                                                                                                                                      'laisse '
+                                                                                                                                                                                                      'tomber, '
+                                                                                                                                                                                                      'une '
+                                                                                                                                                                                                      'place '
+                                                                                                                                                                                                      'sur '
+                                                                                                                                                                                                      'une '
+                                                                                                                                                                                                      'carte '
+                                                                                                                                                                                                      'et '
+                                                                                                                                                                                                      'un '
+                                                                                                                                                                                                      'pack '
+                                                                                                                                                                                                      'pour '
+                                                                                                                                                                                                      'les '
+                                                                                                                                                                                                      'amis. '
+                                                                                                                                                                                                      'Un '
+                                                                                                                                                                                                      'bouton '
+                                                                                                                                                                                                      'annule '
+                                                                                                                                                                                                      'tout.',
+ 'Do the next step': "Faire l'étape suivante",
+ 'Example mod': "Mod d'exemple",
+ 'Half as much damage on top, and a higher price.': 'Une fois et demie les dégâts et un prix plus élevé.',
+ 'Its own colour': 'Sa propre couleur',
+ 'Its own icon': 'Sa propre icône',
+ 'Make an example mod…': "Faire un mod d'exemple…",
+ 'No monster was found in the game files.': 'Aucun monstre trouvé dans les fichiers du jeu.',
+ 'No weapon was found in the game files.': 'Aucune arme trouvée dans les fichiers du jeu.',
+ 'Save or discard your own changes first, so that the example does not mix with them.': 'Enregistrez ou '
+                                                                                        "annulez d'abord vos "
+                                                                                        'propres '
+                                                                                        'changements, pour '
+                                                                                        "que l'exemple ne "
+                                                                                        "s'y mélange pas.",
+ 'Skipped: the pictures for it are not on this computer.': 'Passé : les images nécessaires ne sont pas sur '
+                                                           'cet ordinateur.',
+ 'Stronger than before': "Plus forte qu'avant",
+ 'Take everything back': 'Tout annuler',
+ 'The boss drops the sword': "Le boss laisse tomber l'épée",
+ 'The boss stands on map 1 of the server world. This part is for a server of your own.': 'Le boss se tient '
+                                                                                         'sur la carte 1 du '
+                                                                                         'monde du serveur. '
+                                                                                         'Cette partie est '
+                                                                                         'pour votre propre '
+                                                                                         'serveur.',
+ 'The example is already saved in the game. Take it back under Tools → History of changes, or with Restore on the Home page.': "L'exemple "
+                                                                                                                               'est '
+                                                                                                                               'déjà '
+                                                                                                                               'enregistré '
+                                                                                                                               'dans '
+                                                                                                                               'le '
+                                                                                                                               'jeu. '
+                                                                                                                               'Annulez-le '
+                                                                                                                               'sous '
+                                                                                                                               'Outils '
+                                                                                                                               '→ '
+                                                                                                                               'Historique '
+                                                                                                                               'des '
+                                                                                                                               'changements, '
+                                                                                                                               'ou '
+                                                                                                                               'avec '
+                                                                                                                               'Restaurer '
+                                                                                                                               'sur '
+                                                                                                                               'la '
+                                                                                                                               'page '
+                                                                                                                               "d'accueil.",
+ 'The example was taken back.': "L'exemple a été annulé.",
+ 'The old icon in gold, added to the icon file as a new picture.': "L'ancienne icône en doré, ajoutée au "
+                                                                   "fichier d'icônes comme nouvelle image.",
+ 'The pictures of the monster in another colour, as a new look.': 'Les images du monstre dans une autre '
+                                                                  'couleur, comme nouvelle apparence.',
+ 'The window for the pack opens. Give it a name and choose where to keep it.': "La fenêtre du pack s'ouvre. "
+                                                                               'Donnez-lui un nom et '
+                                                                               'choisissez où le garder.',
+ 'Yourself: Database → Items → Edit.': 'Vous-même : Base de données → Objets → Modifier.',
+ 'Yourself: Database → Items → New from this.': 'Vous-même : Base de données → Objets → Nouveau à partir de '
+                                                'celui-ci.',
+ 'Yourself: Database → Monsters → Edit → drop list.': 'Vous-même : Base de données → Monstres → Modifier → '
+                                                      'liste des drops.',
+ 'Yourself: Database → Monsters → New from this, then Edit.': 'Vous-même : Base de données → Monstres → '
+                                                              'Nouveau à partir de celui-ci, puis Modifier.',
+ 'Yourself: Gallery → icons → change the colours, or Tools → Icon from your own picture.': 'Vous-même : '
+                                                                                           'Galerie → icônes '
+                                                                                           '→ changer les '
+                                                                                           'couleurs, ou '
+                                                                                           'Outils → Icône à '
+                                                                                           'partir de votre '
+                                                                                           'image.',
+ 'Yourself: Home → Create mod pack.': 'Vous-même : Accueil → Créer un pack.',
+ 'Yourself: Maps → paint monsters, or drag them in the 3D map.': 'Vous-même : Cartes → placer des monstres, '
+                                                                 'ou les déplacer dans la carte 3D.',
+ 'Yourself: Tools → New look of a monster (other colours).': "Vous-même : Outils → Nouvelle apparence d'un "
+                                                             'monstre (autres couleurs).'})
+MSG.update({'Monster {} on map 1': 'Monstre {} sur la carte 1', 'New look #{}': 'Nouvelle apparence #{}'})

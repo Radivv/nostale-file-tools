@@ -8641,6 +8641,160 @@ PL.update({'Monsters and NPCs of the server world stand in the 3D map with their
  'Pictures of monsters': 'Obrazki potworów'})
 MSG_PL.update({})
 
+PL.update({'A boss': 'Boss',
+ 'A copy of a monster: five levels higher, with ten times the HP and its own name.': 'Kopia potwora: pięć '
+                                                                                     'poziomów wyżej, '
+                                                                                     'dziesięć razy więcej '
+                                                                                     'HP i własna nazwa.',
+ 'A copy of a sword of your game with its own number and its own name in every language.': 'Kopia miecza z '
+                                                                                           'Twojej gry, z '
+                                                                                           'własnym numerem '
+                                                                                           'i własną nazwą w '
+                                                                                           'każdym języku.',
+ 'A line in its drop list: the new sword with a chance of 25 %.': 'Linijka na jego liście dropów: nowy miecz '
+                                                                  'z szansą 25 %.',
+ 'A new sword': 'Nowy miecz',
+ 'A pack for friends': 'Paczka dla znajomych',
+ 'A place on a map': 'Miejsce na mapie',
+ 'A small mod from zero to the pack for friends, made from your own game. Do it step by step and look at each thing in the program. Nothing is written into the game until you press Save, and you can take everything back.': 'Mały '
+                                                                                                                                                                                                                               'mod '
+                                                                                                                                                                                                                               'od '
+                                                                                                                                                                                                                               'zera '
+                                                                                                                                                                                                                               'do '
+                                                                                                                                                                                                                               'paczki '
+                                                                                                                                                                                                                               'dla '
+                                                                                                                                                                                                                               'znajomych, '
+                                                                                                                                                                                                                               'zrobiony '
+                                                                                                                                                                                                                               'z '
+                                                                                                                                                                                                                               'Twojej '
+                                                                                                                                                                                                                               'własnej '
+                                                                                                                                                                                                                               'gry. '
+                                                                                                                                                                                                                               'Rób '
+                                                                                                                                                                                                                               'go '
+                                                                                                                                                                                                                               'krok '
+                                                                                                                                                                                                                               'po '
+                                                                                                                                                                                                                               'kroku '
+                                                                                                                                                                                                                               'i '
+                                                                                                                                                                                                                               'oglądaj '
+                                                                                                                                                                                                                               'każdą '
+                                                                                                                                                                                                                               'rzecz '
+                                                                                                                                                                                                                               'w '
+                                                                                                                                                                                                                               'programie. '
+                                                                                                                                                                                                                               'Nic '
+                                                                                                                                                                                                                               'nie '
+                                                                                                                                                                                                                               'trafia '
+                                                                                                                                                                                                                               'do '
+                                                                                                                                                                                                                               'gry, '
+                                                                                                                                                                                                                               'dopóki '
+                                                                                                                                                                                                                               'nie '
+                                                                                                                                                                                                                               'naciśniesz '
+                                                                                                                                                                                                                               'Zapisz, '
+                                                                                                                                                                                                                               'i '
+                                                                                                                                                                                                                               'wszystko '
+                                                                                                                                                                                                                               'możesz '
+                                                                                                                                                                                                                               'cofnąć.',
+ 'All of it in one file. Others put it on with Apply mod pack.': 'Wszystko w jednym pliku. Inni wgrywają go '
+                                                                 'przez Wgraj paczkę moda.',
+ 'All steps at once': 'Wszystkie kroki naraz',
+ 'An example mod made from your own game, step by step: a sword with its own icon, a boss with its own colour that drops it, a place on a map and a pack for friends. One button takes it all back.': 'Przykładowy '
+                                                                                                                                                                                                      'mod '
+                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                      'Twojej '
+                                                                                                                                                                                                      'własnej '
+                                                                                                                                                                                                      'gry, '
+                                                                                                                                                                                                      'krok '
+                                                                                                                                                                                                      'po '
+                                                                                                                                                                                                      'kroku: '
+                                                                                                                                                                                                      'miecz '
+                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                      'własną '
+                                                                                                                                                                                                      'ikoną, '
+                                                                                                                                                                                                      'boss '
+                                                                                                                                                                                                      'w '
+                                                                                                                                                                                                      'innym '
+                                                                                                                                                                                                      'kolorze, '
+                                                                                                                                                                                                      'z '
+                                                                                                                                                                                                      'którego '
+                                                                                                                                                                                                      'wypada, '
+                                                                                                                                                                                                      'miejsce '
+                                                                                                                                                                                                      'na '
+                                                                                                                                                                                                      'mapie '
+                                                                                                                                                                                                      'i '
+                                                                                                                                                                                                      'paczka '
+                                                                                                                                                                                                      'dla '
+                                                                                                                                                                                                      'znajomych. '
+                                                                                                                                                                                                      'Jeden '
+                                                                                                                                                                                                      'przycisk '
+                                                                                                                                                                                                      'cofa '
+                                                                                                                                                                                                      'wszystko.',
+ 'Do the next step': 'Zrób następny krok',
+ 'Example mod': 'Przykładowy mod',
+ 'Half as much damage on top, and a higher price.': 'O połowę większe obrażenia i wyższa cena.',
+ 'Its own colour': 'Własny kolor',
+ 'Its own icon': 'Własna ikona',
+ 'Make an example mod…': 'Zrób przykładowy mod…',
+ 'No monster was found in the game files.': 'W plikach gry nie znaleziono żadnego potwora.',
+ 'No weapon was found in the game files.': 'W plikach gry nie znaleziono żadnej broni.',
+ 'Save or discard your own changes first, so that the example does not mix with them.': 'Najpierw zapisz '
+                                                                                        'albo odrzuć swoje '
+                                                                                        'zmiany, żeby '
+                                                                                        'przykład się z nimi '
+                                                                                        'nie wymieszał.',
+ 'Skipped: the pictures for it are not on this computer.': 'Pominięte: na tym komputerze nie ma obrazków do '
+                                                           'tego.',
+ 'Stronger than before': 'Mocniejszy niż wcześniej',
+ 'Take everything back': 'Cofnij wszystko',
+ 'The boss drops the sword': 'Miecz wypada z bossa',
+ 'The boss stands on map 1 of the server world. This part is for a server of your own.': 'Boss stoi na mapie '
+                                                                                         '1 świata serwera. '
+                                                                                         'Ta część jest dla '
+                                                                                         'własnego serwera.',
+ 'The example is already saved in the game. Take it back under Tools → History of changes, or with Restore on the Home page.': 'Przykład '
+                                                                                                                               'jest '
+                                                                                                                               'już '
+                                                                                                                               'zapisany '
+                                                                                                                               'w '
+                                                                                                                               'grze. '
+                                                                                                                               'Cofniesz '
+                                                                                                                               'go '
+                                                                                                                               'w '
+                                                                                                                               'Narzędzia '
+                                                                                                                               '→ '
+                                                                                                                               'Historia '
+                                                                                                                               'zmian '
+                                                                                                                               'albo '
+                                                                                                                               'przyciskiem '
+                                                                                                                               'przywracania '
+                                                                                                                               'na '
+                                                                                                                               'stronie '
+                                                                                                                               'Start.',
+ 'The example was taken back.': 'Przykład cofnięty.',
+ 'The old icon in gold, added to the icon file as a new picture.': 'Stara ikona w złotym kolorze, dodana do '
+                                                                   'pliku ikon jako nowy obrazek.',
+ 'The pictures of the monster in another colour, as a new look.': 'Obrazki potwora w innym kolorze, jako '
+                                                                  'nowy wygląd.',
+ 'The window for the pack opens. Give it a name and choose where to keep it.': 'Otwiera się okno paczki. '
+                                                                               'Nadaj jej nazwę i wybierz, '
+                                                                               'gdzie ją zapisać.',
+ 'Yourself: Database → Items → Edit.': 'Samemu: Baza danych → Przedmioty → Edytuj.',
+ 'Yourself: Database → Items → New from this.': 'Samemu: Baza danych → Przedmioty → Nowy z tego.',
+ 'Yourself: Database → Monsters → Edit → drop list.': 'Samemu: Baza danych → Potwory → Edytuj → lista '
+                                                      'dropów.',
+ 'Yourself: Database → Monsters → New from this, then Edit.': 'Samemu: Baza danych → Potwory → Nowy z tego, '
+                                                              'potem Edytuj.',
+ 'Yourself: Gallery → icons → change the colours, or Tools → Icon from your own picture.': 'Samemu: Galeria '
+                                                                                           '→ ikony → zmiana '
+                                                                                           'kolorów, albo '
+                                                                                           'Narzędzia → '
+                                                                                           'Ikona z własnego '
+                                                                                           'obrazka.',
+ 'Yourself: Home → Create mod pack.': 'Samemu: Start → Utwórz paczkę moda.',
+ 'Yourself: Maps → paint monsters, or drag them in the 3D map.': 'Samemu: Mapy → stawianie potworów, albo '
+                                                                 'przeciąganie ich w mapie 3D.',
+ 'Yourself: Tools → New look of a monster (other colours).': 'Samemu: Narzędzia → Nowy wygląd potwora (inne '
+                                                             'kolory).'})
+MSG_PL.update({'Monster {} on map 1': 'Potwór {} na mapie 1', 'New look #{}': 'Nowy wygląd #{}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

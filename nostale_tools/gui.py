@@ -43,6 +43,7 @@ from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_comfort import ComfortMixin
 from .gui_update import UpdateMixin
+from .gui_example import ExampleMixin
 from .gui_help import HelpMixin
 from .gui_ownmodel import OwnModelMixin
 from .gui_looks import LooksMixin
@@ -177,7 +178,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -735,7 +736,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         n = sum(d["n"] for d in self.dirty.values())
         files = ", ".join(os.path.basename(p) for p in self.dirty)
         if len(files) > 34:
-            files = f"{len(self.dirty)} files"
+            files = M(f"{len(self.dirty)} files")
         self.dirty_lbl.configure(text=M(f"✎  {n} unsaved change{'s' if n > 1 else ''} · {files}"))
         if len(self.dirty) == 1:
             self.btn_save_as.pack(side="right", padx=4, pady=3)
@@ -971,7 +972,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         else:
             size = sum(len(e.data) for e in self.ex_entries)
             self.chip(self.ex_chips, "text archive", GREEN).pack(side="left", padx=3)
-        self.chip(self.ex_chips, f"{len(self.ex_entries)} files").pack(side="left", padx=3)
+        self.chip(self.ex_chips, M(f"{len(self.ex_entries)} files")).pack(side="left", padx=3)
         self.chip(self.ex_chips, human(size)).pack(side="left", padx=3)
         self.ex_changed = self.changed_since_backup(self.ex_path, self.ex_kind, self.ex_entries)
         if self.ex_changed:
@@ -2655,7 +2656,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
             n += 1
             if n >= 20000:
                 break
-        self.db_count.configure(text=f"{n:,} of {len(rows):,}")
+        self.db_count.configure(text=f"{n:,} / {len(rows):,}")
         self.db_mark_mine()
         self.tab_changed()
 

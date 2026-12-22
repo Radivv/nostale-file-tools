@@ -15,6 +15,7 @@ a stary plik zostaje obok jako `.bak`.
    w Panelu sterowania) albo samo **NosTaleFileTools.exe** (bez instalacji - po prostu uruchamiasz).
 3. Przy pierwszym starcie program pokaże cztery kroki na start. Potem **Pokaż mi, jak…** prowadzi przez całe zadanie: złota
    ramka pokazuje, który przycisk nacisnąć.
+   **Zrób przykładowy mod…** (menu Narzędzia) robi z Twojej gry mały mod w ośmiu krokach: miecz, ikona, boss, drop, mapa, paczka. Wszystko cofa jeden przycisk.
 
 Nowa wersja: na stronie **O programie** pojawi się przycisk z numerem wersji. Jedno kliknięcie pobiera ją
 i podmienia program sam (przed tym zapisz zmiany).

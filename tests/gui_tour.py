@@ -25,6 +25,7 @@ import webbrowser  # noqa: E402
 from tkinter import colorchooser, filedialog, messagebox, simpledialog  # noqa: E402
 
 from nostale_tools import i18n  # noqa: E402
+from nostale_tools import gameedit  # noqa: E402
 
 no_words: dict[str, int] = {}
 
@@ -209,6 +210,15 @@ def safety_tests():
         app.discard_all()
         spin(seconds=0.5)
     check("discard leaves nothing", not app.dirty and not app.pending)
+    win = step("example mod", app.open_example)
+    if win:
+        step("example steps", win.rest)
+        sword, boss = app.example["item"], app.example["monster"]
+        _, dat = app.dat_file(app.kind_file("monster"))
+        check("example: the boss drops the sword", gameedit.get_drops(dat, boss)[0][0] == sword)
+        step("example back", win.undo)
+        check("example leaves nothing", not app.dirty and str(boss) not in app.dat_file(app.kind_file("monster"))[1].index)
+        close_all()
     # a change in the database and a hand edit of the same file do not overwrite each other
     path, dat = app.dat_file("Item.dat")
     dat.set(2, "VNUM", 3, 4321)
