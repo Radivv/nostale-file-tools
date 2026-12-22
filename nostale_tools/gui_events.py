@@ -25,7 +25,8 @@ G = _Theme()
 
 
 class EventsMixin:
-    EVENT_TOOLS = [("Calendar of events…", "open_events"), ("A raid step by step…", "open_raid_maker")]
+    EVENT_TOOLS = [("Calendar of events…", "open_events"), ("A raid step by step…", "open_raid_maker"), ("How long from level 1 to 99…", "open_growth"),
+                   ("Save and try it in the game", "play_test"), ("Try it in the game with another client…", "play_test_other")]
 
     # ------------------------------------------------------------------ 132: calendar
     def event_words(self, e: dict) -> str:
@@ -333,3 +334,106 @@ class EventsMixin:
         self.button(win.bar, "3D map", self.open_map3d, "items", "Small.TButton").pack(side="right", padx=8)
         win.go, win.fields = go, fields
         return win
+
+    # ------------------------------------------------------------------ how fast players grow
+    def open_growth(self):
+        if not self._need_db():
+            return None
+        from . import calc
+        classes = [T(x) for x in calc.CLASSES.values()]
+        win = self._form("How long from level 1 to 99", "Hours of plain hunting for every level: a player with the best plain weapon of his level fights the usual "
+                         "monsters that pay best. Quests, groups, skills and upgrades are left out, so real players are faster; use it to compare rates and to "
+                         "find levels where they get stuck.",
+                         (("cls", "Class", classes[1], classes), ("rate", "XP rate of the server ×", 1, None), ("pause", "Seconds between two monsters", 4, None)), "980x720")
+        cv = tk.Canvas(win.box, bg=G.PANEL, highlightthickness=0, height=300)
+        cv.pack(fill="both", expand=True)
+        say = tk.Label(win.box, bg=G.BG, fg=G.DIM, font=(G.UI, 9), anchor="w", text="")
+        say.pack(fill="x", pady=6)
+        st = {"rows": [], "job": None, "all": list(self._all_shown("monster").values())}
+
+        def draw(*_):
+            cv.delete("all")
+            rows, w, h = st["rows"], max(cv.winfo_width(), 600), max(cv.winfo_height(), 240)
+            top = max((r["hours"] for r in rows), default=0)
+            if not top:
+                return
+            import math
+            f = lambda x: math.log1p(x * 60) / math.log1p(top * 60)  # noqa: E731  minutes, because the last levels take a thousand times longer
+            bw = (w - 60) / len(rows)
+            for t in (1 / 60, 1, 10, 100, 1000, 10000):
+                if t <= top:
+                    y = h - 26 - f(t) * (h - 50)
+                    cv.create_line(48, y, w - 8, y, fill=G.LINE)
+                    cv.create_text(44, y, anchor="e", text="1 min" if t < 1 else f"{t:g} h", fill=G.DIM, font=(G.UI, 8))
+            for i, r in enumerate(rows):
+                x, y = 52 + i * bw, h - 26 - f(r["hours"]) * (h - 50)
+                b = cv.create_rectangle(x, y, x + max(1, bw - 1), h - 26, fill=G.ACCENT, outline="")
+                cv.tag_bind(b, "<Enter>", lambda _e, r=r: say.configure(fg=G.TEXT, text=M(
+                    f"Level {r['level']}: {r['need']:,} XP, best from monsters of level {r['from']} ({r['xp_hour']:,} XP per hour), {r['hours']:.1f} hours")))
+                if r["level"] % 10 == 0 or r["level"] == 1:
+                    cv.create_text(x + bw / 2, h - 14, text=str(r["level"]), fill=G.DIM, font=(G.UI, 8))
+
+        def run(*_):
+            st["job"] = None
+            rate, pause = self._num(win, "rate", 1, whole=False), self._num(win, "pause", 4, whole=False)
+            if None in (rate, pause) or rate <= 0:
+                return None
+            cls = classes.index(win.v["cls"].get())
+            base = lambda lv: calc.base_attack(cls, lv)  # noqa: E731
+
+            def gear(lv):
+                h = self.m3_hero(cls, lv)
+                return h["min"] - base(lv), h["max"] - base(lv)
+            st["rows"] = calc.growth(cls, st["all"], gear, rate, max(0, pause))
+            total = [sum(r["hours"] for r in st["rows"][:n]) for n in (30, 60, 80, 98)]
+            slow = max(range(10, 79), key=lambda i: st["rows"][i]["hours"] / max(1e-6, st["rows"][i - 1]["hours"]))
+            win.out.configure(fg=G.TEXT, text=M(f"To level 30: {total[0]:,.0f} h  ·  to 60: {total[1]:,.0f} h  ·  to 80: {total[2]:,.0f} h  ·  to 99: {total[3]:,.0f} h")
+                              + "\n" + M(f"The largest jump before level 80: level {slow + 1}."))
+            draw()
+            return st["rows"]
+
+        def later(*_):
+            if st["job"]:
+                win.after_cancel(st["job"])
+            st["job"] = win.after(300, run)
+        for x in win.v.values():
+            x.trace_add("write", later)
+        cv.bind("<Configure>", draw)
+        win.after(50, run)
+        win.run, win.st = run, st
+        return win
+
+    # ------------------------------------------------------------------ trying it in the game
+    def play_test(self, exe: str | None = None) -> bool:
+        """Save everything and start the client the user chose once. The program does not touch the running game."""
+        s = self.settings()
+        exe = exe or s.get("game_exe")
+        if not exe or not os.path.isfile(exe):
+            messagebox.showinfo("Try it in the game", "Choose the program that starts the client of your own server (usually an .exe beside the folder NostaleData). "
+                                "It is asked only once.\n\nThe official game is started by its own launcher, which puts its own files back - so this is for private servers.")
+            exe = filedialog.askopenfilename(title=T("The program that starts the game"), initialdir=os.path.dirname(self.game_dir.get().rstrip("/\\")),
+                                             filetypes=[("EXE", "*.exe"), ("*", "*")])
+            if not exe:
+                return False
+        s["game_exe"] = exe
+        self.settings_save()
+        if self.dirty:
+            if not messagebox.askyesno("Try it in the game", f"Save {len(self.dirty)} changed files and start the game?"):
+                return False
+            self.save_all()
+            if self.dirty:                                   # something could not be written, for example because the game is open
+                return False
+        import subprocess
+        if getattr(self, "_testing", False):
+            return True
+        try:
+            subprocess.Popen([exe], cwd=os.path.dirname(exe), close_fds=True)
+        except OSError as e:
+            messagebox.showerror("Try it in the game", f"{e}")
+            return False
+        self.status.set(M(f"{os.path.basename(exe)} is starting"))
+        return True
+
+    def play_test_other(self) -> bool:
+        self.settings().pop("game_exe", None)
+        return self.play_test()

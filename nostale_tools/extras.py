@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.58.0": ['How long from level 1 to 99: hours per level for every class, with the XP rate of your server.',
+               'Save and try it in the game: one entry in the Tools menu saves everything and starts the client of your own server.'],
     "3.57.0": ['3D map: paint the ground with every ground of the game - snow onto a meadow, a path of sand, a field.',
                '3D map: look for mistakes (things that hang in the air, places nobody can reach) and go back to any step.'],
     "3.56.0": ['Story board: all quests of the game as cards on one large sheet, with arrows for what follows. Drag an arrow to another card to change the line; the texts of the NPCs are beside it.',

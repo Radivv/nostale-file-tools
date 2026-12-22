@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.58.0 (how long from level 1 to 99, save and try it in the game):
+
+- **How long from level 1 to 99** (Tools -> Server): a chart with the hours of plain hunting for every level and class, with the XP your monsters give now and the rate of your server. It shows where players get stuck. XP and HP per level come from NosCore.Algorithm (MIT).
+- **Save and try it in the game**: choose the client of your own server once; from then on one entry saves all changes and starts it.
+- 3D map: the fights use the real HP of every class and level; the steps in "What I did" are in your language; painted grounds lie in the order you painted them.
+
 New in 3.57.0 (paint the ground, look for mistakes, go back to any step):
 
 - **3D map, paint the ground**: choose one of the grounds of this map or of any other map and paint it with a brush. It becomes a thin sheet that follows hills and has an uneven edge like the paths of the game, and it repeats as finely as on the map it comes from.

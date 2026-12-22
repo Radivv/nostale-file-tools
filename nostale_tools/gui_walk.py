@@ -131,7 +131,7 @@ class WalkMixin:
         name = self.name_fn("item") if self.db else (lambda v: "")
         return {"min": base + (w.get("damage_min") or 0), "max": base + (w.get("damage_max") or 0), "kind": {"melee": 0, "ranged": 1, "magic": 2}[
             calc.ATTACK[cls]], "guard": [int(a.get(k) or 0) for k in ("close_defence", "distance_defence", "magic_defence")],
-            "hp": round((180 + level * 38 + level * level * .9) * (1.25 if cls in (1, 4) else .8 if cls == 3 else 1)),
+            "hp": calc.hp(cls, level),
             "weapon": (name(w["vnum"]) or f"#{w['vnum']}") if w else ""}
 
     @staticmethod

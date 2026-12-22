@@ -111,3 +111,48 @@ def skill_table(cls: int, level: int, weapon_min: int, weapon_max: int, bonus: i
         b = estimate(cls, level, weapon_min + bonus, weapon_max + bonus, m)
         out.append((m, a["hits"], b["hits"], b["hit_min"], b["hit_max"]))
     return out
+
+
+# XP and HP per level, ported from NosCore.Algorithm (MIT, ExperienceService and HpService).
+def level_xp() -> list[int]:
+    """XP needed from level 1 to 2, 2 to 3 ... 99."""
+    v, x, k = [540, 960], [300], 1.0
+    for i in range(1, MAX_LEVEL):
+        if i > 1:
+            v.append(v[-1] + 420 + 120 * (i - 1))
+        k = {14: 2.0, 39: 19 / 3, 59: 70 / 3, 79: 5000.0, 82: 9000.0, 84: 13000.0, 96: 15000.0}.get(i, k)
+        x.append(round(x[-1] + (k * v[i - 1] if i < 79 else k * (i + 2) ** 2)))
+    return x
+
+
+def hp(cls: int, level: int) -> int:
+    n = level + int((level - 1) * {1: 8, 2: 3, 4: 5}.get(cls, 0) / 10)
+    return int(.5 * n * n + 15.5 * n + 205)
+
+
+def growth(cls: int, monsters: list[dict], gear, rate: float = 1.0, pause: float = 4.0, hits: float = 1.0) -> list[dict]:
+    """How long every level takes when a player fights the usual monsters that pay best for him.
+    monsters: shown values; gear(level) -> (damage min, damage max). [{level, need, from, xp_hour, hours}]"""
+    by: dict[int, list] = {}
+    for m in monsters:
+        if m.get("xp", 0) > 0 and m.get("hp", 0) > 0 and not m.get("boss") and m.get("race_type") != 8:
+            by.setdefault(int(m["level"]), []).append(m)
+    usual = {}
+    for lv, ms in by.items():
+        if len(ms) >= 2:
+            usual[lv] = {k: sorted(x.get(k, 0) for x in ms)[len(ms) // 2] for k in ("xp", "hp", "close_defence", "distance_defence", "magic_defence")}
+    out = []
+    for lv, need in enumerate(level_xp(), 1):
+        lo, hi = gear(lv)
+        best = None
+        for ml in range(max(1, lv - 8), lv + 6):
+            m = usual.get(ml)
+            if not m:
+                continue
+            e = estimate(cls, lv, lo, hi, m)
+            got = m["xp"] * rate * 3600 / (e["hits"] / max(.05, hits) + pause)
+            if best is None or got > best[0]:
+                best = got, ml
+        out.append({"level": lv, "need": need, "from": best[1] if best else 0, "xp_hour": round(best[0]) if best else 0,
+                    "hours": need / best[0] if best else 0.0})
+    return out
