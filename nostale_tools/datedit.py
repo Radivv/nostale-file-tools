@@ -208,6 +208,8 @@ def plain(text: str, encoding: str) -> str:
 
 
 class LangFile:
+    start = 0                                                # members of a team give new texts numbers of their own range
+
     def __init__(self, data: bytes, encoding: str = "cp1252") -> None:
         self.lines = data.decode("latin-1").split(SEP)
         self.encoding = encoding
@@ -264,4 +266,7 @@ class LangFile:
 
     def next_key(self) -> int:
         nums = [int(m.group(1)) for k in self.index if (m := re.fullmatch(r"zts(\d+)e", k))]
+        own = [n for n in nums if LangFile.start <= n < LangFile.start + 2500] if LangFile.start else []
+        if LangFile.start and max(own, default=0) + 1 < LangFile.start + 2500:
+            return max(own, default=LangFile.start - 1) + 1
         return max(nums, default=0) + 1

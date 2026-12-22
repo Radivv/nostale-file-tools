@@ -12263,6 +12263,133 @@ MSG_PL.update({'Collect: {}': 'Zbieraj: {}',
                                                                 'Naciśnij Zapisz.',
  '{} records changed': 'Zmienione rekordy: {}'})
 
+PL.update({'Choose a folder all of you see (Google Drive, Dropbox, OneDrive or a network folder). Everybody puts the own changes there and takes those of the others. Only when two people changed the same thing, you decide. Everybody needs the same game version.': 'Wybierz '
+                                                                                                                                                                                                                                                              'folder, '
+                                                                                                                                                                                                                                                              'który '
+                                                                                                                                                                                                                                                              'wszyscy '
+                                                                                                                                                                                                                                                              'widzicie '
+                                                                                                                                                                                                                                                              '(Dysk '
+                                                                                                                                                                                                                                                              'Google, '
+                                                                                                                                                                                                                                                              'Dropbox, '
+                                                                                                                                                                                                                                                              'OneDrive '
+                                                                                                                                                                                                                                                              'albo '
+                                                                                                                                                                                                                                                              'folder '
+                                                                                                                                                                                                                                                              'sieciowy). '
+                                                                                                                                                                                                                                                              'Każdy '
+                                                                                                                                                                                                                                                              'wkłada '
+                                                                                                                                                                                                                                                              'tam '
+                                                                                                                                                                                                                                                              'swoje '
+                                                                                                                                                                                                                                                              'zmiany '
+                                                                                                                                                                                                                                                              'i '
+                                                                                                                                                                                                                                                              'bierze '
+                                                                                                                                                                                                                                                              'zmiany '
+                                                                                                                                                                                                                                                              'innych. '
+                                                                                                                                                                                                                                                              'Decydujesz '
+                                                                                                                                                                                                                                                              'tylko '
+                                                                                                                                                                                                                                                              'wtedy, '
+                                                                                                                                                                                                                                                              'gdy '
+                                                                                                                                                                                                                                                              'dwie '
+                                                                                                                                                                                                                                                              'osoby '
+                                                                                                                                                                                                                                                              'zmieniły '
+                                                                                                                                                                                                                                                              'to '
+                                                                                                                                                                                                                                                              'samo. '
+                                                                                                                                                                                                                                                              'Wszyscy '
+                                                                                                                                                                                                                                                              'muszą '
+                                                                                                                                                                                                                                                              'mieć '
+                                                                                                                                                                                                                                                              'tę '
+                                                                                                                                                                                                                                                              'samą '
+                                                                                                                                                                                                                                                              'wersję '
+                                                                                                                                                                                                                                                              'gry.',
+ 'Collecting my changes…': 'Zbieram moje zmiany…',
+ 'Comparing with the others…': 'Porównuję z innymi…',
+ 'Forget where my windows stood': 'Zapomnij, gdzie stały moje okna',
+ 'Look what is new first.': 'Najpierw sprawdź, co nowego.',
+ 'My database on the phone': 'Moja baza na telefonie',
+ 'My database on the phone (QR code)…': 'Moja baza na telefonie (kod QR)…',
+ 'My name': 'Moje imię',
+ 'My new things get numbers from (each a different one, e.g. 20000, 21000)': 'Moje nowe rzeczy mają numery '
+                                                                             'od (każdy inny, np. 20000, '
+                                                                             '21000)',
+ 'Nobody else has put anything there yet.': 'Nikt inny nic tam jeszcze nie włożył.',
+ 'Nothing new.': 'Nic nowego.',
+ 'Put my changes there': 'Włóż tam moje zmiany',
+ 'Put them in': 'Wstaw je',
+ 'Putting the changes in…': 'Wstawiam zmiany…',
+ 'Scan the code with the camera of a phone in the same Wi-Fi. It shows the items and monsters as they are in the program now, saved or not. Windows may ask whether the program may use the network - allow private networks. It ends when you close this window.': 'Zeskanuj '
+                                                                                                                                                                                                                                                                    'kod '
+                                                                                                                                                                                                                                                                    'aparatem '
+                                                                                                                                                                                                                                                                    'telefonu '
+                                                                                                                                                                                                                                                                    'w '
+                                                                                                                                                                                                                                                                    'tej '
+                                                                                                                                                                                                                                                                    'samej '
+                                                                                                                                                                                                                                                                    'sieci '
+                                                                                                                                                                                                                                                                    'Wi-Fi. '
+                                                                                                                                                                                                                                                                    'Zobaczysz '
+                                                                                                                                                                                                                                                                    'przedmioty '
+                                                                                                                                                                                                                                                                    'i '
+                                                                                                                                                                                                                                                                    'potwory '
+                                                                                                                                                                                                                                                                    'takie, '
+                                                                                                                                                                                                                                                                    'jakie '
+                                                                                                                                                                                                                                                                    'są '
+                                                                                                                                                                                                                                                                    'teraz '
+                                                                                                                                                                                                                                                                    'w '
+                                                                                                                                                                                                                                                                    'programie, '
+                                                                                                                                                                                                                                                                    'zapisane '
+                                                                                                                                                                                                                                                                    'czy '
+                                                                                                                                                                                                                                                                    'nie. '
+                                                                                                                                                                                                                                                                    'Windows '
+                                                                                                                                                                                                                                                                    'może '
+                                                                                                                                                                                                                                                                    'zapytać, '
+                                                                                                                                                                                                                                                                    'czy '
+                                                                                                                                                                                                                                                                    'program '
+                                                                                                                                                                                                                                                                    'może '
+                                                                                                                                                                                                                                                                    'używać '
+                                                                                                                                                                                                                                                                    'sieci '
+                                                                                                                                                                                                                                                                    '- '
+                                                                                                                                                                                                                                                                    'zezwól '
+                                                                                                                                                                                                                                                                    'dla '
+                                                                                                                                                                                                                                                                    'sieci '
+                                                                                                                                                                                                                                                                    'prywatnych. '
+                                                                                                                                                                                                                                                                    'Koniec '
+                                                                                                                                                                                                                                                                    'następuje '
+                                                                                                                                                                                                                                                                    'po '
+                                                                                                                                                                                                                                                                    'zamknięciu '
+                                                                                                                                                                                                                                                                    'tego '
+                                                                                                                                                                                                                                                                    'okna.',
+ 'Several people on one mod': 'Kilka osób przy jednym modzie',
+ 'Several people on one mod (shared folder)…': 'Kilka osób przy jednym modzie (wspólny folder)…',
+ 'Several people on one mod through a shared folder; you only decide about real clashes': 'Kilka osób przy '
+                                                                                          'jednym modzie '
+                                                                                          'przez wspólny '
+                                                                                          'folder; '
+                                                                                          'decydujesz tylko '
+                                                                                          'o prawdziwych '
+                                                                                          'konfliktach',
+ 'Shared folder': 'Wspólny folder',
+ 'Shared folder…': 'Wspólny folder…',
+ 'Show my latest changes': 'Pokaż moje najnowsze zmiany',
+ 'Somebody is looking at it.': 'Ktoś to teraz ogląda.',
+ 'The first number has to lie between 1000 and 31000.': 'Pierwszy numer musi być między 1000 a 31000.',
+ 'This computer is in no network, so a phone cannot reach it.': 'Ten komputer nie jest w żadnej sieci, więc '
+                                                                'telefon go nie zobaczy.',
+ 'Type your name and choose the shared folder first.': 'Najpierw wpisz imię i wybierz wspólny folder.',
+ 'What is new from the others?': 'Co nowego u innych?',
+ 'Windows open in their usual places again.': 'Okna znowu otwierają się w zwykłych miejscach.',
+ 'Windows open where you left them, on the second monitor too': 'Okna otwierają się tam, gdzie je '
+                                                                'zostawiłeś, także na drugim monitorze',
+ 'Your database on the phone with a QR code, unsaved changes included': 'Twoja baza na telefonie przez kod '
+                                                                        'QR, także z niezapisanymi zmianami',
+ 'line': 'linia',
+ 'mine': 'moje',
+ 'who': 'kto'})
+MSG_PL.update({'{} changes are in the shared folder now.': 'Zmiany we wspólnym folderze: {}.',
+ '{} changes of the others are in your game files.': 'Zmiany innych w Twoich plikach gry: {}.',
+ '{} new changes, {} of them you changed as well. Double-click those to keep yours.': 'Nowe zmiany: {}, w '
+                                                                                      'tym takie, które też '
+                                                                                      'zmieniłeś: {}. '
+                                                                                      'Kliknij je dwa razy, '
+                                                                                      'żeby zostawić swoje.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

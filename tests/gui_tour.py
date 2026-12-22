@@ -781,6 +781,31 @@ def event_pack_test():
     win.destroy()
 
 
+def team_test():
+    """My changes into a shared folder, the phone page, and a window that comes back where it was."""
+    from nostale_tools import datedit, gui_stage10
+    folder = tempfile.mkdtemp()
+    win = app.open_team()
+    win.v["me"].set("Ania")
+    win.v["folder"].set(folder)
+    win.v["from"].set("20000")
+    if not app.dirty and win.give():
+        spin(lambda: not win.st["busy"])
+        check("my pack is there", os.listdir(folder) == ["Ania.ntmod"])
+        win.ask()
+        spin(lambda: not win.st["busy"])
+        check("nobody else", win.st["look"]["packs"] == {})
+    app.settings()["team_from"] = 20000
+    check("numbers of my own", app._next_free("item") == 20000 and datedit.LangFile.start == 120000)
+    app.settings()["team_from"] = ""
+    check("the usual numbers again", app._next_free("item") < 20000 and not datedit.LangFile.start)
+    win.destroy()
+    win = app.open_phone("127.0.0.1")
+    check("the phone page", win.show.url.startswith("http://127.0.0.1:"))
+    win.destroy()
+    check("on the second monitor", gui_stage10.on_screen(2000, 10, (0, 0, 3840, 1080)) and not gui_stage10.on_screen(2000, 10, (0, 0, 1920, 1080)))
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -1191,6 +1216,7 @@ step("help", help_test) if len(sys.argv) <= 2 else None
 step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)
+step("team", team_test)
 step("event pack", event_pack_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:

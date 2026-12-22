@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.68.0 (team work, phone, windows that stay):
+
+* **Several people on one mod** – everybody puts the own changes into a shared folder (Google Drive, Dropbox, OneDrive, network) and takes those of the others. You are only asked where two people changed the same thing. Everybody can have a range of numbers of their own, so two new items never clash.
+* **My database on the phone** – a QR code for a phone in the same Wi-Fi; it shows unsaved changes too. Read only, behind an address nobody can guess, and gone when the window closes.
+* **Windows stay where you put them** – size and place are remembered, on a second monitor too.
+
 New in 3.67.0 (events in one go, ranking page):
 
 * **A whole event in one go** – Christmas, Halloween, Easter, summer or your server's birthday: a coin of its own, monsters that drop it, an NPC who swaps coins for things, a title in the colour of the event and an entry in the calendar. One click ends it.

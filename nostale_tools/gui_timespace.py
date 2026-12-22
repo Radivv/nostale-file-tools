@@ -340,7 +340,7 @@ class TimeSpaceMixin:
         """A new title. bonuses: (type, variant, number as the file keeps it), three at most."""
         path, dat = self.dat_file(self.kind_file("item"))
         used = set(map(int, dat.vnums()))
-        new = next((n for n in range(max(t for t in self.titles() if t < 32000) + 1, 32000) if n not in used), None) or self._next_free("item")
+        new = self.team_ranges() and self._next_free("item") or next((n for n in range(max(t for t in self.titles() if t < 32000) + 1, 32000) if n not in used), None) or self._next_free("item")
         snap = self.snap_record("item", new)
         self.copy_record("item", like, new, rename=lambda _lc, _old: name)
         for c, x in zip((2, 4, 5), color):

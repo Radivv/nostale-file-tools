@@ -52,6 +52,7 @@ from .gui_assistant import AssistantMixin
 from .gui_bigpics import BigPicsMixin
 from .gui_timespace import TimeSpaceMixin
 from .gui_stage9 import Stage9Mixin
+from .gui_stage10 import Stage10Mixin
 from .gui_balance import BalanceMixin
 from .gui_itemtree import ItemTreeMixin
 from .gui_mods import ModsMixin
@@ -201,7 +202,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, AssistantMixin, Stage10Mixin, Stage9Mixin, TimeSpaceMixin, BigPicsMixin, OwnSpMixin, PetsMixin, StepsMixin, BalanceMixin, ServerKitMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -3177,7 +3178,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Mod
         self._editor = win
         tk.Label(win, text=f"New {kind} - a copy of #{vnum}", bg=BG, fg=ACCENT, font=(UI, 13, "bold")).grid(
             row=0, column=0, columnspan=2, sticky="w", padx=18, pady=(14, 8))
-        v_num = tk.StringVar(value=str(max(dat.vnums()) + 1))
+        v_num = tk.StringVar(value=str(self._next_free(kind)))
         v_name = tk.StringVar(value=((lf0.get(name_key) if lf0 else "") + " (new)").strip())
         for r, (label, var, w) in enumerate((("Number (vnum)", v_num, 10), ("Name", v_name, 40)), start=1):
             tk.Label(win, text=label, bg=BG, fg=DIM, font=(UI, 9)).grid(row=r, column=0, sticky="w", padx=18, pady=4)

@@ -43,6 +43,7 @@ class ToolsMixin:
         win = tk.Toplevel(self, bg=G.BG)
         win.title(T(title))
         win.geometry(self.z_size(size))
+        self.window_place(win, title, self.z_size(size))
         self._tool_win = win
         return win
 

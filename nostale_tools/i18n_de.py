@@ -13447,3 +13447,132 @@ MSG.update({'Collect: {}': 'Sammle: {}',
  '{} is over: {} monsters drop no coins any more. Press Save.': '{} ist vorbei: {} Monster geben keine '
                                                                 'Münzen mehr. Drücke Speichern.',
  '{} records changed': '{} Einträge geändert'})
+
+UI.update({'Choose a folder all of you see (Google Drive, Dropbox, OneDrive or a network folder). Everybody puts the own changes there and takes those of the others. Only when two people changed the same thing, you decide. Everybody needs the same game version.': 'Wähle '
+                                                                                                                                                                                                                                                              'einen '
+                                                                                                                                                                                                                                                              'Ordner, '
+                                                                                                                                                                                                                                                              'den '
+                                                                                                                                                                                                                                                              'alle '
+                                                                                                                                                                                                                                                              'sehen '
+                                                                                                                                                                                                                                                              '(Google '
+                                                                                                                                                                                                                                                              'Drive, '
+                                                                                                                                                                                                                                                              'Dropbox, '
+                                                                                                                                                                                                                                                              'OneDrive '
+                                                                                                                                                                                                                                                              'oder '
+                                                                                                                                                                                                                                                              'ein '
+                                                                                                                                                                                                                                                              'Netzwerkordner). '
+                                                                                                                                                                                                                                                              'Jeder '
+                                                                                                                                                                                                                                                              'legt '
+                                                                                                                                                                                                                                                              'seine '
+                                                                                                                                                                                                                                                              'Änderungen '
+                                                                                                                                                                                                                                                              'hinein '
+                                                                                                                                                                                                                                                              'und '
+                                                                                                                                                                                                                                                              'holt '
+                                                                                                                                                                                                                                                              'die '
+                                                                                                                                                                                                                                                              'der '
+                                                                                                                                                                                                                                                              'anderen. '
+                                                                                                                                                                                                                                                              'Nur '
+                                                                                                                                                                                                                                                              'wenn '
+                                                                                                                                                                                                                                                              'zwei '
+                                                                                                                                                                                                                                                              'dasselbe '
+                                                                                                                                                                                                                                                              'geändert '
+                                                                                                                                                                                                                                                              'haben, '
+                                                                                                                                                                                                                                                              'entscheidest '
+                                                                                                                                                                                                                                                              'du. '
+                                                                                                                                                                                                                                                              'Alle '
+                                                                                                                                                                                                                                                              'brauchen '
+                                                                                                                                                                                                                                                              'dieselbe '
+                                                                                                                                                                                                                                                              'Spielversion.',
+ 'Collecting my changes…': 'Meine Änderungen werden gesammelt…',
+ 'Comparing with the others…': 'Vergleich mit den anderen…',
+ 'Forget where my windows stood': 'Vergessen, wo meine Fenster standen',
+ 'Look what is new first.': 'Sieh zuerst nach, was neu ist.',
+ 'My database on the phone': 'Meine Datenbank auf dem Handy',
+ 'My database on the phone (QR code)…': 'Meine Datenbank auf dem Handy (QR-Code)…',
+ 'My name': 'Mein Name',
+ 'My new things get numbers from (each a different one, e.g. 20000, 21000)': 'Meine neuen Dinge bekommen '
+                                                                             'Nummern ab (jeder andere, z. '
+                                                                             'B. 20000, 21000)',
+ 'Nobody else has put anything there yet.': 'Noch niemand anders hat etwas hineingelegt.',
+ 'Nothing new.': 'Nichts Neues.',
+ 'Put my changes there': 'Meine Änderungen hineinlegen',
+ 'Put them in': 'Einsetzen',
+ 'Putting the changes in…': 'Änderungen werden eingesetzt…',
+ 'Scan the code with the camera of a phone in the same Wi-Fi. It shows the items and monsters as they are in the program now, saved or not. Windows may ask whether the program may use the network - allow private networks. It ends when you close this window.': 'Scanne '
+                                                                                                                                                                                                                                                                    'den '
+                                                                                                                                                                                                                                                                    'Code '
+                                                                                                                                                                                                                                                                    'mit '
+                                                                                                                                                                                                                                                                    'der '
+                                                                                                                                                                                                                                                                    'Kamera '
+                                                                                                                                                                                                                                                                    'eines '
+                                                                                                                                                                                                                                                                    'Handys '
+                                                                                                                                                                                                                                                                    'im '
+                                                                                                                                                                                                                                                                    'selben '
+                                                                                                                                                                                                                                                                    'WLAN. '
+                                                                                                                                                                                                                                                                    'Es '
+                                                                                                                                                                                                                                                                    'zeigt '
+                                                                                                                                                                                                                                                                    'Gegenstände '
+                                                                                                                                                                                                                                                                    'und '
+                                                                                                                                                                                                                                                                    'Monster '
+                                                                                                                                                                                                                                                                    'so, '
+                                                                                                                                                                                                                                                                    'wie '
+                                                                                                                                                                                                                                                                    'sie '
+                                                                                                                                                                                                                                                                    'jetzt '
+                                                                                                                                                                                                                                                                    'im '
+                                                                                                                                                                                                                                                                    'Programm '
+                                                                                                                                                                                                                                                                    'sind, '
+                                                                                                                                                                                                                                                                    'gespeichert '
+                                                                                                                                                                                                                                                                    'oder '
+                                                                                                                                                                                                                                                                    'nicht. '
+                                                                                                                                                                                                                                                                    'Windows '
+                                                                                                                                                                                                                                                                    'fragt '
+                                                                                                                                                                                                                                                                    'vielleicht '
+                                                                                                                                                                                                                                                                    'nach '
+                                                                                                                                                                                                                                                                    'dem '
+                                                                                                                                                                                                                                                                    'Netzwerk '
+                                                                                                                                                                                                                                                                    '- '
+                                                                                                                                                                                                                                                                    'private '
+                                                                                                                                                                                                                                                                    'Netzwerke '
+                                                                                                                                                                                                                                                                    'erlauben. '
+                                                                                                                                                                                                                                                                    'Es '
+                                                                                                                                                                                                                                                                    'endet, '
+                                                                                                                                                                                                                                                                    'wenn '
+                                                                                                                                                                                                                                                                    'du '
+                                                                                                                                                                                                                                                                    'dieses '
+                                                                                                                                                                                                                                                                    'Fenster '
+                                                                                                                                                                                                                                                                    'schließt.',
+ 'Several people on one mod': 'Mehrere Leute an einem Mod',
+ 'Several people on one mod (shared folder)…': 'Mehrere Leute an einem Mod (gemeinsamer Ordner)…',
+ 'Several people on one mod through a shared folder; you only decide about real clashes': 'Mehrere Leute an '
+                                                                                          'einem Mod über '
+                                                                                          'einen gemeinsamen '
+                                                                                          'Ordner; du '
+                                                                                          'entscheidest nur '
+                                                                                          'bei echten '
+                                                                                          'Konflikten',
+ 'Shared folder': 'Gemeinsamer Ordner',
+ 'Shared folder…': 'Gemeinsamer Ordner…',
+ 'Show my latest changes': 'Meine neuesten Änderungen zeigen',
+ 'Somebody is looking at it.': 'Jemand sieht es sich an.',
+ 'The first number has to lie between 1000 and 31000.': 'Die erste Nummer muss zwischen 1000 und 31000 '
+                                                        'liegen.',
+ 'This computer is in no network, so a phone cannot reach it.': 'Dieser Computer ist in keinem Netzwerk, ein '
+                                                                'Handy erreicht ihn nicht.',
+ 'Type your name and choose the shared folder first.': 'Gib zuerst deinen Namen ein und wähle den '
+                                                       'gemeinsamen Ordner.',
+ 'What is new from the others?': 'Was gibt es Neues von den anderen?',
+ 'Windows open in their usual places again.': 'Fenster öffnen wieder an ihren üblichen Plätzen.',
+ 'Windows open where you left them, on the second monitor too': 'Fenster öffnen dort, wo du sie gelassen '
+                                                                'hast, auch auf dem zweiten Monitor',
+ 'Your database on the phone with a QR code, unsaved changes included': 'Deine Datenbank auf dem Handy per '
+                                                                        'QR-Code, auch ungespeicherte '
+                                                                        'Änderungen',
+ 'line': 'Zeile',
+ 'mine': 'meine',
+ 'who': 'wer'})
+MSG.update({'{} changes are in the shared folder now.': '{} Änderungen sind jetzt im gemeinsamen Ordner.',
+ '{} changes of the others are in your game files.': '{} Änderungen der anderen sind in deinen Spieldateien.',
+ '{} new changes, {} of them you changed as well. Double-click those to keep yours.': '{} neue Änderungen, '
+                                                                                      '{} davon hast du auch '
+                                                                                      'geändert. Doppelklick '
+                                                                                      'behält deine.'})

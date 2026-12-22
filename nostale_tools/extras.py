@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.68.0": ['Several people on one mod through a shared folder; you only decide about real clashes',
+               'Your database on the phone with a QR code, unsaved changes included',
+               'Windows open where you left them, on the second monitor too'],
     "3.67.0": ['A whole event in one go: coin, drops, exchange at an NPC, title, calendar',
                'Your last change on many other records, as a value or in percent',
                'Ranking page of your server: players, families, arena, who is where'],

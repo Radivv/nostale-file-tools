@@ -14441,3 +14441,142 @@ MSG.update({'Collect: {}': 'Collectez : {}',
  '{} is over: {} monsters drop no coins any more. Press Save.': '{} est fini : {} monstres ne donnent plus '
                                                                 'de pièces. Appuyez sur Enregistrer.',
  '{} records changed': '{} fiches modifiées'})
+
+UI.update({'Choose a folder all of you see (Google Drive, Dropbox, OneDrive or a network folder). Everybody puts the own changes there and takes those of the others. Only when two people changed the same thing, you decide. Everybody needs the same game version.': 'Choisissez '
+                                                                                                                                                                                                                                                              'un '
+                                                                                                                                                                                                                                                              'dossier '
+                                                                                                                                                                                                                                                              'que '
+                                                                                                                                                                                                                                                              'vous '
+                                                                                                                                                                                                                                                              'voyez '
+                                                                                                                                                                                                                                                              'tous '
+                                                                                                                                                                                                                                                              '(Google '
+                                                                                                                                                                                                                                                              'Drive, '
+                                                                                                                                                                                                                                                              'Dropbox, '
+                                                                                                                                                                                                                                                              'OneDrive '
+                                                                                                                                                                                                                                                              'ou '
+                                                                                                                                                                                                                                                              'réseau). '
+                                                                                                                                                                                                                                                              'Chacun '
+                                                                                                                                                                                                                                                              'y '
+                                                                                                                                                                                                                                                              'met '
+                                                                                                                                                                                                                                                              'ses '
+                                                                                                                                                                                                                                                              'modifications '
+                                                                                                                                                                                                                                                              'et '
+                                                                                                                                                                                                                                                              'prend '
+                                                                                                                                                                                                                                                              'celles '
+                                                                                                                                                                                                                                                              'des '
+                                                                                                                                                                                                                                                              'autres. '
+                                                                                                                                                                                                                                                              'Vous '
+                                                                                                                                                                                                                                                              'ne '
+                                                                                                                                                                                                                                                              'décidez '
+                                                                                                                                                                                                                                                              'que '
+                                                                                                                                                                                                                                                              'si '
+                                                                                                                                                                                                                                                              'deux '
+                                                                                                                                                                                                                                                              'personnes '
+                                                                                                                                                                                                                                                              'ont '
+                                                                                                                                                                                                                                                              'changé '
+                                                                                                                                                                                                                                                              'la '
+                                                                                                                                                                                                                                                              'même '
+                                                                                                                                                                                                                                                              'chose. '
+                                                                                                                                                                                                                                                              'Tous '
+                                                                                                                                                                                                                                                              'ont '
+                                                                                                                                                                                                                                                              'besoin '
+                                                                                                                                                                                                                                                              'de '
+                                                                                                                                                                                                                                                              'la '
+                                                                                                                                                                                                                                                              'même '
+                                                                                                                                                                                                                                                              'version '
+                                                                                                                                                                                                                                                              'du '
+                                                                                                                                                                                                                                                              'jeu.',
+ 'Collecting my changes…': 'Collecte de mes modifications…',
+ 'Comparing with the others…': 'Comparaison avec les autres…',
+ 'Forget where my windows stood': 'Oublier la place de mes fenêtres',
+ 'Look what is new first.': "Regardez d'abord ce qui est nouveau.",
+ 'My database on the phone': 'Ma base sur le téléphone',
+ 'My database on the phone (QR code)…': 'Ma base sur le téléphone (code QR)…',
+ 'My name': 'Mon nom',
+ 'My new things get numbers from (each a different one, e.g. 20000, 21000)': 'Mes nouveautés sont numérotées '
+                                                                             'à partir de (chacun différent, '
+                                                                             'p. ex. 20000, 21000)',
+ 'Nobody else has put anything there yet.': "Personne d'autre n'y a encore rien mis.",
+ 'Nothing new.': 'Rien de nouveau.',
+ 'Put my changes there': 'Y mettre mes modifications',
+ 'Put them in': 'Les insérer',
+ 'Putting the changes in…': 'Insertion des modifications…',
+ 'Scan the code with the camera of a phone in the same Wi-Fi. It shows the items and monsters as they are in the program now, saved or not. Windows may ask whether the program may use the network - allow private networks. It ends when you close this window.': 'Scannez '
+                                                                                                                                                                                                                                                                    'le '
+                                                                                                                                                                                                                                                                    'code '
+                                                                                                                                                                                                                                                                    'avec '
+                                                                                                                                                                                                                                                                    'un '
+                                                                                                                                                                                                                                                                    'téléphone '
+                                                                                                                                                                                                                                                                    'sur '
+                                                                                                                                                                                                                                                                    'le '
+                                                                                                                                                                                                                                                                    'même '
+                                                                                                                                                                                                                                                                    'Wi-Fi. '
+                                                                                                                                                                                                                                                                    'Il '
+                                                                                                                                                                                                                                                                    'montre '
+                                                                                                                                                                                                                                                                    'objets '
+                                                                                                                                                                                                                                                                    'et '
+                                                                                                                                                                                                                                                                    'monstres '
+                                                                                                                                                                                                                                                                    'tels '
+                                                                                                                                                                                                                                                                    "qu'ils "
+                                                                                                                                                                                                                                                                    'sont '
+                                                                                                                                                                                                                                                                    'dans '
+                                                                                                                                                                                                                                                                    'le '
+                                                                                                                                                                                                                                                                    'programme, '
+                                                                                                                                                                                                                                                                    'enregistrés '
+                                                                                                                                                                                                                                                                    'ou '
+                                                                                                                                                                                                                                                                    'non. '
+                                                                                                                                                                                                                                                                    'Windows '
+                                                                                                                                                                                                                                                                    'peut '
+                                                                                                                                                                                                                                                                    'demander '
+                                                                                                                                                                                                                                                                    "l'accès "
+                                                                                                                                                                                                                                                                    'au '
+                                                                                                                                                                                                                                                                    'réseau '
+                                                                                                                                                                                                                                                                    '- '
+                                                                                                                                                                                                                                                                    'autorisez '
+                                                                                                                                                                                                                                                                    'les '
+                                                                                                                                                                                                                                                                    'réseaux '
+                                                                                                                                                                                                                                                                    'privés. '
+                                                                                                                                                                                                                                                                    'Tout '
+                                                                                                                                                                                                                                                                    "s'arrête "
+                                                                                                                                                                                                                                                                    'à '
+                                                                                                                                                                                                                                                                    'la '
+                                                                                                                                                                                                                                                                    'fermeture '
+                                                                                                                                                                                                                                                                    'de '
+                                                                                                                                                                                                                                                                    'cette '
+                                                                                                                                                                                                                                                                    'fenêtre.',
+ 'Several people on one mod': 'Plusieurs personnes sur un mod',
+ 'Several people on one mod (shared folder)…': 'Plusieurs personnes sur un mod (dossier partagé)…',
+ 'Several people on one mod through a shared folder; you only decide about real clashes': 'Plusieurs '
+                                                                                          'personnes sur un '
+                                                                                          'mod par un '
+                                                                                          'dossier partagé ; '
+                                                                                          'vous ne tranchez '
+                                                                                          'que les vrais '
+                                                                                          'conflits',
+ 'Shared folder': 'Dossier partagé',
+ 'Shared folder…': 'Dossier partagé…',
+ 'Show my latest changes': 'Montrer mes dernières modifications',
+ 'Somebody is looking at it.': "Quelqu'un le regarde.",
+ 'The first number has to lie between 1000 and 31000.': 'Le premier numéro doit être entre 1000 et 31000.',
+ 'This computer is in no network, so a phone cannot reach it.': "Cet ordinateur n'est sur aucun réseau, un "
+                                                                "téléphone ne peut pas l'atteindre.",
+ 'Type your name and choose the shared folder first.': "Tapez d'abord votre nom et choisissez le dossier "
+                                                       'partagé.',
+ 'What is new from the others?': 'Quoi de neuf chez les autres ?',
+ 'Windows open in their usual places again.': "Les fenêtres s'ouvrent à nouveau à leur place habituelle.",
+ 'Windows open where you left them, on the second monitor too': "Les fenêtres s'ouvrent là où vous les avez "
+                                                                'laissées, même sur le second écran',
+ 'Your database on the phone with a QR code, unsaved changes included': 'Votre base sur le téléphone par '
+                                                                        'code QR, modifications non '
+                                                                        'enregistrées comprises',
+ 'line': 'ligne',
+ 'mine': 'la mienne',
+ 'who': 'qui'})
+MSG.update({'{} changes are in the shared folder now.': '{} modifications sont dans le dossier partagé.',
+ '{} changes of the others are in your game files.': '{} modifications des autres sont dans vos fichiers.',
+ '{} new changes, {} of them you changed as well. Double-click those to keep yours.': '{} nouvelles '
+                                                                                      'modifications, dont '
+                                                                                      '{} que vous avez '
+                                                                                      'aussi changées. '
+                                                                                      'Double-cliquez pour '
+                                                                                      'garder les vôtres.'})

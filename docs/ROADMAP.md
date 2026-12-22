@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.67.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.68.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -459,7 +459,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 252. ✅ Katalog modów w programie.
 253. ✅ Mody przełącznikami.
 254. ✅ Strona moda.
-255. Praca kilku osób.
+255. ✅ Praca kilku osób.
 
 ---
 
@@ -468,9 +468,9 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 256. ✅ ⭐ Jedna historia cofania.
 257. ✅ ⭐ Test w prawdziwej grze jednym przyciskiem.
 258. ✅ Tryb dla początkujących.
-259. Okna na drugi monitor.
+259. ✅ Okna na drugi monitor.
 260. Szybsze duże mapy i galerie.
-261. Podgląd na telefonie.
+261. ✅ Podgląd na telefonie.
 262. ✅ Nagrywanie czynności.
 263. Filmiki w instrukcji.
 

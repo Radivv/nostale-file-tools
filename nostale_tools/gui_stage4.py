@@ -129,10 +129,6 @@ class Stage4Mixin:
             self.mark_dirty(path, f"{kind} {vnum}")
         return changed
 
-    def _next_free(self, kind: str) -> int:
-        _, dat = self.dat_file(self.kind_file(kind))
-        return max(dat.vnums()) + 1
-
     # ------------------------------------------------------------------ 36: boxes
     def open_boxes(self):
         if not self._need_db():
@@ -541,7 +537,7 @@ class Stage4Mixin:
     # ------------------------------------------------------------------ 59: boss
     def make_boss(self, like: int, name: str, times: dict, drops=None, number: int | None = None) -> int:
         path, dat = self.dat_file(self.kind_file("monster"))
-        new = number if number is not None and str(number) not in dat.index else max(dat.vnums()) + 1
+        new = number if number is not None and str(number) not in dat.index else self._next_free("monster")
         if not self.copy_record("monster", like, new, rename=lambda _lc, old: name or old):
             raise ValueError(f"monster {like} does not exist")
         self._set_values("monster", new, itemtools.boss(self._shown("monster", new), **times))
@@ -636,7 +632,7 @@ class Stage4Mixin:
             new = low if a == b else round(low + (high - low) * (lv - a) / (b - a))
             to = v
             if copies and len(places[v]) > 1:
-                to = max(dat.vnums()) + 1
+                to = self._next_free("monster")
                 self.copy_record("monster", v, to)
                 swap[v] = to
             if new != lv:
