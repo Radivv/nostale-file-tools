@@ -10196,6 +10196,19 @@ MSG_PL.update({'hangs {} above the ground': 'wisi {} nad ziemią',
  'no ground under about {} walkable cells': 'brak ziemi pod około {} polami do chodzenia',
  '{} walkable cells nobody can get to': 'pola do chodzenia, do których nikt nie dojdzie: {}'})
 
+PL.update({'painted the ground': 'pomalowane podłoże', 'shaped the ground': 'ukształtowany teren'})
+MSG_PL.update({'changed {} objects': 'zmienione obiekty: {}',
+ 'copied {} objects': 'skopiowane obiekty: {}',
+ 'deleted {} objects': 'usunięte obiekty: {}',
+ 'light: {}': 'światło: {}',
+ 'moved {} objects': 'przesunięte obiekty: {}',
+ 'placed a set of {} objects': 'postawiony zestaw, obiektów: {}',
+ 'placed model {}': 'postawiony model {}',
+ 'placed {} x model {}': 'postawiony {} × model {}',
+ 'planted {} times {} objects': 'posadzone {} razy po {} obiektów',
+ 'resized {} objects': 'zmieniony rozmiar obiektów: {}',
+ 'turned {} objects': 'obrócone obiekty: {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

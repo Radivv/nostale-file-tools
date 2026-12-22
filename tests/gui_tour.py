@@ -467,8 +467,8 @@ def map3d_test():
         check("3D sets gone", len(json.loads(ask("sets/own"))) == len(own) - 1 and isinstance(json.loads(ask("sets/1")), list))
     mob, hero = json.loads(ask("mob/1")), json.loads(ask("hero/1/30"))
     check("3D monsters alive", mob["hp"] > 0 and hero["max"] >= hero["min"] > 0 and isinstance(ask("mobpic/1/8/2"), bytes))
-    got = json.loads(ask("check"))
-    check("3D mistakes", isinstance(got, list) and all(len(c["at"]) == 3 for c in got))
+    wrong = json.loads(ask("check"))
+    check("3D mistakes", isinstance(wrong, list) and all(len(c["at"]) == 3 for c in wrong))
     s0 = app.mp_scene.to_bytes()
     for _ in range(2):
         ask("op", {"op": "light", "map": 1, "ids": [], "mood": "night"})

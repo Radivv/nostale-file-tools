@@ -11309,3 +11309,16 @@ MSG.update({'hangs {} above the ground': 'hängt {} über dem Boden',
  'model {} is not in the game files': 'Modell {} ist nicht in den Spieldateien',
  'no ground under about {} walkable cells': 'kein Boden unter etwa {} begehbaren Feldern',
  '{} walkable cells nobody can get to': '{} begehbare Felder, zu denen niemand kommt'})
+
+UI.update({'painted the ground': 'Boden bemalt', 'shaped the ground': 'Boden geformt'})
+MSG.update({'changed {} objects': '{} Objekte geändert',
+ 'copied {} objects': '{} Objekte kopiert',
+ 'deleted {} objects': '{} Objekte gelöscht',
+ 'light: {}': 'Licht: {}',
+ 'moved {} objects': '{} Objekte verschoben',
+ 'placed a set of {} objects': 'Set mit {} Objekten gesetzt',
+ 'placed model {}': 'Modell {} gesetzt',
+ 'placed {} x model {}': '{} × Modell {} gesetzt',
+ 'planted {} times {} objects': '{} mal {} Objekte gepflanzt',
+ 'resized {} objects': 'Größe von {} Objekten geändert',
+ 'turned {} objects': '{} Objekte gedreht'})

@@ -85,7 +85,7 @@ class MapWorkMixin:
             hit = s.under(x, y, z) or s.under(x + .04, y, z + .03) or s.under(x - .04, y, z - .03)      # between two pieces of ground
             return hit[0] if hit else None
         store = self._json("own_ground.json").setdefault("patches|" + self._ground_id(), [])
-        lift = .12 + .012 * (sum(1 for k in store if k in sc.keys) % 12)
+        lift = .1 + .03 * (sum(1 for k in store if k in sc.keys) % 8)
         mesh = groundpaint.sheet([(p[0], p[2]) for p in points], r, height, self._ground_scale(model, tex), lift)
         if not mesh.tris:
             raise ValueError(T("There is no ground here that can be painted."))
@@ -194,7 +194,7 @@ class MapWorkMixin:
         """What was done on the open map, the newest first; taking back the first n is map_back(n)."""
         words = self.__dict__.get("_map_words", {})
         n = len(self.mp_undo)
-        return [words.get(id(self.mp_undo[i]), "") for i in range(n - 1, -1, -1) if self.mp_undo[i][0] == self.mp_id]
+        return [M(words.get(id(self.mp_undo[i]), "")) for i in range(n - 1, -1, -1) if self.mp_undo[i][0] == self.mp_id]
 
     def map_back(self, n: int) -> int:
         done = 0
