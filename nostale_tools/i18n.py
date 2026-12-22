@@ -9475,6 +9475,69 @@ PL.update({'3D map: "With what belongs to it" selects a house with its stairs, l
  'With what belongs to it': 'Razem z tym, co do niego należy'})
 MSG_PL.update({})
 
+PL.update({'Light and dark colours change at once, without a new start.': 'Jasne i ciemne kolory zmieniają się od '
+                                                                'razu, bez ponownego uruchamiania.',
+ 'Nothing is sent from here. The button opens a page on GitHub with this text in it; you look at it there and send it yourself. Everybody can read reports, so leave out what is private.': 'Stąd '
+                                                                                                                                                                                            'nic '
+                                                                                                                                                                                            'nie '
+                                                                                                                                                                                            'jest '
+                                                                                                                                                                                            'wysyłane. '
+                                                                                                                                                                                            'Przycisk '
+                                                                                                                                                                                            'otwiera '
+                                                                                                                                                                                            'stronę '
+                                                                                                                                                                                            'na '
+                                                                                                                                                                                            'GitHubie '
+                                                                                                                                                                                            'z '
+                                                                                                                                                                                            'tym '
+                                                                                                                                                                                            'tekstem; '
+                                                                                                                                                                                            'tam '
+                                                                                                                                                                                            'go '
+                                                                                                                                                                                            'oglądasz '
+                                                                                                                                                                                            'i '
+                                                                                                                                                                                            'wysyłasz '
+                                                                                                                                                                                            'sam. '
+                                                                                                                                                                                            'Zgłoszenia '
+                                                                                                                                                                                            'może '
+                                                                                                                                                                                            'czytać '
+                                                                                                                                                                                            'każdy, '
+                                                                                                                                                                                            'więc '
+                                                                                                                                                                                            'nie '
+                                                                                                                                                                                            'wpisuj '
+                                                                                                                                                                                            'nic '
+                                                                                                                                                                                            'prywatnego.',
+ 'Open the page on GitHub': 'Otwórz stronę na GitHubie',
+ 'Report a problem': 'Zgłoś problem',
+ 'Report a problem: a window with a picture of the program that you can add; you see everything before you send it yourself on GitHub.': 'Zgłoś '
+                                                                                                                                         'problem: '
+                                                                                                                                         'okno '
+                                                                                                                                         'z '
+                                                                                                                                         'obrazkiem '
+                                                                                                                                         'programu, '
+                                                                                                                                         'który '
+                                                                                                                                         'możesz '
+                                                                                                                                         'dołączyć; '
+                                                                                                                                         'wszystko '
+                                                                                                                                         'widzisz, '
+                                                                                                                                         'zanim '
+                                                                                                                                         'sam '
+                                                                                                                                         'wyślesz '
+                                                                                                                                         'to '
+                                                                                                                                         'na '
+                                                                                                                                         'GitHubie.',
+ 'Report a problem…': 'Zgłoś problem…',
+ 'The page is open in your browser.': 'Strona jest otwarta w przeglądarce.',
+ 'The page is open in your browser. Drag problem.png from the open folder into it.': 'Strona jest otwarta w '
+                                                                                     'przeglądarce. '
+                                                                                     'Przeciągnij na nią '
+                                                                                     'problem.png z '
+                                                                                     'otwartego folderu.',
+ 'This goes with it:': 'To zostanie dołączone:',
+ 'What did you do, and what happened?': 'Co robiłeś i co się stało?',
+ 'With this picture of the window (look whether something private is on it)': 'Z tym obrazkiem okna '
+                                                                              '(sprawdź, czy nie widać na '
+                                                                              'nim nic prywatnego)'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

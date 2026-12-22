@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.51.0 (report a problem with a picture, colours change at once):
+
+- **Report a problem** (About page and Tools menu, also after an error): write what happened, add a picture of the window if you like (Windows), and the page on GitHub opens with the text in it. Nothing is sent by the program itself, and your user name is taken out of paths.
+- **Light and dark colours change at once**, without a new start. The light colours are also complete now: the banner, the arrow buttons and the export icon can be read.
+- Second big check: random changes and undo on all 779 maps of the game (4,350 changes) gave back every map byte for byte, and all 147 tools open without an error.
+
 New in 3.50.0 (houses move with all that belongs to them):
 
 - **3D map, "With what belongs to it"**: click a house, press the button, and its stairs, lamps, garlands and the trees at its walls are selected too. Moving, copying and deleting then takes all of it, and nothing stays behind.

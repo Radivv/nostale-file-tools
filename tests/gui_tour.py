@@ -643,8 +643,52 @@ def drop_test():
     del app.dropped
 
 
+def report_test():
+    """A report with a picture of the window, and colours that change at once."""
+    from nostale_tools import gui
+    win = app.open_problem("Traceback\nValueError: x")
+    win.txt.insert("1.0", "It broke in " + os.path.expanduser("~") + os.sep + "x")
+    if sys.platform == "win32":
+        w, h, px = win.shot
+        check("a picture of the window", w > 600 and h > 400 and len(px) == w * h * 4 and len(set(px[i:i + 3] for i in range(0, len(px), 4004))) > 5)
+        win.v_pic.set(True)
+        check("the picture is a file", os.path.getsize(win.go()[1]) > 5000)
+    url = win.go()[0]
+    check("the report", "ValueError" in url and "It+broke" in url and os.path.expanduser("~").replace("/", "%2F") + "%2F" not in url)
+    win.destroy()
+
+    def colours():
+        out, todo = [], [app]
+        while todo:
+            w = todo.pop()
+            todo += w.winfo_children()
+            for o in ("background", "foreground", "selectcolor", "highlightbackground"):
+                try:
+                    out.append((str(w), o, str(w.cget(o)).lower()))
+                except Exception:
+                    pass
+        return out
+    app.show("settings") if "settings" in getattr(app, "pages", {}) else None
+    before = colours()
+    n = app.theme_switch("light")
+    dark = [c for c in colours() if c[2] in gui.LIGHT]
+    check("every colour is light", n > 200 and not dark and gui.BG == "#f3f4f7")
+    print("     colours changed:", n, dark[:5])
+    for page in list(app.pages):
+        app.show(page)
+        spin(seconds=.1)
+    left = [c for c in colours() if c[2] in gui.LIGHT]
+    check("pages opened later are light too", not left)
+    print("     ", left[:5])
+    app.theme_switch("dark")
+    wrong = [a for a, b in zip(colours(), before) if a != b]
+    check("dark again", gui.BG == "#121419" and not [c for c in colours() if c[2] in gui.LIGHT.values() and c[2] != "#ffffff"])
+    print("     different:", len(wrong), wrong[:4])
+
+
 step("player", player_test) if len(sys.argv) <= 2 else None
 step("drop", drop_test) if len(sys.argv) <= 2 else None
+step("report", report_test)
 step("comfort", comfort_test) if len(sys.argv) <= 2 else None
 step("update", update_test) if len(sys.argv) <= 2 else None
 step("help", help_test) if len(sys.argv) <= 2 else None

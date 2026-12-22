@@ -9,8 +9,6 @@ import platform
 import sys
 import tkinter as tk
 import traceback
-import urllib.parse
-import webbrowser
 from tkinter import messagebox
 
 from . import __version__, extras, i18n, selfupdate
@@ -19,8 +17,6 @@ from .i18n import M, T
 from .nos import Damaged
 
 messagebox = i18n.Boxes(messagebox)
-
-ISSUES = "https://github.com/Radivv/nostale-file-tools/issues/new"
 
 GUIDE = [("1", "Pick the game folder", "Home page - Browse… - the NostaleData folder of your client."),
          ("2", "Build the database", "Database page - Build. Names, icons and numbers of everything in the game."),
@@ -218,7 +214,5 @@ class ProgramMixin:
         if ask("Error", f"Something went wrong:\n\n{last[:300]}\n\nThe details are saved in {path}.\n\nOpen a "
                "page to report it on GitHub? You see the whole report there before anything is sent - your "
                "user name is taken out of it."):
-            url = ISSUES + "?" + urllib.parse.urlencode({"title": f"Error: {last[:80]}",
-                                                         "body": "```\n" + body[-5000:] + "\n```"})
-            webbrowser.open(url)
+            self.open_problem(text)
         return path

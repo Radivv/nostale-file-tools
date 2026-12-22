@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.51.0": ['Report a problem: a window with a picture of the program that you can add; you see everything before you send it yourself on GitHub.',
+               'Light and dark colours change at once, without a new start.'],
     "3.50.0": ['3D map: "With what belongs to it" selects a house with its stairs, lamps, garlands and the trees at its walls, so that all of it moves together.',
                '3D map: wipe the shadow that stays on the ground when a house is gone, or paint a new one.'],
     "3.49.0": ['A timeline for animations: every picture is a block, drag it to another place or make it longer with the mouse and watch the result at once.'],

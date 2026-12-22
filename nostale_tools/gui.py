@@ -43,6 +43,7 @@ from .gui_stage2 import Stage2Mixin
 from .gui_stage4 import Stage4Mixin
 from .gui_comfort import ComfortMixin
 from .gui_update import UpdateMixin
+from .gui_report import ReportProblemMixin
 from .gui_timeline import TimelineMixin
 from .gui_effects import EffectsMixin
 from .gui_terrain import TerrainMixin
@@ -181,7 +182,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -258,6 +259,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                 self.img[(name, size)] = tk.PhotoImage(data=data)
         for size, data in icons.APP.items():
             self.img[("app", size)] = tk.PhotoImage(data=data)
+        self.theme_icons()
         try:
             self.iconphoto(True, self.img[("app", 64)], self.img[("app", 32)])
         except tk.TclError:
@@ -318,7 +320,8 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
             kw["width"] = self.z(kw["width"])
         return tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE, **kw)
 
-    def chip(self, parent, text: str, color: str = DIM, bg: str = FIELD) -> tk.Label:
+    def chip(self, parent, text: str, color: str | None = None, bg: str | None = None) -> tk.Label:
+        color, bg = color or DIM, bg or FIELD
         return tk.Label(parent, text=f" {T(text)} ", bg=bg, fg=color, font=(UI, 9, "bold"), padx=6, pady=2)
 
     def button(self, parent, text: str, cmd, icon: str | None = None, style: str = "TButton") -> ttk.Button:
@@ -576,10 +579,10 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         for x, y, r in ((w - 120, 30, 70), (w - 40, 120, 50), (w - 260, 140, 36)):
             c.create_oval(x - r, y - r, x + r, y + r, outline=_c("#3a3220"), width=2)
         c.create_image(48, 56, image=self.ic("app", 64))
-        c.create_text(98, 32, anchor="w", text=T("NosTale File Tools"), fill=TEXT, font=(UI, 20, "bold"))
-        c.create_text(100, 62, anchor="w", fill=DIM, font=(UI, 11),
+        c.create_text(98, 32, anchor="w", text=T("NosTale File Tools"), fill="#eceef3", font=(UI, 20, "bold"))
+        c.create_text(100, 62, anchor="w", fill="#a5acb8", font=(UI, 11),
                       text=T("Open, edit and export the data, icons and textures of your NosTale client."))
-        c.create_text(100, 88, anchor="w", fill=ACCENT, font=(UI, 10, "bold"),
+        c.create_text(100, 88, anchor="w", fill="#dcb058", font=(UI, 10, "bold"),
                       text=f"v{__version__}   ·   Python, no install   ·   open source (MIT)")
 
     def refresh_home(self) -> None:
@@ -1933,7 +1936,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         c.delete("all")
         self.mp_items = {}
         if not self.mp_scene:
-            c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11),
+            c.create_text(30, 30, anchor="nw", fill="#a5acb8", font=(UI, 11),
                           text=T("Press  Load maps , then choose a map from the list."))
             return
         if self.mp_mode.get() == "cells":
@@ -2022,7 +2025,7 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
     def _map_draw_cells(self) -> None:
         c = self.mp_canvas
         if not self.mp_cells:
-            c.create_text(30, 30, anchor="nw", fill=DIM, font=(UI, 11), text=T("This map has no cell grid."))
+            c.create_text(30, 30, anchor="nw", fill="#a5acb8", font=(UI, 11), text=T("This map has no cell grid."))
             return
         cl = self.mp_cells
         p = tk.PhotoImage(data=base64.b64encode(zlibnos.png(cl.w, cl.h, cl.rgba())).decode())

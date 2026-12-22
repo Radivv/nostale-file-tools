@@ -11390,3 +11390,77 @@ UI.update({'3D map: "With what belongs to it" selects a house with its stairs, l
  'Wipe a shadow': 'Effacer une ombre',
  'With what belongs to it': 'Avec ce qui en fait partie'})
 MSG.update({})
+
+UI.update({'Light and dark colours change at once, without a new start.': 'Les couleurs claires et sombres changent '
+                                                                'aussitôt, sans redémarrage.',
+ 'Nothing is sent from here. The button opens a page on GitHub with this text in it; you look at it there and send it yourself. Everybody can read reports, so leave out what is private.': 'Rien '
+                                                                                                                                                                                            "n'est "
+                                                                                                                                                                                            'envoyé '
+                                                                                                                                                                                            "d'ici. "
+                                                                                                                                                                                            'Le '
+                                                                                                                                                                                            'bouton '
+                                                                                                                                                                                            'ouvre '
+                                                                                                                                                                                            'une '
+                                                                                                                                                                                            'page '
+                                                                                                                                                                                            'GitHub '
+                                                                                                                                                                                            'avec '
+                                                                                                                                                                                            'ce '
+                                                                                                                                                                                            'texte '
+                                                                                                                                                                                            '; '
+                                                                                                                                                                                            'vous '
+                                                                                                                                                                                            'le '
+                                                                                                                                                                                            'relisez '
+                                                                                                                                                                                            'là-bas '
+                                                                                                                                                                                            'et '
+                                                                                                                                                                                            "l'envoyez "
+                                                                                                                                                                                            'vous-même. '
+                                                                                                                                                                                            'Tout '
+                                                                                                                                                                                            'le '
+                                                                                                                                                                                            'monde '
+                                                                                                                                                                                            'peut '
+                                                                                                                                                                                            'lire '
+                                                                                                                                                                                            'les '
+                                                                                                                                                                                            'rapports, '
+                                                                                                                                                                                            "n'y "
+                                                                                                                                                                                            'mettez '
+                                                                                                                                                                                            'rien '
+                                                                                                                                                                                            'de '
+                                                                                                                                                                                            'privé.',
+ 'Open the page on GitHub': 'Ouvrir la page GitHub',
+ 'Report a problem': 'Signaler un problème',
+ 'Report a problem: a window with a picture of the program that you can add; you see everything before you send it yourself on GitHub.': 'Signaler '
+                                                                                                                                         'un '
+                                                                                                                                         'problème '
+                                                                                                                                         ': '
+                                                                                                                                         'une '
+                                                                                                                                         'fenêtre '
+                                                                                                                                         'avec '
+                                                                                                                                         'une '
+                                                                                                                                         'image '
+                                                                                                                                         'du '
+                                                                                                                                         'programme '
+                                                                                                                                         'à '
+                                                                                                                                         'joindre '
+                                                                                                                                         '; '
+                                                                                                                                         'vous '
+                                                                                                                                         'voyez '
+                                                                                                                                         'tout '
+                                                                                                                                         'avant '
+                                                                                                                                         'de '
+                                                                                                                                         "l'envoyer "
+                                                                                                                                         'vous-même '
+                                                                                                                                         'sur '
+                                                                                                                                         'GitHub.',
+ 'Report a problem…': 'Signaler un problème…',
+ 'The page is open in your browser.': 'La page est ouverte dans votre navigateur.',
+ 'The page is open in your browser. Drag problem.png from the open folder into it.': 'La page est ouverte '
+                                                                                     'dans votre navigateur. '
+                                                                                     'Glissez-y problem.png '
+                                                                                     'depuis le dossier '
+                                                                                     'ouvert.',
+ 'This goes with it:': 'Ceci sera joint :',
+ 'What did you do, and what happened?': "Qu'avez-vous fait, et que s'est-il passé ?",
+ 'With this picture of the window (look whether something private is on it)': 'Avec cette image de la '
+                                                                              'fenêtre (vérifiez que rien de '
+                                                                              "privé n'y figure)"})
+MSG.update({})

@@ -302,13 +302,7 @@ class AppMixin:
         def set_theme():
             self.settings()["theme"] = "light" if v_light.get() else "dark"
             self.settings_save()
-            if getattr(self, "_testing", False):
-                return
-            if messagebox.askyesno("Colours", "Restart the program now to switch the colours? (Your window size "
-                                   "and page stay.)"):
-                self.restart_program()
-            else:
-                self.status.set("The new colours are used from the next start of the program.")
+            self.theme_switch(self.settings()["theme"])
         tk.Checkbutton(row, text=T("Light colours"), variable=v_light, command=set_theme,
                        bg=G.BG, fg=G.TEXT, selectcolor=G.FIELD, activebackground=G.BG, activeforeground=G.TEXT,
                        highlightthickness=0, bd=0, font=(G.UI, 10)).pack(anchor="w")
@@ -317,6 +311,7 @@ class AppMixin:
         self.button(row2, "Keyboard shortcuts…", self.open_shortcuts, None, "Small.TButton").pack(side="left")
         self.button(row2, "Check for a new version now", lambda: self.update_check(force=True), None,
                     "Small.TButton").pack(side="left", padx=8)
+        self.button(row2, "Report a problem…", self.open_problem, None, "Small.TButton").pack(side="left", padx=(0, 8))
         self.update_btn = self.button(row2, "Download", self.open_download, None, "Accent.TButton")
         self.about_vars = (v_ro, v_up, v_light)
 
