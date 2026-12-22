@@ -49,6 +49,7 @@
   </div>
   <div class="btns">
     <span id="langs" class="langs"></span>
+    <a class="btn" id="m3" href="map3d.html"></a>
     <a class="btn gold" id="dl" href="https://github.com/Radivv/nostale-file-tools/releases/latest"></a>
     <a class="btn" href="https://github.com/Radivv/nostale-file-tools">GitHub</a>
   </div>
@@ -79,6 +80,8 @@ const X = TEXT[L], S = X.s, DIR = L === "en" ? "" : L + "/";
 document.documentElement.lang = L;
 for (const id of ["h1","lead","tip","foot"]) document.getElementById(id).textContent = X[id];
 document.getElementById("dl").textContent = X.dl;
+const m3 = document.getElementById("m3"), lg = document.documentElement.lang || "en";
+m3.textContent = { pl: "Mapa 3D - wypróbuj", de: "3D-Karte ausprobieren", fr: "Essayer la carte 3D" }[lg] || "Try the 3D map"; m3.href = "map3d.html?lang=" + lg;
 document.getElementById("prev").textContent = X.back;
 document.getElementById("next").textContent = X.next;
 const langs = document.getElementById("langs");

@@ -12,6 +12,11 @@ only - nothing to install. On Windows there is also a ready **`NosTaleFileTools.
 **▶ [Try the click-through demo in your browser](https://radivv.github.io/nostale-file-tools/)** - real
 screens of the program, no download needed ([Polski](https://radivv.github.io/nostale-file-tools/demo/?lang=pl) · [Deutsch](https://radivv.github.io/nostale-file-tools/demo/?lang=de) · [Français](https://radivv.github.io/nostale-file-tools/demo/?lang=fr)).
 
+**▶ [Try the 3D map in your browser](https://radivv.github.io/nostale-file-tools/demo/map3d.html)** - walk around, move houses,
+put monsters down, make portals. The small world in it was made for the demo; the program shows the maps of your own game.
+
+[![The 3D map](docs/demo/map3d.png)](https://radivv.github.io/nostale-file-tools/demo/map3d.html)
+
 ![Changing a monster in 20 seconds](docs/edit_demo.gif)
 
 Made by **RG.LAB** while building [NosTale Client Studio](https://github.com/Radivv/NosTale-Client-Studio).

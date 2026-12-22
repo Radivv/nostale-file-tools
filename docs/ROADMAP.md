@@ -50,7 +50,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 21. ✅ **Chodzenie po mapie 3D i stawianie potworów w mapie 3D**: klik = postać idzie, ściany zatrzymują, portale przenoszą; potwory i NPC po nazwie, ile sztuk, kopiowanie, usuwanie.
 22. ✅ **Portale w mapie 3D**: jeden koniec, wybór mapy po nazwie, drugi koniec; przechodzenie na inną mapę z tej samej strony.
 23. ✅ **Mała mapa w rogu mapy 3D**, zapis widoku jako obrazek, wybór klasy, która chodzi.
-24. Ruchome obrazki w instrukcji (163).
+24. ✅ **Mapa 3D na żywo w przeglądarce** (strona demo): mały świat zrobiony specjalnie do niej, bez plików gry.
+25. Ruchome obrazki w instrukcji (163).
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 
