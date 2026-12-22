@@ -59,6 +59,10 @@ w plikach), dostaje tu krótki opis dlaczego.
 30. ✅ **Całe drzewa w mapie 3D**: podwójne kliknięcie zaznacza pień razem z liśćmi, „Posadź więcej takich” sadzi kolejne.
 31. ✅ **Kształtowanie terenu na każdej mapie gry**: pędzel działa też na oryginalnych mapach; ścieżki leżące na ziemi idą za nią, inne mapy zostają bez zmian.
 32. ✅ **Sklep i dialog NPC wprost z mapy 3D**, teren z obrazka wysokości, naprawione przepisy NPC i otwarte okno świata serwera.
+33. **Oś czasu animacji** (115): przeciąganie klatek i czasów myszą, podgląd obok.
+34. **Zgłoszenie błędu ze zrzutem ekranu** (176), za zgodą i bez danych prywatnych.
+35. **Kolory bez restartu** (156): jasny i ciemny wygląd zmienia się od razu.
+36. **Drugie duże sprawdzanie**: wszystkie nowe okna i mapa 3D na wielu mapach, losowe zmiany i cofanie.
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 
