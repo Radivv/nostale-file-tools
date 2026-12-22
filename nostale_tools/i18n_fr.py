@@ -13463,3 +13463,20 @@ MSG.update({'For a fight of {} minutes the boss needs {} health.': 'Pour un comb
                                                                               'Enregistrer dans la fenêtre '
                                                                               'principale.',
  '{}: {} health, {}-{} damage': '{} : {} vie, {}-{} dégâts'})
+
+UI.update({'Next quest': 'Quête suivante',
+ 'No quest was found.': 'Aucune quête trouvée.',
+ 'Number or words of any quest': "Numéro ou mots d'une quête",
+ 'Put the quest away': 'Ranger la quête',
+ 'Quest done!': 'Quête terminée !',
+ 'Quests for this map': 'Quêtes de cette carte',
+ 'Reward': 'Récompense',
+ 'Specialist cards and mounts too': 'Cartes de spécialiste et montures aussi',
+ 'Take this part as done': 'Considérer cette partie comme faite',
+ 'Try a quest out': 'Essayer une quête',
+ 'Try a quest out inside the 3D map: hunt, talk, get the reward': 'Essayez une quête dans la carte 3D : '
+                                                                  'chasser, parler, être récompensé',
+ 'Walk over the 3D map as any specialist card or mount': 'Parcourez la carte 3D sous toute carte de '
+                                                         'spécialiste ou monture',
+ 'skip': 'passer'})
+MSG.update({})

@@ -11343,6 +11343,23 @@ MSG_PL.update({'For a fight of {} minutes the boss needs {} health.': 'Na walkę
                                                                               'oknie.',
  '{}: {} health, {}-{} damage': '{}: {} życia, {}-{} obrażeń'})
 
+PL.update({'Next quest': 'Następny quest',
+ 'No quest was found.': 'Nie znaleziono questa.',
+ 'Number or words of any quest': 'Numer albo słowa dowolnego questa',
+ 'Put the quest away': 'Odłóż questa',
+ 'Quest done!': 'Quest ukończony!',
+ 'Quests for this map': 'Questy na tę mapę',
+ 'Reward': 'Nagroda',
+ 'Specialist cards and mounts too': 'Także karty specjalisty i wierzchowce',
+ 'Take this part as done': 'Uznaj tę część za zrobioną',
+ 'Try a quest out': 'Wypróbuj questa',
+ 'Try a quest out inside the 3D map: hunt, talk, get the reward': 'Wypróbuj questa na mapie 3D: poluj, '
+                                                                  'rozmawiaj, odbierz nagrodę',
+ 'Walk over the 3D map as any specialist card or mount': 'Chodź po mapie 3D jako dowolna karta specjalisty '
+                                                         'albo na wierzchowcu',
+ 'skip': 'pomiń'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

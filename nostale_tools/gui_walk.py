@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+from urllib.parse import unquote
 
-from . import calc, effects, gameedit, gif, map3d, maps, npctalk, skilltools, world, zlibnos
-from .i18n import T
+from . import calc, effects, gameedit, gif, map3d, maps, npctalk, questtools, skilltools, sprites, world, zlibnos
+from .i18n import M, T
 
 
 class WalkMixin:
@@ -85,6 +86,12 @@ class WalkMixin:
             return "application/json", json.dumps(self._on_main(lambda: self.m3_hero(a, b)), ensure_ascii=False).encode()
         if name.startswith("npc/"):
             return "application/json", json.dumps(self._on_main(lambda: self.m3_npc(int(name[4:]))), ensure_ascii=False).encode()
+        if name.startswith("quests/"):
+            return "application/json", json.dumps(self._on_main(lambda: self.m3_quests(unquote(name[7:]))), ensure_ascii=False).encode()
+        if name.startswith("quest/"):
+            return "application/json", json.dumps(self._on_main(lambda: self.m3_quest(int(name[6:]))), ensure_ascii=False).encode()
+        if name == "rides":
+            return "application/json", json.dumps(self._on_main(self.m3_rides), ensure_ascii=False).encode()
         if name == "before":
             return "application/json", json.dumps(self._on_main(self.m3_before)).encode()
         if name == "music":
@@ -190,6 +197,57 @@ class WalkMixin:
         for v in (n.get("shop") or {}).get("items", []):
             s = self._shown("item", v) or {}
             out["shop"].append([v, name(v) or f"#{v}", s.get("price") or 0, s.get("icon") or 0])
+        return out
+
+    def m3_quests(self, words: str) -> list[list]:
+        """[[number, what the player reads, level]]: quests for what stands on the open map, or found by words."""
+        _, dat = self.dat_file(self.kind_file("quest"))
+        lf = self.lang_file(self.db_lang or "uk", "quest")[1]
+        here = {o["vnum"] for kind, _, o in world.on_map(self._world() or world.EMPTY, self.mp_id) if kind != "portals"}
+        words, out = words.strip().lower(), []
+        for v in sorted((v for v in dat.index if v.isdigit()), key=int):
+            q = gameedit.quest(dat.record(v))
+            text = (lf.get(q["name_key"]) or lf.get(q["desc_key"])).replace("[n]", " ").strip() if lf else ""
+            if words:
+                if words != v and words not in text.lower() and words not in (lf.get(q["desc_key"]).lower() if lf else ""):
+                    continue
+            elif not any(k in ("monster", "npc") and n in here or k == "map" and n == self.mp_id
+                         for g in questtools.goals(dat, v) for k, n in questtools.goal_parts(q["quest_type"], g)):
+                continue
+            out.append([int(v), text[:90], abs(q["level_min"])])
+            if len(out) >= 120:
+                break
+        return out
+
+    def m3_quest(self, vnum: int) -> dict:
+        _, dat = self.dat_file(self.kind_file("quest"))
+        if str(vnum) not in dat.index:
+            raise KeyError(vnum)
+        q, goals = self._quest_words(vnum), []
+        for g, text in zip(questtools.goals(dat, vnum), q["goals"]):
+            p = dict(questtools.goal_parts(q["type"], g))
+            goals.append({"text": text, "amount": max(1, p.get("amount", 1)), "monster": p.get("monster", 0), "npc": p.get("npc", 0), "item": p.get("item", 0),
+                          "map": p.get("map", 0), "x": p.get("x", -1), "y": p.get("y", -1), "any": q["type"] == questtools.COLLECT_SPECIAL})
+        lf = self.lang_file(self.db_lang or "uk", "quest")[1]
+        name = lambda n: (lf.get(gameedit.quest(dat.record(n))["name_key"]) or f"#{n}").replace("[n]", " ") if lf and str(n) in dat.index else ""  # noqa: E731
+        return {"id": vnum, "name": q["title"], "task": q["task"] if q["task"] != q["title"] else "", "goals": goals,
+                "prizes": [M(self._prize_words(p)[0]) for p in q["prizes"]], "next": [[n, name(n)] for n in q["next"] if name(n) and n != vnum]}
+
+    def m3_rides(self) -> list[list]:
+        """[[look without pose, name]] of every transformation of a player whose pictures are in the game folder."""
+        looks = self.looks_get(True)
+        if looks is None:
+            return []
+        out, labels, names = [], self.look_labels(), self.morph_names()
+        for m in sorted({i >> 16 for i in looks.by_id if i >> 24 and i >> 8 & 255 in (0, 8)}, key=lambda m: (m >> 8, m & 255)):
+            look = next((m << 16 | pose << 8 | way for pose in (0, 8) for way in (2, 1, 0) if m << 16 | pose << 8 | way in looks.by_id), None)
+            try:
+                if m & 128 or look is None or any(looks.entry(k) is None for k in looks.parts(look)):
+                    continue
+            except Exception:  # noqa: BLE001  - the sprite file is not there
+                continue
+            c = m & 127
+            out.append([m << 16, (labels.get(f"p:m:{m}") or names.get(m >> 8) or f"#{m >> 8}") + (f" · {T(sprites.CLASSES[c])}" if c and c in sprites.CLASSES else "")])
         return out
 
     def m3_before(self) -> list[list]:

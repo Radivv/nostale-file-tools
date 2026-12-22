@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.62.0 (quests on trial in the 3D map):
+
+* **Try a quest out in the 3D map** – pick a quest for this map or search any; hunting, collecting, talking and going somewhere count, then the reward and the next quest.
+* **Walk as any transformation** – every specialist card and mount whose pictures are in your game folder.
+
 New in 3.61.0 (an own server step by step, balance):
 
 * **Own server from nothing** – ten steps with a green dot for what is done: the two programs it needs, the server (NosCore), the data of your client, name and settings, build, database, your world, start, and a client for it.

@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.62.0": ['Try a quest out inside the 3D map: hunt, talk, get the reward',
+               'Walk over the 3D map as any specialist card or mount'],
     "3.61.0": ['Own server from nothing, step by step, with your data and your world',
                'The strength of all monsters on one chart, and one button to even it out',
                'A group against a boss: how long the fight takes and how much healing it needs',

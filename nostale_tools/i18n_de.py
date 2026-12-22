@@ -12503,3 +12503,20 @@ MSG.update({'For a fight of {} minutes the boss needs {} health.': 'Für einen K
                                                                               'das Diagramm an, dann im '
                                                                               'Hauptfenster Speichern.',
  '{}: {} health, {}-{} damage': '{}: {} Leben, {}-{} Schaden'})
+
+UI.update({'Next quest': 'Nächste Quest',
+ 'No quest was found.': 'Keine Quest gefunden.',
+ 'Number or words of any quest': 'Nummer oder Wörter einer Quest',
+ 'Put the quest away': 'Quest weglegen',
+ 'Quest done!': 'Quest geschafft!',
+ 'Quests for this map': 'Quests für diese Karte',
+ 'Reward': 'Belohnung',
+ 'Specialist cards and mounts too': 'Auch Spezialistenkarten und Reittiere',
+ 'Take this part as done': 'Diesen Teil als erledigt werten',
+ 'Try a quest out': 'Eine Quest ausprobieren',
+ 'Try a quest out inside the 3D map: hunt, talk, get the reward': 'Eine Quest in der 3D-Karte ausprobieren: '
+                                                                  'jagen, reden, Belohnung holen',
+ 'Walk over the 3D map as any specialist card or mount': 'Als jede Spezialistenkarte oder jedes Reittier '
+                                                         'über die 3D-Karte laufen',
+ 'skip': 'überspringen'})
+MSG.update({})
