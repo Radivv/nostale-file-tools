@@ -967,6 +967,7 @@ class MoreMixin:
                        activebackground=G.PANEL, activeforeground=G.TEXT, highlightthickness=0, bd=0,
                        font=(G.UI, 9)).pack(side="left")
         self.button(orow2, "Apply the order", lambda: apply_order(), None, "Small.TButton").pack(side="left", padx=8)
+        self.button(orow2, "Timeline…", lambda: timeline(), None, "Small.TButton").pack(side="left")
         nrow = tk.Frame(side, bg=G.PANEL)
         nrow.pack(fill="x", padx=12, pady=(0, 6))
         self.button(nrow, "Name the model…", lambda: name_part("model"), None, "Small.TButton").pack(side="left")
@@ -1097,6 +1098,17 @@ class MoreMixin:
             if done:
                 draw()
             return done
+
+        def timeline():
+            if not getattr(win, "frames", None):
+                return None
+
+            def write(order, loop):
+                v_loop.set(loop)
+                v_order.set(" ".join(map(str, order)))
+                return apply_order()
+            return self.open_timeline(win.frames, win.box, list(win.order), v_loop.get(), write)
+        win.timeline = timeline
 
         def save_gif():
             if not getattr(win, "frames", None):

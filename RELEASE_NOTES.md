@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.49.0 (a timeline for animations):
+
+- **Timeline of an animation** (Characters and animations -> a look -> Timeline). Every picture is a block as wide as it is shown: drag it to another place, drag its edge to make it longer or shorter, add pictures with a click, make everything slower or faster, take steps back. The animation plays above it all the time.
+
 New in 3.48.1 (a fix):
 
 - Fixed: the window with the bonuses of an item or monster opened the new page of skill effects instead.

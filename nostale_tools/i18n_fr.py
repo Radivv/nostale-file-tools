@@ -11279,3 +11279,67 @@ UI.update({'Fixed: the window with the effects of an item or monster (bonuses an
                                                                                                                                'de '
                                                                                                                                'compétences.'})
 MSG.update({})
+
+UI.update({'A timeline for animations: every picture is a block, drag it to another place or make it longer with the mouse and watch the result at once.': 'Une '
+                                                                                                                                                 'chronologie '
+                                                                                                                                                 'pour '
+                                                                                                                                                 'les '
+                                                                                                                                                 'animations '
+                                                                                                                                                 ': '
+                                                                                                                                                 'chaque '
+                                                                                                                                                 'image '
+                                                                                                                                                 'est '
+                                                                                                                                                 'un '
+                                                                                                                                                 'bloc, '
+                                                                                                                                                 'déplacez-le '
+                                                                                                                                                 'ou '
+                                                                                                                                                 'allongez-le '
+                                                                                                                                                 'à '
+                                                                                                                                                 'la '
+                                                                                                                                                 'souris '
+                                                                                                                                                 'et '
+                                                                                                                                                 'voyez '
+                                                                                                                                                 'le '
+                                                                                                                                                 'résultat '
+                                                                                                                                                 'aussitôt.',
+ 'Delete the block': 'Supprimer le bloc',
+ 'Every block is a picture; the wider it is, the longer it stays. Drag a block to another place, drag its right edge to make it longer or shorter. Click a picture below to add it.': 'Chaque '
+                                                                                                                                                                                      'bloc '
+                                                                                                                                                                                      'est '
+                                                                                                                                                                                      'une '
+                                                                                                                                                                                      'image '
+                                                                                                                                                                                      '; '
+                                                                                                                                                                                      'plus '
+                                                                                                                                                                                      'il '
+                                                                                                                                                                                      'est '
+                                                                                                                                                                                      'large, '
+                                                                                                                                                                                      'plus '
+                                                                                                                                                                                      'elle '
+                                                                                                                                                                                      'reste. '
+                                                                                                                                                                                      'Glissez '
+                                                                                                                                                                                      'un '
+                                                                                                                                                                                      'bloc '
+                                                                                                                                                                                      'ailleurs, '
+                                                                                                                                                                                      'glissez '
+                                                                                                                                                                                      'son '
+                                                                                                                                                                                      'bord '
+                                                                                                                                                                                      'droit '
+                                                                                                                                                                                      'pour '
+                                                                                                                                                                                      "l'allonger "
+                                                                                                                                                                                      'ou '
+                                                                                                                                                                                      'le '
+                                                                                                                                                                                      'raccourcir. '
+                                                                                                                                                                                      'Cliquez '
+                                                                                                                                                                                      'sur '
+                                                                                                                                                                                      'une '
+                                                                                                                                                                                      'image '
+                                                                                                                                                                                      'en '
+                                                                                                                                                                                      'bas '
+                                                                                                                                                                                      'pour '
+                                                                                                                                                                                      "l'ajouter.",
+ 'Faster': 'Plus vite',
+ 'Play / stop': 'Lire / arrêter',
+ 'Slower': 'Plus lent',
+ 'Timeline of the animation': "Chronologie de l'animation",
+ 'Timeline…': 'Chronologie…'})
+MSG.update({'{} steps of at most {}': '{} pas sur {} au plus'})

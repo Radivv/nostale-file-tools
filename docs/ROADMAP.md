@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.48.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.49.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -60,7 +60,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 31. ✅ **Kształtowanie terenu na każdej mapie gry**: pędzel działa też na oryginalnych mapach; ścieżki leżące na ziemi idą za nią, inne mapy zostają bez zmian.
 32. ✅ **Sklep i dialog NPC wprost z mapy 3D**, teren z obrazka wysokości, naprawione przepisy NPC i otwarte okno świata serwera.
 33. ✅ **Efekty umiejętności** (66, 67): podgląd wszystkich efektów w 3D, własne kolory, rozmiar, tempo i obrazki, przypisanie do umiejętności.
-34. **Oś czasu animacji** (115): przeciąganie klatek i czasów myszą, podgląd obok.
+34. ✅ **Oś czasu animacji** (115): przeciąganie klatek i czasów myszą, podgląd obok.
 35. **Zgłoszenie błędu ze zrzutem ekranu** (176), za zgodą i bez danych prywatnych.
 36. **Kolory bez restartu** (156): jasny i ciemny wygląd zmienia się od razu.
 37. **Drugie duże sprawdzanie**: wszystkie nowe okna i mapa 3D na wielu mapach, losowe zmiany i cofanie.
@@ -230,7 +230,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 10 - postacie i sprite'y
 
 114. ✅ 🟡 Kreator nowego wyglądu potwora: przefarbowanie + nowy numer wyglądu w kliencie.
-115. 🟡 Oś czasu animacji: przeciąganie klatek.
+115. ✅ 🟡 Oś czasu animacji: przeciąganie klatek.
 116. ✅ 🟢 Eksport wszystkich animacji potwora jako GIF / arkusz PNG jednym kliknięciem.
 117. ✅ 🟡 Zwierzaki i partnerzy: osobna lista z podglądem.
 118. 🟡 Wierzchowce: lista z podglądem przemiany.

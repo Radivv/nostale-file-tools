@@ -10427,3 +10427,67 @@ UI.update({'Fixed: the window with the effects of an item or monster (bonuses an
                                                                                                                                'der '
                                                                                                                                'Fertigkeitseffekte.'})
 MSG.update({})
+
+UI.update({'A timeline for animations: every picture is a block, drag it to another place or make it longer with the mouse and watch the result at once.': 'Eine '
+                                                                                                                                                 'Zeitleiste '
+                                                                                                                                                 'für '
+                                                                                                                                                 'Animationen: '
+                                                                                                                                                 'Jedes '
+                                                                                                                                                 'Bild '
+                                                                                                                                                 'ist '
+                                                                                                                                                 'ein '
+                                                                                                                                                 'Block, '
+                                                                                                                                                 'mit '
+                                                                                                                                                 'der '
+                                                                                                                                                 'Maus '
+                                                                                                                                                 'verschieben '
+                                                                                                                                                 'oder '
+                                                                                                                                                 'verlängern '
+                                                                                                                                                 'und '
+                                                                                                                                                 'das '
+                                                                                                                                                 'Ergebnis '
+                                                                                                                                                 'sofort '
+                                                                                                                                                 'sehen.',
+ 'Delete the block': 'Block löschen',
+ 'Every block is a picture; the wider it is, the longer it stays. Drag a block to another place, drag its right edge to make it longer or shorter. Click a picture below to add it.': 'Jeder '
+                                                                                                                                                                                      'Block '
+                                                                                                                                                                                      'ist '
+                                                                                                                                                                                      'ein '
+                                                                                                                                                                                      'Bild; '
+                                                                                                                                                                                      'je '
+                                                                                                                                                                                      'breiter, '
+                                                                                                                                                                                      'desto '
+                                                                                                                                                                                      'länger '
+                                                                                                                                                                                      'bleibt '
+                                                                                                                                                                                      'es. '
+                                                                                                                                                                                      'Einen '
+                                                                                                                                                                                      'Block '
+                                                                                                                                                                                      'an '
+                                                                                                                                                                                      'eine '
+                                                                                                                                                                                      'andere '
+                                                                                                                                                                                      'Stelle '
+                                                                                                                                                                                      'ziehen, '
+                                                                                                                                                                                      'die '
+                                                                                                                                                                                      'rechte '
+                                                                                                                                                                                      'Kante '
+                                                                                                                                                                                      'ziehen, '
+                                                                                                                                                                                      'um '
+                                                                                                                                                                                      'ihn '
+                                                                                                                                                                                      'länger '
+                                                                                                                                                                                      'oder '
+                                                                                                                                                                                      'kürzer '
+                                                                                                                                                                                      'zu '
+                                                                                                                                                                                      'machen. '
+                                                                                                                                                                                      'Ein '
+                                                                                                                                                                                      'Bild '
+                                                                                                                                                                                      'unten '
+                                                                                                                                                                                      'anklicken, '
+                                                                                                                                                                                      'um '
+                                                                                                                                                                                      'es '
+                                                                                                                                                                                      'hinzuzufügen.',
+ 'Faster': 'Schneller',
+ 'Play / stop': 'Abspielen / Stopp',
+ 'Slower': 'Langsamer',
+ 'Timeline of the animation': 'Zeitleiste der Animation',
+ 'Timeline…': 'Zeitleiste…'})
+MSG.update({'{} steps of at most {}': '{} Schritte von höchstens {}'})

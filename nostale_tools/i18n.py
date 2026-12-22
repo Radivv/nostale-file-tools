@@ -9381,6 +9381,60 @@ PL.update({'Fixed: the window with the effects of an item or monster (bonuses an
                                                                                                                                'umiejętności.'})
 MSG_PL.update({})
 
+PL.update({'A timeline for animations: every picture is a block, drag it to another place or make it longer with the mouse and watch the result at once.': 'Oś '
+                                                                                                                                                 'czasu '
+                                                                                                                                                 'animacji: '
+                                                                                                                                                 'każdy '
+                                                                                                                                                 'obrazek '
+                                                                                                                                                 'to '
+                                                                                                                                                 'klocek, '
+                                                                                                                                                 'przeciągasz '
+                                                                                                                                                 'go '
+                                                                                                                                                 'albo '
+                                                                                                                                                 'wydłużasz '
+                                                                                                                                                 'myszą '
+                                                                                                                                                 'i '
+                                                                                                                                                 'od '
+                                                                                                                                                 'razu '
+                                                                                                                                                 'widzisz '
+                                                                                                                                                 'wynik.',
+ 'Delete the block': 'Usuń klocek',
+ 'Every block is a picture; the wider it is, the longer it stays. Drag a block to another place, drag its right edge to make it longer or shorter. Click a picture below to add it.': 'Każdy '
+                                                                                                                                                                                      'klocek '
+                                                                                                                                                                                      'to '
+                                                                                                                                                                                      'obrazek; '
+                                                                                                                                                                                      'im '
+                                                                                                                                                                                      'szerszy, '
+                                                                                                                                                                                      'tym '
+                                                                                                                                                                                      'dłużej '
+                                                                                                                                                                                      'widać. '
+                                                                                                                                                                                      'Przeciągnij '
+                                                                                                                                                                                      'klocek '
+                                                                                                                                                                                      'w '
+                                                                                                                                                                                      'inne '
+                                                                                                                                                                                      'miejsce, '
+                                                                                                                                                                                      'przeciągnij '
+                                                                                                                                                                                      'prawą '
+                                                                                                                                                                                      'krawędź, '
+                                                                                                                                                                                      'żeby '
+                                                                                                                                                                                      'go '
+                                                                                                                                                                                      'wydłużyć '
+                                                                                                                                                                                      'lub '
+                                                                                                                                                                                      'skrócić. '
+                                                                                                                                                                                      'Kliknij '
+                                                                                                                                                                                      'obrazek '
+                                                                                                                                                                                      'na '
+                                                                                                                                                                                      'dole, '
+                                                                                                                                                                                      'żeby '
+                                                                                                                                                                                      'go '
+                                                                                                                                                                                      'dodać.',
+ 'Faster': 'Szybciej',
+ 'Play / stop': 'Odtwórz / stop',
+ 'Slower': 'Wolniej',
+ 'Timeline of the animation': 'Oś czasu animacji',
+ 'Timeline…': 'Oś czasu…'})
+MSG_PL.update({'{} steps of at most {}': 'Kroki: {} z najwyżej {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

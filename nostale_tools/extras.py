@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.49.0": ['A timeline for animations: every picture is a block, drag it to another place or make it longer with the mouse and watch the result at once.'],
     "3.48.1": ['Fixed: the window with the effects of an item or monster (bonuses and so on) opened the new page of skill effects instead.'],
     "3.48.0": ['See the effects of skills and buffs play in 3D, all 3,553 of them: turn them, slow them down, look at single parts.',
                'Make your own effects: other colours, size and speed, other pictures, and give them to a skill. The old effect stays as it is.'],
