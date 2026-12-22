@@ -156,6 +156,7 @@ def _rgba_8888_tiled(data: bytes, w: int, h: int, start: int) -> bytes:
     return bytes(out)
 
 
+_GRAY = [bytes((v, v, v, 255)) for v in range(256)]
 _NSTC = [bytes(NSTC_COLORS.get(i, NSTC_OTHER)) + b"\xff" for i in range(256)]
 
 
@@ -261,8 +262,14 @@ class Lookup:
 
     def __init__(self) -> None:
         self.tables: dict[str, dict[int, int]] = {}
+        self.sigs: dict[str, tuple] = {}
 
     def table(self, path: str) -> dict[int, int]:
+        st = os.stat(path)
+        sig = (st.st_mtime_ns, st.st_size)
+        if self.sigs.get(path) != sig:                   # first time, or the file was saved since
+            self.sigs[path] = sig
+            self.tables.pop(path, None)
         if path not in self.tables:
             with open(path, "rb") as f:
                 head = f.read(HEADER_SIZE + 5)
@@ -307,6 +314,8 @@ def image(kind: int, data: bytes) -> tuple[int, int, bytes] | None:
             return w, h, _rgba_555(data, w, h, 8)
         if fmt == 2:
             return w, h, _rgba_8888(data, w, h, 8)
+        if fmt in (3, 4):                            # one byte per pixel: light maps of the ground, soft shadows
+            return w, h, b"".join(_GRAY[v] for v in data[8:8 + w * h]).ljust(w * h * 4, b"\0")
         return None
     if kind == 101:                                  # NS4BbData
         w, h = struct.unpack_from("<HH", data, 0)
@@ -369,11 +378,44 @@ def _q4(v: int) -> int:
     return (v * 15 + 127) // 255
 
 
+def half(w: int, h: int, rgba: bytes) -> tuple[int, int, bytes]:
+    """The picture at half the size, four pixels averaged into one (colours weighted by how solid they are)."""
+    nw, nh = max(1, w // 2), max(1, h // 2)
+    out = bytearray(nw * nh * 4)
+    for y in range(nh):
+        y0, y1 = min(y * 2, h - 1) * w * 4, min(y * 2 + 1, h - 1) * w * 4
+        for x in range(nw):
+            x0, x1 = min(x * 2, w - 1) * 4, min(x * 2 + 1, w - 1) * 4
+            quad = (y0 + x0, y0 + x1, y1 + x0, y1 + x1)
+            a = sum(rgba[p + 3] for p in quad)
+            at = (y * nw + x) * 4
+            if a:
+                for c in range(3):
+                    out[at + c] = sum(rgba[p + c] * rgba[p + 3] for p in quad) // a
+            out[at + 3] = a // 4
+    return nw, nh, bytes(out)
+
+
+def texture(w: int, h: int, rgba: bytes, fmt: int = 1, levels: int = 0) -> bytes:
+    """Data of a new texture entry. fmt: 0 = 16 bit with soft edges, 1 = 16 bit, 2 = 32 bit, 3 = shades of grey."""
+    return encode_image(7, struct.pack("<HHBBBB", w, h, fmt, 1, 0, levels), w, h, rgba)
+
+
 def encode_image(kind: int, old: bytes, w: int, h: int, rgba: bytes) -> bytes:
-    """New entry data for a picture of the same size: keeps the old header, re-encodes the pixels."""
+    """New entry data for a picture of the same size: keeps the old header, re-encodes the pixels.
+
+    Byte 7 of a texture header is its number of smaller copies (each half the size of the one before); they follow
+    the picture and are made again here, otherwise the game would read past the end of the data."""
     n = w * h
     if len(rgba) != n * 4:
         raise ValueError("pixel data does not match the size")
+    if kind in (7, 11, 12) and old[7] > 1:
+        one = old[:7] + b"\0" + old[8:]
+        out, levels = old[:8], old[7]
+        for _ in range(levels):
+            out += encode_image(kind, one, w, h, rgba)[8:]
+            w, h, rgba = half(w, h, rgba)
+        return out
     px = [rgba[i * 4:i * 4 + 4] for i in range(n)]
     if kind in (24, 103) or (kind in (7, 11, 12) and old[4] == 0):
         order = "BARG" if kind == 103 else "GBAR"
@@ -395,6 +437,8 @@ def encode_image(kind: int, old: bytes, w: int, h: int, rgba: bytes) -> bytes:
         out = bytearray(len(rgba))
         out[0::4], out[1::4], out[2::4], out[3::4] = rgba[2::4], rgba[1::4], rgba[0::4], rgba[3::4]
         return old[:8] + bytes(out)
+    if kind in (7, 11, 12) and old[4] in (3, 4):
+        return old[:8] + bytes((r * 77 + g * 151 + b * 28) >> 8 for r, g, b, _ in px)
     if kind == 101:                                  # NS4BbData, 256 px wide strips
         out = bytearray()
         for col in range(0, w, 256):

@@ -274,6 +274,44 @@ def safety_tests():
     check("no working copy left", safety.load(safety.store(gui.CACHE, DATA)) is None)
 
 
+def update_test():
+    """Minimap and light of a map, a map in a file, the notice after a game update, two clients compared."""
+    from nostale_tools import mappics
+    answers.update(askyesno=True)
+    app.show("maps")
+    spin(lambda: bool(app.mp_entries_stu))
+    app.map_open(1)
+    win = app.open_map_pictures()
+    check("new minimap", win.minimap("cells") and app.map_pic_get(mappics.MINIMAP)[:2] == (128, 128))
+    check("shadows", win.light(mappics.GROUND) and app.map_pic_get(mappics.GROUND)[:2] == (256, 256))
+    close_all()
+    path = os.path.join(HOME, "one.ntmap")
+    app.map_box_save(path)
+    app.map_open(2)
+    check("a map from a file", app.map_box_load(path, 34) == 34 and 34 in app.mp_entries_stu)
+    check("its minimap too", app.map_pic_get(mappics.MINIMAP)[:2] == (128, 128))
+    app.discard_all()
+    spin(seconds=0.5)
+    first = app.versions_check()
+    check("the first version is kept", bool(first) and app.versions_check() is None)
+    ip = app.gpath("NSipData.NOS")
+    ip = ip + ".bak" if os.path.isfile(ip + ".bak") else ip
+    was, head = open(ip, "rb").read(), zlibnos.header_of(ip)
+    icons = zlibnos.read_archive(ip)[1]
+    icons.append(zlibnos.ZEntry(77, icons[0].date, icons[0].size, icons[0].packed, icons[0].compressed, icons[0].raw))
+    zlibnos.write_archive(ip, head, icons)
+    app._done_versions(app.versions_check(), None)
+    check("the update is noticed", bool(app.news_waiting()))
+    win = app.open_news()
+    check("the new icon is in the list", [r[2] for r in win.rows] == [77] and app.news_waiting() is None)
+    close_all()
+    with open(ip, "wb") as f:
+        f.write(was)
+    win = app.open_countries(DATA)
+    check("a client compared with itself", win.rows == [])
+    close_all()
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -430,6 +468,7 @@ def comfort_test():
 
 step("tour", tour)
 step("comfort", comfort_test) if len(sys.argv) <= 2 else None
+step("update", update_test) if len(sys.argv) <= 2 else None
 step("sounds", sound_test) if len(sys.argv) <= 2 else None
 step("looks", looks_test) if len(sys.argv) <= 2 else None
 step("3D map", map3d_test)

@@ -77,6 +77,12 @@ def replaced(cache: str, data_dir: str) -> list[str]:
     return sorted(out)
 
 
+def own_without_backup(cache: str, data_dir: str) -> set[str]:
+    """Files as this tool saved them that have no original next to them: they say nothing about the game's version."""
+    gone = set(replaced(cache, data_dir))
+    return {n for n in _load(cache, data_dir) if n not in gone and not os.path.isfile(os.path.join(data_dir, n + ".bak"))}
+
+
 def is_replaced(cache: str, data_dir: str, path: str) -> bool:
     sig = _load(cache, data_dir).get(os.path.basename(path))
     try:

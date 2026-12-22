@@ -54,7 +54,7 @@ class MoreMixin:
                  ("Make and change", group(self.EDIT2_TOOLS)), ("Database", group(self.DB_TOOLS, self.EXTRA_TOOLS)),
                  ("Texts and fonts of the game window", group(self.CLIENT_TOOLS, self.FONT_TOOLS)),
                  ("Overviews and pages", group(self.MORE_TOOLS)), None] + group(self.TOOLS)
-        items += [None] + group(self.COMFORT_TOOLS) + [None] + [(t[0], getattr(self, t[1])) for t in self.PROGRAM_TOOLS]
+        items += [None] + group(self.UPDATE_TOOLS[:2]) + group(self.COMFORT_TOOLS) + [None] + [(t[0], getattr(self, t[1])) for t in self.PROGRAM_TOOLS]
         extra = getattr(self, "plugin_tools", [])
         if extra:
             items += [None] + list(extra)

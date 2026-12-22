@@ -9,7 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog
 import re
 
-from . import i18n, maps, models, zlibnos
+from . import i18n, mappics, maps, models, zlibnos
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -238,6 +238,10 @@ class Map2Mixin:
         if new in self.mp_entries_tc:
             zlibnos.set_data(self.mp_entries_tc[new], maps.empty_cells(w, h).to_bytes())
         self.map_open(new)
+        if self.map_pic_get(mappics.MINIMAP, new):            # not the pictures of the map it was made from
+            self.map_pic_put(mappics.MINIMAP, mappics.SIDE, mappics.SIDE, mappics.from_cells(self.mp_cells))
+            for base in (mappics.GROUND, mappics.PEOPLE):
+                self.map_pic_put(base, 16, 16, mappics.even((255, 255, 255)))
         self.status.set(M(f"Empty map {new} made ({w} x {h} cells, every cell walkable) - paste ground and objects "
                           f"from other maps, then Save"))
         return True

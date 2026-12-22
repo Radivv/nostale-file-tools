@@ -192,6 +192,10 @@ def make(folder: str) -> str:
             for i, (table, rows) in enumerate(sorted(texts.items()))])
     _z(os.path.join(data, "NSipData.NOS"), b"NT Data 24", {v: icon(v) for v in range(1, 12)})
     _z(os.path.join(data, "NStuData.NOS"), b"NT Data 02", {1: scene(1), 2: scene(2)})
+    for m in (1, 2):                    # minimap, light on the ground, light on people
+        _z(os.path.join(data, f"NStpData{m:02X}.NOS"), b"NT Data 07",
+           {base + m: zlibnos.texture(16, 16, bytes((60 * m, 90, 40, 255)) * 256, 1, 3)
+            for base in (0x5551D000, 0x7FD00000, 0x7FD20000)})
     _z(os.path.join(data, "NStcData.NOS"), b"NT Data 05", {1: cells(), 2: cells()})
     sprites_of(data)
     sounds_of(data)

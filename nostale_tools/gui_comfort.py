@@ -159,6 +159,9 @@ class ComfortMixin:
             return
         for w in box.winfo_children():
             w.destroy()
+        if self.news_waiting():
+            self.button(box, "The game was updated: what is new…", self.open_news, "warn", "Accent.TButton").pack(
+                side="left", padx=(0, 10))
         if not self.db:
             return
         rows = [(k, v) for k, v in self.marks().recent if k in gameedit.KINDS][:4]

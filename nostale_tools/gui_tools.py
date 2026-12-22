@@ -119,9 +119,6 @@ class ToolsMixin:
              ("History of changes…", "open_history"), ("After a game update…", "open_after_update"),
              ("Monsters per map (server)…", "open_respawn_plan"), ("Shop preview (server)…", "open_shop_preview")]
 
-    def tools_menu(self, widget) -> None:
-        self._menu(widget, [None if t is None else (t[0], getattr(self, t[1])) for t in self.TOOLS])
-
     def maps_menu(self, widget) -> None:
         self._menu(widget, [("3D map…", self.open_map3d), ("Selected objects", [("Turn together…", self.map_turn_group),
                                                   ("Line up…", self.map_line_up),
@@ -143,7 +140,10 @@ class ToolsMixin:
                             ("Paste the walk grid…", self.map_cells_paste),
                             ("Models no map uses…", self.open_unused_models),
                             ("Two models side by side…", self.open_models_side), None,
+                            ("Pictures of the map (minimap, light)…", self.open_map_pictures),
                             ("New map from this one…", self.map_new_from_copy),
+                            ("Save the whole map to a file…", self.map_box_save),
+                            ("Put in a map from a file…", self.map_box_load),
                             ("Server world: portals, monsters, shops…", self.open_world)])
 
     # ------------------------------------------------------------------ 9: check for problems
@@ -556,7 +556,7 @@ class ToolsMixin:
         return win
 
     # ------------------------------------------------------------------ the map drawn from above, with textures
-    def map_top_view(self, scene, ppu: float = 5.0):
+    def map_top_view(self, scene, ppu: float = 5.0, bounds=None):
         """(w, h, RGBA, origin) of a scene drawn from its 3D models and textures; files that are missing
         leave flat colours.  Slow (pure Python): run it in the background."""
         from . import models
@@ -578,14 +578,15 @@ class ToolsMixin:
             return None
 
         def texture_of(key):
-            for name in pick(tex, key)[:1] or []:
-                data = look.data(os.path.join(folder, name), key)
-                if data:
-                    return zlibnos.image(7, data)
+            for k in (key, key & 0xFFFFFF) if key > 0xFFFFFF else (key,):
+                for name in pick(tex, k)[:1]:
+                    data = look.data(os.path.join(folder, name), k)
+                    if data:
+                        return zlibnos.image(7, data)
             return None
         if not geo:
             raise FileNotFoundError("the model archives (NStgData) are not in the game folder")
-        return models.top_view(scene, model_of, texture_of if tex else None, ppu)
+        return models.top_view(scene, model_of, texture_of if tex else None, ppu, bounds)
 
     def map_picture(self):
         if not getattr(self, "mp_scene", None):
@@ -820,6 +821,8 @@ class ToolsMixin:
             entries.sort(key=lambda x: x.id)
             table[new] = copy
             self.mark_dirty(path, f"new map {new}")
+        if not getattr(self, "_map_pictures_off", False):
+            self.map_pictures_copy(src, new)
         # name: one text key for all languages, and a line in MapIDData.dat
         lfs = [(lc, *self.lang_file(lc, "MapIDData")) for lc, _ in G.LANGS]
         lfs = [x for x in lfs if x[2] is not None]

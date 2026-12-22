@@ -1,5 +1,15 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.29.0 (game updates and map pictures):
+
+- New in the game: after an update the Home page says so, and one list shows what was added, changed or taken away - records, item icons, maps, monster pictures, models, textures.
+- Two clients side by side: what only one of two clients (countries, versions) has.
+- Pictures of the map: every map has a minimap and two light pictures among the textures. See them, draw a minimap from the 3D models or the walk grid, make shadows from the objects, replace them. New maps now get them too - before they had no minimap and no shadows.
+- Save a whole map to a file (`.ntmap`) and put it into another client, with its 3D models and textures; numbers that mean something else there are changed automatically.
+- Fixed: about half of the textures on 3D models (all with a number above 16 million) were mixed up with others, in the model viewer, the 3D map and map pictures.
+- Fixed: a replaced texture lost its smaller copies, which the game expects in the file.
+- Grey light pictures (two more texture formats) can be seen and changed.
+
 New in 3.28.0 (comfort):
 
 - Database: tabs (Ctrl+T, Ctrl+W), each with its own list and search.

@@ -8563,3 +8563,285 @@ UI.update({'Add a folder…': 'Ajouter un dossier…',
 MSG.update({'To do: {}': 'À faire : {}',
  '{} is used by the program itself.': '{} est utilisé par le programme lui-même.',
  '{} to do, {} done': '{} à faire, {} faits'})
+
+UI.update({'A whole map with its models and textures in one file, for another client.': 'Une carte entière avec '
+                                                                              'modèles et textures dans un '
+                                                                              'seul fichier, pour un autre '
+                                                                              'client.',
+ 'Check my mod…': 'Vérifier mon mod…',
+ 'Collecting the map, its models and textures…': 'Collecte de la carte, de ses modèles et textures…',
+ 'Draw from above': "Dessiner d'en haut",
+ 'Drawing the minimap…': 'Dessin de la mini-carte…',
+ 'Fixed: textures of about half of the 3D models were the wrong ones, and replaced textures lost their smaller copies.': 'Corrigé '
+                                                                                                                         ': '
+                                                                                                                         'environ '
+                                                                                                                         'la '
+                                                                                                                         'moitié '
+                                                                                                                         'des '
+                                                                                                                         'modèles '
+                                                                                                                         '3D '
+                                                                                                                         'avaient '
+                                                                                                                         'de '
+                                                                                                                         'mauvaises '
+                                                                                                                         'textures, '
+                                                                                                                         'et '
+                                                                                                                         'les '
+                                                                                                                         'textures '
+                                                                                                                         'remplacées '
+                                                                                                                         'perdaient '
+                                                                                                                         'leurs '
+                                                                                                                         'copies '
+                                                                                                                         'réduites.',
+ 'From the walk grid': 'Depuis la grille de marche',
+ 'Items, monsters, skills, quests and the rest that only one of the two clients has, or that both have in a different way. Good for clients of two countries.': 'Objets, '
+                                                                                                                                                                'monstres, '
+                                                                                                                                                                'compétences, '
+                                                                                                                                                                'quêtes '
+                                                                                                                                                                'et '
+                                                                                                                                                                'le '
+                                                                                                                                                                'reste '
+                                                                                                                                                                'que '
+                                                                                                                                                                'seul '
+                                                                                                                                                                'un '
+                                                                                                                                                                'des '
+                                                                                                                                                                'deux '
+                                                                                                                                                                'clients '
+                                                                                                                                                                'possède, '
+                                                                                                                                                                'ou '
+                                                                                                                                                                'qui '
+                                                                                                                                                                'diffèrent. '
+                                                                                                                                                                'Pratique '
+                                                                                                                                                                'pour '
+                                                                                                                                                                'les '
+                                                                                                                                                                'clients '
+                                                                                                                                                                'de '
+                                                                                                                                                                'deux '
+                                                                                                                                                                'pays.',
+ 'Light on players and monsters': 'Lumière sur joueurs et monstres',
+ 'Light on the ground': 'Lumière au sol',
+ 'Map file': 'Fichier de carte',
+ 'Minimap': 'Mini-carte',
+ 'Minimap, light and shadows of every map: look, draw new ones, replace. New maps get them too.': 'Mini-carte, '
+                                                                                                  'lumière '
+                                                                                                  'et ombres '
+                                                                                                  'de chaque '
+                                                                                                  'carte : '
+                                                                                                  'voir, '
+                                                                                                  'redessiner, '
+                                                                                                  'remplacer. '
+                                                                                                  'Les '
+                                                                                                  'nouvelles '
+                                                                                                  'cartes en '
+                                                                                                  'ont '
+                                                                                                  'aussi.',
+ 'New after a game update: icons, maps, monsters, models and records in one list, and a notice on the Home page when the game was updated.': 'Nouveautés '
+                                                                                                                                             'après '
+                                                                                                                                             'une '
+                                                                                                                                             'mise '
+                                                                                                                                             'à '
+                                                                                                                                             'jour '
+                                                                                                                                             ': '
+                                                                                                                                             'icônes, '
+                                                                                                                                             'cartes, '
+                                                                                                                                             'monstres, '
+                                                                                                                                             'modèles '
+                                                                                                                                             'et '
+                                                                                                                                             'enregistrements '
+                                                                                                                                             'dans '
+                                                                                                                                             'une '
+                                                                                                                                             'liste, '
+                                                                                                                                             'et '
+                                                                                                                                             'un '
+                                                                                                                                             'avis '
+                                                                                                                                             'sur '
+                                                                                                                                             'la '
+                                                                                                                                             'page '
+                                                                                                                                             "d'accueil.",
+ 'New in the game': 'Nouveautés du jeu',
+ 'New in the game…': 'Nouveautés du jeu…',
+ 'No differences.': 'Aucune différence.',
+ 'One even light…': 'Lumière uniforme…',
+ 'Only one version of the game is kept so far. After the next update the list shows what is new.': 'Une '
+                                                                                                   'seule '
+                                                                                                   'version '
+                                                                                                   'du jeu '
+                                                                                                   'est '
+                                                                                                   'conservée. '
+                                                                                                   'Après la '
+                                                                                                   'prochaine '
+                                                                                                   'mise à '
+                                                                                                   'jour, la '
+                                                                                                   'liste '
+                                                                                                   'montrera '
+                                                                                                   'les '
+                                                                                                   'nouveautés.',
+ 'Pictures of the map': 'Images de la carte',
+ 'Pictures of the map (minimap, light)…': 'Images de la carte (mini-carte, lumière)…',
+ 'Put in a map from a file': 'Insérer une carte depuis un fichier',
+ 'Put in a map from a file…': 'Insérer une carte depuis un fichier…',
+ 'Save the whole map to a file…': 'Enregistrer toute la carte dans un fichier…',
+ 'Shadows from the objects': 'Ombres des objets',
+ 'Show it': 'Montrer',
+ 'Take all three from another map…': "Prendre les trois d'une autre carte…",
+ 'Take records from there…': 'Prendre des enregistrements là-bas…',
+ 'Take the three pictures from which map (number)?': 'De quelle carte (numéro) prendre les trois images ?',
+ 'The game keeps three pictures for every map: the minimap, the light and shadows on the ground (upside down), and the light that falls on players and monsters. A new map without them has no minimap and no shadows.': 'Le '
+                                                                                                                                                                                                                         'jeu '
+                                                                                                                                                                                                                         'garde '
+                                                                                                                                                                                                                         'trois '
+                                                                                                                                                                                                                         'images '
+                                                                                                                                                                                                                         'par '
+                                                                                                                                                                                                                         'carte '
+                                                                                                                                                                                                                         ': '
+                                                                                                                                                                                                                         'la '
+                                                                                                                                                                                                                         'mini-carte, '
+                                                                                                                                                                                                                         'la '
+                                                                                                                                                                                                                         'lumière '
+                                                                                                                                                                                                                         'et '
+                                                                                                                                                                                                                         'les '
+                                                                                                                                                                                                                         'ombres '
+                                                                                                                                                                                                                         'au '
+                                                                                                                                                                                                                         'sol '
+                                                                                                                                                                                                                         '(à '
+                                                                                                                                                                                                                         "l'envers) "
+                                                                                                                                                                                                                         'et '
+                                                                                                                                                                                                                         'la '
+                                                                                                                                                                                                                         'lumière '
+                                                                                                                                                                                                                         'sur '
+                                                                                                                                                                                                                         'les '
+                                                                                                                                                                                                                         'joueurs '
+                                                                                                                                                                                                                         'et '
+                                                                                                                                                                                                                         'monstres. '
+                                                                                                                                                                                                                         'Une '
+                                                                                                                                                                                                                         'nouvelle '
+                                                                                                                                                                                                                         'carte '
+                                                                                                                                                                                                                         'sans '
+                                                                                                                                                                                                                         'elles '
+                                                                                                                                                                                                                         "n'a "
+                                                                                                                                                                                                                         'ni '
+                                                                                                                                                                                                                         'mini-carte '
+                                                                                                                                                                                                                         'ni '
+                                                                                                                                                                                                                         'ombres.',
+ 'The game was updated - see what is new and check your mod (Home page).': 'Le jeu a été mis à jour - voyez '
+                                                                           'les nouveautés et vérifiez votre '
+                                                                           'mod (accueil).',
+ 'The game was updated: what is new…': 'Jeu mis à jour : nouveautés…',
+ 'The older version was kept without the list of its pictures, so only records are compared this time.': "L'ancienne "
+                                                                                                         'version '
+                                                                                                         'a '
+                                                                                                         'été '
+                                                                                                         'gardée '
+                                                                                                         'sans '
+                                                                                                         'la '
+                                                                                                         'liste '
+                                                                                                         'de '
+                                                                                                         'ses '
+                                                                                                         'images '
+                                                                                                         ': '
+                                                                                                         'seuls '
+                                                                                                         'les '
+                                                                                                         'enregistrements '
+                                                                                                         'sont '
+                                                                                                         'comparés '
+                                                                                                         'cette '
+                                                                                                         'fois.',
+ 'There is no NSgtdData.NOS in this folder. Pick a NostaleData folder.': "Il n'y a pas de NSgtdData.NOS dans "
+                                                                         'ce dossier. Choisissez un dossier '
+                                                                         'NostaleData.',
+ 'This map number is taken - use a free one.': 'Ce numéro de carte est pris - utilisez-en un libre.',
+ 'Two clients side by side': 'Deux clients côte à côte',
+ 'Two clients side by side…': 'Deux clients côte à côte…',
+ 'What the last update of the game added, changed or took away: records, and also icons, maps, monster pictures, models and textures. Double-click shows it.': 'Ce '
+                                                                                                                                                               'que '
+                                                                                                                                                               'la '
+                                                                                                                                                               'dernière '
+                                                                                                                                                               'mise '
+                                                                                                                                                               'à '
+                                                                                                                                                               'jour '
+                                                                                                                                                               'a '
+                                                                                                                                                               'ajouté, '
+                                                                                                                                                               'modifié '
+                                                                                                                                                               'ou '
+                                                                                                                                                               'retiré '
+                                                                                                                                                               ': '
+                                                                                                                                                               'enregistrements, '
+                                                                                                                                                               'mais '
+                                                                                                                                                               'aussi '
+                                                                                                                                                               'icônes, '
+                                                                                                                                                               'cartes, '
+                                                                                                                                                               'images '
+                                                                                                                                                               'de '
+                                                                                                                                                               'monstres, '
+                                                                                                                                                               'modèles '
+                                                                                                                                                               'et '
+                                                                                                                                                               'textures. '
+                                                                                                                                                               'Double-clic '
+                                                                                                                                                               'pour '
+                                                                                                                                                               'le '
+                                                                                                                                                               'voir.',
+ 'character picture': 'image de personnage',
+ 'effect model': "modèle d'effet",
+ 'effect picture': "image d'effet",
+ 'interface picture': "image d'interface",
+ 'item icon': "icône d'objet",
+ 'large picture': 'grande image',
+ 'monster picture': 'image de monstre',
+ 'name here': 'nom ici',
+ 'name there': 'nom là-bas',
+ 'not there yet': 'pas encore là',
+ 'only here': 'seulement ici',
+ 'only there': 'seulement là-bas',
+ 'texture': 'texture'})
+MSG.update({'From {} to {}': 'Du {} au {}',
+ 'Map {} put in: {} models and {} textures were new here ({} got another number) - press Save': 'Carte {} '
+                                                                                                'insérée : '
+                                                                                                '{} modèles '
+                                                                                                'et {} '
+                                                                                                'textures '
+                                                                                                'étaient '
+                                                                                                'nouveaux '
+                                                                                                '({} ont '
+                                                                                                'reçu un '
+                                                                                                'autre '
+                                                                                                'numéro) - '
+                                                                                                'cliquez sur '
+                                                                                                'Enregistrer',
+ 'Map {} saved with {} models and {} textures': 'Carte {} enregistrée avec {} modèles et {} textures',
+ 'Only here: {}   ·   only there: {}   ·   different: {}': 'Seulement ici : {}   ·   seulement là-bas : {}   '
+                                                           '·   différents : {}',
+ 'The texture file {} is not in the game folder, and this picture belongs into it.': 'Le fichier de textures '
+                                                                                     "{} n'est pas dans le "
+                                                                                     'dossier du jeu, et '
+                                                                                     "cette image doit s'y "
+                                                                                     'trouver.',
+ 'light on players and monsters of map {}': 'lumière sur les personnages de la carte {}',
+ 'light on the ground of map {}': 'lumière au sol de la carte {}',
+ 'minimap of map {}': 'mini-carte de la carte {}',
+ 'not found in this client: {}': 'introuvables dans ce client : {}',
+ '{} is not in the game folder': "{} n'est pas dans le dossier du jeu",
+ '{} models or textures cannot be put in, because the archive they belong into is not in the game folder.\n\nPut the map in anyway?': '{} '
+                                                                                                                                      'modèles '
+                                                                                                                                      'ou '
+                                                                                                                                      'textures '
+                                                                                                                                      'ne '
+                                                                                                                                      'peuvent '
+                                                                                                                                      'pas '
+                                                                                                                                      'être '
+                                                                                                                                      'insérés '
+                                                                                                                                      'car '
+                                                                                                                                      'leur '
+                                                                                                                                      'archive '
+                                                                                                                                      "n'est "
+                                                                                                                                      'pas '
+                                                                                                                                      'dans '
+                                                                                                                                      'le '
+                                                                                                                                      'dossier '
+                                                                                                                                      'du '
+                                                                                                                                      'jeu.\n'
+                                                                                                                                      '\n'
+                                                                                                                                      'Insérer '
+                                                                                                                                      'la '
+                                                                                                                                      'carte '
+                                                                                                                                      'quand '
+                                                                                                                                      'même '
+                                                                                                                                      '?'})

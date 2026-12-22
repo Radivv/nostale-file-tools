@@ -54,7 +54,7 @@ class Model:
                 for _ in range(parts_n):
                     tex, flag, group = struct.unpack_from("<iBH", data, p)
                     p += 7
-                    parts.append((tex if tex < 0 else tex & 0xFFFFFF, flag, group))
+                    parts.append((tex, flag, group))
                 p += 2
                 self.objects.append({"pos": (x, y, z), "quat": quat, "scale": scale, "parts": parts})
         except struct.error:                              # unknown tail: keep what was read

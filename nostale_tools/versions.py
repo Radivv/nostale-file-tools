@@ -11,6 +11,8 @@ import json
 import os
 import shutil
 
+from . import news
+
 PATTERNS = ("NSgtdData.NOS", "NSlangData_*.NOS", "NScliData_*.NOS", "NSetcData.NOS")
 
 
@@ -44,23 +46,42 @@ def listing(store: str) -> list[dict]:
     return out
 
 
-def take(data_dir: str, store: str, note: str = "", files: dict[str, str] | None = None) -> dict | None:
-    """Keep this version unless the newest kept one is the same. Returns its info, or None when nothing new."""
+def same(a: str, b: str) -> bool:
+    try:
+        if os.path.getsize(a) != os.path.getsize(b):
+            return False
+        with open(a, "rb") as f, open(b, "rb") as g:
+            return f.read() == g.read()
+    except OSError:
+        return False
+
+
+def take(data_dir: str, store: str, note: str = "", files: dict[str, str] | None = None, contents: dict | None = None,
+         force: bool = False) -> dict | None:
+    """Keep this version unless the newest kept one is the same. Returns its info, or None when nothing new.
+
+    contents: the numbers inside the picture and map archives (news.contents), kept next to the files."""
     files = files or originals(data_dir)
     if not files:
         return None
     fp = fingerprint(files)
     have = listing(store)
-    if have and have[0].get("fingerprint") == fp:
+    if have and have[0].get("fingerprint") == fp and not force:
         return None
     stamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    dest = os.path.join(store, stamp)
+    dest, n = os.path.join(store, stamp), 1
+    while os.path.exists(dest):
+        n += 1
+        dest = os.path.join(store, f"{stamp}_{n}")
+    stamp = os.path.basename(dest)
     os.makedirs(dest, exist_ok=True)
     for name, p in files.items():
         shutil.copy2(p, os.path.join(dest, name))
     info = {"time": stamp, "fingerprint": fp, "note": note, "files": sorted(files)}
     with open(os.path.join(dest, "version.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
+    if contents is not None:
+        news.keep(dest, contents)
     info["path"] = dest
     return info
 

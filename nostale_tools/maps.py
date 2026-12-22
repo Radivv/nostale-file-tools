@@ -473,6 +473,15 @@ def add_map_row(mapid_text: str, new_id: int, name_key: str, like_id: int | None
     return "\r".join(lines)
 
 
+def name_key(mapid_text: str, mid: int) -> str | None:
+    """The text key with the name of a map."""
+    for line in mapid_text.split("\r"):
+        f = line.split()
+        if len(f) >= 5 and f[0].isdigit() and f[1].isdigit() and int(f[0]) <= mid <= int(f[1]):
+            return f[4]
+    return None
+
+
 def map_ids_in(mapid_text: str) -> set[int]:
     out = set()
     for line in mapid_text.split("\r"):

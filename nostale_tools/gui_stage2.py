@@ -8,7 +8,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import datedit, gameedit, i18n, maps, modready, nos, zlibnos
+from . import datedit, gameedit, i18n, maps, modready, news, nos, zlibnos
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -261,29 +261,6 @@ class Stage2Mixin:
         key = hashlib.sha1(os.path.abspath(self.game_dir.get()).lower().encode()).hexdigest()[:10]
         return os.path.join(G.CACHE, "versions", key)
 
-    def versions_auto(self) -> None:
-        """At start: keep the first version, and a new one whenever an update replaced the files."""
-        from . import patchguard, versions
-        data_dir = self.game_dir.get()
-        if not os.path.isdir(data_dir) or getattr(self, "_testing", False):
-            return
-        try:
-            first = not versions.listing(self.versions_store())
-            updated = bool(patchguard.replaced(G.CACHE, data_dir))
-        except Exception:  # noqa: BLE001
-            return
-        if not (first or updated):
-            return
-        files = versions.originals(data_dir)
-        if updated:                         # the launcher wrote fresh files: those are the new game version
-            files = {n: os.path.join(data_dir, n) for n in files}
-        self.run_bg("versions", lambda: versions.take(data_dir, self.versions_store(),
-                                                      "first start" if first else "game update", files))
-
-    def _done_versions(self, result, err) -> None:
-        if result and not err:
-            self.status.set(M(f"Game version kept for later comparisons ({result['time']})"))
-
     def open_game_versions(self):
         from . import versions
         data_dir = self.game_dir.get()
@@ -383,7 +360,8 @@ class Stage2Mixin:
             return rows
 
         def keep():
-            res = versions.take(data_dir, self.versions_store(), "kept by hand")
+            res = versions.take(data_dir, self.versions_store(), "kept by hand", self.game_files(),
+                                news.contents(data_dir))
             refill_versions()
             self.status.set(M(f"Game version kept ({res['time']})") if res else
                             T("This version is kept already."))

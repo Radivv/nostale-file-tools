@@ -97,6 +97,12 @@ i przeciąga obiekty, prawy obraca widok, kółko przybliża, **W A S D** to lot
 i opuszcza, **+ / -** zmienia wielkość, **Ctrl + D** kopiuje, **Delete** usuwa, **Ctrl + Z** cofa, **Ctrl + S** zapisuje.
 Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
 
+**Obrazki mapy** (Mapy → Więcej): minimapa, światło i cienie na ziemi, światło na postaciach. Program narysuje nową minimapę
+z modeli 3D albo z pól do chodzenia, możesz też wstawić własny obrazek.
+
+**Mapa do innego klienta**: „Zapisz całą mapę do pliku…” zapisuje mapę razem z modelami i teksturami, a w drugim kliencie wybierz
+„Wstaw mapę z pliku…”. Numery, które są tam zajęte przez coś innego, program zmieni sam.
+
 **Serwer**: w **Narzędzia → Serwer** ustawisz portale w obie strony, sprzedawców z szablonów, strefy potworów i questa od NPC.
 „Wszystko dla serwera w jednym folderze” zapisuje komplet plików, a „Strona internetowa z Twoją bazą” robi stronę dla graczy
 z dropami, mapami i sklepami.
@@ -121,6 +127,8 @@ z dropami, mapami i sklepami.
 
 - **Launcher Gameforge przywrócił pliki?** Program to zauważy przy starcie: **Po aktualizacji gry** wstawi
   Twoje zmiany jeszcze raz.
+- **Co doszło w aktualizacji?** Na stronie Start pojawi się przycisk **Gra zaktualizowana: co nowego…** z listą nowych
+  przedmiotów, potworów, ikon, map i modeli.
 - **Błąd programu?** Okno z błędem zapisze raport do pliku i może otworzyć zgłoszenie na GitHubie (Twoja nazwa
   użytkownika jest z niego usuwana).
 - **Cofnięcie zmian:** Ctrl + Z w mapach i rekordach, **Historia zmian** (także jednego rekordu), kopie plików

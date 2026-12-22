@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.28.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.29.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -31,7 +31,7 @@ w plikach), dostaje tu krótki opis dlaczego.
    (141), galeria na stronę (140).
 9. ✅ **Wygoda**: zakładki w bazie (148), ostatnio edytowane (149), skróty (150), większe czcionki (151), lista zadań moda (157),
    przełączanie klientów (158), kopiowanie rekordów między klientami (161).
-10. **Nowa wersja gry i mapy**: nowości po aktualizacji (32), ostrzeżenie na starcie (34), porównanie krajów (35), minimapa (87),
+10. ✅ **Nowa wersja gry i mapy**: nowości po aktualizacji (32), ostrzeżenie na starcie (34), porównanie krajów (35), minimapa (87),
    mapa między klientami (94).
 11. **Pomoc**: podpowiedź przy polach edytora (162), słowniczek (168), częste pytania (166), przewodnik na żywo (167), instrukcja
     po niemiecku i francusku (164).
@@ -82,12 +82,12 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 28. ✅ ⭐🟡 Po aktualizacji: co zmienili w przedmiotach, potworach, umiejętnościach, questach, tekstach - lista „było → jest”.
 29. ✅ 🟡 Które Twoje zmiany zderzają się z ich zmianami.
-30. 🟡 Przeniesienie Twoich zmian na nową wersję jednym przyciskiem (tam, gdzie nie ma zderzeń).
+30. ✅ 🟡 Przeniesienie Twoich zmian na nową wersję jednym przyciskiem (tam, gdzie nie ma zderzeń).
 31. ✅ 🟢 Archiwum wersji klienta: zapis danych po każdej aktualizacji.
-32. 🟢 Nowe ikony, mapy i potwory z aktualizacji w osobnej liście „nowości w grze”.
+32. ✅ 🟢 Nowe ikony, mapy i potwory z aktualizacji w osobnej liście „nowości w grze”.
 33. ✅ 🟡 Porównanie dwóch dowolnych wersji z archiwum.
-34. 🟢 Ostrzeżenie na starcie: „gra została zaktualizowana - sprawdź mod”.
-35. 🟡 Porównanie klientów różnych krajów (np. PL i DE): co jest tylko w jednym.
+34. ✅ 🟢 Ostrzeżenie na starcie: „gra została zaktualizowana - sprawdź mod”.
+35. ✅ 🟡 Porównanie klientów różnych krajów (np. PL i DE): co jest tylko w jednym.
 
 ---
 
@@ -164,14 +164,14 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 8 - mapy
 
-87. ⭐🟡 Minimapa: obrazek minimapy z mapy i wstawienie do klienta (jeśli format pozwoli).
+87. ✅ ⭐🟡 Minimapa: obrazek minimapy z mapy i wstawienie do klienta (jeśli format pozwoli).
 88. ✅ 🟡 Zaznaczanie wielu obiektów prostokątem, przesuwanie i obracanie grupy.
 89. ✅ 🟢 Lista obiektów mapy z wyszukiwarką.
 90. ✅ 🟡 Pędzel obiektów: rozsiewa drzewa / kamienie losowo w obszarze.
 91. ✅ 🟡 Warstwy: tylko drzewa / tylko budynki / tylko teren.
 92. ✅ 🔴 Podgląd mapy w 3D z kamerą.
 93. ✅ 🟢 Duży PNG mapy z opisami portali i NPC (do instrukcji dla graczy).
-94. 🟡 Kopiowanie całej mapy z obiektami między klientami.
+94. ✅ 🟡 Kopiowanie całej mapy z obiektami między klientami.
 95. 🟡 Mapa świata: punkty i połączenia.
 96. ✅ 🟢 Lustrzane kopie fragmentów pól do chodzenia (bez obiektów).
 97. ✅ 🟡 Wyrównanie obiektów do siatki i do siebie (równe rzędy płotów, drzew).

@@ -7918,3 +7918,249 @@ UI.update({'Add a folder…': 'Ordner hinzufügen…',
 MSG.update({'To do: {}': 'Zu tun: {}',
  '{} is used by the program itself.': '{} benutzt das Programm selbst.',
  '{} to do, {} done': '{} zu tun, {} erledigt'})
+
+UI.update({'A whole map with its models and textures in one file, for another client.': 'Eine ganze Karte mit Modellen '
+                                                                              'und Texturen in einer Datei, '
+                                                                              'für einen anderen Client.',
+ 'Check my mod…': 'Meinen Mod prüfen…',
+ 'Collecting the map, its models and textures…': 'Karte, Modelle und Texturen werden gesammelt…',
+ 'Draw from above': 'Von oben zeichnen',
+ 'Drawing the minimap…': 'Minikarte wird gezeichnet…',
+ 'Fixed: textures of about half of the 3D models were the wrong ones, and replaced textures lost their smaller copies.': 'Behoben: '
+                                                                                                                         'etwa '
+                                                                                                                         'die '
+                                                                                                                         'Hälfte '
+                                                                                                                         'der '
+                                                                                                                         '3D-Modelle '
+                                                                                                                         'hatte '
+                                                                                                                         'falsche '
+                                                                                                                         'Texturen, '
+                                                                                                                         'und '
+                                                                                                                         'ersetzte '
+                                                                                                                         'Texturen '
+                                                                                                                         'verloren '
+                                                                                                                         'ihre '
+                                                                                                                         'kleineren '
+                                                                                                                         'Kopien.',
+ 'From the walk grid': 'Aus dem Laufraster',
+ 'Items, monsters, skills, quests and the rest that only one of the two clients has, or that both have in a different way. Good for clients of two countries.': 'Gegenstände, '
+                                                                                                                                                                'Monster, '
+                                                                                                                                                                'Fähigkeiten, '
+                                                                                                                                                                'Quests '
+                                                                                                                                                                'und '
+                                                                                                                                                                'der '
+                                                                                                                                                                'Rest, '
+                                                                                                                                                                'die '
+                                                                                                                                                                'nur '
+                                                                                                                                                                'einer '
+                                                                                                                                                                'der '
+                                                                                                                                                                'beiden '
+                                                                                                                                                                'Clients '
+                                                                                                                                                                'hat '
+                                                                                                                                                                'oder '
+                                                                                                                                                                'die '
+                                                                                                                                                                'in '
+                                                                                                                                                                'beiden '
+                                                                                                                                                                'verschieden '
+                                                                                                                                                                'sind. '
+                                                                                                                                                                'Gut '
+                                                                                                                                                                'für '
+                                                                                                                                                                'Clients '
+                                                                                                                                                                'zweier '
+                                                                                                                                                                'Länder.',
+ 'Light on players and monsters': 'Licht auf Spielern und Monstern',
+ 'Light on the ground': 'Licht auf dem Boden',
+ 'Map file': 'Kartendatei',
+ 'Minimap': 'Minikarte',
+ 'Minimap, light and shadows of every map: look, draw new ones, replace. New maps get them too.': 'Minikarte, '
+                                                                                                  'Licht und '
+                                                                                                  'Schatten '
+                                                                                                  'jeder '
+                                                                                                  'Karte: '
+                                                                                                  'ansehen, '
+                                                                                                  'neu '
+                                                                                                  'zeichnen, '
+                                                                                                  'ersetzen. '
+                                                                                                  'Neue '
+                                                                                                  'Karten '
+                                                                                                  'bekommen '
+                                                                                                  'sie auch.',
+ 'New after a game update: icons, maps, monsters, models and records in one list, and a notice on the Home page when the game was updated.': 'Neu '
+                                                                                                                                             'nach '
+                                                                                                                                             'einem '
+                                                                                                                                             'Spiel-Update: '
+                                                                                                                                             'Icons, '
+                                                                                                                                             'Karten, '
+                                                                                                                                             'Monster, '
+                                                                                                                                             'Modelle '
+                                                                                                                                             'und '
+                                                                                                                                             'Einträge '
+                                                                                                                                             'in '
+                                                                                                                                             'einer '
+                                                                                                                                             'Liste, '
+                                                                                                                                             'dazu '
+                                                                                                                                             'ein '
+                                                                                                                                             'Hinweis '
+                                                                                                                                             'auf '
+                                                                                                                                             'der '
+                                                                                                                                             'Startseite.',
+ 'New in the game': 'Neu im Spiel',
+ 'New in the game…': 'Neu im Spiel…',
+ 'No differences.': 'Keine Unterschiede.',
+ 'One even light…': 'Gleichmäßiges Licht…',
+ 'Only one version of the game is kept so far. After the next update the list shows what is new.': 'Bisher '
+                                                                                                   'ist nur '
+                                                                                                   'eine '
+                                                                                                   'Spielversion '
+                                                                                                   'gespeichert. '
+                                                                                                   'Nach dem '
+                                                                                                   'nächsten '
+                                                                                                   'Update '
+                                                                                                   'zeigt '
+                                                                                                   'die '
+                                                                                                   'Liste, '
+                                                                                                   'was neu '
+                                                                                                   'ist.',
+ 'Pictures of the map': 'Bilder der Karte',
+ 'Pictures of the map (minimap, light)…': 'Bilder der Karte (Minikarte, Licht)…',
+ 'Put in a map from a file': 'Karte aus Datei einfügen',
+ 'Put in a map from a file…': 'Karte aus Datei einfügen…',
+ 'Save the whole map to a file…': 'Ganze Karte in Datei speichern…',
+ 'Shadows from the objects': 'Schatten aus Objekten',
+ 'Show it': 'Zeigen',
+ 'Take all three from another map…': 'Alle drei von anderer Karte nehmen…',
+ 'Take records from there…': 'Einträge von dort nehmen…',
+ 'Take the three pictures from which map (number)?': 'Von welcher Karte (Nummer) die drei Bilder nehmen?',
+ 'The game keeps three pictures for every map: the minimap, the light and shadows on the ground (upside down), and the light that falls on players and monsters. A new map without them has no minimap and no shadows.': 'Das '
+                                                                                                                                                                                                                         'Spiel '
+                                                                                                                                                                                                                         'hat '
+                                                                                                                                                                                                                         'drei '
+                                                                                                                                                                                                                         'Bilder '
+                                                                                                                                                                                                                         'für '
+                                                                                                                                                                                                                         'jede '
+                                                                                                                                                                                                                         'Karte: '
+                                                                                                                                                                                                                         'die '
+                                                                                                                                                                                                                         'Minikarte, '
+                                                                                                                                                                                                                         'Licht '
+                                                                                                                                                                                                                         'und '
+                                                                                                                                                                                                                         'Schatten '
+                                                                                                                                                                                                                         'am '
+                                                                                                                                                                                                                         'Boden '
+                                                                                                                                                                                                                         '(kopfüber) '
+                                                                                                                                                                                                                         'und '
+                                                                                                                                                                                                                         'das '
+                                                                                                                                                                                                                         'Licht '
+                                                                                                                                                                                                                         'auf '
+                                                                                                                                                                                                                         'Spielern '
+                                                                                                                                                                                                                         'und '
+                                                                                                                                                                                                                         'Monstern. '
+                                                                                                                                                                                                                         'Eine '
+                                                                                                                                                                                                                         'neue '
+                                                                                                                                                                                                                         'Karte '
+                                                                                                                                                                                                                         'ohne '
+                                                                                                                                                                                                                         'sie '
+                                                                                                                                                                                                                         'hat '
+                                                                                                                                                                                                                         'keine '
+                                                                                                                                                                                                                         'Minikarte '
+                                                                                                                                                                                                                         'und '
+                                                                                                                                                                                                                         'keine '
+                                                                                                                                                                                                                         'Schatten.',
+ 'The game was updated - see what is new and check your mod (Home page).': 'Das Spiel wurde aktualisiert - '
+                                                                           'sieh dir die Neuerungen an und '
+                                                                           'prüfe deinen Mod (Startseite).',
+ 'The game was updated: what is new…': 'Spiel aktualisiert: was ist neu…',
+ 'The older version was kept without the list of its pictures, so only records are compared this time.': 'Die '
+                                                                                                         'ältere '
+                                                                                                         'Version '
+                                                                                                         'wurde '
+                                                                                                         'ohne '
+                                                                                                         'Bilderliste '
+                                                                                                         'gespeichert, '
+                                                                                                         'daher '
+                                                                                                         'werden '
+                                                                                                         'diesmal '
+                                                                                                         'nur '
+                                                                                                         'Einträge '
+                                                                                                         'verglichen.',
+ 'There is no NSgtdData.NOS in this folder. Pick a NostaleData folder.': 'In diesem Ordner ist keine '
+                                                                         'NSgtdData.NOS. Wähle einen '
+                                                                         'NostaleData-Ordner.',
+ 'This map number is taken - use a free one.': 'Diese Kartennummer ist belegt - nimm eine freie.',
+ 'Two clients side by side': 'Zwei Clients nebeneinander',
+ 'Two clients side by side…': 'Zwei Clients nebeneinander…',
+ 'What the last update of the game added, changed or took away: records, and also icons, maps, monster pictures, models and textures. Double-click shows it.': 'Was '
+                                                                                                                                                               'das '
+                                                                                                                                                               'letzte '
+                                                                                                                                                               'Spiel-Update '
+                                                                                                                                                               'hinzugefügt, '
+                                                                                                                                                               'geändert '
+                                                                                                                                                               'oder '
+                                                                                                                                                               'entfernt '
+                                                                                                                                                               'hat: '
+                                                                                                                                                               'Einträge, '
+                                                                                                                                                               'aber '
+                                                                                                                                                               'auch '
+                                                                                                                                                               'Icons, '
+                                                                                                                                                               'Karten, '
+                                                                                                                                                               'Monsterbilder, '
+                                                                                                                                                               'Modelle '
+                                                                                                                                                               'und '
+                                                                                                                                                               'Texturen. '
+                                                                                                                                                               'Doppelklick '
+                                                                                                                                                               'zeigt '
+                                                                                                                                                               'es.',
+ 'character picture': 'Figurenbild',
+ 'effect model': 'Effektmodell',
+ 'effect picture': 'Effektbild',
+ 'interface picture': 'Oberflächenbild',
+ 'item icon': 'Gegenstands-Icon',
+ 'large picture': 'großes Bild',
+ 'monster picture': 'Monsterbild',
+ 'name here': 'Name hier',
+ 'name there': 'Name dort',
+ 'not there yet': 'noch nicht da',
+ 'only here': 'nur hier',
+ 'only there': 'nur dort',
+ 'texture': 'Textur'})
+MSG.update({'From {} to {}': 'Von {} bis {}',
+ 'Map {} put in: {} models and {} textures were new here ({} got another number) - press Save': 'Karte {} '
+                                                                                                'eingefügt: '
+                                                                                                '{} Modelle '
+                                                                                                'und {} '
+                                                                                                'Texturen '
+                                                                                                'waren neu '
+                                                                                                '({} bekamen '
+                                                                                                'eine andere '
+                                                                                                'Nummer) - '
+                                                                                                'Speichern '
+                                                                                                'drücken',
+ 'Map {} saved with {} models and {} textures': 'Karte {} gespeichert mit {} Modellen und {} Texturen',
+ 'Only here: {}   ·   only there: {}   ·   different: {}': 'Nur hier: {}   ·   nur dort: {}   ·   '
+                                                           'verschieden: {}',
+ 'The texture file {} is not in the game folder, and this picture belongs into it.': 'Die Texturdatei {} ist '
+                                                                                     'nicht im Spielordner, '
+                                                                                     'und dieses Bild gehört '
+                                                                                     'hinein.',
+ 'light on players and monsters of map {}': 'Figurenlicht der Karte {}',
+ 'light on the ground of map {}': 'Bodenlicht der Karte {}',
+ 'minimap of map {}': 'Minikarte der Karte {}',
+ 'not found in this client: {}': 'in diesem Client nicht gefunden: {}',
+ '{} is not in the game folder': '{} ist nicht im Spielordner',
+ '{} models or textures cannot be put in, because the archive they belong into is not in the game folder.\n\nPut the map in anyway?': '{} '
+                                                                                                                                      'Modelle '
+                                                                                                                                      'oder '
+                                                                                                                                      'Texturen '
+                                                                                                                                      'können '
+                                                                                                                                      'nicht '
+                                                                                                                                      'eingefügt '
+                                                                                                                                      'werden, '
+                                                                                                                                      'weil '
+                                                                                                                                      'ihr '
+                                                                                                                                      'Archiv '
+                                                                                                                                      'im '
+                                                                                                                                      'Spielordner '
+                                                                                                                                      'fehlt.\n'
+                                                                                                                                      '\n'
+                                                                                                                                      'Karte '
+                                                                                                                                      'trotzdem '
+                                                                                                                                      'einfügen?'})

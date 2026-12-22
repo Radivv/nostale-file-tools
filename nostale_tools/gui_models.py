@@ -70,17 +70,19 @@ class ModelMixin:
         return cache[key]
 
     def model_texture(self, key: int):
-        cache = self.__dict__.setdefault("_model_tex", {})
-        if key not in cache:
+        cache, asked = self.__dict__.setdefault("_model_tex", {}), key
+        if asked not in cache:
             name = self.model_file(key, True)
+            if name is None and key > 0xFFFFFF:              # a few models keep flags in the top byte
+                name, key = self.model_file(key & 0xFFFFFF, True), key & 0xFFFFFF
             data = self._lookup().data(os.path.join(self.game_path, name), key) if name else None
             try:
-                cache[key] = zlibnos.image(7, data) if data else None
+                cache[asked] = zlibnos.image(7, data) if data else None
             except Exception:  # noqa: BLE001
-                cache[key] = None
+                cache[asked] = None
             if len(cache) > 400:
                 cache.pop(next(iter(cache)))
-        return cache[key]
+        return cache[asked]
 
     def model_color(self, tex: int):
         cache = self.__dict__.setdefault("_model_col", {})

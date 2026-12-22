@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.29.0": ['New after a game update: icons, maps, monsters, models and records in one list, and a notice on the Home page when the game was updated.',
+               'Minimap, light and shadows of every map: look, draw new ones, replace. New maps get them too.',
+               'A whole map with its models and textures in one file, for another client.',
+               'Fixed: textures of about half of the 3D models were the wrong ones, and replaced textures lost their smaller copies.'],
     "3.28.0": ['Comfort: tabs in the database, records edited last on the Home page, a to-do list for your mod, own keyboard shortcuts and larger letters.',
                'Several clients with names: each keeps its own database, and records can be copied from one to the other.'],
     "3.27.0": ['Mod packs: versions with a list of what is new, several pictures, packs that need other packs, several packs joined into one with a say in every clash, the packs on this client, and a finished website for GitHub Pages.',
