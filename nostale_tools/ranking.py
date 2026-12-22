@@ -52,8 +52,9 @@ def to_sql(title: str, say=lambda t: t, lang: str = "en", maps: dict | None = No
                               'f."FamilyLevel" DESC, f."FamilyExperience" DESC, f."Name"'),
              "arena": rows('c."Name", c."Level", c."Act4Kill", c."Act4Dead", c."TalentWin"', who + ' AND (c."Act4Kill" > 0 OR c."TalentWin" > 0)', 'c."Act4Kill" DESC, c."TalentWin" DESC, c."Name"')}
     if places:
-        parts["places"] = (f"(SELECT coalesce(json_agg(x.j), '[]'::json) FROM (SELECT json_build_array(coalesce(max(n.name), '#' || c.\"MapId\"), count(*)) AS j FROM {who.replace(' WHERE', ' LEFT JOIN n ON n.id = c.\"MapId\" WHERE')} "
-                           f'GROUP BY c."MapId" ORDER BY count(*) DESC, c."MapId" LIMIT {top}) x)')
+        named = who.replace(' WHERE', ' LEFT JOIN n ON n.id = c."MapId" WHERE')
+        parts["places"] = ("(SELECT coalesce(json_agg(x.j), '[]'::json) FROM (SELECT json_build_array(coalesce(max(n.name), '#' || c.\"MapId\"), count(*)) AS j "
+                           f'FROM {named} GROUP BY c."MapId" ORDER BY count(*) DESC, c."MapId" LIMIT {top}) x)')
     data = ",\n ".join(f"'{k}', {v}" for k, v in parts.items())
     return ("-- Made by NosTale File Tools. Reads only.\nSET client_encoding = 'UTF8';\n"
             f"WITH n(id, name) AS (VALUES {names})\nSELECT {_dollar(a)} || replace(json_build_object('made', to_char(now(), 'YYYY-MM-DD HH24:MI'),\n {data})::text, '<', '\\u003c') || {_dollar(b)};\n")
