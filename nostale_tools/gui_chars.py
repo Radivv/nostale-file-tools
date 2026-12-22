@@ -329,6 +329,7 @@ class CharMixin:
                             ("Frames from my PNG files…", self.gallery_frames_from_files),
                             ("Frames from a GIF animation…", self.gallery_frames_from_gif),
                             ("Frames from one sheet (PNG)…", self.gallery_frames_from_sheet),
+                            ("Same change on the other frames…", self.open_frame_spread),
                             ("Where the frames stand (move them)…", self.open_frame_shift)])
 
     def gallery_recolor(self, hue: float | None = None, saturation: float = 1.0, brightness: float = 1.0) -> bool:

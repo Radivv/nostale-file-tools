@@ -48,6 +48,10 @@ from .gui_walk import WalkMixin
 from .gui_sets import SetsMixin
 from .gui_story import StoryMixin
 from .gui_events import EventsMixin
+from .gui_itemtree import ItemTreeMixin
+from .gui_mods import ModsMixin
+from .gui_spread import SpreadMixin
+from .gui_season import SeasonMixin
 from .gui_fitting import FittingMixin
 from .gui_mapwork import MapWorkMixin
 from .gui_timeline import TimelineMixin
@@ -188,7 +192,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, EventsMixin, FittingMixin, MapWorkMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, ModsMixin, EventsMixin, FittingMixin, MapWorkMixin, SeasonMixin, SpreadMixin, ItemTreeMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -956,6 +960,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, Eve
         if not dec:
             return False
         w, h, rgba = dec
+        self.frame_before(path, e.id, index, fr[index])
         fr[index] = (w, h, fr[index][2], fr[index][3], rgba)
         try:
             zlibnos.set_data(e, zlibnos.encode_frames(fr))
@@ -4339,6 +4344,12 @@ def main() -> int:
         if rest:
             from .gui_player import Player
             return Player(rest[0], rest[1] if len(rest) > 1 else None).run()
+    from . import launcher
+    where = sys.argv[sys.argv.index("--launcher") + 1] if "--launcher" in sys.argv[:-1] else os.path.dirname(sys.executable) if getattr(
+        sys, "frozen", False) and len(sys.argv) == 1 else ""
+    if where and os.path.isfile(os.path.join(where, launcher.LOCAL)):      # the launcher of a server, handed out to players
+        from .gui_launcher import Launcher
+        return Launcher(where).run()
     arg = sys.argv[-1] if len(sys.argv) > 1 else ""
     if arg.lower().endswith(modpack.EXT) and os.path.isfile(arg):           # a pack was double-clicked
         from .gui_player import Player

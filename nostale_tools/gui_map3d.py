@@ -108,7 +108,7 @@ class Map3DMixin:
             body = self._on_main(lambda: bytes(self.mp_cells.cells) if self.mp_cells else b"")
             return "application/octet-stream", body
         if name == "op" and data is not None:
-            return JSON, json.dumps(self._on_main(lambda: self.m3_op(data)), ensure_ascii=False).encode()
+            return JSON, json.dumps(self._on_main(lambda: self.m3_op(data), 240 if data.get("op") == "season" else 30), ensure_ascii=False).encode()
         raise KeyError(name)
 
     def m3_models(self, keys: list[int]) -> tuple[dict, bytes]:
@@ -439,6 +439,9 @@ class Map3DMixin:
             self.map_back(int(num("n", 1, 30, 1)))
             moved[:] = [m for m in moved if m[0] <= len(self.mp_undo)]
             return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}))
+        if op == "season":
+            n, pics = self.map_season(str(d.get("season") or ""))
+            return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}), season=[n, pics])
         if op == "set_keep":
             self.set_keep(sel, str(d.get("name") or ""))
             return self.m3_state()

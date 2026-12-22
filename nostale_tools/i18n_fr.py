@@ -12390,3 +12390,455 @@ MSG.update({'Level {}: {} XP, best from monsters of level {} ({} XP per hour), {
  'To level 30: {} h  ·  to 60: {} h  ·  to 80: {} h  ·  to 99: {} h': 'Au niveau 30 : {} h  ·  60 : {} h  ·  '
                                                                       '80 : {} h  ·  99 : {} h',
  '{} is starting': '{} démarre'})
+
+UI.update({'A game update had brought new files; the mods were put on those.': 'Une mise à jour du jeu avait apporté '
+                                                                     'de nouveaux fichiers ; les mods ont '
+                                                                     'été appliqués dessus.',
+ 'Add mod packs (.ntmod files) with the button below.': 'Ajoutez des packs de mods (fichiers .ntmod) avec le '
+                                                        'bouton ci-dessous.',
+ 'Add mods…': 'Ajouter des mods…',
+ 'Address of the folder (https://…)': 'Adresse du dossier (https://…)',
+ 'Asking the server what is new…': "Demande au serveur ce qu'il y a de nouveau…",
+ 'Choose the mods…': 'Choisir les mods…',
+ 'Click a mod to switch it on or off, in any order. When two mods change the same thing, the lower one wins. Your own changes are not lost: they become a mod of their own in this list.': 'Cliquez '
+                                                                                                                                                                                           'sur '
+                                                                                                                                                                                           'un '
+                                                                                                                                                                                           'mod '
+                                                                                                                                                                                           'pour '
+                                                                                                                                                                                           "l'activer "
+                                                                                                                                                                                           'ou '
+                                                                                                                                                                                           'le '
+                                                                                                                                                                                           'désactiver, '
+                                                                                                                                                                                           'dans '
+                                                                                                                                                                                           "n'importe "
+                                                                                                                                                                                           'quel '
+                                                                                                                                                                                           'ordre. '
+                                                                                                                                                                                           'Quand '
+                                                                                                                                                                                           'deux '
+                                                                                                                                                                                           'mods '
+                                                                                                                                                                                           'changent '
+                                                                                                                                                                                           'la '
+                                                                                                                                                                                           'même '
+                                                                                                                                                                                           'chose, '
+                                                                                                                                                                                           'celui '
+                                                                                                                                                                                           'du '
+                                                                                                                                                                                           'bas '
+                                                                                                                                                                                           "l'emporte. "
+                                                                                                                                                                                           'Vos '
+                                                                                                                                                                                           'propres '
+                                                                                                                                                                                           'changements '
+                                                                                                                                                                                           'ne '
+                                                                                                                                                                                           'sont '
+                                                                                                                                                                                           'pas '
+                                                                                                                                                                                           'perdus '
+                                                                                                                                                                                           ': '
+                                                                                                                                                                                           'ils '
+                                                                                                                                                                                           'deviennent '
+                                                                                                                                                                                           'un '
+                                                                                                                                                                                           'mod '
+                                                                                                                                                                                           'à '
+                                                                                                                                                                                           'part '
+                                                                                                                                                                                           'dans '
+                                                                                                                                                                                           'cette '
+                                                                                                                                                                                           'liste.',
+ 'Client program (.exe in the game folder)': 'Programme du client (.exe dans le dossier du jeu)',
+ 'Copy NosTaleFileTools.exe into the folder "for players" - players start that file.': 'Copiez '
+                                                                                       'NosTaleFileTools.exe '
+                                                                                       'dans le dossier « '
+                                                                                       'for players » - les '
+                                                                                       'joueurs lancent ce '
+                                                                                       'fichier.',
+ 'Done. 1. Upload everything from the folder "website" to the address. 2. Zip the folder "for players" and give it to your players.': 'Terminé. '
+                                                                                                                                      '1. '
+                                                                                                                                      'Envoyez '
+                                                                                                                                      'tout '
+                                                                                                                                      'le '
+                                                                                                                                      'dossier '
+                                                                                                                                      '« '
+                                                                                                                                      'website '
+                                                                                                                                      '» '
+                                                                                                                                      'à '
+                                                                                                                                      "l'adresse. "
+                                                                                                                                      '2. '
+                                                                                                                                      'Compressez '
+                                                                                                                                      'le '
+                                                                                                                                      'dossier '
+                                                                                                                                      '« '
+                                                                                                                                      'for '
+                                                                                                                                      'players '
+                                                                                                                                      '» '
+                                                                                                                                      'et '
+                                                                                                                                      'donnez-le '
+                                                                                                                                      'à '
+                                                                                                                                      'vos '
+                                                                                                                                      'joueurs.',
+ 'Done. This is what the game uses now.': 'Terminé. Voici ce que le jeu utilise maintenant.',
+ 'Everything is up to date.': 'Tout est à jour.',
+ 'Fetching': 'Téléchargement',
+ 'Give the server a name.': 'Donnez un nom au serveur.',
+ 'Launcher for the players of my server': 'Launcher pour les joueurs de mon serveur',
+ 'Launcher for the players of my server…': 'Launcher pour les joueurs de mon serveur…',
+ 'Make both folders…': 'Créer les deux dossiers…',
+ 'Makes two folders. "for players": a small program with the name of your server - players start it, it fetches your mods and news and opens the client. "website": upload it to the address below (GitHub Pages is free). When you change a mod later, make it again and upload the folder - every player gets the change at the next start.': 'Crée '
+                                                                                                                                                                                                                                                                                                                                                'deux '
+                                                                                                                                                                                                                                                                                                                                                'dossiers. '
+                                                                                                                                                                                                                                                                                                                                                '« '
+                                                                                                                                                                                                                                                                                                                                                'for '
+                                                                                                                                                                                                                                                                                                                                                'players '
+                                                                                                                                                                                                                                                                                                                                                '» '
+                                                                                                                                                                                                                                                                                                                                                ': '
+                                                                                                                                                                                                                                                                                                                                                'un '
+                                                                                                                                                                                                                                                                                                                                                'petit '
+                                                                                                                                                                                                                                                                                                                                                'programme '
+                                                                                                                                                                                                                                                                                                                                                'au '
+                                                                                                                                                                                                                                                                                                                                                'nom '
+                                                                                                                                                                                                                                                                                                                                                'de '
+                                                                                                                                                                                                                                                                                                                                                'votre '
+                                                                                                                                                                                                                                                                                                                                                'serveur '
+                                                                                                                                                                                                                                                                                                                                                '- '
+                                                                                                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                                                                                                'joueur '
+                                                                                                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                                                                                                'lance, '
+                                                                                                                                                                                                                                                                                                                                                'il '
+                                                                                                                                                                                                                                                                                                                                                'récupère '
+                                                                                                                                                                                                                                                                                                                                                'vos '
+                                                                                                                                                                                                                                                                                                                                                'mods '
+                                                                                                                                                                                                                                                                                                                                                'et '
+                                                                                                                                                                                                                                                                                                                                                'les '
+                                                                                                                                                                                                                                                                                                                                                'nouvelles, '
+                                                                                                                                                                                                                                                                                                                                                'puis '
+                                                                                                                                                                                                                                                                                                                                                'ouvre '
+                                                                                                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                                                                                                'client. '
+                                                                                                                                                                                                                                                                                                                                                '« '
+                                                                                                                                                                                                                                                                                                                                                'website '
+                                                                                                                                                                                                                                                                                                                                                '» '
+                                                                                                                                                                                                                                                                                                                                                ': '
+                                                                                                                                                                                                                                                                                                                                                'envoyez-le '
+                                                                                                                                                                                                                                                                                                                                                'à '
+                                                                                                                                                                                                                                                                                                                                                "l'adresse "
+                                                                                                                                                                                                                                                                                                                                                'ci-dessous '
+                                                                                                                                                                                                                                                                                                                                                '(GitHub '
+                                                                                                                                                                                                                                                                                                                                                'Pages '
+                                                                                                                                                                                                                                                                                                                                                'est '
+                                                                                                                                                                                                                                                                                                                                                'gratuit). '
+                                                                                                                                                                                                                                                                                                                                                'Si '
+                                                                                                                                                                                                                                                                                                                                                'vous '
+                                                                                                                                                                                                                                                                                                                                                'changez '
+                                                                                                                                                                                                                                                                                                                                                'un '
+                                                                                                                                                                                                                                                                                                                                                'mod '
+                                                                                                                                                                                                                                                                                                                                                'plus '
+                                                                                                                                                                                                                                                                                                                                                'tard, '
+                                                                                                                                                                                                                                                                                                                                                'refaites-le '
+                                                                                                                                                                                                                                                                                                                                                'et '
+                                                                                                                                                                                                                                                                                                                                                'renvoyez '
+                                                                                                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                                                                                                'dossier '
+                                                                                                                                                                                                                                                                                                                                                '- '
+                                                                                                                                                                                                                                                                                                                                                'chaque '
+                                                                                                                                                                                                                                                                                                                                                'joueur '
+                                                                                                                                                                                                                                                                                                                                                'recevra '
+                                                                                                                                                                                                                                                                                                                                                'le '
+                                                                                                                                                                                                                                                                                                                                                'changement '
+                                                                                                                                                                                                                                                                                                                                                'au '
+                                                                                                                                                                                                                                                                                                                                                'prochain '
+                                                                                                                                                                                                                                                                                                                                                'lancement.',
+ 'Mods': 'Mods',
+ 'Mods with switches': 'Mods avec interrupteurs',
+ 'Mods with switches…': 'Mods avec interrupteurs…',
+ 'Name of the server': 'Nom du serveur',
+ 'News for the players (first line = title; it is added above the older news)': 'Nouvelles pour les joueurs '
+                                                                                '(première ligne = titre ; '
+                                                                                'ajoutée au-dessus des '
+                                                                                'anciennes)',
+ 'No news.': 'Pas de nouvelles.',
+ 'Not in the game yet: press "Put it into the game".': 'Pas encore dans le jeu : appuyez sur « Appliquer au '
+                                                       'jeu ».',
+ 'Nothing in the game was changed.': "Rien n'a été changé dans le jeu.",
+ 'On / off': 'Activer / désactiver',
+ 'Out of the list': 'Retirer de la liste',
+ 'Page of the server': 'Page du serveur',
+ 'Page or Discord of the server (https://…)': 'Page ou Discord du serveur (https://…)',
+ 'Picture (PNG)…': 'Image (PNG)…',
+ 'Play anyway': 'Jouer quand même',
+ 'Putting the mods in order…': 'Mise en ordre des mods…',
+ 'See it as a player': 'Voir comme un joueur',
+ 'Start options (leave empty if you do not know)': 'Options de lancement (laissez vide si vous ne savez pas)',
+ 'Switch the mod off first.': "Désactivez d'abord ce mod.",
+ 'Take the mods off': 'Retirer les mods',
+ 'The file launcher.json next to this program cannot be read.': 'Impossible de lire le fichier launcher.json '
+                                                                'à côté de ce programme.',
+ 'The mods of this server change a program file of the game. Only go on when you trust the server': 'Les '
+                                                                                                    'mods de '
+                                                                                                    'ce '
+                                                                                                    'serveur '
+                                                                                                    'modifient '
+                                                                                                    'un '
+                                                                                                    'fichier '
+                                                                                                    'programme '
+                                                                                                    'du jeu. '
+                                                                                                    'Continuez '
+                                                                                                    'seulement '
+                                                                                                    'si vous '
+                                                                                                    'faites '
+                                                                                                    'confiance '
+                                                                                                    'au '
+                                                                                                    'serveur',
+ 'The page of the server does not answer. You can play with the mods you have.': 'La page du serveur ne '
+                                                                                 'répond pas. Vous pouvez '
+                                                                                 'jouer avec les mods que '
+                                                                                 'vous avez.',
+ 'The server took a mod away.': 'Le serveur a retiré un mod.',
+ 'This file is not in the game folder': "Ce fichier n'est pas dans le dossier du jeu",
+ 'Update and play': 'Mettre à jour et jouer',
+ 'Where should the two folders go?': 'Où mettre les deux dossiers ?',
+ 'a downloaded file is damaged or was changed on the way - it was not used': 'un fichier téléchargé est '
+                                                                             'abîmé ou a été modifié en '
+                                                                             "chemin - il n'a pas été "
+                                                                             'utilisé',
+ 'clashes with': 'en conflit avec',
+ 'mod': 'mod',
+ 'none yet': "rien pour l'instant",
+ 'off': 'désactivé',
+ 'on': 'activé',
+ 'switch': 'interrupteur',
+ 'the address must begin with https://': "l'adresse doit commencer par https://",
+ 'the client must be the name of an .exe in the game folder': "le client doit être le nom d'un .exe du "
+                                                              'dossier du jeu',
+ 'this launcher is too old - get the new one from the page of the server': 'ce launcher est trop ancien - '
+                                                                           'prenez le nouveau sur la page du '
+                                                                           'serveur'})
+MSG.update({'Put on before without a switch: {}. Take them off under "Packs on this client" first, then add them here.': 'Installés '
+                                                                                                              'avant '
+                                                                                                              'sans '
+                                                                                                              'interrupteur '
+                                                                                                              ': '
+                                                                                                              '{}. '
+                                                                                                              'Retirez-les '
+                                                                                                              "d'abord "
+                                                                                                              'dans '
+                                                                                                              '« '
+                                                                                                              'Packs '
+                                                                                                              'sur '
+                                                                                                              'ce '
+                                                                                                              'client '
+                                                                                                              '», '
+                                                                                                              'puis '
+                                                                                                              'ajoutez-les '
+                                                                                                              'ici.',
+ 'Your own changes are the mod "{}" now.': 'Vos propres changements sont maintenant le mod « {} ».'})
+
+UI.update({'A launcher for the players of your server: news, mods and start in one button': 'Un launcher pour vos '
+                                                                                  'joueurs : nouvelles, mods '
+                                                                                  'et lancement en un bouton',
+ 'Above: the frames as they are. Below: with your change. A red frame means the spot was not found for sure - look at it. Click a frame to leave it out.': 'En '
+                                                                                                                                                           'haut '
+                                                                                                                                                           'les '
+                                                                                                                                                           'images '
+                                                                                                                                                           'telles '
+                                                                                                                                                           'quelles, '
+                                                                                                                                                           'en '
+                                                                                                                                                           'bas '
+                                                                                                                                                           'avec '
+                                                                                                                                                           'votre '
+                                                                                                                                                           'changement. '
+                                                                                                                                                           'Cadre '
+                                                                                                                                                           'rouge '
+                                                                                                                                                           ': '
+                                                                                                                                                           "l'endroit "
+                                                                                                                                                           "n'est "
+                                                                                                                                                           'pas '
+                                                                                                                                                           'sûr '
+                                                                                                                                                           '- '
+                                                                                                                                                           'regardez-le. '
+                                                                                                                                                           'Cliquez '
+                                                                                                                                                           'sur '
+                                                                                                                                                           'une '
+                                                                                                                                                           'image '
+                                                                                                                                                           'pour '
+                                                                                                                                                           "l'exclure.",
+ 'Another colour for the windows and buttons of the game': 'Une autre couleur pour les fenêtres et boutons '
+                                                           'du jeu',
+ 'As in the game': 'Comme dans le jeu',
+ 'Autumn': 'Automne',
+ 'Buttons, bars and windows of the game get another colour; drawings and letters stay. Left as it is now, right the new one. Pictures you had changed yourself are changed too.': 'Boutons, '
+                                                                                                                                                                                  'barres '
+                                                                                                                                                                                  'et '
+                                                                                                                                                                                  'fenêtres '
+                                                                                                                                                                                  'changent '
+                                                                                                                                                                                  'de '
+                                                                                                                                                                                  'couleur '
+                                                                                                                                                                                  '; '
+                                                                                                                                                                                  'dessins '
+                                                                                                                                                                                  'et '
+                                                                                                                                                                                  'lettres '
+                                                                                                                                                                                  'restent. '
+                                                                                                                                                                                  'À '
+                                                                                                                                                                                  'gauche '
+                                                                                                                                                                                  "l'actuel, "
+                                                                                                                                                                                  'à '
+                                                                                                                                                                                  'droite '
+                                                                                                                                                                                  'le '
+                                                                                                                                                                                  'nouveau. '
+                                                                                                                                                                                  'Vos '
+                                                                                                                                                                                  'images '
+                                                                                                                                                                                  'déjà '
+                                                                                                                                                                                  'modifiées '
+                                                                                                                                                                                  'changent '
+                                                                                                                                                                                  'aussi.',
+ 'Change one frame of a sprite first: click the sprite, pick the frame with ◀ ▶, then "Draw on the picture" or "Replace". Come back here and the other frames get the same change.': 'Changez '
+                                                                                                                                                                                     "d'abord "
+                                                                                                                                                                                     'une '
+                                                                                                                                                                                     'image '
+                                                                                                                                                                                     ': '
+                                                                                                                                                                                     'cliquez '
+                                                                                                                                                                                     'sur '
+                                                                                                                                                                                     'la '
+                                                                                                                                                                                     'figure, '
+                                                                                                                                                                                     'choisissez '
+                                                                                                                                                                                     "l'image "
+                                                                                                                                                                                     'avec '
+                                                                                                                                                                                     '◀ '
+                                                                                                                                                                                     '▶, '
+                                                                                                                                                                                     'puis '
+                                                                                                                                                                                     '« '
+                                                                                                                                                                                     'Dessiner '
+                                                                                                                                                                                     '» '
+                                                                                                                                                                                     'ou '
+                                                                                                                                                                                     '« '
+                                                                                                                                                                                     'Remplacer '
+                                                                                                                                                                                     '». '
+                                                                                                                                                                                     'Revenez '
+                                                                                                                                                                                     'ici '
+                                                                                                                                                                                     'et '
+                                                                                                                                                                                     'les '
+                                                                                                                                                                                     'autres '
+                                                                                                                                                                                     'images '
+                                                                                                                                                                                     'recevront '
+                                                                                                                                                                                     'le '
+                                                                                                                                                                                     'même '
+                                                                                                                                                                                     'changement.',
+ 'Change one frame of an animation, the others follow': "Changez une image de l'animation, les autres "
+                                                        'suivent',
+ "Colour of the game's interface": "Couleur de l'interface du jeu",
+ "Colour of the game's interface…": "Couleur de l'interface du jeu…",
+ 'Dark windows too': 'Fenêtres sombres aussi',
+ 'Deep sea': 'Fond marin',
+ 'Done. Only this map changed.': 'Terminé. Seule cette carte a changé.',
+ 'From what': "D'où",
+ 'From what and to what (tree of an item)': "D'où et pour quoi (arbre d'un objet)",
+ 'From what and to what (tree of an item)…': "D'où et pour quoi (arbre d'un objet)…",
+ 'Items a quest, a recipe or a skill asks for, while no monster, quest, shop or box gives them. Many are given by the server in the real game, so look before you change something.': 'Objets '
+                                                                                                                                                                                      'demandés '
+                                                                                                                                                                                      'par '
+                                                                                                                                                                                      'une '
+                                                                                                                                                                                      'quête, '
+                                                                                                                                                                                      'une '
+                                                                                                                                                                                      'recette '
+                                                                                                                                                                                      'ou '
+                                                                                                                                                                                      'une '
+                                                                                                                                                                                      'compétence, '
+                                                                                                                                                                                      'mais '
+                                                                                                                                                                                      'que '
+                                                                                                                                                                                      'rien '
+                                                                                                                                                                                      'ne '
+                                                                                                                                                                                      'donne. '
+                                                                                                                                                                                      'Dans '
+                                                                                                                                                                                      'le '
+                                                                                                                                                                                      'vrai '
+                                                                                                                                                                                      'jeu, '
+                                                                                                                                                                                      'le '
+                                                                                                                                                                                      'serveur '
+                                                                                                                                                                                      'en '
+                                                                                                                                                                                      'donne '
+                                                                                                                                                                                      'beaucoup '
+                                                                                                                                                                                      ': '
+                                                                                                                                                                                      'vérifiez '
+                                                                                                                                                                                      'avant '
+                                                                                                                                                                                      'de '
+                                                                                                                                                                                      'changer.',
+ 'Left: every way to get the item. Right: everything it is needed for. Open a line to go on from there; double-click = show it in the database. Shops, recipes and boxes come from your server world.': 'À '
+                                                                                                                                                                                                        'gauche '
+                                                                                                                                                                                                        ': '
+                                                                                                                                                                                                        'toutes '
+                                                                                                                                                                                                        'les '
+                                                                                                                                                                                                        'façons '
+                                                                                                                                                                                                        "d'obtenir "
+                                                                                                                                                                                                        "l'objet. "
+                                                                                                                                                                                                        'À '
+                                                                                                                                                                                                        'droite '
+                                                                                                                                                                                                        ': '
+                                                                                                                                                                                                        'ce '
+                                                                                                                                                                                                        'à '
+                                                                                                                                                                                                        'quoi '
+                                                                                                                                                                                                        'il '
+                                                                                                                                                                                                        'sert. '
+                                                                                                                                                                                                        'Dépliez '
+                                                                                                                                                                                                        'une '
+                                                                                                                                                                                                        'ligne '
+                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                        'continuer '
+                                                                                                                                                                                                        '; '
+                                                                                                                                                                                                        'double-clic '
+                                                                                                                                                                                                        'pour '
+                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                        'voir '
+                                                                                                                                                                                                        'dans '
+                                                                                                                                                                                                        'la '
+                                                                                                                                                                                                        'base. '
+                                                                                                                                                                                                        'Boutiques, '
+                                                                                                                                                                                                        'recettes '
+                                                                                                                                                                                                        'et '
+                                                                                                                                                                                                        'coffres '
+                                                                                                                                                                                                        'viennent '
+                                                                                                                                                                                                        'du '
+                                                                                                                                                                                                        'monde '
+                                                                                                                                                                                                        'de '
+                                                                                                                                                                                                        'votre '
+                                                                                                                                                                                                        'serveur.',
+ 'Needed, but nobody gives it': 'Nécessaire, mais personne ne le donne',
+ 'Needed, but nobody gives it…': 'Nécessaire, mais personne ne le donne…',
+ 'Painting grass and trees… this can take a minute.': 'Herbe et arbres en cours… cela peut prendre une '
+                                                      'minute.',
+ 'Rose': 'Rose',
+ 'Same change on the other frames': 'Même changement sur les autres images',
+ 'Same change on the other frames…': 'Même changement sur les autres images…',
+ 'Season of the whole map': 'Saison de toute la carte',
+ 'Silver': 'Argent',
+ 'Spring': 'Printemps',
+ 'Switch any mod on or off, in any order': "Activez et désactivez les mods dans n'importe quel ordre",
+ 'The files NStpuData… with the pictures of the interface are not in the game folder.': 'Les fichiers '
+                                                                                        'NStpuData… de '
+                                                                                        "l'interface ne sont "
+                                                                                        'pas dans le dossier '
+                                                                                        'du jeu.',
+ 'The tree of an item: from what and to what': "Arbre d'un objet : d'où et pour quoi",
+ 'There is no grass and no tree on this map to change.': "Il n'y a ni herbe ni arbre à changer sur cette "
+                                                         'carte.',
+ 'This map has the season of the game already.': 'Cette carte a déjà la saison du jeu.',
+ 'To what': 'Pour quoi',
+ 'Violet': 'Violet',
+ 'What I drew': "Ce que j'ai dessiné",
+ 'Winter, spring or autumn on a whole map with one click': 'Hiver, printemps ou automne sur toute la carte '
+                                                           'en un clic',
+ 'dropped by': 'lâché par',
+ 'gives': 'donne',
+ 'how': 'comment',
+ 'in the box': 'dans le coffre',
+ 'left out': 'exclue',
+ 'made from': 'fabriqué avec',
+ 'makes': 'produit',
+ 'needed for': 'nécessaire pour',
+ 'sold by': 'vendu par',
+ 'the changed picture has another size than before': "l'image modifiée n'a plus la même taille",
+ 'yours': 'la vôtre'})
+MSG.update({'New colours also on the {} other poses of this figure': 'Nouvelles couleurs aussi sur les {} autres poses '
+                                                          'de cette figure',
+ '{} frames changed, {} other poses recoloured. Press Save to write the file.': '{} images changées, {} '
+                                                                                'autres poses recolorées. '
+                                                                                'Appuyez sur Enregistrer.',
+ '{} interface pictures have the new colour. Press Save to write the files.': "{} images de l'interface ont "
+                                                                              'la nouvelle couleur. Appuyez '
+                                                                              'sur Enregistrer.',
+ '{} ways to get it, {} uses': "{} façons de l'obtenir, {} usages"})

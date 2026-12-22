@@ -28,6 +28,7 @@ class LooksMixin:
                   ("New look of a monster (other colours)…", "open_new_look"),
                   ("Pets and partners…", "open_companions"), ("Clothes side by side…", "open_wardrobe"), None,
                   ("Frames from one sheet (PNG)…", "gallery_frames_from_sheet"),
+                  ("Same change on the other frames…", "open_frame_spread"),
                   ("Where the frames stand (move them)…", "open_frame_shift")]
 
     def _monster_or_ask(self, title: str):

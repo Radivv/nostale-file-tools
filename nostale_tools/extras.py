@@ -238,6 +238,12 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.59.0": ['Switch any mod on or off, in any order',
+               'A launcher for the players of your server: news, mods and start in one button',
+               'Winter, spring or autumn on a whole map with one click',
+               'Change one frame of an animation, the others follow',
+               'The tree of an item: from what and to what',
+               'Another colour for the windows and buttons of the game'],
     "3.58.0": ['How long from level 1 to 99: hours per level for every class, with the XP rate of your server.',
                'Save and try it in the game: one entry in the Tools menu saves everything and starts the client of your own server.'],
     "3.57.0": ['3D map: paint the ground with every ground of the game - snow onto a meadow, a path of sand, a field.',

@@ -30,6 +30,8 @@ WORDS = {
     "silent": "says and sells nothing yet.", "close": "Close", "shop": "Shop", "server": "The server does this.", "weather": "Weather", "snow": "Snow", "rain": "Rain", "leaves": "Falling leaves",
     "before": "This is how the map is in the file. Nothing can be changed here.", "showbefore": "As it was before", "now": "Back to my map", "film": "Make a film", "filmstop": "Stop the film", "filmdone": "The film is in your downloads.", "nofilm": "This browser cannot make films.",
     "paint": "Paint the ground", "paintshow": "Show the grounds of this map", "paintfrom": "Grounds of map", "painthint": "Paint with the left button. It lies on the ground like the paths of the game. Esc stops.",
+    "season": "Season of the whole map", "winter": "Winter", "spring": "Spring", "autumn": "Autumn", "asgame": "As in the game",
+    "seasonwait": "Painting grass and trees… this can take a minute.", "seasondone": "Done. Only this map changed.",
     "work": "Check and go back", "check": "Mistakes on this map", "checkrun": "Look for mistakes", "checking": "Looking…", "found": "places to look at", "fine": "Nothing wrong was found.",
     "steps": "What I did (go back to any step)", "nosteps": "Nothing was changed yet.", "change": "a change", "backto": "Take back everything up to here", "play": "Try it out", "playon": "Monsters come alive", "playoff": "Stop the fight", "attack": "Attack", "kills": "Beaten", "lostfight": "You lost. Up again in 3 seconds.",
     "nomobs": "There are no monsters on this map yet. Put some down below.", "playhint": "Click a monster to attack it, or use the skills. They hit back.",
@@ -139,7 +141,7 @@ gl.bindTexture(gl.TEXTURE_2D,t.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
 if(id>=0){busy++;const i=new Image();i.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);t.ok=true;busy--;need=true};i.onerror=()=>{busy--};i.src='tex/'+id}return t.t}
+if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);t.ok=true;busy--;need=true};i.onerror=()=>{busy--};i.src='tex/'+id+(freshOf[id]?'?'+freshOf[id]:'')}return t.t}
 async function loadModels(keys){keys=keys.filter(k=>!models.has(k));if(!keys.length)return;for(let a=0;a<keys.length;a+=40){const part=keys.slice(a,a+40);
 const r=await fetch('models/'+part.join(','));if(!r.ok)throw new Error(await r.text());const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));
 const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(b,4+n),gl.STATIC_DRAW);
@@ -252,7 +254,7 @@ if(gate)el('div',s,{id:'info',textContent:W['gate'+gate.step]});const d=el('deta
 el('input',d,{type:'text',className:'mf',placeholder:W.mapfind,ariaLabel:W.mapfind,value:mapText,oninput:e=>{mapText=e.target.value;clearTimeout(findT);findT=setTimeout(findMaps,250)}});P.maps=el('div',d,{className:'found'});if(d.open)findMaps()}
 function gateAt(p){const x=Math.floor(p[0]*2),y=Math.floor(p[2]*2);if(gate.step===1)setGate({step:2,map1:S.map,x1:x,y1:y});else if(gate.step===3)op({op:'portal_new',ids:[],...gate,x,y,both:bothWays}).then(j=>{if(j&&j.placed){setGate(null);toast(W.gatedone)}})}
 /* ---- the small map: the grid stretched to a square, like in the game ---- */
-const mini=$('mini'),miniI=new Image();let miniOf=-1;miniI.onload=()=>need=true;function drawMini(){const on=show.mini&&cells;mini.style.display=on?'':'none';if(!on)return;if(miniOf!==S.map){miniOf=S.map;miniI.src='mini/'+S.map}const g=mini.getContext('2d'),n=340,kx=n*2/S.cells[0],ky=n*2/S.cells[1];
+const mini=$('mini'),miniI=new Image();let miniOf='';miniI.onload=()=>need=true;function drawMini(){const on=show.mini&&cells;mini.style.display=on?'':'none';if(!on)return;const mk=S.map+'?'+(freshOf[0x5551D000+S.map]||0);if(miniOf!==mk){miniOf=mk;miniI.src='mini/'+mk}const g=mini.getContext('2d'),n=340,kx=n*2/S.cells[0],ky=n*2/S.cells[1];
 g.fillStyle='#121419';g.fillRect(0,0,n,n);if(miniI.naturalWidth)g.drawImage(miniI,0,0,n,n);if(show.marks)for(const m of S.marks){g.fillStyle=names[m[0]]||'#fff';const p=m[0]==='portals';g.beginPath();g.arc(m[1]*kx,m[2]*ky,p?6:4,0,7);g.fill();if(p){g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()}}
 const w=cv.clientWidth,h=cv.clientHeight,c=[[0,0],[w,0],[w,h],[0,h]].map(([x,y])=>onPlane(x,y,cam.t[1]));if(c.every(Boolean)&&!walk){g.strokeStyle='#ffd257';g.lineWidth=2.5;g.beginPath();c.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]*kx,p[2]*ky));g.closePath();g.stroke()}
 const t=walk?[walk.x,walk.z]:[cam.t[0],cam.t[2]];g.fillStyle='#ffd257';g.strokeStyle='#1a1406';g.lineWidth=2;g.beginPath();g.arc(t[0]*kx,t[1]*ky,6,0,7);g.fill();g.stroke()}

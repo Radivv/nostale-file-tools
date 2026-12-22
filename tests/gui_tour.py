@@ -390,6 +390,131 @@ def player_test():
     p.root.destroy()
 
 
+def mods_test():
+    """Mods with switches, the launcher maker and the launcher itself against a web page on this computer."""
+    import http.server
+    import shutil
+    import threading
+    import time
+
+    from nostale_tools import launcher, modpack, modswitch
+    from nostale_tools.gui_launcher import Launcher
+    root = os.path.join(HOME, "player")
+    data = os.path.join(root, "NostaleData", "NSipData.NOS")
+    packs = []
+    was = open(data, "rb").read()
+    for name, (a, b) in (("Red hats", (0, 1)), ("Blue hats", (0, 2))):
+        shutil.copy(data, data + ".bak")
+        head, icons = zlibnos.header_of(data), zlibnos.read_archive(data)[1]
+        zlibnos.set_data(icons[a], icons[b].data())
+        zlibnos.write_archive(data, head, icons)
+        packs.append(os.path.join(HOME, name + ".ntmod"))
+        modpack.create(modpack.find_pairs(root), packs[-1], name, "me", version="1.0")
+        shutil.move(data + ".bak", data)
+    old = app.game_dir.get()
+    app.game_dir.set(os.path.dirname(data))
+    unsaved, app.dirty = app.dirty, type(app.dirty)()       # unsaved work of the tour belongs to the other client
+    win = app.open_mod_switches()
+    win.add(packs)
+    check("two mods in the list", len(win.tree.get_children()) == 2 and "Blue hats" in win.tree.set(win.tree.get_children()[0], "clashes with"))
+
+    def go():
+        win.go()
+        spin(lambda: str(win.buttons[0]["state"]) != "disabled", 20)
+        return open(data, "rb").read()
+    both = go()
+    check("both are on", both != was)
+    win.tree.selection_set(win.tree.get_children()[1])
+    win.move(-1)
+    one = go()
+    check("another order, another winner", one not in (was, both))
+    win.flip(win.tree.get_children()[0])
+    win.flip(win.tree.get_children()[1])
+    check("all off: the game as it was", go() == was)
+    spin(seconds=.2)
+    win.drop()
+    win.destroy()
+    app.game_dir.set(old)
+    app.dirty = unsaved
+    app.files_changed()
+
+    out = os.path.join(HOME, "launcher")
+    os.makedirs(out)
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **k):
+            super().__init__(*a, directory=os.path.join(out, "website"), **k)
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    win = app.open_launcher_maker()
+    win.v["name"].set("Test Server")
+    win.v["url"].set("http://example.com")
+    check("only a safe address", win.go(out) is None)
+    win.v["url"].set(f"http://127.0.0.1:{srv.server_port}/")
+    win.v["start"].set("Client.exe")
+    win.pick(packs[:1])
+    win.news.insert("1.0", "Winter is here\nSnow on the meadows.")
+    check("both folders", bool(win.go(out)) and os.path.isfile(os.path.join(out, "website", "server.json")))
+    see = win.look()
+    spin(seconds=.3)
+    check("as a player sees it", "Winter is here" in see.see.news.get("1.0", "end"))
+    see.destroy()
+    win.destroy()
+    flag = os.path.join(root, "started")
+    with open(os.path.join(root, "Client.exe"), "w") as f:
+        f.write(f"#!/bin/sh\ntouch '{flag}'\n")
+    os.chmod(os.path.join(root, "Client.exe"), 0o755)
+    me = Launcher(os.path.join(out, "for players"))
+    me.folder.set(root)
+
+    def until(fn):
+        end = time.time() + 15
+        while not fn() and time.time() < end:
+            me.root.update()
+            time.sleep(.02)
+        return fn()
+    check("the launcher sees a new mod", until(lambda: me.state == "new"))
+    if os.name != "nt":
+        me.go()
+        check("it puts the mod on and starts the client", until(lambda: os.path.isfile(flag)) and open(data, "rb").read() != was)
+        me.off()
+        check("and takes it off", until(lambda: me.state != "work") and open(data, "rb").read() == was)
+    me.root.destroy()
+    srv.shutdown()
+    print("     mods known:", len(modswitch.load(gui.CACHE, root)["mods"]), launcher.LOCAL)
+
+
+def small_new_test():
+    """The tree of an item, the colour of the interface and one change on every frame."""
+    win = app.open_item_tree(1)
+    check("the tree of an item", win.graph.from_what and all(t.winfo_exists() for t in win.trees))
+    item = next(iter(win.graph.from_what))
+    win.v["item"].set(str(item))
+    check("ways to get it", len(win.trees[0].get_children()) >= 1)
+    win.lonely().destroy()
+    win.destroy()
+    app.open_ui_theme()
+    app.show("gallery")
+    name = next(f for f in sorted(os.listdir(DATA)) if f.startswith("NSmpData") and f.endswith(".NOS"))
+    app.gallery_open(os.path.join(DATA, name))
+    spin(lambda: bool(app.ga_all) and name in str(app.ga_path))
+    e = next(x for x in app.ga_all if len(zlibnos.frames(x.data())) > 1)
+    app.gallery_select(e, 0)
+    check("nothing to spread yet", app.open_frame_spread() is None)
+    before = zlibnos.frames(e.data())
+    w, h, _, _, px = before[0]
+    app.replace_frame(app.ga_path, e, 0, (w, h, bytes(255 - v if i % 4 != 3 else v for i, v in enumerate(px))))
+    win = app.open_frame_spread()
+    check("new colours are learned", len(win.colors) > 0)
+    win.v_all.set(True)
+    win.apply()
+    after = zlibnos.frames(e.data())
+    check("every frame changed", all(a[4] != b[4] and a[:2] == b[:2] for a, b in zip(after, before)))
+
+
 def map3d_test():
     """The 3D map: asks its server what the page asks, from a second thread as the page does."""
     import json
@@ -772,6 +897,8 @@ def report_test():
 
 
 step("player", player_test) if len(sys.argv) <= 2 else None
+step("small new", small_new_test) if len(sys.argv) <= 2 else None
+step("mods", mods_test) if len(sys.argv) <= 2 else None
 step("drop", drop_test) if len(sys.argv) <= 2 else None
 step("events", events_test)
 step("story", story_test)

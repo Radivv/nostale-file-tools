@@ -1,5 +1,15 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.59.0 (mods with switches, a launcher for players, seasons):
+
+* **Mods with switches** – any number of mods, each on or off, in the order you like; your own changes are kept as a mod, and after a game update the mods go onto the new files.
+* **Launcher for the players of your server** – a small program with the name of your server: news, picture, one button. It fetches your mods over https, checks them, puts them on and starts the client.
+* **Season of a whole map** – winter, spring or autumn with one click in the 3D map; no other map changes.
+* **The same change on the other frames** – recolour or draw on one frame, the rest of the animation follows.
+* **From what and to what** – the tree of an item, and a list of items that are needed but given by nobody.
+* **Colour of the game's interface** – buttons, bars and windows in another colour.
+* Light painted on the ground and pictures changed twice are shown at once in the 3D map.
+
 New in 3.58.0 (how long from level 1 to 99, save and try it in the game):
 
 - **How long from level 1 to 99** (Tools -> Server): a chart with the hours of plain hunting for every level and class, with the XP your monsters give now and the rate of your server. It shows where players get stuck. XP and HP per level come from NosCore.Algorithm (MIT).
