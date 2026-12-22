@@ -122,7 +122,8 @@ the terms of service.
   models and textures in one file for another client.
 - **Comfort**: tabs in the database, records edited last on the Home page, a to-do list for the mod, own keyboard shortcuts,
   larger letters, several clients with names and a database each, records copied from one client to another.
-- **A map of your own from nothing**: a new empty map, your own ground (hills, ponds, roads, seven kinds of ground), shaped with a
+- **A map of your own from nothing**: a new empty map, your own ground (hills, ponds, roads, seven kinds of ground), trees and
+  flowers taken over from a map you like, shaped with a
   brush in the 3D map; then trees by the dozen, houses, monsters and portals.
 - **Walk over any map** in the 3D view like in the game: click where to go, walls stop you, portals take you to the next map.
 - **An example mod** made step by step from your own game, to learn from.

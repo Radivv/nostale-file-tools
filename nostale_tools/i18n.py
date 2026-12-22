@@ -9104,6 +9104,66 @@ PL.update({'Shape the ground with a brush in the 3D map: raise, lower, smooth, m
                                                                                                                                  'nim.'})
 MSG_PL.update({})
 
+PL.update({'Block the cells under trees': 'Zablokuj pola pod drzewami',
+ 'Decorate like another map': 'Udekoruj jak inna mapa',
+ 'Decorate like another map…': 'Udekoruj jak inna mapa…',
+ 'Decorate your own ground like a map you know: whole trees, bushes and flowers of that map are spread beside the roads, not in the water.': 'Udekoruj '
+                                                                                                                                             'własny '
+                                                                                                                                             'teren '
+                                                                                                                                             'jak '
+                                                                                                                                             'znana '
+                                                                                                                                             'Ci '
+                                                                                                                                             'mapa: '
+                                                                                                                                             'całe '
+                                                                                                                                             'drzewa, '
+                                                                                                                                             'krzaki '
+                                                                                                                                             'i '
+                                                                                                                                             'kwiaty '
+                                                                                                                                             'z '
+                                                                                                                                             'tamtej '
+                                                                                                                                             'mapy '
+                                                                                                                                             'staną '
+                                                                                                                                             'obok '
+                                                                                                                                             'dróg, '
+                                                                                                                                             'nie '
+                                                                                                                                             'w '
+                                                                                                                                             'wodzie.',
+ 'Like map number': 'Jak na mapie numer',
+ 'No trees or small things were found on that map.': 'Na tamtej mapie nie znaleziono drzew ani drobiazgów.',
+ 'This needs a ground made with Own ground for this map.': 'Do tego potrzebny jest teren zrobiony przez '
+                                                           '„Własny teren tej mapy”.',
+ 'Trees and other tall things': 'Drzewa i inne wysokie rzeczy',
+ 'Trees, bushes and flowers of a map you like are spread over your own ground: beside the roads, not in the water, not on portals or monsters. Ctrl + Z takes it back.': 'Drzewa, '
+                                                                                                                                                                         'krzaki '
+                                                                                                                                                                         'i '
+                                                                                                                                                                         'kwiaty '
+                                                                                                                                                                         'z '
+                                                                                                                                                                         'mapy, '
+                                                                                                                                                                         'która '
+                                                                                                                                                                         'Ci '
+                                                                                                                                                                         'się '
+                                                                                                                                                                         'podoba, '
+                                                                                                                                                                         'rozrzucone '
+                                                                                                                                                                         'po '
+                                                                                                                                                                         'Twoim '
+                                                                                                                                                                         'terenie: '
+                                                                                                                                                                         'obok '
+                                                                                                                                                                         'dróg, '
+                                                                                                                                                                         'nie '
+                                                                                                                                                                         'w '
+                                                                                                                                                                         'wodzie, '
+                                                                                                                                                                         'nie '
+                                                                                                                                                                         'na '
+                                                                                                                                                                         'portalach '
+                                                                                                                                                                         'ani '
+                                                                                                                                                                         'potworach. '
+                                                                                                                                                                         'Ctrl '
+                                                                                                                                                                         '+ '
+                                                                                                                                                                         'Z '
+                                                                                                                                                                         'cofa.'})
+MSG_PL.update({'{} things placed - look at them in the 3D map, then Save': 'Postawione rzeczy: {} - obejrzyj je w mapie '
+                                                             '3D, potem Zapisz'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

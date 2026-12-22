@@ -1,13 +1,14 @@
 """The window "Own ground for this map".  App inherits TerrainMixin."""
 from __future__ import annotations
 
+import math
 import os
 import random
 import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox
 
-from . import i18n, mappics, maps, modelmake, models, terrain, zlibnos
+from . import i18n, mappics, maps, modelmake, models, terrain, world, zlibnos
 from .i18n import M, T
 from .splash import bmp_rgba
 
@@ -121,6 +122,7 @@ class TerrainMixin:
         for name, entries in files.items():
             self.big_put(name, entries, "shape of the own ground")
         sc, mine = self.mp_scene, set(keys)
+        rows, moves = [], []
         for node, _, chain in sc.objects():
             key = sc.model_key(node)
             if key in sizes and node.kind == 1:
@@ -129,10 +131,19 @@ class TerrainMixin:
             elif key not in mine:
                 b = node.bounds
                 px, pz = (node.pos[0], node.pos[2]) if b[0] <= node.pos[0] <= b[3] else ((b[0] + b[3]) / 2, (b[2] + b[5]) / 2)
-                if x0 <= px <= x1 and z0 <= pz <= z1:
-                    dy = g.at(px, pz) - was.at(px, pz)
-                    if abs(dy) > 1e-4:
-                        sc.move(node, chain, 0, dy, 0)
+                if x0 - 8 <= px <= x1 + 8 and z0 - 8 <= pz <= z1 + 8:
+                    rows.append((node, chain, px, pz, b[1] - was.at(px, pz) > .8, g.at(px, pz) - was.at(px, pz)))
+        trunks = [r for r in rows if not r[4]]
+        for node, chain, px, pz, hangs, dy in rows:
+            if hangs:                                        # a crown goes with its trunk, or the tree falls apart
+                own = min((t for t in trunks if t[0].bounds[0] - .5 <= px <= t[0].bounds[3] + .5 and
+                           t[0].bounds[2] - .5 <= pz <= t[0].bounds[5] + .5 and t[0].bounds[4] - t[0].bounds[1] > 1),
+                          key=lambda t: math.dist((px, pz), (t[2], t[3])), default=None)
+                dy = own[5] if own else dy
+            moves.append((node, chain, dy))
+        for node, chain, dy in moves:
+            if abs(dy) > 1e-4:
+                sc.move(node, chain, 0, dy, 0)
         sc.fit_light()
         sc.changed = True
         if self.mp_cells:                                    # only where the ground itself says something new
@@ -151,6 +162,157 @@ class TerrainMixin:
             self.map_pic_put(mappics.GROUND, 128, 128, g.light())
             self.m3_fresh(mappics.GROUND + self.mp_id)
         return n
+
+    # ------------------------------------------------------------------ trees and flowers like on another map
+    def map_decorations(self, src: int) -> dict[str, list[tuple]]:
+        """What stands around on a map: {"tall": [(groups, model, how often)], "small": [...]}. A group is a list of objects
+        that belong together: many trees of the game are a trunk and one or more crowns that hang in the air."""
+        sc = maps.Scene(self.mp_entries_stu[src].data())
+        seen: dict[int, list] = {}
+        for n, _, _ in sc.objects():
+            if n.kind == 2 and .2 < n.scale < 50:
+                seen.setdefault(sc.model_key(n), []).append(n)
+        shape, sides = {}, {}
+        for key, nodes in seen.items():
+            m = self.model_get(key)
+            b = nodes[0].bounds
+            sides[key] = max(b[3] - b[0], b[5] - b[2]), b[4] - b[1]
+            shape[key] = models.shape_of(m) if m is not None and m.objects else ""
+        big = [(key, n) for key, nodes in seen.items() if shape[key] in ("tall", "large") and sides[key][0] < 14 and sides[key][1] > 1.5
+               for n in nodes]
+        near: dict[tuple[int, int], list] = {}               # squares of 8 units, so that large maps stay quick
+        for key, n in big:
+            b = n.bounds
+            for i in range(int(b[0] // 8), int(b[3] // 8) + 1):
+                for j in range(int(b[2] // 8), int(b[5] // 8) + 1):
+                    near.setdefault((i, j), []).append((key, n))
+        crowns: dict[int, int] = {}
+        friends: dict[int, list] = {}
+        for k2, nodes in seen.items():
+            if sides[k2][0] >= 14:
+                continue
+            for o in nodes:                                  # what hangs in the air belongs to the nearest trunk
+                q = o.bounds
+                x, z = (q[0] + q[3]) / 2, (q[2] + q[5]) / 2
+                best = None
+                for key, n in near.get((int(x // 8), int(z // 8)), ()):
+                    b = n.bounds
+                    if key != k2 and b[0] - .5 <= x <= b[3] + .5 and b[2] - .5 <= z <= b[5] + .5 and \
+                            b[1] + (b[4] - b[1]) * .25 < q[1] < b[4] + .5:
+                        d = math.dist((x, z), ((b[0] + b[3]) / 2, (b[2] + b[5]) / 2))
+                        if best is None or d < best[0]:
+                            best = d, n
+                if best:
+                    friends.setdefault(id(best[1]), []).append((k2, o))
+        for rows in friends.values():
+            for k2, _ in rows:
+                crowns[k2] = crowns.get(k2, 0) + 1
+        out: dict[str, list[tuple]] = {"tall": [], "small": []}
+        for key, nodes in seen.items():
+            if len(nodes) < 3 or sides[key][0] >= 9 or crowns.get(key, 0) * 2 > len(nodes):
+                continue
+            if shape[key] in ("tall", "large") and sides[key][1] > 1.5:
+                groups = [[(key, n)] + friends.get(id(n), []) for n in nodes[:200]]
+                most = max(len(g) for g in groups)
+                out["tall"].append(([g for g in groups if len(g) * 2 >= most], key, len(nodes)))
+            elif shape[key] == "small":
+                out["small"].append(([[(key, n)] for n in nodes[:200]], key, len(nodes)))
+        return out
+
+    def map_decorate(self, src: int, tall: int, small: int, seed: int = 1, block: bool = True) -> int:
+        """Put trees and small things of another map on the own ground: not on roads, not in water, not on each other."""
+        g = self.ground_get()
+        if g is None:
+            raise ValueError(T("This needs a ground made with Own ground for this map."))
+        if src not in self.mp_entries_stu:
+            raise ValueError(T("This map is not in the game files."))
+        kinds, rnd, sc = self.map_decorations(src), random.Random(seed), self.mp_scene
+        if not kinds["tall"] and not kinds["small"]:
+            raise ValueError(T("No trees or small things were found on that map."))
+        marks = [(o["x"] / maps.CELLS_PER_UNIT, o["y"] / maps.CELLS_PER_UNIT)
+                 for _k, _i, o in world.on_map(self._world() or world.EMPTY, self.mp_id)]
+        mine = set(self._ground[2])
+        stand = []                                           # (x, z, radius) of what is there already
+        for n, _, _ in sc.objects():
+            if sc.model_key(n) not in mine:
+                b = n.bounds
+                stand.append(((b[0] + b[3]) / 2, (b[2] + b[5]) / 2, min(6.0, max(b[3] - b[0], b[5] - b[2]) / 2)))
+        self._map_push_undo()
+        placed, under = 0, []
+        for what, count in (("tall", tall), ("small", small)):
+            rows = kinds[what]
+            if not rows:
+                continue
+            weights = [min(40, r[2]) for r in rows]          # one model used a thousand times must not be everything
+            for _ in range(count):
+                groups, key, _n = rnd.choices(rows, weights)[0]
+                group = rnd.choice(groups)
+                like = group[0][1]
+                b = like.bounds
+                r = max(b[3] - b[0], b[5] - b[2]) / 2
+                need = max(.8, r * .55) if what == "tall" else .3
+                for _try in range(30):
+                    x, z = rnd.uniform(.5, g.w - .5), rnd.uniform(.5, g.d - .5)
+                    if g.wet(x, z, .3) or g.to_road(x, z) < 1.9 + need or g.normal(x, z)[1] < .6 or \
+                            any(math.dist((x, z), p) < 2 + need for p in marks) or \
+                            any(math.dist((x, z), (a, c)) < need + q * .55 for a, c, q in stand):
+                        continue
+                    new = []
+                    for k2, o in group:
+                        dx, dy, dz = (o.pos[i] - like.pos[i] for i in range(3))
+                        node, _sib, chain = sc.paste(o, k2, x + dx, z + dz)
+                        sc.set_pos(node, chain, x + dx, g.at(x, z) + dy, z + dz)
+                        new.append((node, chain))
+                    maps.turn_group(sc, new, rnd.uniform(0, 360))
+                    node = new[0][0]
+                    if what == "tall":
+                        stand.append((x, z, r))
+                        under.append((node.bounds, models.shape_of(self.model_get(key))))
+                    placed += 1
+                    break
+        if block and self.mp_cells:
+            maps.block_cells(self.mp_cells, maps.cells_under(under, None, self.mp_cells.w, self.mp_cells.h))
+            self._map_commit_cells()
+        self._map_commit(f"decorated with {placed} things of map {src}")
+        self.map_info_show()
+        self.map_draw()
+        return placed
+
+    def open_decorate(self):
+        if not self._need_map():
+            return None
+        if self.ground_get() is None:
+            messagebox.showinfo("Decorate like another map", "This needs a ground made with Own ground for this map.")
+            return None
+        size = self.ground_get()
+        win = self._form("Decorate like another map", "Trees, bushes and flowers of a map you like are spread over your own ground: "
+                         "beside the roads, not in the water, not on portals or monsters. Ctrl + Z takes it back.",
+                         (("src", "Like map number", 2 if 2 in self.mp_entries_stu else min(self.mp_entries_stu), None),
+                          ("tall", "Trees and other tall things", max(5, int(size.w * size.d / 60)), None),
+                          ("small", "Small things", max(10, int(size.w * size.d / 25)), None),
+                          ("seed", "Number of the pattern", "1", None),
+                          ("block", "Block the cells under trees", True, bool)), "700x430")
+        self._map_hint(win, "src")
+
+        def go():
+            num = {k: self._num(win, k) for k in ("src", "tall", "small", "seed")}
+            if None in num.values():
+                return None
+            try:
+                n = self.map_decorate(num["src"], max(0, min(5000, num["tall"])), max(0, min(8000, num["small"])), num["seed"],
+                                      bool(win.v["block"].get()))
+            except (ValueError, OSError) as e:
+                messagebox.showerror("Decorate like another map", str(e), parent=win)
+                return None
+            text = M(f"{n} things placed - look at them in the 3D map, then Save")
+            win.out.configure(text=text, fg=G.GREEN)
+            self.status.set(text)
+            return n
+        self.button(win.bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        self.button(win.bar, "Put it on the map", go, "ok", "Accent.TButton").pack(side="right")
+        self.button(win.bar, "Undo", self.map_undo, None, "Small.TButton").pack(side="right", padx=8)
+        win.go = go
+        return win
 
     def open_own_ground(self):
         if not self._need_map():

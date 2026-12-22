@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.43.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.44.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -55,6 +55,7 @@ w plikach), dostaje tu krótki opis dlaczego.
 26. ✅ **Las jednym kliknięciem w mapie 3D**: kilka obiektów naraz, losowy obrót i rozmiar; blokowanie pól pod obiektami; edytor potwora i przejście przez portal wprost z mapy.
 27. ✅ **Własny teren mapy** (102): wzgórza, stawy, drogi i 7 rodzajów podłoża z kilku liczb, pola do chodzenia i światło same się dopasują.
 28. ✅ **Kształtowanie terenu pędzlem w mapie 3D**: podnieś, obniż, wygładź, wyrównaj; drzewa i domy ruszają się razem z ziemią.
+29. ✅ **Udekoruj jak inna mapa**: całe drzewa (pień z koroną), krzaki i drobiazgi z wybranej mapy rozrzucone po własnym terenie, obok dróg i nie w wodzie.
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 

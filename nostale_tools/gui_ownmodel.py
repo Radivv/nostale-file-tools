@@ -25,7 +25,8 @@ LOW = 0x1000000                           # numbers of the first series; own one
 
 class OwnModelMixin:
     MODEL_TOOLS = [("Own 3D model from a file (OBJ, STL)…", "open_own_model"),
-                   ("Own ground for this map…", "open_own_ground")]
+                   ("Own ground for this map…", "open_own_ground"),
+                   ("Decorate like another map…", "open_decorate")]
 
     # ------------------------------------------------------------------ 180: own models
     def _free_ids(self, files: list[str], where, n: int = 1) -> list[int]:

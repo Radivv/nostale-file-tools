@@ -10131,3 +10131,68 @@ UI.update({'Shape the ground with a brush in the 3D map: raise, lower, smooth, m
                                                                                                                                  'gehen '
                                                                                                                                  'mit.'})
 MSG.update({})
+
+UI.update({'Block the cells under trees': 'Felder unter Bäumen sperren',
+ 'Decorate like another map': 'Schmücken wie eine andere Karte',
+ 'Decorate like another map…': 'Schmücken wie eine andere Karte…',
+ 'Decorate your own ground like a map you know: whole trees, bushes and flowers of that map are spread beside the roads, not in the water.': 'Den '
+                                                                                                                                             'eigenen '
+                                                                                                                                             'Boden '
+                                                                                                                                             'schmücken '
+                                                                                                                                             'wie '
+                                                                                                                                             'eine '
+                                                                                                                                             'bekannte '
+                                                                                                                                             'Karte: '
+                                                                                                                                             'ganze '
+                                                                                                                                             'Bäume, '
+                                                                                                                                             'Büsche '
+                                                                                                                                             'und '
+                                                                                                                                             'Blumen '
+                                                                                                                                             'jener '
+                                                                                                                                             'Karte '
+                                                                                                                                             'stehen '
+                                                                                                                                             'neben '
+                                                                                                                                             'den '
+                                                                                                                                             'Wegen, '
+                                                                                                                                             'nicht '
+                                                                                                                                             'im '
+                                                                                                                                             'Wasser.',
+ 'Like map number': 'Wie Karte Nummer',
+ 'No trees or small things were found on that map.': 'Auf jener Karte wurden keine Bäume oder kleinen Dinge '
+                                                     'gefunden.',
+ 'This needs a ground made with Own ground for this map.': 'Dafür braucht es einen Boden aus „Eigener Boden '
+                                                           'für diese Karte“.',
+ 'Trees and other tall things': 'Bäume und andere hohe Dinge',
+ 'Trees, bushes and flowers of a map you like are spread over your own ground: beside the roads, not in the water, not on portals or monsters. Ctrl + Z takes it back.': 'Bäume, '
+                                                                                                                                                                         'Büsche '
+                                                                                                                                                                         'und '
+                                                                                                                                                                         'Blumen '
+                                                                                                                                                                         'einer '
+                                                                                                                                                                         'Karte, '
+                                                                                                                                                                         'die '
+                                                                                                                                                                         'dir '
+                                                                                                                                                                         'gefällt, '
+                                                                                                                                                                         'werden '
+                                                                                                                                                                         'über '
+                                                                                                                                                                         'deinen '
+                                                                                                                                                                         'Boden '
+                                                                                                                                                                         'verteilt: '
+                                                                                                                                                                         'neben '
+                                                                                                                                                                         'den '
+                                                                                                                                                                         'Wegen, '
+                                                                                                                                                                         'nicht '
+                                                                                                                                                                         'im '
+                                                                                                                                                                         'Wasser, '
+                                                                                                                                                                         'nicht '
+                                                                                                                                                                         'auf '
+                                                                                                                                                                         'Portalen '
+                                                                                                                                                                         'oder '
+                                                                                                                                                                         'Monstern. '
+                                                                                                                                                                         'Strg '
+                                                                                                                                                                         '+ '
+                                                                                                                                                                         'Z '
+                                                                                                                                                                         'nimmt '
+                                                                                                                                                                         'es '
+                                                                                                                                                                         'zurück.'})
+MSG.update({'{} things placed - look at them in the 3D map, then Save': '{} Dinge gesetzt - sieh sie dir in der '
+                                                             '3D-Karte an, dann Speichern'})

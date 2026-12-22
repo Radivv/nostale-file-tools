@@ -10949,3 +10949,73 @@ UI.update({'Shape the ground with a brush in the 3D map: raise, lower, smooth, m
                                                                                                                                  'marche '
                                                                                                                                  'suivent.'})
 MSG.update({})
+
+UI.update({'Block the cells under trees': 'Bloquer les cases sous les arbres',
+ 'Decorate like another map': 'Décorer comme une autre carte',
+ 'Decorate like another map…': 'Décorer comme une autre carte…',
+ 'Decorate your own ground like a map you know: whole trees, bushes and flowers of that map are spread beside the roads, not in the water.': 'Décorez '
+                                                                                                                                             'votre '
+                                                                                                                                             'sol '
+                                                                                                                                             'comme '
+                                                                                                                                             'une '
+                                                                                                                                             'carte '
+                                                                                                                                             'que '
+                                                                                                                                             'vous '
+                                                                                                                                             'connaissez '
+                                                                                                                                             ': '
+                                                                                                                                             'arbres '
+                                                                                                                                             'entiers, '
+                                                                                                                                             'buissons '
+                                                                                                                                             'et '
+                                                                                                                                             'fleurs '
+                                                                                                                                             'de '
+                                                                                                                                             'cette '
+                                                                                                                                             'carte '
+                                                                                                                                             'se '
+                                                                                                                                             'placent '
+                                                                                                                                             'à '
+                                                                                                                                             'côté '
+                                                                                                                                             'des '
+                                                                                                                                             'chemins, '
+                                                                                                                                             'pas '
+                                                                                                                                             'dans '
+                                                                                                                                             "l'eau.",
+ 'Like map number': 'Comme la carte numéro',
+ 'No trees or small things were found on that map.': 'Aucun arbre ni petite chose trouvé sur cette carte.',
+ 'This needs a ground made with Own ground for this map.': 'Il faut un sol fait avec « Sol à soi pour cette '
+                                                           'carte ».',
+ 'Trees and other tall things': 'Arbres et autres choses hautes',
+ 'Trees, bushes and flowers of a map you like are spread over your own ground: beside the roads, not in the water, not on portals or monsters. Ctrl + Z takes it back.': 'Arbres, '
+                                                                                                                                                                         'buissons '
+                                                                                                                                                                         'et '
+                                                                                                                                                                         'fleurs '
+                                                                                                                                                                         "d'une "
+                                                                                                                                                                         'carte '
+                                                                                                                                                                         'qui '
+                                                                                                                                                                         'vous '
+                                                                                                                                                                         'plaît '
+                                                                                                                                                                         'sont '
+                                                                                                                                                                         'répartis '
+                                                                                                                                                                         'sur '
+                                                                                                                                                                         'votre '
+                                                                                                                                                                         'sol '
+                                                                                                                                                                         ': '
+                                                                                                                                                                         'à '
+                                                                                                                                                                         'côté '
+                                                                                                                                                                         'des '
+                                                                                                                                                                         'chemins, '
+                                                                                                                                                                         'pas '
+                                                                                                                                                                         'dans '
+                                                                                                                                                                         "l'eau, "
+                                                                                                                                                                         'ni '
+                                                                                                                                                                         'sur '
+                                                                                                                                                                         'les '
+                                                                                                                                                                         'portails '
+                                                                                                                                                                         'ou '
+                                                                                                                                                                         'monstres. '
+                                                                                                                                                                         'Ctrl '
+                                                                                                                                                                         '+ '
+                                                                                                                                                                         'Z '
+                                                                                                                                                                         'annule.'})
+MSG.update({'{} things placed - look at them in the 3D map, then Save': '{} choses placées - regardez-les dans la carte '
+                                                             '3D, puis Enregistrer'})

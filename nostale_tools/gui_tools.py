@@ -137,6 +137,7 @@ class ToolsMixin:
                             ("Where players cannot get…", self.map_reach),
                             ("Turn the whole map…", self.map_turn), ("New empty map…", self.map_new_empty),
                             ("Own ground for this map…", self.open_own_ground),
+                            ("Decorate like another map…", self.open_decorate),
                             ("Copy the walk grid of a box…", self.map_cells_copy),
                             ("Mirror the copied walk grid…", self.map_cells_mirror),
                             ("Paste the walk grid…", self.map_cells_paste),
