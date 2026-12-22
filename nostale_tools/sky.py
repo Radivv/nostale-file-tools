@@ -22,7 +22,7 @@ def sign_mesh(w: float, h: float, post: float) -> modelmake.Mesh:
     mesh = modelmake.Mesh()
     mesh.materials["water"] = {"color": (255, 255, 255)}
     for face, n in ((1, (0.0, 0.0, 1.0)), (-1, (0.0, 0.0, -1.0))):
-        c = lambda x, y, u, v: ((x * face, y, 0.0), (u, v), n)  # noqa: E731, B023
+        c = lambda x, y, u, v: ((-x * face, y, 0.0), (u, v), n)       # seen from where it looks to, x runs to the left  # noqa: E731, B023
         a, b, d, e = c(-w / 2, post + h, 0.0, 0.0), c(w / 2, post + h, 1.0, 0.0), c(w / 2, post, 1.0, 1.0), c(-w / 2, post, 0.0, 1.0)
         mesh.tris += [("water", (a, e, d) if face > 0 else (a, d, e)), ("water", (a, d, b) if face > 0 else (a, b, d))]
     return mesh

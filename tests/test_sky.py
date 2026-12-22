@@ -14,9 +14,9 @@ def test_sign():
     assert [round(v, 2) for v in m.box] == [-2, 1.5, 0, 2, 3.5, 0]
     assert len(list(models.triangles(m))) == 4
     mesh = sign_mesh(4, 2, 1.5)
-    mesh.tris = mesh.tris[:2]                                # its front alone stands upright already: nothing to turn
+    mesh.tris = mesh.tris[:2]                                # the front alone: read from +z, its picture runs towards -x
     q = models.face_quat(models.Model(modelmake.build(mesh, {"water": 7})))
-    assert turn(q, (1, 0, 0)) == [1, 0, 0] and turn(q, (0, 1, 0)) == [0, 1, 0]
+    assert turn(q, (-1, 0, 0)) == [1, 0, 0] and turn(q, (0, 1, 0)) == [0, 1, 0]
 
 
 def test_lying_picture_stands_up():
