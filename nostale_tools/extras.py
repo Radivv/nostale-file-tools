@@ -238,6 +238,9 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.32.0": ['Own 3D models: an OBJ or STL file (also from CAD or for 3D printing) becomes a model of the game, with your picture or colour.',
+               'Pictures on a model: swap them and see the result on the model at once.',
+               'Fixed: textures that repeat on a surface were stretched on many 3D models.'],
     "3.31.0": ['The 3D map moves: windmills, snow and lamps turn as in the game, and the ground has its real light and shadows.',
                'Fixed: about 100 3D models were drawn only in part.',
                'Fixed: weapons show their critical damage; it was missing before and stood on armour.',

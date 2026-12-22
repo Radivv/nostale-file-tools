@@ -46,7 +46,7 @@ class Edit2Mixin:
         out = []
         for group in (self.TOOLS, self.MORE_TOOLS, self.DB_TOOLS, self.EXTRA_TOOLS, self.REPORT_TOOLS,
                       self.REPORT2_TOOLS, self.CLIENT_TOOLS, self.FONT_TOOLS, self.EDIT2_TOOLS, self.PROGRAM_TOOLS,
-                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS, self.SKILL_TOOLS, self.PICTURE_TOOLS, self.LOOK_TOOLS, self.SOUND_TOOLS, self.SERVER_TOOLS, self.PACK_TOOLS, self.COMFORT_TOOLS, self.UPDATE_TOOLS, self.HELP_TOOLS):
+                      self.STAGE2_TOOLS, self.STAGE4_TOOLS, self.STAGE7_TOOLS, self.SKILL_TOOLS, self.PICTURE_TOOLS, self.LOOK_TOOLS, self.SOUND_TOOLS, self.SERVER_TOOLS, self.PACK_TOOLS, self.COMFORT_TOOLS, self.UPDATE_TOOLS, self.HELP_TOOLS, self.MODEL_TOOLS):
             for t in group:
                 if t is not None and hasattr(self, t[1]):
                     out.append((t[0], getattr(self, t[1])))

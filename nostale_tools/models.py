@@ -5,10 +5,11 @@ index part reads to the byte on every one).  Layout after zlib, little endian:
 
     6 f32      bounding box (min x, y, z, max x, y, z)
     4 f32      bounding sphere (centre, radius)
-    12 bytes   level-of-detail distances and flags
+    8 bytes    level-of-detail distances and flags (nearly always 0, 100, 30, 160 as u16)
+    f32        what the texture coordinates are multiplied with (the largest one is stored as 32767)
     u16        vertex count n
     n * 3 f32  positions
-    n * 2 i16  texture coordinates (32767 = 1.0)
+    n * 2 i16  texture coordinates (times the number above; more than 1 = the texture repeats)
     n * 3 i8   normals
     u16        group count, then per group: u16 index count + u16 indices (triangle list)
     u16        object count, then per object:
@@ -83,7 +84,8 @@ class Model:
         p = 0x36
         self.pos = [struct.unpack_from("<3f", data, p + i * 12) for i in range(n)]
         p += n * 12
-        self.uv = [(u / 32767.0, v / 32767.0) for u, v in struct.iter_unpack("<hh", data[p:p + n * 4])]
+        k = struct.unpack_from("<f", data, 0x30)[0]
+        self.uv = [(u * k, v * k) for u, v in struct.iter_unpack("<hh", data[p:p + n * 4])]
         p += n * 7
         groups = struct.unpack_from("<H", data, p)[0]
         p += 2
@@ -339,6 +341,11 @@ def render(m: Model, yaw: float, pitch: float, size: int, texture_of=None) -> tu
                 cache[tex] = None
         img = cache[tex]
         fr, fg, fb = flat_color(tex)
+        (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = t
+        nx, ny, nz = ((y1 - y0) * (z2 - z0) - (z1 - z0) * (y2 - y0), (z1 - z0) * (x2 - x0) - (x1 - x0) * (z2 - z0),
+                      (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0))
+        # light over the left shoulder, so the shape can be seen on plain surfaces too
+        lit = 0.6 + 0.42 * abs(-0.35 * nx + 0.6 * ny + 0.72 * nz) / ((nx * nx + ny * ny + nz * nz) ** 0.5 or 1.0)
         (ax, ay, az), (bx, by, bz), (cx, cy, cz) = [(size / 2 + (x - mx) * k, size / 2 - (y - my) * k, z)
                                                      for x, y, z in t]
         area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
@@ -369,7 +376,7 @@ def render(m: Model, yaw: float, pitch: float, size: int, texture_of=None) -> tu
                 else:
                     r, g, b = fr, fg, fb
                 depth[at] = z
-                color[at * 4:at * 4 + 4] = bytes((r, g, b, 255))
+                color[at * 4:at * 4 + 4] = bytes((min(255, int(r * lit)), min(255, int(g * lit)), min(255, int(b * lit)), 255))
     return size, size, bytes(color)
 
 

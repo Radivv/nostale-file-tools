@@ -9925,3 +9925,118 @@ UI.update({'Fixed: about 100 3D models were drawn only in part.': "Corrigé : un
                                                                                                                     'ses '
                                                                                                                     'ombres.'})
 MSG.update({})
+
+UI.update({'Fixed: textures that repeat on a surface were stretched on many 3D models.': 'Corrigé : les textures '
+                                                                               'répétées étaient étirées sur '
+                                                                               'beaucoup de modèles 3D.',
+ 'Height on the map': 'Hauteur sur la carte',
+ 'In place of model (empty = new)': 'À la place du modèle (vide = nouveau)',
+ 'Own 3D model': 'Votre modèle 3D',
+ 'Own 3D model from a file (OBJ, STL)…': 'Votre modèle 3D depuis un fichier (OBJ, STL)…',
+ 'Own 3D models: an OBJ or STL file (also from CAD or for 3D printing) becomes a model of the game, with your picture or colour.': 'Vos '
+                                                                                                                                   'modèles '
+                                                                                                                                   '3D '
+                                                                                                                                   ': '
+                                                                                                                                   'un '
+                                                                                                                                   'fichier '
+                                                                                                                                   'OBJ '
+                                                                                                                                   'ou '
+                                                                                                                                   'STL '
+                                                                                                                                   '(aussi '
+                                                                                                                                   'de '
+                                                                                                                                   'CAO '
+                                                                                                                                   'ou '
+                                                                                                                                   "d'impression "
+                                                                                                                                   '3D) '
+                                                                                                                                   'devient '
+                                                                                                                                   'un '
+                                                                                                                                   'modèle '
+                                                                                                                                   'du '
+                                                                                                                                   'jeu, '
+                                                                                                                                   'avec '
+                                                                                                                                   'votre '
+                                                                                                                                   'image '
+                                                                                                                                   'ou '
+                                                                                                                                   'couleur.',
+ 'Own model from a file…': 'Votre modèle depuis un fichier…',
+ 'Pictures on a model: swap them and see the result on the model at once.': "Images d'un modèle : "
+                                                                            'changez-les et voyez le '
+                                                                            'résultat tout de suite.',
+ 'Pictures on the model': 'Images du modèle',
+ 'Pictures on the model…': 'Images du modèle…',
+ 'Picture…': 'Image…',
+ 'Put it into the game': 'Mettre dans le jeu',
+ 'Replace a picture and look at the model again. Other models can use the same picture: they change too.': 'Remplacez '
+                                                                                                           'une '
+                                                                                                           'image '
+                                                                                                           'et '
+                                                                                                           'regardez '
+                                                                                                           'le '
+                                                                                                           'modèle. '
+                                                                                                           "D'autres "
+                                                                                                           'modèles '
+                                                                                                           'peuvent '
+                                                                                                           'utiliser '
+                                                                                                           'la '
+                                                                                                           'même '
+                                                                                                           'image '
+                                                                                                           ': '
+                                                                                                           'ils '
+                                                                                                           'changent '
+                                                                                                           'aussi.',
+ 'Surfaces': 'Surfaces',
+ 'The file has Z as height (CAD, 3D print)': 'Dans le fichier, la hauteur est Z (CAO, impression 3D)',
+ 'The model archives (NStgData, NStpData) are not in the game folder.': 'Les archives de modèles (NStgData, '
+                                                                        'NStpData) ne sont pas dans le '
+                                                                        'dossier du jeu.',
+ 'There are no free model numbers.': "Il n'y a plus de numéros de modèle libres.",
+ 'There are no free texture numbers.': "Il n'y a plus de numéros de texture libres.",
+ 'This model has no pictures.': "Ce modèle n'a pas d'images.",
+ 'Your model becomes a model of the game: it can stand on any map and be turned, made larger and copied like the others. For comparison: a street lamp is about 3 high, a tree 5, a house 8.': 'Votre '
+                                                                                                                                                                                               'modèle '
+                                                                                                                                                                                               'devient '
+                                                                                                                                                                                               'un '
+                                                                                                                                                                                               'modèle '
+                                                                                                                                                                                               'du '
+                                                                                                                                                                                               'jeu '
+                                                                                                                                                                                               ': '
+                                                                                                                                                                                               'il '
+                                                                                                                                                                                               'peut '
+                                                                                                                                                                                               'être '
+                                                                                                                                                                                               'sur '
+                                                                                                                                                                                               "n'importe "
+                                                                                                                                                                                               'quelle '
+                                                                                                                                                                                               'carte, '
+                                                                                                                                                                                               'tourné, '
+                                                                                                                                                                                               'agrandi '
+                                                                                                                                                                                               'et '
+                                                                                                                                                                                               'copié '
+                                                                                                                                                                                               'comme '
+                                                                                                                                                                                               'les '
+                                                                                                                                                                                               'autres. '
+                                                                                                                                                                                               'Pour '
+                                                                                                                                                                                               'comparer '
+                                                                                                                                                                                               ': '
+                                                                                                                                                                                               'un '
+                                                                                                                                                                                               'lampadaire '
+                                                                                                                                                                                               'fait '
+                                                                                                                                                                                               'environ '
+                                                                                                                                                                                               '3 '
+                                                                                                                                                                                               'de '
+                                                                                                                                                                                               'haut, '
+                                                                                                                                                                                               'un '
+                                                                                                                                                                                               'arbre '
+                                                                                                                                                                                               '5, '
+                                                                                                                                                                                               'une '
+                                                                                                                                                                                               'maison '
+                                                                                                                                                                                               '8.',
+ 'file missing': 'fichier absent',
+ 'picture': 'image',
+ 'there is no surface in this file': "il n'y a aucune surface dans ce fichier",
+ 'use an .obj or .stl file': 'utilisez un fichier .obj ou .stl'})
+MSG.update({'Your model is number {} now - press Save to write it to the files': 'Votre modèle porte maintenant le '
+                                                                      "numéro {} - Enregistrer pour l'écrire "
+                                                                      'dans les fichiers',
+ 'model {}': 'modèle {}',
+ 'texture {}': 'texture {}',
+ 'the model has {} corners, the game allows {}': 'le modèle a {} sommets, le jeu en permet {}'})

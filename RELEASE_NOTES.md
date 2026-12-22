@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.32.0 (own 3D models):
+
+- Own 3D model from a file: OBJ (with its MTL and PNG pictures) or STL. Choose the height on the map, give every surface a picture or a colour, look at it from all sides, and put it into the game as a new model or in place of an existing one. Very detailed files are made simpler by themselves.
+- Pictures on the model: every texture of a model side by side; replace one and see the model at once.
+- 3D models are drawn with light and shade.
+- Fixed: textures that repeat on a surface were stretched on about 40 % of the 3D models (viewer, 3D map, OBJ export).
+- A model put on the map stands on the ground and can be made larger or smaller.
+
 New in 3.31.0 (moving 3D map, big check-up):
 
 - 3D map: moving models (115 of them: windmills, snow, lamps, doors) really move, and the ground shows the light and shadow picture of the map. Both can be switched off under Show.

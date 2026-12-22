@@ -14,7 +14,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import i18n, maps, models, zlibnos
+from . import i18n, map3d, maps, models, zlibnos
 from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
@@ -46,21 +46,17 @@ class ModelMixin:
     def model_file(self, key: int, textures: bool = False) -> str | None:
         """Name of the archive that holds a model (or a texture)."""
         files = self._model_files()[1 if textures else 0]
-        folder, look = self.game_path, self._lookup()
         want = files[key % len(files)] if len(files) in (4, 32) else None
         for name in ([want] if want else []) + [f for f in files if f != want]:
-            try:
-                if key in look.table(os.path.join(folder, name)):
-                    return name
-            except (OSError, ValueError):
-                continue
+            if self.big_entry(name, key) is not None:
+                return name
         return None
 
     def model_get(self, key: int):
         cache = self.__dict__.setdefault("_models", {})
         if key not in cache:
             name = self.model_file(key)
-            data = self._lookup().data(os.path.join(self.game_path, name), key) if name else None
+            data = self.big_entry(name, key) if name else None
             try:
                 cache[key] = models.Model(data) if data else None
             except Exception:  # noqa: BLE001
@@ -75,7 +71,7 @@ class ModelMixin:
             name = self.model_file(key, True)
             if name is None and key > 0xFFFFFF:              # a few models keep flags in the top byte
                 name, key = self.model_file(key & 0xFFFFFF, True), key & 0xFFFFFF
-            data = self._lookup().data(os.path.join(self.game_path, name), key) if name else None
+            data = self.big_entry(name, key) if name else None
             try:
                 cache[asked] = zlibnos.image(7, data) if data else None
             except Exception:  # noqa: BLE001
@@ -95,8 +91,9 @@ class ModelMixin:
         if getattr(self, "_model_ids", None) is None:
             folder, look, out = self.game_path, self._lookup(), []
             for name in self._model_files()[0]:
+                path = os.path.abspath(os.path.join(folder, name))
                 try:
-                    out += list(look.table(os.path.join(folder, name)))
+                    out += [e.id for e in self.cache[path][1]] if path in self.cache else list(look.table(path))
                 except (OSError, ValueError):
                     pass
             self._model_ids = sorted(out)
@@ -235,7 +232,8 @@ class ModelMixin:
         cv.bind("<ButtonRelease-1>", lambda e: full())
         self.button(bar, "Export OBJ…", save_obj, "export", "Accent.TButton").pack(side="right")
         self.button(bar, "Save PNG…", save_png, None, "Small.TButton").pack(side="right", padx=8)
-        self.button(bar, "Replace texture in the Gallery…", texture, None, "Small.TButton").pack(side="right")
+        self.button(bar, "Pictures on the model…", lambda: self.open_model_pictures(key, win), None, "Small.TButton").pack(
+            side="right")
         self.button(bar, "On which maps?", usage, None, "Small.TButton").pack(side="left")
         win.quick, win.full, win.save_png, win.save_obj, win.usage, win.texture = (
             quick, full, save_png, save_obj, usage, texture)
@@ -336,6 +334,7 @@ class ModelMixin:
         self.button(bar, "Show", refresh, None, "Small.TButton").pack(side="left", padx=8)
         self.button(bar, "Turn and export…", view, None, "Accent.TButton").pack(side="right")
         self.button(bar, "Put on the open map", place, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(bar, "Own model from a file…", self.open_own_model, "model", "Small.TButton").pack(side="right")
         win.refresh, win.turn, win.pick, win.view, win.place, win.flt, win.shape, win.only_map = (
             refresh, turn, pick, view, place, flt, shape, only_map)
         refresh()
@@ -343,27 +342,26 @@ class ModelMixin:
         return win
 
     def map_place_model(self, key: int):
-        """A new object with this model in the middle of the map view (uses an object of the map as a pattern)."""
+        """A new object with this model in the middle of the map view; it can be turned and made larger."""
         if not getattr(self, "mp_scene", None):
             messagebox.showinfo("3D models", "Load the maps and open a map first.")
             return None
         m = self.model_get(key)
-        like = next((n for n, _, _ in self.mp_scene.objects() if n.kind == 1), None)
-        if m is None or like is None:
-            self.status.set("This map has no plain object to use as a pattern.")
+        if m is None or not m.objects:
+            messagebox.showinfo("3D model", M(f"Model {key} is not in the game files or cannot be read."))
             return None
         c = self.mp_canvas
         x, z = self._s2w(max(c.winfo_width(), 300) / 2, max(c.winfo_height(), 300) / 2)
+        # as high as the nearest small thing around: that one stands on the ground
+        near, y = 1e18, 0.0
+        for n, _, _ in self.mp_scene.objects():
+            d = (n.pos[0] - x) ** 2 + (n.pos[2] - z) ** 2
+            if n.kind == 2 and d < near:
+                shape = self.model_get(self.mp_scene.model_key(n))
+                if shape is not None and shape.objects and models.shape_of(shape) == "small":
+                    near, y = d, n.pos[1]
         self._map_push_undo()
-        node, sib, chain = self.mp_scene.paste(like, key, x, z)
-        px, py, pz = node.pos
-        x0, y0, z0, x1, y1, z1 = m.box
-        g = node.geom
-        g[2:8] = [px + x0, py + y0, pz + z0, px + x1, py + y1, pz + z1]
-        g[8:12] = [px + (x0 + x1) / 2, py + (y0 + y1) / 2, pz + (z0 + z1) / 2,
-                   math.dist((x0, y0, z0), (x1, y1, z1)) / 2]
-        g[15:19] = [0, 0, 0, 32767]
-        self.mp_scene._refit(node, chain)
+        node, sib, chain = map3d.new_node(self.mp_scene, key, m.box, x, y, z)
         self.mp_sel, self.mp_multi = (node, sib, chain), []
         self._map_commit(f"new object with model {key}")
         self._map_obj_to_panel()

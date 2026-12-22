@@ -100,6 +100,10 @@ i przeciąga obiekty, prawy obraca widok, kółko przybliża, **W A S D** to lot
 i opuszcza, **+ / -** zmienia wielkość, **Ctrl + D** kopiuje, **Delete** usuwa, **Ctrl + Z** cofa, **Ctrl + S** zapisuje.
 Wiatraki, śnieg i lampy ruszają się jak w grze, a ziemia ma prawdziwe światło (wyłączysz to w „Pokaż”). Nowy obiekt: rozwiń „Modele z tej mapy”, kliknij obrazek i kliknij miejsce na mapie.
 
+**Własny model 3D**: Mapy → Więcej → „Własny model 3D z pliku (OBJ, STL)…”. Wybierz plik (może być STL z CAD-a albo do druku 3D),
+wpisz wysokość na mapie, nadaj kolor albo obrazek i naciśnij „Wstaw do gry”. Model stanie na otwartej mapie i można go
+przesuwać, obracać i powiększać jak każdy inny.
+
 **Obrazki mapy** (Mapy → Więcej): minimapa, światło i cienie na ziemi, światło na postaciach. Program narysuje nową minimapę
 z modeli 3D albo z pól do chodzenia, możesz też wstawić własny obrazek.
 

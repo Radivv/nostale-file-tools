@@ -129,6 +129,7 @@ class ToolsMixin:
                             ("Pictures of all maps (atlas)…", self.map_atlas),
                             ("Export the map as 3D file (OBJ)…", self.map_export_obj),
                             ("3D models…", self.open_model_catalogue),
+                            ("Own 3D model from a file (OBJ, STL)…", self.open_own_model),
                             ("Objects of the map…", self.open_map_objects),
                             ("Compare with another version…", self.map_compare),
                             ("Block the cells under objects…", self.map_block_under),

@@ -94,3 +94,42 @@ def test_moving_models_and_children_are_read():
     assert m.objects[0]["moves"]["quat"][1][0] == 2400 and len(mapbox.part_offsets(data)) == 3
     meta, body = map3d.build_models([1], lambda _k: m)
     assert meta["1"]["time"] == 0.5 and [p[3] for p in meta["1"]["parts"]] == [0, 1, 2] and len(body) == 3 * 3 * 32
+
+
+def test_own_model_from_a_file(tmp_path):
+    from nostale_tools import modelmake, models
+    # a cube with one picture and one plain side, corners shared
+    (tmp_path / "skin one.png").write_bytes(zlibnos.png(20, 9, bytes((10, 20, 30, 255)) * 180))
+    (tmp_path / "a.mtl").write_text("newmtl skin\nKd 1 1 1\nmap_Kd -s 1 1 1 skin one.png\nnewmtl red\nKd 1 0 0\n")
+    v = [(x, y, z) for x in (0, 2) for y in (0, 4) for z in (0, 2)]
+    quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    obj = "mtllib a.mtl\n" + "".join("v %g %g %g\n" % p for p in v) + "vt 0 0\nvt 3 0\nvt 3 1\nvt 0 1\nusemtl skin\n"
+    for i, q in enumerate(quads):
+        obj += "usemtl red\n" if i == 5 else ""
+        obj += "f " + " ".join(f"{k + 1}/{j + 1}" for j, k in enumerate(q)) + "\n"
+    (tmp_path / "a.obj").write_text(obj)
+    mesh = modelmake.read(str(tmp_path / "a.obj"))
+    assert len(mesh.tris) == 12 and mesh.materials["skin"]["picture"].endswith("skin one.png")
+    modelmake.place(mesh, 8)
+    m = models.Model(modelmake.build(mesh, {"skin": 33, "red": 34}))
+    assert [round(x, 3) for x in m.box] == [-2, 0, -2, 2, 8, 2] and m.textures() == {33, 34}
+    assert max(u for u, _ in m.uv) > 2.99 and sum(len(g) for g in m.groups) == 36
+    assert modelmake.picture(mesh.materials["skin"])[:2] == (16, 8)
+    assert modelmake.picture(mesh.materials["red"]) == (4, 4, bytes((255, 0, 0, 255)) * 16)
+
+
+def test_a_detailed_print_file_is_made_simpler(tmp_path):
+    from nostale_tools import modelmake, models
+    n, tris = 60, []
+    for i in range(n):
+        for j in range(n):
+            a, b, c, d = [(x, y, (x * y) % 7 / 10) for x, y in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
+            tris += [(a, b, c), (a, c, d)]
+    p = tmp_path / "x.stl"
+    p.write_bytes(b"\0" * 80 + struct.pack("<I", len(tris)) + b"".join(
+        struct.pack("<12fH", 0, 0, 0, *a, *b, *c, 0) for a, b, c in tris))
+    mesh = modelmake.read(str(p))
+    assert modelmake.simpler(mesh, 1000) <= 1000 and mesh.tris
+    modelmake.place(mesh, 2, z_up=True)
+    m = models.Model(modelmake.build(modelmake.unwrap(mesh), {"": 5}))
+    assert abs(m.box[4] - 2) < 0.01 and len(m.pos) < 4000

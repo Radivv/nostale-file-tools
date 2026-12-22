@@ -8237,6 +8237,109 @@ PL.update({'Fixed: about 100 3D models were drawn only in part.': 'Naprawione: o
                                                                                                                     'cienie.'})
 MSG_PL.update({})
 
+PL.update({'Fixed: textures that repeat on a surface were stretched on many 3D models.': 'Naprawione: tekstury, które '
+                                                                               'powtarzają się na '
+                                                                               'powierzchni, były na wielu '
+                                                                               'modelach 3D rozciągnięte.',
+ 'Height on the map': 'Wysokość na mapie',
+ 'In place of model (empty = new)': 'Zamiast modelu nr (puste = nowy)',
+ 'Own 3D model': 'Własny model 3D',
+ 'Own 3D model from a file (OBJ, STL)…': 'Własny model 3D z pliku (OBJ, STL)…',
+ 'Own 3D models: an OBJ or STL file (also from CAD or for 3D printing) becomes a model of the game, with your picture or colour.': 'Własne '
+                                                                                                                                   'modele '
+                                                                                                                                   '3D: '
+                                                                                                                                   'plik '
+                                                                                                                                   'OBJ '
+                                                                                                                                   'albo '
+                                                                                                                                   'STL '
+                                                                                                                                   '(także '
+                                                                                                                                   'z '
+                                                                                                                                   'CAD-a '
+                                                                                                                                   'lub '
+                                                                                                                                   'do '
+                                                                                                                                   'druku '
+                                                                                                                                   '3D) '
+                                                                                                                                   'staje '
+                                                                                                                                   'się '
+                                                                                                                                   'modelem '
+                                                                                                                                   'gry, '
+                                                                                                                                   'z '
+                                                                                                                                   'Twoim '
+                                                                                                                                   'obrazkiem '
+                                                                                                                                   'lub '
+                                                                                                                                   'kolorem.',
+ 'Own model from a file…': 'Własny model z pliku…',
+ 'Pictures on a model: swap them and see the result on the model at once.': 'Obrazki na modelu: podmień je i '
+                                                                            'od razu zobacz wynik na modelu.',
+ 'Pictures on the model': 'Obrazki na modelu',
+ 'Pictures on the model…': 'Obrazki na modelu…',
+ 'Picture…': 'Obrazek…',
+ 'Put it into the game': 'Wstaw do gry',
+ 'Replace a picture and look at the model again. Other models can use the same picture: they change too.': 'Podmień '
+                                                                                                           'obrazek '
+                                                                                                           'i '
+                                                                                                           'obejrzyj '
+                                                                                                           'model '
+                                                                                                           'od '
+                                                                                                           'nowa. '
+                                                                                                           'Inne '
+                                                                                                           'modele '
+                                                                                                           'mogą '
+                                                                                                           'używać '
+                                                                                                           'tego '
+                                                                                                           'samego '
+                                                                                                           'obrazka: '
+                                                                                                           'też '
+                                                                                                           'się '
+                                                                                                           'zmienią.',
+ 'Surfaces': 'Powierzchnie',
+ 'The file has Z as height (CAD, 3D print)': 'W pliku wysokość to Z (CAD, druk 3D)',
+ 'The model archives (NStgData, NStpData) are not in the game folder.': 'W folderze gry nie ma archiwów '
+                                                                        'modeli (NStgData, NStpData).',
+ 'There are no free model numbers.': 'Nie ma wolnych numerów modeli.',
+ 'There are no free texture numbers.': 'Nie ma wolnych numerów tekstur.',
+ 'This model has no pictures.': 'Ten model nie ma obrazków.',
+ 'Your model becomes a model of the game: it can stand on any map and be turned, made larger and copied like the others. For comparison: a street lamp is about 3 high, a tree 5, a house 8.': 'Twój '
+                                                                                                                                                                                               'model '
+                                                                                                                                                                                               'staje '
+                                                                                                                                                                                               'się '
+                                                                                                                                                                                               'modelem '
+                                                                                                                                                                                               'gry: '
+                                                                                                                                                                                               'może '
+                                                                                                                                                                                               'stać '
+                                                                                                                                                                                               'na '
+                                                                                                                                                                                               'każdej '
+                                                                                                                                                                                               'mapie, '
+                                                                                                                                                                                               'można '
+                                                                                                                                                                                               'go '
+                                                                                                                                                                                               'obracać, '
+                                                                                                                                                                                               'powiększać '
+                                                                                                                                                                                               'i '
+                                                                                                                                                                                               'kopiować '
+                                                                                                                                                                                               'jak '
+                                                                                                                                                                                               'inne. '
+                                                                                                                                                                                               'Dla '
+                                                                                                                                                                                               'porównania: '
+                                                                                                                                                                                               'latarnia '
+                                                                                                                                                                                               'ma '
+                                                                                                                                                                                               'około '
+                                                                                                                                                                                               '3 '
+                                                                                                                                                                                               'wysokości, '
+                                                                                                                                                                                               'drzewo '
+                                                                                                                                                                                               '5, '
+                                                                                                                                                                                               'dom '
+                                                                                                                                                                                               '8.',
+ 'file missing': 'brak pliku',
+ 'picture': 'obrazek',
+ 'there is no surface in this file': 'w tym pliku nie ma żadnej powierzchni',
+ 'use an .obj or .stl file': 'użyj pliku .obj albo .stl'})
+MSG_PL.update({'Your model is number {} now - press Save to write it to the files': 'Twój model ma teraz numer {} - '
+                                                                      'naciśnij Zapisz, żeby zapisać go w '
+                                                                      'plikach',
+ 'model {}': 'model {}',
+ 'texture {}': 'tekstura {}',
+ 'the model has {} corners, the game allows {}': 'model ma {} wierzchołków, gra pozwala na {}'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -1231,7 +1231,8 @@ def test_model_views_obj_and_scene_diff(tmp_path):
     m = models.Model(data)
     assert len(list(models.triangles(m))) == 2 and models.shape_of(m) == "large"
     w, h, px = models.render(m, 0.0, 0.0, 32, lambda t: (1, 1, bytes([9, 8, 7, 255])))
-    assert (w, h) == (32, 32) and px[(16 * 32 + 16) * 4:(16 * 32 + 16) * 4 + 4] == bytes([9, 8, 7, 255])
+    r, g, b, a = px[(16 * 32 + 16) * 4:(16 * 32 + 16) * 4 + 4]            # 9, 8, 7 with light and shade
+    assert (w, h) == (32, 32) and a == 255 and 9 >= r >= g >= b >= 4
     shapes = models.outline(m, 0.3, 0.4, 100)
     assert len(shapes) == 2 and len(shapes[0][1]) == 6 and shapes[0][2].startswith("#")
     res = models.write_obj(str(tmp_path / "a.obj"), [("one", m, lambda p: (p[0] + 10, p[1], p[2]))],
