@@ -152,3 +152,45 @@ def saving(items: dict, yields: list[dict], levels=range(10, 100, 10), part: flo
         out.append({"level": lv, "map": best["map"] if best else None, "gold": gold, "cost": cost,
                     "hours": cost / gold if gold else None})
     return out
+
+
+def long_way(cells, stops: int) -> tuple[tuple[int, int], tuple[int, int], list[tuple[int, int]]]:
+    """The two ends of the longest way over a map and `stops` places along it, for a raid: (entrance, end, [places])."""
+    w, h, g = cells.w, cells.h, cells.cells
+    seen = bytearray(w * h)
+    best: list[int] = []
+    for s in range(w * h):                                   # the largest piece that hangs together
+        if seen[s] or g[s] & BLOCKED:
+            continue
+        seen[s], part, i = 1, [s], 0
+        while i < len(part):
+            c = part[i]
+            i += 1
+            for n in ((c - 1) if c % w else -1, (c + 1) if c % w < w - 1 else -1, c - w, c + w if c + w < w * h else -1):
+                if n >= 0 and not seen[n] and not g[n] & BLOCKED:
+                    seen[n] = 1
+                    part.append(n)
+        if len(part) > len(best):
+            best = part
+    if not best:
+        raise ValueError("this map has no walkable cell")
+
+    def walk(a):
+        come, order, i = {a: -1}, [a], 0
+        while i < len(order):
+            c = order[i]
+            i += 1
+            for n in ((c - 1) if c % w else -1, (c + 1) if c % w < w - 1 else -1, c - w, c + w if c + w < w * h else -1):
+                if n >= 0 and n not in come and not g[n] & BLOCKED:
+                    come[n] = c
+                    order.append(n)
+        return order[-1], come
+    a, _ = walk(best[0])
+    b, come = walk(a)
+    way = [b]
+    while come[way[-1]] >= 0:
+        way.append(come[way[-1]])
+    way.reverse()
+    at = [way[int(len(way) * (i + 1) / (stops + 1.4))] for i in range(stops)]
+    xy = lambda c: (c % w, c // w)  # noqa: E731
+    return xy(a), xy(b), [xy(c) for c in at]

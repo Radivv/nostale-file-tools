@@ -9751,6 +9751,386 @@ PL.update({'3D map: NPCs talk and sell. Click one while you walk and see his dia
  'says and sells nothing yet.': 'nic jeszcze nie mówi ani nie sprzedaje.'})
 MSG_PL.update({})
 
+PL.update({'A line for the players': 'Zdanie dla graczy',
+ 'A raid step by step': 'Rajd krok po kroku',
+ 'A raid step by step…': 'Rajd krok po kroku…',
+ 'After this quest every class goes its own way. Open the quest to change that.': 'Po tym queście każda '
+                                                                                  'klasa idzie własną drogą. '
+                                                                                  'Otwórz questa, żeby to '
+                                                                                  'zmienić.',
+ 'All specialist looks, mounts and other transformations side by side.': 'Wszystkie karty specjalisty, '
+                                                                         'wierzchowce i inne przemiany obok '
+                                                                         'siebie.',
+ 'April': 'Kwiecień',
+ 'As a copy': 'Jako kopia',
+ 'August': 'Sierpień',
+ 'Boss appears': 'Pojawia się boss',
+ 'Boss is made from monster': 'Boss powstaje z potwora',
+ 'Box he drops (item number, may stay empty)': 'Skrzynka, którą upuszcza (numer, może być puste)',
+ 'Calendar file (.ics)…': 'Plik kalendarza (.ics)…',
+ 'Calendar of events': 'Kalendarz wydarzeń',
+ 'Calendar of events…': 'Kalendarz wydarzeń…',
+ 'Chance of drops ×': 'Szansa na dropy ×',
+ 'Change the monsters': 'Zmień potwory',
+ 'Comes after': 'Jest po',
+ 'Copy which map': 'Którą mapę skopiować',
+ 'Cut what follows': 'Odetnij następny',
+ 'Days': 'Dni',
+ 'December': 'Grudzień',
+ 'Drag the empty ground to move, wheel to zoom. Drag the gold dot of a card onto another card: that quest follows then. Double-click opens a quest.': 'Przeciągaj '
+                                                                                                                                                      'puste '
+                                                                                                                                                      'miejsce, '
+                                                                                                                                                      'żeby '
+                                                                                                                                                      'przesuwać, '
+                                                                                                                                                      'kółko '
+                                                                                                                                                      'przybliża. '
+                                                                                                                                                      'Przeciągnij '
+                                                                                                                                                      'złotą '
+                                                                                                                                                      'kropkę '
+                                                                                                                                                      'kafelka '
+                                                                                                                                                      'na '
+                                                                                                                                                      'inny '
+                                                                                                                                                      'kafelek: '
+                                                                                                                                                      'ten '
+                                                                                                                                                      'quest '
+                                                                                                                                                      'będzie '
+                                                                                                                                                      'następny. '
+                                                                                                                                                      'Podwójne '
+                                                                                                                                                      'kliknięcie '
+                                                                                                                                                      'otwiera '
+                                                                                                                                                      'questa.',
+ 'Drops ×': 'Dropy ×',
+ 'Entrance: map, x, y (may stay empty)': 'Wejście: mapa, x, y (może być puste)',
+ 'Events': 'Wydarzenia',
+ 'Every day': 'Codziennie',
+ 'Every week on these days': 'Co tydzień w te dni',
+ 'Everything a player can turn into. Names come from the specialist cards; mounts and event looks have none in the files, so give them your own with a right click. A click opens the look with all its poses.': 'Wszystko, '
+                                                                                                                                                                                                                 'w '
+                                                                                                                                                                                                                 'co '
+                                                                                                                                                                                                                 'może '
+                                                                                                                                                                                                                 'zmienić '
+                                                                                                                                                                                                                 'się '
+                                                                                                                                                                                                                 'gracz. '
+                                                                                                                                                                                                                 'Nazwy '
+                                                                                                                                                                                                                 'pochodzą '
+                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                 'kart '
+                                                                                                                                                                                                                 'specjalisty; '
+                                                                                                                                                                                                                 'wierzchowce '
+                                                                                                                                                                                                                 'i '
+                                                                                                                                                                                                                 'przebrania '
+                                                                                                                                                                                                                 'z '
+                                                                                                                                                                                                                 'wydarzeń '
+                                                                                                                                                                                                                 'nie '
+                                                                                                                                                                                                                 'mają '
+                                                                                                                                                                                                                 'nazw '
+                                                                                                                                                                                                                 'w '
+                                                                                                                                                                                                                 'plikach, '
+                                                                                                                                                                                                                 'więc '
+                                                                                                                                                                                                                 'nadaj '
+                                                                                                                                                                                                                 'im '
+                                                                                                                                                                                                                 'własne '
+                                                                                                                                                                                                                 'prawym '
+                                                                                                                                                                                                                 'przyciskiem. '
+                                                                                                                                                                                                                 'Kliknięcie '
+                                                                                                                                                                                                                 'otwiera '
+                                                                                                                                                                                                                 'wygląd '
+                                                                                                                                                                                                                 'ze '
+                                                                                                                                                                                                                 'wszystkimi '
+                                                                                                                                                                                                                 'pozami.',
+ 'February': 'Luty',
+ 'For your server: a raid in one go, a calendar of events, and XP and drops of all monsters with sliders.': 'Na '
+                                                                                                            'własny '
+                                                                                                            'serwer: '
+                                                                                                            'rajd '
+                                                                                                            'za '
+                                                                                                            'jednym '
+                                                                                                            'razem, '
+                                                                                                            'kalendarz '
+                                                                                                            'wydarzeń '
+                                                                                                            'oraz '
+                                                                                                            'XP '
+                                                                                                            'i '
+                                                                                                            'dropy '
+                                                                                                            'wszystkich '
+                                                                                                            'potworów '
+                                                                                                            'na '
+                                                                                                            'suwakach.',
+ 'Fr': 'Pt',
+ 'Give the event a name.': 'Nadaj wydarzeniu nazwę.',
+ 'Goal': 'Cel',
+ 'Gold ×': 'Złoto ×',
+ 'How fast players grow on your server. The sliders multiply what every monster gives now; the table shows some of them. Gold is worked out by the server, so its rate belongs into the settings of the server.': 'Jak '
+                                                                                                                                                                                                                  'szybko '
+                                                                                                                                                                                                                  'gracze '
+                                                                                                                                                                                                                  'rozwijają '
+                                                                                                                                                                                                                  'się '
+                                                                                                                                                                                                                  'na '
+                                                                                                                                                                                                                  'Twoim '
+                                                                                                                                                                                                                  'serwerze. '
+                                                                                                                                                                                                                  'Suwaki '
+                                                                                                                                                                                                                  'mnożą '
+                                                                                                                                                                                                                  'to, '
+                                                                                                                                                                                                                  'co '
+                                                                                                                                                                                                                  'każdy '
+                                                                                                                                                                                                                  'potwór '
+                                                                                                                                                                                                                  'daje '
+                                                                                                                                                                                                                  'teraz; '
+                                                                                                                                                                                                                  'tabela '
+                                                                                                                                                                                                                  'pokazuje '
+                                                                                                                                                                                                                  'część '
+                                                                                                                                                                                                                  'z '
+                                                                                                                                                                                                                  'nich. '
+                                                                                                                                                                                                                  'Złoto '
+                                                                                                                                                                                                                  'liczy '
+                                                                                                                                                                                                                  'serwer, '
+                                                                                                                                                                                                                  'więc '
+                                                                                                                                                                                                                  'jego '
+                                                                                                                                                                                                                  'mnożnik '
+                                                                                                                                                                                                                  'ustawia '
+                                                                                                                                                                                                                  'się '
+                                                                                                                                                                                                                  'w '
+                                                                                                                                                                                                                  'ustawieniach '
+                                                                                                                                                                                                                  'serwera.',
+ 'January': 'Styczeń',
+ 'Job XP ×': 'XP profesji ×',
+ 'July': 'Lipiec',
+ 'June': 'Czerwiec',
+ 'Leads to': 'Prowadzi do',
+ 'Linked. Press Save in the program to write it.': 'Połączone. Naciśnij Zapisz w programie, żeby to zapisać.',
+ 'List for the server (JSON)…': 'Lista dla serwera (JSON)…',
+ 'Look on the character (number)': 'Wygląd na postaci (numer)',
+ 'Make the raid': 'Zrób rajd',
+ 'Makes everything a raid needs in one go: a copy of a map, waves of monsters along the way from the entrance to the end, a strong boss at the end, a box with prizes that he drops, and portals. All of it can be changed afterwards in the 3D map. The rules (time, lives, group) belong to your server.': 'Robi '
+                                                                                                                                                                                                                                                                                                             'za '
+                                                                                                                                                                                                                                                                                                             'jednym '
+                                                                                                                                                                                                                                                                                                             'razem '
+                                                                                                                                                                                                                                                                                                             'wszystko, '
+                                                                                                                                                                                                                                                                                                             'czego '
+                                                                                                                                                                                                                                                                                                             'potrzebuje '
+                                                                                                                                                                                                                                                                                                             'rajd: '
+                                                                                                                                                                                                                                                                                                             'kopię '
+                                                                                                                                                                                                                                                                                                             'mapy, '
+                                                                                                                                                                                                                                                                                                             'fale '
+                                                                                                                                                                                                                                                                                                             'potworów '
+                                                                                                                                                                                                                                                                                                             'na '
+                                                                                                                                                                                                                                                                                                             'drodze '
+                                                                                                                                                                                                                                                                                                             'od '
+                                                                                                                                                                                                                                                                                                             'wejścia '
+                                                                                                                                                                                                                                                                                                             'do '
+                                                                                                                                                                                                                                                                                                             'końca, '
+                                                                                                                                                                                                                                                                                                             'silnego '
+                                                                                                                                                                                                                                                                                                             'bossa '
+                                                                                                                                                                                                                                                                                                             'na '
+                                                                                                                                                                                                                                                                                                             'końcu, '
+                                                                                                                                                                                                                                                                                                             'skrzynkę '
+                                                                                                                                                                                                                                                                                                             'z '
+                                                                                                                                                                                                                                                                                                             'nagrodami, '
+                                                                                                                                                                                                                                                                                                             'którą '
+                                                                                                                                                                                                                                                                                                             'upuszcza, '
+                                                                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                                                                             'portale. '
+                                                                                                                                                                                                                                                                                                             'Wszystko '
+                                                                                                                                                                                                                                                                                                             'można '
+                                                                                                                                                                                                                                                                                                             'potem '
+                                                                                                                                                                                                                                                                                                             'zmienić '
+                                                                                                                                                                                                                                                                                                             'na '
+                                                                                                                                                                                                                                                                                                             'mapie '
+                                                                                                                                                                                                                                                                                                             '3D. '
+                                                                                                                                                                                                                                                                                                             'Zasady '
+                                                                                                                                                                                                                                                                                                             '(czas, '
+                                                                                                                                                                                                                                                                                                             'życia, '
+                                                                                                                                                                                                                                                                                                             'grupa) '
+                                                                                                                                                                                                                                                                                                             'ustala '
+                                                                                                                                                                                                                                                                                                             'serwer.',
+ 'Many monsters on a map': 'Dużo potworów na mapie',
+ 'March': 'Marzec',
+ 'May': 'Maj',
+ 'Minutes': 'Minuty',
+ 'Mo': 'Pn',
+ 'More XP, gold or drops': 'Więcej XP, złota lub dropów',
+ 'My raid': 'Mój rajd',
+ 'Name of the raid map': 'Nazwa mapy rajdu',
+ 'No events are planned.': 'Nie ma zaplanowanych wydarzeń.',
+ 'November': 'Listopad',
+ 'October': 'Październik',
+ 'Once': 'Raz',
+ 'Open the quest': 'Otwórz questa',
+ 'Page for players…': 'Strona dla graczy…',
+ 'Plan bosses, double XP and other events of your own server. The calendar file opens on phones and in Google; the page shows players a countdown; the list (JSON) is for your server program. The game itself does not know events - your server has to start them.': 'Zaplanuj '
+                                                                                                                                                                                                                                                                       'bossy, '
+                                                                                                                                                                                                                                                                       'podwójne '
+                                                                                                                                                                                                                                                                       'XP '
+                                                                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                                                                       'inne '
+                                                                                                                                                                                                                                                                       'wydarzenia '
+                                                                                                                                                                                                                                                                       'na '
+                                                                                                                                                                                                                                                                       'własnym '
+                                                                                                                                                                                                                                                                       'serwerze. '
+                                                                                                                                                                                                                                                                       'Plik '
+                                                                                                                                                                                                                                                                       'kalendarza '
+                                                                                                                                                                                                                                                                       'otworzysz '
+                                                                                                                                                                                                                                                                       'w '
+                                                                                                                                                                                                                                                                       'telefonie '
+                                                                                                                                                                                                                                                                       'i '
+                                                                                                                                                                                                                                                                       'w '
+                                                                                                                                                                                                                                                                       'Google; '
+                                                                                                                                                                                                                                                                       'strona '
+                                                                                                                                                                                                                                                                       'pokazuje '
+                                                                                                                                                                                                                                                                       'graczom '
+                                                                                                                                                                                                                                                                       'odliczanie; '
+                                                                                                                                                                                                                                                                       'lista '
+                                                                                                                                                                                                                                                                       '(JSON) '
+                                                                                                                                                                                                                                                                       'jest '
+                                                                                                                                                                                                                                                                       'dla '
+                                                                                                                                                                                                                                                                       'programu '
+                                                                                                                                                                                                                                                                       'serwera. '
+                                                                                                                                                                                                                                                                       'Sama '
+                                                                                                                                                                                                                                                                       'gra '
+                                                                                                                                                                                                                                                                       'nie '
+                                                                                                                                                                                                                                                                       'zna '
+                                                                                                                                                                                                                                                                       'wydarzeń '
+                                                                                                                                                                                                                                                                       '- '
+                                                                                                                                                                                                                                                                       'uruchomić '
+                                                                                                                                                                                                                                                                       'je '
+                                                                                                                                                                                                                                                                       'musi '
+                                                                                                                                                                                                                                                                       'serwer.',
+ 'Prize': 'Nagroda',
+ 'Prizes in the box - one per line: weight, item number, amount': 'Nagrody w skrzynce - po jednej w linii: '
+                                                                  'waga, numer przedmiotu, ilość',
+ 'Quests on their own': 'Pojedyncze questy',
+ 'Repeats': 'Powtarza się',
+ 'Sa': 'So',
+ 'Save the event': 'Zapisz wydarzenie',
+ 'September': 'Wrzesień',
+ 'Something else': 'Coś innego',
+ 'Specialist looks, mounts and other transformations': 'Karty specjalisty, wierzchowce i inne przemiany',
+ 'Specialist looks, mounts and other transformations…': 'Karty specjalisty, wierzchowce i inne przemiany…',
+ 'Starts (2026-12-24 18:30)': 'Początek (2026-12-24 18:30)',
+ 'Story board': 'Tablica fabuły',
+ 'Story board: all quests as cards…': 'Tablica fabuły: wszystkie questy jako kafelki…',
+ 'Story board: all quests of the game as cards on one large sheet, with arrows for what follows. Drag an arrow to another card to change the line; the texts of the NPCs are beside it.': 'Tablica '
+                                                                                                                                                                                          'fabuły: '
+                                                                                                                                                                                          'wszystkie '
+                                                                                                                                                                                          'questy '
+                                                                                                                                                                                          'gry '
+                                                                                                                                                                                          'jako '
+                                                                                                                                                                                          'kafelki '
+                                                                                                                                                                                          'na '
+                                                                                                                                                                                          'jednym '
+                                                                                                                                                                                          'dużym '
+                                                                                                                                                                                          'arkuszu, '
+                                                                                                                                                                                          'ze '
+                                                                                                                                                                                          'strzałkami '
+                                                                                                                                                                                          'do '
+                                                                                                                                                                                          'następnych. '
+                                                                                                                                                                                          'Przeciągnij '
+                                                                                                                                                                                          'strzałkę '
+                                                                                                                                                                                          'na '
+                                                                                                                                                                                          'inny '
+                                                                                                                                                                                          'kafelek, '
+                                                                                                                                                                                          'żeby '
+                                                                                                                                                                                          'zmienić '
+                                                                                                                                                                                          'kolejność; '
+                                                                                                                                                                                          'obok '
+                                                                                                                                                                                          'widać, '
+                                                                                                                                                                                          'co '
+                                                                                                                                                                                          'mówią '
+                                                                                                                                                                                          'NPC.',
+ 'Su': 'Nd',
+ 'Task': 'Zadanie',
+ 'Th': 'Cz',
+ 'That would make a circle: this quest comes before the other one already.': 'Powstałoby koło: ten quest już '
+                                                                             'jest przed tamtym.',
+ 'The editor shows the item on a character, or the monster, while you type. Click the picture to turn it.': 'Edytor '
+                                                                                                            'pokazuje '
+                                                                                                            'przedmiot '
+                                                                                                            'na '
+                                                                                                            'postaci '
+                                                                                                            'albo '
+                                                                                                            'potwora '
+                                                                                                            'już '
+                                                                                                            'podczas '
+                                                                                                            'wpisywania. '
+                                                                                                            'Kliknij '
+                                                                                                            'obrazek, '
+                                                                                                            'żeby '
+                                                                                                            'go '
+                                                                                                            'obrócić.',
+ 'The great one': 'Wielki',
+ 'The line as text': 'Linia jako tekst',
+ 'The second gender too': 'Także druga płeć',
+ 'The story board opens in its own window.': 'Tablica fabuły otwiera się w osobnym oknie.',
+ 'The text is in the clipboard.': 'Tekst jest w schowku.',
+ 'This map has no walk grid.': 'Ta mapa nie ma pól do chodzenia.',
+ 'Title, NPC, monster, number…': 'Tytuł, NPC, potwór, numer…',
+ 'Tu': 'Wt',
+ 'Until (may stay empty)': 'Do kiedy (może być puste)',
+ 'Waves in order - one per line: monster number, how many': 'Fale po kolei - po jednej w linii: numer '
+                                                            'potwora, ile',
+ 'We': 'Śr',
+ 'What comes next on our server': 'Co niedługo na naszym serwerze',
+ 'What happens': 'Co się dzieje',
+ 'Write the entrance as three numbers: map, x, y': 'Napisz wejście jako trzy liczby: mapa, x, y',
+ 'Write the time like this: 2026-12-24 18:30': 'Napisz czas tak: 2026-12-24 18:30',
+ 'XP and drops of all monsters (sliders)': 'XP i dropy wszystkich potworów (suwaki)',
+ 'XP and drops of all monsters (sliders)…': 'XP i dropy wszystkich potworów (suwaki)…',
+ 'best drop': 'najlepszy drop',
+ 'days': 'dni',
+ 'ends in': 'kończy się za',
+ 'from level': 'od poziomu',
+ 'in': 'za',
+ 'no picture': 'brak obrazka',
+ 'no such look': 'nie ma takiego wyglądu',
+ 'nothing': 'nic'})
+MSG_PL.update({'At the same time: {} and {} ({})': 'W tym samym czasie: {} i {} ({})',
+ 'Raid map {} is ready: {} monsters, boss {}, {} portals. Press Save to write the map and the boss; look at it in the 3D map.': 'Mapa '
+                                                                                                                                'rajdu '
+                                                                                                                                '{} '
+                                                                                                                                'jest '
+                                                                                                                                'gotowa: '
+                                                                                                                                'potwory: '
+                                                                                                                                '{}, '
+                                                                                                                                'boss '
+                                                                                                                                '{}, '
+                                                                                                                                'portale: '
+                                                                                                                                '{}. '
+                                                                                                                                'Naciśnij '
+                                                                                                                                'Zapisz, '
+                                                                                                                                'żeby '
+                                                                                                                                'zapisać '
+                                                                                                                                'mapę '
+                                                                                                                                'i '
+                                                                                                                                'bossa; '
+                                                                                                                                'obejrzyj '
+                                                                                                                                'ją '
+                                                                                                                                'na '
+                                                                                                                                'mapie '
+                                                                                                                                '3D.',
+ 'This line is not complete: {}': 'Ta linia nie jest pełna: {}',
+ 'item {} does not exist': 'przedmiot {} nie istnieje',
+ 'monster {} does not exist': 'potwór {} nie istnieje',
+ '{} looks': 'Wyglądy: {}'})
+
+PL.update({'For your server: a raid in one go and a calendar of events with a page and a calendar file for your players.': 'Na '
+                                                                                                                 'własny '
+                                                                                                                 'serwer: '
+                                                                                                                 'rajd '
+                                                                                                                 'za '
+                                                                                                                 'jednym '
+                                                                                                                 'razem '
+                                                                                                                 'oraz '
+                                                                                                                 'kalendarz '
+                                                                                                                 'wydarzeń '
+                                                                                                                 'ze '
+                                                                                                                 'stroną '
+                                                                                                                 'i '
+                                                                                                                 'plikiem '
+                                                                                                                 'kalendarza '
+                                                                                                                 'dla '
+                                                                                                                 'graczy.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

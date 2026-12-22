@@ -238,6 +238,10 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.56.0": ['Story board: all quests of the game as cards on one large sheet, with arrows for what follows. Drag an arrow to another card to change the line; the texts of the NPCs are beside it.',
+               'The editor shows the item on a character, or the monster, while you type. Click the picture to turn it.',
+               'For your server: a raid in one go and a calendar of events with a page and a calendar file for your players.',
+               'All specialist looks, mounts and other transformations side by side.'],
     "3.55.0": ['3D map: NPCs talk and sell. Click one while you walk and see his dialog, page by page, and his shop with icons and prices.',
                '3D map: snow, rain or falling leaves, the map as it was before your changes, and short films of the map.'],
     "3.54.0": ['3D map: monsters come alive. They wander, chase and hit back with the values of the game; fight them with the skills of your class and see XP per hour and drops.',

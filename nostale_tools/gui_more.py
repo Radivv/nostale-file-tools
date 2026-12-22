@@ -50,7 +50,7 @@ class MoreMixin:
                  ("Check my mod and the game", group(self.STAGE2_TOOLS, self.REPORT_TOOLS, self.REPORT2_TOOLS)),
                  ("Items", group(self.STAGE4_TOOLS[:cut])), ("Monsters and maps", group(self.STAGE4_TOOLS[cut + 1:])),
                  ("Skills and buffs", group(self.EFFECT_TOOLS, self.SKILL_TOOLS)), ("Pictures and icons", group(self.PICTURE_TOOLS)),
-                 ("Characters and animations", group(self.LOOK_TOOLS)), ("Sounds", group(self.SOUND_TOOLS)), ("Server", group(self.SERVER_TOOLS)), ("Mod packs", group(self.PACK_TOOLS)), ("Quests and dialogs", group(self.STAGE7_TOOLS)),
+                 ("Characters and animations", group(self.LOOK_TOOLS, self.FITTING_TOOLS)), ("Sounds", group(self.SOUND_TOOLS)), ("Server", group(self.SERVER_TOOLS, self.EVENT_TOOLS)), ("Mod packs", group(self.PACK_TOOLS)), ("Quests and dialogs", group(self.STORY_TOOLS + self.STAGE7_TOOLS)),
                  ("Make and change", group(self.EDIT2_TOOLS)), ("Database", group(self.DB_TOOLS, self.EXTRA_TOOLS)),
                  ("Texts and fonts of the game window", group(self.CLIENT_TOOLS, self.FONT_TOOLS)),
                  ("Overviews and pages", group(self.MORE_TOOLS)), None] + group(self.TOOLS)

@@ -665,6 +665,61 @@ def drop_test():
     del app.dropped
 
 
+def events_test():
+    import datetime as dt
+    from nostale_tools import events, i18n, world
+    w = app.open_events()
+    w.new(dt.datetime(2026, 12, 5, 18, 0))
+    w.v["name"].set("Boss")
+    check("an event is kept", bool(w.save()) and len(w.rows) == 1)
+    w.new(dt.datetime(2026, 12, 6, 18, 0))
+    w.v["name"].set("XP")
+    w.v["repeat"].set(i18n.T(events.REPEAT["daily"]))
+    w.save()
+    for k in ("ics", "html", "json"):
+        check("events as " + k, os.path.getsize(w.out(k, os.path.join(HOME, "events." + k))) > 100)
+    w.pick(0)
+    w.drop()
+    check("an event is gone", len(w.rows) == 1)
+    w.drop()
+    app.show("maps")
+    spin(lambda: bool(getattr(app, "mp_scene", None)), seconds=2)
+    if getattr(app, "mp_scene", None) and app.mp_cells:
+        n = len((app._world() or world.EMPTY)["monsters"])
+        r = app.open_raid_maker()
+        r.fields["waves"].delete("1.0", "end")
+        r.fields["waves"].insert("1.0", "1 3")
+        r.v["like"].set("1")
+        got = r.go()
+        check("a raid", bool(got) and got["map"] in app.mp_entries_stu and len(app._world()["monsters"]) == n + 4)
+        app.discard_all()
+    app.open_editor("item", "2")
+    app._editor.picture_draw()
+    check("picture in the editor", app._editor.picture is not None)
+    app._editor.destroy()
+    if app.looks_get(True) is not None and app.looks_get(True).index:
+        app.open_morphs()
+
+
+def story_test():
+    check("story board", (app.open_story(browser=False) or "").startswith("http://127.0.0.1"))
+    b = app.story_board()
+    ids = [c["id"] for c in b["cards"]]
+    check("story cards", len(ids) >= 2 and all(isinstance(c["goals"], list) for c in b["cards"]))
+    free = next((c["id"] for c in b["cards"] if not c["next"] and c["id"] != ids[0]), ids[-1])
+    app.story_op({"op": "link", "from": free, "to": -1})
+    app.story_op({"op": "undo"})
+    line = next((c for c in b["cards"] if c["next"]), None)
+    if line:
+        try:
+            app.story_op({"op": "link", "from": line["next"][0], "to": line["id"]})
+            check("a circle is refused", False)
+        except ValueError:
+            check("a circle is refused", True)
+        check("a line as text", str(line["id"]) in app.story_text(line["next"][0]))
+    app.discard_all()
+
+
 def report_test():
     """A report with a picture of the window, and colours that change at once."""
     from nostale_tools import gui
@@ -710,6 +765,8 @@ def report_test():
 
 step("player", player_test) if len(sys.argv) <= 2 else None
 step("drop", drop_test) if len(sys.argv) <= 2 else None
+step("events", events_test)
+step("story", story_test)
 step("report", report_test)
 step("comfort", comfort_test) if len(sys.argv) <= 2 else None
 step("update", update_test) if len(sys.argv) <= 2 else None

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.55.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.56.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -66,8 +66,8 @@ w plikach), dostaje tu krótki opis dlaczego.
 37. ✅ **Drugie duże sprawdzanie**: wszystkie nowe okna i mapa 3D na wielu mapach, losowe zmiany i cofanie.
 38. ✅ **Efekty na mapie 3D**: postać idąca po mapie rzuca umiejętność i widać jej efekt.
 39. ✅ **Dźwięki i muzyka na mapie 3D**: przy chodzeniu gra muzyka mapy.
-40. **Wierzchowce i fryzury** w oknie wyglądu postaci (118, 120).
-41. **Kalendarz wydarzeń** na własny serwer (132).
+40. ✅ **Wierzchowce i fryzury** w oknie wyglądu postaci (118, 120).
+41. ✅ **Kalendarz wydarzeń** na własny serwer (132).
 
 Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze (5), podpis pliku exe (172), etap 18.
 
@@ -237,9 +237,9 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 115. ✅ 🟡 Oś czasu animacji: przeciąganie klatek.
 116. ✅ 🟢 Eksport wszystkich animacji potwora jako GIF / arkusz PNG jednym kliknięciem.
 117. ✅ 🟡 Zwierzaki i partnerzy: osobna lista z podglądem.
-118. 🟡 Wierzchowce: lista z podglądem przemiany.
+118. ✅ 🟡 Wierzchowce: lista z podglądem przemiany.
 119. ✅ 🟢 Podgląd postaci w różnych strojach obok siebie (moda).
-120. 🟡 Fryzury i kolory włosów: podgląd i edycja listy.
+120. ✅ 🟡 Fryzury i kolory włosów: podgląd i edycja listy.
 121. ✅ 🟢 Przesunięcie punktu zaczepienia klatek (gdy postać „skacze” w animacji).
 122. ✅ 🟡 Import arkusza klatek (jeden duży PNG) jako animacji.
 
@@ -261,7 +261,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 129. ✅ ⭐🟡 Pełny eksport do NosCore jednym przyciskiem (dane, świat, sklepy, dialogi).
 130. 🟡 Eksport do innych serwerów open source (gdy formaty publiczne, licencje pozwalają).
 131. 🟡 Trasy NPC: rysowanie ścieżki chodzenia.
-132. 🟡 Planer eventów: kalendarz bossów i mnożników z eksportem.
+132. ✅ 🟡 Planer eventów: kalendarz bossów i mnożników z eksportem.
 133. ✅ 🟢 Strefy potworów zapisane jako strefy (do edycji później).
 134. 🟡 Import świata z bazy serwera z powrotem do programu (dopracować).
 135. ✅ 🟢 Portale w obie strony jednym kliknięciem.
@@ -382,7 +382,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 21 - przedmioty
 
-208. ⭐ Przymierzalnia podczas edycji.
+208. ✅ ⭐ Przymierzalnia podczas edycji.
 209. Kreator zestawu na poziom.
 210. Wykres siły na tle innych.
 211. Wędkowanie, gotowanie, rzemiosło.
@@ -394,7 +394,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 22 - potwory i walka
 
-215. ⭐ Kreator rajdu.
+215. ✅ ⭐ Kreator rajdu.
 216. Kreator czasoprzestrzeni.
 217. Wyrównanie siły potworów na wszystkich poziomach.
 218. Drużyna przeciw bossowi.
@@ -406,12 +406,12 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 
 ## Etap 23 - questy i fabuła
 
-222. ⭐ Tablica fabuły.
+222. ✅ ⭐ Tablica fabuły.
 223. Questy dzienne i tygodniowe.
 224. Edytor samouczka.
 225. Osiągnięcia i tytuły.
 226. Czy historię da się przejść do końca.
-227. Fabuła jako dokument.
+227. ✅ Fabuła jako dokument.
 
 ---
 
@@ -443,8 +443,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 26 - własny serwer
 
 243. ⭐ Kreator serwera od zera.
-244. Kalendarz wydarzeń.
-245. Doświadczenie, złoto i dropy suwakami.
+244. ✅ Kalendarz wydarzeń.
+245. ✅ Doświadczenie, złoto i dropy (jest: Mnożniki całej gry).
 246. 🔴 Zmiana danych na działającym serwerze.
 247. Panel gracza i ranking.
 248. Mapa online.

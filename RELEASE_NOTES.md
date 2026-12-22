@@ -1,5 +1,13 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.56.0 (story board, raid in one go, calendar of events):
+
+- **Story board** (Tools -> Quests and dialogs): all quests as cards on one large sheet. Arrows show what follows; drag the gold dot of a card to another card to link them, or cut a line. Task, goals, prizes and what the NPCs say are beside it, search goes over everything, and a whole line can be copied as text.
+- **Fitting room in the editor**: while you edit an item, you see it on a character of its class; a monster shows its look. New field: the look number on the character. Click the picture to turn it.
+- **A raid step by step** (Tools -> Server): a copy of a map, waves of monsters along the longest way, a strong boss at the end, a box with prizes and the portals, all in one go.
+- **Calendar of events**: plan bosses, double XP and more by day or week; it warns when two happen at the same time. Export as a calendar file for phones, as a page with a countdown for players and as a list for the server.
+- **Specialist looks, mounts and other transformations** side by side, with your own names for those that have none.
+
 New in 3.55.0 (NPCs talk and sell on the 3D map, weather, films):
 
 - **3D map, NPCs**: click an NPC while you walk: the walker goes to him, and his dialog opens with the texts of the game. Buttons that lead to another page work, and so does his shop with icons, names and prices.

@@ -47,6 +47,8 @@ def item_fields(dat: DatFile, vnum) -> list[tuple]:
         sp = slot == 12
         for el, (a, b) in (("Fire", (7, 15)), ("Water", (8, 16)), ("Light", (9, 17)), ("Dark", (11, 18))):
             out.append((f"{el.lower()}_resistance", f"{el} resistance", "int", "DATA", b if sp else a, None))
+    if itype in (0, 1, 2) and slot in (0, 1, 2, 5, 9, 13, 14):
+        out.append(("look", "Look on the character (number)", "int", "INDEX", 7, None))
     out += [("class_mask", "Class mask", "int", "TYPE", 3, None),
             ("tradable", "Can be traded", "flag", "FLAG", 7, True),
             ("droppable", "Can be dropped", "flag", "FLAG", 6, True),

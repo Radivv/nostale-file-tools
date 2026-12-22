@@ -46,6 +46,9 @@ from .gui_update import UpdateMixin
 from .gui_report import ReportProblemMixin
 from .gui_walk import WalkMixin
 from .gui_sets import SetsMixin
+from .gui_story import StoryMixin
+from .gui_events import EventsMixin
+from .gui_fitting import FittingMixin
 from .gui_timeline import TimelineMixin
 from .gui_effects import EffectsMixin
 from .gui_terrain import TerrainMixin
@@ -184,7 +187,7 @@ class StatusVar(tk.StringVar):
         super().set(M(value))
 
 
-class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
+class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, StoryMixin, EventsMixin, FittingMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, UpdateMixin, HelpMixin, ExampleMixin, TerrainMixin, EffectsMixin, TimelineMixin, OwnModelMixin, LooksMixin, PacksMixin, PicturesMixin, SoundsMixin, ServerMixin, SkillsMixin, Stage7Mixin, Stage4Mixin, Stage2Mixin, Edit2Mixin, ClientTextMixin, FontsMixin, AppMixin, CharMixin, DbMixin, ExtraMixin, ReportMixin, Report2Mixin, MapMixin, Map2Mixin, ModelMixin, MoreMixin, ToolsMixin, tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(f"NosTale File Tools {__version__}")
@@ -3016,6 +3019,7 @@ class App(SafetyMixin, ReportProblemMixin, WalkMixin, SetsMixin, ProgramMixin, M
                 box.grid(row=r, column=c + 1, sticky="w", padx=(0, 14))
             spots.append((box, fid))
             widgets[fid] = var
+        self.editor_picture(win, top, kind, vnum, widgets)
         self.field_help(win, win, kind, spots).pack(fill="x", padx=18)
         if kind == "prize":
             tk.Label(win, bg=BG, fg=FAINT, font=(UI, 8), justify="left", wraplength=560,
