@@ -11253,3 +11253,29 @@ MSG.update({'Effect {} is not in the game files or cannot be read.': "L'effet {}
                                                                      '{} - appuyez sur Enregistrer pour '
                                                                      "l'écrire dans les fichiers",
  'Skill {} is not in the game files.': "La compétence {} n'est pas dans les fichiers du jeu."})
+
+UI.update({'Fixed: the window with the effects of an item or monster (bonuses and so on) opened the new page of skill effects instead.': 'Corrigé '
+                                                                                                                               ': '
+                                                                                                                               'la '
+                                                                                                                               'fenêtre '
+                                                                                                                               'des '
+                                                                                                                               'effets '
+                                                                                                                               "d'un "
+                                                                                                                               'objet '
+                                                                                                                               'ou '
+                                                                                                                               "d'un "
+                                                                                                                               'monstre '
+                                                                                                                               '(bonus, '
+                                                                                                                               'etc.) '
+                                                                                                                               'ouvrait '
+                                                                                                                               'à '
+                                                                                                                               'la '
+                                                                                                                               'place '
+                                                                                                                               'la '
+                                                                                                                               'nouvelle '
+                                                                                                                               'page '
+                                                                                                                               'des '
+                                                                                                                               'effets '
+                                                                                                                               'de '
+                                                                                                                               'compétences.'})
+MSG.update({})

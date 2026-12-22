@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.48.1": ['Fixed: the window with the effects of an item or monster (bonuses and so on) opened the new page of skill effects instead.'],
     "3.48.0": ['See the effects of skills and buffs play in 3D, all 3,553 of them: turn them, slow them down, look at single parts.',
                'Make your own effects: other colours, size and speed, other pictures, and give them to a skill. The old effect stays as it is.'],
     "3.47.0": ['Shop and dialog of an NPC straight from the 3D map: the server world opens with that NPC picked. Fixed: deleting an NPC in the 3D map mixed up which NPC has which recipe, and an open server world window could undo changes made in the 3D map.',

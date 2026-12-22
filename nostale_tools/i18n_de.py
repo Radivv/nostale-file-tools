@@ -10406,3 +10406,24 @@ MSG.update({'Effect {} is not in the game files or cannot be read.': 'Effekt {} 
                                                                      'drücke Speichern, um es in die Dateien '
                                                                      'zu schreiben',
  'Skill {} is not in the game files.': 'Fertigkeit {} ist nicht in den Spieldateien.'})
+
+UI.update({'Fixed: the window with the effects of an item or monster (bonuses and so on) opened the new page of skill effects instead.': 'Behoben: '
+                                                                                                                               'Das '
+                                                                                                                               'Fenster '
+                                                                                                                               'mit '
+                                                                                                                               'den '
+                                                                                                                               'Wirkungen '
+                                                                                                                               'eines '
+                                                                                                                               'Gegenstands '
+                                                                                                                               'oder '
+                                                                                                                               'Monsters '
+                                                                                                                               '(Boni '
+                                                                                                                               'usw.) '
+                                                                                                                               'öffnete '
+                                                                                                                               'stattdessen '
+                                                                                                                               'die '
+                                                                                                                               'neue '
+                                                                                                                               'Seite '
+                                                                                                                               'der '
+                                                                                                                               'Fertigkeitseffekte.'})
+MSG.update({})

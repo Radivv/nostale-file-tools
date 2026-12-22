@@ -30,7 +30,7 @@ G = _Theme()
 
 
 class EffectsMixin:
-    EFFECT_TOOLS = [("Effects: play and change them…", "open_effects")]
+    EFFECT_TOOLS = [("Effects: play and change them…", "open_fx")]
 
     # ------------------------------------------------------------------ reading
     def effect_get(self, number: int):
@@ -261,7 +261,7 @@ class EffectsMixin:
         raise ValueError("nothing to do")
 
     # ------------------------------------------------------------------ opening it
-    def open_effects(self, number: int | None = None, skill: int | None = None, browser: bool = True) -> str | None:
+    def open_fx(self, number: int | None = None, skill: int | None = None, browser: bool = True) -> str | None:
         if not os.path.isfile(self.gpath("NSeffData.NOS")) or not os.path.isfile(self.gpath("NStgeData.NOS")):
             messagebox.showinfo("Effects", "The effect files (NSeffData, NStgeData, NStpeData00 to 07) are not in the game folder.")
             return None

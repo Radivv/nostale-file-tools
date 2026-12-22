@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.48.1 (a fix):
+
+- Fixed: the window with the bonuses of an item or monster opened the new page of skill effects instead.
+
 New in 3.48.0 (effects of skills in 3D):
 
 - **Effects of skills in 3D** (Tools -> Skills and buffs -> Effects). All 3,553 effects of the game play in their own window: search by the name of a skill, turn, zoom, slow down, stop, look at the start and the hit alone. The format was worked out for this version and every effect of the game is written back byte for byte.

@@ -9363,6 +9363,24 @@ MSG_PL.update({'Effect {} is not in the game files or cannot be read.': 'Efektu 
                                                                      'plików',
  'Skill {} is not in the game files.': 'Umiejętności {} nie ma w plikach gry.'})
 
+PL.update({'Fixed: the window with the effects of an item or monster (bonuses and so on) opened the new page of skill effects instead.': 'Naprawione: '
+                                                                                                                               'okno '
+                                                                                                                               'z '
+                                                                                                                               'działaniem '
+                                                                                                                               'przedmiotu '
+                                                                                                                               'lub '
+                                                                                                                               'potwora '
+                                                                                                                               '(bonusy '
+                                                                                                                               'itp.) '
+                                                                                                                               'otwierało '
+                                                                                                                               'zamiast '
+                                                                                                                               'tego '
+                                                                                                                               'nową '
+                                                                                                                               'stronę '
+                                                                                                                               'efektów '
+                                                                                                                               'umiejętności.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
