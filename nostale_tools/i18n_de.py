@@ -10491,3 +10491,43 @@ UI.update({'A timeline for animations: every picture is a block, drag it to anot
  'Timeline of the animation': 'Zeitleiste der Animation',
  'Timeline…': 'Zeitleiste…'})
 MSG.update({'{} steps of at most {}': '{} Schritte von höchstens {}'})
+
+UI.update({'3D map: "With what belongs to it" selects a house with its stairs, lamps, garlands and the trees at its walls, so that all of it moves together.': '3D-Karte: '
+                                                                                                                                                     '„Mit '
+                                                                                                                                                     'allem, '
+                                                                                                                                                     'was '
+                                                                                                                                                     'dazugehört" '
+                                                                                                                                                     'wählt '
+                                                                                                                                                     'ein '
+                                                                                                                                                     'Haus '
+                                                                                                                                                     'mit '
+                                                                                                                                                     'Treppen, '
+                                                                                                                                                     'Lampen, '
+                                                                                                                                                     'Girlanden '
+                                                                                                                                                     'und '
+                                                                                                                                                     'den '
+                                                                                                                                                     'Bäumen '
+                                                                                                                                                     'an '
+                                                                                                                                                     'den '
+                                                                                                                                                     'Wänden, '
+                                                                                                                                                     'sodass '
+                                                                                                                                                     'alles '
+                                                                                                                                                     'zusammen '
+                                                                                                                                                     'verschoben '
+                                                                                                                                                     'wird.',
+ '3D map: wipe the shadow that stays on the ground when a house is gone, or paint a new one.': '3D-Karte: '
+                                                                                               'den Schatten '
+                                                                                               'wegwischen, '
+                                                                                               'der am Boden '
+                                                                                               'bleibt, wenn '
+                                                                                               'ein Haus weg '
+                                                                                               'ist, oder '
+                                                                                               'einen neuen '
+                                                                                               'malen.',
+ 'For the shadow that stays when a house is gone. Esc stops.': 'Für den Schatten, der bleibt, wenn ein Haus '
+                                                               'weg ist. Esc beendet.',
+ 'Make darker': 'Dunkler machen',
+ 'Paint the shadows on the ground': 'Schatten am Boden malen',
+ 'Wipe a shadow': 'Schatten wegwischen',
+ 'With what belongs to it': 'Mit allem, was dazugehört'})
+MSG.update({})

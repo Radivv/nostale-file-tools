@@ -387,13 +387,15 @@ class Map3DMixin:
                 maps.block_cells(self.mp_cells, where)
                 self._map_commit_cells()
             return dict(self.m3_state(), reload=bool(n), blocked=n)
-        if op == "family" and sel:
+        if op in ("family", "around") and sel:
             shape = {}
             for k in set(sc.keys):
                 mo = self.model_get(k)
                 shape[k] = models.shape_of(mo) if mo is not None and mo.objects else ""
             rows, num_of = [(sc.model_key(t[0]), t[0]) for t in objs.values()], {id(t[0]): i for i, t in objs.items()}
             ids: list[int] = []
+            if op == "around":
+                return dict(self.m3_state(), family=[num_of[id(n)] for n in maps.with_around(rows, shape, [t[0] for t in sel])])
             for t in sel[:60]:
                 ids += [num_of[id(n)] for n in maps.family(rows, shape, t[0]) if num_of[id(n)] not in ids]
             return dict(self.m3_state(), family=ids)
@@ -410,6 +412,19 @@ class Map3DMixin:
             else:
                 n = self.ground_shape_any(str(d.get("mode")), pts[:400], num("r", 1, 60, 5), bool(d.get("more")), num("y"))
             return dict(self.m3_state(), reload=True, changed_models=n)
+        if op == "shade":
+            pts = [(float(x), float(z)) for x, z in (d.get("pts") or [])[:1500]]
+            pic = self.map_pic_get(mappics.GROUND)
+            if not pts or not pic:
+                raise ValueError("nothing to do")
+            b = sc.scene_bounds
+            new = mappics.brush_light(*pic[:3], (b[0], b[2], b[3], b[5]), pts, num("r", .5, 60, 5), d.get("mode") == "dark")
+            self._map_push_undo(True)
+            if not self.map_pic_put(mappics.GROUND, pic[0], pic[1], new, fmt=2):
+                self.mp_undo.pop()
+                raise ValueError("nothing to do")
+            self.m3_fresh(mappics.GROUND + self.mp_id)
+            return dict(self.m3_state(), fresh=self._m3_news)
         if op == "scatter":
             key, items = int(d["model"]), d.get("items") or []
             m = self.model_get(key)

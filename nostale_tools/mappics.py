@@ -14,6 +14,42 @@ from . import maps, zlibnos
 MINIMAP, GROUND, PEOPLE = 0x5551D000, 0x7FD00000, 0x7FD20000
 ALL = (MINIMAP, GROUND, PEOPLE)
 SIDE = 128
+def brush_light(w: int, h: int, px: bytes, size: tuple[float, float, float, float], points, r: float, dark: bool = False) -> bytes:
+    """The light on the ground with a stroke over it. size: x0, z0, x1, z1 of the map in world units, points in world units.
+    Wiping takes the colour of the brightest ground around, so that nothing stays of the shadow of a house that is gone."""
+    x0, z0, x1, z1 = size
+    kx, ky = w / max(x1 - x0, .01), h / max(z1 - z0, .01)
+    dots = [((x - x0) * kx - .5, (z1 - z) * ky - .5) for x, z in points]
+    rx, ry = max(r * kx, .8), max(r * ky, .8)
+    much: dict[int, float] = {}
+    for cx, cy in dots:
+        for y in range(max(0, int(cy - ry)), min(h - 1, int(cy + ry) + 1) + 1):
+            for x in range(max(0, int(cx - rx)), min(w - 1, int(cx + rx) + 1) + 1):
+                d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+                if d < 1:
+                    v = min(1.0, (1 - d) * 2.2)
+                    if v > much.get(y * w + x, 0):
+                        much[y * w + x] = v
+    if not much:
+        return px
+    out = bytearray(px)
+    if dark:
+        for i, v in much.items():
+            for c in range(3):
+                out[i * 4 + c] = round(px[i * 4 + c] * (1 - .35 * v))
+        return bytes(out)
+    ax, bx = int(min(d[0] for d in dots) - rx * 1.8), int(max(d[0] for d in dots) + rx * 1.8)
+    ay, by = int(min(d[1] for d in dots) - ry * 1.8), int(max(d[1] for d in dots) + ry * 1.8)
+    around = sorted((px[(i := (y * w + x) * 4):i + 3] for y in range(max(0, ay), min(h, by + 1)) for x in range(max(0, ax), min(w, bx + 1))),
+                    key=sum, reverse=True)
+    best = around[len(around) // 20:len(around) // 5 + 1]
+    goal = [sum(p[c] for p in best) / len(best) for c in range(3)]
+    for i, v in much.items():
+        for c in range(3):
+            out[i * 4 + c] = round(px[i * 4 + c] * (1 - v) + goal[c] * v)
+    return bytes(out)
+
+
 GROUND_COLOR, WALL_COLOR = (196, 178, 128), (22, 20, 26)
 
 

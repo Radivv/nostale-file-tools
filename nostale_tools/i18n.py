@@ -9435,6 +9435,46 @@ PL.update({'A timeline for animations: every picture is a block, drag it to anot
  'Timeline…': 'Oś czasu…'})
 MSG_PL.update({'{} steps of at most {}': 'Kroki: {} z najwyżej {}'})
 
+PL.update({'3D map: "With what belongs to it" selects a house with its stairs, lamps, garlands and the trees at its walls, so that all of it moves together.': 'Mapa '
+                                                                                                                                                     '3D: '
+                                                                                                                                                     '„Razem '
+                                                                                                                                                     'z '
+                                                                                                                                                     'tym, '
+                                                                                                                                                     'co '
+                                                                                                                                                     'do '
+                                                                                                                                                     'niego '
+                                                                                                                                                     'należy” '
+                                                                                                                                                     'zaznacza '
+                                                                                                                                                     'dom '
+                                                                                                                                                     'ze '
+                                                                                                                                                     'schodami, '
+                                                                                                                                                     'lampami, '
+                                                                                                                                                     'girlandami '
+                                                                                                                                                     'i '
+                                                                                                                                                     'drzewami '
+                                                                                                                                                     'przy '
+                                                                                                                                                     'ścianach, '
+                                                                                                                                                     'więc '
+                                                                                                                                                     'wszystko '
+                                                                                                                                                     'przesuwa '
+                                                                                                                                                     'się '
+                                                                                                                                                     'razem.',
+ '3D map: wipe the shadow that stays on the ground when a house is gone, or paint a new one.': 'Mapa 3D: '
+                                                                                               'zmaż cień, '
+                                                                                               'który został '
+                                                                                               'na ziemi po '
+                                                                                               'przeniesionym '
+                                                                                               'domu, albo '
+                                                                                               'namaluj '
+                                                                                               'nowy.',
+ 'For the shadow that stays when a house is gone. Esc stops.': 'Na cień, który zostaje po przeniesionym '
+                                                               'domu. Esc kończy.',
+ 'Make darker': 'Przyciemnij',
+ 'Paint the shadows on the ground': 'Maluj cienie na ziemi',
+ 'Wipe a shadow': 'Zmaż cień',
+ 'With what belongs to it': 'Razem z tym, co do niego należy'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

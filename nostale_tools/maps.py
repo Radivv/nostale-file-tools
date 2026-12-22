@@ -599,6 +599,28 @@ def family(objects: list[tuple[int, Node]], shape: dict[int, str], node: Node) -
     return out
 
 
+def with_around(objects: list[tuple[int, Node]], shape: dict[int, str], picked: list[Node]) -> list[Node]:
+    """A house together with what belongs to it: stairs, lamps, garlands, its shadow, the trees standing at its walls -
+    everything whose middle lies on the ground the picked objects cover. Nothing larger than the picked objects."""
+    if not picked:
+        return []
+    x0, z0 = min(n.bounds[0] for n in picked), min(n.bounds[2] for n in picked)
+    x1, z1 = max(n.bounds[3] for n in picked), max(n.bounds[5] for n in picked)
+    most, out, seen = max(x1 - x0, z1 - z0) * 1.3 + .5, list(picked), {id(n) for n in picked}
+    near = [(k, n) for k, n in objects if n.kind == 2 and n.bounds[0] - 16 < x1 and n.bounds[3] + 16 > x0 and
+            n.bounds[2] - 16 < z1 and n.bounds[5] + 16 > z0]
+    for _k, n in near:
+        b = n.bounds
+        x, z = (b[0] + b[3]) / 2, (b[2] + b[5]) / 2
+        if id(n) in seen or not (x0 - .8 <= x <= x1 + .8 and z0 - .8 <= z <= z1 + .8) or max(b[3] - b[0], b[5] - b[2]) > most:
+            continue
+        for m in family(near, shape, n):                     # a tree is taken with all its leaves
+            if id(m) not in seen and max(m.bounds[3] - m.bounds[0], m.bounds[5] - m.bounds[2]) <= most:
+                seen.add(id(m))
+                out.append(m)
+    return out
+
+
 def block_cells(cells: "Cells", where: set[tuple[int, int]], dry: bool = False) -> int:
     n = 0
     for x, y in where:

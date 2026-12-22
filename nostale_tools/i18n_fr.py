@@ -11343,3 +11343,50 @@ UI.update({'A timeline for animations: every picture is a block, drag it to anot
  'Timeline of the animation': "Chronologie de l'animation",
  'Timeline…': 'Chronologie…'})
 MSG.update({'{} steps of at most {}': '{} pas sur {} au plus'})
+
+UI.update({'3D map: "With what belongs to it" selects a house with its stairs, lamps, garlands and the trees at its walls, so that all of it moves together.': 'Carte '
+                                                                                                                                                     '3D '
+                                                                                                                                                     ': '
+                                                                                                                                                     '« '
+                                                                                                                                                     'Avec '
+                                                                                                                                                     'ce '
+                                                                                                                                                     'qui '
+                                                                                                                                                     'en '
+                                                                                                                                                     'fait '
+                                                                                                                                                     'partie '
+                                                                                                                                                     '» '
+                                                                                                                                                     'sélectionne '
+                                                                                                                                                     'une '
+                                                                                                                                                     'maison '
+                                                                                                                                                     'avec '
+                                                                                                                                                     'ses '
+                                                                                                                                                     'escaliers, '
+                                                                                                                                                     'lampes, '
+                                                                                                                                                     'guirlandes '
+                                                                                                                                                     'et '
+                                                                                                                                                     'les '
+                                                                                                                                                     'arbres '
+                                                                                                                                                     'contre '
+                                                                                                                                                     'ses '
+                                                                                                                                                     'murs, '
+                                                                                                                                                     'pour '
+                                                                                                                                                     'tout '
+                                                                                                                                                     'déplacer '
+                                                                                                                                                     'ensemble.',
+ '3D map: wipe the shadow that stays on the ground when a house is gone, or paint a new one.': 'Carte 3D : '
+                                                                                               'effacez '
+                                                                                               "l'ombre qui "
+                                                                                               'reste au sol '
+                                                                                               'quand une '
+                                                                                               'maison est '
+                                                                                               'partie, ou '
+                                                                                               'peignez-en '
+                                                                                               'une '
+                                                                                               'nouvelle.',
+ 'For the shadow that stays when a house is gone. Esc stops.': "Pour l'ombre qui reste quand une maison est "
+                                                               'partie. Échap arrête.',
+ 'Make darker': 'Assombrir',
+ 'Paint the shadows on the ground': 'Peindre les ombres au sol',
+ 'Wipe a shadow': 'Effacer une ombre',
+ 'With what belongs to it': 'Avec ce qui en fait partie'})
+MSG.update({})

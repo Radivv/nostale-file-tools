@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.50.0 (houses move with all that belongs to them):
+
+- **3D map, "With what belongs to it"**: click a house, press the button, and its stairs, lamps, garlands and the trees at its walls are selected too. Moving, copying and deleting then takes all of it, and nothing stays behind.
+- **3D map, shadows on the ground**: the games' maps have the shadows of houses painted on the ground. A brush now wipes the one that stays when a house is gone, and another one makes new shadows.
+
 New in 3.49.0 (a timeline for animations):
 
 - **Timeline of an animation** (Characters and animations -> a look -> Timeline). Every picture is a block as wide as it is shown: drag it to another place, drag its edge to make it longer or shorter, add pictures with a click, make everything slower or faster, take steps back. The animation plays above it all the time.
