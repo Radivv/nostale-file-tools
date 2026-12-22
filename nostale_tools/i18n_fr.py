@@ -15720,3 +15720,6 @@ MSG.update({'Done at {} places. Look at it in 3D, then press Save.': 'Fait à {}
                                                                      'Regardez en 3D, puis appuyez sur '
                                                                      'Enregistrer.',
  '{} pieces taken away.': '{} éléments retirés.'})
+
+UI.update({'Signs read the right way from the front': 'Les panneaux se lisent dans le bon sens de face'})
+MSG.update({})

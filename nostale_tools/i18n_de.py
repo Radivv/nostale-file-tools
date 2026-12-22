@@ -14663,3 +14663,6 @@ MSG.update({'Done at {} places. Look at it in 3D, then press Save.': 'An {} Orte
                                                                      'Sieh es in 3D an, dann drücke '
                                                                      'Speichern.',
  '{} pieces taken away.': '{} Stück entfernt.'})
+
+UI.update({'Signs read the right way from the front': 'Schilder sind von vorn richtig zu lesen'})
+MSG.update({})

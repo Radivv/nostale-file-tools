@@ -13409,6 +13409,9 @@ MSG_PL.update({'Done at {} places. Look at it in 3D, then press Save.': 'Zrobion
                                                                      'Obejrzyj w 3D, potem naciśnij Zapisz.',
  '{} pieces taken away.': 'Zdjęto sztuk: {}.'})
 
+PL.update({'Signs read the right way from the front': 'Szyldy czyta się poprawnie od przodu'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

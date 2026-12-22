@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.74.1 (signs read the right way):
+
+- The picture of a sign was mirrored when read from the front; it reads the right way now.
+
 New in 3.74.0 (snow, fire and signs):
 
 - **Snow, sparkles and bubbles over any map** - or taken away from a map that has them (the Christmas snow of NosVille, for example). They are copies of what the game has on its own maps, as thick as there or thicker, so players see them in the game.
