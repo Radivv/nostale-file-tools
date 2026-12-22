@@ -43,3 +43,13 @@ def test_a_cut_file_is_named(tmp_path):
                 f.write(whole[:size])
             with pytest.raises(nos.Damaged, match=name):
                 read(f"{data}/{name}")
+
+
+def test_the_live_demo_is_up_to_date():
+    """docs/demo/map3d.html is made from the page of the 3D map: run tools/demo3d.py after a change there."""
+    import os
+
+    from nostale_tools.map3d_page import PAGE
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(here, "docs", "demo", "map3d.html"), encoding="utf-8") as f:
+        assert PAGE[PAGE.index("document.title=W.title"):] in f.read()

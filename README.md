@@ -15,7 +15,7 @@ screens of the program, no download needed ([Polski](https://radivv.github.io/no
 **▶ [Try the 3D map in your browser](https://radivv.github.io/nostale-file-tools/demo/map3d.html)** - walk around, move houses,
 put monsters down, make portals. The small world in it was made for the demo; the program shows the maps of your own game.
 
-[![The 3D map](docs/demo/map3d.png)](https://radivv.github.io/nostale-file-tools/demo/map3d.html)
+[![The 3D map](docs/map3d_demo.gif)](https://radivv.github.io/nostale-file-tools/demo/map3d.html)
 
 ![Changing a monster in 20 seconds](docs/edit_demo.gif)
 
