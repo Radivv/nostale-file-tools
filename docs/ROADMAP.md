@@ -52,8 +52,8 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 ## Etap 1 - pewność, że wszystko działa
 
 1. ⭐🟢 Test .exe na Twoim Windowsie, kiedy nie siedzisz przy komputerze: wszystkie strony, zapis, `.bak`, zrzuty ekranu (*potrzebna Twoja zgoda*).
-2. ⭐🟢 Test instalatora, odinstalowania i skrótów w menu Start.
-3. ⭐🟢 Test aktualizacji jednym kliknięciem (przy następnej wersji).
+2. ✅ ⭐🟢 Test instalatora, odinstalowania i skrótów w menu Start.
+3. ✅ ⭐🟢 Test aktualizacji jednym kliknięciem (przy następnej wersji).
 4. 🟢 Test przełączania jasnych / ciemnych kolorów z ponownym uruchomieniem.
 5. ⭐🟡 Test zmian w samej grze na kliencie bez launchera Gameforge (prywatny serwer).
 6. ✅ 🟢 Automatyczny „klikacz” całego programu na serwerze GitHuba po każdej wersji.

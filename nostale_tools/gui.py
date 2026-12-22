@@ -4291,6 +4291,12 @@ def selftest(out: str, game: str = "") -> int:
 
 
 def main() -> int:
+    if "--selftest-update" in sys.argv:                  # the .exe replaces itself with another one and starts that
+        from . import selfupdate
+        new, out = sys.argv[sys.argv.index("--selftest-update") + 1:][:2]
+        selfupdate.swap(sys.executable, new)
+        selfupdate.start([sys.executable, "--selftest", out])
+        return 0
     if "--selftest" in sys.argv:
         return selftest(*sys.argv[sys.argv.index("--selftest") + 1:][:2])
     if "--apply" in sys.argv:

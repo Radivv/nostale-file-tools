@@ -8470,6 +8470,22 @@ PL.update({'Drop files on the window: archives, packs, maps, models, pictures or
                                                                                                        'gry.'})
 MSG_PL.update({'{} change applied': 'zmiany: {}', '{} changes applied': 'zmiany: {}'})
 
+PL.update({})
+MSG_PL.update({'The new version could not be put in place.\n\n{}\n\nDownload it from the project page instead.': 'Nie '
+                                                                                                   'udało '
+                                                                                                   'się '
+                                                                                                   'podmienić '
+                                                                                                   'programu '
+                                                                                                   'na nową '
+                                                                                                   'wersję.\n'
+                                                                                                   '\n'
+                                                                                                   '{}\n'
+                                                                                                   '\n'
+                                                                                                   'Pobierz '
+                                                                                                   'ją ze '
+                                                                                                   'strony '
+                                                                                                   'projektu.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

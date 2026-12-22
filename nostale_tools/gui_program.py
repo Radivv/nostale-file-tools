@@ -13,7 +13,7 @@ import urllib.parse
 import webbrowser
 from tkinter import messagebox
 
-from . import __version__, extras, i18n
+from . import __version__, extras, i18n, selfupdate
 from .extras import WHATS_NEW, private
 from .i18n import M, T
 from .nos import Damaged
@@ -86,6 +86,9 @@ class ProgramMixin:
             except Exception:  # noqa: BLE001
                 pass
         self.protocol("WM_DELETE_WINDOW", self.on_close)
+        if getattr(sys, "frozen", False):
+            selfupdate.clean(sys.executable)
+            self.after(8000, lambda: selfupdate.clean(sys.executable))     # right after an update the old one still closes
         if self.simple():
             self.simple_apply()
         if getattr(self, "_testing", False):
@@ -128,9 +131,12 @@ class ProgramMixin:
             self.layout_save()
         except Exception:  # noqa: BLE001
             pass
-        cmd = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, "-m", "nostale_tools"]
+        frozen = getattr(sys, "frozen", False)
         try:
-            subprocess.Popen(cmd, close_fds=True)
+            if frozen:
+                selfupdate.start([sys.executable])
+            else:
+                subprocess.Popen([sys.executable, "-m", "nostale_tools"], close_fds=True)
         except OSError:
             return False
         self.destroy()

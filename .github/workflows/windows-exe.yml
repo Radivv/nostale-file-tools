@@ -41,6 +41,20 @@ jobs:
             if (-not (Select-String -Path "$name.txt" -SimpleMatch "version $ver" -Quiet)) { throw "$name has the wrong version" }
           }
           Try-Exe "dist\NosTaleFileTools.exe" "exe"
+          # the one-click update: an older copy replaces itself with the new one and starts it, in a folder with Polish letters
+          $u = Join-Path $env:TEMP "Użytkownik ś ż"
+          New-Item -ItemType Directory -Force $u | Out-Null
+          Copy-Item "dist\NosTaleFileTools.exe" "$u\NosTaleFileTools.exe"
+          Copy-Item "dist\NosTaleFileTools.exe" "$u\NosTaleFileTools.new.exe"
+          Start-Process "$u\NosTaleFileTools.exe" -ArgumentList "--selftest-update", "`"$u\NosTaleFileTools.new.exe`"", "`"$u\result.txt`"" -Wait
+          for ($i = 0; $i -lt 90 -and -not (Test-Path "$u\result.txt"); $i++) { Start-Sleep 1 }
+          Get-ChildItem $u | Format-Table Name, Length
+          if (-not (Select-String -Path "$u\result.txt" -Pattern "^PASSED" -Quiet)) { Get-Content "$u\result.txt"; throw "the update did not start the new program" }
+          if (Test-Path "$u\NosTaleFileTools.new.exe") { throw "the new program was not put in place" }
+          Start-Sleep 5
+          Try-Exe "$u\NosTaleFileTools.exe" "updated"
+          if (Test-Path "$u\NosTaleFileTools.exe.old") { throw "the old program was not cleaned up" }
+          "Update: swapped, started again, cleaned up - all fine"
           Start-Process "dist\NosTaleFileTools-Setup.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/TASKS=desktopicon" -Wait
           $dir = "$env:LOCALAPPDATA\Programs\NosTale File Tools"
           Try-Exe "$dir\NosTaleFileTools.exe" "installed"

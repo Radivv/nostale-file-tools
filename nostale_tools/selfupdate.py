@@ -1,9 +1,9 @@
-"""Update the Windows program in place: download the new .exe next to the old one, then a tiny batch file waits
-until the program has closed, swaps the files and starts the new one. Written from scratch for this project.
+"""Update the Windows program in place: download the new .exe next to the old one, swap the two files and start the new one. Written from scratch for this project.
 """
 from __future__ import annotations
 
 import os
+import subprocess
 import urllib.request
 
 ASSET = "https://github.com/Radivv/nostale-file-tools/releases/latest/download/NosTaleFileTools.exe"
@@ -32,16 +32,38 @@ def download(dest: str, url: str = ASSET, progress=None, opener=urllib.request.u
     return n
 
 
-def swap_script(old_exe: str, new_exe: str, pid: int) -> str:
-    """Batch file: wait for the program (pid) to end, keep the old exe as .old, put the new one in, start it."""
-    return "\r\n".join([
-        "@echo off",
-        ":wait",
-        f'tasklist /FI "PID eq {pid}" 2>NUL | find "{pid}" >NUL',
-        "if not errorlevel 1 (timeout /t 1 /nobreak >NUL & goto wait)",
-        f'if exist "{old_exe}.old" del /f /q "{old_exe}.old"',
-        f'move /y "{old_exe}" "{old_exe}.old" >NUL',
-        f'move /y "{new_exe}" "{old_exe}" >NUL',
-        f'start "" "{old_exe}"',
-        '(goto) 2>NUL & del "%~f0"',
-        ""])
+def swap(exe: str, new_exe: str) -> None:
+    """Put the new program in the place of the running one. Windows lets a running .exe be renamed (not deleted), so the
+    old one becomes .old and goes away at the next start; when anything fails, the old one is put back."""
+    old = exe + ".old"
+    clean(exe)
+    if os.path.exists(old):                          # still running somewhere: use another name
+        old = f"{exe}.{os.getpid()}.old"
+    os.replace(exe, old)
+    try:
+        os.replace(new_exe, exe)
+    except OSError:
+        os.replace(old, exe)
+        raise
+
+
+def clean(exe: str) -> None:
+    """Remove what an earlier update left next to the program."""
+    folder, name = os.path.split(os.path.abspath(exe))
+    try:
+        left = [f for f in os.listdir(folder) if f.startswith(name) and f.endswith(".old")]
+    except OSError:
+        return
+    for f in left:
+        try:
+            os.remove(os.path.join(folder, f))
+        except OSError:
+            pass
+
+
+def start(cmd: list[str]) -> None:
+    """Start the program anew. The .exe unpacks itself into a folder of its own and tells its children about it with
+    environment variables; a new start must not see them, or it would use a folder that is deleted a moment later."""
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("_MEIPASS", "_PYI_"))}
+    env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    subprocess.Popen(cmd, close_fds=True, env=env, cwd=os.path.expanduser("~"))

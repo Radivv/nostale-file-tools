@@ -9436,3 +9436,19 @@ UI.update({'Drop files on the window: archives, packs, maps, models, pictures or
                                                                                                        'einen '
                                                                                                        'Spielordner.'})
 MSG.update({'{} change applied': '{} Änderung angewendet', '{} changes applied': '{} Änderungen angewendet'})
+
+UI.update({})
+MSG.update({'The new version could not be put in place.\n\n{}\n\nDownload it from the project page instead.': 'Die neue '
+                                                                                                   'Version '
+                                                                                                   'konnte '
+                                                                                                   'nicht '
+                                                                                                   'eingesetzt '
+                                                                                                   'werden.\n'
+                                                                                                   '\n'
+                                                                                                   '{}\n'
+                                                                                                   '\n'
+                                                                                                   'Lade sie '
+                                                                                                   'stattdessen '
+                                                                                                   'von der '
+                                                                                                   'Projektseite '
+                                                                                                   'herunter.'})

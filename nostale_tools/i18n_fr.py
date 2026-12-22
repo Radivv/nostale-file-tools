@@ -10195,3 +10195,20 @@ UI.update({'Drop files on the window: archives, packs, maps, models, pictures or
                                                                                                        'de '
                                                                                                        'jeu.'})
 MSG.update({'{} change applied': '{} changement appliqué', '{} changes applied': '{} changements appliqués'})
+
+UI.update({})
+MSG.update({'The new version could not be put in place.\n\n{}\n\nDownload it from the project page instead.': 'La '
+                                                                                                   'nouvelle '
+                                                                                                   'version '
+                                                                                                   "n'a pas "
+                                                                                                   'pu être '
+                                                                                                   'mise en '
+                                                                                                   'place.\n'
+                                                                                                   '\n'
+                                                                                                   '{}\n'
+                                                                                                   '\n'
+                                                                                                   'Téléchargez-la '
+                                                                                                   'depuis '
+                                                                                                   'la page '
+                                                                                                   'du '
+                                                                                                   'projet.'})

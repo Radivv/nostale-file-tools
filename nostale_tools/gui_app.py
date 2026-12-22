@@ -267,16 +267,13 @@ class AppMixin:
         if err:
             messagebox.showerror("Update", f"The new version could not be downloaded.\n\n{err}")
             return
-        import subprocess
-        import tempfile
         from . import selfupdate
-        bat = os.path.join(tempfile.gettempdir(), "nostale_file_tools_update.bat")
-        with open(bat, "w", encoding="mbcs" if sys.platform == "win32" else "ascii", errors="replace") as f:
-            f.write(selfupdate.swap_script(sys.executable, result, os.getpid()))
         try:
-            subprocess.Popen(["cmd", "/c", bat], creationflags=0x00000008 | 0x08000000, close_fds=True)
+            selfupdate.swap(sys.executable, result)
+            selfupdate.start([sys.executable])
         except OSError as e:
-            messagebox.showerror("Update", str(e))
+            messagebox.showerror("Update", f"The new version could not be put in place.\n\n{e}\n\nDownload it from the project "
+                                 "page instead.")
             return
         try:
             self.layout_save()

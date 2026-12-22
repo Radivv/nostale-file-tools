@@ -1679,8 +1679,17 @@ def test_selfupdate(tmp_path):
         assert False
     except ValueError:
         assert not (tmp_path / "bad.exe").exists()
-    s = selfupdate.swap_script(r"C:\T\N.exe", r"C:\T\N.new.exe", 42)
-    assert 'PID eq 42' in s and r'move /y "C:\T\N.new.exe" "C:\T\N.exe"' in s and s.endswith("\r\n")
+    exe = tmp_path / "N ś.exe"
+    exe.write_bytes(b"old")
+    selfupdate.swap(str(exe), str(dest))
+    assert exe.read_bytes()[:2] == b"MZ" and not dest.exists() and (tmp_path / "N ś.exe.old").read_bytes() == b"old"
+    try:
+        selfupdate.swap(str(exe), str(tmp_path / "missing.exe"))              # the running one stays when it fails
+        assert False
+    except OSError:
+        assert exe.read_bytes()[:2] == b"MZ"
+    selfupdate.clean(str(exe))
+    assert [f.name for f in tmp_path.iterdir()] == ["N ś.exe"]
 
 
 def test_recordfile():
