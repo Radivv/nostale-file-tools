@@ -77,8 +77,8 @@ def diff(old_dir: str, new_dir: str, progress=None) -> list[dict]:
                 rows.append({"archive": shown, "file": fn, "added": len(add), "removed": len(rem),
                              "changed": len(chg), "detail": detail or "different bytes"})
         elif kind == "binary" and _is_archive(pa) == "binary":
-            old = {e.id: e for e in zlibnos.read_archive(pa)[1]}
-            new = {e.id: e for e in zlibnos.read_archive(pb)[1]}
+            old = zlibnos.by_number(zlibnos.read_archive(pa)[1])
+            new = zlibnos.by_number(zlibnos.read_archive(pb)[1])
             add = sorted(i for i in new if i not in old)
             rem = sorted(i for i in old if i not in new)
             chg = sorted(i for i in new if i in old and old[i].raw != new[i].raw and old[i].data() != new[i].data())

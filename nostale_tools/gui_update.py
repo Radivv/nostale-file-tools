@@ -368,6 +368,32 @@ class UpdateMixin:
                 n += 1
         return n
 
+    def map_pictures_turn(self, quarter_turns: int) -> int:
+        """The minimap and the light turn with the map. The light on people is a view of the camera, which does not turn: it
+        becomes one even light in its average colour."""
+        n = 0
+        for base in mappics.ALL:
+            pic = self.map_pic_get(base)
+            if not pic or not pic[0]:
+                continue
+            w, h, px = pic
+            if base == mappics.PEOPLE:
+                w, h, px = 16, 16, mappics.even(mappics.average(px))
+            elif base == mappics.GROUND:
+                w, h, px = mappics.turn(w, h, mappics.upside_down(w, h, px), quarter_turns)
+                px = mappics.upside_down(w, h, px)
+            else:
+                w, h, px = mappics.turn(w, h, px, quarter_turns)
+            n += self.map_pic_put(base, w, h, px, fmt=1 if base != mappics.GROUND else 2)
+        return n
+
+    def map_fit_light(self) -> bool:
+        """Older versions moved the box the light lies on when an object was put outside of it; this puts it right."""
+        if not self.mp_scene.fit_light():
+            return False
+        self._map_commit("light over the ground")
+        return True
+
     def open_map_pictures(self):
         if not self._need_map():
             return None
@@ -464,6 +490,10 @@ class UpdateMixin:
             self.button(row, "Replace…", lambda b=base: replace(b), None, "Small.TButton").pack(side="left", padx=3)
             self.button(row, "Save PNG…", lambda b=base: save(b), None, "Small.TButton").pack(side="left", padx=3)
         self.button(bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        if not self.mp_scene.light_fits():
+            fit = self.button(bar, "The light lies beside the ground - put it right", lambda: (self.map_fit_light(), fit.destroy()),
+                              "warn", "Accent.TButton")
+            fit.pack(side="left", padx=12)
         self.button(bar, "Take all three from another map…", from_map, None, "Small.TButton").pack(side="right")
         win.minimap, win.light, win.save, win.replace, win.from_map, win.draw = minimap, light, save, replace, from_map, draw
         draw()

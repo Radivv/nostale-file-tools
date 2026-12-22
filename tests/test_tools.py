@@ -280,7 +280,8 @@ class MapTest(unittest.TestCase):
         sc.move(n, chain, 5, 0, 0)
         self.assertEqual(n.pos[0], 5)
         self.assertGreaterEqual(chain[0].sphere[3], 5)            # group sphere grew
-        self.assertGreaterEqual(sc.scene_bounds[3], 5.5)          # scene bounds grew
+        self.assertGreaterEqual(sc.whole_bounds[3], 5.5)          # the box of the map grew
+        self.assertEqual(sc.scene_bounds[3], 1.0)                 # the box the light lies on did not
         sc.rotate_y(n, chain, 90)
         self.assertNotEqual(n.quat, [0, 0, 0, 32767])
         m = sc.duplicate(n, sib, chain)

@@ -9552,3 +9552,30 @@ UI.update({'All maps of your server world on one sheet, joined by their portals;
                                                                                                         'Servers '
                                                                                                         'einlesen).'})
 MSG.update({})
+
+UI.update({'Fixed: putting an object outside of the ground moved all shadows of the map in the game.': 'Behoben: ein '
+                                                                                             'Objekt '
+                                                                                             'außerhalb des '
+                                                                                             'Bodens '
+                                                                                             'verschob im '
+                                                                                             'Spiel alle '
+                                                                                             'Schatten der '
+                                                                                             'Karte.',
+ 'Mod packs checked with random changes in every kind of file: what comes out of a pack is exactly what went in.': 'Mod-Pakete '
+                                                                                                                   'mit '
+                                                                                                                   'zufälligen '
+                                                                                                                   'Änderungen '
+                                                                                                                   'in '
+                                                                                                                   'jeder '
+                                                                                                                   'Dateiart '
+                                                                                                                   'geprüft: '
+                                                                                                                   'heraus '
+                                                                                                                   'kommt '
+                                                                                                                   'genau '
+                                                                                                                   'das, '
+                                                                                                                   'was '
+                                                                                                                   'hineinging.',
+ 'The light lies beside the ground - put it right': 'Das Licht liegt neben dem Boden - richten',
+ 'Turning a whole map turns its minimap and its light too.': 'Beim Drehen einer ganzen Karte drehen sich '
+                                                             'auch Minikarte und Licht.'})
+MSG.update({})

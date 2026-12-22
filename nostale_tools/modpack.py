@@ -147,7 +147,7 @@ def create(pairs: list[tuple[str, str, str]], out_path: str, name: str = "", aut
                 _, olds = zlibnos.read_archive(orig)
                 old = {e.id: e for e in olds}
                 entry["ids"] = []
-                for e in zlibnos.read_archive(cur)[1]:
+                for e in zlibnos.by_number(zlibnos.read_archive(cur)[1]).values():
                     o = old.get(e.id)
                     if o is not None and (o.raw == e.raw or o.data() == e.data()):
                         continue

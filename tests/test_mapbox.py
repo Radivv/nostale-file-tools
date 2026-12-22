@@ -133,3 +133,22 @@ def test_a_detailed_print_file_is_made_simpler(tmp_path):
     modelmake.place(mesh, 2, z_up=True)
     m = models.Model(modelmake.build(modelmake.unwrap(mesh), {"": 5}))
     assert abs(m.box[4] - 2) < 0.01 and len(m.pos) < 4000
+
+
+def test_pictures_turn_like_the_walk_grid():
+    cells = maps.Cells(struct.pack("<hh", 6, 4) + bytes(range(24)))
+    px = b"".join(bytes((c, 0, 0, 255)) for c in cells.cells)
+    for q in (1, 2, 3):
+        t = maps.rotate_cells(cells, q)
+        assert mappics.turn(6, 4, px, q) == (t.w, t.h, b"".join(bytes((c, 0, 0, 255)) for c in t.cells))
+
+
+def test_the_light_stays_where_it_is():
+    sc = maps.Scene(fakegame.scene(1))
+    box, (n, _sib, chain) = sc.scene_bounds, sc.objects()[0]
+    sc.move(n, chain, 500, 0, 0)
+    assert sc.scene_bounds == box and sc.whole_bounds[3] >= 500
+    again = maps.Scene(sc.to_bytes())
+    again._set("<6f", 0x1F, -9, -9, -9, 900, 9, 9)
+    if again.ground_box():
+        assert not again.light_fits() and again.fit_light() and again.light_fits()

@@ -1,5 +1,12 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.35.0 (light stays in place):
+
+- Fixed: the light and shadow picture of a map lies over a box in the map file. Putting an object outside of the built ground made that box larger, and all shadows of the map moved in the game. The box now stays; maps edited before get a button for it under Pictures of the map.
+- The box and the sphere of the whole map now grow with new objects, so nothing disappears at the edge of the view.
+- Turning a whole map turns its minimap and ground light; Undo brings them back.
+- Mod packs: textures of one archive with several empty entries no longer cause false changes. Checked with random changes in 13 kinds of files.
+
 New in 3.34.0 (the whole world on one sheet):
 
 - All maps on one sheet: every map of the server world stands on the side of its neighbour where the portal is, with names and arrows; portals that lead only one way are red. Double-click opens the map. Save it as one picture (SVG) for your players.

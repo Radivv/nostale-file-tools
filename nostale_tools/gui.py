@@ -2252,9 +2252,11 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
                 self._map_draw_cells()
 
     # ---- commit / undo
-    def _map_push_undo(self) -> None:
-        self.mp_undo.append((self.mp_id, self.mp_scene.to_bytes(),
-                             self.mp_cells.to_bytes() if self.mp_cells else None))
+    def _map_push_undo(self, pictures: bool = False) -> None:
+        """pictures: the step changes the minimap and the light as well."""
+        keys = [base + self.mp_id for base in mappics.ALL] if pictures else []
+        self.mp_undo.append((self.mp_id, self.mp_scene.to_bytes(), self.mp_cells.to_bytes() if self.mp_cells else None,
+                             {k: d for k in keys if (d := self.big_entry(self.texture_file(k), k)) is not None}))
         del self.mp_undo[:-30]
 
     def m3_touch(self) -> None:
@@ -2285,7 +2287,9 @@ class App(SafetyMixin, ProgramMixin, Map3DMixin, Map3Mixin, ComfortMixin, Update
         if not self.mp_undo:
             self.status.set("Nothing to undo.")
             return
-        mid, scene, cells = self.mp_undo.pop()
+        mid, scene, cells, pictures = self.mp_undo.pop()
+        for key, data in pictures.items():
+            self.big_put(self.texture_file(key), {key: data}, f"pictures of map {mid}")
         zlibnos.set_data(self.mp_entries_stu[mid], scene)
         if cells is not None and mid in self.mp_entries_tc:
             zlibnos.set_data(self.mp_entries_tc[mid], cells)

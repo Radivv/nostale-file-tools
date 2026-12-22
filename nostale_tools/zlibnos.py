@@ -364,6 +364,20 @@ def unpack(path: str, out_dir: str, images_as_png: bool = True) -> list[str]:
 
 
 # ---------- writing (for editing) ----------
+def by_number(entries: list[ZEntry]) -> dict[int, ZEntry]:
+    """{number: entry}. Empty leftovers that share the number 0 in some official archives are left out: nothing can tell
+    them apart and the game cannot find them either."""
+    out: dict[int, ZEntry] = {}
+    twice = set()
+    for e in entries:
+        if e.id in out:
+            twice.add(e.id)
+        out[e.id] = e
+    for i in twice:
+        del out[i]
+    return out
+
+
 def header_of(path: str) -> bytes:
     with open(path, "rb") as f:
         return f.read(HEADER_SIZE)

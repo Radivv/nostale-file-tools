@@ -194,12 +194,13 @@ class Map2Mixin:
         q = quarter_turns % 4
         if not q:
             return 0
-        self._map_push_undo()
+        self._map_push_undo(pictures=True)
         W, H = self.mp_cells.w / maps.CELLS_PER_UNIT, self.mp_cells.h / maps.CELLS_PER_UNIT
         n = maps.rotate_scene(self.mp_scene, W, H, q)
         self.mp_cells = maps.rotate_cells(self.mp_cells, q)
         self._map_commit(f"turned by {q * 90} degrees")
         self._map_commit_cells()
+        self.map_pictures_turn(q)
         self.map_open(self.mp_id)
         self.status.set(M(f"Map turned by {q * 90}°: {n} objects and the walk grid - portals and monsters of "
                           f"your server must move too"))

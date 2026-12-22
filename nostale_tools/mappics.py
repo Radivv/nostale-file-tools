@@ -115,3 +115,24 @@ def shadows(things: list[tuple[float, float, float, float]], box, side: int = 25
                 px[y * side + lo:y * side + hi] = bytes((dark,)) * (hi - lo)
     px = blur(blur(px, side, soft), side, soft)
     return b"".join(bytes((v, v, v, 255)) for v in px)
+
+
+def turn(w: int, h: int, px: bytes, quarter_turns: int) -> tuple[int, int, bytes]:
+    """A picture turned clockwise with its map."""
+    for _ in range(quarter_turns % 4):
+        out = bytearray(len(px))
+        for y in range(w):                               # row y of the new picture is column y of the old, from below
+            for x in range(h):
+                q = ((h - 1 - x) * w + y) * 4
+                out[(y * h + x) * 4:(y * h + x) * 4 + 4] = px[q:q + 4]
+        w, h, px = h, w, bytes(out)
+    return w, h, px
+
+
+def upside_down(w: int, h: int, px: bytes) -> bytes:
+    return b"".join(px[y * w * 4:(y + 1) * w * 4] for y in range(h - 1, -1, -1))
+
+
+def average(px: bytes) -> tuple[int, int, int]:
+    n = len(px) // 4 or 1
+    return sum(px[0::4]) // n, sum(px[1::4]) // n, sum(px[2::4]) // n

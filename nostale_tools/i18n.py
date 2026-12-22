@@ -8575,6 +8575,36 @@ PL.update({'All maps of your server world on one sheet, joined by their portals;
                                                                                                         'serwera).'})
 MSG_PL.update({})
 
+PL.update({'Fixed: putting an object outside of the ground moved all shadows of the map in the game.': 'Naprawione: '
+                                                                                             'postawienie '
+                                                                                             'obiektu poza '
+                                                                                             'ziemią '
+                                                                                             'przesuwało w '
+                                                                                             'grze wszystkie '
+                                                                                             'cienie mapy.',
+ 'Mod packs checked with random changes in every kind of file: what comes out of a pack is exactly what went in.': 'Paczki '
+                                                                                                                   'modów '
+                                                                                                                   'sprawdzone '
+                                                                                                                   'losowymi '
+                                                                                                                   'zmianami '
+                                                                                                                   'w '
+                                                                                                                   'każdym '
+                                                                                                                   'rodzaju '
+                                                                                                                   'plików: '
+                                                                                                                   'z '
+                                                                                                                   'paczki '
+                                                                                                                   'wychodzi '
+                                                                                                                   'dokładnie '
+                                                                                                                   'to, '
+                                                                                                                   'co '
+                                                                                                                   'do '
+                                                                                                                   'niej '
+                                                                                                                   'weszło.',
+ 'The light lies beside the ground - put it right': 'Światło leży obok ziemi - popraw',
+ 'Turning a whole map turns its minimap and its light too.': 'Obrót całej mapy obraca też minimapę i '
+                                                             'światło.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

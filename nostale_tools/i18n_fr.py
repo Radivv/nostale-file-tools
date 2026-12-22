@@ -10327,3 +10327,40 @@ UI.update({'All maps of your server world on one sheet, joined by their portals;
                                                                                                         'votre '
                                                                                                         'serveur).'})
 MSG.update({})
+
+UI.update({'Fixed: putting an object outside of the ground moved all shadows of the map in the game.': 'Corrigé : un '
+                                                                                             'objet placé '
+                                                                                             'hors du sol '
+                                                                                             'décalait '
+                                                                                             'toutes les '
+                                                                                             'ombres de la '
+                                                                                             'carte dans le '
+                                                                                             'jeu.',
+ 'Mod packs checked with random changes in every kind of file: what comes out of a pack is exactly what went in.': 'Packs '
+                                                                                                                   'de '
+                                                                                                                   'mods '
+                                                                                                                   'vérifiés '
+                                                                                                                   'avec '
+                                                                                                                   'des '
+                                                                                                                   'changements '
+                                                                                                                   'au '
+                                                                                                                   'hasard '
+                                                                                                                   'dans '
+                                                                                                                   'chaque '
+                                                                                                                   'type '
+                                                                                                                   'de '
+                                                                                                                   'fichier '
+                                                                                                                   ': '
+                                                                                                                   'il '
+                                                                                                                   'en '
+                                                                                                                   'sort '
+                                                                                                                   'exactement '
+                                                                                                                   'ce '
+                                                                                                                   'qui '
+                                                                                                                   'y '
+                                                                                                                   'est '
+                                                                                                                   'entré.',
+ 'The light lies beside the ground - put it right': 'La lumière est à côté du sol - corriger',
+ 'Turning a whole map turns its minimap and its light too.': 'Tourner une carte entière tourne aussi sa '
+                                                             'mini-carte et sa lumière.'})
+MSG.update({})

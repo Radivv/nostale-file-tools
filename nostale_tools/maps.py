@@ -146,7 +146,43 @@ class Scene:
 
     @property
     def scene_bounds(self) -> tuple:
+        """Box of the built ground (objects of kind 1) - so on all 779 maps of the game. The light picture of the map is laid
+        over exactly this box, so editing must not change it, or all shadows of the map would shift."""
         return self._get("<6f", 0x1F)
+
+    @property
+    def whole_bounds(self) -> tuple:
+        """Box of everything on the map; its middle is the middle of the sphere at 0x4F."""
+        return self._get("<6f", 0x37)
+
+    def _grow(self, box, sphere) -> None:
+        """Make the box and the sphere of the whole map large enough for one more thing."""
+        if any(v != v for v in (*box, *sphere)):          # an object of map 43 has no numbers here
+            return
+        b = self.whole_bounds
+        nb = [min(b[i], box[i]) for i in range(3)] + [max(b[i], box[i]) for i in range(3, 6)]
+        *mid, r = self._get("<4f", 0x4F)
+        new = [(nb[i] + nb[i + 3]) / 2 for i in range(3)]
+        r = max(math.dist(new, mid) + r, math.dist(new, sphere[:3]) + sphere[3])
+        self._set("<6f", 0x37, *nb)
+        self._set("<4f", 0x4F, *new, r)
+
+    def ground_box(self) -> list[float] | None:
+        """What scene_bounds should be: the box around all objects of kind 1."""
+        boxes = [n.bounds for n, _, _ in self.objects() if n.kind == 1]
+        return [min(b[i] for b in boxes) for i in range(3)] + [max(b[i] for b in boxes) for i in range(3, 6)] if boxes else None
+
+    def light_fits(self) -> bool:
+        g = self.ground_box()
+        return g is None or all(abs(a - b) < 0.05 for a, b in zip(g, self.scene_bounds))
+
+    def fit_light(self) -> bool:
+        """Lay the light picture over the ground again (maps edited with versions up to 3.34 may need it)."""
+        g = self.ground_box()
+        if g is None:
+            return False
+        self._set("<6f", 0x1F, *g)
+        return True
 
     @property
     def ambient(self) -> tuple[int, int, int]:          # RGB
@@ -219,7 +255,7 @@ class Scene:
         return self.keys[n.key_index] if 0 <= n.key_index < len(self.keys) else -1
 
     def _refit(self, n: Node, chain: list) -> None:
-        """Grow the enclosing group spheres and the scene bounds so the object stays visible."""
+        """Grow the enclosing group spheres and the box of the whole map so the object stays visible."""
         cx, cy, cz, r = n.geom[8:12]
         for g in reversed(chain):
             if g.kind != 0:
@@ -228,12 +264,7 @@ class Scene:
             need = math.dist((gx, gy, gz), (cx, cy, cz)) + r
             if need > gr:
                 g.sphere[3] = need
-        b = list(self.scene_bounds)
-        mn, mx = n.geom[2:5], n.geom[5:8]
-        nb = [min(b[0], mn[0]), min(b[1], mn[1]), min(b[2], mn[2]), max(b[3], mx[0]), max(b[4], mx[1]),
-              max(b[5], mx[2])]
-        if nb != b:
-            self._set("<6f", 0x1F, *nb)
+        self._grow(n.geom[2:8], (cx, cy, cz, r))
         self.changed = True
 
     def move(self, n: Node, chain: list, dx: float, dy: float, dz: float) -> None:
@@ -624,6 +655,7 @@ def rotate_scene(scene: "Scene", width: float, height: float, quarter_turns: int
     if not q:
         return 0
     n = 0
+    whole, sphere = scene.whole_bounds, scene._get("<4f", 0x4F)
     for node, _sib, chain in scene.objects():
         x, y, z = node.pos
         nx, nz = turn_point(x, z, width, height, q)
@@ -633,10 +665,12 @@ def rotate_scene(scene: "Scene", width: float, height: float, quarter_turns: int
     for node, _sib, _chain in scene.walk():               # group spheres follow their middle point
         if node.kind == 0 and node.sphere:
             node.sphere[0], node.sphere[2] = turn_point(node.sphere[0], node.sphere[2], width, height, q)
-    b = scene.scene_bounds
-    corners = [turn_point(x, z, width, height, q) for x in (b[0], b[3]) for z in (b[2], b[5])]
-    scene._set("<6f", 0x1F, min(c[0] for c in corners), b[1], min(c[1] for c in corners),
-               max(c[0] for c in corners), b[4], max(c[1] for c in corners))
+    for at, b in ((0x1F, scene.scene_bounds), (0x37, whole)):
+        corners = [turn_point(x, z, width, height, q) for x in (b[0], b[3]) for z in (b[2], b[5])]
+        scene._set("<6f", at, min(c[0] for c in corners), b[1], min(c[1] for c in corners),
+                   max(c[0] for c in corners), b[4], max(c[1] for c in corners))
+    sx, sz = turn_point(sphere[0], sphere[2], width, height, q)
+    scene._set("<4f", 0x4F, sx, sphere[1], sz, sphere[3])
     scene.changed = True
     return n
 
@@ -645,7 +679,9 @@ def empty_scene(scene: "Scene", width: float, height: float) -> None:
     """No objects at all (light, fog and camera of the scene stay); bounds = the walk grid."""
     scene.roots = []
     scene.keys = []
-    scene._set("<6f", 0x1F, 0.0, -1.0, 0.0, float(width), 1.0, float(height))
+    for at in (0x1F, 0x37):
+        scene._set("<6f", at, 0.0, -1.0, 0.0, float(width), 1.0, float(height))
+    scene._set("<4f", 0x4F, width / 2, 0.0, height / 2, math.dist((0, 0), (width / 2, height / 2)) + 1)
     scene.changed = True
 
 
