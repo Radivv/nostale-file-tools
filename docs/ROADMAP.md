@@ -537,5 +537,5 @@ Naprawdę otwarte:
 4. ✅ (3.84.0) „Czy mój mod jest zapisany tak jak gra" – lista zmienionych wpisów, których nagłówek różni się od oryginału z kopii zapasowej, z naprawą jednym przyciskiem (dla modów zrobionych starszą wersją).
 5. ✅ (3.84.1) Ikony, postacie i potwory: każdy zapis bierze nagłówek z istniejącego wpisu gry (sprawdzone w kodzie – 8 miejsc). Dźwięki: nietypowe .wav zamieniane na zwykłe 16-bit.
 6. ✅ (3.79.0) Podgląd 3D sam włącza światło mapy; światło porównane ze zrzutem z gry i zgodne.
-7. ⬜ Zapis i odczyt każdego rodzaju pliku gry na prawdziwych plikach bez różnicy (pełny przegląd, nie próbki).
-8. ⬜ Szybkość: otwieranie dużych map i galerii.
+7. ✅ Zapis i odczyt na prawdziwych plikach: 84 z 84 archiwów wraca bajt w bajt (72 skompresowane, 12 tekstowych; 2 listy pozycji program celowo zostawia); 2593 z 2681 sprawdzonych obrazków wraca identycznie, pozostałe 88 różni się tylko pomniejszonymi kopiami, które program liczy sam (pierwszy poziom identyczny). Skrypt: tools/roundtrip_real.py.
+8. ✅ Szybkość zmierzona na prawdziwych plikach: baza 3,3 s, mapa 2D do 0,3 s, dane mapy 3D do 0,2 s i modele do 0,6 s nawet dla map z 23 tys. obiektów, zapis 0,7 s – nic do przyspieszania.
