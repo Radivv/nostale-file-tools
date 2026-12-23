@@ -13630,6 +13630,11 @@ PL.update({"Water, ponds and see-through signs carry the same mark as the game's
                                                                                                 'samej gry'})
 MSG_PL.update({})
 
+PL.update({"A picture put in place of a game picture keeps that picture's header": 'Obrazek wstawiony w miejsce '
+                                                                         'obrazka gry zachowuje jego '
+                                                                         'nagłówek'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

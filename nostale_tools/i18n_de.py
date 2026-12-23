@@ -14901,3 +14901,7 @@ UI.update({"Water, ponds and see-through signs carry the same mark as the game's
                                                                                                 'Dinge des '
                                                                                                 'Spiels'})
 MSG.update({})
+
+UI.update({"A picture put in place of a game picture keeps that picture's header": 'Ein Bild an der Stelle eines '
+                                                                         'Spielbildes behält dessen Kopf'})
+MSG.update({})

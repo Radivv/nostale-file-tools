@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.82.3. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.83.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -528,3 +528,12 @@ Program miał to już wcześniej (pod innymi nazwami):
 Naprawdę otwarte:
 - zgodność z grą: wszystko, co program zapisuje (obrazki, modele, ikony, dźwięki), powinno mieć nagłówki takie jak podobne pliki gry – po teście 23.12 poprawiona ziemia i pora roku; przegląd obrazków zrobiony w 3.82.2 (policzone na mapach gry: nowe obrazki 32-bit dostają nagłówek większości, kolorowa woda zachowuje nagłówek morza), pilnuje tego test; 3.82.3: części modeli wody, stawów i przezroczystych szyldów mają oznaczenie „1" jak wodospad, dym, śnieg i liście gry (8 na 10 półprzezroczystych efektów gry je ma);
 - test w grze pozostałych narzędzi (wymaga klienta i logowania właściciela).
+
+## Cele po teście w grze (23.12)
+
+1. ✅ Obrazki ziemi i pory roku z nagłówkiem gry (3.78.1, 3.82.1).
+2. ✅ Nowe obrazki i części modeli jak większość w grze; testy nagłówków (3.82.2, 3.82.3).
+3. ✅ Każda podmiana obrazka gry (dowolnym narzędziem) zachowuje nagłówek oryginału (3.83.0).
+4. ⬜ „Czy mój mod jest zgodny z grą" – lista zmienionych wpisów, których nagłówek różni się od oryginału z kopii zapasowej, z naprawą jednym przyciskiem (dla modów zrobionych starszą wersją).
+5. ⬜ Ikony, postacie, potwory, dźwięki: to samo porównanie z plikami gry.
+6. ⬜ Podgląd 3D bliżej gry: mgła i światło domyślnie jak w grze, zrzut „jak w grze" do porównania.

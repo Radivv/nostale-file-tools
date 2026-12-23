@@ -286,6 +286,8 @@ class UpdateMixin:
                 e = zlibnos.ZEntry(key, like.date if like else 0, len(data), 0, bool(like and like.compressed), b"")
                 zlibnos.place(entries, e)
                 by[key] = e
+            elif os.path.basename(name).upper().startswith(("NSTP", "NSTU")):
+                data = zlibnos.like_before(e.data(), data)
             zlibnos.set_data(e, data)
         for cache in ("_models", "_model_tex"):              # only what changed: reading all models again takes seconds
             have = self.__dict__.get(cache, {})

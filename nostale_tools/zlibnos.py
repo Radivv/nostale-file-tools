@@ -24,7 +24,7 @@ import os
 import struct
 import zlib
 from dataclasses import dataclass
-from typing import Iterator
+
 
 from .nos import Damaged
 
@@ -593,3 +593,17 @@ def resize(w: int, h: int, rgba: bytes, nw: int, nh: int) -> bytes:
                 out[o:o + 4] = bytes((r // a, g // a, b // a, a // n))
             o += 4
     return bytes(out)
+
+
+def like_before(old: bytes, new: bytes) -> bytes:
+    """A picture that takes the place of a picture of the game keeps that picture's header (kind of colours, smaller
+    copies, flag), when both have the same size and kind of colours and the new one is a plain one without smaller copies: with another header the game drew the ground black (seen in the game)."""
+    try:
+        if len(old) > 8 and len(new) > 8 and old[:5] == new[:5] and old[5:8] != new[5:8] and new[7] == 0 and old[4] <= 2:
+            img = image(7, new)
+            if img and img[0]:
+                return encode_image(7, old, img[0], img[1], img[2])
+    except (ValueError, IndexError, struct.error):
+        pass
+    return new
+

@@ -29,3 +29,12 @@ def test_see_through_mark():
     for soft in (False, True):
         m = models.Model(modelmake.build(mesh, {"water": 5}, soft))
         assert m.objects[0]["parts"] == [(5, 1 if soft else 0, 0)]
+
+
+def test_replaced_picture_keeps_header():
+    old = modelmake.ground_texture_data(64, 64, bytes((1, 2, 3, 255)) * 4096)
+    new = modelmake.texture_data(64, 64, bytes((200, 100, 50, 255)) * 4096)
+    out = zlibnos.like_before(old, new)
+    assert out[:8] == old[:8] and len(out) == len(old) and zlibnos.image(7, out)[2][:4] == bytes((200, 100, 50, 255))
+    other = modelmake.texture_data(32, 32, bytes(4096))
+    assert zlibnos.like_before(old, other) == other           # another size: nothing to keep
