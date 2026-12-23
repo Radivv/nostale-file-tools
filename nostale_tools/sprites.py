@@ -107,6 +107,16 @@ class Looks:
         self.lookup = zlibnos.Lookup()
         anim = os.path.join(folder, "NSpcData.NOS" if player else "NSmcData.NOS")
         self.anims = {e.id: e for e in zlibnos.read_archive(anim)[1]} if os.path.isfile(anim) else {}
+        # NSpmData: for every frame of a player look, which of its 8 parts (0 = the base, which is the head; 1 = the body with its clothes; 2-7 = the other layers) is drawn
+        # first and which last - a sword is behind the body when the player looks away, in front of it otherwise.
+        # The "remap" number of the index names the entry.  Found by comparing the files; all frame counts fit.
+        self.orders = {}
+        pm = os.path.join(folder, "NSpmData.NOS")
+        if player and os.path.isfile(pm):
+            try:
+                self.orders = {e.id: e for e in zlibnos.read_archive(pm)[1]}
+            except (OSError, ValueError):
+                pass
 
     def entry(self, sprite_id: int) -> bytes | None:
         if sprite_id in self.__dict__.get("extra", {}):      # made in this session, not on the disk yet
@@ -145,6 +155,22 @@ class Looks:
                     out.append(cells[min(i, len(cells) - 1)][1])
         return out
 
+    def slots(self, look_id: int, pick: dict[int, int] | None = None) -> list[tuple[int, int]]:
+        """As parts(), with the place of each: [(0 = base or 1-7 = layer, sprite entry)]."""
+        e = self.by_id[look_id]
+        out = [(0, e["base"])] if e["base"] >= 0 else []
+        for n, cells in enumerate(e["layers"]):
+            if cells:
+                i = (pick or {}).get(n, 0)
+                if i >= 0:
+                    out.append((n + 1, cells[min(i, len(cells) - 1)][1]))
+        return out
+
+    def draw_orders(self, look_id: int) -> list[list[int]]:
+        """For every frame of the look the 8 parts, bottom first; [] when the game has no such list for it."""
+        e = self.orders.get(self.by_id[look_id]["remap"])
+        return read_orders(e.data()) if e is not None else []
+
     def order(self, look_id: int) -> tuple[list[int], bool]:
         e = self.by_id[look_id]
         if e["anim"] in self.anims:
@@ -153,10 +179,12 @@ class Looks:
 
     def frames(self, look_id: int, pick: dict[int, int] | None = None) -> list[tuple[int, int, int, int, bytes]]:
         """Every frame of the look with all layers drawn in: [(w, h, x, y, RGBA)]."""
-        stacks = [zlibnos.frames(d) for d in (self.entry(k) for k in self.parts(look_id, pick)) if d]
-        out = []
-        for i in range(max((len(s) for s in stacks), default=0)):
-            done = zlibnos.layer([s[i] for s in stacks if i < len(s)])
+        stacks = [(slot, zlibnos.frames(d)) for slot, d in ((slot, self.entry(k)) for slot, k in self.slots(look_id, pick)) if d]
+        orders, out = self.draw_orders(look_id), []
+        for i in range(max((len(s) for _, s in stacks), default=0)):
+            rank = {slot: n for n, slot in enumerate(orders[i])} if i < len(orders) else {}
+            row = sorted(stacks, key=lambda t: rank.get(t[0], t[0])) if rank else stacks
+            done = zlibnos.layer([s[i] for _, s in row if i < len(s)])
             out.append(done or (0, 0, 0, 0, b""))
         return out
 
@@ -185,6 +213,21 @@ def model_label(model: int, player: bool = True) -> str:
     if morph:
         return f"morph {morph}" + (f" · {CLASSES[cls]}" if cls in CLASSES and cls else "") + (" · 2" if gender else "")
     return CLASSES.get(cls, f"class {cls}") + (" · 2" if gender else " · 1")
+
+
+def read_orders(data: bytes) -> list[list[int]]:
+    """NSpmData entry -> for every frame the 8 parts, bottom first. A broken entry gives []."""
+    n = data[0] if data else 0
+    if len(data) != 1 + 8 * n:
+        return []
+    rows = [list(data[1 + 8 * i:9 + 8 * i]) for i in range(n)]
+    return rows if all(sorted(r) == list(range(8)) for r in rows) else []
+
+
+def write_orders(rows: list[list[int]]) -> bytes:
+    if not rows or len(rows) > 255 or any(sorted(r) != list(range(8)) for r in rows):
+        raise ValueError("every frame needs each of the numbers 0 to 7 once")
+    return bytes((len(rows),)) + b"".join(bytes(r) for r in rows)
 
 
 def write_animation(order: list[int], loop: bool, old: bytes = b"") -> bytes:

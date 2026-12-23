@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.75.0": ['Player figures are put together as the game does it: the weapon behind the body when the player looks away, and you can change what lies over what'],
     "3.74.1": ['Signs read the right way from the front'],
     "3.74.0": ["Snow, sparkles and bubbles over any map, or taken away - copied from the game's own maps, so players see them",
                'Camp fires, blue fire, smoke and lights at any place or at picked things',

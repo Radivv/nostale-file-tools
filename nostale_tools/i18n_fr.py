@@ -15723,3 +15723,73 @@ MSG.update({'Done at {} places. Look at it in 3D, then press Save.': 'Fait à {}
 
 UI.update({'Signs read the right way from the front': 'Les panneaux se lisent dans le bon sens de face'})
 MSG.update({})
+
+UI.update({'All frames': 'Toutes les images',
+ 'Player figures are put together as the game does it: the weapon behind the body when the player looks away, and you can change what lies over what': 'Les '
+                                                                                                                                                       'personnages '
+                                                                                                                                                       'sont '
+                                                                                                                                                       'assemblés '
+                                                                                                                                                       'comme '
+                                                                                                                                                       'dans '
+                                                                                                                                                       'le '
+                                                                                                                                                       'jeu '
+                                                                                                                                                       ': '
+                                                                                                                                                       "l'arme "
+                                                                                                                                                       'derrière '
+                                                                                                                                                       'le '
+                                                                                                                                                       'corps '
+                                                                                                                                                       'quand '
+                                                                                                                                                       'le '
+                                                                                                                                                       'joueur '
+                                                                                                                                                       'tourne '
+                                                                                                                                                       'le '
+                                                                                                                                                       'dos '
+                                                                                                                                                       '; '
+                                                                                                                                                       "l'ordre "
+                                                                                                                                                       'est '
+                                                                                                                                                       'modifiable',
+ 'The 8 parts, the lowest first: 0 head, 1 body with clothes, 2 hair, 3 hat, 4 mask, 5 second weapon, 6 weapon, 7 extra. Put 6 first and the weapon is behind the body.': 'Les '
+                                                                                                                                                                          '8 '
+                                                                                                                                                                          'parties, '
+                                                                                                                                                                          'la '
+                                                                                                                                                                          'plus '
+                                                                                                                                                                          'basse '
+                                                                                                                                                                          "d'abord "
+                                                                                                                                                                          ': '
+                                                                                                                                                                          '0 '
+                                                                                                                                                                          'tête, '
+                                                                                                                                                                          '1 '
+                                                                                                                                                                          'corps '
+                                                                                                                                                                          'habillé, '
+                                                                                                                                                                          '2 '
+                                                                                                                                                                          'cheveux, '
+                                                                                                                                                                          '3 '
+                                                                                                                                                                          'chapeau, '
+                                                                                                                                                                          '4 '
+                                                                                                                                                                          'masque, '
+                                                                                                                                                                          '5 '
+                                                                                                                                                                          'seconde '
+                                                                                                                                                                          'arme, '
+                                                                                                                                                                          '6 '
+                                                                                                                                                                          'arme, '
+                                                                                                                                                                          '7 '
+                                                                                                                                                                          'extra. '
+                                                                                                                                                                          'Mettez '
+                                                                                                                                                                          '6 '
+                                                                                                                                                                          'en '
+                                                                                                                                                                          'premier '
+                                                                                                                                                                          'et '
+                                                                                                                                                                          "l'arme "
+                                                                                                                                                                          'passe '
+                                                                                                                                                                          'derrière '
+                                                                                                                                                                          'le '
+                                                                                                                                                                          'corps.',
+ 'The game has no such list for this look.': "Le jeu n'a pas de telle liste pour cette apparence.",
+ 'This frame': 'Cette image',
+ 'Type each of the numbers 0 to 7 once, bottom first.': 'Saisissez chacun des nombres 0 à 7 une fois, le '
+                                                        "plus bas d'abord.",
+ 'What lies over what': 'Ce qui recouvre quoi'})
+MSG.update({'Changed for {} looks that share this list. Press Save to write the file.': 'Modifié pour {} apparences qui '
+                                                                             'partagent cette liste. Appuyez '
+                                                                             'sur Enregistrer pour écrire le '
+                                                                             'fichier.'})

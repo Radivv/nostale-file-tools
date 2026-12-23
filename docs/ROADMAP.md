@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.74.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.75.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -486,6 +486,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 270. ✅ Ogniska, niebieski ogień, dym i światła w dowolnym miejscu.
 271. ✅ ⭐ Szyld albo ekran z własnym obrazkiem; GIF rusza się w grze.
 272. ✅ Mapa 3D obraca ogień i poświaty do kamery, jak gra.
+273. ✅ Plik NSpmData rozszyfrowany: postacie graczy składane jak w grze (co leży na czym), z możliwością zmiany.
 267. ✅ Sprawdzenie zapisu: porównanie wszystkich zapisanych archiwów z oryginałami.
 
 ---

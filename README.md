@@ -290,6 +290,7 @@ The database is built once per language (a few seconds) and kept in `~/.nostale_
 | `NSmpData`, `NSppData` (+ `NSmnData`, `NSpnData`, `NSmcData`, `NSpcData`) | Monster, NPC and player sprites and their animations | frames → PNG, play, **replace a frame** |
 | `NStgData` | 3D models | **pieces, size, pictures**, OBJ / STL in and out |
 | `NSeffData`, `NStgeData` | Effects of skills and items and their shapes | play, **colour, size, speed, mix** |
+| `NSpmData` | Which part of a player lies over which, frame by frame | **read (figures are put together as in the game), change** |
 | `NSedData`, `NSemData`, `NSesData` | What moves on the maps: glowing colours, flowing water, picture after picture | **read, give to things on a map, make new ones** |
 | `EWSF.EWS` | Start-up (splash) pictures | extract |
 

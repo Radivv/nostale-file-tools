@@ -423,6 +423,26 @@ class CharMixin:
         return len(new)
 
     # ------------------------------------------------------------------ 36: frame order
+    def layer_order_set(self, look_id: int, order: list[int], frame: int | None = None) -> int:
+        """Which part of a player look lies over which (NSpmData), for one frame or for all. Other looks that share the
+        list change with it. -> how many looks that are"""
+        looks = self.looks_get(True)
+        e = looks.orders.get(looks.by_id[look_id]["remap"]) if looks else None
+        rows = sprites.read_orders(e.data()) if e is not None else []
+        if not rows:
+            raise ValueError(T("The game has no such list for this look."))
+        if sorted(order) != list(range(8)):
+            raise ValueError(T("Type each of the numbers 0 to 7 once, bottom first."))
+        for i in range(len(rows)):
+            if frame is None or i == frame:
+                rows[i] = list(order)
+        path, _, entries = self._read_any(self.gpath("NSpmData.NOS"))
+        entry = next(x for x in entries if x.id == e.id)
+        zlibnos.set_data(entry, sprites.write_orders(rows))
+        looks.orders[entry.id] = entry
+        self.mark_dirty(path, f"draw order of the parts, list {entry.id}")
+        return sum(1 for x in looks.index if x["remap"] == entry.id)
+
     def animation_set(self, player: bool, look_id: int, order: list[int], loop: bool) -> bool:
         """Write another play order for the animation of a look (NSpcData / NSmcData)."""
         looks = self.looks_get(player)

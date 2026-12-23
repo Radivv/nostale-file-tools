@@ -14666,3 +14666,68 @@ MSG.update({'Done at {} places. Look at it in 3D, then press Save.': 'An {} Orte
 
 UI.update({'Signs read the right way from the front': 'Schilder sind von vorn richtig zu lesen'})
 MSG.update({})
+
+UI.update({'All frames': 'Alle Bilder',
+ 'Player figures are put together as the game does it: the weapon behind the body when the player looks away, and you can change what lies over what': 'Spielerfiguren '
+                                                                                                                                                       'werden '
+                                                                                                                                                       'wie '
+                                                                                                                                                       'im '
+                                                                                                                                                       'Spiel '
+                                                                                                                                                       'zusammengesetzt: '
+                                                                                                                                                       'die '
+                                                                                                                                                       'Waffe '
+                                                                                                                                                       'hinter '
+                                                                                                                                                       'dem '
+                                                                                                                                                       'Körper, '
+                                                                                                                                                       'wenn '
+                                                                                                                                                       'der '
+                                                                                                                                                       'Spieler '
+                                                                                                                                                       'wegschaut; '
+                                                                                                                                                       'die '
+                                                                                                                                                       'Reihenfolge '
+                                                                                                                                                       'ist '
+                                                                                                                                                       'änderbar',
+ 'The 8 parts, the lowest first: 0 head, 1 body with clothes, 2 hair, 3 hat, 4 mask, 5 second weapon, 6 weapon, 7 extra. Put 6 first and the weapon is behind the body.': 'Die '
+                                                                                                                                                                          '8 '
+                                                                                                                                                                          'Teile, '
+                                                                                                                                                                          'das '
+                                                                                                                                                                          'unterste '
+                                                                                                                                                                          'zuerst: '
+                                                                                                                                                                          '0 '
+                                                                                                                                                                          'Kopf, '
+                                                                                                                                                                          '1 '
+                                                                                                                                                                          'Körper '
+                                                                                                                                                                          'mit '
+                                                                                                                                                                          'Kleidung, '
+                                                                                                                                                                          '2 '
+                                                                                                                                                                          'Haare, '
+                                                                                                                                                                          '3 '
+                                                                                                                                                                          'Hut, '
+                                                                                                                                                                          '4 '
+                                                                                                                                                                          'Maske, '
+                                                                                                                                                                          '5 '
+                                                                                                                                                                          'Zweitwaffe, '
+                                                                                                                                                                          '6 '
+                                                                                                                                                                          'Waffe, '
+                                                                                                                                                                          '7 '
+                                                                                                                                                                          'Extra. '
+                                                                                                                                                                          'Setze '
+                                                                                                                                                                          '6 '
+                                                                                                                                                                          'nach '
+                                                                                                                                                                          'vorn '
+                                                                                                                                                                          'und '
+                                                                                                                                                                          'die '
+                                                                                                                                                                          'Waffe '
+                                                                                                                                                                          'ist '
+                                                                                                                                                                          'hinter '
+                                                                                                                                                                          'dem '
+                                                                                                                                                                          'Körper.',
+ 'The game has no such list for this look.': 'Das Spiel hat keine solche Liste für dieses Aussehen.',
+ 'This frame': 'Dieses Bild',
+ 'Type each of the numbers 0 to 7 once, bottom first.': 'Gib jede der Zahlen 0 bis 7 einmal ein, die '
+                                                        'unterste zuerst.',
+ 'What lies over what': 'Was liegt über was'})
+MSG.update({'Changed for {} looks that share this list. Press Save to write the file.': 'Für {} Aussehen geändert, die '
+                                                                             'diese Liste teilen. Drücke '
+                                                                             'Speichern, um die Datei zu '
+                                                                             'schreiben.'})

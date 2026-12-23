@@ -12,7 +12,7 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from . import (calc, datedit, extras, gameedit, gif, pixels, history, i18n, modpack, names, nos, plugins, scripts, site, sprites, worldmap,
                translate, zlibnos)
-from .i18n import T
+from .i18n import M, T
 
 messagebox = i18n.Boxes(messagebox)
 
@@ -968,6 +968,17 @@ class MoreMixin:
                        font=(G.UI, 9)).pack(side="left")
         self.button(orow2, "Apply the order", lambda: apply_order(), None, "Small.TButton").pack(side="left", padx=8)
         self.button(orow2, "Timeline…", lambda: timeline(), None, "Small.TButton").pack(side="left")
+        v_over = tk.StringVar()
+        prow = tk.Frame(side, bg=G.PANEL)
+        if player:
+            prow.pack(fill="x", padx=12, pady=(0, 6))
+        tk.Label(prow, text=T("What lies over what"), bg=G.PANEL, fg=G.DIM, font=(G.UI, 9), width=17, anchor="w").pack(side="left")
+        ttk.Entry(prow, textvariable=v_over, width=15).pack(side="left")
+        self.button(prow, "This frame", lambda: apply_over(False), None, "Small.TButton").pack(side="left", padx=4)
+        self.button(prow, "All frames", lambda: apply_over(True), None, "Small.TButton").pack(side="left")
+        if player:
+            tk.Label(side, text=T("The 8 parts, the lowest first: 0 head, 1 body with clothes, 2 hair, 3 hat, 4 mask, 5 second weapon, 6 weapon, 7 extra. Put 6 first and the weapon is behind the body."), bg=G.PANEL, fg=G.FAINT,
+                     font=(G.UI, 8), wraplength=300, justify="left", anchor="w").pack(fill="x", padx=12, pady=(0, 6))
         nrow = tk.Frame(side, bg=G.PANEL)
         nrow.pack(fill="x", padx=12, pady=(0, 6))
         self.button(nrow, "Name the model…", lambda: name_part("model"), None, "Small.TButton").pack(side="left")
@@ -1033,6 +1044,9 @@ class MoreMixin:
             if not getattr(win, "frames", None):
                 view.configure(image="")
                 return
+            rows = looks.draw_orders(ids[win.at]) if player else []
+            at = win.order[win.step % len(win.order)]
+            v_over.set(" ".join(map(str, rows[at])) if at < len(rows) else "")
             w, h = win.box
             win.photo = self.photo(w, h, win.frames[win.order[win.step % len(win.order)]], 420)
             view.configure(image=win.photo)
@@ -1084,6 +1098,21 @@ class MoreMixin:
                     f.write(zlibnos.png(*big(*got)))
                 self.status.set(f"Saved {os.path.basename(path)}")
             return path
+
+        def apply_over(everywhere: bool):
+            step = win.step
+            try:
+                n = self.layer_order_set(ids[win.at], [int(x) for x in v_over.get().replace(",", " ").split()],
+                                         None if everywhere else win.order[win.step % len(win.order)])
+            except (ValueError, IndexError) as ex:
+                self.status.set(str(ex) if isinstance(ex, ValueError) and "invalid" not in str(ex) else T("Type each of the numbers 0 to 7 once, bottom first."))
+                return 0
+            draw()
+            win.step = step
+            show()
+            self.status.set(M(f"Changed for {n} looks that share this list. Press Save to write the file."))
+            return n
+        win.apply_over, win.v_over = apply_over, v_over
 
         def apply_order():
             try:

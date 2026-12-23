@@ -84,7 +84,9 @@ def sprites_of(data: str) -> None:
     mon = [{"id": s << 16 | pose << 8 | d, "base": s, "remap": -1, "anim": 0, "layers": [[] for _ in range(7)]}
            for s in range(1, 11) for pose in (1, 2) for d in range(3)]
     hats = [[], [], [(0, 21), (1, 22)], [], [], [], []]
-    man = [{"id": 1 << 8 | d, "base": 20, "remap": -1, "anim": 0, "layers": hats} for d in range(3)]
+    man = [{"id": 1 << 8 | d, "base": 20, "remap": 0 if d == 0 else -1, "anim": 0, "layers": hats} for d in range(3)]
+    # the first look draws its hat (part 3) below the body (part 0) in the second of its frames
+    _z(os.path.join(data, "NSpmData.NOS"), b"NT Data 15", {0: bytes((3,)) + bytes(range(8)) + bytes((3, 0, 1, 2, 4, 5, 6, 7)) + bytes(range(8))})
     for idx, anim, pics, looks, kinds, colours in (("NSmnData", "NSmcData", "NSmpData00", mon, (16, 17), range(1, 11)),
                                                    ("NSpnData", "NSpcData", "NSppData00", man, (13, 14), range(20, 23))):
         with open(os.path.join(data, idx + ".NOS"), "wb") as f:

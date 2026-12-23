@@ -934,6 +934,25 @@ def sky_test():
     check("the map is as before", app.mp_scene.to_bytes() == before)
 
 
+def layer_order_test():
+    """The hat of the made-up player under his body, and back."""
+    win = app.open_character(True)
+    if win is None:
+        return
+    looks = app.looks_get(True)
+    first = next(e["id"] for e in looks.index if e["remap"] >= 0)
+    was = looks.draw_orders(first)
+    check("the order of this frame is shown", win.v_over.get() == " ".join(map(str, was[0])))
+    win.v_over.set("3 0 1 2 4 5 6 7")
+    check("changed", win.apply_over(True) >= 1 and looks.draw_orders(first)[0][:2] == [3, 0])
+    win.v_over.set("1 1 2")
+    check("a wrong list is not taken", win.apply_over(False) == 0)
+    for i, row in enumerate(was):
+        app.layer_order_set(first, row, i)
+    check("as before", looks.draw_orders(first) == was)
+    win.destroy()
+
+
 def ai_test():
     """An icon and a furnished map from made-up answers of the AI, one wrong answer first; and planting."""
     def say(*answers):
@@ -1384,6 +1403,7 @@ step("small tables", line_table_test)
 step("living maps", living_test)
 step("cursors", cursor_test)
 step("snow, fire, signs", sky_test)
+step("what lies over what", layer_order_test)
 step("AI pictures", ai_test)
 step("safety", safety_tests) if len(sys.argv) <= 2 else None
 for e in errors:

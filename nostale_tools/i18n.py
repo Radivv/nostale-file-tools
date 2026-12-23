@@ -13412,6 +13412,70 @@ MSG_PL.update({'Done at {} places. Look at it in 3D, then press Save.': 'Zrobion
 PL.update({'Signs read the right way from the front': 'Szyldy czyta się poprawnie od przodu'})
 MSG_PL.update({})
 
+PL.update({'All frames': 'Wszystkie klatki',
+ 'Player figures are put together as the game does it: the weapon behind the body when the player looks away, and you can change what lies over what': 'Postacie '
+                                                                                                                                                       'graczy '
+                                                                                                                                                       'są '
+                                                                                                                                                       'składane '
+                                                                                                                                                       'tak '
+                                                                                                                                                       'jak '
+                                                                                                                                                       'w '
+                                                                                                                                                       'grze: '
+                                                                                                                                                       'broń '
+                                                                                                                                                       'za '
+                                                                                                                                                       'ciałem, '
+                                                                                                                                                       'gdy '
+                                                                                                                                                       'gracz '
+                                                                                                                                                       'stoi '
+                                                                                                                                                       'tyłem; '
+                                                                                                                                                       'możesz '
+                                                                                                                                                       'też '
+                                                                                                                                                       'zmienić, '
+                                                                                                                                                       'co '
+                                                                                                                                                       'leży '
+                                                                                                                                                       'na '
+                                                                                                                                                       'czym',
+ 'The 8 parts, the lowest first: 0 head, 1 body with clothes, 2 hair, 3 hat, 4 mask, 5 second weapon, 6 weapon, 7 extra. Put 6 first and the weapon is behind the body.': '8 '
+                                                                                                                                                                          'części, '
+                                                                                                                                                                          'najniższa '
+                                                                                                                                                                          'pierwsza: '
+                                                                                                                                                                          '0 '
+                                                                                                                                                                          'głowa, '
+                                                                                                                                                                          '1 '
+                                                                                                                                                                          'ciało '
+                                                                                                                                                                          'z '
+                                                                                                                                                                          'ubraniem, '
+                                                                                                                                                                          '2 '
+                                                                                                                                                                          'włosy, '
+                                                                                                                                                                          '3 '
+                                                                                                                                                                          'czapka, '
+                                                                                                                                                                          '4 '
+                                                                                                                                                                          'maska, '
+                                                                                                                                                                          '5 '
+                                                                                                                                                                          'druga '
+                                                                                                                                                                          'broń, '
+                                                                                                                                                                          '6 '
+                                                                                                                                                                          'broń, '
+                                                                                                                                                                          '7 '
+                                                                                                                                                                          'dodatek. '
+                                                                                                                                                                          'Wpisz '
+                                                                                                                                                                          '6 '
+                                                                                                                                                                          'na '
+                                                                                                                                                                          'początku, '
+                                                                                                                                                                          'a '
+                                                                                                                                                                          'broń '
+                                                                                                                                                                          'będzie '
+                                                                                                                                                                          'za '
+                                                                                                                                                                          'ciałem.',
+ 'The game has no such list for this look.': 'Gra nie ma takiej listy dla tego wyglądu.',
+ 'This frame': 'Ta klatka',
+ 'Type each of the numbers 0 to 7 once, bottom first.': 'Wpisz każdą z liczb od 0 do 7 jeden raz, najniższa '
+                                                        'pierwsza.',
+ 'What lies over what': 'Co leży na czym'})
+MSG_PL.update({'Changed for {} looks that share this list. Press Save to write the file.': 'Zmienione dla wyglądów, które '
+                                                                             'dzielą tę listę: {}. Naciśnij '
+                                                                             'Zapisz, żeby zapisać plik.'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

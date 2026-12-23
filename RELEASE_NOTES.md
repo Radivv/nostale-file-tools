@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.75.0 (figures as in the game):
+
+- **`NSpmData` worked out**: for every frame of a player the game says which of the 8 parts (head, body with clothes, hair, hat, mask, weapons, extra) lies over which. All 576 lists are read; every picture of a player in the program - wardrobe, own clothes, GIFs - is put together with them now. Before, the weapon was always on top.
+- In "Whole character from layers" you can change this order, for one frame or for all.
+
 New in 3.74.1 (signs read the right way):
 
 - The picture of a sign was mirrored when read from the front; it reads the right way now.
