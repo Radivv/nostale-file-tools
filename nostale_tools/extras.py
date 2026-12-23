@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.81.0": ['A sign with your own picture is put up with a click in the 3D map'],
     "3.80.0": ['Falling leaves, fireflies and mist over the whole map with one click'],
     "3.79.0": ['Signs stand on two legs; ponds are not stretched and do not glow at night',
                'The 3D map shows the light of the map (night, evening) right away'],

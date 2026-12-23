@@ -15910,3 +15910,8 @@ UI.update({'Falling leaves, fireflies and mist over the whole map with one click
  'fireflies': 'lucioles',
  'mist': 'brume'})
 MSG.update({})
+
+UI.update({'A sign with your own picture is put up with a click in the 3D map': 'Un panneau avec votre image se pose '
+                                                                      "d'un clic dans la carte 3D",
+ 'Sign with your picture…': 'Panneau avec votre image…'})
+MSG.update({})

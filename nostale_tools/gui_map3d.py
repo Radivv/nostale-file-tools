@@ -465,6 +465,23 @@ class Map3DMixin:
             else:
                 raise ValueError("nothing to do")
             return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}))
+        if op == "sign":
+            import base64
+            import tempfile
+            ext = os.path.splitext(str(d.get("name") or ""))[1].lower()
+            if ext not in (".png", ".gif", ".bmp"):
+                raise ValueError(T("Check the numbers in the form."))
+            raw = base64.b64decode(str(d.get("data") or ""))
+            if not 0 < len(raw) < 8 << 20:
+                raise ValueError(T("Check the numbers in the form."))
+            with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as f:
+                f.write(raw)
+            try:
+                k = maps.CELLS_PER_UNIT
+                self.sign_make(f.name, int(num("x") * k), int(num("z") * k))
+            finally:
+                os.unlink(f.name)
+            return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}))
         if op == "air":
             kind = str(d.get("kind") or "")
             n = self.sky_fill(kind) if kind in sky.AIR else sum(self.sky_clear(k) for k in sky.AIR)

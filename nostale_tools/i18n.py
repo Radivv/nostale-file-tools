@@ -13581,6 +13581,11 @@ PL.update({'Falling leaves, fireflies and mist over the whole map with one click
  'mist': 'mgła'})
 MSG_PL.update({})
 
+PL.update({'A sign with your own picture is put up with a click in the 3D map': 'Szyld z własnym obrazkiem stawiasz '
+                                                                      'kliknięciem w mapie 3D',
+ 'Sign with your picture…': 'Szyld z własnym obrazkiem…'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

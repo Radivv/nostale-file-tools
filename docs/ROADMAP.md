@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.80.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.81.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -488,6 +488,7 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 272. ✅ Mapa 3D obraca ogień i poświaty do kamery, jak gra.
 273. ✅ Plik NSpmData rozszyfrowany: postacie graczy składane jak w grze (co leży na czym), z możliwością zmiany.
 274. ✅ Ikona programu gry: własne logo we wszystkich rozmiarach.
+280. ✅ Szyld z własnym obrazkiem (PNG, GIF, BMP) stawiany kliknięciem w mapie 3D.
 279. ✅ Spadające liście, świetliki i mgła nad całą mapą jednym kliknięciem (wzięte z map gry, tak jak śnieg). Deszczu w plikach gry nie ma.
 278. ✅ Po teście w grze: szyld na dwóch nogach, staw z gęstszym wzorem i przyciemniony do światła mapy, mapa 3D od razu pokazuje światło mapy.
 277. ✅ Pierwszy test w prawdziwej grze (Łąki NosVille): zmiany widać; poprawione czarne plamy na ziemi po zmianie pory roku (obrazki ziemi zachowują nagłówek gry).
