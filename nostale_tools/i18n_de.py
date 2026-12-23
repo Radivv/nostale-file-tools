@@ -14882,3 +14882,9 @@ UI.update({"Own ground gets pictures with the same header as the game's ground":
                                                                        'demselben Kopf wie der Boden des '
                                                                        'Spiels'})
 MSG.update({})
+
+UI.update({"New pictures for the game get the header most of the game's own pictures have": 'Neue Bilder für das Spiel '
+                                                                                  'bekommen den Kopf, den '
+                                                                                  'die meisten Bilder des '
+                                                                                  'Spiels haben'})
+MSG.update({})

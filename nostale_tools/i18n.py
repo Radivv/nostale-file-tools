@@ -13612,6 +13612,12 @@ PL.update({"Own ground gets pictures with the same header as the game's ground":
                                                                        'gry'})
 MSG_PL.update({})
 
+PL.update({"New pictures for the game get the header most of the game's own pictures have": 'Nowe obrazki dla gry '
+                                                                                  'dostają nagłówek, jaki ma '
+                                                                                  'większość obrazków samej '
+                                                                                  'gry'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

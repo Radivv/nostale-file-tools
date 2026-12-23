@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.82.2 (headers like the game's):
+
+- Counted on the game's own maps: new 32-bit pictures (own models, signs, effects) now get the header most such pictures of the game have; coloured water keeps the header of the sea it is made from. A test guards the headers.
+
 New in 3.82.1 (ground pictures like the game's):
 
 - Pictures of an own ground are written like the game's ground pictures (32 bit, 8 smaller copies, no see-through flag).

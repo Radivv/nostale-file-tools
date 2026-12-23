@@ -265,9 +265,9 @@ def picture(material: dict) -> tuple[int, int, bytes]:
 
 
 def texture_data(w: int, h: int, px: bytes) -> bytes:
-    data = bytearray(zlibnos.texture(w, h, px, 2))
-    data[6] = 1 if min(px[3::4]) < 200 else 0          # set on nearly all pictures of the game with see-through parts
-    return bytes(data)
+    # byte 6 stays 0: counted on the game's own maps, most 32-bit pictures with see-through parts have it so (119 of the
+    # pictures on moving objects, the sea too); what the byte means is not known, so new pictures follow the majority
+    return zlibnos.texture(w, h, px, 2)
 
 
 def ground_texture_data(w: int, h: int, px: bytes) -> bytes:

@@ -100,7 +100,9 @@ class WaterMixin:
             row = bytes(min(255, v * tint[i] // 255 + max(0, v - 200) * 2) for v in range(256))
             out[i::4] = px[i::4].translate(row)
         out[3::4] = px[3::4].translate(bytes(max(v, 215) for v in range(256)))
-        self.big_put(self.texture_file(free[0]), {free[0]: modelmake.texture_data(w, h, bytes(out))}, f"water picture {free[0]}")
+        old = self.map_texture(tex)                          # the coloured copy keeps the header of the sea it is made from
+        data = zlibnos.encode_image(7, old, w, h, bytes(out)) if old and len(old) > 8 else modelmake.texture_data(w, h, bytes(out))
+        self.big_put(self.texture_file(free[0]), {free[0]: data}, f"water picture {free[0]}")
         book[look] = free[0]
         self._json_save("own_ground.json")
         return free[0]
