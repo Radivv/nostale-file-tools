@@ -14820,3 +14820,8 @@ UI.update({'Clear the air': 'Luft leeren',
                                                                                'über der ganzen Karte mit '
                                                                                'einem Klick in der 3D-Karte'})
 MSG.update({})
+
+UI.update({'Another season no longer leaves black patches on the ground in the game': 'Eine andere Jahreszeit '
+                                                                            'hinterlässt im Spiel keine '
+                                                                            'schwarzen Flecken mehr am Boden'})
+MSG.update({})

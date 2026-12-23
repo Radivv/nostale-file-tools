@@ -6,7 +6,7 @@ import hashlib
 import os
 import sys
 
-from . import mapbox, mappics, modelmake, models, season
+from . import zlibnos, mapbox, mappics, modelmake, models, season
 from .i18n import T
 
 
@@ -74,7 +74,14 @@ class SeasonMixin:
             raise ValueError(T("There are no free model numbers."))
         puts: dict[str, dict[int, bytes]] = {}
         for (t, (w, h, px)), new in zip(fresh, ids):
-            data = modelmake.texture_data(*modelmake.fitting(w, h, season.change(px, name, t in ground, t, t not in ground and share_of[t][0] > .3 and share_of[t][1] > .15)))
+            turned = season.change(px, name, t in ground, t, t not in ground and share_of[t][0] > .3 and share_of[t][1] > .15)
+            old_data = self.map_texture(t)
+            if old_data and len(old_data) > 8:
+                # the header of the game's own picture stays (kind of colours, smaller copies, how see-through parts are drawn):
+                # the layers of the ground are laid over each other by it, and with another one the game draws them black
+                data = zlibnos.encode_image(7, old_data, w, h, turned)
+            else:
+                data = modelmake.texture_data(*modelmake.fitting(w, h, turned))
             puts.setdefault(self.texture_file(new), {})[new] = data
             tex[t] = have["textures"][str(t)] = new
         change = [k for k in wears if any(t in tex for t in wears[k])]

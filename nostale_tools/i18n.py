@@ -13558,6 +13558,10 @@ PL.update({'Clear the air': 'Wyczyść powietrze',
                                                                                'kliknięciem w mapie 3D'})
 MSG_PL.update({})
 
+PL.update({'Another season no longer leaves black patches on the ground in the game': 'Inna pora roku nie zostawia już '
+                                                                            'w grze czarnych plam na ziemi'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

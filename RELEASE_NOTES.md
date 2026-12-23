@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.78.1 (season fix from the first test in the game):
+
+- First test in the running game: the changed map shows up as saved. One fault found there and fixed: after a change of season the layers of the ground came out black in the game. The repainted pictures now keep the header of the game's own picture (kind of colours, smaller copies, see-through flag).
+
 New in 3.78.0 (snow with a click):
 
 - 3D map, "Fire and lights": **+ snow, + sparkles, + bubbles** cover the whole map as thick as the game has it; another click adds more in other places; "Clear the air" takes them away. One "Undo" takes a whole fall back.
