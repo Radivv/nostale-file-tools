@@ -13740,6 +13740,12 @@ PL.update({'Signs: the back side is built the way the game builds faces (it coul
                                                                                                             'lustrze)'})
 MSG_PL.update({})
 
+PL.update({'The two sides of a sign lie a hair apart, so each is drawn from its own side': 'Dwie strony szyldu leżą o '
+                                                                                 'włos od siebie, więc każda '
+                                                                                 'rysuje się ze swojej '
+                                                                                 'strony'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

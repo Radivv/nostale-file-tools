@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.84.4": ['The two sides of a sign lie a hair apart, so each is drawn from its own side'],
     "3.84.3": ['Signs: the back side is built the way the game builds faces (it could show the picture twice, mirrored)'],
     "3.84.2": ["Smaller copies of ground pictures keep their colour under see-through parts, as the game's do"],
     "3.84.1": ['Unusual .wav files (24 or 32 bit, float) are turned into plain ones the game can play'],

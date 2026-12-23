@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.84.4 (sign sides apart):
+
+- The front and the back of a sign no longer lie in exactly the same place.
+
 New in 3.84.3 (faces turn like the game's):
 
 - Counted on the game's models: the corners of nearly every face run the way the face looks. The back of a sign and half the faces of its legs ran the other way - in the game the back could be drawn towards the front, the picture twice and mirrored. Built the game's way now; a test guards it.

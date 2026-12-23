@@ -24,7 +24,7 @@ def sign_mesh(w: float, h: float, post: float) -> modelmake.Mesh:
     mesh = modelmake.Mesh()
     mesh.materials["water"] = {"color": (255, 255, 255)}
     for face, n in ((1, (0.0, 0.0, 1.0)), (-1, (0.0, 0.0, -1.0))):
-        c = lambda x, y, u, v: ((-x * face, y, 0.0), (u, v), n)       # seen from where it looks to, x runs to the left  # noqa: E731, B023
+        c = lambda x, y, u, v: ((-x * face, y, .012 * face), (u, v), n)       # seen from where it looks to, x runs to the left  # noqa: E731, B023
         a, b, d, e = c(-w / 2, post + h, 0.0, 0.0), c(w / 2, post + h, 1.0, 0.0), c(w / 2, post, 1.0, 1.0), c(-w / 2, post, 0.0, 1.0)
         # the corners of a face run the way all faces of the game's models do (their turn follows the direction the face
         # looks to; counted: 365,482 of 365,867). The back is mirrored in x, so the same order is already the other turn.

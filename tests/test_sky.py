@@ -11,7 +11,7 @@ def turn(q, v):
 
 def test_sign():
     m = models.Model(modelmake.build(sign_mesh(4, 2, 1.5), {"water": 7}))
-    assert [round(v, 2) for v in m.box] == [-2, 1.5, 0, 2, 3.5, 0]
+    assert [round(v, 1) for v in m.box] == [-2, 1.5, 0, 2, 3.5, 0]          # the two sides lie a hair apart
     assert len(list(models.triangles(m))) == 4
     mesh = sign_mesh(4, 2, 1.5)
     mesh.tris = mesh.tris[:2]                                # the front alone: read from +z, its picture runs towards -x

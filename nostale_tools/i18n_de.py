@@ -15019,3 +15019,9 @@ UI.update({'Signs: the back side is built the way the game builds faces (it coul
                                                                                                             'gespiegelt '
                                                                                                             'zeigen)'})
 MSG.update({})
+
+UI.update({'The two sides of a sign lie a hair apart, so each is drawn from its own side': 'Die zwei Seiten eines '
+                                                                                 'Schildes liegen ein Haar '
+                                                                                 'auseinander, jede wird von '
+                                                                                 'ihrer Seite gezeichnet'})
+MSG.update({})
