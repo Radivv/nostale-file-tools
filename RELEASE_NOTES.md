@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.86.1 (new maps on the game's lists):
+
+- Two small files of the game turned out to be lists of maps (NStkData, NStsData). A map made with the program was missing on them; now it is put on when the map it is made from is there.
+
 New in 3.86.0 (for the server):
 
 - "Look at a pack before applying it" has a button **For the server…**: it writes the changed records of the data files (for example monster.changed.dat), the walk grids of the changed maps and a list (FOR_THE_SERVER.txt) into a folder.

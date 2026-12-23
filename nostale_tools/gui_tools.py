@@ -824,6 +824,21 @@ class ToolsMixin:
             zlibnos.place(entries, copy)
             table[new] = copy
             self.mark_dirty(path, f"new map {new}")
+        # two small lists the game keeps per map (NStkData: 409 of its 779 maps, NStsData: 687; every entry the same few
+        # bytes, what they switch on is not known): the new map is on them when the map it is made from is
+        for small in ("NStkData.NOS", "NStsData.NOS"):
+            path = os.path.join(self.game_path, small)
+            if not os.path.isfile(path):
+                continue
+            try:
+                entries = self._read_any(path)[2]
+            except (OSError, ValueError):
+                continue
+            e = next((x for x in entries if x.id == src), None)
+            if e is not None and not any(x.id == new for x in entries):
+                zlibnos.place(entries, zlibnos.ZEntry(id=new, date=e.date, size=e.size, packed=e.packed,
+                                                      compressed=e.compressed, raw=e.raw))
+                self.mark_dirty(path, f"new map {new}")
         if not getattr(self, "_map_pictures_off", False):
             self.map_pictures_copy(src, new)
         # name: one text key for all languages, and a line in MapIDData.dat

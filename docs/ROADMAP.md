@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.86.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.86.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -562,3 +562,5 @@ Naprawdę otwarte:
 - Grupa 1, reszta: światło ziemi 32-bit zostaje (119 map gry ma dokładnie taki nagłówek); nowy potwór/przedmiot powstaje jako kopia istniejącego wpisu, więc ma wszystkie linie; animacje map – zapis sprawdzony na wszystkich 95 oryginalnych.
 - (3.86.0) Grupa 3: okno paczki ma przycisk „Dla serwera…" – wypisuje do folderu zmienione rekordy danych (np. monster.changed.dat), siatki chodzenia zmienionych map i listę FOR_THE_SERVER.txt. Pełny eksport danych dla serwera był już wcześniej.
 - Grupa 4: mapa 3D otwiera się już w widoku „Jak w grze", potwory i NPC na mapie 3D i światło mapy są; przełącznik dzień/noc tylko w podglądzie – jeszcze nie.
+- (3.86.1) Grupa 5: NStkData i NStsData to listy map (409 i 687 z 779 map gry, każdy wpis ten sam); nowa mapa robiona programem nie trafiała na nie – teraz trafia, jeśli jest na nich mapa źródłowa. NS4BbData (duże obrazki) program obsługiwał już wcześniej.
+- Grupa 6 i 7 były już zrobione wcześniej: zapis przez plik tymczasowy ze sprawdzeniem, obsługa błędów, aktualizacja programu, samouczki w czterech językach. Przełącznik dzień/noc w podglądzie pominięty: wybór światła w mapie 3D cofa się jednym „Cofnij".

@@ -15105,3 +15105,15 @@ MSG.update({'For the server: {} records and {} walk grids written to {} - read F
                                                                                                'geschrieben '
                                                                                                '- lies dort '
                                                                                                'FOR_THE_SERVER.txt'})
+
+UI.update({'A new map is put on the two small per-map lists of the game, like the map it is made from': 'Eine neue '
+                                                                                              'Karte kommt '
+                                                                                              'auf die zwei '
+                                                                                              'kleinen '
+                                                                                              'Kartenlisten '
+                                                                                              'des Spiels, '
+                                                                                              'wie die '
+                                                                                              'Karte, aus '
+                                                                                              'der sie '
+                                                                                              'entsteht'})
+MSG.update({})

@@ -13819,6 +13819,16 @@ MSG_PL.update({'For the server: {} records and {} walk grids written to {} - rea
                                                                                                'tam '
                                                                                                'FOR_THE_SERVER.txt'})
 
+PL.update({'A new map is put on the two small per-map lists of the game, like the map it is made from': 'Nowa mapa '
+                                                                                              'trafia na '
+                                                                                              'dwie małe '
+                                                                                              'listy map w '
+                                                                                              'plikach gry, '
+                                                                                              'tak jak mapa, '
+                                                                                              'z której '
+                                                                                              'powstała'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
