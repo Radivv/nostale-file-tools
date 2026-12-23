@@ -507,3 +507,24 @@ Czeka na Ciebie: test programu na Twoim Windowsie (1-3), test w prawdziwej grze 
 4. Etapy 9-17 w miarę czasu, Etap 18 tylko po Twojej decyzji.
 
 Wersja na Maca: **nie robię** (Twoja decyzja).
+
+## Przegląd listy z 23.12 (47 pomysłów) – co już jest, czego brakuje
+
+Zrobione 23.12: liście, świetliki i mgła kliknięciem; szyld kliknięciem w mapie 3D; pędzel obiektów; ogień, światła i śnieg kliknięciem.
+
+Program miał to już wcześniej (pod innymi nazwami):
+- mapy: zestawy („Zachowaj jako zestaw", zestawy z domów), sadzenie z innej mapy, „Udekoruj jak inna mapa", nowa pusta mapa, obrót całej mapy, malowanie ziemi i kształtu terenu, rząd wzdłuż linii (płoty, drogi), błędy na mapie, „Jak było przedtem", kopiowanie siatki chodzenia;
+- postacie i potwory: cała postać z warstw, stroje w swoim kolorze, nowy wygląd potwora, nowy potwór krok po kroku, boss z potwora, oś czasu animacji, zwierzaki i partnerzy, przeniesienie potworów mapy na inny poziom;
+- przedmioty, umiejętności, questy: zestaw ekwipunku, ikona z własnego obrazka i rysowanie po niej, efekty i nowy efekt z kawałków, nowa umiejętność krok po kroku, łańcuchy questów, sklepy, tabela dropu, przepisy;
+- teksty: brakujące tłumaczenia, szukaj i zamień we wszystkich językach, sprawdzanie tekstów, eksport i import CSV/Excel;
+- dźwięk i okna: dźwięki i muzyka, muzyka map, kolor interfejsu, obrazy logowania i ładowania, czcionki;
+- paczki i bezpieczeństwo: paczki z obrazkiem, zdejmowanie paczki, kolizje paczek, „Po aktualizacji gry", kopie plików gry, historia zmian;
+- wygoda: ekran startowy, „Znajdź narzędzie", krótkie filmy, pomoc w programie.
+
+Świadomie nie robione:
+- lustrzane odbicie mapy – modele 3D wyszłyby tyłem na przód;
+- deszcz – żadna mapa gry nie ma takich obiektów, nie ma czego skopiować.
+
+Naprawdę otwarte:
+- zgodność z grą: wszystko, co program zapisuje (obrazki, modele, ikony, dźwięki), powinno mieć nagłówki takie jak podobne pliki gry – po teście 23.12 poprawiona ziemia i pora roku, reszta do przeglądu;
+- test w grze pozostałych narzędzi (wymaga klienta i logowania właściciela).
