@@ -13574,6 +13574,13 @@ PL.update({'Signs stand on two legs; ponds are not stretched and do not glow at 
                                                                       '(noc, wieczór)'})
 MSG_PL.update({})
 
+PL.update({'Falling leaves, fireflies and mist over the whole map with one click': 'Spadające liście, świetliki i mgła '
+                                                                         'nad całą mapą jednym kliknięciem',
+ 'falling leaves': 'spadające liście',
+ 'fireflies': 'świetliki',
+ 'mist': 'mgła'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

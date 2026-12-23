@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.80.0 (leaves, fireflies, mist):
+
+- "Snow and fire" window and the 3D map: **falling leaves, fireflies, mist** join snow, sparkles and bubbles. They are copies of what the game's own maps have, so they move as in the game. The maps of the game have no rain, so there is none to copy.
+
 New in 3.79.0 (after the first test in the game):
 
 - Signs get two wooden legs, so the board no longer hangs in the air.

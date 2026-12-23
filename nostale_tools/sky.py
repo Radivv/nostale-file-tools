@@ -4,9 +4,11 @@ from __future__ import annotations
 from . import modelmake
 
 # kind: (models, which of maps.EXTRA3 has to be what, a map of the game that has it)
-AIR = {"snow": ((3746,), {1: (4, 2)}, 1), "sparkles": ((16778171, 16778172), {1: (19,)}, 1), "bubbles": ((3367,), {1: (6, 18, 9, 4)}, 124)}
+AIR = {"snow": ((3746,), {1: (4, 2)}, 1), "sparkles": ((16778171, 16778172), {1: (19,)}, 1), "bubbles": ((3367,), {1: (6, 18, 9, 4)}, 124),
+       "falling leaves": ((16778238,), {1: (2,)}, 243), "fireflies": ((5960,), {1: (6,)}, 212), "mist": ((16782062,), {}, 2711)}
 SPOT = {"fire": ((16777707,), {2: (3,)}, 53), "blue fire": ((16777707,), {2: (4,)}, 20), "smoke": ((16779023,), {6: (1,)}, 179),
         "glow in the air": ((16778077,), {6: (1,)}, 29), "light on the ground": ((16777343,), {6: (0,), 1: (-1,), 2: (-1,)}, 6)}
+THIN = {"mist": .08}                    # the game has it as a sea of clouds under a map in the sky; over a meadow a few are enough
 CAMP = ("light on the ground", "fire", "smoke")
 SIGN_STILL = [-1, -1, -1, 65535, 770, 771, 0]
 WAYS = ("to the front", "to the right", "to the back", "to the left")

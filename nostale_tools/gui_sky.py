@@ -69,7 +69,7 @@ class SkyMixin:
         else:
             b = self.mp_scene.scene_bounds
             x0, z0, x1, z1 = b[0], b[2], b[3], b[5]
-        n = min(6000, round((x1 - x0) * (z1 - z0) * per * percent / 100))
+        n = min(6000, round((x1 - x0) * (z1 - z0) * per * sky.THIN.get(kind, 1) * percent / 100))
         if n < 1:
             raise ValueError(T("Check the numbers in the form."))
         rnd, sc = random.Random(f"{self.mp_id} {kind} {self.sky_count(kind)}"), self.mp_scene   # more of it falls elsewhere

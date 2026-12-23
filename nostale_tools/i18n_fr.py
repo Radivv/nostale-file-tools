@@ -15902,3 +15902,11 @@ UI.update({'Signs stand on two legs; ponds are not stretched and do not glow at 
  'The 3D map shows the light of the map (night, evening) right away': 'La carte 3D montre tout de suite la '
                                                                       'lumière de la carte (nuit, soir)'})
 MSG.update({})
+
+UI.update({'Falling leaves, fireflies and mist over the whole map with one click': 'Feuilles qui tombent, lucioles et '
+                                                                         'brume sur toute la carte en un '
+                                                                         'clic',
+ 'falling leaves': 'feuilles qui tombent',
+ 'fireflies': 'lucioles',
+ 'mist': 'brume'})
+MSG.update({})
