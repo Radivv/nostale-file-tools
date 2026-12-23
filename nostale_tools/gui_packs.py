@@ -157,6 +157,35 @@ class PacksMixin:
                          "time": datetime.datetime.now().isoformat(sep=" ", timespec="minutes"), "path": os.path.abspath(path)})
         self._json_save("packs.json")
 
+    def pack_in_game(self, path: str) -> list[str]:
+        """Where to look in the running game after this pack is on - and what only shows when the server has it too."""
+        maps_, recs, other = set(), {}, set()
+        for rel, keys in modpack.touched(path).items():
+            name = os.path.basename(rel).upper()
+            for kind, entry, key in keys:
+                if name.startswith(("NSTUDATA", "NSTCDATA")) and kind == "entry" and key.isdigit():
+                    maps_.add(int(key))
+                elif kind == "record":
+                    recs.setdefault(entry.lower().replace(".dat", ""), set()).add(key)
+                elif name.startswith("NSLANG"):
+                    other.add("texts")
+                elif "wave" in rel.lower():
+                    other.add("sounds")
+                elif name.startswith(("NSIP", "NSMN", "NSMP", "NSPP", "NSPN")):
+                    other.add("pictures of items, monsters or players")
+        lines = []
+        if maps_:
+            lines.append(T("Maps to walk to") + ": " + ", ".join(f"{self._map_name(m)} ({m})" if self.mp_entries_stu else str(m) for m in sorted(maps_)[:12])
+                         + (" …" if len(maps_) > 12 else ""))
+        for kind in sorted(recs):
+            nums = sorted(recs[kind], key=lambda v: int(v) if v.lstrip("-").isdigit() else 0)
+            lines.append(f"{T(kind)}: " + ", ".join(nums[:10]) + (" …" if len(nums) > 10 else ""))
+        if other:
+            lines.append(T("Also changed") + ": " + ", ".join(T(o) for o in sorted(other)))
+        if recs:
+            lines.append("⚠ " + T("Strength, drops, shops, quests and where monsters stand come from the server: they only change in the game when the server has the same data."))
+        return lines
+
     def pack_warnings(self, man: dict) -> str:
         """Lines for the question before a pack goes on: who made it, what it needs, programs it changes."""
         lines = [f"{man.get('name', 'Mod pack')} {man.get('version', '')}".strip()]

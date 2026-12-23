@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.84.4. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.85.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -558,3 +558,5 @@ Naprawdę otwarte:
 - Staw i wodospad: wszystkie ściany ułożone jak w grze (28/28, 4/4, 32/32).
 - Obiekty stawiane przez program: pola węzła zgodne z większością węzłów gry tego rodzaju.
 - Otwarte z grupy 1: światło ziemi i minimapa po zmianie pory roku, animacje map, nowe potwory i przedmioty, filtr pomniejszonych kopii, dwa nieznane oznaczenia.
+- (3.85.0) Grupa 2: podgląd paczki mówi, gdzie spojrzeć w grze (mapy z nazwami, numery potworów/przedmiotów, co zależy od serwera) i ostrzega, gdy launcher przywrócił oryginalne pliki. Zdejmowanie paczki i kopie plików gry były już wcześniej.
+- Grupa 1, reszta: światło ziemi 32-bit zostaje (119 map gry ma dokładnie taki nagłówek); nowy potwór/przedmiot powstaje jako kopia istniejącego wpisu, więc ma wszystkie linie; animacje map – zapis sprawdzony na wszystkich 95 oryginalnych.

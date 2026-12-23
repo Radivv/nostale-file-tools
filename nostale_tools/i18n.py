@@ -13746,6 +13746,65 @@ PL.update({'The two sides of a sign lie a hair apart, so each is drawn from its 
                                                                                  'strony'})
 MSG_PL.update({})
 
+PL.update({'A pack tells where to look in the game after it is on': 'Paczka podpowiada, gdzie spojrzeć w grze po jej '
+                                                          'nałożeniu',
+ 'Also changed': 'Zmienione też',
+ 'In the game, look here': 'W grze sprawdź tutaj',
+ 'Maps to walk to': 'Mapy, na które trzeba wejść',
+ 'Strength, drops, shops, quests and where monsters stand come from the server: they only change in the game when the server has the same data.': 'Siła, '
+                                                                                                                                                  'drop, '
+                                                                                                                                                  'sklepy, '
+                                                                                                                                                  'questy '
+                                                                                                                                                  'i '
+                                                                                                                                                  'miejsca '
+                                                                                                                                                  'potworów '
+                                                                                                                                                  'pochodzą '
+                                                                                                                                                  'z '
+                                                                                                                                                  'serwera: '
+                                                                                                                                                  'w '
+                                                                                                                                                  'grze '
+                                                                                                                                                  'zmienią '
+                                                                                                                                                  'się '
+                                                                                                                                                  'dopiero, '
+                                                                                                                                                  'gdy '
+                                                                                                                                                  'serwer '
+                                                                                                                                                  'ma '
+                                                                                                                                                  'te '
+                                                                                                                                                  'same '
+                                                                                                                                                  'dane.',
+ 'pictures of items, monsters or players': 'obrazki przedmiotów, potworów albo graczy',
+ 'sounds': 'dźwięki',
+ 'texts': 'teksty'})
+MSG_PL.update({})
+
+PL.update({'A pack warns when the launcher has put the original files back': 'Paczka ostrzega, gdy launcher przywrócił '
+                                                                   'oryginalne pliki',
+ 'This pack was put on, but most of it is no longer in the files. The launcher of the game has probably put the original files back - put the pack on again.': 'Ta '
+                                                                                                                                                               'paczka '
+                                                                                                                                                               'była '
+                                                                                                                                                               'nałożona, '
+                                                                                                                                                               'ale '
+                                                                                                                                                               'większości '
+                                                                                                                                                               'jej '
+                                                                                                                                                               'zmian '
+                                                                                                                                                               'nie '
+                                                                                                                                                               'ma '
+                                                                                                                                                               'już '
+                                                                                                                                                               'w '
+                                                                                                                                                               'plikach. '
+                                                                                                                                                               'Launcher '
+                                                                                                                                                               'gry '
+                                                                                                                                                               'prawdopodobnie '
+                                                                                                                                                               'przywrócił '
+                                                                                                                                                               'oryginalne '
+                                                                                                                                                               'pliki '
+                                                                                                                                                               '- '
+                                                                                                                                                               'nałóż '
+                                                                                                                                                               'paczkę '
+                                                                                                                                                               'jeszcze '
+                                                                                                                                                               'raz.'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

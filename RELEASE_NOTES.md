@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.85.0 (where to look in the game):
+
+- "Look at a pack before applying it" now says where to look in the game: the maps by name, the numbers of monsters and items, and what only changes when the server has the same data.
+- The same window warns when a pack that was put on is no longer in the files (the launcher of the game repaired them).
+
 New in 3.84.4 (sign sides apart):
 
 - The front and the back of a sign no longer lie in exactly the same place.

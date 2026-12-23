@@ -461,11 +461,25 @@ class AppMixin:
             self.button(win.bar, "Apply", go, None, "Accent.TButton").pack(side="right", padx=8)
         pics = modpack.picture_list(path)
         info = self.pack_warnings(man)
+        try:
+            look = self.pack_in_game(path)
+        except Exception:  # noqa: BLE001
+            look = []
+        on = next((r for r in self.packs_installed() if r.get("name", "").lower() == man.get("name", "").lower()), None)
+        try:
+            same, total = modpack.still_on(path, root) if on else (0, 0)
+        except (OSError, ValueError, KeyError):
+            same, total = 0, 0
+        gone = bool(on and total and same < total * .5)
+        if gone:                                     # it was put on, yet most of it is not in the files any more
+            info += "\n\n⚠ " + T("This pack was put on, but most of it is no longer in the files. The launcher of the game has probably put the original files back - put the pack on again.")
+        if look:
+            info += "\n\n" + T("In the game, look here") + ":\n" + "\n".join("   " + x for x in look)
         tk.Label(win, text=info, bg=G.BG, fg=G.RED if "⚠" in info else G.TEXT, font=(G.UI, 9), justify="left", anchor="w",
                  wraplength=780).pack(side="bottom", fill="x", padx=16, pady=(8, 0))
         if pics:
             self.button(win.bar, "Pictures", lambda: self.show_pack_pictures(pics), None, "Small.TButton").pack(side="left", padx=8)
-        win.preview, win.pictures = rows, pics
+        win.preview, win.pictures, win.look, win.gone = rows, pics, look, gone
         return win
 
     def show_pack_pictures(self, pics):

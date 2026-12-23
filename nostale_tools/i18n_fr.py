@@ -16096,3 +16096,72 @@ UI.update({'The two sides of a sign lie a hair apart, so each is drawn from its 
                                                                                  'cheveu, chacune se dessine '
                                                                                  'de son côté'})
 MSG.update({})
+
+UI.update({'A pack tells where to look in the game after it is on': 'Un pack indique où regarder en jeu',
+ 'Also changed': 'Aussi modifié',
+ 'In the game, look here': 'En jeu, regardez ici',
+ 'Maps to walk to': 'Cartes où aller',
+ 'Strength, drops, shops, quests and where monsters stand come from the server: they only change in the game when the server has the same data.': 'La '
+                                                                                                                                                  'force, '
+                                                                                                                                                  'le '
+                                                                                                                                                  'butin, '
+                                                                                                                                                  'les '
+                                                                                                                                                  'boutiques, '
+                                                                                                                                                  'les '
+                                                                                                                                                  'quêtes '
+                                                                                                                                                  'et '
+                                                                                                                                                  'la '
+                                                                                                                                                  'place '
+                                                                                                                                                  'des '
+                                                                                                                                                  'monstres '
+                                                                                                                                                  'viennent '
+                                                                                                                                                  'du '
+                                                                                                                                                  'serveur '
+                                                                                                                                                  ': '
+                                                                                                                                                  'ils '
+                                                                                                                                                  'ne '
+                                                                                                                                                  'changent '
+                                                                                                                                                  'en '
+                                                                                                                                                  'jeu '
+                                                                                                                                                  'que '
+                                                                                                                                                  'si '
+                                                                                                                                                  'le '
+                                                                                                                                                  'serveur '
+                                                                                                                                                  'a '
+                                                                                                                                                  'les '
+                                                                                                                                                  'mêmes '
+                                                                                                                                                  'données.',
+ 'pictures of items, monsters or players': "images d'objets, de monstres ou de joueurs",
+ 'sounds': 'sons',
+ 'texts': 'textes'})
+MSG.update({})
+
+UI.update({'A pack warns when the launcher has put the original files back': 'Un pack avertit quand le lanceur a remis '
+                                                                   "les fichiers d'origine",
+ 'This pack was put on, but most of it is no longer in the files. The launcher of the game has probably put the original files back - put the pack on again.': 'Ce '
+                                                                                                                                                               'pack '
+                                                                                                                                                               'était '
+                                                                                                                                                               'installé, '
+                                                                                                                                                               'mais '
+                                                                                                                                                               "l'essentiel "
+                                                                                                                                                               "n'est "
+                                                                                                                                                               'plus '
+                                                                                                                                                               'dans '
+                                                                                                                                                               'les '
+                                                                                                                                                               'fichiers. '
+                                                                                                                                                               'Le '
+                                                                                                                                                               'lanceur '
+                                                                                                                                                               'du '
+                                                                                                                                                               'jeu '
+                                                                                                                                                               'a '
+                                                                                                                                                               'sans '
+                                                                                                                                                               'doute '
+                                                                                                                                                               'remis '
+                                                                                                                                                               'les '
+                                                                                                                                                               'fichiers '
+                                                                                                                                                               "d'origine "
+                                                                                                                                                               '- '
+                                                                                                                                                               'réinstallez '
+                                                                                                                                                               'le '
+                                                                                                                                                               'pack.'})
+MSG.update({})

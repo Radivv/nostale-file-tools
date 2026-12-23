@@ -659,6 +659,24 @@ def preview(pack_path: str, game_root: str, limit: int = 5000) -> list[tuple[str
     return rows
 
 
+def still_on(pack_path: str, game_root: str) -> tuple[int, int]:
+    """(how many of the pack's pictures, maps and models are in the files of this client as the pack has them, of how many).
+    After the launcher of the game has repaired the client, few or none are."""
+    on = total = 0
+    with zipfile.ZipFile(pack_path) as z:
+        manifest = check(json.loads(z.read("manifest.json")))
+        for rel, entry in manifest["files"].items():
+            if entry["kind"] != "binary":
+                continue
+            path = safe_path(game_root, rel)
+            now = {e.id: e for e in zlibnos.read_archive(path)[1]} if os.path.isfile(path) else {}
+            for i in entry["ids"]:
+                total += 1
+                e = now.get(i[0])
+                on += bool(e is not None and e.data() == z.read(f"bin/{rel}/{i[0]}"))
+    return on, total
+
+
 def keep_only(pack_path: str, out_path: str, what: str = "texts") -> dict:
     """A smaller pack from a pack: "texts" keeps only the language files (for translators), "data" only the
     .dat records, "graphics" only pictures, maps and models."""

@@ -15025,3 +15025,69 @@ UI.update({'The two sides of a sign lie a hair apart, so each is drawn from its 
                                                                                  'auseinander, jede wird von '
                                                                                  'ihrer Seite gezeichnet'})
 MSG.update({})
+
+UI.update({'A pack tells where to look in the game after it is on': 'Ein Paket sagt, wo man im Spiel nachsehen soll',
+ 'Also changed': 'Auch geändert',
+ 'In the game, look here': 'Im Spiel hier nachsehen',
+ 'Maps to walk to': 'Karten, zu denen du gehen solltest',
+ 'Strength, drops, shops, quests and where monsters stand come from the server: they only change in the game when the server has the same data.': 'Stärke, '
+                                                                                                                                                  'Beute, '
+                                                                                                                                                  'Läden, '
+                                                                                                                                                  'Quests '
+                                                                                                                                                  'und '
+                                                                                                                                                  'Standorte '
+                                                                                                                                                  'der '
+                                                                                                                                                  'Monster '
+                                                                                                                                                  'kommen '
+                                                                                                                                                  'vom '
+                                                                                                                                                  'Server: '
+                                                                                                                                                  'im '
+                                                                                                                                                  'Spiel '
+                                                                                                                                                  'ändern '
+                                                                                                                                                  'sie '
+                                                                                                                                                  'sich '
+                                                                                                                                                  'erst, '
+                                                                                                                                                  'wenn '
+                                                                                                                                                  'der '
+                                                                                                                                                  'Server '
+                                                                                                                                                  'dieselben '
+                                                                                                                                                  'Daten '
+                                                                                                                                                  'hat.',
+ 'pictures of items, monsters or players': 'Bilder von Gegenständen, Monstern oder Spielern',
+ 'sounds': 'Töne',
+ 'texts': 'Texte'})
+MSG.update({})
+
+UI.update({'A pack warns when the launcher has put the original files back': 'Ein Paket warnt, wenn der Launcher die '
+                                                                   'Originaldateien zurückgelegt hat',
+ 'This pack was put on, but most of it is no longer in the files. The launcher of the game has probably put the original files back - put the pack on again.': 'Dieses '
+                                                                                                                                                               'Paket '
+                                                                                                                                                               'war '
+                                                                                                                                                               'aufgespielt, '
+                                                                                                                                                               'aber '
+                                                                                                                                                               'das '
+                                                                                                                                                               'meiste '
+                                                                                                                                                               'davon '
+                                                                                                                                                               'ist '
+                                                                                                                                                               'nicht '
+                                                                                                                                                               'mehr '
+                                                                                                                                                               'in '
+                                                                                                                                                               'den '
+                                                                                                                                                               'Dateien. '
+                                                                                                                                                               'Der '
+                                                                                                                                                               'Launcher '
+                                                                                                                                                               'des '
+                                                                                                                                                               'Spiels '
+                                                                                                                                                               'hat '
+                                                                                                                                                               'wohl '
+                                                                                                                                                               'die '
+                                                                                                                                                               'Originaldateien '
+                                                                                                                                                               'zurückgelegt '
+                                                                                                                                                               '- '
+                                                                                                                                                               'spiele '
+                                                                                                                                                               'das '
+                                                                                                                                                               'Paket '
+                                                                                                                                                               'noch '
+                                                                                                                                                               'einmal '
+                                                                                                                                                               'auf.'})
+MSG.update({})
