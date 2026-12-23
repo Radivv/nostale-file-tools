@@ -67,7 +67,9 @@ class WaterMixin:
         if not free:
             raise ValueError(T("There are no free model numbers."))
         key = free[0]
-        data = modelmake.build(mesh, {"water": texture})
+        img = self.model_texture(texture) if see >= 255 else None
+        soft = see < 255 or bool(img and img[0] and min(img[2][3::4]) < 215)
+        data = modelmake.build(mesh, {"water": texture}, soft)
         self.big_put(self.geometry_file(key), {key: data}, f"{words}: model {key}")
         box = self.model_get(key).box
         r = math.dist(box[:3], box[3:]) / 2

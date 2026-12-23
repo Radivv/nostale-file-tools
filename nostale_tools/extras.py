@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.82.3": ["Water, ponds and see-through signs carry the same mark as the game's own see-through things"],
     "3.82.2": ["New pictures for the game get the header most of the game's own pictures have"],
     "3.82.1": ["Own ground gets pictures with the same header as the game's ground"],
     "3.82.0": ['Paint trees, grass or stones along a line with the mouse held down'],

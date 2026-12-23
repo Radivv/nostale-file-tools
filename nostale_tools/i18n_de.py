@@ -14888,3 +14888,16 @@ UI.update({"New pictures for the game get the header most of the game's own pict
                                                                                   'die meisten Bilder des '
                                                                                   'Spiels haben'})
 MSG.update({})
+
+UI.update({"Water, ponds and see-through signs carry the same mark as the game's own see-through things": 'Wasser, '
+                                                                                                'Teiche und '
+                                                                                                'durchsichtige '
+                                                                                                'Schilder '
+                                                                                                'tragen '
+                                                                                                'dasselbe '
+                                                                                                'Zeichen wie '
+                                                                                                'die '
+                                                                                                'durchsichtigen '
+                                                                                                'Dinge des '
+                                                                                                'Spiels'})
+MSG.update({})

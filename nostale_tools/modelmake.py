@@ -171,8 +171,10 @@ def _unit(v) -> tuple[float, float, float]:
     return v[0] / ln, v[1] / ln, v[2] / ln
 
 
-def build(mesh: Mesh, textures: dict[str, int]) -> bytes:
-    """The data of an NStgData entry. textures: {material: texture number, -1 = none}."""
+def build(mesh: Mesh, textures: dict[str, int], soft: bool = False) -> bytes:
+    """The data of an NStgData entry. textures: {material: texture number, -1 = none}. soft: the parts carry the mark
+    the game's own see-through things carry (waterfall, smoke, snow, leaves: 1; counted on its maps, 8 of 10 effects with a
+    half see-through picture have it) - what it switches on is not known, new see-through things follow that majority."""
     flat: dict[tuple, list[float]] = {}            # corners without a normal: the average of the faces around them
     faces = []
     for m, t in mesh.tris:
@@ -225,7 +227,7 @@ def build(mesh: Mesh, textures: dict[str, int]) -> bytes:
         out += struct.pack(f"<H{len(ids)}H", len(ids), *ids)
     out += struct.pack("<H3f4h3f3H", 1, 0, 0, 0, 0, 0, 0, 32767, 1, 1, 1, 0, 0, 0) + struct.pack("<H", len(pieces))
     for g, (m, _) in enumerate(pieces):
-        out += struct.pack("<iBH", textures.get(m, -1), 0, g)
+        out += struct.pack("<iBH", textures.get(m, -1), 1 if soft else 0, g)
     return bytes(out + b"\0\0")
 
 

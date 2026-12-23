@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.82.3 (see-through mark like the game's):
+
+- Counted on the game's maps: the parts of its waterfall, smoke, snow and leaves carry a mark that the program's own water, ponds and see-through signs did not have. They carry it now. This may be why the pond looked solid and bright in the game.
+
 New in 3.82.2 (headers like the game's):
 
 - Counted on the game's own maps: new 32-bit pictures (own models, signs, effects) now get the header most such pictures of the game have; coloured water keeps the header of the sea it is made from. A test guards the headers.

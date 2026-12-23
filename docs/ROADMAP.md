@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.82.2. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.82.3. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -526,5 +526,5 @@ Program miał to już wcześniej (pod innymi nazwami):
 - deszcz – żadna mapa gry nie ma takich obiektów, nie ma czego skopiować.
 
 Naprawdę otwarte:
-- zgodność z grą: wszystko, co program zapisuje (obrazki, modele, ikony, dźwięki), powinno mieć nagłówki takie jak podobne pliki gry – po teście 23.12 poprawiona ziemia i pora roku; przegląd obrazków zrobiony w 3.82.2 (policzone na mapach gry: nowe obrazki 32-bit dostają nagłówek większości, kolorowa woda zachowuje nagłówek morza), pilnuje tego test;
+- zgodność z grą: wszystko, co program zapisuje (obrazki, modele, ikony, dźwięki), powinno mieć nagłówki takie jak podobne pliki gry – po teście 23.12 poprawiona ziemia i pora roku; przegląd obrazków zrobiony w 3.82.2 (policzone na mapach gry: nowe obrazki 32-bit dostają nagłówek większości, kolorowa woda zachowuje nagłówek morza), pilnuje tego test; 3.82.3: części modeli wody, stawów i przezroczystych szyldów mają oznaczenie „1" jak wodospad, dym, śnieg i liście gry (8 na 10 półprzezroczystych efektów gry je ma);
 - test w grze pozostałych narzędzi (wymaga klienta i logowania właściciela).

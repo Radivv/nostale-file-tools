@@ -13618,6 +13618,18 @@ PL.update({"New pictures for the game get the header most of the game's own pict
                                                                                   'gry'})
 MSG_PL.update({})
 
+PL.update({"Water, ponds and see-through signs carry the same mark as the game's own see-through things": 'Woda, stawy '
+                                                                                                'i '
+                                                                                                'przezroczyste '
+                                                                                                'szyldy mają '
+                                                                                                'to samo '
+                                                                                                'oznaczenie '
+                                                                                                'co '
+                                                                                                'przezroczyste '
+                                                                                                'rzeczy '
+                                                                                                'samej gry'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

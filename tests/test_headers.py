@@ -19,3 +19,13 @@ def test_changed_picture_keeps_header():
     old = modelmake.ground_texture_data(64, 64, bytes((1, 2, 3, 255)) * 4096)
     new = zlibnos.encode_image(7, old, 64, 64, bytes((200, 200, 200, 128)) * 4096)
     assert new[:8] == old[:8] and len(new) == len(old)
+
+
+def test_see_through_mark():
+    from nostale_tools import models
+    mesh = modelmake.Mesh()
+    c = lambda x, z: ((x, 0.0, z), (x, z), (0.0, 1.0, 0.0))  # noqa: E731
+    mesh.tris.append(("water", (c(0, 0), c(1, 0), c(0, 1))))
+    for soft in (False, True):
+        m = models.Model(modelmake.build(mesh, {"water": 5}, soft))
+        assert m.objects[0]["parts"] == [(5, 1 if soft else 0, 0)]
