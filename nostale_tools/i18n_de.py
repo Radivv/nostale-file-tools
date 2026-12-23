@@ -14811,3 +14811,12 @@ UI.update({'Fire and lights': 'Feuer und Lichter',
  'The icon file of the game folder (gficon.ico) gets your logo too': 'Die Symboldatei des Spielordners '
                                                                      '(gficon.ico) bekommt dein Logo auch'})
 MSG.update({})
+
+UI.update({'Clear the air': 'Luft leeren',
+ 'Over the whole map, as thick as the game has it. Click again for more.': 'Über der ganzen Karte, so dicht '
+                                                                           'wie im Spiel. Noch ein Klick '
+                                                                           'gibt mehr.',
+ 'Snow, sparkles and bubbles over the whole map with one click in the 3D map': 'Schnee, Funken und Blasen '
+                                                                               'über der ganzen Karte mit '
+                                                                               'einem Klick in der 3D-Karte'})
+MSG.update({})

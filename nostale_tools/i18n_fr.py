@@ -15875,3 +15875,12 @@ UI.update({'Fire and lights': 'Feu et lumières',
  'The icon file of the game folder (gficon.ico) gets your logo too': "Le fichier d'icône du dossier du jeu "
                                                                      '(gficon.ico) reçoit aussi votre logo'})
 MSG.update({})
+
+UI.update({'Clear the air': "Vider l'air",
+ 'Over the whole map, as thick as the game has it. Click again for more.': 'Sur toute la carte, aussi dense '
+                                                                           'que dans le jeu. Cliquez encore '
+                                                                           'pour en avoir plus.',
+ 'Snow, sparkles and bubbles over the whole map with one click in the 3D map': 'Neige, étincelles et bulles '
+                                                                               'sur toute la carte en un '
+                                                                               'clic dans la carte 3D'})
+MSG.update({})

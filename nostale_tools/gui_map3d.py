@@ -59,7 +59,7 @@ class Map3DMixin:
             moods = {k: T(v[0]) for k, v in maps.MOODS.items()}
             who = [[c << 16, T(sprites.CLASSES[c])] for c in sprites.CLASSES] + \
                   [[(c | 128) << 16, T(sprites.CLASSES[c]) + " · 2"] for c in sprites.CLASSES]
-            boot = json.dumps({"words": words, "moods": moods, "who": who, "sky": [[k, T(k)] for k in ("camp fire", *sky.SPOT)]}, ensure_ascii=False).replace("<", "\\u003c")
+            boot = json.dumps({"words": words, "moods": moods, "who": who, "sky": [[k, T(k)] for k in ("camp fire", *sky.SPOT)], "air": [[k, T(k)] for k in sky.AIR]}, ensure_ascii=False).replace("<", "\\u003c")
             return "text/html; charset=utf-8", PAGE.replace("/*BOOT*/null", boot).encode()
         if name == "scene":
             return JSON, json.dumps(self._on_main(self.m3_scene), ensure_ascii=False).encode()
@@ -465,6 +465,10 @@ class Map3DMixin:
             else:
                 raise ValueError("nothing to do")
             return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}))
+        if op == "air":
+            kind = str(d.get("kind") or "")
+            n = self.sky_fill(kind) if kind in sky.AIR else sum(self.sky_clear(k) for k in sky.AIR)
+            return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}), air=n)
         if op == "set_keep":
             self.set_keep(sel, str(d.get("name") or ""))
             return self.m3_state()

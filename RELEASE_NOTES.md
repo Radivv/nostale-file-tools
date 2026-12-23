@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.78.0 (snow with a click):
+
+- 3D map, "Fire and lights": **+ snow, + sparkles, + bubbles** cover the whole map as thick as the game has it; another click adds more in other places; "Clear the air" takes them away. One "Undo" takes a whole fall back.
+
 New in 3.77.0 (fire with a click):
 
 - In the 3D map, under "Add": **Fire and lights** - pick camp fire, fire, blue fire, smoke, a glow or a light and click where it should stand.

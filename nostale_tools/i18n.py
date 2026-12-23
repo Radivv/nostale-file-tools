@@ -13549,6 +13549,15 @@ PL.update({'Fire and lights': 'Ogień i światła',
                                                                      'też dostaje Twoje logo'})
 MSG_PL.update({})
 
+PL.update({'Clear the air': 'Wyczyść powietrze',
+ 'Over the whole map, as thick as the game has it. Click again for more.': 'Nad całą mapą, tak gęsto jak w '
+                                                                           'grze. Kliknij jeszcze raz, żeby '
+                                                                           'było więcej.',
+ 'Snow, sparkles and bubbles over the whole map with one click in the 3D map': 'Śnieg, iskierki i bąbelki '
+                                                                               'nad całą mapą jednym '
+                                                                               'kliknięciem w mapie 3D'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

@@ -72,7 +72,7 @@ class SkyMixin:
         n = min(6000, round((x1 - x0) * (z1 - z0) * per * percent / 100))
         if n < 1:
             raise ValueError(T("Check the numbers in the form."))
-        rnd, sc = random.Random(f"{self.mp_id} {kind}"), self.mp_scene
+        rnd, sc = random.Random(f"{self.mp_id} {kind} {self.sky_count(kind)}"), self.mp_scene   # more of it falls elsewhere
         surface = self.ground_surface(False)
         cache = {}
         self._map_push_undo()
