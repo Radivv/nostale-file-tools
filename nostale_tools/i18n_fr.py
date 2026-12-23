@@ -16068,3 +16068,25 @@ UI.update({"Smaller copies of ground pictures keep their colour under see-throug
                                                                                                   'dans le '
                                                                                                   'jeu'})
 MSG.update({})
+
+UI.update({'Signs: the back side is built the way the game builds faces (it could show the picture twice, mirrored)': 'Panneaux '
+                                                                                                            ': '
+                                                                                                            'le '
+                                                                                                            'dos '
+                                                                                                            'est '
+                                                                                                            'construit '
+                                                                                                            'comme '
+                                                                                                            'le '
+                                                                                                            'jeu '
+                                                                                                            'construit '
+                                                                                                            'ses '
+                                                                                                            'faces '
+                                                                                                            '(il '
+                                                                                                            'pouvait '
+                                                                                                            'montrer '
+                                                                                                            "l'image "
+                                                                                                            'deux '
+                                                                                                            'fois, '
+                                                                                                            'en '
+                                                                                                            'miroir)'})
+MSG.update({})

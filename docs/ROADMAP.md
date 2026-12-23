@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.84.2. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.84.3. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -540,3 +540,14 @@ Naprawdę otwarte:
 7. ✅ Zapis i odczyt na prawdziwych plikach: 84 z 84 archiwów wraca bajt w bajt (72 skompresowane, 12 tekstowych; 2 listy pozycji program celowo zostawia); 2593 z 2681 sprawdzonych obrazków wraca identycznie, pozostałe 88 różni się tylko pomniejszonymi kopiami, które program liczy sam (pierwszy poziom identyczny). Skrypt: tools/roundtrip_real.py.
 8. ✅ Szybkość zmierzona na prawdziwych plikach: baza 3,3 s, mapa 2D do 0,3 s, dane mapy 3D do 0,2 s i modele do 0,6 s nawet dla map z 23 tys. obiektów, zapis 0,7 s – nic do przyspieszania.
 9. ✅ (3.84.2) Pomniejszone kopie obrazków: porównane z kopiami gry obok siebie – gra trzyma kolor (trawę) także pod całkiem przezroczystymi miejscami warstw ziemi, program wpisywał tam czerń. Poprawione; reszta różnicy to inny filtr gry (dla obrazków 16-bit zgodny z dwuliniowym).
+10. ✅ (3.84.3) Kierunek ścian modeli: w grze 365 482 z 365 867 ścian ma narożniki ułożone zgodnie z kierunkiem, w który ściana patrzy; tył szyldu i połowa ścian nóg były ułożone odwrotnie – poprawione, pilnuje test.
+
+## Roadmapa z 23.12 wieczór (po teście w grze)
+
+1. Zgodność z grą: modele (zrobione: kierunek ścian; otwarte: czy wczytany model OBJ nie wychodzi w lustrze), światło ziemi i minimapa po zmianie pory roku, wszystkie pola obiektów stawianych na mapie, animacje map, nowe potwory i przedmioty, filtr pomniejszonych kopii, dwa nieznane oznaczenia.
+2. Test w grze bez ryzyka: klient testowy (osobna kopia folderu gry z paczką), cofnięcie jednym przyciskiem, lista „na co spojrzeć w grze", porównanie zrzutu z gry z podglądem, wykrywanie cofnięcia plików przez launcher.
+3. Strona serwera: zgodność numerów klient–serwer, gotowe dane dla serwera do wszystkiego, co edytor dodaje, lista „zadziała dopiero po zmianie na serwerze".
+4. Podgląd bliżej gry: kamera jak w grze domyślnie, mgła i kolory wg zrzutów, potwory i NPC na mapie 3D, przełącznik dzień/noc, ostrzeżenia.
+5. Pliki jeszcze nierozumiane: trzy małe pliki danych, ziemia jednej specjalnej mapy, obrazki okien w wersjach językowych, nazwa okna gry.
+6. Pewność na PC właściciela: uruchomienie exe i przejście okien (za zgodą), zapis odporny na przerwanie, dziennik błędów, sprawdzanie nowej wersji.
+7. Dla innych: poradnik „od zera do zmiany widocznej w grze", film, galeria paczek-przykładów.

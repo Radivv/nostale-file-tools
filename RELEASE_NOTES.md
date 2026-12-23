@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.84.3 (faces turn like the game's):
+
+- Counted on the game's models: the corners of nearly every face run the way the face looks. The back of a sign and half the faces of its legs ran the other way - in the game the back could be drawn towards the front, the picture twice and mirrored. Built the game's way now; a test guards it.
+
 New in 3.84.2 (smaller copies like the game's):
 
 - Put side by side with the game's own smaller copies: the game keeps the colour (grass) under the fully see-through parts of its ground layers, the program wrote black there. From far away that could show as dark patches. Now the colour stays.

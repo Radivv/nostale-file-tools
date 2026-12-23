@@ -13721,6 +13721,25 @@ PL.update({"Smaller copies of ground pictures keep their colour under see-throug
                                                                                                   'grze'})
 MSG_PL.update({})
 
+PL.update({'Signs: the back side is built the way the game builds faces (it could show the picture twice, mirrored)': 'Szyldy: '
+                                                                                                            'tylna '
+                                                                                                            'strona '
+                                                                                                            'jest '
+                                                                                                            'zbudowana '
+                                                                                                            'tak, '
+                                                                                                            'jak '
+                                                                                                            'gra '
+                                                                                                            'buduje '
+                                                                                                            'ściany '
+                                                                                                            '(mogła '
+                                                                                                            'pokazywać '
+                                                                                                            'obrazek '
+                                                                                                            'dwa '
+                                                                                                            'razy, '
+                                                                                                            'w '
+                                                                                                            'lustrze)'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

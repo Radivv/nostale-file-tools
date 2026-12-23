@@ -14998,3 +14998,24 @@ UI.update({"Smaller copies of ground pictures keep their colour under see-throug
                                                                                                   'wie im '
                                                                                                   'Spiel'})
 MSG.update({})
+
+UI.update({'Signs: the back side is built the way the game builds faces (it could show the picture twice, mirrored)': 'Schilder: '
+                                                                                                            'die '
+                                                                                                            'Rückseite '
+                                                                                                            'ist '
+                                                                                                            'so '
+                                                                                                            'gebaut '
+                                                                                                            'wie '
+                                                                                                            'die '
+                                                                                                            'Flächen '
+                                                                                                            'des '
+                                                                                                            'Spiels '
+                                                                                                            '(sie '
+                                                                                                            'konnte '
+                                                                                                            'das '
+                                                                                                            'Bild '
+                                                                                                            'doppelt '
+                                                                                                            'und '
+                                                                                                            'gespiegelt '
+                                                                                                            'zeigen)'})
+MSG.update({})

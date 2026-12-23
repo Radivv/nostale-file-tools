@@ -45,3 +45,20 @@ def test_smaller_copies_keep_colour_under_see_through():
     assert zlibnos.half(4, 4, px)[2] == bytes((90, 180, 40, 0)) * 4
     mixed = bytes((200, 0, 0, 255)) + bytes((0, 0, 0, 0)) * 3
     assert zlibnos.half(2, 2, mixed)[2] == bytes((200, 0, 0, 63))   # a solid pixel still decides the colour
+
+
+def test_faces_turn_like_the_game():
+    """The corners of every face run so that their turn follows the normal - as in 365,482 of 365,867 faces of the game."""
+    import struct
+    from nostale_tools import models, sky
+    for mesh in (sky.sign_mesh(4, 2, 1.5), sky.post_mesh(4, 1.5)):
+        d = modelmake.build(mesh, {"water": 1})
+        m = models.Model(d)
+        n = len(m.pos)
+        nor = [struct.unpack_from("<3b", d, 0x36 + n * 16 + i * 3) for i in range(n)]
+        for g in m.groups:
+            for i in range(0, len(g) - 2, 3):
+                a, b, c = m.pos[g[i]], m.pos[g[i + 1]], m.pos[g[i + 2]]
+                u, v = [b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]
+                cr = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+                assert sum(cr[k] * nor[g[i]][k] for k in range(3)) > 0
