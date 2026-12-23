@@ -15889,3 +15889,8 @@ UI.update({'Another season no longer leaves black patches on the ground in the g
                                                                             'de taches noires au sol dans le '
                                                                             'jeu'})
 MSG.update({})
+
+UI.update({'A softer night for maps: moonlit, brighter and less blue': 'Une nuit plus douce pour les cartes : clair de '
+                                                             'lune, plus claire et moins bleue',
+ 'Moonlit night (brighter, less blue)': 'Nuit au clair de lune (plus claire, moins bleue)'})
+MSG.update({})

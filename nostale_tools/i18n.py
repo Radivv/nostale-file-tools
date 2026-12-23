@@ -13562,6 +13562,11 @@ PL.update({'Another season no longer leaves black patches on the ground in the g
                                                                             'w grze czarnych plam na ziemi'})
 MSG_PL.update({})
 
+PL.update({'A softer night for maps: moonlit, brighter and less blue': 'Łagodniejsza noc dla map: przy księżycu, '
+                                                             'jaśniejsza i mniej niebieska',
+ 'Moonlit night (brighter, less blue)': 'Noc przy księżycu (jaśniejsza, mniej niebieska)'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

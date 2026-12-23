@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.78.2 (moonlit night):
+
+- New light for maps: **Moonlit night**. The plain night came out very blue in the game; the light of the 3D preview was compared with a picture from the game and matches it.
+
 New in 3.78.1 (season fix from the first test in the game):
 
 - First test in the running game: the changed map shows up as saved. One fault found there and fixed: after a change of season the layers of the ground came out black in the game. The repainted pictures now keep the header of the game's own picture (kind of colours, smaller copies, see-through flag).
