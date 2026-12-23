@@ -50,7 +50,7 @@ WORDS = {
     "under": "Block the cells under it", "blocked": "Blocked cells", "portals": "Portals",
     "newportal": "New portal", "gate1": "Click where the portal should stand. Esc stops.", "gate2": "Now pick the map it leads to.",
     "gate3": "Click where the other end should stand. Esc stops.", "both": "And one back", "mapfind": "Map: name or number",
-    "gatedone": "The portal is there. Walk through it to try it.", "gomap": "Go to another map", "help": "Help", "same": "Select all of this model", "family": "Whole tree", "around": "With what belongs to it", "plant": "Plant more of it", "planthint": "Click where they should stand (Several at once: how many). Esc stops.", "focus": "Go there", "sky": "Fire and lights", "skyhint": "Click where it should stand. Esc stops.", "airhint": "Over the whole map, as thick as the game has it. Click again for more.", "airoff": "Clear the air", "signpic": "Sign with your picture…",
+    "gatedone": "The portal is there. Walk through it to try it.", "gomap": "Go to another map", "help": "Help", "same": "Select all of this model", "family": "Whole tree", "around": "With what belongs to it", "plant": "Plant more of it", "planthint": "Click where they should stand, or hold the button and paint a line of them (Several at once: how many). Esc stops.", "focus": "Go there", "sky": "Fire and lights", "skyhint": "Click where it should stand. Esc stops.", "airhint": "Over the whole map, as thick as the game has it. Click again for more.", "airoff": "Clear the air", "signpic": "Sign with your picture…",
     "h1": "Left click: select. Ctrl + click: several. Ctrl + drag: select with a box.",
     "h2": "Drag an object: move it. Shift + drag: up and down.",
     "h3": "Drag the ground: move the view. Right drag: turn the view. Wheel: closer.",
@@ -245,7 +245,7 @@ const l=el('label',d,{className:'c'});el('input',l,{type:'checkbox',checked:!!ma
 function scatter(p,size=1){const pts=[],R=many.r,on=cells&&!blocked(Math.floor(p[0]*2),Math.floor(p[2]*2));for(let i=0;i<many.n;i++){let best=null,bd=-1;for(let c=0;c<12;c++){const a=Math.random()*6.2832,q=Math.sqrt(Math.random())*R,t=[p[0]+Math.cos(a)*q,p[2]+Math.sin(a)*q],d=pts.length?Math.min(...pts.map(o=>Math.hypot(o[0]-t[0],o[2]-t[1]))):9;if(on&&blocked(Math.floor(t[0]*2),Math.floor(t[1]*2)))continue;if(d>bd){bd=d;best=t}}if(!best)continue;
 camera(cv.width,cv.height);const s=xf(MVP,[best[0],p[1],best[1]]);let y=p[1],x=best[0],z=best[1];if(s[3]>0&&Math.abs(s[0])<1&&Math.abs(s[1])<1){const h=groundAt((s[0]+1)/2*cv.clientWidth,(1-s[1])/2*cv.clientHeight);if(h&&Math.hypot(h[0]-x,h[2]-z)<6)[x,y,z]=h}
 pts.push([x,y,z,many.turn?Math.random()*360:0,size*(1+(Math.random()*2-1)*many.size/100)])}return pts}
-const plantAt=p=>op({op:'plant',spots:(many.n>1?scatter(p):[[p[0],p[1],p[2],many.turn?Math.random()*360:0]]).map(q=>q.slice(0,4).map(v=>+v.toFixed(3)))});
+const plantSpots=p=>(many.n>1?scatter(p):[[p[0],p[1],p[2],many.turn?Math.random()*360:0]]).map(q=>q.slice(0,4).map(v=>+v.toFixed(3)));const plantAt=p=>op({op:'plant',spots:plantSpots(p)});
 function scatterModel(p){const pts=scatter(p,ghost.s);return op({op:'scatter',ids:[],model:placing,items:pts.map(q=>q.map(v=>+v.toFixed(3)))})}
 /* ---- putting monsters and NPCs on the map ---- */
 let being=null,mpick=null,findT=0,howMany=1,asNpc=0,findText='';
@@ -336,7 +336,7 @@ cv.addEventListener('pointerdown',e=>{if(!S)return;cv.focus();cv.setPointerCaptu
 if(e.button===2){drag={t:'turn',x,y};return}if(e.button===1){e.preventDefault();if(!walk)drag={t:'pan',x,y,h:cam.t[1]};return}
 if(walk){if(play)play.target=null;const p=groundAt(x,y);if(p)walkTo(p[0],p[2]);return}
 if(putting){const p=groundAt(x,y);if(p)putAt(p);return}if(rowing){const p=groundAt(x,y);if(p)rowAt(p);return}
-if(planting&&sel.size){const p=groundAt(x,y);if(p)plantAt(p);return}
+if(planting&&sel.size){const p=groundAt(x,y);if(p){const sp=plantSpots(p);drag={t:'plant',x,y,last:p,spots:sp};$('pos').textContent='× '+sp.length}return}
 if(gate&&gate.step!==2){const p=groundAt(x,y);if(p)gateAt(p);return}
 if(being){const p=groundAt(x,y);if(p)op({op:'mark_new',ids:[],vnum:being[0],npc:asNpc,count:asNpc?1:howMany,x:Math.floor(p[0]*2),y:Math.floor(p[2]*2)}).then(j=>j&&j.placed&&toast(being?being[1]+' × '+j.placed:''));return}
 if(mpick)pickMark(null);
@@ -346,7 +346,7 @@ if(brush){drag={t:'paint',mode:brush.mode,r:brush.r,seen:new Set(),pts:[]};dab(x
 const h=pickAt(x,y),o=O.get(h.id),thing=o&&(S.shapes[o.m]!=='flat'||opt.pickground);
 if(e.ctrlKey||e.metaKey){drag={t:'box',x,y,hit:thing?o.id:0};return}
 if(thing){if(!sel.has(o.id))select([o.id]);drag={t:'move',x,y,h:h.at[1],from:h.at,start:[...sel].map(i=>[i,[...O.get(i).p]]),up:e.shiftKey,d:[0,0,0]}}else drag={t:'pan',x,y,h:h.at?h.at[1]:0,click:true}});
-cv.addEventListener('pointermove',e=>{if(!S)return;const[x,y]=at(e);if(drag&&drag.t==='paint'){if(!moveT)moveT=requestAnimationFrame(()=>{moveT=0;if(drag&&drag.t==='paint')dab(x,y)});return}
+cv.addEventListener('pointermove',e=>{if(!S)return;const[x,y]=at(e);if(drag&&drag.t==='plant'){const p=groundAt(x,y),g=drag,step=many.n>1?many.r*1.3:Math.max(1.2,many.r*.35);if(p&&Math.hypot(p[0]-g.last[0],p[2]-g.last[2])>=step&&g.spots.length<200){g.last=p;g.spots.push(...plantSpots(p).slice(0,200-g.spots.length));$('pos').textContent='× '+g.spots.length}return}if(drag&&drag.t==='paint'){if(!moveT)moveT=requestAnimationFrame(()=>{moveT=0;if(drag&&drag.t==='paint')dab(x,y)});return}
 if(!drag){if(putting&&!moveT)moveT=requestAnimationFrame(()=>{moveT=0;if(putting)setGhost(groundAt(x,y))});if(placing!==null&&!moveT){moveT=requestAnimationFrame(()=>{moveT=0;if(placing===null)return;const h=pickAt(x,y);if(h.at&&ghost){ghost.p=opt.snap?[Math.round(h.at[0]*2)/2,h.at[1],Math.round(h.at[2]*2)/2]:h.at;dirtyModel(ghost.m)}})}
 camera(cv.width,cv.height);const p=onPlane(x,y,cam.t[1]);$('pos').textContent=p?`${Math.floor(p[0]*2)}, ${Math.floor(p[2]*2)}`:'';return}
 const dx=x-drag.x,dy=y-drag.y;if(drag.t==='turn'){cam.y-=dx*.006;cam.x=Math.min(1.5707,Math.max(.05,cam.x+dy*.006));drag.x=x;drag.y=y}
@@ -355,7 +355,7 @@ else if(drag.t==='move'){if(!drag.on&&Math.abs(dx)+Math.abs(dy)<4)return;drag.on
 if(opt.snap){const p=drag.start[0][1];d=drag.up?[0,Math.round(d[1]*4)/4,0]:[Math.round((p[0]+d[0])*2)/2-p[0],0,Math.round((p[2]+d[2])*2)/2-p[2]]}drag.d=d;for(const[i,p]of drag.start){const o=O.get(i);if(o){o.p=V.add(p,d);dirtyModel(o.m)}}panel()}
 else if(drag.t==='box'){const b=$('box').style;b.display='block';b.left=Math.min(x,drag.x)+'px';b.top=Math.min(y,drag.y)+'px';b.width=Math.abs(dx)+'px';b.height=Math.abs(dy)+'px'}need=true});let moveT=0;
 cv.addEventListener('pointerup',e=>{const g=drag;drag=null;$('box').style.display='none';if(!g)return;const[x,y]=at(e);
-if(g.t==='paint'&&g.mode.startsWith('g_')){sendShape(g,false);return}
+if(g.t==='plant'){op({op:'plant',spots:g.spots});return}if(g.t==='paint'&&g.mode.startsWith('g_')){sendShape(g,false);return}
 if(g.t==='paint'&&g.mode==='p_paint'){sendPaint(g);return}
 if(g.t==='paint'&&g.mode.startsWith('l_')){if(g.pts.length)op({op:'shade',ids:[],mode:g.mode.slice(2),r:g.r,pts:g.pts});return}
 if(g.t==='paint'){if(g.pts.length)op({op:'cells',mode:g.mode,r:g.r,pts:g.pts});return}

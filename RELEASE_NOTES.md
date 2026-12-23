@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.82.0 (object brush):
+
+- 3D map, "Plant more of it": hold the mouse button and move - the selected objects are planted along the line (with "Several at once" as loose groups). The count shows in the corner; one "Undo" takes the whole stroke back.
+
 New in 3.81.0 (sign with a click):
 
 - 3D map, "Fire and lights": **Sign with your picture…** - pick a PNG, GIF or BMP and click where the sign should stand. One "Undo" takes it away.

@@ -14852,3 +14852,28 @@ UI.update({'A sign with your own picture is put up with a click in the 3D map': 
                                                                       'aufgestellt',
  'Sign with your picture…': 'Schild mit eigenem Bild…'})
 MSG.update({})
+
+UI.update({'Click where they should stand, or hold the button and paint a line of them (Several at once: how many). Esc stops.': 'Klicke, '
+                                                                                                                       'wo '
+                                                                                                                       'sie '
+                                                                                                                       'stehen '
+                                                                                                                       'sollen, '
+                                                                                                                       'oder '
+                                                                                                                       'halte '
+                                                                                                                       'die '
+                                                                                                                       'Taste '
+                                                                                                                       'und '
+                                                                                                                       'male '
+                                                                                                                       'eine '
+                                                                                                                       'Linie '
+                                                                                                                       'davon '
+                                                                                                                       '(Mehrere '
+                                                                                                                       'auf '
+                                                                                                                       'einmal: '
+                                                                                                                       'wie '
+                                                                                                                       'viele). '
+                                                                                                                       'Esc '
+                                                                                                                       'beendet.',
+ 'Paint trees, grass or stones along a line with the mouse held down': 'Male Bäume, Gras oder Steine entlang '
+                                                                       'einer Linie mit gedrückter Maustaste'})
+MSG.update({})

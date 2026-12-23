@@ -13586,6 +13586,27 @@ PL.update({'A sign with your own picture is put up with a click in the 3D map': 
  'Sign with your picture…': 'Szyld z własnym obrazkiem…'})
 MSG_PL.update({})
 
+PL.update({'Click where they should stand, or hold the button and paint a line of them (Several at once: how many). Esc stops.': 'Kliknij, '
+                                                                                                                       'gdzie '
+                                                                                                                       'mają '
+                                                                                                                       'stanąć, '
+                                                                                                                       'albo '
+                                                                                                                       'przytrzymaj '
+                                                                                                                       'przycisk '
+                                                                                                                       'i '
+                                                                                                                       'maluj '
+                                                                                                                       'nimi '
+                                                                                                                       'linię '
+                                                                                                                       '(Kilka '
+                                                                                                                       'naraz: '
+                                                                                                                       'ile). '
+                                                                                                                       'Esc '
+                                                                                                                       'kończy.',
+ 'Paint trees, grass or stones along a line with the mouse held down': 'Maluj drzewa, trawę albo kamienie '
+                                                                       'wzdłuż linii, trzymając przycisk '
+                                                                       'myszy'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
