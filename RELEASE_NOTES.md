@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.82.1 (ground pictures like the game's):
+
+- Pictures of an own ground are written like the game's ground pictures (32 bit, 8 smaller copies, no see-through flag).
+- A season made with an older version is made again instead of reusing its pictures, so the black patches go away when the season is set once more.
+
 New in 3.82.0 (object brush):
 
 - 3D map, "Plant more of it": hold the mouse button and move - the selected objects are planted along the line (with "Several at once" as loose groups). The count shows in the corner; one "Undo" takes the whole stroke back.

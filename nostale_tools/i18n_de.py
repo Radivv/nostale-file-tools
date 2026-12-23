@@ -14877,3 +14877,8 @@ UI.update({'Click where they should stand, or hold the button and paint a line o
  'Paint trees, grass or stones along a line with the mouse held down': 'Male Bäume, Gras oder Steine entlang '
                                                                        'einer Linie mit gedrückter Maustaste'})
 MSG.update({})
+
+UI.update({"Own ground gets pictures with the same header as the game's ground": 'Eigener Boden bekommt Bilder mit '
+                                                                       'demselben Kopf wie der Boden des '
+                                                                       'Spiels'})
+MSG.update({})

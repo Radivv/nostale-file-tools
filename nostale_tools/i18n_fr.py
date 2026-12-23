@@ -15942,3 +15942,7 @@ UI.update({'Click where they should stand, or hold the button and paint a line o
                                                                        "des pierres le long d'une ligne, "
                                                                        'bouton enfoncé'})
 MSG.update({})
+
+UI.update({"Own ground gets pictures with the same header as the game's ground": 'Le sol créé reçoit des images avec '
+                                                                       'le même en-tête que le sol du jeu'})
+MSG.update({})

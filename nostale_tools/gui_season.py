@@ -65,8 +65,8 @@ class SeasonMixin:
             if share < .1 and not (name == "winter" and t in ground and share >= 0 and self._is_soil(img[2])):
                 continue
             old = have["textures"].get(str(t))
-            if old is not None and self.model_texture(old):
-                tex[t] = old
+            if old is not None and self.model_texture(old) and (self.map_texture(old) or b"")[:8] == (self.map_texture(t) or b"")[:8]:
+                tex[t] = old                                 # a copy with another header is one of an older version: made again
             else:
                 fresh.append((t, img))
         ids = self._free_ids(pics, self.texture_file, len(fresh)) if fresh else []

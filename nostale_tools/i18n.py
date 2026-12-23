@@ -13607,6 +13607,11 @@ PL.update({'Click where they should stand, or hold the button and paint a line o
                                                                        'myszy'})
 MSG_PL.update({})
 
+PL.update({"Own ground gets pictures with the same header as the game's ground": 'Własna ziemia dostaje obrazki z '
+                                                                       'takim samym nagłówkiem jak ziemia '
+                                                                       'gry'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

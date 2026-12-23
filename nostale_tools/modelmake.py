@@ -268,3 +268,11 @@ def texture_data(w: int, h: int, px: bytes) -> bytes:
     data = bytearray(zlibnos.texture(w, h, px, 2))
     data[6] = 1 if min(px[3::4]) < 200 else 0          # set on nearly all pictures of the game with see-through parts
     return bytes(data)
+
+
+def ground_texture_data(w: int, h: int, px: bytes) -> bytes:
+    """A picture for the ground, with the header the game's own ground pictures have: 32 bit, smaller copies down to 2 x 2,
+    no see-through flag (with that flag the game draws the layers of the ground black)."""
+    levels = max(1, min(8, min(w, h).bit_length() - 1))
+    return zlibnos.texture(w, h, px, 2, levels)
+

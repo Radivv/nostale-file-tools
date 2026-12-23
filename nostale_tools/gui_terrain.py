@@ -36,7 +36,7 @@ class TerrainMixin:
             raise ValueError(T("The model archives (NStgData, NStpData) are not in the game folder."))
         ids = dict(zip(kinds, tex))
         for k, t in ids.items():
-            self.big_put(self.texture_file(t), {t: modelmake.texture_data(*modelmake.fitting(*pictures[k]))}, f"texture {t}")
+            self.big_put(self.texture_file(t), {t: (modelmake.texture_data if k == "water" else modelmake.ground_texture_data)(*modelmake.fitting(*pictures[k]))}, f"texture {t}")
         self._map_push_undo()
         sc = self.mp_scene
         if clean:                                            # the ground that was there
