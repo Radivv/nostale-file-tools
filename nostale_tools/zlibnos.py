@@ -422,7 +422,8 @@ def _q4(v: int) -> int:
 
 
 def half(w: int, h: int, rgba: bytes) -> tuple[int, int, bytes]:
-    """The picture at half the size, four pixels averaged into one (colours weighted by how solid they are)."""
+    """The picture at half the size, four pixels averaged into one (colours weighted by how solid they are; where all
+    four are fully see-through the plain colour is kept)."""
     nw, nh = max(1, w // 2), max(1, h // 2)
     out = bytearray(nw * nh * 4)
     for y in range(nh):
@@ -435,6 +436,9 @@ def half(w: int, h: int, rgba: bytes) -> tuple[int, int, bytes]:
             if a:
                 for c in range(3):
                     out[at + c] = sum(rgba[p + c] * rgba[p + 3] for p in quad) // a
+            else:                                    # fully see-through: the colour stays, as in the game's own smaller
+                for c in range(3):                   # copies (the layers of its ground have grass there, not black)
+                    out[at + c] = sum(rgba[p + c] for p in quad) // 4
             out[at + 3] = a // 4
     return nw, nh, bytes(out)
 

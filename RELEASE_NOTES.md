@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.84.2 (smaller copies like the game's):
+
+- Put side by side with the game's own smaller copies: the game keeps the colour (grass) under the fully see-through parts of its ground layers, the program wrote black there. From far away that could show as dark patches. Now the colour stays.
+
 New in 3.84.1 (plain wav):
 
 - A .wav that is not plain 8 or 16 bit was put into the game as it was; now it is turned into a plain one like an .mp3 is.

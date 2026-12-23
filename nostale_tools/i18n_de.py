@@ -14984,3 +14984,17 @@ UI.update({'Unusual .wav files (24 or 32 bit, float) are turned into plain ones 
                                                                                           'das Spiel '
                                                                                           'abspielen kann'})
 MSG.update({})
+
+UI.update({"Smaller copies of ground pictures keep their colour under see-through parts, as the game's do": 'Kleinere '
+                                                                                                  'Kopien '
+                                                                                                  'der '
+                                                                                                  'Bodenbilder '
+                                                                                                  'behalten '
+                                                                                                  'ihre '
+                                                                                                  'Farbe '
+                                                                                                  'unter '
+                                                                                                  'durchsichtigen '
+                                                                                                  'Stellen, '
+                                                                                                  'wie im '
+                                                                                                  'Spiel'})
+MSG.update({})

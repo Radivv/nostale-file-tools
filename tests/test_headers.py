@@ -38,3 +38,10 @@ def test_replaced_picture_keeps_header():
     assert out[:8] == old[:8] and len(out) == len(old) and zlibnos.image(7, out)[2][:4] == bytes((200, 100, 50, 255))
     other = modelmake.texture_data(32, 32, bytes(4096))
     assert zlibnos.like_before(old, other) == other           # another size: nothing to keep
+
+
+def test_smaller_copies_keep_colour_under_see_through():
+    px = bytes((90, 180, 40, 0)) * 16                    # grass colour, fully see-through - as the game's ground layers have it
+    assert zlibnos.half(4, 4, px)[2] == bytes((90, 180, 40, 0)) * 4
+    mixed = bytes((200, 0, 0, 255)) + bytes((0, 0, 0, 0)) * 3
+    assert zlibnos.half(2, 2, mixed)[2] == bytes((200, 0, 0, 63))   # a solid pixel still decides the colour

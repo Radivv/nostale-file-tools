@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.84.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.84.2. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -539,3 +539,4 @@ Naprawdę otwarte:
 6. ✅ (3.79.0) Podgląd 3D sam włącza światło mapy; światło porównane ze zrzutem z gry i zgodne.
 7. ✅ Zapis i odczyt na prawdziwych plikach: 84 z 84 archiwów wraca bajt w bajt (72 skompresowane, 12 tekstowych; 2 listy pozycji program celowo zostawia); 2593 z 2681 sprawdzonych obrazków wraca identycznie, pozostałe 88 różni się tylko pomniejszonymi kopiami, które program liczy sam (pierwszy poziom identyczny). Skrypt: tools/roundtrip_real.py.
 8. ✅ Szybkość zmierzona na prawdziwych plikach: baza 3,3 s, mapa 2D do 0,3 s, dane mapy 3D do 0,2 s i modele do 0,6 s nawet dla map z 23 tys. obiektów, zapis 0,7 s – nic do przyspieszania.
+9. ✅ (3.84.2) Pomniejszone kopie obrazków: porównane z kopiami gry obok siebie – gra trzyma kolor (trawę) także pod całkiem przezroczystymi miejscami warstw ziemi, program wpisywał tam czerń. Poprawione; reszta różnicy to inny filtr gry (dla obrazków 16-bit zgodny z dwuliniowym).

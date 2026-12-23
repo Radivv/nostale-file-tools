@@ -13709,6 +13709,18 @@ PL.update({'Unusual .wav files (24 or 32 bit, float) are turned into plain ones 
                                                                                           'odtworzy'})
 MSG_PL.update({})
 
+PL.update({"Smaller copies of ground pictures keep their colour under see-through parts, as the game's do": 'Pomniejszone '
+                                                                                                  'kopie '
+                                                                                                  'obrazków '
+                                                                                                  'ziemi '
+                                                                                                  'zachowują '
+                                                                                                  'kolor pod '
+                                                                                                  'przezroczystymi '
+                                                                                                  'miejscami, '
+                                                                                                  'tak jak w '
+                                                                                                  'grze'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 
