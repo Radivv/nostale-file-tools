@@ -15091,3 +15091,17 @@ UI.update({'A pack warns when the launcher has put the original files back': 'Ei
                                                                                                                                                                'einmal '
                                                                                                                                                                'auf.'})
 MSG.update({})
+
+UI.update({'A folder for the server files': 'Ein Ordner für die Serverdateien',
+ 'A pack can write out what the server has to know as well': 'Ein Paket kann ausgeben, was auch der Server '
+                                                             'wissen muss',
+ 'For the server…': 'Für den Server…'})
+MSG.update({'For the server: {} records and {} walk grids written to {} - read FOR_THE_SERVER.txt there': 'Für den '
+                                                                                               'Server: {} '
+                                                                                               'Datensätze '
+                                                                                               'und {} '
+                                                                                               'Laufgitter '
+                                                                                               'nach {} '
+                                                                                               'geschrieben '
+                                                                                               '- lies dort '
+                                                                                               'FOR_THE_SERVER.txt'})

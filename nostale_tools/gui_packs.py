@@ -175,7 +175,7 @@ class PacksMixin:
                     other.add("pictures of items, monsters or players")
         lines = []
         if maps_:
-            lines.append(T("Maps to walk to") + ": " + ", ".join(f"{self._map_name(m)} ({m})" if self.mp_entries_stu else str(m) for m in sorted(maps_)[:12])
+            lines.append(T("Maps to walk to") + ": " + ", ".join(f"{self._map_name(m)} ({m})".strip() for m in sorted(maps_)[:12])
                          + (" …" if len(maps_) > 12 else ""))
         for kind in sorted(recs):
             nums = sorted(recs[kind], key=lambda v: int(v) if v.lstrip("-").isdigit() else 0)

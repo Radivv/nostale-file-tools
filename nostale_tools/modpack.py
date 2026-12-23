@@ -567,6 +567,51 @@ KIT_TEXT = (
 )
 
 
+def server_part(pack_path: str, out_dir: str) -> dict:
+    """What of a pack the server has to know as well, written into a folder: the changed records of every data file
+    (monsters, items, skills, quests, shops ... - the server decides strength, drops and prices from its own copy),
+    the walk grids of the changed maps (map/<map id>, the server decides from them where one can walk), and a list.
+    -> {"records": {file: [numbers]}, "maps": [ids], "files": [written]}"""
+    os.makedirs(out_dir, exist_ok=True)
+    res = {"records": {}, "maps": [], "files": []}
+    with zipfile.ZipFile(pack_path) as z:
+        manifest = check(json.loads(z.read("manifest.json")))
+        for rel, entry in manifest["files"].items():
+            base = os.path.basename(rel).upper()
+            if entry["kind"] == "text" and not base.startswith("NSLANG"):
+                for name, ch in entry["entries"].items():
+                    if ch["mode"] != "records" or not ch["records"]:
+                        continue
+                    out = os.path.join(out_dir, os.path.splitext(name)[0] + ".changed.dat")
+                    with open(out, "w", encoding="latin-1", errors="replace", newline="") as f:
+                        f.write("\r".join(ch["records"][v] for v in ch["records"]) + "\r")
+                    res["records"][name] = list(ch["records"])
+                    res["files"].append(out)
+            elif entry["kind"] == "binary" and base.startswith("NSTCDATA"):
+                os.makedirs(os.path.join(out_dir, "map"), exist_ok=True)
+                for i in entry["ids"]:
+                    out = os.path.join(out_dir, "map", str(i[0]))
+                    with open(out, "wb") as f:
+                        f.write(z.read(f"bin/{rel}/{i[0]}"))
+                    res["maps"].append(i[0])
+                    res["files"].append(out)
+    lines = [f"{manifest.get('name', 'Mod pack')} {manifest.get('version', '')}".strip(), "",
+             "What the server has to get as well (the client alone only changes how things look and what they are called):", ""]
+    for name, nums in sorted(res["records"].items()):
+        lines.append(f"- {name}: records {', '.join(map(str, nums[:40]))}{' ...' if len(nums) > 40 else ''}  ->  {os.path.splitext(name)[0]}.changed.dat")
+    if res["maps"]:
+        lines.append(f"- walk grid of the maps {', '.join(map(str, sorted(res['maps'])))}  ->  map/<map id>")
+    if not res["records"] and not res["maps"]:
+        lines.append("- nothing: this pack only changes pictures, models, sounds or texts.")
+    lines += ["", "Where monsters and NPCs stand, portals, drops and shops are kept by the server in its own database:",
+              "put new monsters there with the server's own tools, with the numbers above."]
+    readme = os.path.join(out_dir, "FOR_THE_SERVER.txt")
+    with open(readme, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    res["files"].append(readme)
+    return res
+
+
 def make_kit(pack_path: str, out_dir: str, exe_path: str | None = None) -> list[str]:
     """A folder to give to players: the pack, a file to double-click and a short readme.
 

@@ -13805,6 +13805,20 @@ PL.update({'A pack warns when the launcher has put the original files back': 'Pa
                                                                                                                                                                'raz.'})
 MSG_PL.update({})
 
+PL.update({'A folder for the server files': 'Folder na pliki dla serwera',
+ 'A pack can write out what the server has to know as well': 'Paczka potrafi wypisać to, o czym musi '
+                                                             'wiedzieć też serwer',
+ 'For the server…': 'Dla serwera…'})
+MSG_PL.update({'For the server: {} records and {} walk grids written to {} - read FOR_THE_SERVER.txt there': 'Dla serwera: '
+                                                                                               'zapisano {} '
+                                                                                               'rekordów i '
+                                                                                               '{} siatek '
+                                                                                               'chodzenia w '
+                                                                                               '{} - '
+                                                                                               'przeczytaj '
+                                                                                               'tam '
+                                                                                               'FOR_THE_SERVER.txt'})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

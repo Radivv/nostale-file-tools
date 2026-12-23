@@ -479,8 +479,23 @@ class AppMixin:
                  wraplength=780).pack(side="bottom", fill="x", padx=16, pady=(8, 0))
         if pics:
             self.button(win.bar, "Pictures", lambda: self.show_pack_pictures(pics), None, "Small.TButton").pack(side="left", padx=8)
+        self.button(win.bar, "For the server…", lambda: self.modpack_server_part(path), None, "Small.TButton").pack(side="left", padx=8)
         win.preview, win.pictures, win.look, win.gone = rows, pics, look, gone
         return win
+
+    def modpack_server_part(self, path: str, out: str | None = None):
+        """What of this pack the server has to know as well, written into a folder."""
+        out = out or filedialog.askdirectory(title=T("A folder for the server files"))
+        if not out:
+            return None
+        try:
+            res = modpack.server_part(path, out)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("Mod pack", str(e))
+            return None
+        n = sum(len(v) for v in res["records"].values())
+        self.status.set(M(f"For the server: {n} records and {len(res['maps'])} walk grids written to {out} - read FOR_THE_SERVER.txt there"))
+        return res
 
     def show_pack_pictures(self, pics):
         """The pictures of a pack (PNG here; JPEG opens in the picture program of the system)."""

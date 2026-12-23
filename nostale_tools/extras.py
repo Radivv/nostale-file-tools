@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.86.0": ['A pack can write out what the server has to know as well'],
     "3.85.0": ['A pack tells where to look in the game after it is on',
                'A pack warns when the launcher has put the original files back'],
     "3.84.4": ['The two sides of a sign lie a hair apart, so each is drawn from its own side'],
