@@ -551,3 +551,10 @@ Naprawdę otwarte:
 5. Pliki jeszcze nierozumiane: trzy małe pliki danych, ziemia jednej specjalnej mapy, obrazki okien w wersjach językowych, nazwa okna gry.
 6. Pewność na PC właściciela: uruchomienie exe i przejście okien (za zgodą), zapis odporny na przerwanie, dziennik błędów, sprawdzanie nowej wersji.
 7. Dla innych: poradnik „od zera do zmiany widocznej w grze", film, galeria paczek-przykładów.
+
+### Ustalenia z porównań (23.12 wieczór)
+- Układ osi: zrzut z gry i podgląd pokazują to samo (x w prawo, z do kamery) – podgląd nie jest lustrem gry, więc model wczytany z OBJ/STL nie wychodzi w lustrze.
+- Gra prawie nigdy nie ma ścian zdublowanych na drugą stronę (507 z 505 806), a kamera w grze się nie obraca: tył szyldu nie jest w grze oglądany; ważne było tylko, żeby nie leżał dokładnie na przodzie (poprawione w 3.84.4).
+- Staw i wodospad: wszystkie ściany ułożone jak w grze (28/28, 4/4, 32/32).
+- Obiekty stawiane przez program: pola węzła zgodne z większością węzłów gry tego rodzaju.
+- Otwarte z grupy 1: światło ziemi i minimapa po zmianie pory roku, animacje map, nowe potwory i przedmioty, filtr pomniejszonych kopii, dwa nieznane oznaczenia.
