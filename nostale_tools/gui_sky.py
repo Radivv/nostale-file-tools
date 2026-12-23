@@ -291,6 +291,13 @@ class SkyMixin:
         moves = list(SIGN_STILL)
         if len(frames) > 1:
             moves[2] = self.anim_new(animfile.pictures(free, seconds or len(frames) * .12))
+        if post > .3:                                        # legs, so that the board does not hang in the air (seen in the game)
+            wood = self._free_ids(self._model_files()[1], self.texture_file, len(frames) + 1)
+            wood = [t for t in wood if t not in free][:1]
+            if wood:
+                px = b"".join(bytes((104 + (i * 7 + i // 8 * 3) % 5 * 6, 74 + (i * 7) % 5 * 4, 46 + (i * 3) % 4 * 3, 255)) for i in range(64))
+                self.big_put(self.texture_file(wood[0]), {wood[0]: modelmake.texture_data(8, 8, px)}, f"sign legs {wood[0]}")
+                self._water_put(sky.post_mesh(width, post), wood[0], self._water_light(), 255, list(SIGN_STILL), x, y, z, "sign legs", (0, 90, 180, 270)[way % 4])
         key = self._water_put(sign_mesh(width, height, post), free[0], (255, 255, 255), 255, moves, x, y, z, "sign", (0, 90, 180, 270)[way % 4])
         self._map_commit("put a sign up")
         return {"model": key, "textures": free, "moves": moves[2], "height": height}

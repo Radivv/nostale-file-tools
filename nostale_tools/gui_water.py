@@ -105,6 +105,15 @@ class WaterMixin:
         self._json_save("own_ground.json")
         return free[0]
 
+    def _water_light(self) -> tuple[int, int, int]:
+        """The colour for water on the open map: the game draws water without the light of the map, so on a map with a dark
+        light (night, cave) it would glow. Seen in the game on the first test."""
+        sc = self.mp_scene
+        try:
+            return tuple(max(40, min(255, round(a + d * .85))) for a, d in zip(sc.ambient[:3], sc.diffuse[:3]))
+        except Exception:  # noqa: BLE001
+            return 255, 255, 255
+
     def _ground_at(self, x: float, z: float) -> float | None:
         s = self.ground_surface(False)
         got = s.under(x, 1e9, z) if s else None
@@ -139,7 +148,8 @@ class WaterMixin:
         self._ground_stroke = None
         if not dug:
             level = max(rim) + .05
-        key = self._water_put(pond_mesh(wu * 1.12, du * 1.12, round_), self._water_picture(look), (255, 255, 255), round(see * 2.55), STILL, x, level, z, "pond")
+        tile = max(3.0, min(10.0, min(wu, du) * .6))        # a small pond shows the waves about twice, not one stretched piece of them
+        key = self._water_put(pond_mesh(wu * 1.12, du * 1.12, round_, tile), self._water_picture(look), self._water_light(), round(see * 2.55), STILL, x, level, z, "pond")
         n = 0
         if block and self.mp_cells:
             c = self.mp_cells
@@ -161,7 +171,7 @@ class WaterMixin:
         if y is None:
             raise ValueError(T("There is no ground at that place."))
         self._map_push_undo()
-        key = self._water_put(fall_mesh(w / k, h), FALL, (255, 255, 255), round(see * 2.55), FLOWS, x, y + .05, z, "waterfall", (0, 90, 180, 270)[way % 4])
+        key = self._water_put(fall_mesh(w / k, h), FALL, self._water_light(), round(see * 2.55), FLOWS, x, y + .05, z, "waterfall", (0, 90, 180, 270)[way % 4])
         self._map_commit("made a waterfall")
         return {"model": key, "foot": y}
 

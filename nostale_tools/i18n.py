@@ -13567,6 +13567,13 @@ PL.update({'A softer night for maps: moonlit, brighter and less blue': 'Łagodni
  'Moonlit night (brighter, less blue)': 'Noc przy księżycu (jaśniejsza, mniej niebieska)'})
 MSG_PL.update({})
 
+PL.update({'Signs stand on two legs; ponds are not stretched and do not glow at night': 'Szyldy stoją na dwóch nogach; '
+                                                                              'stawy nie są rozciągnięte i '
+                                                                              'nie świecą w nocy',
+ 'The 3D map shows the light of the map (night, evening) right away': 'Mapa 3D od razu pokazuje światło mapy '
+                                                                      '(noc, wieczór)'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

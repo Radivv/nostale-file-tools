@@ -15894,3 +15894,11 @@ UI.update({'A softer night for maps: moonlit, brighter and less blue': 'Une nuit
                                                              'lune, plus claire et moins bleue',
  'Moonlit night (brighter, less blue)': 'Nuit au clair de lune (plus claire, moins bleue)'})
 MSG.update({})
+
+UI.update({'Signs stand on two legs; ponds are not stretched and do not glow at night': 'Les panneaux tiennent sur '
+                                                                              'deux pieds ; les étangs ne '
+                                                                              'sont plus étirés et ne '
+                                                                              'brillent plus la nuit',
+ 'The 3D map shows the light of the map (night, evening) right away': 'La carte 3D montre tout de suite la '
+                                                                      'lumière de la carte (nuit, soir)'})
+MSG.update({})

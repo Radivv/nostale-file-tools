@@ -1,5 +1,11 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.79.0 (after the first test in the game):
+
+- Signs get two wooden legs, so the board no longer hangs in the air.
+- Ponds: the waves repeat about twice on a small pond instead of one stretched piece; water takes the light of the map, so it does not glow on a night map.
+- The 3D map switches "light" on by itself when the map has another light than the plain day - what you see is nearer to the game.
+
 New in 3.78.2 (moonlit night):
 
 - New light for maps: **Moonlit night**. The plain night came out very blue in the game; the light of the 3D preview was compared with a picture from the game and matches it.

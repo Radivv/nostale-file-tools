@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.79.0": ['Signs stand on two legs; ponds are not stretched and do not glow at night',
+               'The 3D map shows the light of the map (night, evening) right away'],
     "3.78.2": ['A softer night for maps: moonlit, brighter and less blue'],
     "3.78.1": ['Another season no longer leaves black patches on the ground in the game'],
     "3.78.0": ['Snow, sparkles and bubbles over the whole map with one click in the 3D map'],

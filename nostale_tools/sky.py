@@ -26,3 +26,18 @@ def sign_mesh(w: float, h: float, post: float) -> modelmake.Mesh:
         a, b, d, e = c(-w / 2, post + h, 0.0, 0.0), c(w / 2, post + h, 1.0, 0.0), c(w / 2, post, 1.0, 1.0), c(-w / 2, post, 0.0, 1.0)
         mesh.tris += [("water", (a, e, d) if face > 0 else (a, d, e)), ("water", (a, d, b) if face > 0 else (a, b, d))]
     return mesh
+
+
+def post_mesh(w: float, post: float, thick: float = .14) -> modelmake.Mesh:
+    """Two legs for a board w wide whose lower edge is `post` above 0: each two crossing strips, seen from every side."""
+    mesh = modelmake.Mesh()
+    mesh.materials["water"] = {"color": (110, 78, 48)}
+    t = thick / 2
+    for x in (-w * .4, w * .4):
+        for dx, dz in ((t, 0.0), (0.0, t)):
+            n = (dz / t, 0.0, dx / t)
+            c = lambda sx, y, u, v: ((x + sx * dx, y, sx * dz), (u, v), n)  # noqa: E731, B023
+            a, b, d, e = c(-1, post + .06, 0.0, 0.0), c(1, post + .06, 1.0, 0.0), c(1, -.1, 1.0, 1.0), c(-1, -.1, 0.0, 1.0)
+            mesh.tris += [("water", (a, e, d)), ("water", (a, d, b)), ("water", (a, d, e)), ("water", (a, b, d))]
+    return mesh
+
