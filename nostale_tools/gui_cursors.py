@@ -189,6 +189,17 @@ class CursorMixin:
                 return False
             self.raw_files[path] = new
             self.mark_dirty(path, "icon of the game program")
+            ico = os.path.join(os.path.dirname(path), "gficon.ico")      # what shortcuts of the game show
+            if os.path.isfile(ico):
+                sides = []
+                for n in (16, 32, 48, 64, 256):
+                    k = n / max(w, h)
+                    nw, nh = max(1, round(w * k)), max(1, round(h * k))
+                    base = bytearray(n * n * 4)
+                    self._icon_put(base, n, pictools.smooth(w, h, bytes(px), nw, nh), nw, nh)
+                    sides.append((n, bytes(base)))
+                self.raw_files[ico] = cursors.make_ico(sides, zlibnos.png)
+                self.mark_dirty(ico, "icon file of the game")
             win.out.configure(text=T("Changed. Close the game, then press Save."), fg=G.GREEN)
             show()
             return True

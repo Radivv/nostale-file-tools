@@ -1,5 +1,10 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.77.0 (fire with a click):
+
+- In the 3D map, under "Add": **Fire and lights** - pick camp fire, fire, blue fire, smoke, a glow or a light and click where it should stand.
+- The icon tool writes `gficon.ico` of the game folder too (16 to 256 points), so shortcuts show your logo.
+
 New in 3.76.0 (your logo as the icon of the game):
 
 - **The icon of the game program** (inside `NostaleClientX.exe`): give it your own picture and the program makes all five sizes the game has. The file keeps its size, the old one stays as `.bak`.

@@ -171,3 +171,23 @@ def with_icon(data: bytes, icon: dict, rgba: bytes) -> bytes:
             out[c:c + step] = (bytes((b, g, r, a)[:step]) if show else bytes(step))
             out[m] = out[m] & ~bit if show else out[m] | bit
     return bytes(out)
+
+
+def make_ico(pictures: list[tuple[int, bytes]], png) -> bytes:
+    """An .ico file from square pictures [(size, RGBA)]; 256 and larger go in as PNG (png = a function that writes one), the others as plain 32-bit pictures."""
+    blobs = []
+    for size, rgba in pictures:
+        if len(rgba) != size * size * 4 or not 1 <= size <= 256:
+            raise ValueError("the picture has to be as large as the icon")
+        if size >= 256:
+            blobs.append(png(size, size, rgba))
+            continue
+        row, mrow = _rows(size, 32)
+        icon = {"size": size, "bits": 32, "at": 0}
+        empty = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, 32, 0, row * size, 0, 0, 0, 0) + bytes(row * size + mrow * size)
+        blobs.append(with_icon(empty, icon, rgba))
+    out, at = struct.pack("<3H", 0, 1, len(blobs)), 6 + 16 * len(blobs)
+    for (size, _), blob in zip(pictures, blobs):
+        out += struct.pack("<4B2H2I", size % 256, size % 256, 0, 0, 1, 32, len(blob), at)
+        at += len(blob)
+    return out + b"".join(blobs)

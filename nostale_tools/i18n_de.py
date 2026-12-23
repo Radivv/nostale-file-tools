@@ -14804,3 +14804,10 @@ UI.update({'Icon of the game program': 'Symbol des Spielprogramms',
                                                                                                                                                                                                                                                                                                                              'Weile.',
  'the picture has to be as large as the icon': 'das Bild muss so groß wie das Symbol sein'})
 MSG.update({})
+
+UI.update({'Fire and lights': 'Feuer und Lichter',
+ 'Fire, smoke and lights are put down with a click in the 3D map': 'Feuer, Rauch und Lichter werden in der '
+                                                                   '3D-Karte per Klick gesetzt',
+ 'The icon file of the game folder (gficon.ico) gets your logo too': 'Die Symboldatei des Spielordners '
+                                                                     '(gficon.ico) bekommt dein Logo auch'})
+MSG.update({})

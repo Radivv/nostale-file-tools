@@ -238,6 +238,8 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.77.0": ['Fire, smoke and lights are put down with a click in the 3D map',
+               'The icon file of the game folder (gficon.ico) gets your logo too'],
     "3.76.0": ['The icon of the game program: your own logo on the desktop and in the taskbar'],
     "3.75.0": ['Player figures are put together as the game does it: the weapon behind the body when the player looks away, and you can change what lies over what'],
     "3.74.1": ['Signs read the right way from the front'],

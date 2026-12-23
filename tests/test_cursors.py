@@ -37,3 +37,16 @@ def test_icon_pictures(size, bits):
     assert all(got[i:i + 4] == (pic[i:i + 4] if pic[i + 3] else b"\0\0\0\0") for i in range(0, len(pic), 4))
     with pytest.raises(ValueError):
         cursors.with_icon(blob, icon, pic[:-4])
+
+
+def test_ico_file():
+    import struct
+
+    from nostale_tools import zlibnos
+    pics = [(n, bytes((200, 30, 30, 255)) * (n * n)) for n in (16, 48, 256)]
+    ico = cursors.make_ico(pics, zlibnos.png)
+    assert struct.unpack_from("<3H", ico) == (0, 1, 3)
+    w, h, _c, _r, planes, bits, size, at = struct.unpack_from("<4B2H2I", ico, 6)
+    assert (w, h, planes, bits) == (16, 16, 1, 32) and struct.unpack_from("<Iii", ico, at) == (40, 16, 32)
+    size, at = struct.unpack_from("<2I", ico, 6 + 2 * 16 + 8)
+    assert ico[at:at + 8] == b"\x89PNG\r\n\x1a\n" and at + size == len(ico) and zlibnos.read_png(ico[at:])[:2] == (256, 256)

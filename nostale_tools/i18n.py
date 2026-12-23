@@ -13542,6 +13542,13 @@ PL.update({'Icon of the game program': 'Ikona programu gry',
  'the picture has to be as large as the icon': 'obrazek musi być tak duży jak ikona'})
 MSG_PL.update({})
 
+PL.update({'Fire and lights': 'Ogień i światła',
+ 'Fire, smoke and lights are put down with a click in the 3D map': 'Ogień, dym i światła stawia się '
+                                                                   'kliknięciem w mapie 3D',
+ 'The icon file of the game folder (gficon.ico) gets your logo too': 'Plik ikony w folderze gry (gficon.ico) '
+                                                                     'też dostaje Twoje logo'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

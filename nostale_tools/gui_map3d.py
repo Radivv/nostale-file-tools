@@ -13,7 +13,7 @@ import webbrowser
 from tkinter import messagebox
 from urllib.parse import unquote
 
-from . import i18n, map3d, mappics, maps, models, servertools, sprites, world, zlibnos
+from . import i18n, map3d, mappics, maps, models, servertools, sky, sprites, world, zlibnos
 from .i18n import M, T
 from .map3d_page import PAGE, WORDS
 
@@ -59,7 +59,7 @@ class Map3DMixin:
             moods = {k: T(v[0]) for k, v in maps.MOODS.items()}
             who = [[c << 16, T(sprites.CLASSES[c])] for c in sprites.CLASSES] + \
                   [[(c | 128) << 16, T(sprites.CLASSES[c]) + " · 2"] for c in sprites.CLASSES]
-            boot = json.dumps({"words": words, "moods": moods, "who": who}, ensure_ascii=False).replace("<", "\\u003c")
+            boot = json.dumps({"words": words, "moods": moods, "who": who, "sky": [[k, T(k)] for k in ("camp fire", *sky.SPOT)]}, ensure_ascii=False).replace("<", "\\u003c")
             return "text/html; charset=utf-8", PAGE.replace("/*BOOT*/null", boot).encode()
         if name == "scene":
             return JSON, json.dumps(self._on_main(self.m3_scene), ensure_ascii=False).encode()
@@ -456,6 +456,15 @@ class Map3DMixin:
         if op == "season":
             n, pics = self.map_season(str(d.get("season") or ""))
             return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}), season=[n, pics])
+        if op == "sky":
+            kind, place = str(d.get("kind") or ""), [(num("x"), num("z"), None)]
+            if kind == "camp fire":
+                self.sky_camp(place, 2.0)                     # twice the size of the game's own small fires: seen from afar
+            elif kind in sky.SPOT:
+                self.sky_put(kind, place, 2.0)
+            else:
+                raise ValueError("nothing to do")
+            return dict(self.m3_state(), reload=True, fresh=getattr(self, "_m3_news", {}))
         if op == "set_keep":
             self.set_keep(sel, str(d.get("name") or ""))
             return self.m3_state()
