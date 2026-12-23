@@ -22,3 +22,18 @@ def test_cursors():
     for bad in (lambda: cursors.find(b"x" * 99), lambda: cursors.with_hot(exe, spot, 32, 0), lambda: cursors.with_picture(exe, at, b""), lambda: cursors.with_picture(exe, at + 4, pic)):
         with pytest.raises(ValueError):
             bad()
+
+
+@pytest.mark.parametrize("size,bits", [(16, 24), (48, 32), (64, 24)])
+def test_icon_pictures(size, bits):
+    import struct
+    row, mrow = cursors._rows(size, bits)
+    blob = b"head" + struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, bits, 0, 0, 0, 0, 0, 0) + bytes(row * size + mrow * size) + b"tail"
+    icon = {"name": "MAINICON", "size": size, "bits": bits, "at": 4}
+    pic = bytes(v for i in range(size * size) for v in (i % 251, 7, 200, 255 if i % 3 else 0))
+    new = cursors.with_icon(blob, icon, pic)
+    got = cursors.icon_picture(new, icon)[2]
+    assert len(new) == len(blob) and new[:44] == blob[:44] and new[-4:] == b"tail"
+    assert all(got[i:i + 4] == (pic[i:i + 4] if pic[i + 3] else b"\0\0\0\0") for i in range(0, len(pic), 4))
+    with pytest.raises(ValueError):
+        cursors.with_icon(blob, icon, pic[:-4])

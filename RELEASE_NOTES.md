@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.76.0 (your logo as the icon of the game):
+
+- **The icon of the game program** (inside `NostaleClientX.exe`): give it your own picture and the program makes all five sizes the game has. The file keeps its size, the old one stays as `.bak`.
+
 New in 3.75.0 (figures as in the game):
 
 - **`NSpmData` worked out**: for every frame of a player the game says which of the 8 parts (head, body with clothes, hair, hat, mask, weapons, extra) lies over which. All 576 lists are read; every picture of a player in the program - wardrobe, own clothes, GIFs - is put together with them now. Before, the weapon was always on top.

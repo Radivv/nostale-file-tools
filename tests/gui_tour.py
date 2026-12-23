@@ -890,6 +890,7 @@ def cursor_test():
     path = os.path.join(tempfile.mkdtemp(), "NostaleClientX.exe")
     with open(path, "wb") as f:
         f.write(program())
+    check("the made-up program has no icon: no window", app.open_game_icon(path) is None)
     win = app.open_cursors(path)
     was = win.now()
     check("own picture", win.replace((64, 32, bytes((200, 30, 30, 255)) * 2048)) and win.now() != was)

@@ -18,7 +18,7 @@ G = _Theme()
 
 
 class CursorMixin:
-    CURSOR_TOOLS = [("Mouse cursors of the game…", "open_cursors")]
+    CURSOR_TOOLS = [("Mouse cursors of the game…", "open_cursors"), ("Icon of the game program (own logo)…", "open_game_icon")]
 
     def cursor_exe(self) -> str:
         d = os.path.dirname(os.path.abspath(self.game_dir.get())) if self.game_dir.get() else ""
@@ -146,3 +146,80 @@ class CursorMixin:
         show()
         win.rows, win.st, win.pick, win.replace, win.spot, win.colors, win.folder, win.now = rows, st, pick, replace, spot, colors, folder, now
         return win
+
+    def open_game_icon(self, path: str | None = None):
+        path = os.path.abspath(path or self.cursor_exe() or ".")
+        try:
+            data = self.raw_files.get(path) or open(path, "rb").read()
+            rows = cursors.icons(data)
+        except (OSError, ValueError, IndexError, cursors.struct.error):
+            rows = []
+        if not rows:
+            self.status.set(T("No icon was found: NostaleClientX.exe has to lie next to the folder NostaleData."))
+            return None
+        win = self._form("Icon of the game program", "The icon players see on the desktop, in the taskbar and in the corner of the game window. Give it your own picture - best a square PNG, "
+                         "256 points or larger; the program makes every size the game has from it. The old program is kept as .bak. Windows may show the old icon for a while (it keeps a store of icons).",
+                         (), "760x420")
+        shelf = tk.Frame(win.box, bg="#50555f")
+        shelf.pack(fill="both", expand=True, pady=8)
+        labels = []
+
+        def now() -> bytes:
+            return self.raw_files.get(path) or data
+
+        def show():
+            for lab, r in zip(labels, rows):
+                lab.pic = self.photo(*cursors.icon_picture(now(), r), r["size"] * (2 if r["size"] < 40 else 1))
+                lab.configure(image=lab.pic)
+
+        def replace(pic=None):
+            pic = pic or self.read_picture_file(T("Own picture for the icon of the game"))
+            if not pic:
+                return False
+            w, h, px = pic
+            new = now()
+            for r in rows:
+                n = r["size"]
+                k = n / max(w, h)
+                nw, nh = max(1, round(w * k)), max(1, round(h * k))
+                small, base = pictools.smooth(w, h, bytes(px), nw, nh), bytearray(n * n * 4)
+                self._icon_put(base, n, small, nw, nh)
+                new = cursors.with_icon(new, r, bytes(base))
+            if new == now():
+                return False
+            self.raw_files[path] = new
+            self.mark_dirty(path, "icon of the game program")
+            win.out.configure(text=T("Changed. Close the game, then press Save."), fg=G.GREEN)
+            show()
+            return True
+
+        def folder(out=None):
+            out = out or G.filedialog.askdirectory(title=T("Save the icons to folder"))
+            if not out:
+                return 0
+            for r in rows:
+                with open(os.path.join(out, f"{r['name']}_{r['size']}.png"), "wb") as f:
+                    f.write(zlibnos.png(*cursors.icon_picture(now(), r)))
+            win.out.configure(text=M(f"{len(rows)} pictures saved"), fg=G.GREEN)
+            return len(rows)
+        for r in rows:
+            box = tk.Frame(shelf, bg="#50555f")
+            box.pack(side="left", padx=14, pady=14)
+            lab = tk.Label(box, bg="#50555f")
+            lab.pack()
+            tk.Label(box, text=f"{r['size']} × {r['size']}", bg="#50555f", fg="#e8e6e1", font=(G.UI, 8)).pack()
+            labels.append(lab)
+        self.button(win.bar, "Own picture…", replace, "image", "Accent.TButton").pack(side="right")
+        self.button(win.bar, "Save as PNG…", folder, None, "Small.TButton").pack(side="right", padx=8)
+        self.button(win.bar, "Close", win.destroy, None, "Small.TButton").pack(side="left")
+        show()
+        win.rows, win.replace, win.folder, win.now = rows, replace, folder, now
+        return win
+
+    @staticmethod
+    def _icon_put(base: bytearray, n: int, small, nw: int, nh: int) -> None:
+        """The small picture into the middle of an empty n x n one."""
+        px = small[2] if isinstance(small, tuple) else small
+        x0, y0 = (n - nw) // 2, (n - nh) // 2
+        for y in range(nh):
+            base[((y0 + y) * n + x0) * 4:((y0 + y) * n + x0 + nw) * 4] = px[y * nw * 4:(y + 1) * nw * 4]

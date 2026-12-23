@@ -114,3 +114,60 @@ def with_hot(data: bytes, at: int, x: int, y: int) -> bytes:
     if not (0 <= x < SIDE and 0 <= y < SIDE):
         raise ValueError("the point has to lie in the picture, 0 to 31")
     return data[:at] + struct.pack("<2H", x, y) + data[at + 4:]
+
+
+# ------------------------------------------------------------------ the icon of the program
+def icons(data: bytes) -> list[dict]:
+    """Icons of the program, largest first: [{name, size, bits, at}] - `at` is where the picture (a DIB) begins."""
+    res = resources(data)
+    pics = {p[1]: pos for p, pos, _n in res if p[0] == 3}
+    out = []
+    for p, pos, _n in res:
+        if p[0] != 14:
+            continue
+        for i in range(struct.unpack_from("<H", data, pos + 4)[0]):
+            number = struct.unpack_from("<H", data, pos + 6 + 14 * i + 12)[0]
+            at = pics.get(number)
+            if at is None:
+                continue
+            head, w, h2, planes, bits, packed = struct.unpack_from("<IiiHHI", data, at)
+            if head == 40 and h2 == w * 2 and planes == 1 and bits in (24, 32) and packed == 0 and 8 <= w <= 256:
+                out.append({"name": str(p[1]), "size": w, "bits": bits, "at": at})
+    return sorted(out, key=lambda c: (-c["size"], c["name"]))
+
+
+def _rows(size: int, bits: int) -> tuple[int, int]:
+    """Bytes of one row of colours and of one row of the mask."""
+    return (size * bits // 8 + 3) // 4 * 4, (size + 31) // 32 * 4
+
+
+def icon_picture(data: bytes, icon: dict) -> tuple[int, int, bytes]:
+    size, bits, at = icon["size"], icon["bits"], icon["at"] + 40
+    row, mrow = _rows(size, bits)
+    mask, step, out = at + row * size, bits // 8, bytearray(size * size * 4)
+    for y in range(size):
+        line = size - 1 - y
+        for x in range(size):
+            c = at + line * row + x * step
+            hidden = data[mask + line * mrow + x // 8] >> (7 - x % 8) & 1
+            alpha = 0 if hidden else data[c + 3] if bits == 32 else 255
+            out[(y * size + x) * 4:(y * size + x) * 4 + 4] = bytes((data[c + 2], data[c + 1], data[c], alpha))
+    return size, size, bytes(out)
+
+
+def with_icon(data: bytes, icon: dict, rgba: bytes) -> bytes:
+    """The program with another picture for this icon; the picture has to have the size of the icon."""
+    size, bits, at = icon["size"], icon["bits"], icon["at"] + 40
+    if len(rgba) != size * size * 4:
+        raise ValueError("the picture has to be as large as the icon")
+    row, mrow = _rows(size, bits)
+    mask, step, out = at + row * size, bits // 8, bytearray(data)
+    for y in range(size):
+        line = size - 1 - y
+        for x in range(size):
+            r, g, b, a = rgba[(y * size + x) * 4:(y * size + x) * 4 + 4]
+            c, m, bit = at + line * row + x * step, mask + line * mrow + x // 8, 1 << (7 - x % 8)
+            show = a >= 128 if bits == 24 else a > 0
+            out[c:c + step] = (bytes((b, g, r, a)[:step]) if show else bytes(step))
+            out[m] = out[m] & ~bit if show else out[m] | bit
+    return bytes(out)
