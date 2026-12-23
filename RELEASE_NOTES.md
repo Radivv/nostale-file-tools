@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.84.0 (written like the game):
+
+- New tool **Is my mod written like the game? (pictures)**: compares the pictures you changed with the .bak copies and lists those saved with another header than the game's own (smaller copies, flag) - the kind of difference that showed black ground in the game. One button gives them the header of the original; your picture stays.
+
 New in 3.83.0 (a replaced picture keeps the header):
 
 - Whatever tool replaces a picture of the game with a plain new one of the same size: the header of the game's picture (smaller copies, flag) stays. This closes the kind of fault that showed black ground in the game for every tool at once.
