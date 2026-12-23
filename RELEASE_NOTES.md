@@ -1,5 +1,9 @@
 Try it in the browser first: https://radivv.github.io/nostale-file-tools/ (English, Polish, German, French).
 
+New in 3.84.1 (plain wav):
+
+- A .wav that is not plain 8 or 16 bit was put into the game as it was; now it is turned into a plain one like an .mp3 is.
+
 New in 3.84.0 (written like the game):
 
 - New tool **Is my mod written like the game? (pictures)**: compares the pictures you changed with the .bak copies and lists those saved with another header than the game's own (smaller copies, flag) - the kind of difference that showed black ground in the game. One button gives them the header of the original; your picture stays.

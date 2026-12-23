@@ -276,7 +276,7 @@ AwaitRun ($job.TranscodeAsync())
 
 
 def to_wav(path: str) -> bytes:
-    """Any sound file as a .wav (44.1 kHz, one channel, 16 bits).  A .wav is given back as it is; the rest is done by
+    """Any sound file as a .wav (44.1 kHz, one channel, 16 bits).  A plain .wav (8 or 16 bits) is given back as it is; the rest is done by
     ffmpeg when it is installed, on Windows 10 and 11 by Windows itself."""
     import shutil
     import subprocess
@@ -285,7 +285,10 @@ def to_wav(path: str) -> bytes:
     with open(path, "rb") as f:
         data = f.read()
     if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
-        return data
+        info = wav_info(data)
+        if info and info["pcm"] and info["bits"] in (8, 16) and info["channels"] in (1, 2):
+            return data                                # plain, as the sounds of the game are
+        # 24 or 32 bit, float or packed .wav files: turned into a plain one like any other sound
     with tempfile.TemporaryDirectory() as tmp:
         out = os.path.join(tmp, "out.wav")
         why = ""

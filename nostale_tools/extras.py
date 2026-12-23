@@ -238,6 +238,7 @@ def newer(latest: str, current: str) -> bool:
 
 # Short news of each version, shown once after the program was updated (newest first).
 WHATS_NEW = {
+    "3.84.1": ['Unusual .wav files (24 or 32 bit, float) are turned into plain ones the game can play'],
     "3.84.0": ["A tool finds changed pictures that are written another way than the game's and repairs them"],
     "3.83.0": ["A picture put in place of a game picture keeps that picture's header"],
     "3.82.3": ["Water, ponds and see-through signs carry the same mark as the game's own see-through things"],

@@ -13701,6 +13701,14 @@ PL.update({'16 bit': '16 bitów',
  'grey': 'szary'})
 MSG_PL.update({'{}, {} smaller copies, flag {}': '{}, pomniejszonych kopii: {}, flaga {}'})
 
+PL.update({'Unusual .wav files (24 or 32 bit, float) are turned into plain ones the game can play': 'Nietypowe pliki '
+                                                                                          '.wav (24 lub 32 '
+                                                                                          'bity, float) są '
+                                                                                          'zamieniane na '
+                                                                                          'zwykłe, które gra '
+                                                                                          'odtworzy'})
+MSG_PL.update({})
+
 MSG_TABLES = {"pl": MSG_PL, "de": i18n_de.MSG, "fr": i18n_fr.MSG}
 TABLES = {"pl": PL, "de": i18n_de.UI, "fr": i18n_fr.UI}
 

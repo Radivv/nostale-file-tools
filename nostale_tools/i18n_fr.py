@@ -16041,3 +16041,13 @@ MSG.update({"{} pictures are written another way than the game's": '{} images so
 
 UI.update({'16 bit': '16 bits', '16 bit, soft edges': '16 bits, bords doux', '32 bit': '32 bits', 'grey': 'gris'})
 MSG.update({'{}, {} smaller copies, flag {}': '{}, {} copies réduites, drapeau {}'})
+
+UI.update({'Unusual .wav files (24 or 32 bit, float) are turned into plain ones the game can play': 'Les fichiers .wav '
+                                                                                          'inhabituels (24 '
+                                                                                          'ou 32 bits, '
+                                                                                          'flottants) sont '
+                                                                                          'convertis en '
+                                                                                          'fichiers simples '
+                                                                                          'que le jeu peut '
+                                                                                          'lire'})
+MSG.update({})

@@ -1,6 +1,6 @@
 # NosTale File Tools - duży plan dalszej pracy (road mapa)
 
-Stan na 21 grudnia 2026, wersja 3.84.0. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
+Stan na 21 grudnia 2026, wersja 3.84.1. Robię po kolei, etapami. Po każdym etapie: testy, tłumaczenia (PL, DE,
 FR), nowa wersja na GitHubie i program skopiowany na komputer.
 
 Oznaczenia: ✅ = zrobione · ⭐ = duża korzyść · 🟢 = łatwe · 🟡 = średnie · 🔴 = trudne lub niepewne (trzeba rozszyfrować pliki gry).
@@ -535,5 +535,7 @@ Naprawdę otwarte:
 2. ✅ Nowe obrazki i części modeli jak większość w grze; testy nagłówków (3.82.2, 3.82.3).
 3. ✅ Każda podmiana obrazka gry (dowolnym narzędziem) zachowuje nagłówek oryginału (3.83.0).
 4. ✅ (3.84.0) „Czy mój mod jest zapisany tak jak gra" – lista zmienionych wpisów, których nagłówek różni się od oryginału z kopii zapasowej, z naprawą jednym przyciskiem (dla modów zrobionych starszą wersją).
-5. ⬜ Ikony, postacie, potwory, dźwięki: to samo porównanie z plikami gry.
-6. ⬜ Podgląd 3D bliżej gry: mgła i światło domyślnie jak w grze, zrzut „jak w grze" do porównania.
+5. ✅ (3.84.1) Ikony, postacie i potwory: każdy zapis bierze nagłówek z istniejącego wpisu gry (sprawdzone w kodzie – 8 miejsc). Dźwięki: nietypowe .wav zamieniane na zwykłe 16-bit.
+6. ✅ (3.79.0) Podgląd 3D sam włącza światło mapy; światło porównane ze zrzutem z gry i zgodne.
+7. ⬜ Zapis i odczyt każdego rodzaju pliku gry na prawdziwych plikach bez różnicy (pełny przegląd, nie próbki).
+8. ⬜ Szybkość: otwieranie dużych map i galerii.
